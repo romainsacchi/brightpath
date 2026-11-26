@@ -993991,6 +993991,42 @@
       "confidence": 0.423043,
       "id": "bp-4e3df09f8766f52a",
       "mapping_method": "heuristic_similarity",
+      "reference_flow_sign_review": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (CLIC European-energy logic chip, record 4108)",
+          "https://doi.org/10.17632/w3gyzc4x5s.1",
+          "Exact UVEK 2025 fraction 8 inventory and ecoinvent 3.12 cut-off source reference"
+        ],
+        "profiles": [
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC European-energy logic chip, record 4108)",
+                "https://doi.org/10.17632/w3gyzc4x5s.1",
+                "Exact UVEK 2025 fraction 8 inventory and ecoinvent 3.12 cut-off source reference"
+              ],
+              "reason": "The European-energy SHIFT6m mainboard chip records a generic organic chemical as the substitute for its originally specified naphtha fraction 8. The native European process supplies that named fraction from molecular-sieve separation and allocates within the production process by mass. Restore the named plant-gate intermediate by kilogram. The native refinery supply, utilities and coproduct allocation follow its own inventory.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.12"
+            },
+            "target": {
+              "location": "RER",
+              "name": "xx Fraction 8, from naphtha, at plant",
+              "reference product": "xx Fraction 8, from naphtha, at plant",
+              "unit": "kilogram"
+            }
+          }
+        ],
+        "reason": "The replacement has a review for an exact source profile.",
+        "status": "unresolved"
+      },
       "source": {
         "location": "GLO",
         "name": "chemical production, organic, unspecified",

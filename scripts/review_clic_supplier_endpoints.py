@@ -1140,6 +1140,22 @@ def reviewed_clic_endpoints():
                 "Exact UVEK 2025 European Mobitool 40-tonne Euro IV long-haul freight dataset",
             ],
         },
+        "bp-4e3df09f8766f52a": {
+            "target": _native("xx Fraction 8, from naphtha, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The European-energy SHIFT6m mainboard chip records a generic organic chemical as the substitute "
+                "for its originally specified naphtha fraction 8. The native European process supplies that named "
+                "fraction from molecular-sieve separation and allocates within the production process by mass. "
+                "Restore the named plant-gate intermediate by kilogram. The native refinery supply, utilities "
+                "and coproduct allocation follow its own inventory."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC European-energy logic chip, record 4108)",
+                "https://doi.org/10.17632/w3gyzc4x5s.1",
+                "Exact UVEK 2025 fraction 8 inventory and ecoinvent 3.12 cut-off source reference",
+            ],
+        },
         "bp-1000a6cd16a9b940": {
             "target": _native("Adhesive for metals, at plant", "DE", "kilogram"),
             "factor": 1,

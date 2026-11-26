@@ -38,7 +38,7 @@ def replay_historical_uvek_reviews(request):
 @pytest.fixture
 def authored_uvek_review(monkeypatch, request):
     """Replay original mapping evidence at its authored boundary for scientific review tests."""
-    from brightpath.background import execution, migration
+    from brightpath.background import execution, migration, uvek_import
 
     plan = migration._plan_background_migration
 
@@ -55,20 +55,36 @@ def authored_uvek_review(monkeypatch, request):
         ),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
     }
-    if step := legacy_authoring_steps.get(request.module.__name__.rsplit(".", 1)[-1]):
+    module_name = request.module.__name__.rsplit(".", 1)[-1]
+    if step := legacy_authoring_steps.get(module_name):
         from uvek_review_helpers import compiled_authoring_stage_resource
 
-        from brightpath.background import uvek_import
-
         resource = compiled_authoring_stage_resource(*step)
+    elif module_name in {"test_uvek_additional_cutoff_waste_markets", "test_uvek_antifouling_omissions"}:
+        from uvek_review_helpers import reference_sign_review_resource
 
-        def load_archived_resource():
-            return resource
+        resource = reference_sign_review_resource()
+    elif module_name in {
+        "test_uvek_acetoacetic_acid_39",
+        "test_uvek_acid_surfactant_salts_39",
+        "test_uvek_ammonium_sulfate_39",
+        "test_uvek_argon_liquid_39",
+        "test_uvek_battery_chemicals_39",
+        "test_uvek_battery_first_materials_39",
+        "test_uvek_battery_fluoride_39",
+    }:
+        from uvek_review_helpers import pre_clic_review_resource
 
-        for module in (execution, migration, uvek_import):
+        resource = pre_clic_review_resource()
+    else:
+        return
+
+    def load_archived_resource():
+        return resource
+
+    for module in (execution, migration, uvek_import, request.module):
+        if hasattr(module, "load_uvek_technosphere_resource"):
             monkeypatch.setattr(module, "load_uvek_technosphere_resource", load_archived_resource)
-        if hasattr(request.module, "load_uvek_technosphere_resource"):
-            monkeypatch.setattr(request.module, "load_uvek_technosphere_resource", load_archived_resource)
 
 
 @pytest.fixture

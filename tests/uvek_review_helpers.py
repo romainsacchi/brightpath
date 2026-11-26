@@ -4,6 +4,7 @@ from copy import deepcopy
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.generate_uvek_migration_resources import _build_historical_review_resources
 
@@ -24,10 +25,41 @@ def historical_forward_resource():
     return deepcopy(_historical_forward())
 
 
+def _historical_cutoff_resource():
+    from scripts.scope_uvek_system_models import cutoff_uvek_resource
+
+    catalogs = Path(__file__).resolve().parents[1] / "brightpath/data/export/reference_catalogs"
+    return cutoff_uvek_resource(_historical_forward(), catalogs)
+
+
+@lru_cache(maxsize=1)
+def reference_sign_review_resource():
+    """Return the cut-off release of the original reference-sign reviews."""
+    from brightpath.migrations.schema import normalize_migration_resource
+
+    return normalize_migration_resource(_historical_cutoff_resource())
+
+
+@lru_cache(maxsize=1)
+def pre_clic_review_resource():
+    """Compile the historical pilot reviews before CLIC-specific decisions supersede them."""
+    from brightpath.migrations.schema import normalize_migration_resource
+    from scripts import review_clic_supplier_endpoints, review_uvek_fuels_312_dependencies
+    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
+
+    resource = _historical_cutoff_resource()
+    with (
+        patch.object(review_uvek_fuels_312_dependencies, "apply_clic_tap_water_review"),
+        patch.object(review_clic_supplier_endpoints, "apply_clic_supplier_endpoints"),
+    ):
+        apply_pilot_reviews(resource)
+    return normalize_migration_resource(resource)
+
+
 @lru_cache(maxsize=None)
 def _compiled_authoring_stage(module_name, function_name):
     """Capture a real generator stage before subsequent decisions alter its rules."""
-    from scripts.generate_uvek_migration_resources import build_resources
+    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
 
     module = import_module(f"scripts.{module_name}")
     original = getattr(module, function_name)
@@ -40,19 +72,11 @@ def _compiled_authoring_stage(module_name, function_name):
         captured["resource"] = deepcopy(resource)
         raise StageCaptured
 
-    root = Path(__file__).resolve().parents[1]
-    try:
-        setattr(module, function_name, capture)
+    with patch.object(module, function_name, capture):
         try:
-            build_resources(
-                root / "brightpath/data/export/reference_catalogs",
-                root / "brightpath/data/export/ecoinvent_to_uvek_mapping.csv",
-                root / "brightpath/data/export/uvek_conversion_factors.yaml",
-            )
+            apply_pilot_reviews(_historical_cutoff_resource())
         except StageCaptured:
             pass
-    finally:
-        setattr(module, function_name, original)
     if not captured:
         raise AssertionError(f"The normal generator did not reach {module_name}.{function_name}.")
     original(captured["resource"])

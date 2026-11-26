@@ -187544,7 +187544,9 @@
       "foreground_scope_evidence": [
        "https://clic.psi.ch/datasets/polyethylene-terephthalate-adhesive-film-production-for-fuel-cells/versions/1.0.0/",
        "https://doi.org/10.1016/j.ijhydene.2023.05.255",
-       "Exact ecoinvent 3.12 market and UVEK 2025 German adhesive plant"
+       "Exact ecoinvent 3.12 market and UVEK 2025 German adhesive plant",
+       "https://zenodo.org/records/24278693 (CLIC archive record 347)",
+       "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
       ],
       "foregrounds": [
        {
@@ -187555,9 +187557,18 @@
          "GLO",
          "kilogram"
         ]
+       },
+       {
+        "code": "9bf81eddc40aa84768af419b1dece320",
+        "identity": [
+         "perovskite cell contact formation",
+         "metallized perovskite cell",
+         "DE",
+         "unit"
+        ]
        }
       ],
-      "reason": "The published fuel-cell PET film inventory uses generic adhesive for metals as a bonding proxy. The existing German UVEK plant supplies the corresponding filled liquid-epoxy adhesive. Keep the published adhesive mass and the separate PET and film-forming exchanges. The native formulation includes raw material freight and leaves finished-adhesive delivery outside its plant gate. The study and the CLIC inventory provide no measured adhesive grade for the fuel-cell film.",
+      "reason": "The published fuel-cell PET film inventory uses generic adhesive for metals as a bonding proxy. The existing German UVEK plant supplies the corresponding filled liquid-epoxy adhesive. Keep the published adhesive mass and the separate PET and film-forming exchanges. The native formulation includes raw material freight and leaves finished-adhesive delivery outside its plant gate. The study and the CLIC inventory provide no measured adhesive grade for the fuel-cell film. The perovskite contact formation inventory asks for bulk adhesive for metals. Both supplier references are filled liquid epoxy adhesive. The native German plant uses its own formulation and internal freight and omits final distribution. Preserve the archived adhesive mass.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -308064,6 +308075,7 @@
       }
     },
     "bp-185a813eab779848": {
+      "confidence": "medium",
       "dependency_witnesses": [
        {
         "exchange_counts": {
@@ -308108,10 +308120,25 @@
         "role": "source"
        }
       ],
-      "disposition": "pending",
-      "family": "low-iron solar glass with regional versus global delivery",
+      "disposition": "keep",
+      "family": "photovoltaic module materials",
       "fingerprint": "e8e528f8731ce5b364c865512f587965862d73405ac80f1ead792c645f30d8ff",
-      "reason": "Both represent low-iron solar glass using an ordinary glass production proxy. The source market adds worldwide delivery. The regional target includes the long-distance import but its relationship to the source market delivery is unresolved.",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (CLIC archive record 350)",
+       "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
+      ],
+      "foregrounds": [
+       {
+        "code": "c58d877e3bb9652951a03e9ac7260941",
+        "identity": [
+         "perovskite photovoltaic module assembly",
+         "perovskite photovoltaic module",
+         "DE",
+         "square meter"
+        ]
+       }
+      ],
+      "reason": "The perovskite module assembly uses low-iron solar glass in its glass covers. Both suppliers model the named glass with a flat-glass production proxy. The native European stock includes import transport and uses its own supply mix. Preserve the archived glass mass without adding tempering, coating or a second distribution route.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -352423,6 +352450,44 @@
          }
         ],
         "reason": "The wafer-cleaning inventory books finished LDPE film as a material for unpacking and records its waste separately. The existing European supplier includes the polymer and film extrusion. Use it by kilogram and preserve the separately recorded waste and wafer inputs. It ends at the plant gate and omits the source market's final distribution.",
+        "target_witness": {
+         "exchange_counts": {
+          "production": 1,
+          "technosphere": 4
+         },
+         "identity": [
+          "Packaging film, LDPE, at plant",
+          "Packaging film, LDPE, at plant",
+          "RER",
+          "kilogram"
+         ],
+         "inventory_sha256": "bec56438e770849fddda5cf814419001da9d5c88d8da278ec3c39e3f50c95d0d",
+         "metadata_sha256": "70cec854ed491ee674e769dd97e94c5a8186deeb48b2ce9e01c1eed70ed75a01",
+         "reference_outputs": [
+          [
+           1.0,
+           true
+          ]
+         ]
+        }
+       },
+       {
+        "evidence": [
+         "https://zenodo.org/records/24278693 (CLIC archive record 350)",
+         "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
+        ],
+        "foregrounds": [
+         {
+          "code": "c58d877e3bb9652951a03e9ac7260941",
+          "identity": [
+           "perovskite photovoltaic module assembly",
+           "perovskite photovoltaic module",
+           "DE",
+           "square meter"
+          ]
+         }
+        ],
+        "reason": "The perovskite module assembly inventory uses finished LDPE film by mass. The native European supplier includes the resin and film extrusion. Preserve the recorded film and its separate foreground inputs. The plant gate omits the source market's finished-film distribution.",
         "target_witness": {
          "exchange_counts": {
           "production": 1,
@@ -998779,520 +998844,27 @@
       }
     },
     "bp-4e3df09f8766f52a": {
-      "dependency_witnesses": [
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "specified naphtha separation coproduct",
+      "fingerprint": "b0cf2f6bb12bca9db6775091b7e9ffe1d00232051d89ca43e0e28c1782c01960",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (CLIC European-energy logic chip, record 4108)",
+       "https://doi.org/10.17632/w3gyzc4x5s.1",
+       "Exact UVEK 2025 fraction 8 inventory and ecoinvent 3.12 cut-off source reference"
+      ],
+      "foregrounds": [
        {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
+        "code": "fcd3bc930e525cc29be6919cf714a366",
         "identity": [
-         "market for 2,4-dinitrotoluene",
-         "2,4-dinitrotoluene",
+         "integrated circuit production, logic type, European energy and epoxy resin supply, for SHIFT6m mainboard",
+         "integrated circuit, logic type, for SHIFT6m mainboard",
          "GLO",
          "kilogram"
-        ],
-        "inventory_sha256": "07432413a6f303c6bea57ec6ad0789d325dd77efc1a1c7f1f8964f01cb23a43d",
-        "metadata_sha256": "22f38c1319595bd38caa3d83b22549f2658a7224c313841b9abbebecdcc11869",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "market for acetone, liquid",
-         "acetone, liquid",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "537eff1508e2fd7a5c2a0d74e5dd794949be53a1ee50d1b03c9498dc23ab4e89",
-        "metadata_sha256": "b675eb5ca46a00a26697e8653c891dc332a8896b82d2d18e123e3bec5a69feae",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 17
-        },
-        "identity": [
-         "market for acetone, liquid",
-         "acetone, liquid",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "2cb2a895d808d815b79119ec51ea328cfbcf4a1b240d0b4c729202c717371786",
-        "metadata_sha256": "52333a25ff6a2b371ec85c821388866f1a6c184de8652de35485542e4d77c939",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "CA",
-         "kilogram"
-        ],
-        "inventory_sha256": "09d1dddfaac422a0c62729f1ddda911d280e7a809676080fe7c140b2b1acb9e8",
-        "metadata_sha256": "ec711f0070d7fdb0b5079af7905e91eb0756b2e5c6e2cbcf1b3d547614193826",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "CN",
-         "kilogram"
-        ],
-        "inventory_sha256": "ed93666d7cd4323ed1a392696c2adcb5620e2a80de80a56bc975bfb2fb37c6c0",
-        "metadata_sha256": "27d29ef9966da6d0be756359553d3f60288475222546c717efab04959c3b916d",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "IR",
-         "kilogram"
-        ],
-        "inventory_sha256": "323cdf52bb486fbd82aa906faf2f095c61ab0236b4aef6daf4f1013e8d099ca1",
-        "metadata_sha256": "c0ff1257bbf6ad6f7d46cb29c70cf71f07a381b0207e01513e2ea9f51d6fc4dd",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "OM",
-         "kilogram"
-        ],
-        "inventory_sha256": "9b041e94f06dcfef12e07531d3c1dd941001bbd7f8e324f28cf7e35ef90a6b2e",
-        "metadata_sha256": "73854e9526bbfdf0953003e89162bb5f2281f6ccaab979ce278d3c0e6a69883e",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "QA",
-         "kilogram"
-        ],
-        "inventory_sha256": "4f26f9c9d9b56730a8966a3d7d0598c02f5a718e9f1d084c9874e3d18434bad0",
-        "metadata_sha256": "e5cc6d778a43392eb317104a7b1e3a2dab9074c064d2a2bfe589ef3f463768c2",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 8
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "RER w/o RU",
-         "kilogram"
-        ],
-        "inventory_sha256": "2849c92f6bd619808a4d5fd6a4488d55997bddd6b92fc073fd80435f860ec9d1",
-        "metadata_sha256": "234b82e20dc407b406b1aeb1376386d8720b5e597de8c4483005dc4954488125",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 7
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "RU",
-         "kilogram"
-        ],
-        "inventory_sha256": "ed66a011bdb461c4a61e38fb034639817a7c9e8350c83231e2ded7d54cef0780",
-        "metadata_sha256": "ba7773c5eeed1180be3cd73da09e9a579e9b35402f8627f82b45a57dbd7e58b0",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 17
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "30228397ef020cd095fb88508273231bae89f71ce8fd660e2677fd4417edfccf",
-        "metadata_sha256": "6d5800cd3ea1c0eaf8b793543903cc005e4a564267598ec4fcc10b8cbe5bfd87",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "SA",
-         "kilogram"
-        ],
-        "inventory_sha256": "cf94ac7148d903f4503a007b8d335be52204ad013646efee02fb8cf695fecda1",
-        "metadata_sha256": "2609f66861d93856fdd7874df1965ac4796970c3398aaf5298d1b3150db640b5",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "TT",
-         "kilogram"
-        ],
-        "inventory_sha256": "9b903a4d0c429331dae3632adbc7f83bd622ed53374e2b825ea38cc537743dc8",
-        "metadata_sha256": "c6f15dfc94bbbed4f1043b5265b43c94668bcc64813879db116dc2991ab96e99",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "UN-SAMERICA",
-         "kilogram"
-        ],
-        "inventory_sha256": "f6528f79e90065d431c305e16d5348a28bf1ff11e87b867bdf1535de27624e83",
-        "metadata_sha256": "8e59955c5523b7c5cfc1d228aa49e797a3ca9988a22240c8dd4a4914d4ef285e",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "market for methanol",
-         "methanol",
-         "US",
-         "kilogram"
-        ],
-        "inventory_sha256": "d1ce95b7723faad388c7adc2bc5e0c159fee2da20166cf83e46ac58e87ce61e0",
-        "metadata_sha256": "8aa26961ebbd76f7fd86a58fce03a85b813614b8dc8328e81567c88a9ee02e8b",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 3,
-         "production": 1,
-         "technosphere": 11
-        },
-        "identity": [
-         "market for methanol, from biomass",
-         "methanol, from biomass",
-         "CH",
-         "kilogram"
-        ],
-        "inventory_sha256": "bcaf70191b23f19672b9a392c01348026a63f96763fb588f95498c3bf3703694",
-        "metadata_sha256": "d5ccc3b861f4988fed945d69f25d92131a60c35705806c85e1409962fe842b27",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 15
-        },
-        "identity": [
-         "market for methanol, from biomass",
-         "methanol, from biomass",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "cd919ddfaea6fb43f235ab41cb900e4eb69c8a570ae49b83d31c8335514b1bf4",
-        "metadata_sha256": "3e7b1917a17b8e6acc820d457d9dd7534116c945c67ba2c35899330bfc79d183",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for toluene diisocyanate",
-         "toluene diisocyanate",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "5f51ebb0aa5e54df1d1ab5a62b32a41600d36a964705a9b06254c98d41af3758",
-        "metadata_sha256": "5f68bf2427ebf9db44aeb6d8cf0b611668cea3779ebdf6505482dcbbcf4b5d2d",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for toluene diisocyanate",
-         "toluene diisocyanate",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "8340c069a79fe973486bb41e14068bbe0884fd696ac1c6872468dec22af9713b",
-        "metadata_sha256": "c0bea423d4525a9b5168fa5e3cc9330a4787b370edbdc5d3a9c4d96283268b45",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
-        },
-        "identity": [
-         "market for toluene, liquid",
-         "toluene, liquid",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "815110a9c64388775492d6c3edbc9f97825c1acf4b5c206b2daf9a09aa76aaf5",
-        "metadata_sha256": "436a7c193f64928f1b24572ec1b45e5bf9a80e904d5967b925c09c3b65a750ae",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 12
-        },
-        "identity": [
-         "market for toluene, liquid",
-         "toluene, liquid",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "25b801b67368bded13944f5165d7817e43a7aeb7e5069c11c26026ad9f592629",
-        "metadata_sha256": "05e1f06c528687db58b6d0d3ea17ce4e2fe82030a0c1fa3b718f72ba180c9ecd",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 137,
-         "production": 1,
-         "technosphere": 8
-        },
-        "identity": [
-         "Acetone, liquid, at plant",
-         "Acetone, liquid, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff",
-        "metadata_sha256": "74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 19,
-         "production": 1,
-         "technosphere": 12
-        },
-        "identity": [
-         "Methanol, at plant",
-         "Methanol, at plant",
-         "GLO",
-         "kilogram"
-        ],
-        "inventory_sha256": "abe81b43ad12e655ea216f697faed83dcf81dc35d61ab610917619041a0b5e1b",
-        "metadata_sha256": "4e7d05a1cdd1615d0a08a1bd1dea950c6389f24de03069c53b88c49f800f5f87",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 137,
-         "production": 1,
-         "technosphere": 8
-        },
-        "identity": [
-         "Toluene, liquid, at plant",
-         "Toluene, liquid, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "b81109e15a31a091b10309ab45298e5d1fb665e936fb3b63567285a8196c56cb",
-        "metadata_sha256": "1859252085aa000cf15231631b97f763a183cb8e06687e559f6c35caf11ec45d",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
+        ]
        }
       ],
-      "disposition": "reject",
-      "family": "generic organic chemical basket replaced by a solvent-only mixture",
-      "fingerprint": "ad543658fb93f50c9b8eb2aa4b3d340e652a1cc973483d150f3ab7eb344b524f",
-      "reason": "The source represents a broad cross-section of organic chemicals. The native target is a mixture of organic solvents and does not cover the wider set of chemical functions.",
+      "reason": "The European-energy SHIFT6m mainboard chip records a generic organic chemical as the substitute for its originally specified naphtha fraction 8. The native European process supplies that named fraction from molecular-sieve separation and allocates within the production process by mass. Restore the named plant-gate intermediate by kilogram. The native refinery supply, utilities and coproduct allocation follow its own inventory.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -999316,17 +998888,18 @@
        },
        "target": {
         "exchange_counts": {
+         "biosphere": 12,
          "production": 1,
-         "technosphere": 15
+         "technosphere": 6
         },
         "identity": [
-         "Solvents, organic, unspecified, at plant",
-         "Solvents, organic, unspecified, at plant",
-         "GLO",
+         "xx Fraction 8, from naphtha, at plant",
+         "xx Fraction 8, from naphtha, at plant",
+         "RER",
          "kilogram"
         ],
-        "inventory_sha256": "b9d4915117fa25bae5fe2c8e6c0a422b0045c27343afe2afd70ec2a0fb13360a",
-        "metadata_sha256": "e0fdf4d528732a0d0b3061c2c42d726ed5e1e33d4837bfa624fd0bdab5a5a38b",
+        "inventory_sha256": "4abdc0a46a4763930dae843ad5bcad65087c6d535cd266d220a74164d0cf6b86",
+        "metadata_sha256": "61acde4f87bb03d5dc3977d3363c365fbb72b32886f645d53b7c6602af13f690",
         "reference_outputs": [
          [
           1.0,
@@ -1539481,6 +1539054,7 @@
       }
     },
     "bp-78e4020f050f2da6": {
+      "confidence": "medium",
       "dependency_witnesses": [
        {
         "exchange_counts": {
@@ -1539505,10 +1539079,25 @@
         "role": "source"
        }
       ],
-      "disposition": "pending",
-      "family": "chemical production versus delivery",
+      "disposition": "keep",
+      "family": "photovoltaic module materials",
       "fingerprint": "bb0027e77c97c18ac12cdfe22f760f0e7b1a0e37724d197bde5f1c7d14a07480",
-      "reason": "The source market includes delivery from its producers. The UVEK chemical inventory has standard road and rail exchanges. It still needs evidence that the UVEK freight covers the source’s finished-product delivery leg.",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (CLIC archive record 350)",
+       "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
+      ],
+      "foregrounds": [
+       {
+        "code": "c58d877e3bb9652951a03e9ac7260941",
+        "identity": [
+         "perovskite photovoltaic module assembly",
+         "perovskite photovoltaic module",
+         "DE",
+         "square meter"
+        ]
+       }
+      ],
+      "reason": "The perovskite module assembly uses ethylene-vinyl acetate copolymer for encapsulation. Both suppliers represent solid EVA per kilogram. Use the native European resin and preserve the foreground's material and processing quantities. Native energy, raw-material sourcing and final delivery differ. No encapsulant grade or completed lamination service is inferred.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -2616084,6 +2615673,10 @@
       "disposition": "keep",
       "family": "original chemical proxy for reviewed oil and gas foregrounds",
       "fingerprint": "e9d68e82296ae349ddfaa4cf55e3d30e9b7f9f0a9464e0aeb8515345891843bc",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (CLIC archive record 347)",
+       "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
+      ],
       "foregrounds": [
        {
         "code": "0d4cc54eb5701486d108650bf2e55e01",
@@ -2616687,6 +2616280,15 @@
          "GLO",
          "meter"
         ]
+       },
+       {
+        "code": "9bf81eddc40aa84768af419b1dece320",
+        "identity": [
+         "perovskite cell contact formation",
+         "metallized perovskite cell",
+         "DE",
+         "unit"
+        ]
        }
       ],
       "native_alternative": {
@@ -2616729,7 +2616331,7 @@
         ]
        }
       },
-      "reason": "The original study names this plant-gate average-chemical proxy for the reviewed wells and country-level oil and gas production inventories. Restore that supplier and retain the original kilogram quantities and separate freight. The later basic-precursor market samples a different set of chemicals. The deep-borehole foreground records this generic organic auxiliary separately from the inorganic blend and the identified lubricating oil.",
+      "reason": "The original study names this plant-gate average-chemical proxy for the reviewed wells and country-level oil and gas production inventories. Restore that supplier and retain the original kilogram quantities and separate freight. The later basic-precursor market samples a different set of chemicals. The deep-borehole foreground records this generic organic auxiliary separately from the inorganic blend and the identified lubricating oil. The perovskite contact formation inventory records an unspecified organic chemical, separate from the identified adhesive and other constituents. Keep the generic mass-based organic feed proxy with the native basket of commodity organics. The basket and its distribution differ.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -2892263,6 +2891865,7 @@
       }
     },
     "bp-e3089caf388e94b1": {
+      "confidence": "medium",
       "dependency_witnesses": [
        {
         "exchange_counts": {
@@ -2892749,10 +2892352,25 @@
         "role": "target"
        }
       ],
-      "disposition": "reject",
-      "family": "polysulfide sealant market loses product delivery",
+      "disposition": "keep",
+      "family": "photovoltaic module materials",
       "fingerprint": "c302ab342615e8f80e72e7f48a385275678ce2cc6b3a3ee92b9aa7b7b45b5b58",
-      "reason": "The source includes road, rail and sea freight for the finished sealant. The UVEK counterpart supplies sealant at the factory and has no matching customer delivery.",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (CLIC archive record 350)",
+       "Exact supplier inventories and reference flows in ecoinvent 3.12 cut-off and UVEK 2025"
+      ],
+      "foregrounds": [
+       {
+        "code": "c58d877e3bb9652951a03e9ac7260941",
+        "identity": [
+         "perovskite photovoltaic module assembly",
+         "perovskite photovoltaic module",
+         "DE",
+         "square meter"
+        ]
+       }
+      ],
+      "reason": "The perovskite module assembly uses a polysulfide sealing compound as its existing glazing-joint proxy. The native European sealing compound is intended for glazing and the archived amount is a positive kilogram of the compound. Preserve the same material proxy for the joint sealing tape and the separate polyurethane-related demand. The plant boundary omits finished delivery.",
       "witnesses": {
        "source": {
         "exchange_counts": {

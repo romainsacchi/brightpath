@@ -5582,6 +5582,27 @@ remain qualified.
 `Published CLIC archive, records 339–346 <https://zenodo.org/records/24278693>`_,
 `Roffeis et al., Figure 4 and Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1>`_.
 
+The perovskite contact formation inventory (347) uses the native
+generic organic auxiliary and the filled epoxy adhesive for metals.
+Module assembly (350) uses native finished LDPE film, EVA resin,
+glazing polysulfide sealant and the European low-iron solar glass
+stock. The polysulfide remains the material proxy for the original
+joint tape. The solar glass stock includes imports and uses flat-glass
+production as its proxy. The native polymer and chemical suppliers
+end at the plant gate. The review keeps the archived material masses
+and leaves the polyurethane joint tape and the separate electronics
+scrap and copper-intermediate links open.
+`Published CLIC archive, records 347 and 350 <https://zenodo.org/records/24278693>`_.
+
+The European-energy SHIFT6m logic chip (4108) restores the naphtha
+fraction named in its source annotation. UVEK's native fraction 8
+comes from molecular-sieve separation and carries its own European
+refinery and utility inventories. The conversion keeps the archived
+mass and restores the named intermediate. The chip and its transport
+inventory (4164) pass with their dependencies.
+`Published CLIC archive, records 4108 and 4164 <https://zenodo.org/records/24278693>`_,
+`SHIFT6m inventory source <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
 The three EPR decommissioning inventories already model road freight
 for discarded concrete and name the predecessor of the native concrete
 landfill inventory. The scoped link uses that landfill directly and
