@@ -387,7 +387,7 @@ def test_native_alternative_scopes_cannot_overlap():
 @pytest.mark.parametrize("oil_rule", ["bp-2149df101fadeeb2", "bp-ef0d29b6fa71b9c8"])
 def test_residential_pem_hydrogen_keeps_fuel_losses_and_oil_treatment_separate(oil_rule):
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
-    owner = decisions[oil_rule]["foregrounds"][0]
+    (owner,) = (item for item in decisions[oil_rule]["foregrounds"] if ", residential," in item["identity"][0])
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
     oil = {**rule(oil_rule)["source"], "type": "technosphere", "amount": -0.02}
@@ -3167,7 +3167,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c050583a8ee4b3d7", 2, "Ammonia, liquid, at regional storehouse", 41),
         ("bp-11eb77f35655db2a", -2, "Disposal, Li-ions batteries, mixed technology", 139),
         ("bp-1240bf1e5820731a", 2, "Copper, at regional storage", 21),
-        ("bp-82cb48b8f46820d5", 2, "Synthetic rubber, at plant", 38),
+        ("bp-82cb48b8f46820d5", 2, "Synthetic rubber, at plant", 40),
         ("bp-90d9ae3ee389f465", 2, "Cast iron, delivered to a European factory", 4),
         ("bp-2be1399569d5de28", 2, "Flat glass, uncoated, at plant", 9),
         ("bp-32d329d5cd56c9d8", 2, "Chemical plant, organics", 3),
@@ -3206,7 +3206,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c6f0c708990e4109", 2, "Barite, at plant", 1),
         ("bp-9c3675cc3a3f003c", 2, "Portland cement, strength class Z 42.5, at plant", 1),
         ("bp-a0ab98820bad5589", -2, "Low active radioactive waste", 64),
-        ("bp-385650baf6c0e83b", 2, "Diesel, at regional storage", 2),
+        ("bp-385650baf6c0e83b", 2, "Diesel, at regional storage", 3),
         ("bp-b4be927c8639b088", 2, "Polyvinylchloride, at regional storage", 14),
         ("bp-685b410786bd034a", 2, "Polyvinylchloride, at regional storage", 13),
         ("bp-2e95468160171f94", 2, "Polypropylene, granulate, at plant", 46),
@@ -3426,6 +3426,18 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-1d02d57e06e24b45", 2, "Nylon 6, at plant", 22),
         ("bp-a933dbe7465e00cb", 2, "Nylon 6, at plant", 9),
         ("bp-82ca8cadae025cdb", 2, "Epoxy resin, liquid, at plant", 20),
+        ("bp-ce5ecd1ea12e4d9a", 2, "Sodium carbonate from ammonium chloride production, at plant", 1),
+        ("bp-3f469d7044efc437", 2, "Alkyd paint, white, 60% in H2O, at plant", 1),
+        ("bp-3f812af11b538e63", 2, "Lithium hexafluorophosphate, at plant", 2),
+        ("bp-ae4b2ffe636d8406", 2, "Lithium hexafluorophosphate, at plant", 2),
+        ("bp-6e0d9f6bffa6184f", -2, "Disposal, rubber, unspecified, 0% water, to municipal incineration", 1),
+        ("bp-0aad4bc42cf9b4c7", 2, "N-methyl-2-pyrrolidone, at plant", 1),
+        ("bp-3d42ad5090eb09e4", 2, "Lithium titanate spinel, UVEK 2025 supply", 1),
+        ("bp-6738809955ecd4d5", 2, "Graphite, battery grade, at plant", 1),
+        ("bp-c63a1747fd444679", 2, "Carboxymethyl cellulose, powder, at plant", 4),
+        ("bp-2149df101fadeeb2", -2, "Disposal, used mineral oil, 10% water, to hazardous waste incineration", 2),
+        ("bp-ad43c87e102ce339", 2, "Compressed air, average installation, >30kW, 7 bar gauge, at supply network", 1),
+        ("bp-ab9453aea35efe0a", 2, "Metal working machine, unspecified, at plant", 1),
         ("bp-ca080a54d1c79f8d", 2, "Polyethylene terephthalate, granulate, amorphous, at plant", 20),
         ("bp-b1f751c6264edb23", 2, "Water, ultrapure, at plant", 28),
         ("bp-a5b388c79ed5bcac", 2, "Water, ultrapure, at plant", 5),
@@ -4499,6 +4511,7 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, ex
         ("bp-a008009b852d2901", "3.12", 0),
         ("bp-4458360e03e22566", "3.12", 0),
         ("bp-8185695a8558088a", "3.10", 1),
+        ("bp-46961b2d2543df96", "3.12", 0),
     ],
 )
 def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, version, alternative_index):

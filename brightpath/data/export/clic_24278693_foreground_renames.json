@@ -31,23 +31,18 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "BAT4EVER 0.Li rows 35 and 135 use sodium bicarbonate supplier identities for the stated masses of 98.8% sodium carbonate in Kelly et al. Table 5. The intended supply is documented as soda ash. These exchanges need a documented substitution on the commercial reagent mass basis.",
+      "basis": "BAT4EVER 0.Li row 35 and the CLIC lithium hydroxide inventory use 0.025 kg of the sodium bicarbonate proxy per kilogram of product. Kelly et al. Table 5 gives 2.05 kg of 98.8% sodium carbonate on the same output basis. The workbook leaves the reason for the difference unspecified. Confirm the intended dose before replacing the exchange.",
       "links": [
         {
           "consumer_id": 3871,
           "consumer_publication": 6072,
           "exchange_index": 3
-        },
-        {
-          "consumer_id": 3875,
-          "consumer_publication": 6076,
-          "exchange_index": 3
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, rows 35 and 135)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 35)",
         "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
-        "https://zenodo.org/records/24278693 (CLIC records 3871 and 3875)"
+        "https://zenodo.org/records/24278693 (CLIC record 3871)"
       ]
     },
     {

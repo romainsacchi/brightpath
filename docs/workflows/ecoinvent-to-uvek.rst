@@ -430,7 +430,21 @@ The full CLIC audit checks the latest published version of all 4,731
 inventories. Migrated inventories use the exact UVEK 2025 supplier catalog
 with the canonical ecoinvent 3.10 biosphere. The audit records both target
 profiles. All 317 inventories declared against UVEK 2025 validate in their
-declared profiles. The archive-wide rerun from the installed wheel found that
+declared profiles. The latest full installed-wheel run verifies 3,694
+inventories on their own and 2,708 with their identified dependencies.
+Four additional workbook dependencies also pass. Subsequent targeted
+installed-wheel runs verified the lorry cabin, two battery electrolyte
+inventories, LFP cathode paste, battery-free bicycle maintenance, LTO
+electrode material and LTO anode paste. This brings coverage to 3,702
+individually and 2,715 with their dependencies. Of the 2,016 published
+inventories still open, 987 pass their own checks and depend on an
+inventory that is still open. Activated
+carbon and enzymes account for 72 and 26 inventories whose only observed
+blocker is the respective supplier. A targeted replay also verified the
+soda ash link for the BAT4EVER lithium carbonate inventory. Other checks
+in that chain remain open.
+
+An earlier archive-wide rerun from the installed wheel found that
 3,274 inventories pass their own link checks and 2,396 pass together with every
 identified foreground dependency. The exact archive and workbook evidence
 matched the previous full audit. The rerun reproduced the expected set of
@@ -465,7 +479,7 @@ electrolyzer stack with their dependencies. The laboratory equipment
 review verified the stainless-steel milling balls and the silicone-oil
 container. The onboard diesel review verified the ocean-liming inventory
 with its five dependencies. The mixed-waste review verified three conventional
-regional airport inventories. The latest full archive run from the installed
+regional airport inventories. The next full archive run from the installed
 wheel confirmed all eight gains since the preceding full run. It verified
 3,294 individual inventories and 2,423 of 4,731 with all their identified
 dependencies. All 317 native UVEK inventories, all four workbook dependencies
@@ -2218,12 +2232,24 @@ of materials also lists bulk magnesium by mass. For this cabin, the
 conversion restores the original native magnesium supplier and keeps the
 mass. The native model uses an unspecified production mix and includes
 freight for imported magnesium and charcoal. The ecoinvent link represents
-a specific carnallite electrolysis plant. The cabin's one remaining link
-is liquid electrostatic paint. The native architectural alkyd paint has
-a different binder, and dry coating powder uses a different material basis.
+a specific carnallite electrolysis plant. The exact UVEK cabin uses an
+aqueous white alkyd paint for the same kilogram of cabin from the Wolff
+study. Its paint mass matches the CLIC electrostatic-paint demand at the
+native inventory's reported precision. The direct link uses that existing
+material proxy and keeps the archived dose and separate manufacturing
+demands. The paint's binder, diluent and delivery boundary differ. The
+cabin passes with its dependencies.
 `Wolff et al., Appendix A, table A2 <https://doi.org/10.3390/su12135396>`_,
+`PSI vehicle inventory methodology, Annex A <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf>`_,
 `FOEN, e-conseg report, Appendix 5.1 <https://www.aramis.admin.ch/?DocumentID=73117>`_,
 `CLIC lorry cabin <https://clic.psi.ch/datasets/cabin-for-lorry/versions/1.0.1/>`_.
+
+The lorry starter battery (2978) uses the same diesel purchase as its
+exact UVEK counterpart. The European regional supply includes distribution
+and blending under UVEK assumptions. The conversion retains the recorded
+fuel mass. The archived recycled HDPE purchase still needs a secondary-
+resin supplier. The native battery uses primary HDPE in that position.
+`Published CLIC archive, record 2978 <https://zenodo.org/records/24278693>`_.
 
 The electric and hybrid lorry auxiliary components use the same native
 coolant and lubricating oil suppliers as the original UVEK inventories.
@@ -3314,6 +3340,46 @@ hardware remain unverified.
 `Published CLIC archive <https://zenodo.org/records/24278693>`_,
 `CLIC LTO battery-capacity inventory <https://clic.psi.ch/datasets/market-for-battery-capacity-li-ion-lto/>`_.
 
+The LFP and LTO electrolyte inventories (1241 and 1308) use the same
+Chinese plant-gate lithium hexafluorophosphate as their exact native UVEK
+counterparts. The native recipes use the same salt and solvent fractions.
+The older ecoinvent route splits the salt purchase into two regional
+branches. Both use the native salt and preserve their combined mass.
+The native supplier uses its own production model and ends before finished
+salt distribution. The conversion keeps the separately recorded solvent.
+`Published CLIC archive, records 1241 and 1308 <https://zenodo.org/records/24278693>`_,
+`Schmidt et al., stationary battery inventories <https://doi.org/10.1021/acs.est.8b05313>`_.
+
+The LFP cathode paste (1240) uses the same N-methyl-2-pyrrolidone and
+polyvinylfluoride as the corresponding native paste recipe. Both matches
+preserve the recorded mass and the original binding-polymer proxy.
+The European solvent and US polymer inventories end at their plant gates.
+Their production models use native upstream inputs. The paste and its
+identified dependencies pass validation.
+`CLIC LFP cathode paste <https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/>`_.
+
+The LTO electrode material foreground (1309) buys one kilogram of finished
+lithium titanate spinel. The native supplier and the foreground share
+the same identity, which would make a direct replacement link back to
+the foreground in Brightway export. One distinctly named helper carries
+the exact UVEK inventory. It preserves the five native inputs, fossil
+carbon dioxide emission and exchange uncertainty. The native inventory
+uses the carbonate production route, global electricity and European
+freight assumptions. The foreground passes with the helper, and the
+Brightway export keeps the supplier distinct.
+`Published CLIC archive, record 1309 <https://zenodo.org/records/24278693>`_.
+
+The revised LTO anode paste (1306) buys battery-grade graphite as a raw
+ingredient, with carbon black and the binders recorded separately. Use the
+Chinese plant-gate graphite supply. Its legacy coke and electricity model
+uses a different starting inventory and omits finished-product delivery.
+The polyvinylfluoride and carboxymethyl cellulose purchases use the native
+suppliers in the exact paste counterpart. The CMC link also covers the LFP
+paste and graphite-anode inventories' recorded dry binder mass. The LTO
+paste passes with all its identified dependencies.
+`CLIC LTO anode paste <https://clic.psi.ch/datasets/anode-paste-lto/versions/1.0.2/>`_,
+`JRC battery-grade graphite inventory <https://eplca.jrc.ec.europa.eu/EUFRP/showProcess.xhtml?stock=SASLAB&uuid=6af6a4f9-80ed-409a-84de-3c60484175b3>`_.
+
 The sodium-ion hardware inventory sends its casings and busbars for
 treatment after separation from cells and controls. Its helper uses
 native collection and shredding for the full hardware mass. It sends the
@@ -4105,14 +4171,19 @@ high scenario's own links pass, and its upstream ore and lithium
 hydroxide inventories still have open issues.
 
 The spodumene concentration workbook represents a combined soda ash
-and dispersant input with sodium bicarbonate. The original table
-gives only the combined mass. The two Chinese ore-based lithium
-chemical inventories also use a bicarbonate link for the original
-98.8% soda ash input. Their caustic soda rows retain the original mass
-of 96% commercial reagent while linking a supplier expressed in
-kilograms of active NaOH in 50% solution. The audit records these
-foreground issues and retains the published quantities pending
-documented corrections.
+and dispersant input with sodium bicarbonate. The study gives one mass
+for both ingredients, so the purchase remains open. Its lithium carbonate
+inventory (3875) records the study's commercial mass of 98.8% soda ash.
+The scoped link replaces the bicarbonate proxy with dry UVEK sodium
+carbonate at the same product mass. The native plant uses the Hou
+process and allocates production with ammonium chloride. Its reference
+leaves the exact assay unspecified and ends at the factory gate.
+The lithium hydroxide inventory (3871) records 0.025 kg per kilogram of
+product where the study gives 2.05 kg. This purchase still needs its
+intended dose confirmed. Both inventories' caustic soda rows retain the
+mass of 96% commercial reagent while linking a supplier expressed in
+kilograms of active NaOH in 50% solution. That basis remains open.
+`Commercial Hou-process soda ash specification <https://ppinds.com.au/product/sodium-carbonate/>`_.
 
 The reported spodumene concentration balance also needs review. The
 published 4.5 kg of ore at 0.8–0.9% lithium oxide contains at most
@@ -5053,6 +5124,14 @@ installation at 10 bar. The scrap process uses a large average installation
 at 8 bar. The compressor mix, electricity and leakage assumptions differ.
 `CLIC carbon-fibre exhaust treatment <https://clic.psi.ch/datasets/carbon-fiber-production-exhaust-gas-treatment-2/versions/1.0.0/>`_,
 `Lai et al., metal supply inventories <https://doi.org/10.1016/j.resconrec.2025.108709>`_.
+
+The transmission compressor assembly (2042) uses the compressed air,
+metalworking machinery, replacement rubber and used-oil incineration
+from its exact UVEK counterpart. The air is delivered at 7 bar gauge.
+The conversion keeps each recorded quantity and expresses the used oil
+as a positive treatment demand. The steel waste remains open. Its archived
+supplier includes disposal, while the native supplier ends at a recycling
+handoff. `Tsiklios et al., hydrogen transport inventories <https://doi.org/10.1016/j.apenergy.2022.120097>`_.
 
 The distribution and transmission pipeline inventories send a specified
 fraction of the removed high-density polyethylene to treatment. The scoped
@@ -7815,6 +7894,15 @@ The 350-bar truck cylinder and three legacy bicycle inventories now
 use the same native flexible foam. The cylinder retains its separately
 specified liner, reinforced composite and fittings. The flexible foam
 plant supplies the recorded mass with its own formulation.
+
+The battery-free electric-bicycle maintenance inventory (3147) uses
+the synthetic-rubber purchase and municipal rubber incineration from its
+exact UVEK counterpart. The technical EPDM stock carries the archived
+generic rubber allowance. The Swiss treatment uses its own combustion
+and residue assumptions. The conversion preserves the two masses and
+changes the waste sign into a positive treatment demand. The maintenance
+inventory passes with its identified dependencies.
+`Published CLIC archive, record 3147 <https://zenodo.org/records/24278693>`_.
 
 The CLIC road fuel-cell auxiliary inventory uses the European UVEK HDPE,
 polypropylene and cast iron plants listed in the related PEM fuel-cell study.

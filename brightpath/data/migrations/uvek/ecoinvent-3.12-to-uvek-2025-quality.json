@@ -125189,269 +125189,69 @@
       }
     },
     "bp-0aad4bc42cf9b4c7": {
-      "dependency_witnesses": [
-       {
-        "exchange_counts": {
-         "biosphere": 12,
-         "production": 1,
-         "technosphere": 8
-        },
-        "identity": [
-         "N-methyl-2-pyrrolidone production",
-         "N-methyl-2-pyrrolidone",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "d1c09bae0826ded693c1833d50e4baea1b5ca5a13b88cce2804f6b01383351f5",
-        "metadata_sha256": "8ec4a979b02dd1f8688c6850a4cfa5e50ea48b236048cd1954872a8211eceafc",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 12,
-         "production": 1,
-         "technosphere": 15
-        },
-        "identity": [
-         "N-methyl-2-pyrrolidone production",
-         "N-methyl-2-pyrrolidone",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "af306f353b2c3be72f1fed77be2d16f0777907b64ca727f274a3176471507ff0",
-        "metadata_sha256": "ae7fd3aa8dc2462a697ee477ea4af0bcb5088b0a07ed64438a5fbae67c2d7a8e",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for transport, freight, sea, container ship, heavy fuel oil",
-         "transport, freight, sea, container ship, heavy fuel oil",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
-        "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
-        "identity": [
-         "market group for transport, freight, inland waterways, barge, diesel",
-         "transport, freight, inland waterways, barge, diesel",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
-        "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "market group for transport, freight, lorry, diesel, unspecified",
-         "transport, freight, lorry, diesel, unspecified",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
-        "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "market group for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb",
-        "metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 10,
-         "production": 1,
-         "technosphere": 6
-        },
-        "identity": [
-         "Butyrolactone",
-         "Butyrolactone",
-         "GLO",
-         "kilogram"
-        ],
-        "inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951",
-        "metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 12,
-         "production": 1,
-         "technosphere": 7
-        },
-        "identity": [
-         "Dimethylamine, at plant",
-         "Dimethylamine, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e",
-        "metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "Transport, freight, lorry, fleet average",
-         "Transport, freight, lorry, fleet average",
-         "RER",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
-        "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 56,
-         "production": 1,
-         "technosphere": 10
-        },
-        "identity": [
-         "Transport, freight, rail",
-         "Transport, freight, rail",
-         "RER",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
-        "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       }
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "LFP cathode paste solvent",
+      "fingerprint": "cf6026fe6d876a1e5fd0b4cd18fd71d5216cb4849228061b62d1516e54af57c0",
+      "foreground_scope_evidence": [
+        "https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier"
       ],
-      "disposition": "reject",
-      "family": "chemical supply and customer delivery",
-      "fingerprint": "4ad9ec4983bcd688ea9e29f472ef1c23abddbc235aafb9c3c81a7edfc99c44e2",
-      "reason": "The ecoinvent market includes an explicit leg delivering the supplied product to customers. The native road and rail freight quantities follow the documented standard distances for the mass of manufacturing inputs. They cover input deliveries to the plant, leaving product distribution outside the target.",
+      "foregrounds": [
+        {
+          "code": "48974e80d11a0c7ed131e1c50b4dcb3b",
+          "identity": [
+            "cathode paste, LFP",
+            "Cathode paste, LFP",
+            "JP",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The exact UVEK LFP cathode-paste inventory uses this solvent at the same mass per kilogram as the archived paste. Preserve the purchased mass, binding polymer and other ingredients. The European solvent inventory uses its own production and inbound freight. It ends at the plant gate and omits the source market's distribution of finished solvent.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 6
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for N-methyl-2-pyrrolidone",
+            "N-methyl-2-pyrrolidone",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "4db9d9142972653cbd1a4f00c9eda318fd820057ee6bc3b6a32e44f2eede39fe",
+          "metadata_sha256": "3eb5249d795008f0a52a5bf1493c98106a300884c35a4d64fa536c1e769f04d2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "identity": [
-         "market for N-methyl-2-pyrrolidone",
-         "N-methyl-2-pyrrolidone",
-         "GLO",
-         "kilogram"
-        ],
-        "inventory_sha256": "4db9d9142972653cbd1a4f00c9eda318fd820057ee6bc3b6a32e44f2eede39fe",
-        "metadata_sha256": "3eb5249d795008f0a52a5bf1493c98106a300884c35a4d64fa536c1e769f04d2",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       },
-       "target": {
-        "exchange_counts": {
-         "biosphere": 12,
-         "production": 1,
-         "technosphere": 7
-        },
-        "identity": [
-         "N-methyl-2-pyrrolidone, at plant",
-         "N-methyl-2-pyrrolidone, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7",
-        "metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "target": {
+          "exchange_counts": {
+            "biosphere": 12,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "N-methyl-2-pyrrolidone, at plant",
+            "N-methyl-2-pyrrolidone, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7",
+          "metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-0aaf462b149fd2fc": {
@@ -429493,9 +429293,20 @@
       "fingerprint": "95513334ddcf58f1b2c0c77d0b196943e6e822ad10ed65bf063668f4e6aeed34",
       "foreground_scope_evidence": [
        "https://zenodo.org/records/24278693 (records 2075–2081)",
-       "https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf (section 4.1 and residential end-use inventory tables)"
+       "https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf (section 4.1 and residential end-use inventory tables)",
+       "https://zenodo.org/records/24278693",
+       "https://doi.org/10.1016/j.apenergy.2022.120097"
       ],
       "foregrounds": [
+       {
+        "code": "45c3d146a3f2fbc9f14aa8e2362483ea",
+        "identity": [
+         "compressor assembly for transmission hydrogen pipeline",
+         "compressor, for hydrogen transmission",
+         "RER",
+         "unit"
+        ]
+       },
        {
         "code": "clic-fc2edfa4e80350f6a4dc44c2ede3d0e7",
         "identity": [
@@ -429506,7 +429317,7 @@
         ]
        }
       ],
-      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix.",
+      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix. The native transmission-compressor assembly sends the same discarded lubricant mass to this treatment gate and keeps its fresh lubricant purchase separate.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -714560,6 +714371,10 @@
       "disposition": "keep",
       "family": "diesel supply for reviewed generating sets",
       "fingerprint": "89f04e0c2699903ff6b34440739607bf7e8ed368623819d510183012e672c4f5",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693",
+       "https://doi.org/10.3390/su12135396"
+      ],
       "foregrounds": [
        {
         "code": "014f9a5d926ec591cdc7ae4c270c9734",
@@ -714578,9 +714393,18 @@
          "GLO",
          "megajoule"
         ]
+       },
+       {
+        "code": "fe3949d69f484dfa00e71625eba48d58",
+        "identity": [
+         "lead acid battery, for lorry",
+         "lead acid battery, for lorry",
+         "RER",
+         "kilogram"
+        ]
        }
       ],
-      "reason": "The study specifies diesel at European regional storage by kilogram; both reviewed generator variants retain this fuel demand. The native distribution includes a biodiesel blend and its own refinery and transport mixes. Retain the foreground fuel mass and combustion emissions on their original basis, including the extraction variant's separately accounted pollutants.",
+      "reason": "The study specifies diesel at European regional storage by kilogram; both reviewed generator variants retain this fuel demand. The native distribution includes a biodiesel blend and its own refinery and transport mixes. Retain the foreground fuel mass and combustion emissions on their original basis, including the extraction variant's separately accounted pollutants. The native lorry starter-battery inventory buys the same mass of diesel at European regional storage. The approval preserves that fuel purchase and its separate heat and electricity.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -781632,99 +781456,180 @@
       }
     },
     "bp-3d42ad5090eb09e4": {
+      "confidence": "medium",
       "dependency_witnesses": [
-       {
-        "exchange_counts": {
-         "biosphere": 2,
-         "production": 1,
-         "technosphere": 14
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "LTO electrode material (Li4Ti5O12)",
+            "LTO electrode material (Li4Ti5O12)",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "039420fbcfb72d730f10180ae53f38b15f1d8f079b162a17beb1035c12f5726f",
+          "metadata_sha256": "a9f3c830a79b3ec003212990ca725dbcb29a6e54006d80b6d43dfec353a04da6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "identity": [
-         "lithium titanate spinel production",
-         "lithium titanate spinel",
-         "UN-EASIA",
-         "kilogram"
-        ],
-        "inventory_sha256": "e8bfca2409fe8c567d3beaca87fa030404fd200ea120d06c0e8d93ee93d57561",
-        "metadata_sha256": "36c231877f6bb4f8305252b95a9842526bcdd60aa1e3d5b79aec674d3fba15aa",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 3,
-         "production": 1,
-         "technosphere": 10
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, production GLO, at grid",
+            "Electricity, medium voltage, production GLO, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "0fbd0d843903430d5910fb9bf85eb26a54238f7b1bcc56187a92967c392ee9d9",
+          "metadata_sha256": "cee34cdb1ca4f97810ba44d2851caa27d1a060029d81198910ac0c42cc97358b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "identity": [
-         "Facilities, chemical production",
-         "Facilities, chemical production",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "0c88c65628e54e861a1076c2fa9f1b5f3c6a4b92ec754f88bb4eb41430192b4d",
-        "metadata_sha256": "72ddd72458d821d9f476158be7bed8adf5a754847216ec031e96d65beeb5040b",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       },
-       {
-        "exchange_counts": {
-         "biosphere": 3,
-         "production": 1,
-         "technosphere": 16
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 19
+          },
+          "identity": [
+            "Lithium carbonate, at plant",
+            "Lithium carbonate, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "f6fa5c2051c57b7e042a932373943372a444a70cd8c4775ae36f77a6de35d906",
+          "metadata_sha256": "2c1ce824b8280032c7c31b964f7cc9a46acc17fc364a8f47b57296e99fa7f2f9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "identity": [
-         "Refractory, high aluminium oxide, packed, at plant",
-         "Refractory, high aluminium oxide, packed, at plant",
-         "DE",
-         "kilogram"
-        ],
-        "inventory_sha256": "943ee92e99f10c375cb38a5c6689ccd3858b1678728897001dd5b1016839f88a",
-        "metadata_sha256": "c67c26d8430950376b99aace571312c609531ed0965085fa0fa1668d41e03854",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "target"
-       }
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Titanium dioxide, production mix, at plant",
+            "Titanium dioxide, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041",
+          "metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 36
+          },
+          "identity": [
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587",
+          "metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
       ],
-      "disposition": "reject",
-      "family": "specialized firing vessel replaced by refractory brick stock",
-      "fingerprint": "cbb85f43a03473c53227a9eea1c470a3b1a08e1ba2c540b8d7c42509288dc8d7",
-      "reason": "The lithium titanate synthesis portion substitutes packed refractory brick for the specified alumina saggar. A kilogram of packed brick does not establish the firing vessel, forming or useful lifetime assumed for the original equipment. Matching the major chemistry inputs and final transport distances does not resolve that dependency.",
+      "disposition": "keep",
+      "family": "finished lithium titanate spinel from exact native inventory",
+      "fingerprint": "37dc6d0e968df695360000bd45033cf670f141666511bbd89541466ac87213af",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC LTO electrode material, record 1309)",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 LTO electrode material (Li4Ti5O12), global, per kilogram"
+      ],
+      "foregrounds": [
+        {
+          "code": "da9a6d58d64c58f386e96283bc9f2f2c",
+          "identity": [
+            "LTO electrode material (Li4Ti5O12)",
+            "LTO electrode material (Li4Ti5O12)",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The CLIC LTO electrode material is a one-to-one purchase of finished lithium titanate spinel. Its foreground identity is also the native UVEK activity identity. Referencing that identity directly would create a self-link. This distinct supplier reproduces the exact UVEK 2025 production inventory, including its freight, fossil carbon dioxide and exchange uncertainty. It uses the native carbonate route and its global supply assumptions for the recorded mass.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "market for lithium titanate spinel",
-         "lithium titanate spinel",
-         "UN-EASIA",
-         "kilogram"
-        ],
-        "inventory_sha256": "f39defcd2690cf61a02be97d968b1bba2088f271af8de0beeb211c1478a7b844",
-        "metadata_sha256": "70fa82864e39b3887c4f6b558858922456bc1540734627b497c7f5d42a5bee12",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for lithium titanate spinel",
+            "lithium titanate spinel",
+            "UN-EASIA",
+            "kilogram"
+          ],
+          "inventory_sha256": "f39defcd2690cf61a02be97d968b1bba2088f271af8de0beeb211c1478a7b844",
+          "metadata_sha256": "70fa82864e39b3887c4f6b558858922456bc1540734627b497c7f5d42a5bee12",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-3d463b60622b18d1": {
@@ -807637,75 +807542,70 @@
       }
     },
     "bp-3f469d7044efc437": {
-      "dependency_witnesses": [
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 30
-        },
-        "identity": [
-         "paint production, for electrostatic painting for aluminium",
-         "electrostatic paint",
-         "GLO",
-         "kilogram"
-        ],
-        "inventory_sha256": "d83402d4cf1954c87d2024194296e18f657b52ccafaa7b2bd1f4aa84396877f6",
-        "metadata_sha256": "631b8361d3385a7f63941008b0ee6cc42f7efebdd290fecc254ed0e7ebe13573",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       }
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "lorry cabin liquid paint",
+      "fingerprint": "2e57a2bb57ea8a2f4b448971a3e2a3f5187f750a67edc24a89ab7799a943c1de",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC lorry cabin, record 2984)",
+        "https://doi.org/10.3390/su12135396 (Wolff et al., Appendix A, Table A2)",
+        "https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf (Annex A, vehicle paint correspondence)",
+        "Exact UVEK 2025 cabin inventory and its native paint input"
       ],
-      "disposition": "reject",
-      "family": "paint formulation or solvent function changed",
-      "fingerprint": "a57d7ce6a8f643bd92c16078c796dc2cc5518cb96a1be0461fbab2fa6c9f19db",
-      "reason": "The source provides paint formulated for electrostatic application to aluminium. The target supplies a white long-oil architectural alkyd formulation.",
+      "foregrounds": [
+        {
+          "code": "clic-96a99b15e0a1547796195324ff8d8319",
+          "identity": [
+            "cabin, for lorry",
+            "cabin, for lorry",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The native UVEK 2025 lorry cabin from the same Wolff et al. study uses aqueous white alkyd paint at the same mass per kilogram of cabin to the precision of its published inventory. Apply the established vehicle foreground material proxy as a kilogram of supplied liquid paint. The proxy uses a different binder and diluent and ends at the paint plant. The conversion retains the archived amount and separate cabin manufacturing inputs. The approval covers this cabin material allowance.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 5
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electrostatic paint",
+            "electrostatic paint",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c432c513b38e494f45eb5da31d7477120d1824c9d6c415af85b1c44fc0667215",
+          "metadata_sha256": "3bb34a65e0b04a01784423235cb74fc2f7ea566a614ab7889b17d7b0d698d853",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "identity": [
-         "market for electrostatic paint",
-         "electrostatic paint",
-         "GLO",
-         "kilogram"
-        ],
-        "inventory_sha256": "c432c513b38e494f45eb5da31d7477120d1824c9d6c415af85b1c44fc0667215",
-        "metadata_sha256": "3bb34a65e0b04a01784423235cb74fc2f7ea566a614ab7889b17d7b0d698d853",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       },
-       "target": {
-        "exchange_counts": {
-         "biosphere": 1,
-         "production": 1,
-         "technosphere": 13
-        },
-        "identity": [
-         "Alkyd paint, white, 60% in H2O, at plant",
-         "Alkyd paint, white, 60% in H2O, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "48240a7bac9ae181580c4b344bfc0d2df301b9db2911f356c921ed3f60c911b7",
-        "metadata_sha256": "4d3e5e471701e94f762bfd419c5838e231e5d6f283ca864eb76151aab180475f",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Alkyd paint, white, 60% in H2O, at plant",
+            "Alkyd paint, white, 60% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "48240a7bac9ae181580c4b344bfc0d2df301b9db2911f356c921ed3f60c911b7",
+          "metadata_sha256": "4d3e5e471701e94f762bfd419c5838e231e5d6f283ca864eb76151aab180475f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-3f46a82848edc70e": {
@@ -810308,139 +810208,78 @@
       }
     },
     "bp-3f812af11b538e63": {
-      "dependency_witnesses": [
-       {
-        "exchange_counts": {
-         "biosphere": 13,
-         "production": 1,
-         "technosphere": 9
-        },
-        "identity": [
-         "lithium hexafluorophosphate production",
-         "lithium hexafluorophosphate",
-         "CN",
-         "kilogram"
-        ],
-        "inventory_sha256": "58847c4944c416b3df8cc59fd0707e887507113d095cfdc3a9005f53e4e60deb",
-        "metadata_sha256": "2d53ae67189f9432b2729bb404814797171a2b3fff279524a82e15eebc010c1c",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for transport, freight, inland waterways, barge, diesel",
-         "transport, freight, inland waterways, barge, diesel",
-         "RoW",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38",
-        "metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "market for transport, freight, lorry, unspecified",
-         "transport, freight, lorry, diesel, unspecified",
-         "RoW",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
-        "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 3
-        },
-        "identity": [
-         "market for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "CN",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a",
-        "metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       }
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "lithium hexafluorophosphate for native electrolyte recipes",
+      "fingerprint": "75fd85ebf02b7d85dba55ae8dceb1ee2b280d9c1688d395e4f1464ecfd530932",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC records 1241 and 1308)",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 Electrolyte, LFP and Electrolyte, LTO inventories and Chinese salt supplier"
       ],
-      "disposition": "reject",
-      "family": "battery material or electronics market delivery",
-      "fingerprint": "ca4be76a90c67ef8b264cac7180deaa8cb6b0e8e9eaa5e695ff6a12a0abd7f38",
-      "reason": "The source buys the finished material, component or service from its producers and models its delivery separately. The UVEK candidate has a different plant or treatment boundary and does not preserve the original delivery legs.",
+      "foregrounds": [
+        {
+          "code": "adf97c94055b1f8de456814065bf76ff",
+          "identity": [
+            "electrolyte, LFP",
+            "Electrolyte, LFP",
+            "JP",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "73d7d9354bec6fb19e1a6304ccfb3866",
+          "identity": [
+            "electrolyte, LTO",
+            "Electrolyte, LTO",
+            "JP",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The exact UVEK 2025 LFP and LTO electrolyte inventories use the Chinese plant-gate salt on the same salt-to-electrolyte mass basis as the archived recipes. Preserve the total mass across the two ecoinvent release-migration branches and keep the separate solvent. The native supplier uses its own production inventory and stops before finished-salt distribution. These approvals cover the two reviewed electrolyte formulations.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for lithium hexafluorophosphate",
+            "lithium hexafluorophosphate",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "f26b92f9900ed2bce6e5d3b4aa956e127d39825cce2313ffd228fffc7cdbdaa4",
+          "metadata_sha256": "80450361dceaa210ab0cc87ec72a5b1794015679e62125a76e3c0d0f70cbc2dc",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "identity": [
-         "market for lithium hexafluorophosphate",
-         "lithium hexafluorophosphate",
-         "CN",
-         "kilogram"
-        ],
-        "inventory_sha256": "f26b92f9900ed2bce6e5d3b4aa956e127d39825cce2313ffd228fffc7cdbdaa4",
-        "metadata_sha256": "80450361dceaa210ab0cc87ec72a5b1794015679e62125a76e3c0d0f70cbc2dc",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       },
-       "target": {
-        "exchange_counts": {
-         "biosphere": 2,
-         "production": 1,
-         "technosphere": 11
-        },
-        "identity": [
-         "Lithium hexafluorophosphate, at plant",
-         "Lithium hexafluorophosphate, at plant",
-         "CN",
-         "kilogram"
-        ],
-        "inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140",
-        "metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Lithium hexafluorophosphate, at plant",
+            "Lithium hexafluorophosphate, at plant",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140",
+          "metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-3f845b0d7376840b": {
@@ -905421,6 +905260,56 @@
       "disposition": "keep",
       "family": "polyvinylfluoride with the original delivery legs",
       "fingerprint": "941eb485252119ada7b3aed2d41753793aeb7cd7a32586a7020325efbd37e781",
+      "native_alternative": {
+       "evidence": [
+        "https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 Cathode paste, LFP inventory and native polyvinylfluoride plant",
+        "https://clic.psi.ch/datasets/anode-paste-lto/versions/1.0.2/"
+       ],
+       "foregrounds": [
+        {
+         "code": "48974e80d11a0c7ed131e1c50b4dcb3b",
+         "identity": [
+          "cathode paste, LFP",
+          "Cathode paste, LFP",
+          "JP",
+          "kilogram"
+         ]
+        },
+        {
+         "code": "d79aabf94a8d7716c4f46a00f4a3b113",
+         "identity": [
+          "anode paste, LTO",
+          "Anode paste, LTO",
+          "JP",
+          "kilogram"
+         ]
+        }
+       ],
+       "reason": "The native LFP cathode paste uses the US polyvinylfluoride plant for the same binding polymer proxy at the same mass. Keep that archived model choice and separate paste ingredients. The plant ends before finished resin distribution. The direct link covers this paste only. The exact UVEK LTO anode paste uses the same polyvinylfluoride supply for its recorded binding-polymer mass.",
+       "target_witness": {
+        "exchange_counts": {
+         "biosphere": 1,
+         "production": 1,
+         "technosphere": 5
+        },
+        "identity": [
+         "Polyvinylfluoride, at plant",
+         "Polyvinylfluoride, at plant",
+         "US",
+         "kilogram"
+        ],
+        "inventory_sha256": "96b9e42dbac40c76ac4ee98c33c4a0352ad7499f7c44b143829d4aef0d49ee27",
+        "metadata_sha256": "63b8302d42fa4207021a9c98eeea6fe20d98b2612b29390e510ea7c555b82b77",
+        "reference_outputs": [
+         [
+          1.0,
+          true
+         ]
+        ]
+       }
+      },
       "reason": "Both source suppliers use the same cumulative polymerisation model and the same vinyl fluoride feed per kilogram as the native US plant. UVEK uses different heat and upstream electricity assumptions, and uses the US plant for the global fallback branch. The recipe retains all original road, rail and sea delivery to the customer.",
       "witnesses": {
        "source": {
@@ -1313155,10 +1313044,28 @@
       }
     },
     "bp-6738809955ecd4d5": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "df0f67dbc851c00a8ad5cc1d660905e6c6748b6ea50c73ee308ba8fdbfe6d4cc",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed foreground material or service",
+      "fingerprint": "ad7be39f2ef424a638fe671c5fdf14d1c054cf31fd5c579841f4a26ee8df0c93",
+      "foreground_scope_evidence": [
+       "https://clic.psi.ch/datasets/anode-paste-lto/versions/1.0.2/",
+       "https://doi.org/10.1021/acs.est.8b05313",
+       "https://eplca.jrc.ec.europa.eu/EUFRP/showProcess.xhtml?stock=SASLAB&uuid=6af6a4f9-80ed-409a-84de-3c60484175b3",
+       "Exact UVEK 2025 Chinese battery-grade graphite output and supporting inventory"
+      ],
+      "foregrounds": [
+       {
+        "code": "d79aabf94a8d7716c4f46a00f4a3b113",
+        "identity": [
+         "anode paste, LTO",
+         "Anode paste, LTO",
+         "JP",
+         "kilogram"
+        ]
+       }
+      ],
+      "reason": "The revised CLIC LTO anode paste buys battery-grade graphite material separately from carbon black and binders. The native Chinese supplier provides battery-grade graphite by mass without electrode manufacture. Its legacy model adds coke and electricity to a generic graphite inventory. Its feedstock blend and production assumptions differ from the synthetic market. Use it for this paste's grade-specific ingredient and preserve the archived mass. The supplier ends at the factory gate.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -1401680,6 +1401587,71 @@
          ]
         ]
        }
+      }
+    },
+    "bp-6e0d9f6bffa6184f": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "bicycle rubber incineration",
+      "fingerprint": "429ec85c0b0f61bc2187d4e0c5eb20ad8e71ab0d150b351a4770bee13d5ab8be",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (electric-bicycle maintenance, record 3147)",
+        "Exact UVEK 2025 Maintenance, electric bicycle, without battery inventory and Swiss rubber treatment"
+      ],
+      "foregrounds": [
+        {
+          "code": "57aecd0e68ee6f916b129d34ce9cc6a2",
+          "identity": [
+            "maintenance, electric bicycle, without battery",
+            "maintenance, electric bicycle, without battery",
+            "CH",
+            "unit"
+          ]
+        }
+      ],
+      "reason": "The corresponding UVEK electric-bicycle maintenance inventory sends the same discarded rubber mass to Swiss municipal incineration. Convert the negative waste input to a positive treatment demand. The native service uses a generic dry rubber inventory and its own combustion and residue assumptions. It starts at the treatment gate. The approval covers this bicycle maintenance foreground and preserves its separate rubber purchase and mixed-plastic disposal.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for waste rubber, unspecified",
+            "waste rubber, unspecified",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "42ebe23f8b45cc44ee2dbb5728e654e626b5ee2e7af17ce344829e3c4d55c9e6",
+          "metadata_sha256": "4edcd40dcfe124166164473525d1a686181cd558b44af5d31788581c1c1b712b",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 42,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, rubber, unspecified, 0% water, to municipal incineration",
+            "Disposal, rubber, unspecified, 0% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "0e1ea4aeaebcb659d9b7a88f219a7f4ae3379c586f8bd4f30dd3c92a5a211c3d",
+          "metadata_sha256": "af6a02be3b679e2384db992cda712f2cfda81d24e80060f59b5b27bb1db83516",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-6e0e7f8723425752": {
@@ -1667575,18 +1667547,13 @@
        "https://zenodo.org/records/24278693 (records 1390, 3709, 3783, 3785, 4283 and 4301)",
        "https://doi.org/10.1021/es903729a (Notter et al., supporting information Tables S2 and S3)",
        "https://doi.org/10.69766/WJTE1771 (IEA PVPS T12-33:2026, X-transformer-utility, cell L25)",
-       "https://clic.psi.ch/datasets/transformer-production-oil-immersed-25-mw/versions/1.0.1/"
+       "https://clic.psi.ch/datasets/transformer-production-oil-immersed-25-mw/versions/1.0.1/",
+       "https://zenodo.org/records/24278693 (electric-bicycle maintenance, record 3147)",
+       "Exact UVEK 2025 electric-bicycle maintenance inventory and native rubber purchase",
+       "https://zenodo.org/records/24278693",
+       "https://doi.org/10.1016/j.apenergy.2022.120097"
       ],
       "foregrounds": [
-       {
-        "code": "feba49d61dd078c09d2e7d4a18cf2458",
-        "identity": [
-         "I&C cabinet",
-         "I&C cabinet",
-         "CH",
-         "unit"
-        ]
-       },
        {
         "code": "03885bde40cbf9cbb279d1e652395bc5",
         "identity": [
@@ -1667597,66 +1667564,57 @@
         ]
        },
        {
-        "code": "b7c592afe66d5c50b929d2aceb00c579",
+        "code": "05912c4e93c0fa0e0544c6e1fde02be1",
         "identity": [
-         "MV switch-disconnector cubicle production",
-         "MV switch-disconnector cubicle",
+         "systems production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+         "systems, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
          "RER",
          "unit"
         ]
        },
        {
-        "code": "clic-96a99b15e0a1547796195324ff8d8319",
+        "code": "11a26c564f8df6281d5c15a82c3a128b",
         "identity": [
-         "cabin, for lorry",
-         "cabin, for lorry",
+         "transmission, for lorry",
+         "transmission, for lorry",
          "RER",
          "kilogram"
         ]
        },
        {
-        "code": "b52ebf60bf4ea3d355ba5eb2fd8c687b",
+        "code": "141843e593045833ab52a07839ab6815",
         "identity": [
-         "housing assembly for home storage system",
-         "housing for home storage system",
-         "RER",
-         "kilogram"
+         "battery pack component production, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry",
+         "battery pack components, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
         ]
        },
        {
-        "code": "79eb7484224171c2fc408c70485ea640",
+        "code": "171979fe702b5f8c8bdfdeb911aec010",
         "identity": [
-         "internal combustion engine, for lorry",
-         "internal combustion engine, for lorry",
-         "RER",
-         "kilogram"
+         "battery pack component production, excluding cells, Porsche Taycan 2020, NMC622 chemistry",
+         "battery pack components, excluding cells, Porsche Taycan 2020, NMC622 chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
         ]
        },
        {
-        "code": "f95d797f6a57885c18c55d90ee2eaa3f",
+        "code": "26aa29784a0d24815f1720f53c9e988f",
         "identity": [
-         "internal combustion engine, for lorry, adapted to locomotives",
-         "internal combustion engine, for lorry",
+         "systems production, for regional aircraft, conventional turboprop, 2050 technology",
+         "systems, for regional aircraft, conventional turboprop, 2050 technology",
          "RER",
-         "kilogram"
-        ]
-       },
-       {
-        "code": "80eb1085519c0e03fd98f5e3acc56b33",
-        "identity": [
-         "suspension, for lorry",
-         "suspension, for lorry",
-         "RER",
-         "kilogram"
-        ]
-       },
-       {
-        "code": "3ce773e907175e93f84f01e751ba96dd",
-        "identity": [
-         "switchgear HV",
-         "Switchgear HV",
-         "CH",
          "unit"
+        ]
+       },
+       {
+        "code": "2b95d319f1c85591ba7b8d32023293f0",
+        "identity": [
+         "battery pack component production, excluding cells, BYD Tang 2021, LFP chemistry",
+         "battery pack components, excluding cells, BYD Tang 2021, LFP chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
         ]
        },
        {
@@ -1667669,39 +1667627,48 @@
         ]
        },
        {
-        "code": "bcbcdbaf717de77819f675072d182bd3",
+        "code": "2d89c13ce610cf28600918264e7fd0b1",
         "identity": [
-         "switchgear MV",
-         "Switchgear MV",
+         "systems production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+         "systems, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+         "RER",
+         "unit"
+        ]
+       },
+       {
+        "code": "3ce773e907175e93f84f01e751ba96dd",
+        "identity": [
+         "switchgear HV",
+         "Switchgear HV",
          "CH",
          "unit"
         ]
        },
        {
-        "code": "7cec7fcdc8868f739d5594a32923b535",
+        "code": "45c3d146a3f2fbc9f14aa8e2362483ea",
         "identity": [
-         "switchgear MV",
-         "Switchgear MV",
+         "compressor assembly for transmission hydrogen pipeline",
+         "compressor, for hydrogen transmission",
          "RER",
          "unit"
         ]
        },
        {
-        "code": "b22815351063ec25242521ecc014b1c3",
+        "code": "46049789dcca5d3f98df54c2bf79b9b1",
         "identity": [
-         "tires and wheels, for lorry",
-         "tires and wheels, for lorry",
-         "RER",
-         "kilogram"
+         "battery pack component production, excluding cells, Mercedes EQS 2021, NMC811 chemistry",
+         "battery pack components, excluding cells, Mercedes EQS 2021, NMC811 chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
         ]
        },
        {
-        "code": "11a26c564f8df6281d5c15a82c3a128b",
+        "code": "57aecd0e68ee6f916b129d34ce9cc6a2",
         "identity": [
-         "transmission, for lorry",
-         "transmission, for lorry",
-         "RER",
-         "kilogram"
+         "maintenance, electric bicycle, without battery",
+         "maintenance, electric bicycle, without battery",
+         "CH",
+         "unit"
         ]
        },
        {
@@ -1667723,57 +1667690,66 @@
         ]
        },
        {
+        "code": "79eb7484224171c2fc408c70485ea640",
+        "identity": [
+         "internal combustion engine, for lorry",
+         "internal combustion engine, for lorry",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "7cec7fcdc8868f739d5594a32923b535",
+        "identity": [
+         "switchgear MV",
+         "Switchgear MV",
+         "RER",
+         "unit"
+        ]
+       },
+       {
+        "code": "7e3915b64d4671cc17e2215764e23378",
+        "identity": [
+         "pumps assembly, for VRFB system",
+         "pumps, for VRFB system",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "80eb1085519c0e03fd98f5e3acc56b33",
+        "identity": [
+         "suspension, for lorry",
+         "suspension, for lorry",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "91c001abef324560dbcef691fcd40243",
+        "identity": [
+         "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+         "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+         "RER",
+         "unit"
+        ]
+       },
+       {
+        "code": "994eb1d37b2b5b8b965ba86de6b7aa6a",
+        "identity": [
+         "battery pack component production, excluding cells, Toyota bZ4X 2023, NMC622 chemistry",
+         "battery pack components, excluding cells, Toyota bZ4X 2023, NMC622 chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
+        ]
+       },
+       {
         "code": "9e3566abc44267965edf5efd37149cba",
         "identity": [
          "systems production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
          "systems, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
          "RER",
          "unit"
-        ]
-       },
-       {
-        "code": "c557f5fd22f84c4a3702cc11fa606b51",
-        "identity": [
-         "systems production, for regional aircraft, conventional turboprop, 2040 technology",
-         "systems, for regional aircraft, conventional turboprop, 2040 technology",
-         "RER",
-         "unit"
-        ]
-       },
-       {
-        "code": "05912c4e93c0fa0e0544c6e1fde02be1",
-        "identity": [
-         "systems production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-         "systems, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-         "RER",
-         "unit"
-        ]
-       },
-       {
-        "code": "2d89c13ce610cf28600918264e7fd0b1",
-        "identity": [
-         "systems production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-         "systems, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-         "RER",
-         "unit"
-        ]
-       },
-       {
-        "code": "26aa29784a0d24815f1720f53c9e988f",
-        "identity": [
-         "systems production, for regional aircraft, conventional turboprop, 2050 technology",
-         "systems, for regional aircraft, conventional turboprop, 2050 technology",
-         "RER",
-         "unit"
-        ]
-       },
-       {
-        "code": "b860e78f18402a6ddec0a6b2854f7024",
-        "identity": [
-         "high voltage system production, for LiS battery",
-         "high voltage system",
-         "GLO",
-         "kilogram"
         ]
        },
        {
@@ -1667795,39 +1667771,57 @@
         ]
        },
        {
-        "code": "clic-f804339965224b18a5603f590b5adbfa",
+        "code": "b22815351063ec25242521ecc014b1c3",
         "identity": [
-         "charger current collector production, bus mounted, pantograph",
-         "charger current collector, bus mounted, pantograph",
-         "GLO",
+         "tires and wheels, for lorry",
+         "tires and wheels, for lorry",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "b52ebf60bf4ea3d355ba5eb2fd8c687b",
+        "identity": [
+         "housing assembly for home storage system",
+         "housing for home storage system",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "b7c592afe66d5c50b929d2aceb00c579",
+        "identity": [
+         "MV switch-disconnector cubicle production",
+         "MV switch-disconnector cubicle",
+         "RER",
          "unit"
         ]
        },
        {
-        "code": "ffce4c308af851b3800677812fe13db9",
+        "code": "b860e78f18402a6ddec0a6b2854f7024",
         "identity": [
-         "battery pack component production, excluding cells, BYD Dolphin 2021, LFP chemistry",
-         "battery pack components, excluding cells, BYD Dolphin 2021, LFP chemistry, per kWh specified capacity",
+         "high voltage system production, for LiS battery",
+         "high voltage system",
          "GLO",
-         "kilowatt hour"
+         "kilogram"
         ]
        },
        {
-        "code": "994eb1d37b2b5b8b965ba86de6b7aa6a",
+        "code": "bcbcdbaf717de77819f675072d182bd3",
         "identity": [
-         "battery pack component production, excluding cells, Toyota bZ4X 2023, NMC622 chemistry",
-         "battery pack components, excluding cells, Toyota bZ4X 2023, NMC622 chemistry, per kWh specified capacity",
-         "GLO",
-         "kilowatt hour"
+         "switchgear MV",
+         "Switchgear MV",
+         "CH",
+         "unit"
         ]
        },
        {
-        "code": "171979fe702b5f8c8bdfdeb911aec010",
+        "code": "c557f5fd22f84c4a3702cc11fa606b51",
         "identity": [
-         "battery pack component production, excluding cells, Porsche Taycan 2020, NMC622 chemistry",
-         "battery pack components, excluding cells, Porsche Taycan 2020, NMC622 chemistry, per kWh specified capacity",
-         "GLO",
-         "kilowatt hour"
+         "systems production, for regional aircraft, conventional turboprop, 2040 technology",
+         "systems, for regional aircraft, conventional turboprop, 2040 technology",
+         "RER",
+         "unit"
         ]
        },
        {
@@ -1667840,37 +1667834,19 @@
         ]
        },
        {
-        "code": "46049789dcca5d3f98df54c2bf79b9b1",
+        "code": "clic-3e0116e4cec54757a3e837897e0b7f8c",
         "identity": [
-         "battery pack component production, excluding cells, Mercedes EQS 2021, NMC811 chemistry",
-         "battery pack components, excluding cells, Mercedes EQS 2021, NMC811 chemistry, per kWh specified capacity",
+         "dry combustion equipment lifecycle, historical Notter engineering reference",
+         "dry combustion equipment lifecycle",
          "GLO",
-         "kilowatt hour"
+         "kilogram"
         ]
        },
        {
-        "code": "2b95d319f1c85591ba7b8d32023293f0",
+        "code": "clic-96a99b15e0a1547796195324ff8d8319",
         "identity": [
-         "battery pack component production, excluding cells, BYD Tang 2021, LFP chemistry",
-         "battery pack components, excluding cells, BYD Tang 2021, LFP chemistry, per kWh specified capacity",
-         "GLO",
-         "kilowatt hour"
-        ]
-       },
-       {
-        "code": "141843e593045833ab52a07839ab6815",
-        "identity": [
-         "battery pack component production, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry",
-         "battery pack components, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity",
-         "GLO",
-         "kilowatt hour"
-        ]
-       },
-       {
-        "code": "7e3915b64d4671cc17e2215764e23378",
-        "identity": [
-         "pumps assembly, for VRFB system",
-         "pumps, for VRFB system",
+         "cabin, for lorry",
+         "cabin, for lorry",
          "RER",
          "kilogram"
         ]
@@ -1667894,20 +1667870,11 @@
         ]
        },
        {
-        "code": "clic-3e0116e4cec54757a3e837897e0b7f8c",
+        "code": "clic-f804339965224b18a5603f590b5adbfa",
         "identity": [
-         "dry combustion equipment lifecycle, historical Notter engineering reference",
-         "dry combustion equipment lifecycle",
+         "charger current collector production, bus mounted, pantograph",
+         "charger current collector, bus mounted, pantograph",
          "GLO",
-         "kilogram"
-        ]
-       },
-       {
-        "code": "91c001abef324560dbcef691fcd40243",
-        "identity": [
-         "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-         "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-         "RER",
          "unit"
         ]
        },
@@ -1667919,9 +1667886,36 @@
          "RER",
          "unit"
         ]
+       },
+       {
+        "code": "f95d797f6a57885c18c55d90ee2eaa3f",
+        "identity": [
+         "internal combustion engine, for lorry, adapted to locomotives",
+         "internal combustion engine, for lorry",
+         "RER",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "feba49d61dd078c09d2e7d4a18cf2458",
+        "identity": [
+         "I&C cabinet",
+         "I&C cabinet",
+         "CH",
+         "unit"
+        ]
+       },
+       {
+        "code": "ffce4c308af851b3800677812fe13db9",
+        "identity": [
+         "battery pack component production, excluding cells, BYD Dolphin 2021, LFP chemistry",
+         "battery pack components, excluding cells, BYD Dolphin 2021, LFP chemistry, per kWh specified capacity",
+         "GLO",
+         "kilowatt hour"
+        ]
        }
       ],
-      "reason": "Both source producers and the native inventory supply vulcanised technical EPDM by kilogram. The battery cabinet uses a rubber seal and carries separate cabinet freight. The original European truck study uses the same EPDM for the transmission and suspension. The native factory-gate rubber represents those inputs. The source market includes finished rubber freight. Native material and delivery assumptions differ. Preserve the CLIC suspension quantity. The Pelamis cubicle explicitly uses EPDM and Table S1.7 supplies its mass. The native technical EPDM retains that input with updated production assumptions and factory-gate coverage. The reviewed GENESIS pneumatic and hydraulic lines use the original generic synthetic-rubber model by kilogram. Both source producers and the native plant describe technical EPDM rubber, with different production and delivery assumptions. The original worksheet does not specify another compound. Preserve the published rubber mass and separate line manufacture, energy and disposal. The additional CLIC scopes use this technical rubber for three battery high-voltage systems, seven vehicle pack bills of materials, a PEM electrolyzer stack gasket and the bus pantograph material proxy. The pack records that specify both general elastomer and EPDM use the same ecoinvent EPDM-based supplier for both and retain each purchase separately. The stack gasket retains the archived EPDM-based material proxy. UVEK supplies the solid rubber by kilogram at the European factory gate. The source market includes finished rubber delivery, which represented at most 10% of each screened EF 3.1 midpoint. Production results differ most in ionising radiation and water use. This approval covers these mass purchases and leaves compound-specific uses and rubber waste treatment subject to their own reviews. The historical gearbox and cooling assemblies and the dry combustion equipment retain their generic technical rubber purchases. The flow-battery pump transfers the generic rubber from its scaled pump model. The two fuel-cell plant inventories buy the same mass-based rubber proxy for piping and hoses. Their supplier and the UVEK producer both model technical EPDM. The industrial power-conversion system scales the rubber gasket in the original IEA PVPS transformer by 0.44, retaining the report's original UVEK rubber input. Use the same factory-gate mass basis for these reviewed purchases. Preserve the recorded masses and separate manufacture, disposal and other components. The native plant replaces finished-rubber market distribution and uses its own feedstocks and energy. The physical compound at each site and the hose, seal and gasket ratings remain unspecified.",
+      "reason": "Both source producers and the native inventory supply vulcanised technical EPDM by kilogram. The battery cabinet uses a rubber seal and carries separate cabinet freight. The original European truck study uses the same EPDM for the transmission and suspension. The native factory-gate rubber represents those inputs. The source market includes finished rubber freight. Native material and delivery assumptions differ. Preserve the CLIC suspension quantity. The Pelamis cubicle explicitly uses EPDM and Table S1.7 supplies its mass. The native technical EPDM retains that input with updated production assumptions and factory-gate coverage. The reviewed GENESIS pneumatic and hydraulic lines use the original generic synthetic-rubber model by kilogram. Both source producers and the native plant describe technical EPDM rubber, with different production and delivery assumptions. The original worksheet does not specify another compound. Preserve the published rubber mass and separate line manufacture, energy and disposal. The additional CLIC scopes use this technical rubber for three battery high-voltage systems, seven vehicle pack bills of materials, a PEM electrolyzer stack gasket and the bus pantograph material proxy. The pack records that specify both general elastomer and EPDM use the same ecoinvent EPDM-based supplier for both and retain each purchase separately. The stack gasket retains the archived EPDM-based material proxy. UVEK supplies the solid rubber by kilogram at the European factory gate. The source market includes finished rubber delivery, which represented at most 10% of each screened EF 3.1 midpoint. Production results differ most in ionising radiation and water use. This approval covers these mass purchases and leaves compound-specific uses and rubber waste treatment subject to their own reviews. The historical gearbox and cooling assemblies and the dry combustion equipment retain their generic technical rubber purchases. The flow-battery pump transfers the generic rubber from its scaled pump model. The two fuel-cell plant inventories buy the same mass-based rubber proxy for piping and hoses. Their supplier and the UVEK producer both model technical EPDM. The industrial power-conversion system scales the rubber gasket in the original IEA PVPS transformer by 0.44, retaining the report's original UVEK rubber input. Use the same factory-gate mass basis for these reviewed purchases. Preserve the recorded masses and separate manufacture, disposal and other components. The native plant replaces finished-rubber market distribution and uses its own feedstocks and energy. The physical compound at each site and the hose, seal and gasket ratings remain unspecified. The battery-free bicycle maintenance counterpart uses this same synthetic-rubber proxy by mass for replacement materials, with waste rubber treated separately. The approval retains the historical material modelling choice and the archived quantity. The exact pipeline-compressor assembly uses the same technical-rubber material allowance by kilogram and keeps separate metalworking operations.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -2201260,33 +2201254,27 @@
       }
     },
     "bp-ab9453aea35efe0a": {
-      "dependency_witnesses": [
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed foreground material or service",
+      "fingerprint": "bc96ddd5544f20662d9950285ed5fbcf3f399fc80e4b2434ac38ee03707cc88b",
+      "foreground_scope_evidence": [
+       "https://zenodo.org/records/24278693 (hydrogen transmission compressor, record 2042)",
+       "https://doi.org/10.1016/j.apenergy.2022.120097",
+       "Exact UVEK 2025 Compressor assembly for transmission hydrogen pipeline inventory"
+      ],
+      "foregrounds": [
        {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 33
-        },
+        "code": "45c3d146a3f2fbc9f14aa8e2362483ea",
         "identity": [
-         "metal working machine production, unspecified",
-         "metal working machine, unspecified",
+         "compressor assembly for transmission hydrogen pipeline",
+         "compressor, for hydrogen transmission",
          "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "5a35c61d6dd9c3a99908d44370e5d389d6ef0008c1ed15fb5e4ac0d2bb98a76b",
-        "metadata_sha256": "78c7eb12fbae5328b2c9732050a93f3ea2567813ba74901aea771d7281584684",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
+         "unit"
+        ]
        }
       ],
-      "disposition": "reject",
-      "family": "metalworking machinery market loses machine delivery",
-      "fingerprint": "eb21cb15f7fb002b8b8828b2b07afb53178ff3bb2cec4f225f8db091f29dbe5d",
-      "reason": "The source provides the delivered machine and includes explicit road and other outbound freight. The native at-plant process models manufacture with no delivery of the machine.",
+      "reason": "The exact native transmission-compressor assembly uses the same allocated kilogram demand for generic metalworking-machine capital. The native plant supplies machine stock and leaves finished-machine delivery outside its boundary. The conversion retains separate factory operation, heat, compressed air and building demands.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -2221930,6 +2221918,71 @@
        }
       }
     },
+    "bp-ad43c87e102ce339": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed foreground material or service",
+      "fingerprint": "ee4e203f1e5715aa6187814cff5bc5738e831dc13ba0a89009dbd6bcdbc9596f",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (hydrogen transmission compressor, record 2042)",
+        "https://doi.org/10.1016/j.apenergy.2022.120097",
+        "Exact UVEK 2025 Compressor assembly for transmission hydrogen pipeline inventory"
+      ],
+      "foregrounds": [
+        {
+          "code": "45c3d146a3f2fbc9f14aa8e2362483ea",
+          "identity": [
+            "compressor assembly for transmission hydrogen pipeline",
+            "compressor, for hydrogen transmission",
+            "RER",
+            "unit"
+          ]
+        }
+      ],
+      "reason": "The matching UVEK transmission-compressor assembly uses the same volume of air delivered at 7 bar gauge. This equals the archived 700 kPa gauge designation. The UVEK factory network includes compressor operation and distribution losses. Its electricity and installed capacity assumptions differ. Preserve the published manufacturing air demand.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for compressed air, 700 kPa gauge",
+            "compressed air, 700 kPa gauge",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "5db8a18b284edd8dab3f3616dce596e95f4c70b543dc8ada06ce31704acbf536",
+          "metadata_sha256": "04d82804bef1789bce771611b0a4faee981f2aef471c8c7ac2e82a6c341e4c3a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Compressed air, average installation, >30kW, 7 bar gauge, at supply network",
+            "Compressed air, average installation, >30kW, 7 bar gauge, at supply network",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "bcace721446e22903cf732938535d4621e7aca983b56add2f7f21d5dbf634bb0",
+          "metadata_sha256": "1bb2087d22fa0bdb7c60d37f406c9838bc7cba724efe58f0e4fb14094fb60327",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-ad4d993309d95843": {
       "disposition": "reject",
       "fingerprint": "bb362ce4f785cb01a8badc0e6ca027af8de31e760f4874f00cf84a428a481be9",
@@ -2236090,244 +2236143,78 @@
       }
     },
     "bp-ae4b2ffe636d8406": {
-      "dependency_witnesses": [
-       {
-        "exchange_counts": {
-         "biosphere": 13,
-         "production": 1,
-         "technosphere": 61
-        },
-        "identity": [
-         "lithium hexafluorophosphate production",
-         "lithium hexafluorophosphate",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "623627456836dc37989cd7e70ce5f1cffda907a26966f2faca303d70d0ffbe75",
-        "metadata_sha256": "412520b349c8563fdd6ef517c78cb1fbad143313475aaf068373aa6044c7deb2",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for transport, freight, sea, container ship, heavy fuel oil",
-         "transport, freight, sea, container ship, heavy fuel oil",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
-        "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
-        "identity": [
-         "market for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "IN",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce",
-        "metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 3
-        },
-        "identity": [
-         "market for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "RoW",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd",
-        "metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 1
-        },
-        "identity": [
-         "market for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "US",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb",
-        "metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
-        "identity": [
-         "market for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "ZA",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638",
-        "metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
-        "identity": [
-         "market group for transport, freight, inland waterways, barge, diesel",
-         "transport, freight, inland waterways, barge, diesel",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
-        "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "market group for transport, freight, lorry, diesel, unspecified",
-         "transport, freight, lorry, diesel, unspecified",
-         "GLO",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
-        "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       },
-       {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 2
-        },
-        "identity": [
-         "market group for transport, freight, train, fleet average",
-         "transport, freight, train, fleet average",
-         "RER",
-         "ton kilometer"
-        ],
-        "inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004",
-        "metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ],
-        "role": "source"
-       }
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "lithium hexafluorophosphate for native electrolyte recipes",
+      "fingerprint": "e6be78b2c42074f97105b15b73e0e56486e97ef41226be4f360f5a3c36c4b1b4",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC records 1241 and 1308)",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 Electrolyte, LFP and Electrolyte, LTO inventories and Chinese salt supplier"
       ],
-      "disposition": "reject",
-      "family": "battery material or electronics market delivery",
-      "fingerprint": "5b53493de8e860cad499c0c124caca20dcddf83143c4af226c303a1f302e3542",
-      "reason": "The source buys the finished material, component or service from its producers and models its delivery separately. The UVEK candidate has a different plant or treatment boundary and does not preserve the original delivery legs.",
+      "foregrounds": [
+        {
+          "code": "adf97c94055b1f8de456814065bf76ff",
+          "identity": [
+            "electrolyte, LFP",
+            "Electrolyte, LFP",
+            "JP",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "73d7d9354bec6fb19e1a6304ccfb3866",
+          "identity": [
+            "electrolyte, LTO",
+            "Electrolyte, LTO",
+            "JP",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The exact UVEK 2025 LFP and LTO electrolyte inventories use the Chinese plant-gate salt on the same salt-to-electrolyte mass basis as the archived recipes. Preserve the total mass across the two ecoinvent release-migration branches and keep the separate solvent. The native supplier uses its own production inventory and stops before finished-salt distribution. These approvals cover the two reviewed electrolyte formulations.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 9
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for lithium hexafluorophosphate",
+            "lithium hexafluorophosphate",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "4c534873496a920c2934921556ce404eff36f5acdab2b3a3b521c0631dfeda9a",
+          "metadata_sha256": "683fd74f99cdca7c8b936dcdd2f3af45f7ba522992e9ef557b548570b8025cc0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "identity": [
-         "market for lithium hexafluorophosphate",
-         "lithium hexafluorophosphate",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "4c534873496a920c2934921556ce404eff36f5acdab2b3a3b521c0631dfeda9a",
-        "metadata_sha256": "683fd74f99cdca7c8b936dcdd2f3af45f7ba522992e9ef557b548570b8025cc0",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       },
-       "target": {
-        "exchange_counts": {
-         "biosphere": 2,
-         "production": 1,
-         "technosphere": 11
-        },
-        "identity": [
-         "Lithium hexafluorophosphate, at plant",
-         "Lithium hexafluorophosphate, at plant",
-         "CN",
-         "kilogram"
-        ],
-        "inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140",
-        "metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Lithium hexafluorophosphate, at plant",
+            "Lithium hexafluorophosphate, at plant",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140",
+          "metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-ae516e4f23ddaff3": {
@@ -2539457,9 +2539344,21 @@
       "foreground_scope_evidence": [
        "https://zenodo.org/records/24278693 (record 1315)",
        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical row 63)",
-       "Exact UVEK 2025 powder, CAS 9000-11-7, and read-only source freight screening"
+       "Exact UVEK 2025 powder, CAS 9000-11-7, and read-only source freight screening",
+       "https://zenodo.org/records/24278693",
+       "https://doi.org/10.1021/acs.est.8b05313",
+       "https://doi.org/10.1016/j.resconrec.2021.105619"
       ],
       "foregrounds": [
+       {
+        "code": "5b5067f1038b0acd8ac4e85881a79dc4",
+        "identity": [
+         "anode paste, LFP",
+         "Anode paste, LFP",
+         "JP",
+         "kilogram"
+        ]
+       },
        {
         "code": "7ca100fc825e86140f0fc62a5fa56396",
         "identity": [
@@ -2539468,9 +2539367,27 @@
          "RER",
          "kilogram"
         ]
+       },
+       {
+        "code": "99683c8977fc22611f5ac54423856a6f",
+        "identity": [
+         "anode, graphite, for Li-ion battery",
+         "anode, graphite, for Li-ion battery",
+         "GLO",
+         "kilogram"
+        ]
+       },
+       {
+        "code": "d79aabf94a8d7716c4f46a00f4a3b113",
+        "identity": [
+         "anode paste, LTO",
+         "Anode paste, LTO",
+         "JP",
+         "kilogram"
+        ]
        }
       ],
-      "reason": "The sodium-ion binder uses dry carboxymethyl cellulose powder by kilogram. UVEK supplies the same powder, CAS 9000-11-7. The original binder workbook gives no specific grade, supplier or delivery route. Read-only screening found finished-market freight below five percent in all sixteen EF 3.1 categories. The native European plant uses legacy manufacturing data and ends at the factory gate. Preserve the dry powder amount and the separate styrene-butadiene and water inputs.",
+      "reason": "The sodium-ion binder uses dry carboxymethyl cellulose powder by kilogram. UVEK supplies the same powder, CAS 9000-11-7. The original binder workbook gives no specific grade, supplier or delivery route. Read-only screening found finished-market freight below five percent in all sixteen EF 3.1 categories. The native European plant uses legacy manufacturing data and ends at the factory gate. Preserve the dry powder amount and the separate styrene-butadiene and water inputs. The corresponding UVEK LTO paste, LFP paste and graphite-anode inventories all use this dry powder for their recorded binder masses. Preserve each separately recorded carbon, latex and other binder purchase.",
       "witnesses": {
        "source": {
         "exchange_counts": {
@@ -2638879,52 +2638796,71 @@
       }
     },
     "bp-ce5ecd1ea12e4d9a": {
-      "disposition": "reject",
-      "family": "distinct chemical products",
-      "fingerprint": "17524b0ce833bbd03086a29d9382b2eab4ac21547a12e198b28eb7a63d27d4e0",
-      "reason": "The source reference is sodium bicarbonate. The UVEK inventory supplies Ammonium bicarbonate, at plant. Their documented chemical identities differ, so matching the mass unit does not preserve the supplied substance.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "soda ash for lithium carbonate refining",
+      "fingerprint": "a838ec5bae16a32382af8a9705609c38fa3a37a885c7fd1678d8dce5fe7c2c76",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC lithium carbonate, record 3875)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 135)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://ppinds.com.au/product/sodium-carbonate/ (commercial Hou-process soda ash grade)",
+        "Exact UVEK 2025 modified Solvay sodium carbonate plant-gate inventory"
+      ],
+      "foregrounds": [
+        {
+          "code": "6814767a6cbb5bce9fd8fdf5b6dc8b43",
+          "identity": [
+            "lithium carbonate production from spodumene",
+            "lithium carbonate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The BAT4EVER lithium carbonate plant buys the 98.8% soda ash specified by Kelly et al. Table 5. Its archived bicarbonate proxy preserves the reported commercial reagent mass. Use native solid sodium carbonate by dry product mass. The native Hou process allocates production with ammonium chloride and ends at the factory gate. The native inventory leaves the exact assay unspecified. Only the lithium carbonate row matches the published soda ash dose.",
       "witnesses": {
-       "source": {
-        "exchange_counts": {
-         "production": 1,
-         "technosphere": 11
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "market for sodium bicarbonate",
+            "sodium bicarbonate",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "88feb958d106781b9361803b13b97261b8ad4971dd375bd7be5caba16633230c",
+          "metadata_sha256": "a919f96157c076667e3a623e2e11e44b510f88c9ed30d475ca0f456f1bd178b6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "identity": [
-         "market for sodium bicarbonate",
-         "sodium bicarbonate",
-         "RoW",
-         "kilogram"
-        ],
-        "inventory_sha256": "88feb958d106781b9361803b13b97261b8ad4971dd375bd7be5caba16633230c",
-        "metadata_sha256": "a919f96157c076667e3a623e2e11e44b510f88c9ed30d475ca0f456f1bd178b6",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       },
-       "target": {
-        "exchange_counts": {
-         "biosphere": 3,
-         "production": 1,
-         "technosphere": 4
-        },
-        "identity": [
-         "Ammonium bicarbonate, at plant",
-         "Ammonium bicarbonate, at plant",
-         "RER",
-         "kilogram"
-        ],
-        "inventory_sha256": "23d261fb6c122fa0010fb001849c87e9bfa62989f27ef489e2f087a60dd13434",
-        "metadata_sha256": "9ab15e37ede13974bb87f34fa09776835602c68436b5077f57f664658d653ddd",
-        "reference_outputs": [
-         [
-          1.0,
-          true
-         ]
-        ]
-       }
+        "target": {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Sodium carbonate from ammonium chloride production, at plant",
+            "Sodium carbonate from ammonium chloride production, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d",
+          "metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-ce6277790d69d1bf": {

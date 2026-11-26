@@ -1156,6 +1156,43 @@ def reviewed_clic_endpoints():
                 "Exact UVEK 2025 fraction 8 inventory and ecoinvent 3.12 cut-off source reference",
             ],
         },
+        "bp-ce5ecd1ea12e4d9a": {
+            "target": _native("Sodium carbonate from ammonium chloride production, at plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The BAT4EVER lithium carbonate plant buys the 98.8% soda ash specified by Kelly et al. "
+                "Table 5. Its archived bicarbonate proxy preserves the reported commercial reagent mass. "
+                "Use native solid sodium carbonate by dry product mass. The native Hou process allocates "
+                "production with ammonium chloride and ends at the factory gate. The native inventory leaves "
+                "the exact assay unspecified. Only the lithium carbonate row matches the published soda ash dose."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC lithium carbonate, record 3875)",
+                "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 135)",
+                "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+                "https://ppinds.com.au/product/sodium-carbonate/ (commercial Hou-process soda ash grade)",
+                "Exact UVEK 2025 modified Solvay sodium carbonate plant-gate inventory",
+            ],
+        },
+        "bp-3f469d7044efc437": {
+            "target": _native("Alkyd paint, white, 60% in H2O, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The native UVEK 2025 lorry cabin from the same Wolff et al. study uses aqueous white "
+                "alkyd paint at the same mass per kilogram of cabin to the precision of its published "
+                "inventory. Apply the established vehicle foreground material proxy as a kilogram of "
+                "supplied liquid paint. The proxy uses a different binder and diluent and ends at the paint "
+                "plant. The conversion retains the archived amount and separate cabin manufacturing inputs. "
+                "The approval covers this cabin material allowance."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC lorry cabin, record 2984)",
+                "https://doi.org/10.3390/su12135396 (Wolff et al., Appendix A, Table A2)",
+                "https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/"
+                "f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf (Annex A, vehicle paint correspondence)",
+                "Exact UVEK 2025 cabin inventory and its native paint input",
+            ],
+        },
         "bp-1000a6cd16a9b940": {
             "target": _native("Adhesive for metals, at plant", "DE", "kilogram"),
             "factor": 1,
@@ -11710,6 +11747,158 @@ def reviewed_clic_endpoints():
     }
     for rule_id in ("bp-ab1d27770658d83e", "bp-00d0820dc5481d5d"):
         reviews[rule_id] = electronics_disposal
+    reviews["bp-6e0d9f6bffa6184f"] = {
+        "target": _native("Disposal, rubber, unspecified, 0% water, to municipal incineration", "CH", "kilogram"),
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The corresponding UVEK electric-bicycle maintenance inventory sends the same discarded rubber "
+            "mass to Swiss municipal incineration. Convert the negative waste input to a positive treatment "
+            "demand. The native service uses a generic dry rubber inventory and its own combustion and "
+            "residue assumptions. It starts at the treatment gate. The approval covers this bicycle maintenance "
+            "foreground and preserves its separate rubber purchase and mixed-plastic disposal."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (electric-bicycle maintenance, record 3147)",
+            "Exact UVEK 2025 Maintenance, electric bicycle, without battery inventory and Swiss rubber treatment",
+        ],
+    }
+    reviews["bp-0aad4bc42cf9b4c7"] = {
+        "target": _native("N-methyl-2-pyrrolidone, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The exact UVEK LFP cathode-paste inventory uses this solvent at the same mass per kilogram "
+            "as the archived paste. Preserve the purchased mass, binding polymer and other ingredients. "
+            "The European solvent inventory uses its own production and inbound freight. It ends at the "
+            "plant gate and omits the source market's distribution of finished solvent."
+        ),
+        "evidence": [
+            "https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/",
+            "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+            "Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier",
+        ],
+    }
+    reviews["bp-6738809955ecd4d5"] = {
+        "target": _native("Graphite, battery grade, at plant", "CN", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The revised CLIC LTO anode paste buys battery-grade graphite material separately from carbon "
+            "black and binders. The native Chinese supplier provides battery-grade graphite by mass without "
+            "electrode manufacture. Its legacy model adds coke and electricity to a generic graphite "
+            "inventory. Its feedstock blend and production assumptions differ from the synthetic market. "
+            "Use it for this paste's grade-specific ingredient and preserve the archived mass. The supplier "
+            "ends at the factory gate."
+        ),
+        "evidence": [
+            "https://clic.psi.ch/datasets/anode-paste-lto/versions/1.0.2/",
+            "https://doi.org/10.1021/acs.est.8b05313",
+            "https://eplca.jrc.ec.europa.eu/EUFRP/showProcess.xhtml?stock=SASLAB&uuid=6af6a4f9-80ed-409a-84de-3c60484175b3",
+            "Exact UVEK 2025 Chinese battery-grade graphite output and supporting inventory",
+        ],
+    }
+    compressor_evidence = [
+        "https://zenodo.org/records/24278693 (hydrogen transmission compressor, record 2042)",
+        "https://doi.org/10.1016/j.apenergy.2022.120097",
+        "Exact UVEK 2025 Compressor assembly for transmission hydrogen pipeline inventory",
+    ]
+    reviews["bp-ad43c87e102ce339"] = {
+        "target": _native(
+            "Compressed air, average installation, >30kW, 7 bar gauge, at supply network", "RER", "cubic meter"
+        ),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The matching UVEK transmission-compressor assembly uses the same volume of air delivered "
+            "at 7 bar gauge. This equals the archived 700 kPa gauge designation. The UVEK factory network "
+            "includes compressor operation and distribution losses. Its electricity and installed capacity "
+            "assumptions differ. Preserve the published manufacturing air demand."
+        ),
+        "evidence": compressor_evidence,
+    }
+    reviews["bp-ab9453aea35efe0a"] = {
+        "target": _native("Metal working machine, unspecified, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The exact native transmission-compressor assembly uses the same allocated kilogram demand "
+            "for generic metalworking-machine capital. The native plant supplies machine stock and leaves "
+            "finished-machine delivery outside its boundary. The conversion retains separate factory "
+            "operation, heat, compressed air and building demands."
+        ),
+        "evidence": compressor_evidence,
+    }
+    lto_recipe = "clic-uvek-2025-lithium-titanate-supply"
+    lto_reason = (
+        "The CLIC LTO electrode material is a one-to-one purchase of finished lithium titanate spinel. "
+        "Its foreground identity is also the native UVEK activity identity. Referencing that identity "
+        "directly would create a self-link. This distinct supplier reproduces the exact UVEK 2025 "
+        "production inventory, including its freight, fossil carbon dioxide and exchange uncertainty. "
+        "It uses the native carbonate route and its global supply assumptions for the recorded mass."
+    )
+    lto_evidence = [
+        "https://zenodo.org/records/24278693 (CLIC LTO electrode material, record 1309)",
+        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+        "Exact UVEK 2025 LTO electrode material (Li4Ti5O12), global, per kilogram",
+    ]
+    lto_inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount, "loc": loc}
+        for name, location, unit, amount, loc in (
+            ("Electricity, medium voltage, production GLO, at grid", "GLO", "kilowatt hour", 2.88, 1.0577902941478545),
+            ("Lithium carbonate, at plant", "GLO", "kilogram", 0.338, -1.0847093834991182),
+            ("Titanium dioxide, production mix, at plant", "RER", "kilogram", 0.87, -0.13926206733350766),
+            (
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                "RER",
+                "ton kilometer",
+                0.121,
+                -2.111964733385396,
+            ),
+            ("Transport, freight, rail", "RER", "ton kilometer", 0.377, -0.9755100915341263),
+        )
+    ] + [
+        {
+            "name": "Carbon dioxide, fossil",
+            "type": "biosphere",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "unit": "kilogram",
+            "amount": 0.192,
+            "loc": -1.6502599069543555,
+        }
+    ]
+    for exchange in lto_inputs:
+        exchange.update({"uncertainty type": 2, "scale": 0.1068625196687621})
+    reviews["bp-3d42ad5090eb09e4"] = {
+        "target": {"recipe_ref": lto_recipe},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": lto_reason,
+        "evidence": lto_evidence,
+        "recipe": {
+            "name": "Lithium titanate spinel, UVEK 2025 supply",
+            "reference product": "lithium titanate spinel",
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": lto_inputs,
+            "rationale": lto_reason,
+            "evidence": lto_evidence,
+        },
+    }
+    for rule_id in ("bp-3f812af11b538e63", "bp-ae4b2ffe636d8406"):
+        reviews[rule_id] = {
+            "target": _native("Lithium hexafluorophosphate, at plant", "CN", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The exact UVEK 2025 LFP and LTO electrolyte inventories use the Chinese plant-gate salt "
+                "on the same salt-to-electrolyte mass basis as the archived recipes. Preserve the total "
+                "mass across the two ecoinvent release-migration branches and keep the separate solvent. "
+                "The native supplier uses its own production inventory and stops before finished-salt "
+                "distribution. These approvals cover the two reviewed electrolyte formulations."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC records 1241 and 1308)",
+                "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
+                "Exact UVEK 2025 Electrolyte, LFP and Electrolyte, LTO inventories and Chinese salt supplier",
+            ],
+        }
     return reviews
 
 
