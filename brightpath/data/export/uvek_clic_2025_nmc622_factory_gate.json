@@ -1,0 +1,145 @@
+{
+  "inputs": [
+    {
+      "amount": 100,
+      "categories": [
+        "air"
+      ],
+      "loc": 4.605170185988092,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1068625196687621,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.39,
+      "loc": -0.941608539858445,
+      "location": "GLO",
+      "name": "Anode",
+      "negative": false,
+      "reference product": "Anode",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.43,
+      "loc": -0.843970070294529,
+      "location": "GLO",
+      "name": "Cathode, NMC-622",
+      "negative": false,
+      "reference product": "Cathode, NMC-622",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0067,
+      "loc": -5.005647752585217,
+      "location": "GLO",
+      "name": "Cell container",
+      "negative": false,
+      "reference product": "Cell container",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4,
+      "loc": 1.386294361119891,
+      "location": "CN",
+      "name": "Electricity mix",
+      "negative": false,
+      "reference product": "Electricity mix",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 0.16,
+      "loc": -1.83258146374831,
+      "location": "GLO",
+      "name": "Electrolyte",
+      "negative": false,
+      "reference product": "Electrolyte",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.9e-08,
+      "loc": -17.77882685777997,
+      "location": "SE",
+      "name": "Facilities precious metal refinery",
+      "negative": false,
+      "reference product": "Facilities precious metal refinery",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 14.4,
+      "loc": 2.667228206581955,
+      "location": "CH",
+      "name": "Heat, natural gas, at industrial furnace 1MW",
+      "negative": false,
+      "reference product": "Heat, natural gas, at industrial furnace 1MW",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.022,
+      "loc": -3.816712825623821,
+      "location": "GLO",
+      "name": "Separator",
+      "negative": false,
+      "reference product": "Separator",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 380,
+      "loc": 5.940171252720432,
+      "location": "RER",
+      "name": "Water, decarbonised, at plant",
+      "negative": false,
+      "reference product": "Water, decarbonised, at plant",
+      "scale": 0.1068625196687621,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    }
+  ],
+  "omitted_finished_cell_delivery": [
+    [
+      "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+      "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+      "RER",
+      "ton kilometer"
+    ],
+    [
+      "Transport, transoceanic container ship",
+      "Transport, transoceanic container ship",
+      "OCE",
+      "ton kilometer"
+    ]
+  ],
+  "source_inventory": [
+    "Battery cell, NMC-622",
+    "Battery cell, NMC-622",
+    "GLO",
+    "kilogram"
+  ]
+}

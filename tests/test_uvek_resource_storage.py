@@ -6,6 +6,7 @@ import pytest
 from uvek_review_helpers import historical_forward_resource
 
 from brightpath import DATA_DIR
+from brightpath.background.uvek_quality import REVIEW_FILE
 from brightpath.migrations.resources import load_uvek_technosphere_resource
 from brightpath.migrations.schema import (
     dumps_migration_resource,
@@ -16,6 +17,7 @@ from brightpath.migrations.schema import (
 )
 from scripts.generate_uvek_export import legacy_export_projection as legacy_projection
 from scripts.generate_uvek_migration_resources import _write_resource
+from scripts.review_clic_supplier_endpoints import reviewed_clic_endpoints
 from scripts.review_uvek_dedicated_disposals import DISPOSALS
 from scripts.review_uvek_eaf_landfills import LANDFILLS
 from scripts.review_uvek_lcd_treatments import LCD_TREATMENTS
@@ -99,9 +101,7 @@ def test_both_packaged_uvek_resources_use_one_schema():
     reverse = json.loads((DATA_DIR / "migrations/uvek/uvek-2025-to-ecoinvent-3.12-cutoff.json").read_text())
     assert len(reverse["replace"]) == 1517
     assert len(reverse["delete"]) == reverse["coverage"]["omitted_identities"] == 1
-    # Current reviewed additions; frozen historical mapping values are checked below.
-    # Reviewed 50 kW heat and European delivered water add destinations; earlier suppliers remain used.
-    # Correcting LMO cells adds their native LMO/graphite destination; NMC remains for NMC sources.
+    # Count the top-level destinations. Exact-profile overrides are tested separately.
     assert (
         len(
             {
@@ -110,7 +110,7 @@ def test_both_packaged_uvek_resources_use_one_schema():
                 if "recipe_ref" not in rule["target"]
             }
         )
-        == 4027
+        == 4035
     )
 
 
@@ -281,6 +281,8 @@ def test_all_mapping_values_and_runtime_evidence_match_the_baseline(filename, ex
 
 def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     for path in (DATA_DIR / "migrations/uvek").glob("*.json"):
+        if path.name == REVIEW_FILE:
+            continue
         resource = json.loads(path.read_text(encoding="utf-8"))
         assert not {"methodology", "source_catalogs", "evidence_sha256"} & resource.keys()
         for review in resource.get("reviews", {}).values():
@@ -450,7 +452,17 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
         | crt_residue_market_references
         | crt_landfill_references
     )
-    recipe_references = {r["review_ref"] for r in forward["replace"] if "recipe_ref" in r["target"]}
+    clic_recipes = {rule_id for rule_id, decision in reviewed_clic_endpoints().items() if "recipe" in decision}
+    clic_review_refs = {rule["review_ref"] for rule in forward["replace"] if rule["id"] in clic_recipes}
+    recipe_references = set()
+    for rule in forward["replace"]:
+        if "recipe_ref" not in rule["target"]:
+            continue
+        review_ref = rule["review_ref"]
+        if rule["id"] in clic_recipes:
+            assert forward["reviews"][review_ref].keys() == {"rationale", "evidence"}
+        else:
+            recipe_references.add(review_ref)
     assert all(forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in recipe_references)
     from scripts.review_uvek_copper_cathode import SOURCE as COPPER_CATHODE_SOURCE
     from scripts.review_uvek_older_regional_road import SOURCES as OLDER_REGIONAL_ROAD_SOURCES
@@ -572,13 +584,14 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     )
     wood_steel_freight = json.loads((DATA_DIR / "export/uvek_pilot_wood_steel_freight_review.json").read_text())
     wood_steel_freight_ids = {row["rule_id"] for row in wood_steel_freight["rules"]}
-    wood_steel_freight_references = {r["review_ref"] for r in forward["replace"] if r["id"] in wood_steel_freight_ids}
+    wood_steel_freight_rules = {r["id"]: r for r in forward["replace"] if r["id"] in wood_steel_freight_ids}
     assert wood_steel_freight_ids == {"bp-84bd9cf473cdeee9", "bp-4529f104ab14ba19", "bp-07d1ab8592869587"}
-    assert len(wood_steel_freight_references) == 3
-    assert all(
-        forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"}
-        for ref in wood_steel_freight_references
-    )
+    assert wood_steel_freight_rules.keys() == wood_steel_freight_ids
+    for rule_id, rule in wood_steel_freight_rules.items():
+        fields = {"rationale", "evidence"}
+        if rule_id not in clic_recipes:
+            fields.add("limitations")
+        assert forward["reviews"][rule["review_ref"]].keys() == fields
     secondary_aluminium = json.loads((DATA_DIR / "export/uvek_pilot_secondary_aluminium_pcb_review.json").read_text())
     secondary_aluminium_ids = {row["rule_id"] for row in secondary_aluminium["rules"]}
     secondary_aluminium_references = {r["review_ref"] for r in forward["replace"] if r["id"] in secondary_aluminium_ids}
@@ -639,7 +652,11 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     inert39_ids = {row["rule_id"] for row in inert39["records"]}
     inert39_references = {r["review_ref"] for r in forward["replace"] if r["id"] in inert39_ids}
     assert len(inert39_ids) == len(inert39_references) == 1
-    assert all(forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in inert39_references)
+    for ref in inert39_references:
+        fields = {"rationale", "evidence"}
+        if ref not in clic_review_refs:
+            fields.add("limitations")
+        assert forward["reviews"][ref].keys() == fields
     ps = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_ps_review.json").read_text())
     ps_ids = {row["rule_id"] for row in ps["records"]}
     ps_references = {r["review_ref"] for r in forward["replace"] if r["id"] in ps_ids}
@@ -683,10 +700,12 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     concrete_delivery = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_concrete_delivery_review.json").read_text())
     concrete_delivery_ids = {row["rule_id"] for row in concrete_delivery["records"]}
     concrete_delivery_references = {r["review_ref"] for r in forward["replace"] if r["id"] in concrete_delivery_ids}
-    assert len(concrete_delivery_ids) == 9 and len(concrete_delivery_references) == 1
+    assert len(concrete_delivery_ids) == 9
+    assert len(concrete_delivery_references & clic_review_refs) == 1
+    archived_concrete_reviews = concrete_delivery_references - clic_review_refs
+    assert len(archived_concrete_reviews) == 1
     assert all(
-        forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"}
-        for ref in concrete_delivery_references
+        forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in archived_concrete_reviews
     )
     fae_routes = json.loads((DATA_DIR / "export/uvek_pilot_fae_routes_review.json").read_text())
     fae_routes_ids = {row["rule_id"] for row in fae_routes["records"]}
@@ -714,10 +733,7 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     # invariant independent of an ever-growing handwritten rule whitelist;
     # correspondence-specific tests verify the exact authorities and decisions.
     for review in forward["reviews"].values():
-        assert review.keys() in (
-            {"rationale", "limitations"},
-            {"rationale", "limitations", "evidence"},
-        )
+        assert "rationale" in review and review.keys() <= {"rationale", "limitations", "evidence"}
         if "evidence" in review:
             assert isinstance(review["evidence"], list) and review["evidence"]
             assert all(isinstance(item, str) and item.strip() for item in review["evidence"])

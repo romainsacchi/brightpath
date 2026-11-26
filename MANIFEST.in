@@ -12,6 +12,10 @@ recursive-include brightpath/data/schemas/ilcd *.xsd *.json *.md *.txt
 recursive-include docs *.css *.py *.rst *.txt
 prune docs/_build
 exclude brightpath/data/export/list_ei3.9_cutoff_activities.csv
+exclude brightpath/data/export/uvek_generic_cable_39_review.json
+exclude brightpath/data/export/uvek_metals_38_operating_services_review.json
+exclude tests/test_uvek_generic_cable_39.py
+exclude tests/test_uvek_metals_38_operating_services.py
 prune dev
 prune .idea
 global-exclude *.py[cod]

@@ -1,0 +1,1557 @@
+"""Audit the latest published inventories in a CLIC archive against UVEK 2025."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import zipfile
+from collections import Counter, defaultdict
+from dataclasses import asdict, replace
+from functools import cache
+from math import isfinite
+from pathlib import Path
+
+from brightpath import DATA_DIR, BackgroundContext, BiosphereProfile, FormatProfile, InventoryContext
+from brightpath.background import PackageCatalogProvider, execute_background_migration
+from brightpath.background.catalogs import CatalogNotFoundError
+from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+from brightpath.background.uvek_quality import (
+    OUTSIDE_FOREGROUND_SCOPE,
+    _identity,
+    _reviewed_owner,
+    load_uvek_quality_review,
+    native_alternative_for_owner,
+    reviewed_candidates,
+    supplier_review,
+)
+from brightpath.background.validation import validate_background_links
+from brightpath.core.context import TechnosphereProfile
+from brightpath.core.policies import MigrationPolicy, PolicyAction
+from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.models import InventoryDocument
+from brightpath.normalization import normalize_inventory
+from brightpath.units import normalize_unit
+from scripts.review_clic_supplier_endpoints import (
+    reviewed_clic_endpoints,
+    reviewed_clic_recipe_alternatives,
+    reviewed_electric_road_cable,
+)
+
+FIELDS = ("name", "reference product", "location", "unit")
+FOREGROUND = {
+    "name": "CLIC archive background-link census",
+    "reference product": "audit",
+    "location": "GLO",
+    "unit": "unit",
+}
+TECH_TYPES = {"technosphere", "substitution"}
+INACTIVE_EXCHANGE = "inactive_zero_demand"
+ZERO_DEMAND_FIELDS = {
+    *FIELDS,
+    "allocation",
+    "amount",
+    "categories",
+    "comment",
+    "database",
+    "input",
+    "normalization",
+    "simapro name",
+    "type",
+    "uncertainty type",
+}
+FOREGROUND_MATCHES = {
+    "foreground",
+    "foreground_by_code",
+    "foreground_by_identity",
+    "foreground_by_premise_workbook",
+    "foreground_by_reviewed_rename",
+    "foreground_by_reviewed_reference",
+    "foreground_by_citation",
+    "foreground_by_workbook",
+    "foreground_by_workbook_dependency",
+}
+BACKGROUND_DATABASE_PREFIXES = ("ecoinvent", "bafu", "uvek", "biosphere")
+VEHICLE_ALIASES = DATA_DIR / "export" / "clic_24278693_vehicle_aliases.json"
+PREMISE_LINKS = DATA_DIR / "export" / "clic_24278693_premise_hydrogen.json"
+FOREGROUND_RENAMES = DATA_DIR / "export" / "clic_24278693_foreground_renames.json"
+INFORMATION_LOSS = "migration.technosphere_information_loss"
+UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
+FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
+FOREGROUND_SUPPLIER_INTENT_REVIEW = "audit.foreground_supplier_intent_review_required"
+MAPPING_BLOCKERS = {
+    "pending",
+    "reject",
+    "unresolved",
+    "stale",
+    OUTSIDE_FOREGROUND_SCOPE,
+    INFORMATION_LOSS,
+    UNREVIEWED_HELPER,
+}
+PASSED_STATUSES = {"migrated", "validated"}
+OUTPUT_BIOSPHERE = BiosphereProfile("ecoinvent", "3.10")
+TARGET = BackgroundContext(UVEK_IMPORT_TARGET, OUTPUT_BIOSPHERE)
+POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+SCREEN = replace(MigrationPolicy.permissive(), minimum_coverage=0)
+
+
+def source_context(row):
+    return BackgroundContext(
+        TechnosphereProfile(row["background_family"], row["background_version"], row["background_system_model"]),
+        BiosphereProfile(row["biosphere_family"], row["biosphere_version"]),
+    )
+
+
+def document(snapshots, background):
+    return InventoryDocument(data=snapshots, context=InventoryContext(FormatProfile("brightway_excel"), background))
+
+
+def migration_snapshot(row):
+    """Use the published CLIC activity code when the imported snapshot has no code."""
+    snapshot = row["inventory_snapshot"]
+    if snapshot.get("code") or not row.get("activity_code"):
+        return snapshot
+    return {**snapshot, "code": row["activity_code"]}
+
+
+def inactive_zero_demand(exchange):
+    """Identify fixed zero archive entries with only descriptive or bookkeeping metadata."""
+    amount = exchange.get("amount")
+    return (
+        exchange["type"] in TECH_TYPES
+        and type(amount) in (int, float)
+        and amount == 0
+        and exchange.get("uncertainty type", 0) in (0, 1)
+        and exchange.keys() <= ZERO_DEMAND_FIELDS
+    )
+
+
+def read_archive(folder):
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    if manifest["format"] != "clic-inventory-archive-v4":
+        raise ValueError("The audit requires a CLIC v4 archive.")
+    path = folder / manifest["archive"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["archive_sha256"]:
+        raise ValueError("Archive checksum does not match Zenodo manifest.")
+    with zipfile.ZipFile(path) as archive:
+        for name, sha in manifest["payloads"].items():
+            if hashlib.sha256(archive.read(name)).hexdigest() != sha:
+                raise ValueError(f"Archive member {name} failed checksum validation.")
+        with archive.open("datasets.jsonl") as f:
+            datasets = {record["id"]: record for record in map(json.loads, f)}
+        with archive.open("versions.jsonl") as f:
+            versions = list(map(json.loads, f))
+        with archive.open("dependencies.jsonl") as f:
+            known_missing = {
+                (record["version_id"], record["exchange_index"])
+                for record in map(json.loads, f)
+                if "version_id" in record
+            }
+    if len(versions) != manifest["version_count"] or len(datasets) != manifest["dataset_count"]:
+        raise ValueError("Archive record counts do not match the manifest.")
+    latest = {}
+    for version in sorted(versions, key=lambda row: tuple(map(int, row["semantic_version"].split(".")))):
+        if version["status"] == "published":
+            latest[version["dataset_id"]] = version
+    if latest.keys() != datasets.keys():
+        raise ValueError("Archive does not have a published version for every dataset.")
+    return datasets, latest, versions, known_missing, manifest["archive_sha256"]
+
+
+def inventory_fingerprint(exchanges, significant_digits=8):
+    """Hash normalized physical exchanges at the precision used for workbook comparisons."""
+    if significant_digits not in (7, 8):
+        raise ValueError("A workbook fingerprint requires seven or eight significant digits.")
+    totals = defaultdict(float)
+    for exchange in exchanges:
+        if exchange["type"] not in ("production", "technosphere", "substitution", "biosphere"):
+            continue
+        identity = tuple(part.casefold() for part in _identity(exchange))
+        categories = exchange.get("categories") or ()
+        if isinstance(categories, str):
+            categories = tuple(part.strip() for part in categories.split("::"))
+        if exchange["type"] == "biosphere":
+            identity = (identity[0], "", "", identity[3])
+        totals[exchange["type"], identity, tuple(categories)] += float(exchange["amount"])
+    vector = [(key, format(amount, f".{significant_digits}g")) for key, amount in sorted(totals.items()) if amount]
+    return hashlib.sha256(json.dumps(vector, separators=(",", ":")).encode()).hexdigest()
+
+
+def verify_workbook_sources(folder, proof):
+    """Verify the recorded evidence and load the registered workbook dependencies."""
+    from bw2io.importers.excel import ExcelImporter
+
+    by_workbook = defaultdict(list)
+    dependencies = {}
+    for registration in (*proof["aliases"], *proof.get("unresolved_suppliers", ())):
+        by_workbook[registration["workbook"]].append(registration)
+    for name, registrations in by_workbook.items():
+        path = folder / name
+        checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        if {row["workbook_sha256"] for row in registrations} != {checksum}:
+            raise ValueError(f"The original CLIC workbook checksum differs for {name}.")
+        workbook = ExcelImporter(path)
+        inventories = defaultdict(list)
+        for inventory in workbook.data:
+            inventories[tuple(part.casefold() for part in _identity(inventory))].append(inventory)
+        for registration in registrations:
+            identity = tuple(part.casefold() for part in registration["identity"])
+            workbook_identity = tuple(part.casefold() for part in registration.get("workbook_identity", identity))
+            if workbook_identity != identity and (
+                workbook_identity[2:] != identity[2:] or "inventory_sha256" not in registration
+            ):
+                raise ValueError(f"The renamed workbook supplier {identity} has no matching unit or fingerprint.")
+            inventories_for_product = inventories[workbook_identity]
+            if len(inventories_for_product) != 1:
+                raise ValueError(f"Cannot verify the workbook supplier {identity} in {name}.")
+            (supplier,) = inventories_for_product
+            production = [exchange for exchange in supplier["exchanges"] if exchange["type"] == "production"]
+            if (
+                len(production) != 1
+                or float(production[0]["amount"]) != 1
+                or tuple(part.casefold() for part in _identity(production[0])) != workbook_identity
+            ):
+                raise ValueError(f"The workbook supplier {identity} lacks a positive unit reference in {name}.")
+            if "code" in registration and supplier["code"] != registration["code"]:
+                raise ValueError(f"The workbook activity code differs for {identity} in {name}.")
+            if "inventory_sha256" in registration:
+                exchanges = supplier["exchanges"]
+                if workbook_identity != identity:
+                    # The archived activity can have a new name for the same positive reference.
+                    archived_reference = dict(zip(FIELDS, registration["identity"], strict=True))
+                    exchanges = [
+                        {**exchange, **archived_reference} if exchange["type"] == "production" else exchange
+                        for exchange in exchanges
+                    ]
+                if (
+                    inventory_fingerprint(exchanges, registration.get("inventory_significant_digits", 8))
+                    != registration["inventory_sha256"]
+                ):
+                    raise ValueError(f"The workbook inventory fingerprint differs for {identity} in {name}.")
+            if "audit_dependency_id" in registration:
+                rid = registration["audit_dependency_id"]
+                if not isinstance(rid, int) or rid >= 0 or rid in dependencies:
+                    raise ValueError(f"Invalid or duplicate workbook dependency ID in {name}.")
+                if "code" not in registration or _identity(supplier) != tuple(registration["identity"]):
+                    raise ValueError(f"The workbook dependency {identity} disagrees with its registered reference.")
+                dependencies[rid] = {
+                    **proof["workbook_profiles"][name],
+                    "id": rid,
+                    "dataset_id": rid,
+                    "name": supplier["name"],
+                    "semantic_version": None,
+                    "inventory_snapshot": supplier,
+                    "workbook_source": {
+                        "publication": proof["source"],
+                        "file": name,
+                        "sha256": checksum,
+                        "database": registration["database"],
+                        "activity_code": supplier["code"],
+                    },
+                }
+    return len(by_workbook), dependencies
+
+
+def read_premise_workbook(folder, name, checksum):
+    """Read the original foreground workbook after checking its digest."""
+    from bw2io.importers.excel import ExcelImporter
+
+    path = folder / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+        raise ValueError(f"The Premise workbook checksum differs for {name}.")
+    return ExcelImporter(path).data
+
+
+def verify_premise_workbook_links(folder, proof, latest, versions):
+    """Verify supplier inventories and position-specific CLIC demands in Premise workbooks."""
+    workbooks = {}
+    for name, checksum in proof["workbooks"].items():
+        inventories = defaultdict(list)
+        for inventory in read_premise_workbook(folder, name, checksum):
+            inventories[_identity(inventory)].append(inventory)
+        workbooks[name] = inventories
+
+    def workbook_inventory(name, row):
+        snapshot = row["inventory_snapshot"]
+        identity = _identity(snapshot)
+        candidates = workbooks[name][identity]
+        if len(candidates) != 1:
+            raise ValueError(f"The Premise material in {name} is missing or ambiguous for CLIC {row['id']}.")
+        (candidate,) = candidates
+        exchanges = list(candidate["exchanges"])
+        label_updates = proof.get("workbook_label_updates", {}).get(str(row["dataset_id"]), ())
+        for update in label_updates:
+            positions = [
+                number
+                for number, edge in enumerate(exchanges)
+                if edge["type"] == update["type"] and _identity(edge) == tuple(update["original"])
+            ]
+            if len(positions) != 1:
+                raise ValueError(f"A reviewed Premise exchange label in {name} changed for CLIC {row['id']}.")
+            (position,) = positions
+            new_name, new_product = update["current_labels"]
+            exchanges[position] = {**exchanges[position], "name": new_name, "reference product": new_product}
+        if inventory_fingerprint(exchanges, 7) != inventory_fingerprint(snapshot["exchanges"], 7):
+            raise ValueError(f"The Premise material in {name} differs from CLIC {row['id']}.")
+        return {**candidate, "exchanges": exchanges}
+
+    supplier_identities = {}
+    for key, name in proof["suppliers"].items():
+        sid = int(key)
+        supplier = workbook_inventory(name, latest[sid])
+        identity = _identity(supplier)
+        production = [edge for edge in supplier["exchanges"] if edge["type"] == "production"]
+        if len(production) != 1 or _identity(production[0]) != identity or production[0]["amount"] != 1:
+            raise ValueError(f"The Premise supplier {sid} lacks a positive unit reference in {name}.")
+        supplier_identities[sid] = identity
+
+    revised_demands = set(proof["revised_demands"])
+    historical = {row["id"]: row for row in versions if row["status"] == "superseded"}
+    bindings = {}
+    for link in proof["links"]:
+        sid = link["supplier_id"]
+        identity = supplier_identities[sid]
+        for key, position in link["consumers"].items():
+            rid = int(key)
+            current = latest[rid]
+            original = historical[current["revision_of_id"]] if rid in revised_demands else current
+            if original["dataset_id"] != rid:
+                raise ValueError(f"The original Premise inventory belongs to a different CLIC dataset than {rid}.")
+            consumer = workbook_inventory(link["consumer_workbook"], original)
+            demand = current["inventory_snapshot"]["exchanges"][position]
+            if (
+                _identity(demand) != identity
+                or demand["type"] not in TECH_TYPES
+                or demand.get("input")
+                or not isfinite(demand["amount"])
+                or demand["amount"] <= 0
+            ):
+                raise ValueError(f"The current Premise demand differs at CLIC {rid} exchange {position}.")
+            reference = {key: value for key, value in demand.items() if key not in {"comment", "amount"}}
+            candidates = [
+                edge
+                for edge in original["inventory_snapshot"]["exchanges"]
+                if {key: value for key, value in edge.items() if key not in {"comment", "amount"}} == reference
+            ]
+            if len(candidates) != 1:
+                raise ValueError(f"The original Premise demand is ambiguous at CLIC {rid} exchange {position}.")
+            amount = candidates[0]["amount"]
+            workbook_demands = [
+                edge for edge in consumer["exchanges"] if edge["type"] == demand["type"] and _identity(edge) == identity
+            ]
+            if (
+                len(workbook_demands) != 1
+                or amount <= 0
+                or format(workbook_demands[0]["amount"], ".7g") != format(amount, ".7g")
+                or (rid not in revised_demands and amount != demand["amount"])
+            ):
+                raise ValueError(f"The signed Premise demand differs at CLIC {rid} exchange {position}.")
+            key = ("premise_workbook", current["id"], position)
+            if key in bindings:
+                raise ValueError(f"Duplicate Premise workbook link at CLIC {rid} exchange {position}.")
+            bindings[key] = sid
+    return bindings
+
+
+def restore_premise_suppliers(folder, proof, latest, provider):
+    """Prepare working copies for verified supplier corrections before the release migration."""
+    restored = {}
+    for correction in proof.get("supplier_corrections", ()):
+        workbook = correction["workbook"]
+        originals = read_premise_workbook(folder, workbook, correction["sha256"])
+        authored_supplier = tuple(correction["workbook_supplier"])
+        archived_supplier = tuple(correction["archived_supplier"])
+        release_supplier = tuple(correction["release_supplier"])
+        hub_supplier = tuple(correction["hub_supplier"])
+        profile = TechnosphereProfile(**correction["source_profile"])
+        if (
+            correction["confidence"] not in {"medium", "high"}
+            or not archived_supplier[2:] == authored_supplier[2:] == release_supplier[2:] == hub_supplier[2:]
+            or not {archived_supplier, release_supplier} <= provider.load_technosphere(profile).identities
+        ):
+            raise ValueError(f"The reviewed correction in {workbook} has incompatible supplier identities.")
+        for key, position in correction["consumers"].items():
+            rid = int(key)
+            row = restored.get(rid, latest[rid])
+            if source_context(row).technosphere != profile:
+                raise ValueError(f"The reviewed correction in {workbook} has the wrong source profile for CLIC {rid}.")
+            snapshot = row["inventory_snapshot"]
+            identity = tuple(part.casefold() for part in _identity(snapshot))
+            original = [item for item in originals if tuple(part.casefold() for part in _identity(item)) == identity]
+            exchanges = list(snapshot["exchanges"])
+            if len(original) != 1 or not 0 <= position < len(exchanges):
+                raise ValueError(f"The reviewed correction in {workbook} is ambiguous for CLIC {rid}.")
+            demand = exchanges[position]
+            matches = [
+                edge
+                for edge in original[0]["exchanges"]
+                if edge["type"] == "technosphere" and _identity(edge) == authored_supplier
+            ]
+            if (
+                len(matches) != 1
+                or demand["type"] != "technosphere"
+                or _identity(demand) != archived_supplier
+                or demand.get("input")
+                or not isfinite(demand["amount"])
+                or demand["amount"] <= 0
+                or format(demand["amount"], ".7g") != format(matches[0]["amount"], ".7g")
+            ):
+                raise ValueError(f"The reviewed supplier or demand in {workbook} changed for CLIC {rid}.")
+            lifted, fatal = lift_to_hub(source_context(row), (release_supplier,), provider)
+            if fatal or lifted.get(release_supplier) != (hub_supplier,):
+                raise ValueError(f"The reviewed correction in {workbook} changed its migration path for CLIC {rid}.")
+            exchanges[position] = {**demand, **dict(zip(FIELDS, release_supplier, strict=True))}
+            restored[rid] = {
+                **row,
+                "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+                "reviewed_supplier_corrections": [
+                    *row.get("reviewed_supplier_corrections", ()),
+                    {
+                        "exchange_index": position,
+                        "workbook": workbook,
+                        "workbook_revision": correction["workbook_revision"],
+                        "workbook_supplier": authored_supplier,
+                        "archived_supplier": archived_supplier,
+                        "release_supplier": release_supplier,
+                        "hub_supplier": hub_supplier,
+                        "confidence": correction["confidence"],
+                        "reason": correction["reason"],
+                        "evidence": correction["evidence"],
+                    },
+                ],
+            }
+    return restored
+
+
+def normalize_workbook_dependency(row, provider):
+    """Bind spelling variations to unique identities in the workbook's exact catalog."""
+    profile = source_context(row)
+    catalog = provider.load_technosphere(profile.technosphere).identities
+    background = profile.technosphere
+    database_label = f"{background.family} {background.version} {background.system_model}"
+    snapshot = normalize_inventory(document([row["inventory_snapshot"]], profile)).data[0]
+    aliases = defaultdict(list)
+    for identity in catalog:
+        aliases[tuple(part.casefold() for part in identity)].append(identity)
+    for exchange in snapshot["exchanges"]:
+        if exchange.get("database") != database_label or exchange["type"] not in TECH_TYPES:
+            continue
+        identity = _identity(exchange)
+        matches = aliases.get(tuple(part.casefold() for part in identity), ())
+        if identity not in catalog and len(matches) == 1:
+            exchange.update(zip(FIELDS, matches[0], strict=True))
+            exchange["product"] = exchange["reference product"]
+    return {**row, "inventory_snapshot": snapshot}
+
+
+def verify_workbook_counterparts(folder, proof, dependencies, provider):
+    """Verify the source route and exact catalog for each reviewed native counterpart."""
+    companion = proof.get("uvek_companion")
+    if not companion or not (path := folder / companion["file"]).is_file():
+        return {}
+    contents = path.read_bytes()
+    if hashlib.sha256(contents).hexdigest() != companion["sha256"]:
+        raise ValueError("The original vehicle UVEK companion checksum differs.")
+    target_catalog = provider.load_technosphere(TARGET.technosphere)
+    target_biosphere = provider.load_biosphere(TARGET.biosphere)
+    if (target_catalog.digest, target_biosphere.digest) != (
+        companion["target_technosphere_sha256"],
+        companion["target_biosphere_sha256"],
+    ):
+        raise ValueError("The vehicle counterparts were reviewed for different target catalogs.")
+    verified = {}
+    for identifier, reviewed in companion["counterparts"].items():
+        rid = int(identifier)
+        row = dependencies[rid]
+        snapshot = row["inventory_snapshot"]
+        identity = tuple(reviewed["identity"])
+        if identity not in target_catalog.identities or tuple(part.casefold() for part in identity) != tuple(
+            part.casefold() for part in _identity(snapshot)
+        ):
+            raise ValueError(f"The reviewed workbook counterpart does not match the exact target for {row['name']}.")
+        source = source_context(row)
+        hub = BackgroundContext(UVEK_IMPORT_SOURCE, source.biosphere)
+        lifted = execute_background_migration(document([snapshot], source), hub, provider, POLICY)
+        if lifted.succeeded:
+            verified[rid] = {
+                **reviewed,
+                "confidence": "medium",
+                "source_technosphere_verified": UVEK_IMPORT_SOURCE.label(),
+                "study": companion["study"],
+                "companion_file": companion["file"],
+                "companion_sha256": companion["sha256"],
+            }
+            if correction := reviewed.get("air_emission_correction"):
+                helper = workbook_emission_helper(contents, snapshot, identity, correction)
+                check = validate_background_links([helper], TARGET, provider)
+                if any(issue.severity.value == "error" for issue in check.issues):
+                    raise ValueError(
+                        f"The workbook emission correction does not match the exact target for {row['name']}."
+                    )
+                verified[rid]["helper_inventory"] = helper
+    return verified
+
+
+def workbook_emission_helper(contents, snapshot, identity, correction):
+    """Restore a reviewed air flow from the public UVEK edition on its original basis."""
+    records = list(csv.reader(io.StringIO(contents.decode("latin-1")), delimiter=";"))
+    label = f"{snapshot['name']}/{snapshot['location']} U"
+    (start,) = [
+        pos
+        for pos, (row, following) in enumerate(zip(records, records[1:]))
+        if row[:1] == ["Process name"] and following[:1] == [label]
+    ]
+    end = next(pos for pos in range(start + 1, len(records)) if records[pos][:1] == ["End"])
+    process = records[start:end]
+
+    def section(header):
+        first = next(pos + 1 for pos, row in enumerate(process) if row[:1] == [header])
+        last = next((pos for pos in range(first, len(process)) if not any(process[pos])), len(process))
+        return process[first:last]
+
+    (reference,) = section("Products")
+    (emission,) = [row for row in section("Emissions to air") if row[:1] == [correction["source_name"]]]
+    amount = float(emission[3])
+    if (
+        reference[0] != label
+        or normalize_unit(reference[1]) != identity[3]
+        or float(reference[2]) != 1
+        or emission[1]
+        or normalize_unit(emission[2]) != "kilogram"
+        or not isfinite(amount)
+        or amount <= 0
+    ):
+        raise ValueError("The public workbook air emission has a different unit, reference, compartment or sign.")
+    native = dict(zip(FIELDS, identity, strict=True))
+    helper = {**native, "name": f"{native['name']}, with published air emission"}
+    return {
+        **helper,
+        "code": correction["id"],
+        "exchanges": [
+            {**helper, "type": "production", "amount": 1},
+            {**native, "type": "technosphere", "amount": 1},
+            {
+                "name": correction["target_name"],
+                "categories": ("air",),
+                "type": "biosphere",
+                "unit": "kilogram",
+                "amount": amount,
+            },
+        ],
+    }
+
+
+def validate_workbook_bindings(migrated, links, counterparts, provider):
+    """Bind verified external demands in the migrated copy and check their target links."""
+    target_by_source = {}
+    expected = Counter()
+    for exchange, rid in links:
+        identity = _identity(exchange)
+        if target_by_source.setdefault(identity, rid) != rid:
+            raise ValueError("A workbook demand has multiple candidate target bindings.")
+        expected[identity, exchange["type"], exchange["amount"]] += 1
+    helpers = {
+        rid: counterparts[rid]["helper_inventory"]
+        for rid in set(target_by_source.values())
+        if "helper_inventory" in counterparts[rid]
+    }
+    bound = []
+    found = Counter()
+    for exchange in migrated[0]["exchanges"]:
+        if exchange["type"] not in TECH_TYPES or (identity := _identity(exchange)) not in target_by_source:
+            continue
+        found[identity, exchange["type"], exchange["amount"]] += 1
+        rid = target_by_source[identity]
+        target_identity = _identity(helpers[rid]) if rid in helpers else counterparts[rid]["identity"]
+        target = dict(zip(FIELDS, target_identity, strict=True))
+        binding = {**exchange, **target, "product": target["reference product"]}
+        binding.pop("input", None)
+        binding.pop("database", None)
+        bound.append(binding)
+    if found != expected:
+        raise ValueError("Migration changed the signed demands for the verified workbook counterparts.")
+    report = validate_background_links([{"exchanges": bound}, *helpers.values()], TARGET, provider)
+    return {issue.code for issue in report.issues if issue.severity.value == "error"}
+
+
+def archive_indices(latest, versions, workbook_proof=None, workbook_dependencies=None):
+    published_codes = defaultdict(list)
+    foreground_identities = defaultdict(set)
+    for row in latest.values():
+        snap = row["inventory_snapshot"]
+        identity = _identity(snap)
+        foreground_identities[(None, identity)].add(row["dataset_id"])
+        if database := snap.get("database"):
+            foreground_identities[(database, identity)].add(row["dataset_id"])
+    for row in versions:
+        if row["status"] not in ("published", "superseded"):
+            continue
+        snap = row["inventory_snapshot"]
+        key = (snap.get("database"), snap.get("code"))
+        if all(key):
+            published_codes[key].append(row)
+            if key[1].startswith("clic-"):
+                published_codes[None, key[1]].append(row)
+    if workbook_proof:
+        verified_versions = {
+            (row["dataset_id"], row["semantic_version"]): row["inventory_snapshot"]
+            for row in versions
+            if row["status"] in ("published", "superseded")
+        }
+        verified_codes = {(rid, snapshot.get("code")) for (rid, _), snapshot in verified_versions.items()}
+        for alias in workbook_proof["aliases"]:
+            supplier = alias["supplier_id"]
+            identity = tuple(alias["identity"])
+            if _identity(latest[supplier]["inventory_snapshot"]) != identity or foreground_identities[
+                None, identity
+            ] != {supplier}:
+                raise ValueError("A reviewed CLIC workbook alias disagrees with the archive.")
+            if "inventory_sha256" in alias:
+                original = verified_versions.get((supplier, alias["matched_publication"]))
+                matches = (
+                    original
+                    and inventory_fingerprint(original["exchanges"], alias.get("inventory_significant_digits", 8))
+                    == alias["inventory_sha256"]
+                )
+            else:
+                matches = (supplier, alias["code"]) in verified_codes
+            if not matches:
+                raise ValueError("A reviewed CLIC workbook alias disagrees with the archive.")
+            foreground_identities[alias["database"], identity, "workbook"].add(supplier)
+        for supplier in workbook_proof.get("unresolved_suppliers", ()):
+            identity = tuple(supplier["identity"])
+            key = (supplier["database"], identity)
+            if foreground_identities.get((*key, "workbook")):
+                raise ValueError("A CLIC workbook supplier cannot be both matched and unresolved.")
+            rid = supplier.get("audit_dependency_id")
+            if workbook_dependencies and rid in workbook_dependencies:
+                dependency = workbook_dependencies[rid]
+                published_codes[supplier["database"], supplier["code"]].append(dependency)
+                foreground_identities[(*key, "workbook_dependency")].add(rid)
+            else:
+                foreground_identities[(*key, "workbook_unresolved")].add(supplier["code"])
+    return published_codes, foreground_identities
+
+
+def locate_foreground(row, exchange, code_index, name_index, catalog, latest):
+    snap = row["inventory_snapshot"]
+    identity = _identity(exchange)
+    key = tuple(exchange.get("input") or ())
+    explicit_db = exchange.get("database")
+    matches = code_index.get(key, ())
+    match_kind = "foreground"
+    if not matches and len(key) == 2 and all(str(part).startswith("clic-") for part in key):
+        # Standalone CLIC exports can rebadge the database while preserving the activity code.
+        matches = code_index.get((None, key[1]), ())
+        match_kind = "foreground_by_code"
+    if matches:
+        candidates = {candidate["dataset_id"] for candidate in matches}
+        current = {supplier for supplier in candidates if _identity(latest[supplier]["inventory_snapshot"]) == identity}
+        if len(current) == 1:
+            supplier = next(iter(current))
+            if "workbook_source" in latest[supplier]:
+                match_kind = "foreground_by_workbook_dependency"
+            return match_kind, supplier
+        return "foreground_mismatch" if not current else "foreground_ambiguous", None
+    if len(key) == 2:
+        if not str(key[0]).casefold().startswith(BACKGROUND_DATABASE_PREFIXES):
+            return "foreground_missing", None
+        return "background", None
+    database = explicit_db or snap.get("database")
+    ids = name_index.get((database, identity), ()) if database else ()
+    same_workbook = explicit_db and explicit_db == snap.get("database") and identity not in catalog
+    workbook_dependencies = name_index.get((explicit_db, identity, "workbook_dependency"), ()) if same_workbook else ()
+    if workbook_dependencies:
+        if len(workbook_dependencies) != 1 or ids:
+            return "foreground_ambiguous", None
+        return "foreground_by_workbook_dependency", next(iter(workbook_dependencies))
+    if len(ids) > 1 or (ids and not explicit_db and identity in catalog):
+        return "foreground_ambiguous", None
+    if ids:
+        return "foreground", next(iter(ids))
+    if same_workbook:
+        workbook = name_index.get((explicit_db, identity, "workbook"), ())
+        if len(workbook) == 1:
+            return "foreground_by_workbook", next(iter(workbook))
+    if explicit_db and identity not in catalog and not explicit_db.casefold().startswith(BACKGROUND_DATABASE_PREFIXES):
+        # Some original study workbooks use a shared database name across CLIC collections.
+        if doi := original_doi(row):
+            cited = {
+                supplier for supplier in name_index.get((None, identity), ()) if original_doi(latest[supplier]) == doi
+            }
+            if len(cited) == 1:
+                return "foreground_by_citation", next(iter(cited))
+            if cited:
+                return "foreground_ambiguous", None
+        if explicit_db == snap.get("database") and name_index.get((explicit_db, identity, "workbook_unresolved")):
+            return "foreground_workbook_unresolved", None
+    # Unkeyed snapshots from the same published catalog can refer to a
+    # foreground in another collection. Infer this only for a unique full
+    # identity that is absent from the declared source background.
+    if not explicit_db and identity not in catalog:
+        global_matches = name_index.get((None, identity), ())
+        if len(global_matches) == 1:
+            return "foreground_by_identity", next(iter(global_matches))
+        if global_matches:
+            return "foreground_ambiguous", None
+    return "background", None
+
+
+def verified_foreground_renames(latest, codes, proof):
+    """Bind reviewed stale labels to archived, version-pinned foreground suppliers."""
+    bindings = {}
+    for rename in proof["renames"]:
+        consumer = latest.get(rename["consumer_id"])
+        if consumer is None:
+            continue
+        supplier = latest[rename["supplier_id"]]
+        index = rename["exchange_index"]
+        exchange = consumer["inventory_snapshot"]["exchanges"][index]
+        archived_key = tuple(rename["archived_key"])
+        archived_identity = tuple(rename["archived_identity"])
+        supplier_identity = tuple(rename["supplier_identity"])
+        candidates = codes.get(archived_key, ())
+        error = f"Reviewed CLIC foreground rename disagrees with publication {consumer['id']}, exchange {index}."
+        if (
+            consumer["id"] != rename["consumer_publication"]
+            or supplier["id"] != rename["supplier_publication"]
+            or {row["dataset_id"] for row in candidates} != {rename["supplier_id"]}
+            or _identity(supplier["inventory_snapshot"]) != supplier_identity
+            or _identity(exchange) != archived_identity
+            or tuple(exchange.get("input") or ()) != archived_key
+            or archived_identity[2:] != supplier_identity[2:]
+            or exchange["type"] != "technosphere"
+            or not isfinite(exchange["amount"])
+            or exchange["amount"] <= 0
+        ):
+            raise ValueError(error)
+        reference_snapshots = [supplier["inventory_snapshot"]]
+        if publication := rename.get("superseded_publication"):
+            if supplier.get("revision_of_id") != publication:
+                raise ValueError(error)
+            previous = [row for row in candidates if row["id"] == publication and row["status"] == "superseded"]
+            if len(previous) != 1 or _identity(previous[0]["inventory_snapshot"]) != archived_identity:
+                raise ValueError(error)
+            reference_snapshots.append(previous[0]["inventory_snapshot"])
+        elif not any(row["id"] == supplier["id"] for row in candidates):
+            raise ValueError(error)
+        for snapshot in reference_snapshots:
+            production = [row for row in snapshot["exchanges"] if row["type"] == "production"]
+            if len(production) != 1 or _identity(production[0]) != _identity(snapshot) or production[0]["amount"] != 1:
+                raise ValueError(error)
+        key = ("reviewed_foreground_rename", consumer["id"], index, archived_key, archived_identity)
+        if key in bindings:
+            raise ValueError(error)
+        bindings[key] = rename["supplier_id"]
+    return bindings
+
+
+def verified_foreground_references(latest, versions, codes, names, proof):
+    """Verify reviewed references whose intended publication is established by the archive."""
+    publications = {row["id"]: row for row in versions}
+    bindings = {}
+    for review in proof.get("reference_reviews", ()):
+        for reference in review["links"]:
+            consumer = latest.get(reference["consumer_id"])
+            if consumer is None:
+                continue
+            supplier = latest[reference["supplier_id"]]
+            position = reference["exchange_index"]
+            exchange = consumer["inventory_snapshot"]["exchanges"][position]
+            key = tuple(reference["archived_key"])
+            identity = tuple(reference["identity"])
+            candidates = (
+                {row["dataset_id"] for row in codes.get(key, ())} if key else names.get((None, identity), set())
+            )
+            snapshot = supplier["inventory_snapshot"]
+            production = [edge for edge in snapshot["exchanges"] if edge["type"] == "production"]
+            error = (
+                f"Reviewed CLIC foreground reference disagrees with publication {consumer['id']}, exchange {position}."
+            )
+            if (
+                consumer["id"] != reference["consumer_publication"]
+                or supplier["id"] != reference["supplier_publication"]
+                or tuple(exchange.get("input") or ()) != key
+                or ("archived_database" in reference and exchange.get("database") != reference["archived_database"])
+                or _identity(exchange) != identity
+                or _identity(snapshot) != identity
+                or candidates != set(reference["archived_candidate_ids"])
+                or exchange["type"] != "technosphere"
+                or not isfinite(exchange["amount"])
+                or exchange["amount"] <= 0
+                or len(production) != 1
+                or _identity(production[0]) != identity
+                or production[0]["amount"] != 1
+            ):
+                raise ValueError(error)
+            if workbook := review.get("shared_workbook"):
+                # The workbook accession is recorded in each publication's predecessor.
+                predecessors = [publications[row["revision_of_id"]] for row in (consumer, supplier)]
+                if any(f"({workbook}#" not in row.get("release_notes", "") for row in predecessors):
+                    raise ValueError(error)
+            if review.get("identical_copies"):
+                copies = [row for row in codes.get(key, ()) if row["status"] == "published"]
+                source = source_context(consumer)
+                if (
+                    len(copies) < 2
+                    or {row["dataset_id"] for row in copies if source_context(row) == source}
+                    != {supplier["dataset_id"]}
+                    or any(row["inventory_snapshot"]["exchanges"] != snapshot["exchanges"] for row in copies)
+                ):
+                    raise ValueError(error)
+            if previous_id := reference.get("previous_consumer_publication"):
+                previous = publications[previous_id]
+                older_demands = [
+                    edge
+                    for edge in previous["inventory_snapshot"]["exchanges"]
+                    if tuple(edge.get("input") or ()) == key and edge["type"] == "technosphere"
+                ]
+                if (
+                    previous_id != consumer["revision_of_id"]
+                    or names.get((None, identity)) != {supplier["dataset_id"]}
+                    or supplier["dataset_id"] in candidates
+                    or len(older_demands) != 1
+                    or _identity(older_demands[0]) == identity
+                    or not any(
+                        _identity(row["inventory_snapshot"]) == _identity(older_demands[0]) for row in codes[key]
+                    )
+                ):
+                    raise ValueError(error)
+            elif supplier["dataset_id"] not in candidates:
+                raise ValueError(error)
+            binding = ("reviewed_foreground_reference", consumer["id"], position, key, identity)
+            if binding in bindings:
+                raise ValueError(error)
+            bindings[binding] = supplier["dataset_id"]
+    return bindings
+
+
+def verified_foreground_supplier_intent_findings(latest, proof):
+    """Verify open supplier-intent reviews against the identity and sign in the archive."""
+    findings = {}
+    for review in proof.get("open_supplier_intent_reviews", ()):
+        archived_sign = review["archived_amount_sign"]
+        if archived_sign not in (-1, 1):
+            raise ValueError("Reviewed CLIC supplier intent must record the archived sign as -1 or 1.")
+        for link in review["links"]:
+            consumer = latest[link["consumer_id"]]
+            position = link["exchange_index"]
+            exchanges = consumer["inventory_snapshot"]["exchanges"]
+            error = f"Reviewed CLIC supplier intent disagrees with publication {consumer['id']}, exchange {position}."
+            if consumer["id"] != link["consumer_publication"] or not 0 <= position < len(exchanges):
+                raise ValueError(error)
+            exchange = exchanges[position]
+            if (
+                _identity(exchange) != tuple(review["archived_identity"])
+                or exchange["type"] != "technosphere"
+                or not isfinite(exchange["amount"])
+                or exchange["amount"] * archived_sign <= 0
+            ):
+                raise ValueError(error)
+            findings.setdefault(link["consumer_id"], []).append(
+                {
+                    **link,
+                    "archived_identity": review["archived_identity"],
+                    "archived_amount_sign": archived_sign,
+                    "basis": review["basis"],
+                    "evidence": review["evidence"],
+                }
+            )
+    return findings
+
+
+def classify_exchange(row, number, exchange, known_missing, codes, names, catalog, latest):
+    if (row["id"], number) in known_missing:
+        return "foreground_missing_documented", None
+    premise_supplier = names.get(("premise_workbook", row["id"], number))
+    if premise_supplier is not None and _identity(exchange) not in catalog:
+        return "foreground_by_premise_workbook", premise_supplier
+    kind, supplier = locate_foreground(row, exchange, codes, names, catalog, latest)
+    if kind == "foreground_mismatch":
+        key = ("reviewed_foreground_rename", row["id"], number, tuple(exchange.get("input") or ()), _identity(exchange))
+        corrected = names.get(key)
+        if corrected is not None:
+            return "foreground_by_reviewed_rename", corrected
+    if kind in {"foreground_mismatch", "foreground_ambiguous"} or (kind == "background" and not exchange.get("input")):
+        identity = _identity(exchange)
+        key = ("reviewed_foreground_reference", row["id"], number, tuple(exchange.get("input") or ()), identity)
+        if identity not in catalog and key in names:
+            return "foreground_by_reviewed_reference", names[key]
+    return kind, supplier
+
+
+def original_doi(row):
+    return str(row.get("original_doi") or "").strip().casefold().removeprefix("https://doi.org/")
+
+
+def record_details(row, dataset, foreground, findings):
+    result = {
+        "name": row["name"],
+        "slug": dataset["slug"],
+        "database": row["inventory_snapshot"].get("database"),
+        "version": row["semantic_version"],
+        "background": "UVEK 2025" if source_context(row) == TARGET else row["background_version"],
+        "direct_findings": dict(findings),
+        "study": original_doi(row) or row["inventory_snapshot"].get("database") or "unspecified",
+        "source_id": row["dataset_id"],
+        "declared_foreground_suppliers": sorted(foreground),
+    }
+    if "workbook_source" in row:
+        result["workbook_source"] = row["workbook_source"]
+    if "reviewed_supplier_corrections" in row:
+        result["reviewed_supplier_corrections"] = row["reviewed_supplier_corrections"]
+    return result
+
+
+def audit_native(rows, datasets, latest, known_missing, codes, names, provider):
+    catalog = provider.load_technosphere(TARGET.technosphere).identities
+    results = {}
+    validation_errors = Counter()
+    all_findings = Counter()
+    for row in rows:
+        rid = row["dataset_id"]
+        foreground = set()
+        findings = Counter()
+        snapshot = row["inventory_snapshot"]
+        exchanges = []
+        original_indices = []
+        inactive = []
+        for number, exchange in enumerate(snapshot["exchanges"]):
+            if inactive_zero_demand(exchange):
+                findings[INACTIVE_EXCHANGE] += 1
+                inactive.append(number)
+                continue
+            if exchange["type"] in TECH_TYPES:
+                kind, supplier = classify_exchange(row, number, exchange, known_missing, codes, names, catalog, latest)
+                if kind != "background":
+                    findings[kind] += 1
+                    if supplier is not None:
+                        foreground.add(supplier)
+                    continue
+            if exchange["type"] == "substitution":
+                exchange = {**exchange, "type": "technosphere"}
+            exchanges.append(exchange)
+            original_indices.append(number)
+        report = validate_background_links([{"exchanges": exchanges}], TARGET, provider)
+        errors = []
+        for issue in report.issues:
+            if issue.severity.value != "error":
+                continue
+            index = None
+            if issue.path.startswith("datasets[0].exchanges["):
+                index = original_indices[int(issue.path.split("[")[-1].removesuffix("]"))]
+            errors.append(
+                {"code": issue.code, "exchange_index": index, "identity": dict(issue.details.get("identity", {}))}
+            )
+        foreground_error = findings.keys() - FOREGROUND_MATCHES - {INACTIVE_EXCHANGE}
+        validation_errors.update(error["code"] for error in errors)
+        all_findings.update(findings)
+        findings.update(error["code"] for error in errors)
+        results[rid] = record_details(row, datasets[rid], foreground, findings)
+        if inactive:
+            results[rid]["inactive_zero_exchange_indices"] = inactive
+        results[rid]["dry_run"] = {
+            "status": "blocked" if errors or foreground_error else "validated",
+            "error_codes": sorted({error["code"] for error in errors}),
+            "findings": errors,
+        }
+    return results, {
+        "datasets": len(rows),
+        "gathered_exchange_findings": dict(all_findings),
+        "dry_runs": dict(Counter(row["dry_run"]["status"] for row in results.values())),
+        "dry_run_error_codes": dict(validation_errors),
+    }
+
+
+def dependency_coverage(records, priorities, scope, *, published_ids=None):
+    """Count checked systems and distinguish crosswalk work from other blockers."""
+    mappings = defaultdict(set)
+    for index, supplier in enumerate(priorities):
+        if supplier["outcome"] in MAPPING_BLOCKERS:
+            for rid in supplier["dataset_ids"]:
+                mappings[rid].add(index)
+
+    available = set(records)
+    if published_ids is None:
+        published_ids = available
+    passed = {rid for rid, row in records.items() if row.get("dry_run", {}).get("status") in PASSED_STATUSES}
+    tolerated = MAPPING_BLOCKERS | FOREGROUND_MATCHES | {"keep", INACTIVE_EXCHANGE}
+    complete_by_background = Counter()
+    verified_helpers = {}
+    observed_mapping_counts = Counter()
+    reachable = Counter()
+    sole_blocker_systems = defaultdict(list)
+    grouped_blockers = defaultdict(list)
+    for rid, row in records.items():
+        visited = set()
+        pending = [rid]
+        while pending:
+            node = pending.pop()
+            if node in visited:
+                continue
+            visited.add(node)
+            if node in records:
+                pending.extend(records[node]["declared_foreground_suppliers"])
+        if scope in ("all", "selected") and not visited <= available:
+            raise ValueError(f"Dataset {rid} links to a foreground excluded from the audit.")
+        blocked_by = visited - passed
+        mapping_gaps = {rule for node in blocked_by for rule in mappings.get(node, ())}
+        other_gaps = blocked_by - mappings.keys()
+        for node in blocked_by & mappings.keys():
+            if records[node]["direct_findings"].keys() - tolerated:
+                other_gaps.add(node)
+        row["dependency_coverage"] = {
+            "foreground_datasets": len(visited),
+            "passed": not blocked_by,
+            "blocking_foreground_ids": sorted(blocked_by - {rid}),
+            "crosswalk_blockers": len(mapping_gaps),
+            "other_observed_blockers": len(other_gaps),
+        }
+        if rid not in published_ids:
+            continue
+        if not blocked_by:
+            complete_by_background[row["background"]] += 1
+            for node in visited:
+                verified_helpers.update(records[node]["dry_run"].get("helper_provenance", {}))
+        observed_mapping_counts[len(mapping_gaps)] += 1
+        reachable.update(mapping_gaps)
+        if len(mapping_gaps) == 1 and not other_gaps:
+            (gap,) = mapping_gaps
+            sole_blocker_systems[gap].append(rid)
+        if 2 <= len(mapping_gaps) <= 3 and not other_gaps:
+            grouped_blockers[frozenset(mapping_gaps)].append(rid)
+    for index, supplier in enumerate(priorities):
+        if supplier["outcome"] in MAPPING_BLOCKERS:
+            system_ids = sorted(sole_blocker_systems[index])
+            supplier["dependent_systems"] = reachable[index]
+            supplier["systems_with_only_this_observed_blocker"] = len(system_ids)
+            supplier["dataset_ids_with_only_this_observed_blocker"] = system_ids
+    blocker_groups = [
+        {
+            "suppliers": [
+                {"identity": priorities[index]["identity"], "rule_id": priorities[index]["rule_id"]}
+                for index in sorted(
+                    gaps, key=lambda index: (priorities[index]["identity"], priorities[index]["rule_id"] or "")
+                )
+            ],
+            "dataset_ids": sorted(dataset_ids),
+        }
+        for gaps, dataset_ids in grouped_blockers.items()
+    ]
+    blocker_groups.sort(
+        key=lambda group: (
+            -len(group["dataset_ids"]),
+            len(group["suppliers"]),
+            [(supplier["identity"], supplier["rule_id"] or "") for supplier in group["suppliers"]],
+        )
+    )
+    return {
+        "verified_individually": len(passed & published_ids),
+        "verified_with_dependencies": sum(complete_by_background.values()),
+        "verified_with_dependencies_by_background": dict(complete_by_background),
+        "verified_helper_recipes": dict(sorted(verified_helpers.items())),
+        "systems_by_known_crosswalk_blocker_count": dict(sorted(observed_mapping_counts.items())),
+        "groups_of_two_or_three_observed_mapping_blockers": blocker_groups,
+    }
+
+
+def reviewed_helper_provenance(resource):
+    """Recognize the authored UVEK/public recipes and input-free cut-off stock."""
+    authored = {
+        decision["target"]["recipe_ref"]: decision["recipe"]
+        for decision in (*reviewed_clic_endpoints().values(), reviewed_electric_road_cable()[1])
+        if "recipe" in decision
+    }
+    authored.update(
+        (decision["recipe_id"], decision["recipe"]) for decision in reviewed_clic_recipe_alternatives().values()
+    )
+    provenance = {}
+    for recipe_id, recipe in resource["recipes"].items():
+        if recipe.get("source_input_omissions"):
+            continue
+        if recipe == authored.get(recipe_id):
+            provenance[recipe_id] = "uvek_or_public"
+        elif recipe.get("zero_burden") and not recipe["inputs"] and not recipe.get("parameters"):
+            provenance[recipe_id] = "input_free_cutoff_stock"
+    return provenance
+
+
+def unreviewed_recipe_roots(resource, provenance):
+    """Identify recipes whose generated inventories would fail the provenance check."""
+    recipes = resource["recipes"]
+
+    @cache
+    def approved(recipe_id):
+        return recipe_id in provenance and all(
+            approved(exchange["recipe"]) for exchange in recipes[recipe_id]["inputs"] if "recipe" in exchange
+        )
+
+    return {recipe_id for recipe_id in recipes if not approved(recipe_id)}
+
+
+def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *, foreground=None):
+    """Check a reviewed supplier for losses and unverified recipe inputs before a dry run."""
+    outcome, rule_id, _ = supplier_review(
+        resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, foreground=foreground
+    )
+    if outcome != "keep":
+        return outcome, rule_id
+    ((operation, rule),) = candidates
+    decision = decisions[rule_id]
+    owner = _reviewed_owner(foreground)
+    if native_alternative_for_owner(decision, owner):
+        return outcome, rule_id
+    if rule.get("technosphere_information_loss"):
+        return INFORMATION_LOSS, rule_id
+    if operation == "replace":
+        alternate = decision.get("recipe_alternative", {})
+        recipe = (
+            alternate["recipe_id"] if owner in alternate.get("foregrounds", ()) else rule["target"].get("recipe_ref")
+        )
+        if recipe in unreviewed_recipes:
+            return UNREVIEWED_HELPER, rule_id
+    return outcome, rule_id
+
+
+def generated_helper_provenance(result, reviewed):
+    """Report provenance for every helper generated by the executed migration."""
+    generated_codes = set()
+    for stage in result.report.stages:
+        generated_codes.update(stage.metrics.get("generated_dataset_codes", ()))
+    recipes = {
+        dataset["code"]: dataset["brightpath_conversion"]["recipe_id"]
+        for dataset in result.value.data
+        if dataset.get("code") in generated_codes
+    }
+    if recipes.keys() != generated_codes:
+        raise ValueError("The migrated inventory is missing a generated helper from its migration report.")
+    return {recipe_id: reviewed.get(recipe_id, "unreviewed") for recipe_id in sorted(set(recipes.values()))}
+
+
+def lift_to_hub(profile, suppliers, provider):
+    """Run BrightPath on distinct, source-validated background links in a dry-run census."""
+    if profile.technosphere == UVEK_IMPORT_SOURCE:
+        return {identity: (identity,) for identity in suppliers}, ()
+    snapshot = {**FOREGROUND, "exchanges": [{**FOREGROUND, "type": "production", "amount": 1}]}
+    for index, identity in enumerate(suppliers):
+        snapshot["exchanges"].append(
+            {
+                **dict(zip(FIELDS, identity, strict=True)),
+                "type": "technosphere",
+                "amount": 1,
+                "clic_census_index": index,
+            }
+        )
+    hub = BackgroundContext(UVEK_IMPORT_SOURCE, profile.biosphere)
+    run = execute_background_migration(document([snapshot], profile), hub, provider, SCREEN)
+    if not run.succeeded:
+        return {}, tuple(sorted({issue.code for issue in run.report.issues if issue.severity.value == "error"}))
+    mapped = defaultdict(list)
+    for exchange in run.value.data[0]["exchanges"][1:]:
+        mapped[suppliers[exchange["clic_census_index"]]].append(_identity(exchange))
+    return {identity: tuple(mapped[identity]) for identity in suppliers}, ()
+
+
+def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, provider, workbook_counterparts):
+    """Follow active foreground links using the archive's complete supplier index."""
+
+    @cache
+    def source_catalog(profile):
+        return provider.load_technosphere(profile).identities
+
+    selected = set(dataset_ids)
+    pending = list(dataset_ids)
+    while pending:
+        rid = pending.pop()
+        if rid in workbook_counterparts:
+            continue
+        row = latest[rid]
+        catalog = source_catalog(source_context(row).technosphere)
+        for number, exchange in enumerate(row["inventory_snapshot"]["exchanges"]):
+            if exchange["type"] not in TECH_TYPES or inactive_zero_demand(exchange):
+                continue
+            _, supplier = classify_exchange(row, number, exchange, known_missing, codes, names, catalog, latest)
+            if supplier is not None and supplier not in selected:
+                selected.add(supplier)
+                pending.append(supplier)
+    return {rid: row for rid, row in latest.items() if rid in selected}
+
+
+def main(
+    folder, scope, verify_calls, output_path=None, vehicle_workbooks=None, premise_workbooks=None, *, dataset_ids=()
+):
+    migration_manifest = DATA_DIR / "migrations" / "RESOURCE_MANIFEST.json"
+    manifest_digest = hashlib.sha256(migration_manifest.read_bytes()).hexdigest()
+    datasets, latest, versions, known_missing, archive_sha256 = read_archive(folder)
+    if dataset_ids and scope != "all":
+        raise ValueError("Explicit dataset IDs require --scope all so dependencies can use any profile.")
+    if unknown := set(dataset_ids) - latest.keys():
+        raise ValueError(f"Unknown published CLIC dataset IDs: {sorted(unknown)}.")
+    workbook_evidence = VEHICLE_ALIASES.read_bytes()
+    workbook_proof = json.loads(workbook_evidence)
+    if workbook_proof["archive_sha256"] != archive_sha256:
+        workbook_proof = None
+    workbook_dependencies = {}
+    if vehicle_workbooks is not None:
+        if workbook_proof is None:
+            raise ValueError("The vehicle workbook review belongs to a different CLIC archive.")
+        count, workbook_dependencies = verify_workbook_sources(vehicle_workbooks, workbook_proof)
+        print(f"Verified supplier evidence in {count} original vehicle workbooks.", flush=True)
+    provider = PackageCatalogProvider()
+    workbook_dependencies = {
+        rid: normalize_workbook_dependency(row, provider) for rid, row in workbook_dependencies.items()
+    }
+    workbook_counterparts = (
+        verify_workbook_counterparts(vehicle_workbooks, workbook_proof, workbook_dependencies, provider)
+        if workbook_dependencies and scope == "all" and verify_calls
+        else {}
+    )
+    codes, names = archive_indices(latest, versions, workbook_proof, workbook_dependencies)
+    rename_evidence = FOREGROUND_RENAMES.read_bytes()
+    rename_proof = json.loads(rename_evidence)
+    rename_evidence_sha256 = None
+    foreground_supplier_findings = {}
+    if rename_proof["archive_sha256"] == archive_sha256:
+        names.update(verified_foreground_renames(latest, codes, rename_proof))
+        names.update(verified_foreground_references(latest, versions, codes, names, rename_proof))
+        foreground_supplier_findings = verified_foreground_supplier_intent_findings(latest, rename_proof)
+        rename_evidence_sha256 = hashlib.sha256(rename_evidence).hexdigest()
+    premise_evidence = PREMISE_LINKS.read_bytes()
+    premise_proof = json.loads(premise_evidence)
+    premise_matches_archive = premise_proof["archive_sha256"] == archive_sha256
+    foreground_quantity_findings = (
+        {
+            (finding["dataset_id"], finding["semantic_version"]): finding
+            for finding in premise_proof.get("open_foreground_quantity_findings", ())
+        }
+        if premise_matches_archive
+        else {}
+    )
+    premise_evidence_sha256 = None
+    if premise_workbooks is not None:
+        if not premise_matches_archive:
+            raise ValueError("The Premise workbook review belongs to a different CLIC archive.")
+        premise_bindings = verify_premise_workbook_links(premise_workbooks, premise_proof, latest, versions)
+        names.update(premise_bindings)
+        restored = restore_premise_suppliers(premise_workbooks, premise_proof, latest, provider)
+        latest.update(restored)
+        premise_evidence_sha256 = hashlib.sha256(premise_evidence).hexdigest()
+        print(f"Verified {len(premise_bindings)} CLIC links against original Premise workbooks.", flush=True)
+        if restored:
+            print(f"Restored reviewed workbook background suppliers in {len(restored)} inventories.", flush=True)
+    published_ids = set(latest)
+    latest.update(workbook_dependencies)
+    datasets.update({rid: {"slug": None} for rid in workbook_dependencies})
+    if dataset_ids:
+        selected_rows = select_dependency_closure(
+            dataset_ids, latest, known_missing, codes, names, provider, workbook_counterparts
+        )
+        scope = "selected"
+        print(
+            f"Selected {len(selected_rows)} inventories from {len(set(dataset_ids))} requested CLIC records.",
+            flush=True,
+        )
+    else:
+        selected_rows = latest
+    profile_groups = defaultdict(list)
+    for rid, row in selected_rows.items():
+        if rid in workbook_counterparts:
+            continue
+        context = source_context(row)
+        if context.technosphere.family == "ecoinvent" and (
+            scope in ("all", "selected") or (scope == "3.12" and context.technosphere.version == "3.12")
+        ):
+            profile_groups[context].append(row)
+
+    supplier_notes = {}
+    foreground_edges = defaultdict(set)
+    datasets_out = {
+        rid: {
+            **record_details(workbook_dependencies[rid], datasets[rid], (), {}),
+            "native_counterpart": {key: value for key, value in reviewed.items() if key != "helper_inventory"},
+            "dry_run": {
+                "status": "validated",
+                "error_codes": [],
+                "helper_provenance": (
+                    {reviewed["helper_inventory"]["code"]: "uvek_or_public"} if "helper_inventory" in reviewed else {}
+                ),
+            },
+        }
+        for rid, reviewed in workbook_counterparts.items()
+        if rid in selected_rows
+    }
+    summaries = {}
+    if scope in ("all", "native", "selected"):
+        native_rows = [row for row in selected_rows.values() if source_context(row) == TARGET]
+        print(f"Validating {len(native_rows)} native UVEK 2025 foregrounds", flush=True)
+        native, summaries["UVEK 2025"] = audit_native(
+            native_rows, datasets, latest, known_missing, codes, names, provider
+        )
+        datasets_out.update(native)
+        print("UVEK 2025", summaries["UVEK 2025"], flush=True)
+    if profile_groups:
+        resource = load_uvek_technosphere_resource()
+        reviewed_helpers = reviewed_helper_provenance(resource)
+        unreviewed_recipes = unreviewed_recipe_roots(resource, reviewed_helpers)
+        index = reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
+        ledger = load_uvek_quality_review()["decisions"]
+        hub_catalog = provider.load_technosphere(UVEK_IMPORT_SOURCE).identities
+
+    @cache
+    def review_hub_supplier(hub, rid=None):
+        outcome, rule = screen_uvek_supplier(
+            resource,
+            index.get(hub, ()),
+            ledger,
+            unreviewed_recipes,
+            foreground=migration_snapshot(latest[rid]) if rid is not None else None,
+        )
+        return outcome, hub, rule
+
+    for profile, rows in sorted(
+        profile_groups.items(), key=lambda item: tuple(map(int, item[0].technosphere.version.split(".")))
+    ):
+        version = profile.technosphere.version
+        count_from_workbooks = sum(row["dataset_id"] in workbook_dependencies for row in rows)
+        count_published = len(rows) - count_from_workbooks
+        print(f"Screening {count_published} ecoinvent {version} foregrounds", flush=True)
+        try:
+            source_catalog = provider.load_technosphere(profile.technosphere).identities
+        except CatalogNotFoundError:
+            summaries[version] = {"datasets": count_published, "source_catalog_missing": True}
+            continue
+        supplier_uses = defaultdict(Counter)
+        dataset_findings = defaultdict(Counter)
+        targets = defaultdict(set)
+        workbook_bindings = defaultdict(list)
+        inactive_exchanges = defaultdict(list)
+        for row in rows:
+            rid = row["dataset_id"]
+            snapshot = row["inventory_snapshot"]
+            counts = dataset_findings[rid]
+            for number, exchange in enumerate(snapshot["exchanges"]):
+                if exchange["type"] not in TECH_TYPES:
+                    continue
+                if inactive_zero_demand(exchange):
+                    counts[INACTIVE_EXCHANGE] += 1
+                    inactive_exchanges[rid].append(number)
+                    continue
+                classification, target_rid = classify_exchange(
+                    row, number, exchange, known_missing, codes, names, source_catalog, latest
+                )
+                if classification != "background":
+                    counts[classification] += 1
+                    if target_rid is not None:
+                        foreground_edges[rid].add(target_rid)
+                        if target_rid in workbook_counterparts:
+                            workbook_bindings[rid].append((exchange, target_rid))
+                    # Never feed archive foreground references to the supplier crosswalk.
+                    targets[rid].add(tuple(str(exchange.get(key) or "") for key in FIELDS))
+                    continue
+                identity = _identity(exchange)
+                supplier_uses[identity][rid] += 1
+        audited = tuple(sorted(identity for identity in supplier_uses if identity in source_catalog))
+        lifted, fatal = lift_to_hub(profile, audited, provider)
+        for identity, uses in sorted(supplier_uses.items()):
+            if identity not in source_catalog:
+                findings = [("source_catalog_unlinked", identity, None)]
+            elif fatal:
+                findings = [("version_route_error", identity, None)]
+            elif not lifted[identity] or any(x not in hub_catalog for x in lifted[identity]):
+                findings = [("version_route_unlinked", identity, None)]
+            else:
+                findings = [review_hub_supplier(hub) for hub in lifted[identity]]
+            for rid, count in uses.items():
+                reviewed = [
+                    (
+                        review_hub_supplier(hub, rid)
+                        if outcome == OUTSIDE_FOREGROUND_SCOPE or "native_alternative" in ledger.get(rule, {})
+                        else (outcome, hub, rule)
+                    )
+                    for outcome, hub, rule in findings
+                ]
+                for kind in {outcome for outcome, *_ in reviewed}:
+                    dataset_findings[rid][kind] += count
+                for key in reviewed:
+                    note = supplier_notes.setdefault(key, {"uses": Counter(), "source_versions": defaultdict(set)})
+                    note["uses"][rid] += count
+                    note["source_versions"][version].add(rid)
+
+        calls = Counter()
+        errors = Counter()
+        no_quality_block = 0
+        for row in rows:
+            rid = row["dataset_id"]
+            outcome = dataset_findings[rid]
+            quantity_finding = foreground_quantity_findings.get((rid, row["semantic_version"]))
+            supplier_findings = foreground_supplier_findings.get(rid, ())
+            if quantity_finding:
+                outcome[FOREGROUND_QUANTITY_REVIEW] += 1
+            if supplier_findings:
+                outcome[FOREGROUND_SUPPLIER_INTENT_REVIEW] += len(supplier_findings)
+            has_block = outcome.keys() - FOREGROUND_MATCHES - {"keep", INACTIVE_EXCHANGE}
+            if not has_block:
+                no_quality_block += 1
+            details = record_details(row, datasets[rid], foreground_edges[rid], outcome)
+            if quantity_finding:
+                details["foreground_quantity_finding"] = quantity_finding
+            if supplier_findings:
+                details["foreground_supplier_intent_findings"] = supplier_findings
+            snapshot = migration_snapshot(row)
+            if rid in inactive_exchanges:
+                inactive = inactive_exchanges[rid]
+                details["inactive_zero_exchange_indices"] = inactive
+                removed = set(inactive)
+                snapshot = {
+                    **snapshot,
+                    "exchanges": [
+                        exchange for number, exchange in enumerate(snapshot["exchanges"]) if number not in removed
+                    ],
+                }
+            if verify_calls and not has_block:
+                result = execute_background_migration(
+                    document([snapshot], profile), TARGET, provider, POLICY, targets[rid]
+                )
+                new_errors = {issue.code for issue in result.report.issues if issue.severity.value == "error"}
+                if result.succeeded and workbook_bindings[rid]:
+                    bindings = workbook_bindings[rid]
+                    new_errors.update(
+                        validate_workbook_bindings(result.value.data, bindings, workbook_counterparts, provider)
+                    )
+                    details["native_workbook_dependencies"] = sorted({dependency for _, dependency in bindings})
+                helpers = generated_helper_provenance(result, reviewed_helpers) if result.succeeded else {}
+                if "unreviewed" in helpers.values():
+                    new_errors.add(UNREVIEWED_HELPER)
+                    outcome[UNREVIEWED_HELPER] += 1
+                    details["direct_findings"][UNREVIEWED_HELPER] = outcome[UNREVIEWED_HELPER]
+                errors.update(new_errors)
+                details["dry_run"] = {
+                    "status": "blocked" if new_errors else "migrated",
+                    "error_codes": sorted(new_errors),
+                    "blocking_rule_ids": sorted(
+                        {
+                            finding.details["rule_id"]
+                            for finding in (*result.report.issues, *result.report.losses)
+                            if finding.code in new_errors and "rule_id" in finding.details
+                        }
+                    ),
+                }
+                if helpers:
+                    details["dry_run"]["helper_provenance"] = helpers
+                quantity_basis = [
+                    {
+                        "rule_id": finding.details["rule_id"],
+                        **finding.details["foreground_quantity_basis"],
+                    }
+                    for finding in result.report.issues
+                    if finding.code == "migration.uvek_supplier_quality_approved"
+                    and "foreground_quantity_basis" in finding.details
+                ]
+                if result.succeeded and quantity_basis:
+                    details["dry_run"]["foreground_quantity_basis"] = quantity_basis
+                calls[details["dry_run"]["status"]] += 1
+            datasets_out[rid] = details
+        totals = Counter()
+        for first in dataset_findings.values():
+            totals.update(first)
+        summaries[version] = {
+            "datasets": count_published,
+            "unique_background_links": len(supplier_uses),
+            "source_validated": len(audited),
+            "with_no_technosphere_blocker": no_quality_block,
+            "gathered_exchange_findings": dict(totals),
+            "version_route_error_codes": fatal,
+            "dry_runs": dict(calls),
+            "dry_run_error_codes": dict(errors),
+        }
+        if count_from_workbooks:
+            summaries[version]["workbook_dependencies"] = count_from_workbooks
+        print(version, summaries[version], flush=True)
+    priorities = []
+    for (outcome, identity, rule), details in supplier_notes.items():
+        uses = details["uses"]
+        groups = {datasets_out[rid]["study"] for rid in uses}
+        priorities.append(
+            {
+                "outcome": outcome,
+                "identity": identity,
+                "rule_id": rule,
+                "datasets": len(uses),
+                "project_groups": len(groups),
+                "exchanges": sum(uses.values()),
+                "source_versions": {v: len(ids) for v, ids in details["source_versions"].items()},
+                "dataset_ids": sorted(uses),
+            }
+        )
+    if scope in ("all", "selected") and datasets_out.keys() != selected_rows.keys():
+        raise ValueError(f"The audit omitted {len(selected_rows.keys() - datasets_out.keys())} inventories.")
+    coverage = dependency_coverage(datasets_out, priorities, scope, published_ids=published_ids)
+    workbook_out = {rid: row for rid, row in datasets_out.items() if rid in workbook_dependencies}
+    coverage["verified_workbook_dependencies"] = sum(
+        row["dependency_coverage"]["passed"] for row in workbook_out.values()
+    )
+    coverage["verified_native_workbook_counterparts"] = len(workbook_counterparts.keys() & datasets_out.keys())
+    priorities.sort(
+        key=lambda row: (-row.get("systems_with_only_this_observed_blocker", 0), -row["datasets"], row["identity"])
+    )
+    if hashlib.sha256(migration_manifest.read_bytes()).hexdigest() != manifest_digest:
+        raise ValueError("The packaged migration manifest changed during the CLIC audit.")
+    output = {
+        "scope": scope,
+        "migration_target": asdict(TARGET),
+        "archive_sha256": archive_sha256,
+        "migration_manifest_sha256": manifest_digest,
+        "workbook_evidence_sha256": hashlib.sha256(workbook_evidence).hexdigest() if workbook_proof else None,
+        "premise_workbook_evidence_sha256": premise_evidence_sha256,
+        "foreground_rename_evidence_sha256": rename_evidence_sha256,
+        "profiles": summaries,
+        "coverage": coverage,
+        "priority_suppliers": priorities,
+        "datasets": {rid: row for rid, row in datasets_out.items() if rid in published_ids},
+        "workbook_dependencies": workbook_out,
+    }
+    if dataset_ids:
+        output["requested_dataset_ids"] = sorted(set(dataset_ids))
+    out = output_path or folder / f'clic-uvek-2025-{scope}{"" if verify_calls else "-screen"}.json'
+    out.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
+    print(
+        f"Verified {coverage['verified_individually']} inventories individually and "
+        f"{coverage['verified_with_dependencies']} with their foreground dependencies.",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--scope", choices=("all", "3.12", "native"), default="all")
+    parser.add_argument(
+        "--dataset-id",
+        dest="dataset_ids",
+        type=int,
+        action="append",
+        default=[],
+        help="Audit this published CLIC record and its dependencies. Repeat to select several records.",
+    )
+    parser.add_argument("--dry-runs", action="store_true")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--vehicle-workbooks", type=Path, help="Verify evidence against the original vehicle workbooks."
+    )
+    parser.add_argument(
+        "--premise-workbooks", type=Path, help="Verify the recorded links against the original Premise workbooks."
+    )
+    args = parser.parse_args()
+    if args.dataset_ids and args.scope != "all":
+        parser.error("--dataset-id requires --scope all")
+    main(
+        args.folder,
+        args.scope,
+        args.dry_runs,
+        args.output,
+        args.vehicle_workbooks,
+        args.premise_workbooks,
+        dataset_ids=args.dataset_ids,
+    )

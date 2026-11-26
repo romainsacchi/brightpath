@@ -331,8 +331,11 @@ removed from the exported document. A failed ZIP write leaves the previous
 archive intact. Repeated installed-package checks exposed this independent
 format issue; the reviewed migration resources are unchanged.
 
-Cross-family routes to and from ecoinvent pass through UVEK 2025 and retain
-that route's limits, heuristic findings, proxy policies, and foreground recipes.
+Incoming cross-family conversion uses the direct ecoinvent 3.12 cut-off to
+UVEK 2025 route and retains its supplier decisions, heuristic findings, proxy
+policies and foreground recipes. An incoming operation targeting UVEK 2026
+then applies the explicit 2025 → 2026 bridge. Outgoing conversion uses the
+independently reviewed UVEK 2025 export rules.
 The ``1.0.0a11`` publisher-correspondence expansion supports 1,424 native UVEK
 2026 supplier identities for export to ecoinvent 3.12 cut-off, including 1,070
 new reference-function correspondences. The published ``1.0.0a10`` contains 354.

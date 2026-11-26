@@ -3,10 +3,12 @@
 import json
 from collections import defaultdict
 from copy import deepcopy
+from dataclasses import asdict
 
 import pytest
 
 from brightpath import DATA_DIR, TechnosphereProfile
+from brightpath.background.migration import UVEK_IMPORT_SOURCE
 from brightpath.background.reference_signs import select_profile_sign_rules
 from scripts import review_uvek_chemical_heat as heat
 from scripts.review_uvek_reference_signs import compiled_venting_rule, rule_binding
@@ -27,7 +29,14 @@ def original_resource():
                 row = next(r for r in later["records"] if r["rule_id"] == rule["id"])
                 assert rule == row["compiled_rule"]
             else:
-                assert compiled_venting_rule(decision) == rule
+                historical = compiled_venting_rule(decision)
+                actual = deepcopy(rule)
+                if rule["id"] in {"bp-9f7197c47047750a", "bp-e1fa2902468e8014"}:
+                    # The active route has a separate scoped CLIC review for this exact profile.
+                    for comparison in (historical, actual):
+                        profiles = comparison["reference_flow_sign_review"]["profiles"]
+                        profiles[:] = [row for row in profiles if row["source_profile"] != asdict(UVEK_IMPORT_SOURCE)]
+                assert historical == actual
             resource["replace"][index] = deepcopy(decision["original_rule"])
     # Test the original frozen composition stage, before later scoped water reviews.
     water = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_water_review.json").read_text())

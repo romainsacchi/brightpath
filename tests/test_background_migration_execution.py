@@ -434,6 +434,64 @@ def test_graphite_anode_market_is_disaggregated_from_38_to_39():
     assert {exchange["location"] for exchange in exchanges} == {"CN", "RoW"}
 
 
+@pytest.mark.parametrize("location", ["RER", "RoW"])
+@pytest.mark.parametrize("market", [False, True])
+def test_acrylic_binder_migration_preserves_solids_between_38_and_39(location, market):
+    dry = "acrylic binder, without water, in 34% solution state"
+    wet = "acrylic binder, with water, in 54% solution state"
+    name_before = f"market for {dry}" if market else "acrylic binder production, product in 34% solution state"
+    name_after = f"market for {wet}" if market else "acrylic binder production, with water, in 54% solution state"
+    dry_identity = (name_before, dry, location, "kilogram")
+    wet_identity = (name_after, wet, location, "kilogram")
+    source, target = background("3.8"), background("3.9")
+    original = document(source, technosphere_exchange(dry_identity, amount=5.4))
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(source.technosphere, {dry_identity}),
+            TechnosphereCatalog(target.technosphere, {wet_identity}),
+        ]
+    )
+
+    forward = execute_background_migration(original, target, provider)
+    assert forward.succeeded, forward.report.to_json()
+    (wet_demand,) = forward.value.data[0]["exchanges"]
+    assert technosphere_identity(wet_demand) == wet_identity
+    assert wet_demand["amount"] == pytest.approx(10)
+
+    reverse = execute_background_migration(forward.value, source, provider, MigrationPolicy.permissive())
+    assert reverse.succeeded, reverse.report.to_json()
+    (dry_demand,) = reverse.value.data[0]["exchanges"]
+    assert technosphere_identity(dry_demand) == dry_identity
+    assert dry_demand["amount"] == pytest.approx(5.4)
+    assert original.data[0]["exchanges"][0]["amount"] == 5.4
+
+
+def test_swiss_high_pressure_gas_volume_follows_the_39_reference_state():
+    product = "natural gas, high pressure"
+    identity = (f"market for {product}", product, "CH", "cubic meter")
+    source, target = background("3.8"), background("3.9")
+    original = document(source, technosphere_exchange(identity, amount=2.0))
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(source.technosphere, {identity}),
+            TechnosphereCatalog(target.technosphere, {identity}),
+        ]
+    )
+
+    forward = execute_background_migration(original, target, provider)
+    assert forward.succeeded
+    (standard_volume,) = forward.value.data[0]["exchanges"]
+    assert technosphere_identity(standard_volume) == identity
+    assert standard_volume["amount"] == pytest.approx(2 * 288.15 / 273.15)
+    assert original.data[0]["exchanges"][0]["amount"] == 2
+
+    reverse = execute_background_migration(forward.value, source, provider, MigrationPolicy.permissive())
+    assert reverse.succeeded
+    (normal_volume,) = reverse.value.data[0]["exchanges"]
+    assert technosphere_identity(normal_volume) == identity
+    assert normal_volume["amount"] == pytest.approx(2)
+
+
 def test_biosphere_replacement_runs_independently_of_technosphere():
     source = background("3.10", "3.10")
     target = background("3.10", "3.11")

@@ -1,0 +1,384 @@
+{
+  "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
+  "source_commit": "https://github.com/polca/premise/tree/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories",
+  "open_foreground_quantity_findings": [
+    {
+      "dataset_id": 2030,
+      "semantic_version": "1.0.0",
+      "exchange_indices": [12, 18, 20],
+      "workbook": "lci-hydrogen-coal-gasification_CCS.xlsx",
+      "sheet": "Sheet1",
+      "cells": ["B28", "B32", "B34", "B35", "B36"],
+      "reason": "The freshwater return formula subtracts evaporation per kilogram of captured CO2 from water quantities per kilogram of hydrogen. It lacks the captured CO2 multiplier and includes the desalinated input already counted in the separate wastewater exchange. Confirm the basis of cooling-water input and the allocation of both discharge streams before treating the quantities as verified."
+    }
+  ],
+  "supplier_corrections": [
+    {
+      "workbook": "lci-synfuels-from-FT.xlsx",
+      "sha256": "a74d30ac6abccb5bb80a04a2967b6ebdd82945421240c27587ca11b924e73ac8",
+      "workbook_revision": "https://github.com/polca/premise/blob/b333de75b47bd720f57203cd12a763c3dcbb1b8f/premise/data/additional_inventories/lci-synfuels-from-FT.xlsx",
+      "source_profile": {"family": "ecoinvent", "version": "3.9", "system_model": "cutoff"},
+      "consumers": {"2833": 1, "2834": 1},
+      "archived_supplier": ["market for hydrogen, liquid", "hydrogen, liquid", "RER", "kilogram"],
+      "workbook_supplier": ["market for hydrogen, gaseous, low pressure", "hydrogen, gaseous, low pressure", "RER", "kilogram"],
+      "release_supplier": ["hydrogen production, steam reforming", "hydrogen, gaseous", "RER", "kilogram"],
+      "hub_supplier": ["hydrogen production, steam methane reforming", "hydrogen, gaseous, low pressure", "RER", "kilogram"],
+      "confidence": "medium",
+      "reason": "The Premise workbook specifies a European low-pressure gas market for both feed inputs. The archived 3.9 label instead migrates to a delivered 200-bar merchant product. The regional reforming supplier in 3.9 migrates to the 25-bar producer in 3.12. Use that producer as a proxy for the European low-pressure production mix and keep the original reagent mass.",
+      "evidence": [
+        "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf",
+        "https://www.iea.org/reports/northwest-european-hydrogen-monitor-2025/executive-summary"
+      ]
+    }
+  ],
+  "workbooks": {
+    "lci-hydrogen-coal-gasification.xlsx": "92ac7c81bcfc17e5a0cfad37c3139c1d1eab3a3b7cb9f829db23d804b40c79a2",
+    "lci-hydrogen-coal-gasification_CCS.xlsx": "a895e2209e62ab5add61218d01461993ef2cf243d1ac894c4ee1977455967a99",
+    "lci-hydrogen-electrolysis.xlsx": "46ee1f4a6828adc90cc2fd05cf48a4b2d3693cbd29eff73a5c47085f64fd31d3",
+    "lci-ammonia.xlsx": "ddebc4d6c8dc8b26d84809de05f28bd802261643e25eac20ac335cafbf26d6f0",
+    "lci-synfuels-from-methanol-from-cement-plant.xlsx": "9572e2684ca9f42140980f2d4181fb6043aefda32bafcd865a5e426671a85449",
+    "lci-synfuels-from-methanol-from-coal-with-CCS.xlsx": "627916a32435ce15d45252b34d9ac06eab59a9cf9ff1710534c44610f4f1d5a1",
+    "lci-synfuels-from-methanol-from-coal.xlsx": "e47ff00246d2826d5c7780d2547e6f435192a5534f56f31d965e1c306c26f2ef",
+    "lci-synfuels-from-methanol-from-electrolysis.xlsx": "0813c4594c0924b46b130c295b84b2afc18de5e767e44d4727cee67d67eb0215",
+    "lci-synfuels-from-methanol-from-wood.xlsx": "d897cb5764b0d2be1db00a900af1411764057cd9d75d62a0b4724728c83567cf",
+    "lci-Carma-CCS.xlsx": "d7730a087717eca7ac4044f6edb2eed3eeb2caaa4a657db6b2bd1af38afc3b1c",
+    "lci-hydrogen-smr-atr-biogas.xlsx": "11707c10d2b00a19d2a52e3c59bda51c0b2ee4a947f1efae441e95d6411d3922",
+    "lci-hydrogen-smr-atr-natgas.xlsx": "8a280717b91a4657218188e206510456a5a8c69e4723394a617a1920849449e7",
+    "lci-hydrogen-wood-gasification.xlsx": "87011f945bbec96cd89e1d4c95449512ea0c5788d19d709a437a9bb530748a0c",
+    "lci-biogas.xlsx": "306a4e40295e90ced1c98fb6a1d2f961024ba162c2a5a8d21e59faa36ac8b3e7",
+    "lci-hydrogen-pyrolysis.xlsx": "57a0fd2a938643e1f39fb04940c086cd732d0b9805c3c4eb6b3abe6d9dc7772f",
+    "lci-synfuels-from-methanol.xlsx": "586bd58a4efdbf49548cffb0c5ca95f3ce3090a4a6abacacc8d2c77360af1a6d",
+    "lci-carbon-capture.xlsx": "299d30c1c845d5ab284f05a510e8a378381e9bac930cc5c1fdc50bcaaf781e9f"
+  },
+  "suppliers": {
+    "2027": "lci-hydrogen-coal-gasification.xlsx",
+    "2030": "lci-hydrogen-coal-gasification_CCS.xlsx",
+    "2049": "lci-hydrogen-electrolysis.xlsx",
+    "4": "lci-Carma-CCS.xlsx",
+    "1616": "lci-biogas.xlsx",
+    "2087": "lci-hydrogen-pyrolysis.xlsx",
+    "2909": "lci-synfuels-from-methanol-from-electrolysis.xlsx",
+    "1769": "lci-carbon-capture.xlsx"
+  },
+  "links": [
+    {
+      "consumer_workbook": "lci-ammonia.xlsx",
+      "supplier_id": 2027,
+      "consumers": {
+        "1115": 8
+      }
+    },
+    {
+      "consumer_workbook": "lci-ammonia.xlsx",
+      "supplier_id": 2030,
+      "consumers": {
+        "1116": 8
+      }
+    },
+    {
+      "consumer_workbook": "lci-ammonia.xlsx",
+      "supplier_id": 2049,
+      "consumers": {
+        "1117": 9
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-cement-plant.xlsx",
+      "supplier_id": 2049,
+      "consumers": {
+        "2843": 4,
+        "2844": 4,
+        "2845": 4,
+        "2846": 4,
+        "2847": 4,
+        "2848": 4,
+        "2849": 4,
+        "2850": 4
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-coal-with-CCS.xlsx",
+      "supplier_id": 2030,
+      "consumers": {
+        "2863": 3,
+        "2864": 3,
+        "2865": 3,
+        "2866": 3,
+        "2867": 3,
+        "2868": 3,
+        "2869": 3,
+        "2870": 3,
+        "2872": 7
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-coal.xlsx",
+      "supplier_id": 2027,
+      "consumers": {
+        "2881": 3,
+        "2882": 3,
+        "2883": 3,
+        "2884": 3,
+        "2885": 3,
+        "2886": 3,
+        "2887": 3,
+        "2888": 3
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-electrolysis.xlsx",
+      "supplier_id": 2049,
+      "consumers": {
+        "2899": 4,
+        "2900": 4,
+        "2901": 4,
+        "2902": 4,
+        "2903": 4,
+        "2904": 4,
+        "2905": 4,
+        "2906": 4
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-wood.xlsx",
+      "supplier_id": 2049,
+      "consumers": {
+        "2918": 4,
+        "2919": 4,
+        "2920": 4,
+        "2921": 4,
+        "2922": 4,
+        "2923": 4,
+        "2924": 4,
+        "2925": 4
+      }
+    },
+    {
+      "consumer_workbook": "lci-hydrogen-smr-atr-biogas.xlsx",
+      "supplier_id": 4,
+      "consumers": {
+        "2088": 23,
+        "2091": 6
+      }
+    },
+    {
+      "consumer_workbook": "lci-hydrogen-smr-atr-natgas.xlsx",
+      "supplier_id": 4,
+      "consumers": {
+        "2094": 23,
+        "2096": 6
+      }
+    },
+    {
+      "consumer_workbook": "lci-hydrogen-wood-gasification.xlsx",
+      "supplier_id": 4,
+      "consumers": {
+        "2106": 2,
+        "2108": 2
+      }
+    },
+    {
+      "consumer_workbook": "lci-ammonia.xlsx",
+      "supplier_id": 2087,
+      "consumers": {
+        "1119": 8
+      }
+    },
+    {
+      "consumer_workbook": "lci-hydrogen-smr-atr-biogas.xlsx",
+      "supplier_id": 1616,
+      "consumers": {
+        "2088": 24,
+        "2089": 23,
+        "2090": 21,
+        "2091": 23
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-coal-with-CCS.xlsx",
+      "supplier_id": 2909,
+      "consumers": {
+        "2871": 5,
+        "2872": 0
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol.xlsx",
+      "supplier_id": 2909,
+      "consumers": {
+        "2945": 4,
+        "2946": 0
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol-from-electrolysis.xlsx",
+      "supplier_id": 1769,
+      "consumers": {
+        "2908": 8
+      }
+    },
+    {
+      "consumer_workbook": "lci-synfuels-from-methanol.xlsx",
+      "supplier_id": 1769,
+      "consumers": {
+        "2946": 8
+      }
+    }
+  ],
+  "revised_demands": [
+    2847,
+    2848,
+    2903,
+    2904,
+    2922,
+    2923
+  ],
+  "workbook_label_updates": {
+    "4": [
+      {
+        "type": "technosphere",
+        "original": [
+          "carbon dioxide storage at hydrogen production plant, pre, pipeline 200km, storage 1000m",
+          "",
+          "RER",
+          "kilogram"
+        ],
+        "current_labels": [
+          "carbon dioxide storage at hydrogen production plant, pre, pipeline 200km, storage 1000m",
+          "carbon dioxide storage at hydrogen production plant, pre, pipeline 200km, storage 1000m"
+        ]
+      },
+      {
+        "type": "technosphere",
+        "original": [
+          "Selexol (Dimethylether of polyethylene glycol)",
+          "",
+          "RER",
+          "kilogram"
+        ],
+        "current_labels": [
+          "selexol (dimethylether of polyethylene glycol)",
+          "Selexol (Dimethylether of polyethylene glycol)"
+        ]
+      }
+    ],
+    "2088": [
+      {
+        "type": "biosphere",
+        "original": [
+          "Mercury",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Mercury II",
+          ""
+        ]
+      },
+      {
+        "type": "biosphere",
+        "original": [
+          "Particulates, < 2.5 um",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Particulate Matter, < 2.5 um",
+          ""
+        ]
+      }
+    ],
+    "2094": [
+      {
+        "type": "biosphere",
+        "original": [
+          "Mercury",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Mercury II",
+          ""
+        ]
+      },
+      {
+        "type": "biosphere",
+        "original": [
+          "Particulates, < 2.5 um",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Particulate Matter, < 2.5 um",
+          ""
+        ]
+      }
+    ],
+    "2089": [
+      {
+        "type": "biosphere",
+        "original": [
+          "Mercury",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Mercury II",
+          ""
+        ]
+      },
+      {
+        "type": "biosphere",
+        "original": [
+          "Particulates, < 2.5 um",
+          "",
+          "",
+          "kilogram"
+        ],
+        "current_labels": [
+          "Particulate Matter, < 2.5 um",
+          ""
+        ]
+      }
+    ],
+    "1616": [
+      {
+        "type": "production",
+        "original": [
+          "biomethane production, from biogas upgrading, using amine scrubbing",
+          "upgraded biogas (>96% vol biomethane) qualified for CH natural gas network injection",
+          "RER",
+          "kilogram"
+        ],
+        "current_labels": [
+          "biomethane production, from biogas upgrading, using amine scrubbing",
+          "biomethane, from biogas upgrading, using amine scrubbing"
+        ]
+      }
+    ],
+    "2946": [
+      {
+        "type": "technosphere",
+        "original": [
+          "treatment of wastewater, average, capacity 1E9l/year",
+          "wastewater, average",
+          "Europe without Switzerland",
+          "cubic meter"
+        ],
+        "current_labels": [
+          "treatment of wastewater, average, wastewater treatment",
+          "wastewater, average"
+        ]
+      }
+    ]
+  },
+  "workbook_revisions": {
+    "lci-synfuels-from-methanol.xlsx": "https://github.com/polca/premise/blob/850286212ca71e44ebbc0c90909640a5c5db62ae/premise/data/additional_inventories/lci-synfuels-from-methanol.xlsx",
+    "lci-carbon-capture.xlsx": "https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-carbon-capture.xlsx"
+  }
+}

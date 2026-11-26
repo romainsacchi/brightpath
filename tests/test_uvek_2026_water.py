@@ -7,9 +7,10 @@ from copy import deepcopy
 import pytest
 
 from brightpath import BackgroundContext, BiosphereProfile, InventoryContext, TechnosphereProfile
-from brightpath.background import PackageCatalogProvider
+from brightpath.background import PackageCatalogProvider, uvek_quality
 from brightpath.background.execution import execute_background_migration
 from brightpath.background.reference_signs import select_profile_sign_rules
+from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.resources import load_uvek_release_resources, load_uvek_technosphere_resource
 from scripts.review_uvek_2026_ash_water import before_ash_water_review
@@ -82,7 +83,7 @@ def test_water_units_signs_uncertainty_formulas_and_owned_data_scale_once(revers
 @pytest.mark.parametrize("release", ["2025", "2026", "native2026"])
 def test_generated_helper_keeps_both_water_emissions_and_scales_native_mass(monkeypatch, release):
     provider = PackageCatalogProvider()
-    source_profile = TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    source_profile = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
     resource = deepcopy(load_uvek_technosphere_resource())
     selected = select_profile_sign_rules(resource, source_profile)
     catalog_ids = provider.load_technosphere(source_profile).identities
@@ -102,6 +103,16 @@ def test_generated_helper_keeps_both_water_emissions_and_scales_native_mass(monk
         {"name": "Water", "categories": [compartment], "unit": "cubic meter", "amount": value, "type": "biosphere"}
         for compartment, value in (("air", 0.25), ("water", 0.75))
     ]
+    uvek_2025 = TechnosphereProfile("uvek", "2025", "cutoff")
+    fake_review = {
+        "disposition": "keep",
+        "confidence": "high",
+        "reason": "Synthetic test of a two-exchange water recipe.",
+        "fingerprint": compatibility_rule_fingerprint(resource, "replace", rule, source_profile, uvek_2025),
+        "witnesses": {"source": {"identity": tuple(rule["source"][field] for field in fields)}},
+    }
+    monkeypatch.setattr(uvek_quality, "load_uvek_quality_review", lambda: {"decisions": {rule["id"]: fake_review}})
+    monkeypatch.setattr("brightpath.background.execution.load_uvek_technosphere_resource", lambda: resource)
     monkeypatch.setattr("brightpath.background.uvek_import.load_uvek_technosphere_resource", lambda: resource)
     original = document([])
     data = original.data

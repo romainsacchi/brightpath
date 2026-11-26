@@ -1,6 +1,6 @@
 {
   "name": "ecoinvent-3.8-cutoff-ecoinvent-3.9-cutoff",
-  "description": "Data migration file from ecoinvent-3.8-cutoff to ecoinvent-3.9-cutoff generated with `ecoinvent_migrate` version 0.6.2; supplemented with a verified graphite-anode market disaggregation derived from the licensed ecoinvent 3.8 cutoff source market",
+  "description": "Data migration file from ecoinvent-3.8-cutoff to ecoinvent-3.9-cutoff generated with `ecoinvent_migrate` version 0.6.2. BrightPath adds a verified graphite-anode market disaggregation derived from the licensed ecoinvent 3.8 cutoff source market, an acrylic-binder mass conversion from public product specifications, and the Swiss high-pressure gas volume adjustment for the 3.9 change from 0 to 15 degrees Celsius (https://support.ecoinvent.org/fuels).",
   "contributors": [
     {
       "title": "ecoinvent association",
@@ -54,6 +54,16 @@
   "source_id": "ecoinvent-3.8-cutoff",
   "target_id": "ecoinvent-3.9-cutoff",
   "homepage": "https://github.com/brightway-lca/ecoinvent_migrate",
+  "reviews": {
+    "acrylic-binder-mass": {
+      "rationale": "The pre-3.9 product is measured by kilograms of active acrylic binder. The 3.9 replacement is measured by kilograms of dispersion containing 54 percent binder by mass. Divide the active binder demand by 0.54 to retain the polymer mass in the new wet reference product. The same reference product definition applies at the plant and at the market.",
+      "evidence": [
+        "https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf",
+        "https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/6866",
+        "https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf"
+      ]
+    }
+  },
   "replace": [
     {
       "source": {
@@ -95,7 +105,9 @@
         "name": "acrylic binder production, with water, in 54% solution state",
         "reference product": "acrylic binder, with water, in 54% solution state",
         "location": "RoW"
-      }
+      },
+      "conversion_factor": 1.8518518518518516,
+      "review_ref": "acrylic-binder-mass"
     },
     {
       "source": {
@@ -109,7 +121,9 @@
         "name": "acrylic binder production, with water, in 54% solution state",
         "reference product": "acrylic binder, with water, in 54% solution state",
         "location": "RER"
-      }
+      },
+      "conversion_factor": 1.8518518518518516,
+      "review_ref": "acrylic-binder-mass"
     },
     {
       "source": {
@@ -4071,7 +4085,9 @@
         "name": "market for acrylic binder, with water, in 54% solution state",
         "reference product": "acrylic binder, with water, in 54% solution state",
         "location": "RoW"
-      }
+      },
+      "conversion_factor": 1.8518518518518516,
+      "review_ref": "acrylic-binder-mass"
     },
     {
       "source": {
@@ -4085,7 +4101,9 @@
         "name": "market for acrylic binder, with water, in 54% solution state",
         "reference product": "acrylic binder, with water, in 54% solution state",
         "location": "RER"
-      }
+      },
+      "conversion_factor": 1.8518518518518516,
+      "review_ref": "acrylic-binder-mass"
     },
     {
       "source": {
@@ -5247,6 +5265,21 @@
         "name": "market for natural gas, high pressure",
         "reference product": "natural gas, high pressure",
         "location": "CA"
+      }
+    },
+    {
+      "source": {
+        "unit": "m3",
+        "name": "market for natural gas, high pressure",
+        "reference product": "natural gas, high pressure",
+        "location": "CH"
+      },
+      "conversion_factor": 1.0549148819330039,
+      "target": {
+        "unit": "m3",
+        "name": "market for natural gas, high pressure",
+        "reference product": "natural gas, high pressure",
+        "location": "CH"
       }
     },
     {

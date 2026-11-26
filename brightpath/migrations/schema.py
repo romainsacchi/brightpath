@@ -296,19 +296,22 @@ def validate_migration_resource(resource: dict) -> None:
                 decision = entry["review"]
                 omission = entry.get("operation") == "delete"
                 credit = decision.get("role_conversion") == "recovery_credit"
-                if "target" in entry:
-                    recipe = resource["recipes"].get(entry["target"]["recipe_ref"])
-                    if (
-                        operation != "replace"
-                        or decision["status"] != "verified"
-                        or omission
-                        or credit
-                        or recipe is None
-                        or recipe["unit"] != rule["source"]["unit"]
-                    ):
-                        raise MigrationError(
-                            "Profile recipe targets require a verified replacement and a unit-compatible recipe."
-                        )
+                target = entry.get("target")
+                if target is not None:
+                    if operation != "replace" or decision["status"] != "verified" or omission or credit:
+                        raise MigrationError("Profile target overrides require a verified replacement.")
+                    if "recipe_ref" in target:
+                        recipe = resource["recipes"].get(target["recipe_ref"])
+                        if recipe is None or recipe["unit"] != rule["source"]["unit"]:
+                            raise MigrationError("Profile recipe targets require a unit-compatible recipe.")
+                    else:
+                        _identity(target, axis)
+                if "technosphere_information_loss" in entry and (
+                    target is None or not rule.get("technosphere_information_loss")
+                ):
+                    raise MigrationError(
+                        "Clearing a shared loss finding requires a verified replacement target override."
+                    )
                 if omission or credit:
                     review = resource["reviews"].get(entry["review_ref"], {})
                     if (

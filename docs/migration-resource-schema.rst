@@ -97,6 +97,13 @@ A rule can additionally contain:
   remains globally unresolved so that consumers without profile-selection support
   fail closed. There is no fallback between versions, patch versions, or models.
 
+  A verified profile replacement may override the rule's ``target`` with a
+  direct technosphere identity or a recipe reference. A verified target override
+  can set ``technosphere_information_loss`` to ``null`` when its review establishes
+  that the shared loss finding no longer applies to the selected correspondence.
+  Any omissions declared by the selected recipe are still reported. Other exact
+  profiles continue to use their selected targets and loss findings.
+
   A profile may instead explicitly declare ``operation: delete`` and
   ``approved_omission: true``, with a ``review_ref`` pointing to a shared review
   containing rationale and nonempty evidence. This requires a verified profile

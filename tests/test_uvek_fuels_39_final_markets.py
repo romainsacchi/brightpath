@@ -145,6 +145,10 @@ def test_frozen_replay_is_idempotent_and_rejects_changed_parent():
     assert current == rail["compiled_rule"]
     current.clear()
     current.update(deepcopy(rail["original_rule"]))
+    # The BAT4EVER endpoint was reviewed after the frozen 3.9 market.
+    ethanol = next(r for r in resource["replace"] if r["id"] == "bp-d262805ddd8a5f1e")
+    profiles = ethanol["reference_flow_sign_review"]["profiles"]
+    profiles[:] = [profile for profile in profiles if profile["source_profile"]["version"] != "3.12"]
     apply_fuels_39_final_markets_review(resource)
     once = deepcopy(resource)
     apply_fuels_39_final_markets_review(resource)

@@ -311,7 +311,7 @@ Migration boundaries
   preserves all signed tonne-kilometres through 424 exact parent profiles and
   retains independently scoped custom freight choices. It creates no individual
   steam-rail substitution, payload normalization or inferred reverse mapping.
-* The ecoinvent 3.6–3.12 to UVEK 2025 route is a heuristic compatibility map,
+* The ecoinvent 3.12 cut-off to UVEK 2025 route is a heuristic compatibility map,
   not an equivalence map. It always reports ``migration.heuristic_mapping`` and
   must be reviewed before assessment results are used.
 * Approved refrigerant-venting mappings create foreground service activities

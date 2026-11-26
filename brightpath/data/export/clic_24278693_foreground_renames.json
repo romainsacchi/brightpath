@@ -1,0 +1,1173 @@
+{
+  "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
+  "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for sodium bicarbonate",
+        "sodium bicarbonate",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "BAT4EVER 0.Li row 15 assigns the total process-additive mass from Kelly et al. Table 4 to a sodium bicarbonate supplier. The study names sodium carbonate and a dispersant and gives one combined mass. The separate material masses and the dispersant identity need confirmation before replacing this purchase.",
+      "links": [
+        {
+          "consumer_id": 3870,
+          "consumer_publication": 6071,
+          "exchange_index": 2
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 15)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 4)",
+        "https://zenodo.org/records/24278693 (CLIC record 3870)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium bicarbonate",
+        "sodium bicarbonate",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "BAT4EVER 0.Li rows 35 and 135 use sodium bicarbonate supplier identities for the stated masses of 98.8% sodium carbonate in Kelly et al. Table 5. The intended supply is documented as soda ash. These exchanges need a documented substitution on the commercial reagent mass basis.",
+      "links": [
+        {
+          "consumer_id": 3871,
+          "consumer_publication": 6072,
+          "exchange_index": 3
+        },
+        {
+          "consumer_id": 3875,
+          "consumer_publication": 6076,
+          "exchange_index": 3
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, rows 35 and 135)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://zenodo.org/records/24278693 (CLIC records 3871 and 3875)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hydroxide, without water, in 50% solution state",
+        "sodium hydroxide, without water, in 50% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "BAT4EVER 0.Li rows 36 and 136 retain the masses given for 96% sodium hydroxide in Kelly et al. Table 5. The archived supplier counts active sodium hydroxide in a 50% solution. A replacement requires confirmation of the commercial mass basis and whether the manufacture of concentrated reagent is part of the required supply. Keep the archived quantities pending that decision.",
+      "links": [
+        {
+          "consumer_id": 3871,
+          "consumer_publication": 6072,
+          "exchange_index": 4
+        },
+        {
+          "consumer_id": 3875,
+          "consumer_publication": 6076,
+          "exchange_index": 4
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, rows 36 and 136)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://zenodo.org/records/24278693 (CLIC records 3871 and 3875)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for silica sand",
+        "silica sand",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "BAT4EVER rows 213 and 214 combine Li et al. Tables S9 and S10. The 6.25 kg of silica accounts for making 5 kg of silicon powder before nanowire synthesis. Table S9 reports 1.25 kg of silica flour to produce 1 kg of silicon powder. That flour can supply at most 0.585 kg of elemental silicon even at 100% silica. Confirm the silica input basis and any additional silicon-bearing feed before approving the purchase.",
+      "links": [
+        {
+          "consumer_id": 3914,
+          "consumer_publication": 6115,
+          "exchange_index": 2
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER, 3.Anode materials, A213–A214)",
+        "https://doi.org/10.1021/es4037786 (Li et al., supporting information, Tables S9 and S10)",
+        "https://zenodo.org/records/24278693 (CLIC record 3914)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The archived electricity exchange credits 0.373 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
+      "links": [
+        {
+          "consumer_id": 1454,
+          "consumer_publication": 4510,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1468,
+          "consumer_publication": 4524,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1475,
+          "consumer_publication": 4531,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 1483,
+          "consumer_publication": 4539,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 1490,
+          "consumer_publication": 4546,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1503,
+          "consumer_publication": 4559,
+          "exchange_index": 12
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-switchgrass-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-poplar-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-willow-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-forest-residue-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-miscanthus-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-stover-system-expansion/versions/1.0.1/"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The archived electricity exchange credits 0.974 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
+      "links": [
+        {
+          "consumer_id": 1510,
+          "consumer_publication": 4566,
+          "exchange_index": 6
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sugarcane-system-expansion/versions/1.0.1/"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The archived electricity exchange credits 2.833 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 5
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sweet-sorghum-system-expansion/versions/1.0.1/"
+      ]
+    },
+    {
+      "basis": "The lithium-sulfur sorting study ends at separated recyclable scrap. The archived negative copper exchange selects a municipal-incineration supply chain with recovery of some copper. Confirm whether the published foreground intends a sorting handoff or a disposal service before treating this exchange as resolved.",
+      "evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141 (section S3.13 and Table S34)",
+        "https://doi.org/10.1021/acssuschemeng.4c01782 (corrected Table S36)",
+        "https://zenodo.org/records/24278693 (cell and module sorting records 1204 and 1205, version 1.0.1)",
+        "Read-only check of the exact ecoinvent 3.9 scrap copper market and its incineration supplier"
+      ],
+      "archived_identity": ["market for scrap copper", "scrap copper", "RoW", "kilogram"],
+      "archived_amount_sign": -1,
+      "links": [
+        {"consumer_id": 1204, "consumer_publication": 4348, "exchange_index": 4},
+        {"consumer_id": 1205, "consumer_publication": 4349, "exchange_index": 4}
+      ]
+    },
+    {
+      "basis": "The corn-ethanol reuse scenario describes an avoided purchase of liquid carbon dioxide. The amount credited per kilogram of ethanol exceeds the fermentation carbon dioxide benchmark from the cited GREET production route. Confirm the quantity and normalization of the credit before treating the foreground as verified.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1546, version 1.0.1)",
+        "https://publications.anl.gov/anlpubs/2020/10/163298.pdf (Table 1, corn dry mill with oil extraction)"
+      ],
+      "archived_identity": ["market for carbon dioxide, in chemical industry", "carbon dioxide, in chemical industry", "GLO", "kilogram"],
+      "archived_amount_sign": -1,
+      "links": [
+        {"consumer_id": 1546, "consumer_publication": 4602, "exchange_index": 13}
+      ]
+    },
+    {
+      "basis": "The corn-ethanol storage scenario records a positive chemical-industry carbon dioxide purchase labelled as co-production. Its description instead refers to displacement of liquid carbon dioxide, and the inventory already has a separate storage service. Confirm the intended function, sign and normalization of the chemical-industry exchange.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1549, version 1.0.1)"
+      ],
+      "archived_identity": ["market for carbon dioxide, in chemical industry", "carbon dioxide, in chemical industry", "GLO", "kilogram"],
+      "archived_amount_sign": 1,
+      "links": [
+        {"consumer_id": 1549, "consumer_publication": 4605, "exchange_index": 13}
+      ]
+    },
+    {
+      "basis": "The published PVC pipe inventory describes a modified plastic-recycling treatment. Its archived positive proxy buys recycled polyethylene pellets. The intended reference is a treatment operation, and the modified process and its allocation need to be identified before substituting a UVEK service.",
+      "evidence": [
+        "https://doi.org/10.5281/zenodo.17348137 (LCI_equipment, Table A15)",
+        "https://zenodo.org/records/24278693 (record 4004, version 1.0.0)"
+      ],
+      "archived_identity": ["polyethylene, pellets, recycled to generic markets for LDPE and HDPE", "polyethylene, high density, granulate", "RER", "kilogram"],
+      "archived_amount_sign": 1,
+      "links": [
+        {"consumer_id": 4004, "consumer_publication": 6205, "exchange_index": 4}
+      ]
+    },
+    {
+      "basis": "The RAWCLIC Caucharí brine workbook records a generic wastewater treatment demand by cubic metre and omits the source and destination of that stream. The operating project report describes separate routes for process liquors and sanitary or wash water. The reported process uses ponds and recirculation for some of the liquid residues. The workbook row needs a stream and receiving treatment identified before assigning a UVEK service.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx (PR1_Li2CO3_AR_Cauchari_Brines, rows 9–16)",
+        "https://www.sec.gov/Archives/edgar/data/1440972/000106299326005797/exhibit99-1.htm (sections 14.4, 14.5 and 21.8.5)"
+      ],
+      "archived_identity": ["market for wastewater, average", "wastewater, average", "RoW", "cubic meter"],
+      "archived_amount_sign": -1,
+      "links": [
+        {"consumer_id": 4636, "consumer_publication": 6837, "exchange_index": 4}
+      ]
+    },
+    {
+      "basis": "The hard-carbon workbook records the wastewater amount in kilograms and produces 0.83 kg of hard carbon. The archived inventory declares one kilogram of hard carbon, retains the listed pitch and benzaldehyde inputs, and records the wastewater in cubic metres with a magnitude equal to the workbook wastewater amount multiplied by 0.83. Confirm the output normalization, wastewater quantity basis and treatment route before approving the wastewater link.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1318)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical rows 15–17, 27 and 33)",
+        "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (section 2.2.2, petroleum pitch precursor)"
+      ],
+      "archived_identity": ["market for wastewater, average", "wastewater, average", "Europe without Switzerland", "cubic meter"],
+      "archived_amount_sign": -1,
+      "links": [
+        {"consumer_id": 1318, "consumer_publication": 1318, "exchange_index": 12}
+      ]
+    },
+    {
+      "basis": "The first three hard-coal rows in the RAWCLIC Chinese steel workbook refer to sintering, coke production and blast-furnace operation. Their archived masses match the study's standard-coal-equivalent demands divided by its natural gas factor. The two rolling rows match the coal factor. Confirm the quantity basis of the first three rows and identify the supplier grade for coke production.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx",
+        "Fe_LCIs_BW_Final_v1.xlsx, PR2_SteelAHSS_CN, rows 30, 33, 35, 42 and 44",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx",
+        "RAWCLIC route supplement, ProductionRoutes_Details row 63",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx",
+        "He et al. (2020), Table A1 and Figure A2"
+      ],
+      "archived_identity": ["market for hard coal", "hard coal", "CN", "kilogram"],
+      "archived_amount_sign": 1,
+      "links": [
+        {"consumer_id": 4579, "consumer_publication": 6780, "exchange_index": 1},
+        {"consumer_id": 4579, "consumer_publication": 6780, "exchange_index": 4},
+        {"consumer_id": 4579, "consumer_publication": 6780, "exchange_index": 6}
+      ]
+    },
+    {
+      "basis": "The archived outgoing copper exchange is linked to a positive-reference market supplying sorted scrap stock and freight. The original openLCA deposit sends separated copper to a European waste market. The updated ILCD deposit records an outgoing waste exchange, and the updated treatment tables specify electrolytic refining. Confirm the intended copper treatment and its quantity basis before approving a replacement.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/treatment-of-stack-for-vrfb-system/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/treatment-of-periphericals-for-vrfb-system/versions/1.0.1/",
+        "https://zenodo.org/records/4575234",
+        "https://zenodo.org/records/10589869",
+        "Weber et al., updated study supplement, section 3.2 and tables S33 and S36"
+      ],
+      "archived_identity": ["market for copper scrap, sorted, pressed", "copper scrap, sorted, pressed", "GLO", "kilogram"],
+      "archived_amount_sign": -1,
+      "links": [
+        {"consumer_id": 1396, "consumer_publication": 3623, "exchange_index": 4},
+        {"consumer_id": 1399, "consumer_publication": 3626, "exchange_index": 3}
+      ]
+    },
+    {
+      "basis": "The twelve synthetic kerosene inventories record a credit for wet separator sludge on the archived ecoinvent cut-off waste market. The original distribution inventory sends the same wet mass to hazardous-waste incineration. The pinned Premise workbook confirms the positive sign in the two market-average hydrogen kerosene variants and uses the opposite sign in the corresponding diesel variants. Confirm whether the published kerosene exchanges should be disposal demands at the recorded wet mass.",
+      "evidence": [
+        "Jungbluth and Meili, mineral-oil distribution, table 9.4",
+        "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf",
+        "Premise Fischer–Tropsch workbook, FT fuel - Diesel sheet, rows 14, 36, 58 and 80",
+        "https://github.com/polca/premise/blob/b333de75b47bd720f57203cd12a763c3dcbb1b8f/premise/data/additional_inventories/lci-synfuels-from-FT.xlsx"
+      ],
+      "archived_identity": ["market for fly ash and scrubber sludge", "fly ash and scrubber sludge", "Europe without Switzerland", "kilogram"],
+      "archived_amount_sign": 1,
+      "links": [
+        {"consumer_id": 2736, "consumer_publication": 5413, "exchange_index": 3},
+        {"consumer_id": 2738, "consumer_publication": 5415, "exchange_index": 3},
+        {"consumer_id": 2750, "consumer_publication": 5427, "exchange_index": 3},
+        {"consumer_id": 2752, "consumer_publication": 5429, "exchange_index": 3},
+        {"consumer_id": 2763, "consumer_publication": 5440, "exchange_index": 3},
+        {"consumer_id": 2765, "consumer_publication": 5442, "exchange_index": 3},
+        {"consumer_id": 2793, "consumer_publication": 5466, "exchange_index": 3},
+        {"consumer_id": 2795, "consumer_publication": 5468, "exchange_index": 3},
+        {"consumer_id": 2807, "consumer_publication": 5480, "exchange_index": 3},
+        {"consumer_id": 2809, "consumer_publication": 5482, "exchange_index": 3},
+        {"consumer_id": 2821, "consumer_publication": 5494, "exchange_index": 3},
+        {"consumer_id": 2823, "consumer_publication": 5496, "exchange_index": 3}
+      ]
+    },
+    {
+      "basis": "CLIC labels this purchased heat chemical-industry steam and uses a total thermal demand for liquid-solvent capture that includes calcination at about 900 degrees Celsius. Confirm the intended calciner heat source and how much of the demand represents lower-temperature steam duties.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/carbon-dioxide-captured-with-a-solvent-based-direct-air-capture-system-1mtco2-with-industrial-steam-heat-and-grid-electricity/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/carbon-dioxide-captured-and-stored-with-a-solvent-based-direct-air-capture-system-1mtco2-with-industrial-steam-heat-and-grid-electricity/",
+        "https://www.nature.com/articles/s41467-022-31146-1",
+        "https://nap.nationalacademies.org/skim.php?chap=189-246&record_id=25259",
+        "National Academies, table 5.2 and figure 5.3"
+      ],
+      "archived_identity": ["market for heat, from steam, in chemical industry", "heat, from steam, in chemical industry", "RER", "megajoule"],
+      "archived_amount_sign": 1,
+      "links": [
+        {"consumer_id": 1771, "consumer_publication": 1771, "exchange_index": 9},
+        {"consumer_id": 1772, "consumer_publication": 1772, "exchange_index": 9}
+      ]
+    }
+  ],
+  "renames": [
+    {
+      "consumer_id": 636,
+      "consumer_publication": 636,
+      "exchange_index": 3,
+      "archived_key": ["PV", "40542d05af4207617d3cd339c8963b8f"],
+      "archived_identity": ["1,1-difluoroethane production, HFC-152a", "1,1-difluoroethane, HFC-152a", "US", "kilogram"],
+      "supplier_id": 363,
+      "supplier_publication": 4176,
+      "superseded_publication": 363,
+      "supplier_identity": ["1,1-difluoroethane production, hfc-152a", "1,1-difluoroethane, hfc-152a", "US", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/11-difluoroethane-production-hfc-152a/",
+        "https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf"
+      ]
+    },
+    {
+      "consumer_id": 1345,
+      "consumer_publication": 1345,
+      "exchange_index": 2,
+      "archived_key": ["vanadium-organic-and-hybrid-redox-flow-battery", "1b7fc06b9f09d64abb52e590241c817b"],
+      "archived_identity": ["inverter production, 5kW", "inverter, 5kW", "RER", "unit"],
+      "supplier_id": 1370,
+      "supplier_publication": 4464,
+      "superseded_publication": 1370,
+      "supplier_identity": ["inverter production, 5kw", "inverter, 5kW", "RER", "unit"],
+      "evidence": [
+        "https://clic.psi.ch/datasets/periphery-part-production-for-rfb/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/inverter-production-5kw/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 1613,
+      "consumer_publication": 5937,
+      "exchange_index": 19,
+      "archived_key": ["CLIC curated update 2026-11", "clic-ed7c877fcb465d41ab7332a976df8a19"],
+      "archived_identity": ["carbon dioxide compression, transport and storage", "carbon dioxide, stored", "RER", "kilogram"],
+      "supplier_id": 3818,
+      "supplier_publication": 6019,
+      "supplier_identity": ["carbon dioxide compression, transport and storage — ecoinvent 3.8", "carbon dioxide, stored", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/curated-20261109-storage-3-8/versions/1.0.0/"
+      ]
+    },
+    {
+      "consumer_id": 2792,
+      "consumer_publication": 5951,
+      "exchange_index": 3,
+      "archived_key": ["CLIC curated update 2026-11", "clic-a2286f896358599593b7e646905578f1"],
+      "archived_identity": ["carbon dioxide compression, transport and storage", "carbon dioxide, stored", "RER", "kilogram"],
+      "supplier_id": 3819,
+      "supplier_publication": 6020,
+      "supplier_identity": ["carbon dioxide compression, transport and storage — ecoinvent 3.12", "carbon dioxide, stored", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/syngas-production-from-natural-gas-with-carbon-capture-and-storage/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/curated-20261109-storage-3-12/"
+      ]
+    },
+    {
+      "consumer_id": 2918,
+      "consumer_publication": 2918,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/kerosene-production-from-methanol-from-wood-with-ccs-energy-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 2919,
+      "consumer_publication": 2919,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/kerosene-production-from-methanol-from-wood-with-ccs-economic-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 2920,
+      "consumer_publication": 2920,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/diesel-production-from-methanol-from-wood-with-ccs-energy-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 2921,
+      "consumer_publication": 2921,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/diesel-production-from-methanol-from-wood-with-ccs-economic-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 2924,
+      "consumer_publication": 2924,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/liquefied-petroleum-gas-production-from-methanol-from-wood-with-ccs-energy-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    },
+    {
+      "consumer_id": 2925,
+      "consumer_publication": 2925,
+      "exchange_index": 1,
+      "archived_key": ["Methanol-based fuels from electrolysis", "ca770a99961abfe1760e28c92c8f3b16"],
+      "archived_identity": ["methanol distillation, from wood, with CCS", "methanol, purified", "RER", "kilogram"],
+      "supplier_id": 2926,
+      "supplier_publication": 5958,
+      "superseded_publication": 2926,
+      "supplier_identity": ["methanol distillation, from wood, with CCS and carbon dioxide reuse, idealised integration", "methanol, purified", "RER", "kilogram"],
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/liquefied-petroleum-gas-production-from-methanol-from-wood-with-ccs-economic-allocation/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methanol-distillation-from-wood-with-ccs/versions/1.0.1/"
+      ]
+    }
+  ],
+  "reference_reviews": [
+    {
+      "basis": "The consumer and intended component name occur in the same recorded CLIC workbook import, the predecessor of each current publication. The other candidate is a separately published inventory from a different workbook. The currently published demand retains the reference product, location and kilogram basis.",
+      "shared_workbook": "lci-batteries-NMC111-811-NCA-LFP.xlsx",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://doi.org/10.1016/j.resconrec.2021.105619",
+        "https://premise.readthedocs.io/en/latest/methodology/battery-mobile.html"
+      ],
+      "links": [
+        {
+          "consumer_id": 1208,
+          "consumer_publication": 4351,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "5bf289dd645f737c231c4faf902c6ce8"],
+          "identity": ["packaging production, for Li-ion battery module", "battery module packaging, Li-ion", "GLO", "kilogram"],
+          "archived_candidate_ids": [1209, 1252],
+          "supplier_id": 1209,
+          "supplier_publication": 4352
+        },
+        {
+          "consumer_id": 1208,
+          "consumer_publication": 4351,
+          "exchange_index": 4,
+          "archived_key": ["batteries", "9995cf1409ecc38f1a311f409f2a498b"],
+          "identity": ["management sytem production, for Li-ion battery", "management system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1210, 1253],
+          "supplier_id": 1210,
+          "supplier_publication": 4353
+        },
+        {
+          "consumer_id": 1210,
+          "consumer_publication": 4353,
+          "exchange_index": 1,
+          "archived_key": ["batteries", "6e971dbf278194b26f9c07f909656dc5"],
+          "identity": ["integrated interface system production, for Li-ion battery", "integrated battery interface system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1213, 1256],
+          "supplier_id": 1213,
+          "supplier_publication": 4356
+        },
+        {
+          "consumer_id": 1210,
+          "consumer_publication": 4353,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "aa91c127cad15ad4a7091ca3a7b9250a"],
+          "identity": ["high voltage system, for Li-ion battery", "high voltage system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1211, 1254],
+          "supplier_id": 1211,
+          "supplier_publication": 4354
+        },
+        {
+          "consumer_id": 1210,
+          "consumer_publication": 4353,
+          "exchange_index": 6,
+          "archived_key": ["batteries", "ccfafb3833527a8eb4ffc15ab54c1932"],
+          "identity": ["low voltage system, for Li-ion battery", "low voltage system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1212, 1255],
+          "supplier_id": 1212,
+          "supplier_publication": 4355
+        },
+        {
+          "consumer_id": 1215,
+          "consumer_publication": 4358,
+          "exchange_index": 10,
+          "archived_key": ["batteries", "ec7b6b6adca5ab6ad50f29cdfb5d4151"],
+          "identity": ["electrolyte, for Li-ion battery", "electrolyte, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1220, 1257],
+          "supplier_id": 1220,
+          "supplier_publication": 4363
+        },
+        {
+          "consumer_id": 1215,
+          "consumer_publication": 4358,
+          "exchange_index": 11,
+          "archived_key": ["batteries", "9c4da0a55bd0457ba45962b4c03581ff"],
+          "identity": ["battery separator", "battery separator", "GLO", "kilogram"],
+          "archived_candidate_ids": [1223, 1260],
+          "supplier_id": 1223,
+          "supplier_publication": 4366
+        },
+        {
+          "consumer_id": 1215,
+          "consumer_publication": 4358,
+          "exchange_index": 12,
+          "archived_key": ["batteries", "833a5adc620142afbacfb60e9b478396"],
+          "identity": ["copper collector foil, for Li-ion battery", "copper collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1221, 1258],
+          "supplier_id": 1221,
+          "supplier_publication": 4364
+        },
+        {
+          "consumer_id": 1215,
+          "consumer_publication": 4358,
+          "exchange_index": 14,
+          "archived_key": ["batteries", "8bfb4c21da1b227c7216d3d25222ce7e"],
+          "identity": ["aluminium collector foil, for Li-ion battery", "aluminium collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1222, 1259],
+          "supplier_id": 1222,
+          "supplier_publication": 4365
+        },
+        {
+          "consumer_id": 1220,
+          "consumer_publication": 4363,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "a4173814fdaff92b50538363e2b2abf1"],
+          "identity": ["vinyl carbonate", "vinyl carbonate", "GLO", "kilogram"],
+          "archived_candidate_ids": [1229, 1274],
+          "supplier_id": 1229,
+          "supplier_publication": 4372
+        },
+        {
+          "consumer_id": 1225,
+          "consumer_publication": 4368,
+          "exchange_index": 11,
+          "archived_key": [],
+          "identity": ["electrolyte, for Li-ion battery", "electrolyte, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1220, 1257],
+          "supplier_id": 1220,
+          "supplier_publication": 4363
+        },
+        {
+          "consumer_id": 1225,
+          "consumer_publication": 4368,
+          "exchange_index": 12,
+          "archived_key": [],
+          "identity": ["battery separator", "battery separator", "GLO", "kilogram"],
+          "archived_candidate_ids": [1223, 1260],
+          "supplier_id": 1223,
+          "supplier_publication": 4366
+        },
+        {
+          "consumer_id": 1225,
+          "consumer_publication": 4368,
+          "exchange_index": 13,
+          "archived_key": [],
+          "identity": ["copper collector foil, for Li-ion battery", "copper collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1221, 1258],
+          "supplier_id": 1221,
+          "supplier_publication": 4364
+        },
+        {
+          "consumer_id": 1225,
+          "consumer_publication": 4368,
+          "exchange_index": 15,
+          "archived_key": [],
+          "identity": ["aluminium collector foil, for Li-ion battery", "aluminium collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1222, 1259],
+          "supplier_id": 1222,
+          "supplier_publication": 4365
+        },
+        {
+          "consumer_id": 1231,
+          "consumer_publication": 4374,
+          "exchange_index": 11,
+          "archived_key": [],
+          "identity": ["electrolyte, for Li-ion battery", "electrolyte, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1220, 1257],
+          "supplier_id": 1220,
+          "supplier_publication": 4363
+        },
+        {
+          "consumer_id": 1231,
+          "consumer_publication": 4374,
+          "exchange_index": 12,
+          "archived_key": [],
+          "identity": ["battery separator", "battery separator", "GLO", "kilogram"],
+          "archived_candidate_ids": [1223, 1260],
+          "supplier_id": 1223,
+          "supplier_publication": 4366
+        },
+        {
+          "consumer_id": 1231,
+          "consumer_publication": 4374,
+          "exchange_index": 13,
+          "archived_key": [],
+          "identity": ["copper collector foil, for Li-ion battery", "copper collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1221, 1258],
+          "supplier_id": 1221,
+          "supplier_publication": 4364
+        },
+        {
+          "consumer_id": 1231,
+          "consumer_publication": 4374,
+          "exchange_index": 15,
+          "archived_key": [],
+          "identity": ["aluminium collector foil, for Li-ion battery", "aluminium collector foil, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1222, 1259],
+          "supplier_id": 1222,
+          "supplier_publication": 4365
+        },
+        {
+          "consumer_id": 1245,
+          "consumer_publication": 4388,
+          "exchange_index": 1,
+          "archived_key": ["batteries", "cbdff338ab4d31912db8edafb40a343b"],
+          "identity": ["multilayer pouch", "Multilayer pouch", "GLO", "kilogram"],
+          "archived_candidate_ids": [1246, 1276],
+          "supplier_id": 1246,
+          "supplier_publication": 4389
+        },
+        {
+          "consumer_id": 1245,
+          "consumer_publication": 4388,
+          "exchange_index": 2,
+          "archived_key": ["batteries", "c137a558e007c9c05cbba0b8139d3e26"],
+          "identity": ["tab aluminum", "Tab Aluminum", "GLO", "kilogram"],
+          "archived_candidate_ids": [1247, 1277],
+          "supplier_id": 1247,
+          "supplier_publication": 4390
+        },
+        {
+          "consumer_id": 1245,
+          "consumer_publication": 4388,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "b51874499ab6a1074f88050b117898c9"],
+          "identity": ["tab copper", "Tab Copper", "GLO", "kilogram"],
+          "archived_candidate_ids": [1248, 1278],
+          "supplier_id": 1248,
+          "supplier_publication": 4391
+        }
+      ]
+    },
+    {
+      "basis": "The consumer and intended component name occur in the same recorded CLIC workbook import, the predecessor of each current publication. The other candidate is a separately published inventory from a different workbook. The currently published demand retains the reference product, location and kilogram basis.",
+      "shared_workbook": "lci-batteries-NMC622-NMC532.xlsx",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://doi.org/10.1016/j.resconrec.2021.105619",
+        "https://premise.readthedocs.io/en/latest/methodology/battery-mobile.html"
+      ],
+      "links": [
+        {
+          "consumer_id": 1253,
+          "consumer_publication": 4396,
+          "exchange_index": 1,
+          "archived_key": ["batteries", "6e971dbf278194b26f9c07f909656dc5"],
+          "identity": ["integrated interface system production, for Li-ion battery", "integrated battery interface system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1213, 1256],
+          "supplier_id": 1256,
+          "supplier_publication": 4399
+        },
+        {
+          "consumer_id": 1253,
+          "consumer_publication": 4396,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "aa91c127cad15ad4a7091ca3a7b9250a"],
+          "identity": ["high voltage system, for Li-ion battery", "high voltage system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1211, 1254],
+          "supplier_id": 1254,
+          "supplier_publication": 4397
+        },
+        {
+          "consumer_id": 1253,
+          "consumer_publication": 4396,
+          "exchange_index": 6,
+          "archived_key": ["batteries", "ccfafb3833527a8eb4ffc15ab54c1932"],
+          "identity": ["low voltage system, for Li-ion battery", "low voltage system, for Li-ion battery", "GLO", "kilogram"],
+          "archived_candidate_ids": [1212, 1255],
+          "supplier_id": 1255,
+          "supplier_publication": 4398
+        },
+        {
+          "consumer_id": 1257,
+          "consumer_publication": 4400,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "a4173814fdaff92b50538363e2b2abf1"],
+          "identity": ["vinyl carbonate", "vinyl carbonate", "GLO", "kilogram"],
+          "archived_candidate_ids": [1229, 1274],
+          "supplier_id": 1274,
+          "supplier_publication": 4417
+        },
+        {
+          "consumer_id": 1275,
+          "consumer_publication": 4418,
+          "exchange_index": 1,
+          "archived_key": ["batteries", "cbdff338ab4d31912db8edafb40a343b"],
+          "identity": ["multilayer pouch", "Multilayer pouch", "GLO", "kilogram"],
+          "archived_candidate_ids": [1246, 1276],
+          "supplier_id": 1276,
+          "supplier_publication": 4419
+        },
+        {
+          "consumer_id": 1275,
+          "consumer_publication": 4418,
+          "exchange_index": 2,
+          "archived_key": ["batteries", "c137a558e007c9c05cbba0b8139d3e26"],
+          "identity": ["tab aluminum", "Tab Aluminum", "GLO", "kilogram"],
+          "archived_candidate_ids": [1247, 1277],
+          "supplier_id": 1277,
+          "supplier_publication": 4420
+        },
+        {
+          "consumer_id": 1275,
+          "consumer_publication": 4418,
+          "exchange_index": 3,
+          "archived_key": ["batteries", "b51874499ab6a1074f88050b117898c9"],
+          "identity": ["tab copper", "Tab Copper", "GLO", "kilogram"],
+          "archived_candidate_ids": [1248, 1278],
+          "supplier_id": 1278,
+          "supplier_publication": 4421
+        }
+      ]
+    },
+    {
+      "basis": "The revised lithium-oxygen pack orders a full battery control and protection unit. The prior revision ordered a kilogram-based Li-O2 BMS with the old key. The current reference names the exact published control and protection unit and counts whole units.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/battery-production-li-o2/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/battery-central-control-and-protection-unit-production/versions/1.0.0/",
+        "https://doi.org/10.1016/j.jclepro.2020.121339"
+      ],
+      "links": [
+        {
+          "consumer_id": 1142,
+          "consumer_publication": 4326,
+          "exchange_index": 5,
+          "archived_key": ["battery_lithium-oxygen", "830cb7ef6ff05b1752070216b5bbb98c"],
+          "identity": ["battery central control and protection unit production", "battery central control and protection unit", "GLO", "unit"],
+          "archived_candidate_ids": [1145],
+          "supplier_id": 3715,
+          "supplier_publication": 5829,
+          "previous_consumer_publication": 1142
+        }
+      ]
+    },
+    {
+      "basis": "Each revised installed-system inventory orders one lifetime set of modules of its own chemistry and capacity. The current names and reference units identify the separately published whole-system module supplies. On each design, the linked module inventory's lifetime cell provision equals the mass used by the parent for cell retirement. The prior key identifies the former per-kilogram module.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/home-electricity-storage-system-144-kwh-lfp-battery/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/home-electricity-storage-system-195-kwh-nmc811-battery/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/battery-module-production-home-storage-lithium-ion-lfp-144-kwh/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/battery-module-production-home-storage-lithium-ion-nmc811-195-kwh/versions/1.0.0/",
+        "https://doi.org/10.1016/j.jclepro.2022.132899"
+      ],
+      "links": [
+        {
+          "consumer_id": 2017,
+          "consumer_publication": 4836,
+          "exchange_index": 7,
+          "archived_key": ["stationary battery", "8701f20a4b1e6efb103851dfae24245f"],
+          "identity": ["battery module production, home storage, lithium-ion, lfp, 14.4 kwh", "battery module, home storage, Li-ion, LFP, 14.4 kWh", "RER", "unit"],
+          "archived_candidate_ids": [2023],
+          "supplier_id": 3745,
+          "supplier_publication": 5859,
+          "previous_consumer_publication": 2017
+        },
+        {
+          "consumer_id": 2018,
+          "consumer_publication": 4837,
+          "exchange_index": 7,
+          "archived_key": ["stationary battery", "0f4a1e3163fa8ea2f202065c0d61e8b7"],
+          "identity": ["battery module production, home storage, lithium-ion, nmc811, 19.5 kwh", "battery module, home storage, Li-ion, NMC811, 19.5 kWh", "RER", "unit"],
+          "archived_candidate_ids": [2024],
+          "supplier_id": 3746,
+          "supplier_publication": 5860,
+          "previous_consumer_publication": 2018
+        }
+      ]
+    },
+    {
+      "basis": "The revised electrolyte keeps the original Weber et al. upstream vanadium production route and South African, per-kilogram precursor. The 3.9 Weber supplier retains that archive lineage. The other exact-name candidate belongs to a separate 2025 study and was imported after the electrolyte revision.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/vanadium-electrolyte-solution-production/versions/1.0.3/",
+        "https://clic.psi.ch/datasets/vanadium-pentoxide-production/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/vanadium-pentoxide-production-3/versions/1.0.0/",
+        "https://zenodo.org/records/10589869"
+      ],
+      "links": [
+        {
+          "consumer_id": 1384,
+          "consumer_publication": 5931,
+          "exchange_index": 1,
+          "archived_key": [],
+          "identity": ["vanadium pentoxide production", "vanadium pentoxide", "ZA", "kilogram"],
+          "archived_candidate_ids": [1405, 5018],
+          "supplier_id": 1405,
+          "supplier_publication": 4474
+        }
+      ]
+    },
+    {
+      "basis": "The Premise LTO workbook contains the separator and container as components of its ecoinvent 3.8 inventory. The archive has two copies of each supplier with identical signed exchanges, including their reference output. The 3.8 copies preserve the LTO workbook and consumer's original source release.",
+      "identical_copies": true,
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/battery-cell-production-li-ion-lto/versions/1.0.2/",
+        "https://premise.readthedocs.io/en/latest/reference/inventories.html",
+        "https://doi.org/10.1021/acs.est.8b05313"
+      ],
+      "links": [
+        {
+          "consumer_id": 1303,
+          "consumer_publication": 4431,
+          "exchange_index": 6,
+          "archived_key": ["batteries", "9c4da0a55bd0457ba45962b4c03581ff"],
+          "identity": ["battery separator", "battery separator", "GLO", "kilogram"],
+          "archived_candidate_ids": [1223, 1260],
+          "supplier_id": 1223,
+          "supplier_publication": 4366
+        },
+        {
+          "consumer_id": 1303,
+          "consumer_publication": 4431,
+          "exchange_index": 7,
+          "archived_key": ["batteries", "746bf6e56cd57de46dc9562313a8abb9"],
+          "identity": ["cell container", "Cell container", "GLO", "kilogram"],
+          "archived_candidate_ids": [1245, 1275],
+          "supplier_id": 1245,
+          "supplier_publication": 4388
+        }
+      ]
+    },
+    {
+      "basis": "The published flow-battery inventories name the Weber vanadium flow-battery cable and plate as components, with European kilogram references. The two demands agree with the component descriptions and rounded masses in Zhang et al. Table S2. The exact names, products, locations and units identify unique published components in the Weber collection. Their signed unit references are verified separately.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf",
+        "https://doi.org/10.1021/acs.est.8b02073",
+        "https://clic.psi.ch/datasets/copper-cable-production-for-vrfb-system/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/bipolar-plate-production-for-vrfb-system/versions/1.0.1/"
+      ],
+      "links": [
+        {
+          "consumer_id": 1345,
+          "consumer_publication": 1345,
+          "exchange_index": 1,
+          "archived_key": [],
+          "archived_database": "vanadium-organic-and-hybrid-redox-flow-battery",
+          "identity": ["copper cable production, for VRFB system", "copper cable, for VRFB system", "RER", "kilogram"],
+          "archived_candidate_ids": [1389],
+          "supplier_id": 1389,
+          "supplier_publication": 1389
+        },
+        {
+          "consumer_id": 1352,
+          "consumer_publication": 1352,
+          "exchange_index": 3,
+          "archived_key": [],
+          "archived_database": "vanadium-organic-and-hybrid-redox-flow-battery",
+          "identity": ["bipolar plate production, for VRFB system", "bipolar plate, for VRFB system", "RER", "kilogram"],
+          "archived_candidate_ids": [1382],
+          "supplier_id": 1382,
+          "supplier_publication": 3611
+        }
+      ]
+    },
+    {
+      "basis": "The CLIC delivery record explicitly buys the existing coal-derived methane foreground before adding distribution and station inputs. The exact published production reference matches the positive upstream kilogram demand. The delivery inventory retains its published make-up and the supplier retains its own production boundary and background release.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/methane-synthetic-gaseous-5-bar-from-coal-based-hydrogen-at-fuelling-station/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/methane-from-coal-based-hydrogen/versions/1.0.1/"
+      ],
+      "links": [
+        {
+          "consumer_id": 3781,
+          "consumer_publication": 5895,
+          "exchange_index": 1,
+          "archived_key": [],
+          "archived_database": "syngas",
+          "identity": ["methane, from coal-based hydrogen", "methane, from coal-based hydrogen", "RER", "kilogram"],
+          "archived_candidate_ids": [2948],
+          "supplier_id": 2948,
+          "supplier_publication": 5508
+        }
+      ]
+    },
+    {
+      "basis": "The public CLIC lithium iron phosphate exchange table links this positive battery-grade lithium hydroxide demand to the published global market. The archive retains the same exchange identity and quantity across the consumer's first publication and its latest revision, with a legacy database label and no supplier code. The market has the unique exact reference per kilogram. Preserve the archived amount and the market's own background and delivery inventory.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/lithium-iron-phosphate-lifepo4/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/market-for-lithium-hydroxide-battery-grade/versions/1.0.0/"
+      ],
+      "links": [
+        {
+          "consumer_id": 1244,
+          "consumer_publication": 4387,
+          "exchange_index": 8,
+          "archived_key": [],
+          "archived_database": "ecoinvent 3.3 cutoff",
+          "identity": ["market for lithium hydroxide, battery grade", "lithium hydroxide, battery grade", "GLO", "kilogram"],
+          "archived_candidate_ids": [2111],
+          "supplier_id": 2111,
+          "supplier_publication": 2111
+        }
+      ]
+    },
+    {
+      "basis": "The published CLIC NMVP exchange table links its South African vanadium pentoxide demand to the Weber foreground. Zhang's supplementary workbook identifies Weber as the South African source. The latest Weber publication retains the positive kilogram reference. The separately published RAWCLIC inventory has the same identity and different provenance. Keep the archived demand and the Weber inventory's own background profile.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/versions/1.0.0/",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx",
+        "Zhang et al., inventory_chemical sheet, row 101 identifies the South African source",
+        "https://clic.psi.ch/datasets/vanadium-pentoxide-production/versions/1.0.1/"
+      ],
+      "links": [
+        {
+          "consumer_id": 1325,
+          "consumer_publication": 1325,
+          "exchange_index": 6,
+          "archived_key": [],
+          "archived_database": "SIB",
+          "identity": ["vanadium pentoxide production", "vanadium pentoxide", "ZA", "kilogram"],
+          "archived_candidate_ids": [1405, 5018],
+          "supplier_id": 1405,
+          "supplier_publication": 4474
+        }
+      ]
+    },
+    {
+      "basis": "Four published EPR life-cycle inventories explicitly demand the separately published non-fuel hardware component. The hardware publication identifies these four consumers and supplies the exact positive kilogram reference. The public exchange tables identify the same component. Pin the four archive positions with their inherited database labels and keep each published amount and uncertainty.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/fuel-assembly-component-production-epr-without-nuclear-fuel/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/mox-fuel-element-for-lwr-at-nuclear-fuel-fabrication-plant-2/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/u-enriched-48-in-fuel-element-for-lwr-at-nuclear-fuel-fabrication-plant-2/versions/1.0.1/"
+      ],
+      "links": [
+        {
+          "consumer_id": 2202,
+          "consumer_publication": 4944,
+          "exchange_index": 29,
+          "archived_key": [],
+          "archived_database": "ecoinvent 3.8 cutoff",
+          "identity": ["fuel assembly component production, epr, without nuclear fuel", "fuel assembly components, EPR, without nuclear fuel", "GLO", "kilogram"],
+          "archived_candidate_ids": [3647],
+          "supplier_id": 3647,
+          "supplier_publication": 5760
+        },
+        {
+          "consumer_id": 2203,
+          "consumer_publication": 4945,
+          "exchange_index": 29,
+          "archived_key": [],
+          "archived_database": "ecoinvent 3.8 cutoff",
+          "identity": ["fuel assembly component production, epr, without nuclear fuel", "fuel assembly components, EPR, without nuclear fuel", "GLO", "kilogram"],
+          "archived_candidate_ids": [3647],
+          "supplier_id": 3647,
+          "supplier_publication": 5760
+        },
+        {
+          "consumer_id": 2244,
+          "consumer_publication": 4986,
+          "exchange_index": 30,
+          "archived_key": [],
+          "archived_database": "ecoinvent 3.8 cutoff",
+          "identity": ["fuel assembly component production, epr, without nuclear fuel", "fuel assembly components, EPR, without nuclear fuel", "GLO", "kilogram"],
+          "archived_candidate_ids": [3647],
+          "supplier_id": 3647,
+          "supplier_publication": 5760
+        },
+        {
+          "consumer_id": 2245,
+          "consumer_publication": 4987,
+          "exchange_index": 30,
+          "archived_key": [],
+          "archived_database": "ecoinvent 3.8 cutoff",
+          "identity": ["fuel assembly component production, epr, without nuclear fuel", "fuel assembly components, EPR, without nuclear fuel", "GLO", "kilogram"],
+          "archived_candidate_ids": [3647],
+          "supplier_id": 3647,
+          "supplier_publication": 5760
+        }
+      ]
+    },
+    {
+      "basis": "The published aluminium-lined truck tank identifies the retained regional-truck carbon fibre proxy and its canonical Premise workbook. The CLIC supplier matches the workbook's four signed exchanges and supplies one kilogram of finished wound carbon fibre. The binding preserves this specific published proxy, including its absence of a weaving step. The archive's legacy truck database label is present without a supplier code.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/fuel-tank-compressed-hydrogen-gas-700bar-with-aluminium-liner/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/carbon-fiber-production-weaved-at-factory/versions/1.0.0/",
+        "https://github.com/polca/premise/blob/61f20a34ef8bb17d5762e8a294e249d0a40a887d/premise/data/additional_inventories/lci-carbon-fiber.xlsx",
+        "lci-carbon-fiber.xlsx, Carbon fiber sheet, rows 205–218; SHA-256 fd0ca75cac842acde4cdf63fb8f96393f331e184e020cb832246f723dc416124"
+      ],
+      "links": [
+        {
+          "consumer_id": 2965,
+          "consumer_publication": 5516,
+          "exchange_index": 4,
+          "archived_key": [],
+          "archived_database": "lci-long_haul_trucks",
+          "identity": ["carbon fiber production, weaved, at factory", "carbon fiber, weaved", "RER", "kilogram"],
+          "archived_candidate_ids": [1815],
+          "supplier_id": 1815,
+          "supplier_publication": 1815
+        }
+      ]
+    },
+    {
+      "basis": "The archived ammonia inventory uses the full European CHP heat-with-capture identity under the study's foreground database label. The same CLIC archive has one exact reference and its signed exchanges match the Premise workbook. Preserve the published added heat demand and the supplier's background profile. The original Boyce workbook uses a differently specified heat module. This binding follows the CLIC compilation's selected heat proxy.",
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/heat-production-at-co-generation-natural-gas-fired-power-plant-post-pipeline-200km-storage-1000m/versions/1.0.0/",
+        "https://github.com/polca/premise/blob/61f20a34ef8bb17d5762e8a294e249d0a40a887d/premise/data/additional_inventories/lci-combined-heat-power-plant-CCS.xlsx",
+        "lci-combined-heat-power-plant-CCS.xlsx, Sheet1, rows 74–86; SHA-256 794ae4c0fb686a141f8be82793d4f25b88bee017d9931548c45481fd53aeaac5",
+        "https://github.com/premise-community-scenarios/ammonia-prospective-scenarios"
+      ],
+      "links": [
+        {
+          "consumer_id": 1123,
+          "consumer_publication": 1123,
+          "exchange_index": 14,
+          "archived_key": [],
+          "archived_database": "new_activities",
+          "identity": ["heat production, at co-generation natural gas-fired power plant, post, pipeline 200km, storage 1000m", "heat, district or industrial, natural gas", "RER", "megajoule"],
+          "archived_candidate_ids": [3639],
+          "supplier_id": 3639,
+          "supplier_publication": 5752
+        }
+      ]
+    },
+    {
+      "basis": "Wulf et al. Table S6 accounts for carbon fibre per kilogram with a PAN-based production model. The tank purchases the fibre and epoxy separately. The original Premise tank workbook uses the same fibre exchange as the archive, including its inherited woven label and older database label. The published canonical supplier models PAN-based carbon fibre through final winding; it represents the material needed by the source study. Keep the archived amount and the tank's separate resin and processing. Fibre grade, inventory geography and utilities differ between the published models.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/high-pressure-hydrogen-storage-tank/versions/1.0.1/",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx",
+        "Wulf et al., Table S6; SHA-256 b21dbc66efb860ef76169954af053fa70a6d91c1401197efeb6b51e15030584f",
+        "https://doi.org/10.1007/s11367-011-0264-z",
+        "https://github.com/polca/premise/blob/61f20a34ef8bb17d5762e8a294e249d0a40a887d/premise/data/additional_inventories/lci-hydrogen-distribution.xlsx",
+        "lci-hydrogen-distribution.xlsx, Sheet1, row 42; SHA-256 3d8948acd805a6fc15008add6cf1c16ebc2f01466600269010df595ffa7f468c",
+        "https://clic.psi.ch/datasets/carbon-fiber-production-weaved-at-factory/versions/1.0.0/"
+      ],
+      "links": [
+        {
+          "consumer_id": 2032,
+          "consumer_publication": 4840,
+          "exchange_index": 5,
+          "archived_key": [],
+          "archived_database": "ecoinvent",
+          "identity": ["carbon fiber production, weaved, at factory", "carbon fiber, weaved", "RER", "kilogram"],
+          "archived_candidate_ids": [1815],
+          "supplier_id": 1815,
+          "supplier_publication": 1815
+        }
+      ]
+    },
+    {
+      "basis": "The historical Premise tank and its contemporary carbon-fibre workbook both match the published CLIC inventories by their signed physical exchanges. The tank requests the unique matching carbon-fibre reference by positive kilogram and records epoxy separately. This binding restores the supplier chosen in the compiled inventory. The label says woven, while the canonical model supplies wound fibre and has no textile weaving step. The Boureima/CLEVER study used a different fibre inventory.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/fuel-tank-assembly-compressed-hydrogen-gas-700bar/versions/1.0.0/",
+        "https://clic.psi.ch/datasets/carbon-fiber-production-weaved-at-factory/versions/1.0.0/",
+        "https://github.com/polca/premise/blob/1996e4f8351402988bfe1f6339a03622a6c26e85/premise/data/additional_inventories/lci-trucks.xlsx",
+        "lci-trucks.xlsx, test sheet, rows 140–158; SHA-256 b8548c6aaab179fd03e846038546fbafc9dbb0fdcde304e4a01edb4f6da20d49",
+        "https://github.com/polca/premise/blob/1996e4f8351402988bfe1f6339a03622a6c26e85/premise/data/additional_inventories/lci-carbon-fiber.xlsx",
+        "lci-carbon-fiber.xlsx, Carbon fiber sheet, rows 205–218; SHA-256 fd0ca75cac842acde4cdf63fb8f96393f331e184e020cb832246f723dc416124"
+      ],
+      "links": [
+        {
+          "consumer_id": 2962,
+          "consumer_publication": 2962,
+          "exchange_index": 5,
+          "archived_key": [],
+          "archived_database": "lci-long_haul_trucks",
+          "identity": [
+            "carbon fiber production, weaved, at factory",
+            "carbon fiber, weaved",
+            "RER",
+            "kilogram"
+          ],
+          "archived_candidate_ids": [
+            1815
+          ],
+          "supplier_id": 1815,
+          "supplier_publication": 1815
+        }
+      ]
+    }
+  ]
+}

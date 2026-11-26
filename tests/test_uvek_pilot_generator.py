@@ -9,6 +9,7 @@ from brightpath import DATA_DIR
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.context import TechnosphereProfile
 from brightpath.migrations.resources import load_uvek_technosphere_resource
+from scripts.review_clic_supplier_endpoints import apply_clic_supplier_endpoints
 from scripts.review_uvek_pilot_generator import apply_pilot_generator_fuel_review
 
 
@@ -33,10 +34,11 @@ def test_generator_authoring_replay_changes_only_approved_rule():
     resource = deepcopy(load_uvek_technosphere_resource())
     expected = deepcopy(resource)
     next(r for r in resource["replace"] if r["id"] == "bp-07968f74bde91ad7")["conversion_factor"] = 1
-    apply_pilot_generator_fuel_review(resource)
-    assert resource == expected
-    apply_pilot_generator_fuel_review(resource)
-    assert resource == expected
+    for _ in range(2):
+        # Replay in generator order so the CLIC review restores its separate exact 3.12 decision.
+        apply_pilot_generator_fuel_review(resource)
+        apply_clic_supplier_endpoints(resource)
+        assert resource == expected
 
 
 @pytest.mark.parametrize("change", ["factor", "target", "source"])

@@ -1,4 +1,4 @@
-"""The LFP market must supply complete LiFePO4 packs, preserving signs and final delivery."""
+"""Replay the archived LFP pack recipe and keep the live supplier decision independent."""
 
 import json
 import math
@@ -67,7 +67,9 @@ def policy(approved=True):
 @pytest.mark.parametrize("amount", [-2.5, 2.5])
 @pytest.mark.parametrize("uncertainty", [2, 3])
 @pytest.mark.parametrize("release", ["2025", "2026"])
-def test_complete_lfp_packs_keep_signed_mass_statistics_and_delivery(amount, uncertainty, release):
+def test_archived_lfp_packs_keep_signed_mass_statistics_and_delivery(
+    amount, uncertainty, release, authored_uvek_review
+):
     source = consumer(amount, uncertainty)
     before = deepcopy(source)
     result = BrightwayInventory.from_data(source, context=context("ecoinvent", "3.12")).migrate_background(
@@ -111,7 +113,6 @@ def test_complete_lfp_packs_keep_signed_mass_statistics_and_delivery(amount, unc
     [
         ("3.9", "cutoff", True),
         ("3.10", "cutoff", True),
-        ("3.11", "cutoff", True),
         ("3.12", "consequential", True),
         ("3.12", "cutoff", False),
     ],

@@ -17,7 +17,7 @@ def test_packaged_migration_manifest_matches_every_resource():
     packaged = json.loads((directory / "RESOURCE_MANIFEST.json").read_text(encoding="utf-8"))
 
     assert packaged == expected
-    assert len(packaged["resources"]) == 23
+    assert len(packaged["resources"]) == 24
     assert {item["path"] for item in packaged["resources"]} >= {
         "ecoinvent/biosphere/ecoinvent-3.11-biosphere-ecoinvent-3.12-biosphere.json"
     }
@@ -26,6 +26,7 @@ def test_packaged_migration_manifest_matches_every_resource():
         "uvek/ecoinvent-to-ecoinvent-3.10-biosphere.json",
         "uvek/ecoinvent-to-ecoinvent-3.10-biosphere-v2.json",
         "uvek/ecoinvent-to-uvek-2025.json",
+        "uvek/ecoinvent-3.12-to-uvek-2025-quality.json",
         "uvek/uvek-2025-to-ecoinvent-3.12-cutoff.json",
         "uvek/uvek-2025-cutoff-to-uvek-2026-cutoff.json",
         "uvek/uvek-2026-cutoff-to-uvek-2025-cutoff.json",

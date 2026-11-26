@@ -67,17 +67,28 @@ def test_direct_1mwe_correction_selects_existing_exergy_product():
 @pytest.mark.parametrize("drift", [None, "parent", "recipe"])
 def test_replay_is_idempotent_and_refuses_drift_atomically(drift):
     resource = deepcopy(load_uvek_technosphere_resource())
+    # Start at the historical authoring stage, before narrower profile reviews are added.
+    by_id = {rule["id"]: rule for rule in resource["replace"]}
+    for row in REVIEW["records"]:
+        parent = by_id[row["rule_id"]]
+        parent.clear()
+        parent.update(deepcopy(row["original_rule"]))
     if drift == "parent":
-        next(r for r in resource["replace"] if r["id"] == REVIEW["records"][0]["rule_id"])["confidence"] = 0.1
+        by_id[REVIEW["records"][0]["rule_id"]]["confidence"] = 0.1
     if drift == "recipe":
         resource["recipes"][next(iter(REVIEW["recipes"]))]["inputs"][0]["amount"] *= 2
     before = deepcopy(resource)
     if drift:
         with pytest.raises(ValueError):
             apply_remaining_production_heat_review(resource)
+        assert resource == before
     else:
         apply_remaining_production_heat_review(resource)
-    assert resource == before
+        for row in REVIEW["records"]:
+            assert by_id[row["rule_id"]] == row["compiled_rule"]
+        reviewed = deepcopy(resource)
+        apply_remaining_production_heat_review(resource)
+        assert resource == reviewed
 
 
 def test_new_scope_does_not_authorize_another_release():

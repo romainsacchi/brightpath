@@ -222,42 +222,58 @@ def test_retired_consequential_exchange_families_reject_conversion_without_omitt
     assert inventory.context.background.technosphere.system_model == "consequential"
 
 
-def test_all_compatible_catalog_profiles_preserve_historical_executable_rules_and_helper_coefficients():
+def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     from uvek_review_helpers import historical_forward_resource
-    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
 
     from brightpath import DATA_DIR
+    from scripts.archive_uvek_unreferenced_reviews import (
+        RETIRED_OPERATING_AND_CABLE_RULES,
+        SALT_POND_MACHINE_RULE,
+        salt_pond_machine_rule,
+    )
+    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
+    from scripts.review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
 
-    historical = historical_forward_resource()
-    # Later approved pilot corrections are independent of the system-model
-    # restriction. Compare both sides with those corrections, keeping exact equality
-    # for every executable rule and every helper coefficient below.
+    historical = cutoff_uvek_resource(historical_forward_resource(), DATA_DIR / "export/reference_catalogs")
     apply_pilot_reviews(historical)
     active = load_uvek_technosphere_resource()
     fields = ("name", "reference product", "location", "unit")
-    profiles = [
-        *active["source_profiles"],
-        *[{"family": "ecoinvent", "version": version, "system_model": "cutoff"} for version in ("3.9.1", "3.10.1")],
+    context = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    catalog = json.loads((DATA_DIR / "export/reference_catalogs/ecoinvent__3.12__cutoff.json").read_text())
+    available = {(row["name"], row["reference_product"], row["location"], row["unit"]) for row in catalog["technosphere"]}
+    before, after = (select_profile_sign_rules(resource, context) for resource in (historical, active))
+    old_rules, new_rules = (
+        {rule["id"]: rule for rule in resource["replace"] if tuple(rule["source"][f] for f in fields) in available}
+        for resource in (before, after)
+    )
+    cable_rule_id, cable = reviewed_electric_road_cable()
+    cable_recipe = cable["target"]["recipe_ref"]
+    assert new_rules.keys() == (old_rules.keys() - RETIRED_OPERATING_AND_CABLE_RULES) | {cable_rule_id}
+    assert old_rules[cable_rule_id] != new_rules[cable_rule_id]
+    regenerated = deepcopy(active)
+    regenerated["replace"] = [entry for entry in regenerated["replace"] if entry["id"] != cable_rule_id]
+    del regenerated["recipes"][cable_recipe]
+    apply_electric_road_cable(regenerated)
+    assert regenerated == active
+    for key, rule in new_rules.items():
+        if key == cable_rule_id:
+            continue
+        if key == SALT_POND_MACHINE_RULE:
+            replacement = salt_pond_machine_rule(old_rules[key]["source"], {})
+            assert rule == select_profile_sign_rules({"replace": [replacement]}, context)["replace"][0]
+            continue
+        status = old_rules[key].get("reference_flow_sign_review", {}).get("status")
+        assert status == rule.get("reference_flow_sign_review", {}).get("status")
+        if status != "unresolved":
+            assert old_rules[key] == rule
+    assert [r for r in before["delete"] if tuple(r["source"][f] for f in fields) in available] == [
+        r for r in after["delete"] if tuple(r["source"][f] for f in fields) in available
     ]
-    for profile in profiles:
-        context = TechnosphereProfile(**profile)
-        catalog = json.loads(
-            (DATA_DIR / "export/reference_catalogs" / f"ecoinvent__{context.version}__cutoff.json").read_text()
-        )
-        available = {(r["name"], r["reference_product"], r["location"], r["unit"]) for r in catalog["technosphere"]}
-        before, after = (select_profile_sign_rules(resource, context) for resource in (historical, active))
-        old_rules, new_rules = (
-            {r["id"]: r for r in resource["replace"] if tuple(r["source"][f] for f in fields) in available}
-            for resource in (before, after)
-        )
-        assert old_rules.keys() == new_rules.keys()
-        for key, old in old_rules.items():
-            status = old.get("reference_flow_sign_review", {}).get("status")
-            assert status == new_rules[key].get("reference_flow_sign_review", {}).get("status")
-            if status != "unresolved":
-                assert old == new_rules[key]
-        assert [r for r in before["delete"] if tuple(r["source"][f] for f in fields) in available] == [
-            r for r in after["delete"] if tuple(r["source"][f] for f in fields) in available
-        ]
+    retired_recipes = {key for key in historical["recipes"] if key.startswith("cable-39-")}
+    assert retired_recipes and historical["recipes"].keys() - active["recipes"].keys() == retired_recipes
+    assert active["recipes"].keys() - historical["recipes"].keys() == {cable_recipe}
+    assert active["recipes"][cable_recipe] == cable["recipe"]
     for recipe_id, recipe in active["recipes"].items():
+        if recipe_id == cable_recipe:
+            continue
         assert recipe == historical["recipes"][recipe_id]

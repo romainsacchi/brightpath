@@ -221,14 +221,12 @@ Packaged ecoinvent cut-off technosphere edges connect 3.5→3.6 through
 Capability discovery reports edges, not a promise that every multi-axis route
 is executable under every policy.
 
-A separate forward compatibility route maps packaged ecoinvent 3.6–3.12
-cut-off and consequential technosphere identities to activities that exist in
-the UVEK 2025 catalog. When the target is UVEK 2025 with ecoinvent 3.10 as its
-biosphere, a separate direct biosphere resource maps the source biosphere to
-ecoinvent 3.10. Both resources are deterministic heuristics. Planning records
-``migration.heuristic_mapping`` as a warning and loss, including coverage
-metadata; it does not claim that the selected activities are scientifically
-equivalent.
+The direct forward cross-family route connects ecoinvent 3.12 cut-off to UVEK 2025.
+Older supported ecoinvent releases migrate to 3.12 using the existing
+release files. UVEK 2026 outputs then use the explicit 2025 → 2026 bridge.
+Execution of the cross-family step retains the authored 3.12 supplier rules
+and their heuristic and information-loss policies. Biosphere migration uses
+the declared target axis and checks the selected links independently.
 
 For the forward resource's fields, compact storage layout and catalog coverage,
 see :doc:`ecoinvent-to-uvek`.
@@ -271,13 +269,11 @@ No resources are advertised for:
 
 * consequential version migration;
 * cross-system-model migration;
-* migration between UVEK versions;
 * unsupported background families.
 
-The forward ecoinvent-to-UVEK route is available only for the packaged 3.6–3.12
-source series and UVEK 2025 target. It is intentionally approximate, advertises
-no reverse route, and remains subject to exact source and target catalog
-validation.
+The forward route covers the packaged ecoinvent 3.6–3.12 cut-off catalogs,
+including 3.9.1 and 3.10.1, and UVEK 2025/2026. The cross-family substitution
+is approximate and subject to exact source and target catalog validation.
 
 Reviewed UVEK-to-ecoinvent cut-off exports use independently authored directional
 rules and optional foreground recipes. See :doc:`uvek-export`. Both UVEK

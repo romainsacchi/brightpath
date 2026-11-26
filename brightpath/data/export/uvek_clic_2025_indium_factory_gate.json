@@ -1,0 +1,119 @@
+{
+  "inputs": [
+    {
+      "amount": 40.56,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": 3.702782359282928,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.02439508208471609,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.091735,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -2.388851293151454,
+      "name": "NMVOC, non-methane volatile organic compounds",
+      "negative": false,
+      "scale": 0.2405026936767557,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.043382,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -3.137710670450693,
+      "name": "Sulfuric acid",
+      "negative": false,
+      "scale": 0.2405026936767557,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 8e-10,
+      "loc": -20.94640938826062,
+      "location": "RER",
+      "name": "Chemical plant, organics",
+      "negative": false,
+      "reference product": "Chemical plant, organics",
+      "scale": 0.5995454536171644,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 0.0425,
+      "loc": -3.158251203051766,
+      "location": "GLO",
+      "name": "Chemicals organic, at plant",
+      "negative": false,
+      "reference product": "Chemicals organic, at plant",
+      "scale": 0.1316818824002874,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 11.267,
+      "loc": 2.421878099182029,
+      "location": "ENTSO-E",
+      "name": "Electricity, medium voltage, production ENTSO-E, at grid",
+      "negative": false,
+      "reference product": "Electricity, medium voltage, production ENTSO-E, at grid",
+      "scale": 0.1601351310224663,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 10000,
+      "loc": 9.210340371976184,
+      "location": "GLO",
+      "name": "Leaching residues, indium rich, from zinc circuit, at smelter",
+      "negative": false,
+      "reference product": "Leaching residues, indium rich, from zinc circuit, at smelter",
+      "scale": 0.140026522643645,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0375,
+      "loc": -3.283414346005772,
+      "location": "RER",
+      "name": "Sulphuric acid, liquid, at plant",
+      "negative": false,
+      "reference product": "Sulphuric acid, liquid, at plant",
+      "scale": 0.1601351310224663,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    }
+  ],
+  "inventory_sha256": "7e0377da964f2f08ac5b6895469bcdb3a4300faf5f12e642952124b573ad0731",
+  "metadata_sha256": "d3d3c123e36069c7c4c017d0de8c9e94e20cf9dc2fcd698a30d42dee957ce310",
+  "omitted_native_technosphere": [
+    "Transport, aircraft, freight",
+    "Transport, freight, lorry, fleet average"
+  ],
+  "profile": "uvek-2025-cutoff",
+  "source_inventory": {
+    "location": "RER",
+    "name": "Indium, at regional storage",
+    "reference product": "Indium, at regional storage",
+    "unit": "kilogram"
+  }
+}

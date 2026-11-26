@@ -75,7 +75,10 @@ def test_review_pins_corrected_rules_and_rejected_candidates():
     )
     indexed = {r["id"]: r for r in load_uvek_technosphere_resource()["replace"]}
     for row in REVIEW["records"]:
-        assert indexed[row["rule_id"]] == compiled_route_rule(row)
+        actual = deepcopy(indexed[row["rule_id"]])
+        profiles = actual["reference_flow_sign_review"]["profiles"]
+        profiles[:] = [profile for profile in profiles if profile["source_profile"] == row["source_profile"]]
+        assert actual == compiled_route_rule(row)
         assert row["source_reference_amount"] == row["target_reference_amount"] == row["conversion_factor"] == 1
         assert row["target"] != row["previous_rule"]["target"]
 
@@ -83,7 +86,12 @@ def test_review_pins_corrected_rules_and_rejected_candidates():
 @pytest.mark.parametrize("drift", [False, True])
 def test_authoring_stage_is_atomic_and_replayable(drift):
     active = load_uvek_technosphere_resource()
-    resource = {**active, "replace": [deepcopy(r["previous_rule"]) for r in REVIEW["records"]]}
+    resource = {
+        **active,
+        "coverage": deepcopy(active["coverage"]),
+        "reviews": deepcopy(active["reviews"]),
+        "replace": [deepcopy(r["previous_rule"]) for r in REVIEW["records"]],
+    }
     apply_heat_310_routes_review(resource)
     if drift:
         resource["replace"][-1]["target"]["location"] = "unreviewed"

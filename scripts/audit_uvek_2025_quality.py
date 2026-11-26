@@ -1,0 +1,277 @@
+"""Reconcile the exact 3.12 catalog with the UVEK 2025 review and verify local witnesses."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pickle
+import sqlite3
+from collections import Counter, defaultdict
+from contextlib import ExitStack, closing
+from functools import cache
+from math import isclose
+from pathlib import Path
+
+from brightpath import DATA_DIR
+from brightpath.background.catalogs import PackageCatalogProvider
+from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+from brightpath.background.uvek_quality import (
+    OUTSIDE_FOREGROUND_SCOPE,
+    REVIEW_FILE,
+    _identity,
+    _valid_mass_basis,
+    load_uvek_quality_review,
+    native_alternative_factor,
+    reviewed_candidates,
+    reviewed_native_alternatives,
+    supplier_review,
+)
+from brightpath.migrations.engine import _canonical_unit
+from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.units import normalize_unit
+
+
+def inventory_witness(connection, database, identity):
+    """Return a digest and reference-coordinate checks without exporting inventory contents."""
+    name, product, location, unit = identity
+    entries = connection.execute(
+        "SELECT code, data FROM activitydataset WHERE database=? AND name=? AND product=? AND location=?",
+        (database, name, product, location),
+    )
+    matches = [(code, blob) for code, blob in entries if normalize_unit(pickle.loads(blob).get("unit")) == unit]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one inventory for {identity!r} in {database}, found {len(matches)}.")
+    return _inventory_witness(connection, database, *matches[0])
+
+
+def _inventory_witness(connection, database, code, metadata):
+    blobs = [
+        blob
+        for (blob,) in connection.execute(
+            "SELECT data FROM exchangedataset WHERE output_database=? AND output_code=?", (database, code)
+        )
+    ]
+    counts = Counter()
+    production = []
+    for blob in blobs:
+        record = pickle.loads(blob)
+        counts[record["type"]] += 1
+        if record["type"] == "production":
+            production.append([float(record["amount"]), tuple(record["input"]) == tuple(record["output"])])
+    return {
+        "inventory_sha256": hashlib.sha256(b"".join(sorted(blobs))).hexdigest(),
+        "metadata_sha256": hashlib.sha256(metadata).hexdigest(),
+        "exchange_counts": dict(counts),
+        "reference_outputs": sorted(production),
+    }
+
+
+def audit_quality():
+    """Record every exact source identity and both its historical and current outcome."""
+    provider = PackageCatalogProvider()
+    catalog = provider.load_technosphere(UVEK_IMPORT_SOURCE).identities
+    target_catalog = provider.load_technosphere(UVEK_IMPORT_TARGET).identities
+    resource = load_uvek_technosphere_resource()
+    review = load_uvek_quality_review()
+    decisions = review["decisions"]
+    index = reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
+
+    @cache
+    def recipe_suppliers(recipe_id):
+        suppliers = set()
+        for exchange in resource["recipes"][recipe_id]["inputs"]:
+            if "recipe" in exchange:
+                suppliers.update(recipe_suppliers(exchange["recipe"]))
+            elif exchange["type"] == "technosphere":
+                suppliers.add(_identity(exchange))
+        return suppliers
+
+    records = []
+    for identity in sorted(catalog):
+        candidates = index.get(identity, ())
+        disposition, rule_id, reason = supplier_review(
+            resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+        )
+        scoped = disposition == OUTSIDE_FOREGROUND_SCOPE
+        before = "unresolved"
+        target = None
+        if len(candidates) == 1:
+            operation, rule = candidates[0]
+            target = rule.get("target")
+            if rule.get("reference_flow_sign_review", {}).get("status") != "unresolved":
+                if operation == "delete":
+                    before = "omission"
+                else:
+                    before = "helper" if "recipe_ref" in rule.get("target", {}) else "direct"
+            if (disposition == "keep" or scoped) and operation == "replace":
+                decision = decisions[rule_id]
+                source_amount = _reference_amount(decision["witnesses"]["source"], rule_id)
+                witnessed = {
+                    tuple(witness["identity"])
+                    for witness in decision.get("dependency_witnesses", ())
+                    if witness["role"] == "target"
+                }
+                if "recipe_ref" in target:
+                    recipe_id = target["recipe_ref"]
+                    target_unit = _canonical_unit(resource["recipes"][recipe_id]["unit"])
+                    target_amount = 1.0
+                    if missing := recipe_suppliers(recipe_id) - witnessed:
+                        raise ValueError(
+                            f"Helper rule {rule_id} lacks target inventory evidence for {sorted(missing)}."
+                        )
+                else:
+                    target_unit = _identity(target)[3]
+                    target_amount = _reference_amount(decision["witnesses"]["target"], rule_id)
+                expected_factor = source_amount / target_amount
+                if "mass_basis" in decision:
+                    basis = decision["mass_basis"]
+                    if (
+                        "recipe_ref" in target
+                        or identity[3] != "kilogram"
+                        or target_unit != "kilogram"
+                        or not _valid_mass_basis(basis)
+                    ):
+                        raise ValueError(f"Invalid mass-basis evidence for {rule_id}.")
+                    expected_factor *= basis["source_mass_fraction"] / basis["target_mass_fraction"]
+                factor = rule.get("conversion_factor", 1.0)
+                if factor * expected_factor <= 0 or (
+                    identity[3] == target_unit and not isclose(factor, expected_factor, rel_tol=1e-12)
+                ):
+                    raise ValueError(f"The conversion factor for {rule_id} disagrees with its reference flows.")
+                for alternative in reviewed_native_alternatives(decision):
+                    target_witness = alternative["target_witness"]
+                    if (
+                        native_alternative_factor(alternative, rule, source_amount) is None
+                        or _reference_amount(target_witness, rule_id) != 1
+                        or tuple(target_witness["identity"]) not in target_catalog
+                    ):
+                        raise ValueError(f"The native alternative for {rule_id} lacks matching reference evidence.")
+                if alternative := decision.get("recipe_alternative"):
+                    for owner in alternative["foregrounds"]:
+                        foreground = dict(zip(("name", "reference product", "location", "unit"), owner["identity"]))
+                        foreground["code"] = owner["code"]
+                        outcome, _, _ = supplier_review(
+                            resource,
+                            candidates,
+                            decisions,
+                            UVEK_IMPORT_SOURCE,
+                            UVEK_IMPORT_TARGET,
+                            foreground=foreground,
+                        )
+                        if outcome != "keep":
+                            raise ValueError(f"The recipe alternative for {rule_id} has stale approval evidence.")
+                    missing = recipe_suppliers(alternative["recipe_id"]) - witnessed
+                    if missing:
+                        raise ValueError(f"Recipe alternative for {rule_id} lacks evidence for {sorted(missing)}.")
+        after = "scoped" if scoped else before if disposition in ("keep", "omit") else disposition
+        records.append(
+            {
+                "source": identity,
+                "candidate": target,
+                "rule_id": rule_id,
+                "before": before,
+                "after": after,
+                "reason": decisions[rule_id]["reason"] if scoped else reason,
+                "family": decisions.get(rule_id, {}).get("family"),
+                **({"foregrounds": decisions[rule_id]["foregrounds"]} if scoped else {}),
+                **{
+                    key: decisions[rule_id][key]
+                    for key in ("native_alternative", "recipe_alternative", "foreground_quantity_basis", "mass_basis")
+                    if key in decisions.get(rule_id, {})
+                },
+            }
+        )
+    recorded = {row["rule_id"] for row in records}
+    if decisions.keys() - recorded:
+        raise ValueError("The UVEK supplier review contains decisions outside the exact source catalog.")
+    pending = [row for row in records if row["after"] == "pending"]
+    pending_with_evidence = sum(row["rule_id"] in decisions for row in pending)
+    return {
+        "source_catalog_identities": len(catalog),
+        "crosswalk_sha256": hashlib.sha256(Path(resource["_path"]).read_bytes()).hexdigest(),
+        "review_sha256": hashlib.sha256((DATA_DIR / "migrations" / "uvek" / REVIEW_FILE).read_bytes()).hexdigest(),
+        "before": dict(Counter(row["before"] for row in records)),
+        "after": dict(Counter(row["after"] for row in records)),
+        "pending_by_candidate_type": dict(Counter(row["before"] for row in pending)),
+        "pending_by_review_status": {
+            "reviewed_with_open_question": pending_with_evidence,
+            "awaiting_review": len(pending) - pending_with_evidence,
+        },
+        "retained_by_confidence": dict(
+            Counter(decisions[row["rule_id"]]["confidence"] for row in records if row["after"] in ("direct", "helper"))
+        ),
+        "records": records,
+    }
+
+
+def _reference_amount(witness, rule_id):
+    outputs = witness["reference_outputs"]
+    if len(outputs) != 1 or not outputs[0][1] or not outputs[0][0]:
+        raise ValueError(f"Expected one nonzero self reference flow in the evidence for {rule_id}.")
+    return outputs[0][0]
+
+
+def verify_witnesses(review, brightway_root):
+    """Check recorded evidence against the named local Brightway databases in read-only mode."""
+    with ExitStack() as stack:
+        connections = {}
+        for role, reference in review["inventory_sources"].items():
+            database = brightway_root / reference["project_directory"] / "lci" / "databases.db"
+            connection = stack.enter_context(closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)))
+            connection.execute("PRAGMA query_only=ON")
+            connections[role] = connection, reference["database"]
+        expected = defaultdict(dict)
+        checked = 0
+        for rule_id, decision in review["decisions"].items():
+            primary = list(decision["witnesses"].items())
+            primary.extend(("target", entry["target_witness"]) for entry in reviewed_native_alternatives(decision))
+            dependencies = [
+                (witness["role"], {key: value for key, value in witness.items() if key != "role"})
+                for witness in decision.get("dependency_witnesses", ())
+            ]
+            for role, evidence in primary + dependencies:
+                identity = tuple(evidence["identity"])
+                witness = {key: value for key, value in evidence.items() if key != "identity"}
+                previous, other_rule_id = expected[role].setdefault(identity, (witness, rule_id))
+                if previous != witness:
+                    raise ValueError(f"Inconsistent {role} inventory evidence for {rule_id} and {other_rule_id}.")
+                checked += 1
+        for role, required in expected.items():
+            connection, database = connections[role]
+            coordinates = {identity[:3] for identity in required}
+            matches = defaultdict(list)
+            activities = connection.execute(
+                "SELECT name, product, location, code, data FROM activitydataset WHERE database=?", (database,)
+            )
+            for name, product, location, code, metadata in activities:
+                coordinate = name, product, location
+                if coordinate in coordinates:
+                    identity = (*coordinate, normalize_unit(pickle.loads(metadata).get("unit")))
+                    if identity in required:
+                        matches[identity].append((code, metadata))
+            for identity, (witness, rule_id) in required.items():
+                entries = matches[identity]
+                if len(entries) != 1:
+                    raise ValueError(f"Expected one {role} inventory for {rule_id}, found {len(entries)}.")
+                if _inventory_witness(connection, database, *entries[0]) != witness:
+                    raise ValueError(f"Local {role} inventory evidence changed for {rule_id}.")
+    return checked
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Write the per-identity audit to JSON.")
+    parser.add_argument("--brightway-root", type=Path, help="Verify recorded inventories in this Brightway data root.")
+    args = parser.parse_args()
+    audit = audit_quality()
+    print(json.dumps({key: value for key, value in audit.items() if key != "records"}, indent=2, sort_keys=True))
+    if args.brightway_root:
+        checked = verify_witnesses(load_uvek_quality_review(), args.brightway_root.resolve())
+        print(f"Verified {checked} local inventory witnesses.")
+    if args.output:
+        args.output.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()

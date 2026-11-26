@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import pytest
 
-from brightpath import BackgroundContext, BiosphereProfile
+from brightpath import BackgroundContext, BiosphereProfile, TechnosphereProfile
 from brightpath.background import PackageCatalogProvider
 from brightpath.background.execution import execute_background_migration
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -90,29 +90,24 @@ def test_both_process_directions_preserve_quantities_and_require_geography_conse
         assert original.data == saved
 
 
-def test_previous_incoming_wind_blockers_resolve_only_with_recorded_geography_consent():
+def test_uvek_release_geography_consent_does_not_approve_mismatched_wind_components():
     report = json.loads(REPORT.read_text())
-    targets = {identity(row["source"]): row["target"] for row in report["decisions"] if row["geography_revised"]}
-    rules = [row for row in load_uvek_technosphere_resource()["replace"] if identity(row["target"]) in targets]
+    geographic_revisions = {identity(row["source"]) for row in report["decisions"] if row["geography_revised"]}
+    rules = [row for row in load_uvek_technosphere_resource()["replace"] if identity(row["target"]) in geographic_revisions]
     assert len(rules) == 6
     provider = PackageCatalogProvider()
-    tested = 0
-    for profile in provider.technosphere_profiles():
-        if profile.family != "ecoinvent" or profile.system_model != "cutoff":
-            continue
-        valid = provider.load_technosphere(profile).identities
-        for rule in rules:
-            if identity(rule["source"]) not in valid:
-                continue
-            source = BackgroundContext(profile, BiosphereProfile("uvek", "2026"))
-            original = document(source, [{**rule["source"], "type": "technosphere", "amount": 2}])
-            target = context("2026", source.biosphere)
-            policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-            result = execute_background_migration(original, target, provider, policy)
-            assert result.succeeded, result.report.to_json()
-            assert identity(result.value.data[0]["exchanges"][1]) == identity(targets[identity(rule["target"])])
-            tested += 1
-    assert tested > 6
+    profile = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    valid = provider.load_technosphere(profile).identities
+    source = BackgroundContext(profile, BiosphereProfile("uvek", "2026"))
+    target = context("2026", source.biosphere)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    for rule in rules:
+        assert identity(rule["source"]) in valid
+        original = document(source, [{**rule["source"], "type": "technosphere", "amount": 2}])
+        result = execute_background_migration(original, target, provider, policy)
+        assert not result.succeeded and result.value is original and not result.report.changes
+        (finding,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert (finding.details["rule_id"], finding.details["disposition"]) == (rule["id"], "reject")
 
 
 @pytest.mark.parametrize("mutation", ["name", "quantity", "unit", "geography", "record", "coefficients"])
