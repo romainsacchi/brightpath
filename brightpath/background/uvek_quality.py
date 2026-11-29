@@ -106,7 +106,6 @@ def _valid_foreground_quantity_basis(decision):
     return (
         decision["disposition"] == "keep"
         and "foregrounds" in decision
-        and "native_alternative" not in decision
         and "mass_basis" not in decision
         and isinstance(basis, dict)
         and basis.keys() == {"recorded", "catalog", "evidence"}
@@ -124,11 +123,42 @@ def reviewed_native_alternatives(decision):
     return (alternatives,) if isinstance(alternatives, dict) else alternatives
 
 
-def native_alternative_for_owner(decision, owner):
-    """Return the reviewed native supplier for this exact foreground, if any."""
-    return next(
-        (alternative for alternative in reviewed_native_alternatives(decision) if owner in alternative["foregrounds"]),
-        None,
+def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()):
+    """Return a native supplier reviewed for this foreground and, where required, exchange."""
+    for alternative in reviewed_native_alternatives(decision):
+        if owner not in alternative["foregrounds"]:
+            continue
+        if alternative.get("recorded_waste_demand") and not _is_recorded_positive_waste(exchange):
+            continue
+        match = alternative.get("exchange_match")
+        if match is None:
+            return alternative
+        if exchange is not None and _matches_exchange(exchange, match):
+            identity = _identity(exchange)
+            matching_count = sum(
+                _identity(candidate) == identity and _matches_exchange(candidate, match) for candidate in exchanges
+            )
+            if matching_count == 1:
+                return alternative
+    return None
+
+
+def _matches_exchange(exchange, match):
+    return (
+        exchange.get("type") == "technosphere"
+        and type(exchange.get("amount")) in (int, float)
+        and all(exchange.get(key) == value for key, value in match.items())
+    )
+
+
+def _is_recorded_positive_waste(exchange):
+    return (
+        exchange is not None
+        and exchange.get("type") == "technosphere"
+        and exchange.get("categories") in ("Waste to treatment", ["Waste to treatment"], ("Waste to treatment",))
+        and type(exchange.get("amount")) in (int, float)
+        and isfinite(exchange["amount"])
+        and exchange["amount"] > 0
     )
 
 
@@ -138,19 +168,27 @@ def _valid_native_alternative(decision):
         return False
     if not all(_valid_native_alternative_entry(alternative) for alternative in alternatives):
         return False
-    owners = [
-        (owner["code"], tuple(owner["identity"]))
-        for scope in (decision.get("foregrounds", ()), *(entry["foregrounds"] for entry in alternatives))
-        for owner in scope
-    ]
-    return len(owners) == len(set(owners))
+    scopes = defaultdict(list)
+    for owner in decision.get("foregrounds", ()):
+        scopes[owner["code"], tuple(owner["identity"])].append(None)
+    for entry in alternatives:
+        match = entry.get("exchange_match")
+        key = (match["comment"], match["amount"]) if match is not None else None
+        for owner in entry["foregrounds"]:
+            scopes[owner["code"], tuple(owner["identity"])].append(key)
+    match_kinds = {"exchange_match" in entry for entry in alternatives}
+    return all(len(keys) == len(set(keys)) and (None not in keys or len(keys) == 1) for keys in scopes.values()) and (
+        bool(decision.get("foregrounds")) or len(match_kinds) == 1
+    )
 
 
 def _valid_native_alternative_entry(alternative):
     required = {"target_witness", "foregrounds", "reason", "evidence"}
+    bases = {"conversion_factor", "mass_basis", "recorded_energy_unit", "recorded_waste_demand"}
+    optional = bases | {"exchange_match"}
     if not (
         isinstance(alternative, dict)
-        and required <= alternative.keys() <= required | {"conversion_factor", "mass_basis"}
+        and required <= alternative.keys() <= required | optional
         and _valid_foreground_scope(alternative["foregrounds"])
         and isinstance(alternative["reason"], str)
         and alternative["reason"].strip()
@@ -159,8 +197,20 @@ def _valid_native_alternative_entry(alternative):
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
         and isinstance(alternative["target_witness"], dict)
         and (
-            "mass_basis" not in alternative
-            or ("conversion_factor" not in alternative and _valid_mass_basis(alternative["mass_basis"]))
+            "exchange_match" not in alternative
+            or _valid_exchange_match(
+                alternative["exchange_match"], allow_missing_comment="recorded_energy_unit" in alternative
+            )
+        )
+        and len(bases & alternative.keys()) <= 1
+        and ("mass_basis" not in alternative or _valid_mass_basis(alternative["mass_basis"]))
+        and (
+            "recorded_energy_unit" not in alternative
+            or (alternative["recorded_energy_unit"] == "kilowatt hour" and "exchange_match" in alternative)
+        )
+        and (
+            "recorded_waste_demand" not in alternative
+            or (alternative["recorded_waste_demand"] is True and "exchange_match" not in alternative)
         )
     ):
         return False
@@ -174,6 +224,20 @@ def _valid_native_alternative_entry(alternative):
         and witness.get("reference_outputs") == [[1, True]]
         and type(factor) in (int, float)
         and 0 < abs(factor) < float("inf")
+    )
+
+
+def _valid_exchange_match(match, *, allow_missing_comment=False):
+    return (
+        isinstance(match, dict)
+        and match.keys() == {"comment", "amount"}
+        and (
+            (allow_missing_comment and match["comment"] is None)
+            or (isinstance(match["comment"], str) and bool(match["comment"].strip()))
+        )
+        and type(match["amount"]) in (int, float)
+        and isfinite(match["amount"])
+        and match["amount"] != 0
     )
 
 
@@ -196,6 +260,23 @@ def native_alternative_factor(alternative, rule, source_reference):
     source_unit = _identity(rule["source"])[3]
     target_unit = alternative["target_witness"]["identity"][3]
     factor = rule.get("conversion_factor")
+    if "recorded_waste_demand" in alternative:
+        if (
+            source_unit == target_unit
+            and source_unit in {"kilogram", "cubic meter"}
+            and factor == source_reference == -1
+            and _valid_native_alternative_entry(alternative)
+        ):
+            return 1
+        return None
+    if "recorded_energy_unit" in alternative:
+        if (
+            source_unit == target_unit == "megajoule"
+            and factor == source_reference == 1
+            and _valid_native_alternative_entry(alternative)
+        ):
+            return 3.6
+        return None
     if "mass_basis" in alternative:
         basis = alternative["mass_basis"]
         if (
@@ -218,13 +299,39 @@ def native_alternative_factor(alternative, rule, source_reference):
     return factor
 
 
+def reviewed_recipe_alternatives(decision):
+    """Return the scoped recipe alternatives in a validated supplier decision."""
+    alternatives = decision.get("recipe_alternative", ())
+    return (alternatives,) if isinstance(alternatives, dict) else alternatives
+
+
+def recipe_alternative_for_owner(decision, owner):
+    """Return the reviewed recipe for this foreground, if any."""
+    return next((item for item in reviewed_recipe_alternatives(decision) if owner in item["foregrounds"]), None)
+
+
 def _valid_recipe_alternative(decision):
-    alternative = decision["recipe_alternative"]
-    return (
+    alternatives = reviewed_recipe_alternatives(decision)
+    if not (
         decision["disposition"] == "keep"
         and "foreground_quantity_basis" not in decision
         and _valid_foreground_scope(decision.get("foregrounds"))
-        and isinstance(alternative, dict)
+        and isinstance(alternatives, (list, tuple))
+        and alternatives
+        and all(_valid_recipe_alternative_entry(item) for item in alternatives)
+    ):
+        return False
+    scopes = [owner for item in alternatives for owner in item["foregrounds"]]
+    other_scopes = [
+        *decision["foregrounds"],
+        *(owner for item in reviewed_native_alternatives(decision) for owner in item["foregrounds"]),
+    ]
+    return _valid_foreground_scope(scopes) and all(owner not in other_scopes for owner in scopes)
+
+
+def _valid_recipe_alternative_entry(alternative):
+    return (
+        isinstance(alternative, dict)
         and alternative.keys() == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
         and all(isinstance(alternative[key], str) and alternative[key].strip() for key in ("recipe_id", "reason"))
         and isinstance(alternative["fingerprint"], str)
@@ -234,10 +341,6 @@ def _valid_recipe_alternative(decision):
         and bool(alternative["evidence"])
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
         and _valid_foreground_scope(alternative["foregrounds"])
-        and all(
-            owner not in decision["foregrounds"] and native_alternative_for_owner(decision, owner) is None
-            for owner in alternative["foregrounds"]
-        )
     )
 
 
@@ -279,7 +382,9 @@ def _reviewed_owner(foreground):
     return {"code": foreground.get("code"), "identity": list(_identity(foreground))} if foreground else None
 
 
-def supplier_review(resource, candidates, decisions, source, target, *, foreground: Mapping | None = None):
+def supplier_review(
+    resource, candidates, decisions, source, target, *, foreground: Mapping | None = None, exchange=None
+):
     """Resolve the disposition of an exact supplier or report why it cannot run."""
     if len(candidates) != 1:
         return "unresolved", None, "The exact supplier needs one unambiguous reviewed rule."
@@ -320,20 +425,22 @@ def supplier_review(resource, candidates, decisions, source, target, *, foregrou
             "The foreground quantity correction requires a direct link on the documented mass basis.",
         )
     scope = decision.get("foregrounds")
-    recipe_alternative = decision.get("recipe_alternative")
-    if scope or (foreground and "native_alternative" in decision):
+    alternatives = reviewed_native_alternatives(decision)
+    exchange_only = not scope and alternatives and all("exchange_match" in entry for entry in alternatives)
+    if scope or alternatives:
         owner = _reviewed_owner(foreground)
-        if alternative := native_alternative_for_owner(decision, owner):
+        exchanges = foreground.get("exchanges", ()) if foreground else ()
+        if alternative := native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
             outputs = witnesses["source"].get("reference_outputs")
             source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
             if operation != "replace" or native_alternative_factor(alternative, rule, source_reference) is None:
                 return "stale", rule_id, "The native alternative requires a verified unit basis and reference sign."
             return "keep", rule_id, alternative["reason"]
-        if recipe_alternative and owner in recipe_alternative["foregrounds"]:
+        if recipe_alternative := recipe_alternative_for_owner(decision, owner):
             if not _check_recipe_alternative(resource, operation, rule, source, target, decision, recipe_alternative):
                 return "stale", rule_id, "The foreground recipe or its reference evidence changed since review."
             return "keep", rule_id, recipe_alternative["reason"]
-        if scope and owner not in scope:
+        if exchange_only or (scope and owner not in scope):
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, "This supplier approval is limited to its reviewed foregrounds."
     return disposition, rule_id, decision["reason"]
 
@@ -359,13 +466,17 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
             candidates = index.get(identity, ())
             assessment = supplier_review(resource, candidates, decisions, source, target)
             decision = decisions.get(assessment[1], {})
-            recipe_alternate = decision.get("recipe_alternative")
             grouped = defaultdict(list)
             for dataset_index, exchange_index in uses:
-                owner = _reviewed_owner(data[dataset_index])
-                alternate = native_alternative_for_owner(decision, owner)
+                dataset = data[dataset_index]
+                owner = _reviewed_owner(dataset)
+                exchanges = dataset["exchanges"]
+                exchange = exchanges[exchange_index]
+                alternate = native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
                 outcome = (
-                    supplier_review(resource, candidates, decisions, source, target, foreground=data[dataset_index])
+                    supplier_review(
+                        resource, candidates, decisions, source, target, foreground=dataset, exchange=exchange
+                    )
                     if assessment[0] == OUTSIDE_FOREGROUND_SCOPE or alternate
                     else assessment
                 )
@@ -376,11 +487,15 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                         outcome[1],
                         alternate["reason"],
                         native_alternative_factor(alternate, candidates[0][1], source_reference),
-                        alternate.get("mass_basis"),
+                        {
+                            key: alternate[key]
+                            for key in ("mass_basis", "recorded_energy_unit", "recorded_waste_demand")
+                            if key in alternate
+                        },
                     )
                 elif outcome[0] == "keep":
                     rule = candidates[0][1]
-                    if recipe_alternate and owner in recipe_alternate["foregrounds"]:
+                    if recipe_alternate := recipe_alternative_for_owner(decision, owner):
                         selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):
@@ -395,8 +510,8 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                             selected,
                             {"rationale": outcome[2], "evidence": evidence},
                         )
-                grouped[outcome].append(f"datasets[{dataset_index}].exchanges[{exchange_index}]")
-            for (disposition, rule_id, reason), paths in grouped.items():
+                grouped[outcome, alternate is not None].append(f"datasets[{dataset_index}].exchanges[{exchange_index}]")
+            for ((disposition, rule_id, reason), uses_native_alternative), paths in grouped.items():
                 accepted = disposition in ("keep", "omit")
                 decision = decisions.get(rule_id, {})
                 details = {
@@ -406,7 +521,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     "confidence": decision.get("confidence") if disposition == "keep" else None,
                     "matching_paths": paths,
                 }
-                if disposition == "keep" and "foreground_quantity_basis" in decision:
+                if disposition == "keep" and not uses_native_alternative and "foreground_quantity_basis" in decision:
                     details["foreground_quantity_basis"] = decision["foreground_quantity_basis"]
                 issues.append(
                     Issue(

@@ -25,6 +25,7 @@ from brightpath.background.uvek_quality import (
     native_alternative_factor,
     reviewed_candidates,
     reviewed_native_alternatives,
+    reviewed_recipe_alternatives,
     supplier_review,
 )
 from brightpath.migrations.engine import _canonical_unit
@@ -147,7 +148,7 @@ def audit_quality():
                         or tuple(target_witness["identity"]) not in target_catalog
                     ):
                         raise ValueError(f"The native alternative for {rule_id} lacks matching reference evidence.")
-                if alternative := decision.get("recipe_alternative"):
+                for alternative in reviewed_recipe_alternatives(decision):
                     for owner in alternative["foregrounds"]:
                         foreground = dict(zip(("name", "reference product", "location", "unit"), owner["identity"]))
                         foreground["code"] = owner["code"]
@@ -165,6 +166,7 @@ def audit_quality():
                     if missing:
                         raise ValueError(f"Recipe alternative for {rule_id} lacks evidence for {sorted(missing)}.")
         after = "scoped" if scoped else before if disposition in ("keep", "omit") else disposition
+        foregrounds = decisions[rule_id].get("foregrounds") if scoped else None
         records.append(
             {
                 "source": identity,
@@ -174,7 +176,7 @@ def audit_quality():
                 "after": after,
                 "reason": decisions[rule_id]["reason"] if scoped else reason,
                 "family": decisions.get(rule_id, {}).get("family"),
-                **({"foregrounds": decisions[rule_id]["foregrounds"]} if scoped else {}),
+                **({"foregrounds": foregrounds} if foregrounds else {}),
                 **{
                     key: decisions[rule_id][key]
                     for key in ("native_alternative", "recipe_alternative", "foreground_quantity_basis", "mass_basis")

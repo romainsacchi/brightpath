@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from brightpath.background.reference_signs import select_profile_sign_rules
+from brightpath.background.uvek_quality import reviewed_recipe_alternatives
 from brightpath.core.context import TechnosphereProfile
 from brightpath.migrations.schema import intern_review
 
@@ -151,7 +152,9 @@ def remove_retired_operating_and_cable_reviews(resource, decisions):
 
     retired_recipe_ids = {key for key in resource["recipes"] if key.startswith("cable-39-")}
     if any(
-        decision.get("recipe_alternative", {}).get("recipe_id") in retired_recipe_ids for decision in decisions.values()
+        alternative["recipe_id"] in retired_recipe_ids
+        for decision in decisions.values()
+        for alternative in reviewed_recipe_alternatives(decision)
     ):
         raise ValueError("The quality ledger still references a retired cable recipe.")
 

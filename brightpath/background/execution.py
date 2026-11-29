@@ -871,7 +871,7 @@ def _apply_biosphere_step(
 ) -> tuple[MigrationStepReport, list[Loss]]:
     report = _legacy_step_report(step)
     if CANONICAL_BIOSPHERE_MARKER in resource:
-        resource = select_canonical_biosphere_rules(resource, step.source_version)
+        resource = select_canonical_biosphere_rules(resource, step.source_version, copy_rules=False)
         report.issues.extend(unresolved_canonical_biosphere_issues(data, resource))
         if report.issues:
             return report, []

@@ -516,7 +516,7 @@ def apply_uvek_import_recipes(
             if exchange.get("type") not in {"technosphere", "substitution"} or identity(exchange) in foreground:
                 continue
             if alternative := native_alternatives.get((di, ei)):
-                target, rule_id, reason, factor, mass_basis = alternative
+                target, rule_id, reason, factor, basis = alternative
                 path = f"datasets[{di}].exchanges[{ei}]"
                 if target in foreground:
                     issues.append(
@@ -539,9 +539,7 @@ def apply_uvek_import_recipes(
                     continue
                 _apply_technosphere_target(exchange, dict(zip(FIELDS, target, strict=True)))
                 exchange["unit"] = target[3]
-                details = {"rule_id": rule_id, "target": target, "factor": factor, "resource": resource["name"]}
-                if mass_basis is not None:
-                    details["mass_basis"] = mass_basis
+                details = {"rule_id": rule_id, "target": target, "factor": factor, "resource": resource["name"], **basis}
                 changes.append(
                     Change(
                         "migration.uvek_native_alternative",

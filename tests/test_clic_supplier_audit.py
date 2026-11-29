@@ -24,6 +24,92 @@ def test_archive_migration_uses_published_code_only_when_the_snapshot_has_no_cod
     assert snapshot["code"] == "original-import-code"
 
 
+def test_reviewed_foreground_sign_correction_checks_the_amount_and_preserves_signed_uncertainty():
+    identity = ("Refining secondary metal", "metal, secondary", "RER", "kilogram")
+    archived = {
+        **dict(zip(audit.FIELDS, identity, strict=True)),
+        "type": "technosphere",
+        "amount": -0.5,
+        "uncertainty type": 2,
+        "negative": True,
+        "loc": -0.693,
+        "scale": 0.064,
+    }
+    primary = {**archived, "reference product": "metal, primary"}
+    latest = {1: {"id": 20, "inventory_snapshot": {"exchanges": [archived, primary]}}}
+    correction = {
+        "archived_identity": list(identity),
+        "archived_amount_sign": -1,
+        "archived_amount": -0.5,
+        "links": [{"consumer_id": 1, "consumer_publication": 20, "exchange_index": 0}],
+        "basis": "The published study charges secondary refining.",
+        "evidence": ["Study inventory"],
+    }
+    proof = {"foreground_sign_corrections": [correction]}
+    revised = audit.apply_reviewed_foreground_amounts(latest, proof, kind="sign")
+    assert revised[1]["inventory_snapshot"]["exchanges"] == [{**archived, "amount": 0.5, "negative": False}, primary]
+    assert archived["amount"] == -0.5 and archived["negative"] is True
+    assert revised[1]["reviewed_foreground_sign_corrections"][0]["corrected_amount"] == 0.5
+    assert "corrected_amount" not in correction
+    with pytest.raises(ValueError, match="disagrees with publication"):
+        audit.apply_reviewed_foreground_amounts(revised, proof, kind="sign")
+    proof["foreground_sign_corrections"].append(correction)
+    with pytest.raises(ValueError, match="Invalid foreground sign correction"):
+        audit.apply_reviewed_foreground_amounts(latest, proof, kind="sign")
+
+
+def test_reviewed_foreground_quantity_correction_scales_the_exchange_without_changing_the_input():
+    identity = ("Supply of process material", "process material", "RER", "kilogram")
+    archived = {**dict(zip(audit.FIELDS, identity, strict=True)), "type": "technosphere", "amount": 0.1}
+    latest = {1: {"id": 20, "inventory_snapshot": {"exchanges": [archived]}}}
+    correction = {
+        "archived_identity": list(identity),
+        "archived_amount_sign": 1,
+        "archived_amount": 0.1,
+        "corrected_amount": 0.25,
+        "links": [{"consumer_id": 1, "consumer_publication": 20, "exchange_index": 0}],
+        "basis": "The workbook uses this quantity per kilogram of output.",
+        "evidence": ["Study inventory"],
+    }
+    proof = {"foreground_quantity_corrections": [correction]}
+    revised = audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
+    assert revised[1]["inventory_snapshot"]["exchanges"] == [{**archived, "amount": 0.25}]
+    assert archived["amount"] == 0.1
+    assert revised[1]["reviewed_foreground_quantity_corrections"][0]["corrected_amount"] == 0.25
+    correction["corrected_amount"] = -0.25
+    with pytest.raises(ValueError, match="Invalid foreground quantity correction"):
+        audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
+
+
+@pytest.mark.parametrize("rule_id", ["bp-695d07a4eb154ba8", "bp-84737a1a1790ee76"])
+def test_pv_secondary_refining_requires_the_reviewed_positive_exchange(rule_id):
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    alternatives = audit.reviewed_native_alternatives(decision)
+    assert alternatives
+    for review in alternatives:
+        (scope,) = review["foregrounds"]
+        demand = {**dict(zip(audit.FIELDS, source, strict=True)), **review["exchange_match"], "type": "technosphere"}
+        owner = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": scope["code"], "exchanges": [demand]}
+        assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=demand) == (
+            "keep",
+            rule_id,
+        )
+        archived = {**demand, "amount": -demand["amount"]}
+        for foreground, exchange in (
+            (None, None),
+            ({**owner, "code": "unreviewed-consumer"}, demand),
+            ({**owner, "exchanges": [archived]}, archived),
+            ({**owner, "exchanges": [demand, demand]}, demand),
+        ):
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+            ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
+
+
 def test_selected_audit_closes_over_active_foreground_links(monkeypatch):
     def row(rid, version, exchanges):
         return {
@@ -53,6 +139,79 @@ def test_selected_audit_closes_over_active_foreground_links(monkeypatch):
     selected = audit.select_dependency_closure([1], latest, set(), {}, {}, provider, {})
 
     assert selected == {rid: latest[rid] for rid in (1, 2, 3)}
+
+
+@pytest.mark.parametrize("corrects_product", [False, True])
+def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publications(corrects_product):
+    source_identity = ("market for an oxide", "oxide", "GLO", "kilogram")
+    target_identity = ("market for an oxide, 2023 supply mix", *source_identity[1:])
+    if corrects_product:
+        target_identity = ("production of another oxide", "another oxide", "CN", "kilogram")
+    source = dict(zip(audit.FIELDS, source_identity, strict=True))
+    target = dict(zip(audit.FIELDS, target_identity, strict=True))
+    key = ("clic-example", "market-code")
+    demand = {**source, "amount": 2.5, "type": "technosphere", "formula": "5/2"}
+    owner = {
+        "id": 10,
+        "dataset_id": 1,
+        "background_family": "ecoinvent",
+        "background_version": "3.9",
+        "background_system_model": "cutoff",
+        "biosphere_family": "ecoinvent",
+        "biosphere_version": "3.9",
+        "inventory_snapshot": {"location": "CN", "exchanges": [demand]},
+    }
+    supplier = {
+        "id": 20,
+        "dataset_id": 2,
+        "inventory_snapshot": {
+            **target,
+            "database": key[0],
+            "code": key[1],
+            "exchanges": [{**target, "type": "production", "amount": 1}],
+        },
+    }
+    latest = {1: owner, 2: supplier}
+    link = {
+        "consumer_id": 1,
+        "consumer_publication": 10,
+        "exchange_index": 0,
+        "archived_identity": list(source_identity),
+        "archived_amount": demand["amount"],
+        "supplier_id": 2,
+        "supplier_publication": 20,
+        "supplier_key": list(key),
+        "supplier_identity": list(target_identity),
+    }
+    section = "foreground_market_reviews"
+    if corrects_product:
+        section = "foreground_supplier_corrections"
+        link["archived_database"] = demand["database"] = "ecoinvent-3.9-cutoff"
+    review = {"basis": "Reviewed purchase", "evidence": ["Public inventory"], "links": [link]}
+    proof = {section: [review]}
+    catalog = {source_identity}
+    provider = SimpleNamespace(load_technosphere=lambda profile: SimpleNamespace(identities=catalog))
+    result = audit.apply_reviewed_foreground_suppliers(latest, proof, provider)
+    (exchange,) = result[1]["inventory_snapshot"]["exchanges"]
+    assert exchange == {**demand, **target, "product": target_identity[1], "database": key[0], "input": list(key)}
+    assert owner["inventory_snapshot"]["exchanges"] == [demand]
+    assert result[2] is supplier
+    assert audit.classify_exchange(result[1], 0, exchange, set(), {key: [supplier]}, {}, catalog, result) == (
+        "foreground",
+        2,
+    )
+    inaccurate = [("consumer_publication", 9), ("supplier_publication", 19), ("archived_amount", 3)]
+    if corrects_product:
+        inaccurate.append(("archived_database", "ecoinvent-3.10-cutoff"))
+        wrong_region = {**owner, "inventory_snapshot": {**owner["inventory_snapshot"], "location": "DE"}}
+        with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
+            audit.apply_reviewed_foreground_suppliers({1: wrong_region, 2: supplier}, proof, provider)
+        with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
+            audit.apply_reviewed_foreground_suppliers(latest, {"foreground_market_reviews": [review]}, provider)
+    for field, incorrect in inaccurate:
+        changed = {section: [{**review, "links": [{**link, field: incorrect}]}]}
+        with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
+            audit.apply_reviewed_foreground_suppliers(latest, changed, provider)
 
 
 def test_reviewed_workbook_supplier_restores_the_migrated_pressure_and_keeps_the_demand(monkeypatch, tmp_path):
@@ -96,6 +255,11 @@ def test_reviewed_workbook_supplier_restores_the_migrated_pressure_and_keeps_the
     "overrides,expected",
     [
         ({"allocation": 0, "normalization": 1000, "uncertainty type": 0}, True),
+        ({"product": "Optional product", "loc": 0, "uncertainty type": 0}, True),
+        ({"loc": -0.0, "uncertainty type": 1}, True),
+        ({"loc": 2, "uncertainty type": 0}, False),
+        ({"loc": False, "uncertainty type": 0}, False),
+        ({"loc": 0, "scale": 0.5, "uncertainty type": 3}, False),
         ({"amount": -0.0}, True),
         ({"amount": 0.1}, False),
         ({"amount": False}, False),
@@ -123,6 +287,8 @@ def test_native_audit_keeps_original_positions_for_active_link_errors():
         "location": "RER",
         "unit": "kilogram",
         "amount": 0,
+        "loc": 0,
+        "product": "Optional product",
     }
     row = {
         "id": 1,
@@ -336,6 +502,19 @@ def test_reviewed_unkeyed_cross_collection_reference_requires_exact_evidence():
     )
     assert audit.classify_exchange(consumer, 1, demand, set(), codes, names, set(), latest) == ("background", None)
     assert audit.classify_exchange(consumer, 0, demand, set(), codes, names, {identity}, latest) == ("background", None)
+    link["catalog_overlap"] = True
+    names.update(audit.verified_foreground_references(latest, versions, codes, names, proof))
+    assert audit.classify_exchange(consumer, 0, demand, set(), codes, names, {identity}, latest) == (
+        "foreground_by_reviewed_reference",
+        1,
+    )
+    assert audit.classify_exchange(consumer, 1, demand, set(), codes, names, {identity}, latest) == ("background", None)
+    duplicate = {"reference_reviews": [{"links": [link, {**link, "catalog_overlap": False}]}]}
+    with pytest.raises(ValueError, match="reference disagrees"):
+        audit.verified_foreground_references(latest, versions, codes, names, duplicate)
+    demand["database"] = link["archived_database"] = "ecoinvent 3.9 cutoff"
+    with pytest.raises(ValueError, match="reference disagrees"):
+        audit.verified_foreground_references(latest, versions, codes, names, proof)
     demand["database"] = "Different assembly"
     with pytest.raises(ValueError, match="reference disagrees"):
         audit.verified_foreground_references(latest, versions, codes, names, proof)
@@ -514,6 +693,94 @@ def test_dependency_coverage_groups_mapping_blockers_across_foregrounds():
     assert records[4]["dependency_coverage"]["other_observed_blockers"] == 1
 
 
+def test_mapping_review_batches_track_where_an_existing_mapping_would_be_reused():
+    scoped = audit.OUTSIDE_FOREGROUND_SCOPE
+    records = {
+        rid: {"background": "3.12", "declared_foreground_suppliers": dependencies, "direct_findings": findings}
+        for rid, dependencies, findings in (
+            (1, (), {scoped: 1}),
+            (2, (), {scoped: 1}),
+            (3, (1,), {}),
+            (4, (1, 2), {}),
+            (5, (1, 2), {"foreground_missing": 1}),
+        )
+    }
+    for rid in (3, 4):
+        records[rid]["dry_run"] = {"status": "migrated"}
+    identity = ("Material", "Material", "RER", "kilogram")
+    priorities = [{"identity": identity, "rule_id": "supplier", "outcome": scoped, "dataset_ids": [1, 2]}]
+
+    coverage = dependency_coverage(records, priorities, "all")
+
+    def task(owner_id):
+        return {
+            "owner_id": owner_id,
+            "identity": identity,
+            "rule_id": "supplier",
+            "outcome": scoped,
+            "existing_mapping_to_check": True,
+        }
+
+    assert coverage["mapping_review_batches"] == [
+        {"reviews": [task(1)], "potentially_completed_inventory_ids": [1, 3]},
+        {"reviews": [task(1), task(2)], "potentially_completed_inventory_ids": [1, 2, 3, 4]},
+        {"reviews": [task(2)], "potentially_completed_inventory_ids": [2]},
+    ]
+    assert coverage["verified_with_dependencies"] == 0
+
+    excluded = dependency_coverage(records, priorities, "all", review_exclusions={("supplier", 1): "Wrong grade"})
+    first_review = excluded["mapping_review_batches"][0]["reviews"][0]
+    assert first_review == {**task(1), "existing_mapping_to_check": False, "prior_reuse_exclusion": "Wrong grade"}
+
+    lossy = [{**priorities[0], "outcome": audit.INFORMATION_LOSS}]
+    for rid in (1, 2):
+        records[rid]["direct_findings"] = {audit.INFORMATION_LOSS: 1}
+    decisions = {"supplier": {"native_alternative": {"foregrounds": [{"code": "reviewed-use"}]}}}
+    alternatives = dependency_coverage(records, lossy, "all", decisions=decisions)
+    assert alternatives["mapping_review_batches"][0]["reviews"] == [{**task(1), "outcome": audit.INFORMATION_LOSS}]
+
+
+def test_dependency_coverage_groups_shared_foreground_questions_once_per_published_inventory():
+    wastewater = ("market for wastewater", "wastewater", "RoW", "cubic meter")
+
+    def finding(owner, position, basis, evidence):
+        return {
+            "consumer_id": owner,
+            "consumer_publication": owner + 10,
+            "exchange_index": position,
+            "basis": basis,
+            "evidence": evidence,
+            "archived_identity": wastewater,
+            "archived_amount_sign": -1,
+        }
+
+    records = {
+        rid: {
+            "background": "3.12",
+            "declared_foreground_suppliers": dependencies,
+            "direct_findings": {audit.FOREGROUND_SUPPLIER_INTENT_REVIEW: len(findings)} if findings else {},
+            "foreground_supplier_intent_findings": findings,
+            "dry_run": {"status": "blocked" if findings else "migrated"},
+        }
+        for rid, dependencies, findings in (
+            (1, (), [finding(1, 2, "Verify flotation water.", ["Table 5", "Workbook"])]),
+            (2, (), [finding(2, 4, "Verify flotation water.", ["Workbook", "Table 5"])]),
+            (3, (1, 2), []),
+            (4, (), [finding(4, 5, "Verify neutralized water.", ["Table 7"])]),
+            (5, (), []),
+        )
+    }
+    coverage = dependency_coverage(records, [], "all", published_ids={1, 3, 4, 5})
+    water, neutralized = coverage["foreground_supplier_intent_review_groups"]
+    assert water["affected_published_inventories"] == [1, 3]
+    assert water["links"] == [
+        {"consumer_id": 1, "consumer_publication": 11, "exchange_index": 2},
+        {"consumer_id": 2, "consumer_publication": 12, "exchange_index": 4},
+    ]
+    assert neutralized["affected_published_inventories"] == [4]
+    assert coverage["verified_with_dependencies"] == 1
+
+
 @pytest.mark.parametrize("sign", [-1, 1])
 def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(sign):
     reviews = json.loads(audit.FOREGROUND_RENAMES.read_bytes())["open_supplier_intent_reviews"]
@@ -522,7 +789,7 @@ def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(s
     exchange = {
         **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
         "type": "technosphere",
-        "amount": float(sign),
+        "amount": review.get("archived_amount", float(sign)),
     }
     latest = {
         link["consumer_id"]: {
@@ -538,6 +805,66 @@ def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(s
     exchange["amount"] *= -1
     with pytest.raises(ValueError, match="supplier intent disagrees"):
         audit.verified_foreground_supplier_intent_findings(latest, proof)
+
+
+def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
+    identity = ("market group for electricity, medium voltage", "electricity, medium voltage", "CN", "kilowatt hour")
+    exchange = {**dict(zip(audit.FIELDS, identity, strict=True)), "type": "technosphere", "amount": 0.9}
+    records = {4828: {"id": 7029, "inventory_snapshot": {"exchanges": [exchange]}}}
+    proof = {
+        "reviewed_supplier_intent_notes": [
+            {
+                "archived_identity": identity,
+                "archived_amount_sign": 1,
+                "archived_amount": 0.9,
+                "basis": "Preserve the published kilowatt-hours.",
+                "links": [{"consumer_id": 4828, "consumer_publication": 7029, "exchange_index": 0}],
+                "evidence": ["Published foreground workbook"],
+            }
+        ]
+    }
+    assert audit.verified_foreground_supplier_intent_findings(records, proof) == {}
+    key = "reviewed_supplier_intent_notes"
+    (note,) = audit.verified_foreground_supplier_intent_findings(records, proof, key=key)[4828]
+    assert note["archived_amount"] == 0.9
+
+    exchange["amount"] = 0.25
+    with pytest.raises(ValueError, match="supplier intent disagrees"):
+        audit.verified_foreground_supplier_intent_findings(records, proof, key=key)
+
+
+def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    review = proof["background_supplier_corrections"][0]
+    link = review["links"][0]
+    archived, target = tuple(review["archived_identity"]), tuple(link["supplier_identity"])
+    demand = {
+        **dict(zip(audit.FIELDS, archived, strict=True)),
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+        "database": link["archived_database"],
+        "comment": "Archived provider note.",
+    }
+    position = link["exchange_index"]
+    row = {
+        "id": link["consumer_publication"],
+        "background_family": "ecoinvent",
+        "background_version": "3.12",
+        "background_system_model": "cutoff",
+        "biosphere_family": "ecoinvent",
+        "biosphere_version": "3.12",
+        "inventory_snapshot": {"exchanges": [{}] * position + [demand]},
+    }
+    rid = link["consumer_id"]
+    catalog = {archived, target}
+    provider = SimpleNamespace(load_technosphere=lambda profile: SimpleNamespace(identities=catalog))
+    revised = audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
+    correction = revised[rid]["inventory_snapshot"]["exchanges"][position]
+    assert correction == {**demand, **dict(zip(audit.FIELDS, target, strict=True)), "product": target[1]}
+    assert row["inventory_snapshot"]["exchanges"][position] == demand
+    catalog.remove(target)
+    with pytest.raises(ValueError, match="Invalid background supplier correction"):
+        audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
 
 
 @pytest.mark.parametrize("finding", [audit.FOREGROUND_QUANTITY_REVIEW, audit.FOREGROUND_SUPPLIER_INTENT_REVIEW])
@@ -576,7 +903,14 @@ def test_workbook_dependency_affects_coverage_without_counting_as_a_publication(
             "dry_run": {"status": "migrated"},
         },
     }
-    priorities = [{"rule_id": "supplier", "outcome": "reject", "dataset_ids": [-1]}]
+    priorities = [
+        {
+            "identity": ("Material", "Material", "RER", "kilogram"),
+            "rule_id": "supplier",
+            "outcome": "reject",
+            "dataset_ids": [-1],
+        }
+    ]
 
     coverage = dependency_coverage(records, priorities, "all", published_ids={1})
 

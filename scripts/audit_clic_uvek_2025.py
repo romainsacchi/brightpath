@@ -11,6 +11,7 @@ import zipfile
 from collections import Counter, defaultdict
 from dataclasses import asdict, replace
 from functools import cache
+from itertools import combinations
 from math import isfinite
 from pathlib import Path
 
@@ -24,6 +25,8 @@ from brightpath.background.uvek_quality import (
     _reviewed_owner,
     load_uvek_quality_review,
     native_alternative_for_owner,
+    recipe_alternative_for_owner,
+    reviewed_native_alternatives,
     reviewed_candidates,
     supplier_review,
 )
@@ -31,10 +34,13 @@ from brightpath.background.validation import validate_background_links
 from brightpath.core.context import TechnosphereProfile
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.scaling import scale_exchange
 from brightpath.models import InventoryDocument
 from brightpath.normalization import normalize_inventory
 from brightpath.units import normalize_unit
 from scripts.review_clic_supplier_endpoints import (
+    CLIC_24278693_REUSE_EXCLUSIONS,
+    CLIC_24278693_SHA256,
     reviewed_clic_endpoints,
     reviewed_clic_recipe_alternatives,
     reviewed_electric_road_cable,
@@ -57,7 +63,9 @@ ZERO_DEMAND_FIELDS = {
     "comment",
     "database",
     "input",
+    "loc",
     "normalization",
+    "product",
     "simapro name",
     "type",
     "uncertainty type",
@@ -119,10 +127,13 @@ def migration_snapshot(row):
 def inactive_zero_demand(exchange):
     """Identify fixed zero archive entries with only descriptive or bookkeeping metadata."""
     amount = exchange.get("amount")
+    location_parameter = exchange.get("loc", 0)
     return (
         exchange["type"] in TECH_TYPES
         and type(amount) in (int, float)
         and amount == 0
+        and type(location_parameter) in (int, float)
+        and location_parameter == 0
         and exchange.get("uncertainty type", 0) in (0, 1)
         and exchange.keys() <= ZERO_DEMAND_FIELDS
     )
@@ -822,16 +833,29 @@ def verified_foreground_references(latest, versions, codes, names, proof):
             elif supplier["dataset_id"] not in candidates:
                 raise ValueError(error)
             binding = ("reviewed_foreground_reference", consumer["id"], position, key, identity)
-            if binding in bindings:
+            overlapping = ("reviewed_foreground_catalog_reference", consumer["id"], position, key, identity)
+            if binding in bindings or overlapping in bindings:
                 raise ValueError(error)
+            if reference.get("catalog_overlap", False):
+                database = reference.get("archived_database")
+                if (
+                    reference["catalog_overlap"] is not True
+                    or key
+                    or not isinstance(database, str)
+                    or not database.strip()
+                    or database.casefold().startswith(BACKGROUND_DATABASE_PREFIXES)
+                    or candidates != {supplier["dataset_id"]}
+                ):
+                    raise ValueError(error)
+                binding = overlapping
             bindings[binding] = supplier["dataset_id"]
     return bindings
 
 
-def verified_foreground_supplier_intent_findings(latest, proof):
-    """Verify open supplier-intent reviews against the identity and sign in the archive."""
+def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_supplier_intent_reviews"):
+    """Verify recorded supplier reviews against the identity and quantity in the archive."""
     findings = {}
-    for review in proof.get("open_supplier_intent_reviews", ()):
+    for review in proof.get(key, ()):
         archived_sign = review["archived_amount_sign"]
         if archived_sign not in (-1, 1):
             raise ValueError("Reviewed CLIC supplier intent must record the archived sign as -1 or 1.")
@@ -848,6 +872,7 @@ def verified_foreground_supplier_intent_findings(latest, proof):
                 or exchange["type"] != "technosphere"
                 or not isfinite(exchange["amount"])
                 or exchange["amount"] * archived_sign <= 0
+                or ("archived_amount" in review and exchange["amount"] != review["archived_amount"])
             ):
                 raise ValueError(error)
             findings.setdefault(link["consumer_id"], []).append(
@@ -855,11 +880,170 @@ def verified_foreground_supplier_intent_findings(latest, proof):
                     **link,
                     "archived_identity": review["archived_identity"],
                     "archived_amount_sign": archived_sign,
+                    **({"archived_amount": review["archived_amount"]} if "archived_amount" in review else {}),
+                    **({"corrected_amount": review["corrected_amount"]} if "corrected_amount" in review else {}),
                     "basis": review["basis"],
                     "evidence": review["evidence"],
                 }
             )
     return findings
+
+
+def apply_reviewed_foreground_suppliers(latest, proof, provider):
+    """Bind reviewed background purchases to exact published CLIC suppliers."""
+    revised = dict(latest)
+    positions = set()
+    reviews = [(review, False) for review in proof.get("foreground_market_reviews", ())]
+    reviews.extend((review, True) for review in proof.get("foreground_supplier_corrections", ()))
+    for review, corrects_product in reviews:
+        report_field = "reviewed_foreground_supplier_corrections" if corrects_product else "reviewed_foreground_markets"
+        for link in review["links"]:
+            rid, supplier_id, position = link["consumer_id"], link["supplier_id"], link["exchange_index"]
+            owner, supplier = revised[rid], latest[supplier_id]
+            snapshot, market = owner["inventory_snapshot"], supplier["inventory_snapshot"]
+            exchanges = list(snapshot["exchanges"])
+            key = tuple(link["supplier_key"])
+            archived, target = tuple(link["archived_identity"]), tuple(link["supplier_identity"])
+            error = f"Reviewed foreground binding disagrees with CLIC publication {owner['id']}, exchange {position}."
+            if not 0 <= position < len(exchanges) or (rid, position) in positions or rid == supplier_id:
+                raise ValueError(error)
+            demand = exchanges[position]
+            reference = [row for row in market["exchanges"] if row["type"] == "production"]
+            if corrects_product:
+                product_matches_review = (
+                    archived[1] != target[1]
+                    and archived[3] == target[3]
+                    and target[2] in ("GLO", snapshot.get("location"))
+                    and demand.get("database") == link["archived_database"]
+                    and not demand.get("code")
+                )
+            else:
+                product_matches_review = (
+                    target[0].startswith("market for ") and archived[1:] == target[1:] and target[2] == "GLO"
+                )
+            if (
+                owner["id"] != link["consumer_publication"]
+                or supplier["id"] != link["supplier_publication"]
+                or _identity(demand) != archived
+                or archived not in provider.load_technosphere(source_context(owner).technosphere).identities
+                or not archived[0].startswith("market for ")
+                or not product_matches_review
+                or demand.get("input")
+                or demand["type"] != "technosphere"
+                or not isfinite(demand["amount"])
+                or demand["amount"] != link["archived_amount"]
+                or demand["amount"] <= 0
+                or _identity(market) != target
+                or target[3] != "kilogram"
+                or key != (market.get("database"), market.get("code"))
+                or not all(key)
+                or len(reference) != 1
+                or _identity(reference[0]) != target
+                or reference[0]["amount"] != 1
+            ):
+                raise ValueError(error)
+            positions.add((rid, position))
+            exchanges[position] = {
+                **demand,
+                **dict(zip(FIELDS, target, strict=True)),
+                "product": target[1],
+                "input": list(key),
+                "database": key[0],
+            }
+            revised[rid] = {
+                **owner,
+                "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+                report_field: [
+                    *owner.get(report_field, ()),
+                    {**link, "confidence": "medium", "basis": review["basis"], "evidence": review["evidence"]},
+                ],
+            }
+    return revised
+
+
+def apply_reviewed_background_suppliers(latest, proof, provider):
+    """Restore an evidenced background supplier in a copy of the pinned archive."""
+    reviewed = verified_foreground_supplier_intent_findings(latest, proof, key="background_supplier_corrections")
+    revised = dict(latest)
+    for rid, corrections in reviewed.items():
+        row = latest[rid]
+        snapshot = row["inventory_snapshot"]
+        exchanges = list(snapshot["exchanges"])
+        catalog = provider.load_technosphere(source_context(row).technosphere).identities
+        positions = set()
+        for correction in corrections:
+            position = correction["exchange_index"]
+            exchange = exchanges[position]
+            original = tuple(correction["archived_identity"])
+            target = tuple(correction["supplier_identity"])
+            if (
+                position in positions
+                or "archived_amount" not in correction
+                or exchange.get("input")
+                or exchange.get("code")
+                or exchange.get("database") != correction["archived_database"]
+                or original == target
+                or original[2:] != target[2:]
+                or original not in catalog
+                or target not in catalog
+            ):
+                raise ValueError(
+                    f"Invalid background supplier correction for CLIC publication {row['id']}, exchange {position}."
+                )
+            positions.add(position)
+            exchanges[position] = {**exchange, **dict(zip(FIELDS, target, strict=True)), "product": target[1]}
+        revised[rid] = {
+            **row,
+            "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+            "reviewed_background_supplier_corrections": corrections,
+        }
+    return revised
+
+
+def apply_reviewed_foreground_amounts(latest, proof, *, kind):
+    """Restore evidenced signs or quantities in a copy of the pinned archive."""
+    if kind not in ("sign", "quantity"):
+        raise ValueError(f"Unknown CLIC foreground amount correction {kind}.")
+    key = f"foreground_{kind}_corrections"
+    reviewed = verified_foreground_supplier_intent_findings(latest, proof, key=key)
+    revised = dict(latest)
+    for rid, corrections in reviewed.items():
+        row = latest[rid]
+        snapshot = row["inventory_snapshot"]
+        exchanges = list(snapshot["exchanges"])
+        positions = set()
+        for correction in corrections:
+            position = correction["exchange_index"]
+            error = f"Invalid foreground {kind} correction for CLIC publication {row['id']}, exchange {position}."
+            if position in positions or "archived_amount" not in correction:
+                raise ValueError(error)
+            positions.add(position)
+            exchange = dict(exchanges[position])
+            archived_amount = correction["archived_amount"]
+            if kind == "sign":
+                if "corrected_amount" in correction:
+                    raise ValueError(error)
+                factor = -1
+            else:
+                corrected = correction.get("corrected_amount")
+                if (
+                    type(corrected) not in (int, float)
+                    or not isfinite(corrected)
+                    or archived_amount <= 0
+                    or corrected <= 0
+                    or corrected == archived_amount
+                ):
+                    raise ValueError(error)
+                factor = corrected / archived_amount
+            scale_exchange(exchange, factor)
+            exchanges[position] = exchange
+            correction["corrected_amount"] = exchange["amount"]
+        revised[rid] = {
+            **row,
+            "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+            f"reviewed_{key}": corrections,
+        }
+    return revised
 
 
 def classify_exchange(row, number, exchange, known_missing, codes, names, catalog, latest):
@@ -876,7 +1060,11 @@ def classify_exchange(row, number, exchange, known_missing, codes, names, catalo
             return "foreground_by_reviewed_rename", corrected
     if kind in {"foreground_mismatch", "foreground_ambiguous"} or (kind == "background" and not exchange.get("input")):
         identity = _identity(exchange)
-        key = ("reviewed_foreground_reference", row["id"], number, tuple(exchange.get("input") or ()), identity)
+        position = (row["id"], number, tuple(exchange.get("input") or ()), identity)
+        key = ("reviewed_foreground_reference", *position)
+        overlap = ("reviewed_foreground_catalog_reference", *position)
+        if overlap in names:
+            return "foreground_by_reviewed_reference", names[overlap]
         if identity not in catalog and key in names:
             return "foreground_by_reviewed_reference", names[key]
     return kind, supplier
@@ -902,6 +1090,10 @@ def record_details(row, dataset, foreground, findings):
         result["workbook_source"] = row["workbook_source"]
     if "reviewed_supplier_corrections" in row:
         result["reviewed_supplier_corrections"] = row["reviewed_supplier_corrections"]
+    if "reviewed_foreground_markets" in row:
+        result["reviewed_foreground_markets"] = row["reviewed_foreground_markets"]
+    if "reviewed_foreground_supplier_corrections" in row:
+        result["reviewed_foreground_supplier_corrections"] = row["reviewed_foreground_supplier_corrections"]
     return result
 
 
@@ -965,8 +1157,8 @@ def audit_native(rows, datasets, latest, known_missing, codes, names, provider):
     }
 
 
-def dependency_coverage(records, priorities, scope, *, published_ids=None):
-    """Count checked systems and distinguish crosswalk work from other blockers."""
+def dependency_coverage(records, priorities, scope, *, published_ids=None, review_exclusions=None, decisions=None):
+    """Count checked systems and group mapping gaps and shared foreground questions."""
     mappings = defaultdict(set)
     for index, supplier in enumerate(priorities):
         if supplier["outcome"] in MAPPING_BLOCKERS:
@@ -984,6 +1176,24 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None):
     reachable = Counter()
     sole_blocker_systems = defaultdict(list)
     grouped_blockers = defaultdict(list)
+    review_batches = defaultdict(list)
+    review_links = defaultdict(list)
+    reviews_by_owner = defaultdict(set)
+    systems_by_review = defaultdict(list)
+    for rid, row in records.items():
+        if rid in passed:
+            continue
+        for finding in row.get("foreground_supplier_intent_findings", ()):
+            key = (
+                finding["basis"],
+                tuple(finding["archived_identity"]),
+                finding["archived_amount_sign"],
+                tuple(sorted(finding["evidence"])),
+            )
+            review_links[key].append(
+                {field: finding[field] for field in ("consumer_id", "consumer_publication", "exchange_index")}
+            )
+            reviews_by_owner[rid].add(key)
     for rid, row in records.items():
         visited = set()
         pending = [rid]
@@ -1015,6 +1225,8 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None):
             complete_by_background[row["background"]] += 1
             for node in visited:
                 verified_helpers.update(records[node]["dry_run"].get("helper_provenance", {}))
+        for review in {key for node in blocked_by for key in reviews_by_owner.get(node, ())}:
+            systems_by_review[review].append(rid)
         observed_mapping_counts[len(mapping_gaps)] += 1
         reachable.update(mapping_gaps)
         if len(mapping_gaps) == 1 and not other_gaps:
@@ -1022,6 +1234,10 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None):
             sole_blocker_systems[gap].append(rid)
         if 2 <= len(mapping_gaps) <= 3 and not other_gaps:
             grouped_blockers[frozenset(mapping_gaps)].append(rid)
+        if mapping_gaps and not other_gaps and len(mapping_gaps) <= 3:
+            reviews = frozenset((node, rule) for node in blocked_by for rule in mappings[node])
+            if len(reviews) <= 3:
+                review_batches[reviews].append(rid)
     for index, supplier in enumerate(priorities):
         if supplier["outcome"] in MAPPING_BLOCKERS:
             system_ids = sorted(sole_blocker_systems[index])
@@ -1047,6 +1263,26 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None):
             [(supplier["identity"], supplier["rule_id"] or "") for supplier in group["suppliers"]],
         )
     )
+    foreground_reviews = [
+        {
+            "basis": basis,
+            "archived_identity": identity,
+            "archived_amount_sign": sign,
+            "evidence": evidence,
+            "links": sorted(links, key=lambda link: (link["consumer_id"], link["exchange_index"])),
+            "affected_published_inventories": sorted(systems_by_review[basis, identity, sign, evidence]),
+        }
+        for (basis, identity, sign, evidence), links in review_links.items()
+    ]
+    foreground_reviews.sort(
+        key=lambda review: (
+            -len(review["affected_published_inventories"]),
+            review["archived_identity"],
+            review["archived_amount_sign"],
+            review["basis"],
+            review["evidence"],
+        )
+    )
     return {
         "verified_individually": len(passed & published_ids),
         "verified_with_dependencies": sum(complete_by_background.values()),
@@ -1054,7 +1290,55 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None):
         "verified_helper_recipes": dict(sorted(verified_helpers.items())),
         "systems_by_known_crosswalk_blocker_count": dict(sorted(observed_mapping_counts.items())),
         "groups_of_two_or_three_observed_mapping_blockers": blocker_groups,
+        "mapping_review_batches": ranked_mapping_review_batches(
+            review_batches, priorities, review_exclusions or {}, decisions or {}
+        ),
+        "foreground_supplier_intent_review_groups": foreground_reviews,
     }
+
+
+def ranked_mapping_review_batches(review_batches, priorities, exclusions, decisions):
+    """Rank sets of supplier uses by the dependency chains that each set could finish."""
+    batches = []
+    for reviews in review_batches:
+        # A batch can also finish systems needing only a subset of its reviews.
+        affected = {
+            rid
+            for size in range(1, len(reviews) + 1)
+            for subset in combinations(reviews, size)
+            for rid in review_batches.get(frozenset(subset), ())
+        }
+        tasks = []
+        for owner, index in reviews:
+            supplier = priorities[index]
+            outcome = supplier["outcome"]
+            rule = supplier["rule_id"]
+            prior_approval = outcome == OUTSIDE_FOREGROUND_SCOPE or (
+                outcome in {INFORMATION_LOSS, UNREVIEWED_HELPER}
+                and bool(reviewed_native_alternatives(decisions.get(rule, {})))
+            )
+            exclusion = exclusions.get((rule, owner)) if prior_approval else None
+            task = {
+                "owner_id": owner,
+                "identity": supplier["identity"],
+                "rule_id": rule,
+                "outcome": outcome,
+                "existing_mapping_to_check": prior_approval and exclusion is None,
+            }
+            if exclusion:
+                task["prior_reuse_exclusion"] = exclusion
+            tasks.append(task)
+        tasks.sort(key=lambda task: (task["owner_id"], task["identity"], task["rule_id"] or "", task["outcome"]))
+        batches.append({"reviews": tasks, "potentially_completed_inventory_ids": sorted(affected)})
+    return sorted(
+        batches,
+        key=lambda batch: (
+            -len(batch["potentially_completed_inventory_ids"]) / len(batch["reviews"]),
+            -sum(review["existing_mapping_to_check"] for review in batch["reviews"]) / len(batch["reviews"]),
+            len(batch["reviews"]),
+            batch["potentially_completed_inventory_ids"],
+        ),
+    )
 
 
 def reviewed_helper_provenance(resource):
@@ -1091,25 +1375,24 @@ def unreviewed_recipe_roots(resource, provenance):
     return {recipe_id for recipe_id in recipes if not approved(recipe_id)}
 
 
-def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *, foreground=None):
+def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *, foreground=None, exchange=None):
     """Check a reviewed supplier for losses and unverified recipe inputs before a dry run."""
     outcome, rule_id, _ = supplier_review(
-        resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, foreground=foreground
+        resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, foreground=foreground, exchange=exchange
     )
     if outcome != "keep":
         return outcome, rule_id
     ((operation, rule),) = candidates
     decision = decisions[rule_id]
     owner = _reviewed_owner(foreground)
-    if native_alternative_for_owner(decision, owner):
+    exchanges = foreground.get("exchanges", ()) if foreground else ()
+    if native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
         return outcome, rule_id
     if rule.get("technosphere_information_loss"):
         return INFORMATION_LOSS, rule_id
     if operation == "replace":
-        alternate = decision.get("recipe_alternative", {})
-        recipe = (
-            alternate["recipe_id"] if owner in alternate.get("foregrounds", ()) else rule["target"].get("recipe_ref")
-        )
+        alternate = recipe_alternative_for_owner(decision, owner)
+        recipe = alternate["recipe_id"] if alternate else rule["target"].get("recipe_ref")
         if recipe in unreviewed_recipes:
             return UNREVIEWED_HELPER, rule_id
     return outcome, rule_id
@@ -1213,10 +1496,14 @@ def main(
     rename_proof = json.loads(rename_evidence)
     rename_evidence_sha256 = None
     foreground_supplier_findings = {}
+    foreground_supplier_notes = {}
     if rename_proof["archive_sha256"] == archive_sha256:
         names.update(verified_foreground_renames(latest, codes, rename_proof))
         names.update(verified_foreground_references(latest, versions, codes, names, rename_proof))
         foreground_supplier_findings = verified_foreground_supplier_intent_findings(latest, rename_proof)
+        foreground_supplier_notes = verified_foreground_supplier_intent_findings(
+            latest, rename_proof, key="reviewed_supplier_intent_notes"
+        )
         rename_evidence_sha256 = hashlib.sha256(rename_evidence).hexdigest()
     premise_evidence = PREMISE_LINKS.read_bytes()
     premise_proof = json.loads(premise_evidence)
@@ -1241,6 +1528,11 @@ def main(
         print(f"Verified {len(premise_bindings)} CLIC links against original Premise workbooks.", flush=True)
         if restored:
             print(f"Restored reviewed workbook background suppliers in {len(restored)} inventories.", flush=True)
+    if rename_evidence_sha256 is not None:
+        for kind in ("sign", "quantity"):
+            latest = apply_reviewed_foreground_amounts(latest, rename_proof, kind=kind)
+        latest = apply_reviewed_background_suppliers(latest, rename_proof, provider)
+        latest = apply_reviewed_foreground_suppliers(latest, rename_proof, provider)
     published_ids = set(latest)
     latest.update(workbook_dependencies)
     datasets.update({rid: {"slug": None} for rid in workbook_dependencies})
@@ -1291,6 +1583,7 @@ def main(
         )
         datasets_out.update(native)
         print("UVEK 2025", summaries["UVEK 2025"], flush=True)
+    ledger = {}
     if profile_groups:
         resource = load_uvek_technosphere_resource()
         reviewed_helpers = reviewed_helper_provenance(resource)
@@ -1300,13 +1593,15 @@ def main(
         hub_catalog = provider.load_technosphere(UVEK_IMPORT_SOURCE).identities
 
     @cache
-    def review_hub_supplier(hub, rid=None):
+    def review_hub_supplier(hub, rid=None, number=None):
+        foreground = migration_snapshot(latest[rid]) if rid is not None else None
         outcome, rule = screen_uvek_supplier(
             resource,
             index.get(hub, ()),
             ledger,
             unreviewed_recipes,
-            foreground=migration_snapshot(latest[rid]) if rid is not None else None,
+            foreground=foreground,
+            exchange=foreground["exchanges"][number] if number is not None else None,
         )
         return outcome, hub, rule
 
@@ -1322,7 +1617,7 @@ def main(
         except CatalogNotFoundError:
             summaries[version] = {"datasets": count_published, "source_catalog_missing": True}
             continue
-        supplier_uses = defaultdict(Counter)
+        supplier_uses = defaultdict(lambda: defaultdict(list))
         dataset_findings = defaultdict(Counter)
         targets = defaultdict(set)
         workbook_bindings = defaultdict(list)
@@ -1351,7 +1646,7 @@ def main(
                     targets[rid].add(tuple(str(exchange.get(key) or "") for key in FIELDS))
                     continue
                 identity = _identity(exchange)
-                supplier_uses[identity][rid] += 1
+                supplier_uses[identity][rid].append(number)
         audited = tuple(sorted(identity for identity in supplier_uses if identity in source_catalog))
         lifted, fatal = lift_to_hub(profile, audited, provider)
         for identity, uses in sorted(supplier_uses.items()):
@@ -1363,21 +1658,28 @@ def main(
                 findings = [("version_route_unlinked", identity, None)]
             else:
                 findings = [review_hub_supplier(hub) for hub in lifted[identity]]
-            for rid, count in uses.items():
-                reviewed = [
-                    (
-                        review_hub_supplier(hub, rid)
-                        if outcome == OUTSIDE_FOREGROUND_SCOPE or "native_alternative" in ledger.get(rule, {})
-                        else (outcome, hub, rule)
-                    )
-                    for outcome, hub, rule in findings
-                ]
-                for kind in {outcome for outcome, *_ in reviewed}:
-                    dataset_findings[rid][kind] += count
-                for key in reviewed:
-                    note = supplier_notes.setdefault(key, {"uses": Counter(), "source_versions": defaultdict(set)})
-                    note["uses"][rid] += count
-                    note["source_versions"][version].add(rid)
+            exchange_scoped = any(
+                "exchange_match" in alternative or alternative.get("recorded_waste_demand")
+                for _, _, rule in findings
+                for alternative in reviewed_native_alternatives(ledger.get(rule, {}))
+            )
+            for rid, positions in uses.items():
+                groups = ((number, 1) for number in positions) if exchange_scoped else ((None, len(positions)),)
+                for number, count in groups:
+                    reviewed = [
+                        (
+                            review_hub_supplier(hub, rid, number)
+                            if outcome == OUTSIDE_FOREGROUND_SCOPE or "native_alternative" in ledger.get(rule, {})
+                            else (outcome, hub, rule)
+                        )
+                        for outcome, hub, rule in findings
+                    ]
+                    for kind in {outcome for outcome, *_ in reviewed}:
+                        dataset_findings[rid][kind] += count
+                    for key in reviewed:
+                        note = supplier_notes.setdefault(key, {"uses": Counter(), "source_versions": defaultdict(set)})
+                        note["uses"][rid] += count
+                        note["source_versions"][version].add(rid)
 
         calls = Counter()
         errors = Counter()
@@ -1487,7 +1789,23 @@ def main(
         )
     if scope in ("all", "selected") and datasets_out.keys() != selected_rows.keys():
         raise ValueError(f"The audit omitted {len(selected_rows.keys() - datasets_out.keys())} inventories.")
-    coverage = dependency_coverage(datasets_out, priorities, scope, published_ids=published_ids)
+    for rid in datasets_out.keys() & foreground_supplier_notes.keys():
+        datasets_out[rid]["foreground_supplier_review_notes"] = foreground_supplier_notes[rid]
+    for rid in datasets_out.keys():
+        if corrections := selected_rows[rid].get("reviewed_background_supplier_corrections"):
+            datasets_out[rid]["reviewed_background_supplier_corrections"] = corrections
+        if corrections := selected_rows[rid].get("reviewed_foreground_sign_corrections"):
+            datasets_out[rid]["reviewed_foreground_sign_corrections"] = corrections
+        if corrections := selected_rows[rid].get("reviewed_foreground_quantity_corrections"):
+            datasets_out[rid]["reviewed_foreground_quantity_corrections"] = corrections
+    coverage = dependency_coverage(
+        datasets_out,
+        priorities,
+        scope,
+        published_ids=published_ids,
+        review_exclusions=CLIC_24278693_REUSE_EXCLUSIONS if archive_sha256 == CLIC_24278693_SHA256 else None,
+        decisions=ledger,
+    )
     workbook_out = {rid: row for rid, row in datasets_out.items() if rid in workbook_dependencies}
     coverage["verified_workbook_dependencies"] = sum(
         row["dependency_coverage"]["passed"] for row in workbook_out.values()

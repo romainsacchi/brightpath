@@ -22,10 +22,7 @@ from brightpath.exceptions import MigrationUnavailableError
 from brightpath.migrations.canonical_biosphere import (
     MARKER as CANONICAL_BIOSPHERE_MARKER,
 )
-from brightpath.migrations.canonical_biosphere import (
-    select_canonical_biosphere_rules,
-    validate_canonical_biosphere_resource,
-)
+from brightpath.migrations.canonical_biosphere import select_canonical_biosphere_rules
 from brightpath.migrations.engine import resolve_migration_route
 from brightpath.migrations.resources import (
     load_biosphere_resources,
@@ -719,12 +716,9 @@ def _plan_uvek_biosphere(
     if source_resolution.migration_series not in {profile["version"] for profile in resource["source_profiles"]}:
         return None
     if CANONICAL_BIOSPHERE_MARKER in resource:
-        # The packaged bridge now proves exact publisher identity per source
-        # release, unit and receiving context. Its historical quality label
-        # must not turn these verified correspondences into heuristic consent.
-        # Unresolved physical flows remain explicit runtime errors.
-        validate_canonical_biosphere_resource(resource)
-        scoped = select_canonical_biosphere_rules(resource, source_resolution.migration_series)
+        # Loading checks the bridge's publisher identities, units, and receiving
+        # contexts. Planning only needs the coverage for the requested release.
+        scoped = select_canonical_biosphere_rules(resource, source_resolution.migration_series, copy_rules=False)
         issues.append(
             Issue(
                 severity=Severity.INFO,
