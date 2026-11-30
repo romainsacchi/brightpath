@@ -72,6 +72,13 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_battery_chemicals_39",
         "test_uvek_battery_first_materials_39",
         "test_uvek_battery_fluoride_39",
+        "test_uvek_battery_native_direct_38",
+        "test_uvek_battery_native_direct_39",
+        "test_uvek_battery_native_materials_39",
+        "test_uvek_battery_three_native_39",
+        "test_uvek_ferrosilicon_market",
+        "test_uvek_hydrogen_train_ferrosilicon_312",
+        "test_uvek_passenger_car_37_corrections",
     }:
         from uvek_review_helpers import pre_clic_review_resource
 

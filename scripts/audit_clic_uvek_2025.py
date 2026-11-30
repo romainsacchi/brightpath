@@ -1029,8 +1029,8 @@ def apply_reviewed_foreground_amounts(latest, proof, *, kind):
                 if (
                     type(corrected) not in (int, float)
                     or not isfinite(corrected)
-                    or archived_amount <= 0
-                    or corrected <= 0
+                    or corrected == 0
+                    or (corrected > 0) != (archived_amount > 0)
                     or corrected == archived_amount
                 ):
                     raise ValueError(error)

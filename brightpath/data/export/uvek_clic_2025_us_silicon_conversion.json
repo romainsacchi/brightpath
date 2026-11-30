@@ -1,0 +1,525 @@
+{
+  "inputs": [
+    {
+      "amount": 1.5508e-06,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -13.37673963114964,
+      "name": "Aluminium III",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.8519e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.66251029622206,
+      "name": "Antimony ion",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 9.4223e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.48018661680186,
+      "name": "Arsenic ion",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.7914e-07,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -15.09155238886591,
+      "name": "Boron",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.1408e-10,
+      "categories": [
+        "air"
+      ],
+      "loc": -21.8813733854004,
+      "name": "Cadmium II",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.7538e-07,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -14.06991260518126,
+      "name": "Calcium II",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.5808,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": 1.275586239135469,
+      "name": "Carbon dioxide, fossil",
+      "negative": false,
+      "scale": 0.1009803860231516,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.6098,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": 0.4761099476774963,
+      "name": "Carbon dioxide, non-fossil",
+      "negative": false,
+      "scale": 0.1009803860231516,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0013797,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -6.585889194750286,
+      "name": "Carbon monoxide, fossil",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00062027,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -7.38535569084975,
+      "name": "Carbon monoxide, non-fossil",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.8519e-08,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -16.35992520322801,
+      "name": "Chlorine",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.8519e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.66251029622206,
+      "name": "Chromium VI",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 6.8704e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -11.88828822926195,
+      "name": "Cyanide",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.8769e-08,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -17.06564487873525,
+      "name": "Fluorine",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 71.267,
+      "categories": [
+        "air"
+      ],
+      "loc": 4.266433387180372,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1009803860231516,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.0005,
+      "categories": [
+        "air"
+      ],
+      "loc": -7.600902459542082,
+      "name": "Hydrogen fluoride",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0005,
+      "categories": [
+        "air"
+      ],
+      "loc": -7.600902459542082,
+      "name": "Hydrogen sulfide",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.8769e-06,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -12.46047469274716,
+      "name": "Iron ion",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.4352e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -14.88402050281594,
+      "name": "Lead II",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.8519e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.66251029622206,
+      "name": "Mercury II",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 9.6e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -9.251162366496438,
+      "name": "NMVOC, non-methane volatile organic compounds",
+      "negative": false,
+      "scale": 0.308456937280178,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0097432,
+      "categories": [
+        "air"
+      ],
+      "loc": -4.631185673191373,
+      "name": "Nitrogen oxides",
+      "negative": false,
+      "scale": 0.2288706263367677,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0077538,
+      "categories": [
+        "air"
+      ],
+      "loc": -4.859572233205073,
+      "name": "Particulate Matter, > 10 um",
+      "negative": false,
+      "scale": 0.2288706263367677,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 6.203e-05,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -9.687892418979247,
+      "name": "Potassium I",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0075134,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -4.891067185963519,
+      "name": "Silicon",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.7538e-07,
+      "categories": [
+        "air",
+        "non-urban air or from high stacks"
+      ],
+      "loc": -14.06991260518126,
+      "name": "Sodium I",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.012241,
+      "categories": [
+        "air"
+      ],
+      "loc": -4.402964305888761,
+      "name": "Sulfur dioxide",
+      "negative": false,
+      "scale": 0.1089649921306612,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.8519e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.66251029622206,
+      "name": "Tin ion",
+      "negative": false,
+      "scale": 0.8376315527271356,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.17,
+      "loc": -1.771956841931875,
+      "location": "GLO",
+      "name": "Charcoal, at plant",
+      "negative": false,
+      "reference product": "Charcoal, at plant",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.025,
+      "loc": -3.688879454113936,
+      "location": "CH",
+      "name": "Disposal, slag from MG silicon prod., 0% water, to construction waste landfill",
+      "negative": false,
+      "reference product": "Disposal, slag from MG silicon prod., 0% water, to construction waste landfill",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 11,
+      "loc": 2.397895272798371,
+      "location": "US",
+      "name": "Electricity, medium voltage, at grid",
+      "negative": false,
+      "reference product": "Electricity, medium voltage, at grid",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 0.1,
+      "loc": -2.302585092994045,
+      "location": "RER",
+      "name": "Graphite, at plant",
+      "negative": false,
+      "reference product": "Graphite, at plant",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 23.12,
+      "loc": 3.140698043804177,
+      "location": "RER",
+      "name": "Hard coal coke, at plant",
+      "negative": false,
+      "reference product": "Hard coal coke, at plant",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.02,
+      "loc": -3.912023005428146,
+      "location": "RER",
+      "name": "Oxygen, liquid, at plant",
+      "negative": false,
+      "reference product": "Oxygen, liquid, at plant",
+      "scale": 0.2337502495138086,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.5,
+      "loc": -0.6931471805599453,
+      "location": "RER",
+      "name": "Petroleum coke, at refinery",
+      "negative": false,
+      "reference product": "Petroleum coke, at refinery",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1e-11,
+      "loc": -25.3284360229345,
+      "location": "RER",
+      "name": "Silicone plant",
+      "negative": false,
+      "reference product": "Silicone plant",
+      "scale": 0.5648454854526869,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 0.15599,
+      "loc": -1.85796337635136,
+      "location": "RER",
+      "name": "Transport, freight, lorry, fleet average",
+      "negative": false,
+      "reference product": "Transport, freight, lorry, fleet average",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.069,
+      "loc": -2.673648774384878,
+      "location": "RER",
+      "name": "Transport, freight, rail",
+      "negative": false,
+      "reference product": "Transport, freight, rail",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 2.55,
+      "loc": 0.9360933591703348,
+      "location": "OCE",
+      "name": "Transport, transoceanic freight ship",
+      "negative": false,
+      "reference product": "Transport, transoceanic freight ship",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.003253,
+      "loc": -5.728177631490922,
+      "location": "RER",
+      "name": "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+      "negative": false,
+      "reference product": "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+      "scale": 0.1009803860231516,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    }
+  ]
+}

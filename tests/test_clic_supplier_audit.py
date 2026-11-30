@@ -58,25 +58,27 @@ def test_reviewed_foreground_sign_correction_checks_the_amount_and_preserves_sig
         audit.apply_reviewed_foreground_amounts(latest, proof, kind="sign")
 
 
-def test_reviewed_foreground_quantity_correction_scales_the_exchange_without_changing_the_input():
+@pytest.mark.parametrize("sign", [1, -1])
+def test_reviewed_foreground_quantity_correction_scales_the_exchange_without_changing_the_input(sign):
     identity = ("Supply of process material", "process material", "RER", "kilogram")
-    archived = {**dict(zip(audit.FIELDS, identity, strict=True)), "type": "technosphere", "amount": 0.1}
+    original_amount, corrected_amount = sign * 0.1, sign * 0.25
+    archived = {**dict(zip(audit.FIELDS, identity, strict=True)), "type": "technosphere", "amount": original_amount}
     latest = {1: {"id": 20, "inventory_snapshot": {"exchanges": [archived]}}}
     correction = {
         "archived_identity": list(identity),
-        "archived_amount_sign": 1,
-        "archived_amount": 0.1,
-        "corrected_amount": 0.25,
+        "archived_amount_sign": sign,
+        "archived_amount": original_amount,
+        "corrected_amount": corrected_amount,
         "links": [{"consumer_id": 1, "consumer_publication": 20, "exchange_index": 0}],
         "basis": "The workbook uses this quantity per kilogram of output.",
         "evidence": ["Study inventory"],
     }
     proof = {"foreground_quantity_corrections": [correction]}
     revised = audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
-    assert revised[1]["inventory_snapshot"]["exchanges"] == [{**archived, "amount": 0.25}]
-    assert archived["amount"] == 0.1
-    assert revised[1]["reviewed_foreground_quantity_corrections"][0]["corrected_amount"] == 0.25
-    correction["corrected_amount"] = -0.25
+    assert revised[1]["inventory_snapshot"]["exchanges"] == [{**archived, "amount": corrected_amount}]
+    assert archived["amount"] == original_amount
+    assert revised[1]["reviewed_foreground_quantity_corrections"][0]["corrected_amount"] == corrected_amount
+    correction["corrected_amount"] = -corrected_amount
     with pytest.raises(ValueError, match="Invalid foreground quantity correction"):
         audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
 

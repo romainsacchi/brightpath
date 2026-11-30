@@ -685,7 +685,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
         from scripts.review_uvek_pilot_nitrate_market import apply_pilot_nitrate_market_review
         from scripts.review_uvek_deferred_naocl import apply_deferred_naocl_review
         from scripts.review_uvek_deferred_concrete import apply_deferred_concrete_review
-        from scripts.review_uvek_deferred_xanthate import apply_deferred_xanthate_review
         from scripts.review_uvek_deferred_wafer import apply_deferred_wafer_review
         from scripts.review_uvek_deferred_acrylic import apply_deferred_acrylic_review
         from scripts.review_uvek_partial_paperboard import apply_partial_paperboard_review
@@ -794,7 +793,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
         from review_uvek_pilot_nitrate_market import apply_pilot_nitrate_market_review
         from review_uvek_deferred_naocl import apply_deferred_naocl_review
         from review_uvek_deferred_concrete import apply_deferred_concrete_review
-        from review_uvek_deferred_xanthate import apply_deferred_xanthate_review
         from review_uvek_deferred_wafer import apply_deferred_wafer_review
         from review_uvek_deferred_acrylic import apply_deferred_acrylic_review
         from review_uvek_partial_paperboard import apply_partial_paperboard_review
@@ -905,7 +903,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
     apply_deferred_delivered_gas_review(technosphere)
     apply_deferred_naocl_review(technosphere)
     apply_deferred_concrete_review(technosphere)
-    apply_deferred_xanthate_review(technosphere)
     apply_deferred_wafer_review(technosphere)
     apply_deferred_acrylic_review(technosphere)
     apply_partial_paperboard_review(technosphere)
@@ -1711,11 +1708,17 @@ def apply_pilot_reviews(technosphere: dict) -> None:
 def build_resources(catalog_directory: Path, curated_path: Path, conversion_factors_path: Path) -> tuple[dict, dict]:
     """Generate executable mappings only between compatible system models."""
     if __package__:
-        from scripts.archive_uvek_unreferenced_reviews import remove_retired_operating_and_cable_reviews
+        from scripts.archive_uvek_unreferenced_reviews import (
+            remove_retired_operating_and_cable_reviews,
+            remove_retired_titanium_reconstruction,
+        )
         from scripts.generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
         from scripts.review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
     else:
-        from archive_uvek_unreferenced_reviews import remove_retired_operating_and_cable_reviews
+        from archive_uvek_unreferenced_reviews import (
+            remove_retired_operating_and_cable_reviews,
+            remove_retired_titanium_reconstruction,
+        )
         from generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
         from review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
 
@@ -1729,6 +1732,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
         technosphere, {key: value for key, value in decisions.items() if key != cable_rule_id}
     )
     apply_electric_road_cable(technosphere)
+    technosphere = remove_retired_titanium_reconstruction(technosphere, decisions)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 

@@ -58,7 +58,8 @@ def test_approved_material_can_migrate_without_global_heuristic_consent(decision
 def test_mixed_inventory_cannot_borrow_approval_from_one_reviewed_material(authored_uvek_review):
     decision = next(r for r in REVIEW["rules"] if r["label"] == "fan")
     resource, _, policy = scope(decision)
-    bad = next(r for r in resource["replace"] if r["id"] == "bp-49e229b952f6983c")
+    other = next(r for r in REVIEW["rules"] if r["rule_id"] != decision["rule_id"])
+    bad = next(r for r in resource["replace"] if r["id"] == other["rule_id"])
     data = consumer(decision["source"], -2)
     data[0]["exchanges"].append({**bad["source"], "type": "technosphere", "amount": 0.1})
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.9"))

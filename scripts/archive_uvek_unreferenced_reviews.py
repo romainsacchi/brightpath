@@ -6,7 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 from brightpath.background.reference_signs import select_profile_sign_rules
-from brightpath.background.uvek_quality import reviewed_recipe_alternatives
+from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+from brightpath.background.uvek_quality import OUTSIDE_FOREGROUND_SCOPE, reviewed_recipe_alternatives, supplier_review
 from brightpath.core.context import TechnosphereProfile
 from brightpath.migrations.schema import intern_review
 
@@ -20,6 +21,8 @@ RETIRED_OPERATING_AND_CABLE_RULES = {
     "bp-9a89a1def5ba6bba",
 }
 EXACT_OPERATING_AND_WASTE_RULES = {"bp-452d8a3ac0cdfae0", "bp-a38412fa92e914af", "bp-735e189847cfb1be"}
+LEGACY_TITANIUM_RULES = {"bp-49e229b952f6983c", "bp-375988c6d6244191"}
+TITANIUM_DEPENDENT_RULES = {"bp-c4e4184b24112209", "bp-ab66d17baa663f1c"}
 
 
 def salt_pond_machine_rule(source, resource):
@@ -112,16 +115,24 @@ def archive_unreferenced_reviews(resource, root=ROOT):
 
 def remove_retired_operating_and_cable_reviews(resource, decisions):
     """Keep the exact forward rules while removing obsolete operating and cable inputs."""
-    if RETIRED_OPERATING_AND_CABLE_RULES & decisions.keys():
-        raise ValueError("A retired operating or cable rule appears in the exact-source quality ledger.")
-
     source = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    target = TechnosphereProfile("uvek", "2025", "cutoff")
     exact_scope = {"family": source.family, "version": source.version, "system_model": source.system_model}
-    exact_rules = {
-        rule["id"]: rule
-        for rule in select_profile_sign_rules(resource, source)["replace"]
-        if rule["id"] in EXACT_OPERATING_AND_WASTE_RULES
-    }
+    selected_rules = {rule["id"]: rule for rule in select_profile_sign_rules(resource, source)["replace"]}
+    reviewed_successors = RETIRED_OPERATING_AND_CABLE_RULES & decisions.keys()
+    for rule_id in reviewed_successors:
+        rule = selected_rules.get(rule_id, {})
+        decision = decisions[rule_id]
+        if (
+            rule.get("mapping_method") != "reviewed_clic_supplier"
+            or decision.get("disposition") != "keep"
+            or decision.get("confidence") not in {"medium", "high"}
+            or not decision.get("foregrounds")
+            or supplier_review(resource, [("replace", rule)], decisions, source, target)[0] != OUTSIDE_FOREGROUND_SCOPE
+        ):
+            raise ValueError(f"A retired operating or cable rule has no reviewed successor: {rule_id}.")
+    retired_rules = RETIRED_OPERATING_AND_CABLE_RULES - reviewed_successors
+    exact_rules = {key: rule for key, rule in selected_rules.items() if key in EXACT_OPERATING_AND_WASTE_RULES}
     if exact_rules.keys() != EXACT_OPERATING_AND_WASTE_RULES:
         raise ValueError("An exact operating or waste rule is missing.")
 
@@ -129,7 +140,7 @@ def remove_retired_operating_and_cable_reviews(resource, decisions):
     rules = []
     for rule in resource["replace"]:
         rule_id = rule["id"]
-        if rule_id in RETIRED_OPERATING_AND_CABLE_RULES:
+        if rule_id in retired_rules:
             continue
         if rule_id == SALT_POND_MACHINE_RULE:
             rule = salt_pond_machine_rule(rule["source"], resource)
@@ -173,6 +184,83 @@ def remove_retired_operating_and_cable_reviews(resource, decisions):
     retired_review_ids = previous_review_ids - referenced_review_ids(published)
     published["reviews"] = {key: value for key, value in resource["reviews"].items() if key not in retired_review_ids}
 
+    refresh_forward_coverage(published)
+    return published
+
+
+def remove_retired_titanium_reconstruction(resource, decisions):
+    """Remove the historical titanium recipe tree and preserve its approved hub replacements."""
+    source = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    target = TechnosphereProfile("uvek", "2025", "cutoff")
+    hub_scope = {"family": source.family, "version": source.version, "system_model": source.system_model}
+    recipes = resource["recipes"]
+    retired = {key for key in recipes if key.startswith("deferred-titanium-")}
+    if not retired:
+        return resource
+    while parents := {
+        key
+        for key in recipes.keys() - retired
+        if any(exchange.get("recipe") in retired for exchange in recipes[key]["inputs"])
+    }:
+        retired.update(parents)
+    if any(
+        alternative["recipe_id"] in retired
+        for decision in decisions.values()
+        for alternative in reviewed_recipe_alternatives(decision)
+    ):
+        raise ValueError("A reviewed foreground alternative still uses the historical titanium model.")
+
+    impacted = set()
+    selected = {rule["id"]: rule for rule in select_profile_sign_rules(resource, source)["replace"]}
+    replacements = []
+    for rule in resource["replace"]:
+        rule_id = rule["id"]
+        sign = rule.get("reference_flow_sign_review", {})
+        profiles = sign.get("profiles", [])
+        if rule["target"].get("recipe_ref") not in retired and not any(
+            profile.get("target", {}).get("recipe_ref") in retired for profile in profiles
+        ):
+            replacements.append(rule)
+            continue
+        impacted.add(rule_id)
+        exact = selected[rule_id]
+        if rule_id in LEGACY_TITANIUM_RULES:
+            if rule_id in decisions or exact["reference_flow_sign_review"]["status"] != "unresolved":
+                raise ValueError(f"A current supplier decision uses the historical titanium model: {rule_id}.")
+            continue
+        hub = next((profile for profile in profiles if profile["source_profile"] == hub_scope), {})
+        approval = decisions.get(rule_id, {})
+        if (
+            rule_id not in TITANIUM_DEPENDENT_RULES
+            or exact["target"].get("recipe_ref") in retired
+            or hub.get("target") != exact["target"]
+            or hub.get("review", {}).get("status") != "verified"
+            or approval.get("disposition") != "keep"
+            or approval.get("confidence") not in {"medium", "high"}
+            or approval.get("fingerprint") != compatibility_rule_fingerprint(resource, "replace", exact, source, target)
+        ):
+            raise ValueError(f"The historical titanium dependency has no independent hub approval: {rule_id}.")
+        replacements.append(
+            {
+                **rule,
+                "target": exact["target"],
+                "conversion_factor": exact["conversion_factor"],
+                "reference_flow_sign_review": {**sign, "profiles": [hub]},
+            }
+        )
+    if impacted != LEGACY_TITANIUM_RULES | TITANIUM_DEPENDENT_RULES:
+        raise ValueError("The historical titanium rule set changed.")
+
+    published = {
+        **resource,
+        "replace": replacements,
+        "recipes": {key: value for key, value in recipes.items() if key not in retired},
+    }
+    selected_after = {rule["id"]: rule for rule in select_profile_sign_rules(published, source)["replace"]}
+    if any(selected_after[key] != selected[key] for key in TITANIUM_DEPENDENT_RULES):
+        raise ValueError("Removing historical titanium recipes changed an exact hub replacement.")
+    retained_reviews = referenced_review_ids(published)
+    published["reviews"] = {key: value for key, value in resource["reviews"].items() if key in retained_reviews}
     refresh_forward_coverage(published)
     return published
 

@@ -14,8 +14,15 @@ prune docs/_build
 exclude brightpath/data/export/list_ei3.9_cutoff_activities.csv
 exclude brightpath/data/export/uvek_generic_cable_39_review.json
 exclude brightpath/data/export/uvek_metals_38_operating_services_review.json
+exclude brightpath/data/export/uvek_deferred_titanium_review.json
+exclude brightpath/data/export/uvek_ferrosilicon_market_review.json
+exclude brightpath/data/export/uvek_passenger_car_37_corrections_review.json
+exclude brightpath/data/export/uvek_hydrogen_train_ferrosilicon_312_review.json
 exclude tests/test_uvek_generic_cable_39.py
 exclude tests/test_uvek_metals_38_operating_services.py
+exclude tests/test_uvek_ferrosilicon_market.py
+exclude tests/test_uvek_passenger_car_37_corrections.py
+exclude tests/test_uvek_hydrogen_train_ferrosilicon_312.py
 prune dev
 prune .idea
 global-exclude *.py[cod]

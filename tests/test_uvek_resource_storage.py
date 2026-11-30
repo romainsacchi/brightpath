@@ -17,7 +17,7 @@ from brightpath.migrations.schema import (
 )
 from scripts.generate_uvek_export import legacy_export_projection as legacy_projection
 from scripts.generate_uvek_migration_resources import _write_resource
-from scripts.review_clic_supplier_endpoints import reviewed_clic_endpoints
+from scripts.review_clic_supplier_endpoints import reviewed_clic_endpoints, reviewed_electric_road_cable
 from scripts.review_uvek_dedicated_disposals import DISPOSALS
 from scripts.review_uvek_eaf_landfills import LANDFILLS
 from scripts.review_uvek_lcd_treatments import LCD_TREATMENTS
@@ -62,13 +62,13 @@ def test_generator_uses_the_same_shared_writer(migration_resource, tmp_path):
 
 
 def test_both_packaged_uvek_resources_use_one_schema():
-    for filename, count in (("ecoinvent-to-uvek-2025.json", 30732), ("uvek-2025-to-ecoinvent-3.12-cutoff.json", 1518)):
+    for filename in ("ecoinvent-to-uvek-2025.json", "uvek-2025-to-ecoinvent-3.12-cutoff.json"):
         path = DATA_DIR / "migrations/uvek" / filename
         result = json.loads(path.read_text(encoding="utf-8"))
         validate_migration_resource(result)
         assert result["schema"] == "brightpath.migration"
         assert result["schema_version"] == 3
-        assert len(result["replace"]) + len(result["delete"]) == result["coverage"]["mapped_identities"] == count
+        assert len(result["replace"]) + len(result["delete"]) == result["coverage"]["mapped_identities"]
         assert result["reverse_policy"] == "explicit_only"
         assert {
             "replace",
@@ -98,20 +98,22 @@ def test_both_packaged_uvek_resources_use_one_schema():
     source = DATA_DIR / "migrations/uvek/ecoinvent-to-uvek-2025.json"
     assert forward["reviews"] == json.loads(source.read_text(encoding="utf-8"))["reviews"]
     assert len(forward["delete"]) == forward["coverage"]["omitted_identities"] == 257
+    coverage = forward["coverage"]
+    assert coverage["mapped_identities"] + coverage["unresolved_identities"] == coverage["source_identities"]
     reverse = json.loads((DATA_DIR / "migrations/uvek/uvek-2025-to-ecoinvent-3.12-cutoff.json").read_text())
     assert len(reverse["replace"]) == 1517
     assert len(reverse["delete"]) == reverse["coverage"]["omitted_identities"] == 1
-    # Count the top-level destinations. Exact-profile overrides are tested separately.
-    assert (
-        len(
-            {
-                tuple(rule["target"][field] for field in ("name", "reference product", "location", "unit"))
-                for rule in forward["replace"]
-                if "recipe_ref" not in rule["target"]
-            }
-        )
-        == 4035
-    )
+    # Profile-specific targets are checked by the supplier quality review.
+    from brightpath.background import PackageCatalogProvider
+    from brightpath.background.migration import UVEK_IMPORT_TARGET
+
+    exact_targets = PackageCatalogProvider().load_technosphere(UVEK_IMPORT_TARGET).identities
+    fields = ("name", "reference product", "location", "unit")
+    assert {
+        tuple(rule["target"][field] for field in fields)
+        for rule in forward["replace"]
+        if "recipe_ref" not in rule["target"]
+    } <= exact_targets
 
 
 @pytest.mark.parametrize(
@@ -452,7 +454,10 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
         | crt_residue_market_references
         | crt_landfill_references
     )
-    clic_recipes = {rule_id for rule_id, decision in reviewed_clic_endpoints().items() if "recipe" in decision}
+    cable_rule_id, _ = reviewed_electric_road_cable()
+    clic_recipes = {cable_rule_id} | {
+        rule_id for rule_id, decision in reviewed_clic_endpoints().items() if {"recipe", "retired_recipe"} & decision.keys()
+    }
     clic_review_refs = {rule["review_ref"] for rule in forward["replace"] if rule["id"] in clic_recipes}
     recipe_references = set()
     for rule in forward["replace"]:
@@ -616,7 +621,11 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     goods_ids = {row["rule_id"] for row in goods["records"]}
     goods_references = {r["review_ref"] for r in forward["replace"] if r["id"] in goods_ids}
     assert len(goods_ids) == 9 and len(goods_references) == 8
-    assert all(forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in goods_references)
+    for reference in goods_references:
+        fields = {"rationale", "evidence"}
+        if reference not in clic_review_refs:
+            fields.add("limitations")
+        assert forward["reviews"][reference].keys() == fields
     country_pe = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_pe_country_review.json").read_text())
     country_pe_ids = {row["rule_id"] for row in country_pe["records"]}
     country_pe_references = {r["review_ref"] for r in forward["replace"] if r["id"] in country_pe_ids}

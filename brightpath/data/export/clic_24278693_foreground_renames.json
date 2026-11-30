@@ -105,6 +105,67 @@
           ]
         }
       ]
+    },
+    {
+      "basis": "Both BAT4EVER cobalt sulfate inventories cite Dai et al. and use the Table 4 reagent doses, including the relative masses of kerosene, ammonium bicarbonate and the recorded sodium sulfide. Table 4 and section 2.3.1 identify the corresponding dose as sodium metabisulfite used during leaching. The verified CLIC disodium disulphite produces that substance on the same kilogram basis. Retain the recorded doses, the different hydroxide sources and separate transport and refining utilities.",
+      "evidence": [
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 81–108 and 159–186)",
+        "https://echa.europa.eu/substance-information/-/substanceinfo/100.028.794 (sodium metabisulfite, CAS 7681-57-4)",
+        "https://clic.psi.ch/datasets/disodium-disulphite/versions/1.0.0/ (verified CLIC reagent production)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3849,
+          "consumer_publication": 6050,
+          "exchange_index": 11,
+          "archived_identity": [
+            "market for sodium sulfide",
+            "sodium sulfide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 0.03041904639008968,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "supplier_id": 1819,
+          "supplier_publication": 1819,
+          "supplier_key": [
+            "cobalt",
+            "5a0052767426e8f544277207c59a34a9"
+          ],
+          "supplier_identity": [
+            "disodium disulphite",
+            "disodium disulphite",
+            "GLO",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 3852,
+          "consumer_publication": 6053,
+          "exchange_index": 11,
+          "archived_identity": [
+            "market for sodium sulfide",
+            "sodium sulfide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 0.03041904639008968,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "supplier_id": 1819,
+          "supplier_publication": 1819,
+          "supplier_key": [
+            "cobalt",
+            "5a0052767426e8f544277207c59a34a9"
+          ],
+          "supplier_identity": [
+            "disodium disulphite",
+            "disodium disulphite",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
     }
   ],
   "foreground_market_reviews": [
@@ -825,6 +886,252 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for refinery sludge",
+        "refinery sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -0.0352391570854165,
+      "archived_amount_sign": -1,
+      "basis": "The archived refinery-sludge mass equals the blast-furnace dust and sludge output in Figure 4. Figure 3 takes the same tonnage as blast-furnace sludge at the sinter plant. The 2014 permit documents onsite recovery for this residue family. Confirm how the simplified foregrounds should represent the internal loop and any residual external treatment before converting the waste exchange.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 10
+        }
+      ],
+      "evidence": [
+        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 51)",
+        "https://zenodo.org/records/24278693 (record 4598)",
+        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for blast furnace slag",
+        "blast furnace slag",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.146672,
+      "archived_amount_sign": 1,
+      "basis": "The archived positive blast-furnace slag purchase has the exact mass of slag output from the basic oxygen furnace in Figure 5. The primary study allocates burdens to by-products. Confirm the treatment of this steelmaking slag in the foreground allocation before correcting the product and direction.",
+      "links": [
+        {
+          "consumer_id": 4599,
+          "consumer_publication": 6800,
+          "exchange_index": 11
+        }
+      ],
+      "evidence": [
+        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 83)",
+        "https://zenodo.org/records/24278693 (record 4599)",
+        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper slag",
+        "copper slag",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "All four RAWCLIC refiners send the same allocated Kaldo furnace residue to the copper slag market, which includes landfill treatment. The source process describes this slag as a furnace output without a receiving treatment. Tongling's reported 2021 copper production and national rank match the source description. Its Jinlong site reports returning Kaldo slag to the smelter for metal recovery after previously selling it. The site that supplied the inventory and the fate of this particular output are unspecified. Confirm whether the foreground intentionally assumes landfill or should represent a recovery handoff before choosing a UVEK service.",
+      "links": [
+        {
+          "consumer_id": 4541,
+          "consumer_publication": 6742,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 4925,
+          "consumer_publication": 7126,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 4940,
+          "consumer_publication": 7141,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 4956,
+          "consumer_publication": 7157,
+          "exchange_index": 10
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067 (RAWCLIC Au, Se, Ag and Te anode slime workbooks)",
+        "https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001 (technology and geographic context)",
+        "https://static.cninfo.com.cn/finalpage/2022-04-20/1212973590.PDF (Tongling 2021 cathode production)",
+        "https://gxj.tl.gov.cn/tlsjjhxxhj/bmxx11/pc/content/content_1718903075789471744.html (Tongling 2021 national ranking)",
+        "https://www.cnmn.com.cn/ShowNews1.aspx?id=387864 (Jinlong's return of Kaldo furnace slag to the smelter)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, generic",
+        "sulfidic tailings, generic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -47.79874213836479,
+      "basis": "The workbook preserves the 228 kg of tailings in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The study leaves treatment outside its inventory and describes return to the mine. The operating mill's permit instead routes its leach residue and liquids to a mill pond. Confirm which route the published CLIC proxy represents and whether the reported mass counts dry solids or wet slurry. The workbook's beryllium resource amount also duplicates its ammonia dose and does not reproduce the 435 kg ore row or the contained-beryllium basis of the original table.",
+      "links": [
+        {
+          "consumer_id": 4392,
+          "consumer_publication": 6593,
+          "exchange_index": 9
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1371/journal.pone.0101298.s001 (section on beryllium, Table S2)",
+        "https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx (PR1_Be_US rows 10 and 18–20)",
+        "https://www.utah.gov/pmn/files/1149015.pdf (Delta mill, statement of basis and description of facility)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100DQ6A.TXT (section on beryllium, pp. 275–276)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6593)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for transport, freight, lorry >32 metric ton, EURO3",
+        "transport, freight, lorry >32 metric ton, EURO3",
+        "RoW",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.01677148846960168,
+      "basis": "The workbook preserves the 0.08 tkm in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The table labels this as the 80 km ore haul. The reported transport work accounts for 1 kg of payload, while the same table lists 435 kg of bertrandite ore for the same output. Confirm the payload and whether this entry represents the ore haul or a different transport boundary before assigning the foreground transport.",
+      "links": [
+        {
+          "consumer_id": 4392,
+          "consumer_publication": 6593,
+          "exchange_index": 6
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1371/journal.pone.0101298.s001 (section on beryllium, Table S2)",
+        "https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx (PR1_Be_US row 15)",
+        "https://pubs.usgs.gov/circ/c1196p/c1196p.pdf (production and production processes, mine-to-mill transport)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6593)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "RAWCLIC records a positive filter dust input in the Chinese green-pressing recipe alongside calcined coke and a separate inert-waste output. The selected market is a waste-treatment reference. Industry documentation distinguishes wastes from electrolysis gas cleaning from the recycled carbon fraction of spent anodes used in green anode manufacture. Confirm whether this row represents recycled carbon feed, a separate dust material or a treatment demand before choosing a supplier.",
+      "links": [
+        {
+          "consumer_id": 4373,
+          "consumer_publication": 6574,
+          "exchange_index": 3
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN rows 113–126)",
+        "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html (sections 2.2.2 and 2.3, anode manufacture and gas cleaning)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6574)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "CL",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -61.1,
+      "basis": "The source workbook labels the reference as one kilogram of mined ore. Recorded copper extraction per kilogram of that reference equals 100 times the copper mass implied by the stated ore grade. The tailings quantity also exceeds the stated ore output. Confirm the reference denominator for extraction and waste, and the tailings moisture and composition before approving treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 21 and associated ore reference)",
+        "https://zenodo.org/records/24278693 (record 3860, ore reference and tailings exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3860,
+          "consumer_publication": 6061,
+          "exchange_index": 8
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "CL",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -35.1,
+      "basis": "The archived sulphidic tailings mass exceeds the one kilogram ore feed. The workbook reproduces the waste exchange and gives no moisture convention or scaling denominator that reconciles it. Confirm the tailings classification and wet or dry mass on the ore-feed basis before approving treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 50 and associated ore reference)",
+        "https://zenodo.org/records/24278693 (record 3861, ore reference and tailings exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3861,
+          "consumer_publication": 6062,
+          "exchange_index": 10
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -554,
+      "basis": "The source workbook labels the reference as one kilogram of mined ore. Recorded copper extraction per kilogram of that reference equals 100 times the copper mass implied by the stated ore grade. The tailings quantity also exceeds the stated ore output. Confirm the reference denominator for extraction and waste, and the tailings moisture and composition before approving treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 158 and associated ore reference)",
+        "https://zenodo.org/records/24278693 (record 3865, ore reference and tailings exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3865,
+          "consumer_publication": 6066,
+          "exchange_index": 7
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -276,
+      "basis": "The archived sulphidic tailings mass exceeds the one kilogram ore feed. The workbook reproduces the waste exchange and gives no moisture convention or scaling denominator that reconciles it. Confirm the tailings classification and wet or dry mass on the ore-feed basis before approving treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 199 and associated ore reference)",
+        "https://zenodo.org/records/24278693 (record 3867, ore reference and tailings exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3867,
+          "consumer_publication": 6068,
+          "exchange_index": 6
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for aluminium oxide, metallurgical",
@@ -2157,99 +2464,6 @@
       ]
     },
     {
-      "archived_identity": [
-        "market group for electricity, low voltage",
-        "electricity, low voltage",
-        "US",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The archived electricity exchange credits 0.373 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
-      "links": [
-        {
-          "consumer_id": 1454,
-          "consumer_publication": 4510,
-          "exchange_index": 12
-        },
-        {
-          "consumer_id": 1468,
-          "consumer_publication": 4524,
-          "exchange_index": 12
-        },
-        {
-          "consumer_id": 1475,
-          "consumer_publication": 4531,
-          "exchange_index": 10
-        },
-        {
-          "consumer_id": 1483,
-          "consumer_publication": 4539,
-          "exchange_index": 10
-        },
-        {
-          "consumer_id": 1490,
-          "consumer_publication": 4546,
-          "exchange_index": 12
-        },
-        {
-          "consumer_id": 1503,
-          "consumer_publication": 4559,
-          "exchange_index": 12
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-switchgrass-system-expansion/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-poplar-system-expansion/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-willow-system-expansion/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-forest-residue-system-expansion/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-miscanthus-system-expansion/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-stover-system-expansion/versions/1.0.1/"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market group for electricity, low voltage",
-        "electricity, low voltage",
-        "US",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The archived electricity exchange credits 0.974 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
-      "links": [
-        {
-          "consumer_id": 1510,
-          "consumer_publication": 4566,
-          "exchange_index": 6
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sugarcane-system-expansion/versions/1.0.1/"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market group for electricity, low voltage",
-        "electricity, low voltage",
-        "US",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The archived electricity exchange credits 2.833 kWh per kg of ethanol and the same inventory states net electricity co-production of 0.8 kWh per kg. Both refer to the same system-expansion activity. The intended export quantity and whether it represents the net amount to credit require confirmation.",
-      "links": [
-        {
-          "consumer_id": 1530,
-          "consumer_publication": 4586,
-          "exchange_index": 5
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693",
-        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sweet-sorghum-system-expansion/versions/1.0.1/"
-      ]
-    },
-    {
       "basis": "The lithium-sulfur sorting study ends at separated recyclable scrap. The archived negative copper exchange selects a municipal-incineration supply chain with recovery of some copper. Confirm whether the published foreground intends a sorting handoff or a disposal service before treating this exchange as resolved.",
       "evidence": [
         "https://doi.org/10.1021/acssuschemeng.3c00141 (section S3.13 and Table S34)",
@@ -2554,9 +2768,103 @@
           "exchange_index": 9
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for spent solvent mixture",
+        "spent solvent mixture",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 3854,
+          "consumer_publication": 6055,
+          "exchange_index": 9
+        },
+        {
+          "consumer_id": 3857,
+          "consumer_publication": 6058,
+          "exchange_index": 9
+        }
+      ],
+      "basis": "Both BAT4EVER cobalt carbonate sensitivity cases label the sum of their five kilogram inputs minus the declared product mass as a spent solvent mixture. The workbook classifies the row as a balancing entry. Dai et al. describe aqueous precipitation and separation, with no corresponding spent organic solvent quantity. Verify the residue composition and receiving treatment before substituting hazardous solvent incineration or a different waste service.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 218–230 and 276–288)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., section 2.3.2 and Table 5)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inorganic nitrogen fertiliser, as N",
+        "inorganic nitrogen fertiliser, as N",
+        "US",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 6
+        }
+      ],
+      "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The workbook implies more than twenty times the nitrogen per litre of ethanol stated in Cai et al.'s vinasse scenario. Confirm the composition and whether the farm purchases already include the effect of fertigation.",
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2109; Parameters B4, B12, E61 and C68)",
+        "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
+        "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inorganic phosphorus fertiliser, as P2O5",
+        "inorganic phosphorus fertiliser, as P2O5",
+        "US",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 7
+        }
+      ],
+      "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The composition column says P and the exchange says P2O5. Before the density correction the credited quantity is already more than four times the corresponding fertiliser purchase in the linked farm inventory. Confirm phosphate basis, destination and actual mineral fertiliser displaced.",
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2110; Parameters B4, B12, E61 and D68)",
+        "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
+        "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for polyester resin, unsaturated",
+        "polyester resin, unsaturated",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 0.1603434619634037,
+      "archived_amount_sign": 1,
+      "basis": "RAWCLIC labels the purchase unsaturated polyester resin. Its positive kilogram amount equals the Taranto study's fossil pulverised coal injection charge divided by the pig iron output in Figure 4. The study gives a separate quantity for coke. Use the reviewed native hard-coal mix delivered in Italy for the pulverised coal input and preserve the recorded mass. The source reports no coal supplier, country-of-origin split or grade. The UVEK mix uses national import and transport assumptions with no separate injection-grade selection or onsite pulverisation. The conversion retains the foreground's blast-furnace fuel use, coke purchase and emissions.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 4
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/su8080719 (Figure 4 and Table 1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 45)",
+        "https://zenodo.org/records/24278693 (record 4598)",
+        "Previously reviewed UVEK 2025 Italian delivered hard-coal supply"
+      ]
+    },
     {
       "archived_identity": [
         "market group for electricity, medium voltage",
@@ -4216,6 +4524,276 @@
         "https://doi.org/10.1007/BF02978569 (Geisler et al., Table 2, best-case reaction and workup utility defaults)",
         "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1 (nitrogen molar mass)",
         "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular279.pdf (ideal-gas molar volume at 0 °C and 1 atm)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.9962237692754371,
+      "corrected_amount": 0.9464125808116652,
+      "links": [
+        {
+          "consumer_id": 3849,
+          "consumer_publication": 6050,
+          "exchange_index": 6
+        }
+      ],
+      "basis": "The BAT4EVER cobalt sulfate workbook copies the dose of 95% sulfuric acid solution from Dai et al. Table 4. Its ratio to the separately listed kerosene is the same as the printed wet dose ratio. The existing UVEK supply uses an active acid kilogram. Link 0.95 kg active acid per recorded kilogram of solution, keeping the separately recorded exchanges.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 101 and 105)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
+        "Exact UVEK 2025 active acid reference used by the existing migration"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hydrochloric acid, without water, in 30% solution state",
+        "hydrochloric acid, without water, in 30% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.787118975417769,
+      "corrected_amount": 0.5361356926253307,
+      "links": [
+        {
+          "consumer_id": 3849,
+          "consumer_publication": 6050,
+          "exchange_index": 7
+        }
+      ],
+      "basis": "The BAT4EVER cobalt sulfate workbook copies the dose of 30% hydrochloric acid solution from Dai et al. Table 4. Its ratio to the separately listed kerosene is the same as the printed wet dose ratio. The existing UVEK supply uses an active acid kilogram. Link 0.3 kg active acid per recorded kilogram of solution, keeping the separately recorded exchanges.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 102 and 105)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
+        "Exact UVEK 2025 active acid reference used by the existing migration"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.9962237692754371,
+      "corrected_amount": 0.9464125808116652,
+      "links": [
+        {
+          "consumer_id": 3852,
+          "consumer_publication": 6053,
+          "exchange_index": 6
+        }
+      ],
+      "basis": "The BAT4EVER cobalt sulfate workbook copies the dose of 95% sulfuric acid solution from Dai et al. Table 4. Its ratio to the separately listed kerosene is the same as the printed wet dose ratio. The existing UVEK supply uses an active acid kilogram. Link 0.95 kg active acid per recorded kilogram of solution, keeping the separately recorded exchanges.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 179 and 183)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
+        "Exact UVEK 2025 active acid reference used by the existing migration"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hydrochloric acid, without water, in 30% solution state",
+        "hydrochloric acid, without water, in 30% solution state",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.787118975417769,
+      "corrected_amount": 0.5361356926253307,
+      "links": [
+        {
+          "consumer_id": 3852,
+          "consumer_publication": 6053,
+          "exchange_index": 7
+        }
+      ],
+      "basis": "The BAT4EVER cobalt sulfate workbook copies the dose of 30% hydrochloric acid solution from Dai et al. Table 4. Its ratio to the separately listed kerosene is the same as the printed wet dose ratio. The existing UVEK supply uses an active acid kilogram. Link 0.3 kg active acid per recorded kilogram of solution, keeping the separately recorded exchanges.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 180 and 183)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
+        "Exact UVEK 2025 active acid reference used by the existing migration"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Premise workbook models export of surplus electricity that displaces US low-voltage grid supply. Its activity comment gives a shared 0.8 kWh/kg estimate. The exchange formula divides the specified kWh per US gallon by litres per gallon and then multiplies by density. The result matches the archived exchange. Divide by kilograms per US gallon to express the workbook's specified export on the kilogram ethanol basis. Preserve the negative credit and the existing grid supplier.",
+      "links": [
+        {
+          "consumer_id": 1454,
+          "consumer_publication": 4510,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1468,
+          "consumer_publication": 4524,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1475,
+          "consumer_publication": 4531,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 1483,
+          "consumer_publication": 4539,
+          "exchange_index": 10
+        },
+        {
+          "consumer_id": 1490,
+          "consumer_publication": 4546,
+          "exchange_index": 12
+        },
+        {
+          "consumer_id": 1503,
+          "consumer_publication": 4559,
+          "exchange_index": 12
+        }
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET exchange rows 109, 491, 694, 877, 1085, 1404; Parameters B4, B12, and C23, D23, G23, H23)",
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-switchgrass-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-poplar-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-willow-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-forest-residue-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-miscanthus-system-expansion/versions/1.0.1/",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-stover-system-expansion/versions/1.0.1/"
+      ],
+      "archived_amount": -0.3729249669749009,
+      "corrected_amount": -0.599056043048991
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Premise workbook models export of surplus electricity that displaces US low-voltage grid supply. Its activity comment gives a shared 0.8 kWh/kg estimate. The exchange formula divides the specified kWh per US gallon by litres per gallon and then multiplies by density. The result matches the archived exchange. Divide by kilograms per US gallon to express the workbook's specified export on the kilogram ethanol basis. Preserve the negative credit and the existing grid supplier.",
+      "links": [
+        {
+          "consumer_id": 1510,
+          "consumer_publication": 4566,
+          "exchange_index": 6
+        }
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET exchange rows 1592; Parameters B4, B12, and C42)",
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sugarcane-system-expansion/versions/1.0.1/"
+      ],
+      "archived_amount": -0.9741075297225892,
+      "corrected_amount": -1.5647785853370233
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, low voltage",
+        "electricity, low voltage",
+        "US",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Premise workbook models export of surplus electricity that displaces US low-voltage grid supply. Its activity comment gives a shared 0.8 kWh/kg estimate. The exchange formula divides the specified kWh per US gallon by litres per gallon and then multiplies by density. The result matches the archived exchange. Divide by kilograms per US gallon to express the workbook's specified export on the kilogram ethanol basis. Preserve the negative credit and the existing grid supplier.",
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 5
+        }
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET exchange rows 2108; Parameters B4, B12, and E58)",
+        "https://zenodo.org/records/24278693",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-sweet-sorghum-system-expansion/versions/1.0.1/"
+      ],
+      "archived_amount": -2.832895640686922,
+      "corrected_amount": -4.550682853569473
+    },
+    {
+      "archived_identity": [
+        "enzymes production",
+        "enzymes",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.03525581054343491,
+      "corrected_amount": 0.033416059322956174,
+      "links": [
+        {
+          "consumer_id": 1534,
+          "consumer_publication": 4590,
+          "exchange_index": 2
+        }
+      ],
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2234; Parameters B3, B4 and B12, F64)",
+        "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
+        "https://doi.org/10.1007/s10529-012-1057-6 (Dunn et al., Table 1, cellulase dose)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "enzymes production",
+        "enzymes",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.033973781069128184,
+      "corrected_amount": 0.03220092989303049,
+      "links": [
+        {
+          "consumer_id": 1535,
+          "consumer_publication": 4591,
+          "exchange_index": 2
+        }
+      ],
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2254; Parameters B3, B4 and B12, F65)",
+        "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
+        "https://doi.org/10.1007/s10529-012-1057-6 (Dunn et al., Table 1, cellulase dose)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "enzymes production",
+        "enzymes",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.037706749244315406,
+      "corrected_amount": 0.035739100880167025,
+      "links": [
+        {
+          "consumer_id": 1536,
+          "consumer_publication": 4592,
+          "exchange_index": 2
+        }
+      ],
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2274; Parameters B3, B4 and B12)",
+        "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
+        "https://doi.org/10.1007/s10529-012-1057-6 (Dunn et al., Table 1, cellulase dose)"
       ]
     }
   ]

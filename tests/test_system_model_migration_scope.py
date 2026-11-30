@@ -226,13 +226,23 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     from uvek_review_helpers import historical_forward_resource
 
     from brightpath import DATA_DIR
+    from brightpath.background.migration import UVEK_IMPORT_TARGET
+    from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+    from brightpath.background.uvek_quality import load_uvek_quality_review
     from scripts.archive_uvek_unreferenced_reviews import (
+        LEGACY_TITANIUM_RULES,
         RETIRED_OPERATING_AND_CABLE_RULES,
         SALT_POND_MACHINE_RULE,
+        remove_retired_operating_and_cable_reviews,
+        remove_retired_titanium_reconstruction,
         salt_pond_machine_rule,
     )
     from scripts.generate_uvek_migration_resources import apply_pilot_reviews
-    from scripts.review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
+    from scripts.review_clic_supplier_endpoints import (
+        apply_electric_road_cable,
+        reviewed_clic_endpoints,
+        reviewed_electric_road_cable,
+    )
 
     historical = cutoff_uvek_resource(historical_forward_resource(), DATA_DIR / "export/reference_catalogs")
     apply_pilot_reviews(historical)
@@ -240,7 +250,9 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     fields = ("name", "reference product", "location", "unit")
     context = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
     catalog = json.loads((DATA_DIR / "export/reference_catalogs/ecoinvent__3.12__cutoff.json").read_text())
-    available = {(row["name"], row["reference_product"], row["location"], row["unit"]) for row in catalog["technosphere"]}
+    available = {
+        (row["name"], row["reference_product"], row["location"], row["unit"]) for row in catalog["technosphere"]
+    }
     before, after = (select_profile_sign_rules(resource, context) for resource in (historical, active))
     old_rules, new_rules = (
         {rule["id"]: rule for rule in resource["replace"] if tuple(rule["source"][f] for f in fields) in available}
@@ -248,8 +260,24 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     )
     cable_rule_id, cable = reviewed_electric_road_cable()
     cable_recipe = cable["target"]["recipe_ref"]
-    assert new_rules.keys() == (old_rules.keys() - RETIRED_OPERATING_AND_CABLE_RULES) | {cable_rule_id}
+    reviewed_successors = {
+        key
+        for key, review in reviewed_clic_endpoints().items()
+        if key in RETIRED_OPERATING_AND_CABLE_RULES and review.get("new_source")
+    }
+    assert reviewed_successors
+    retired_rules = (RETIRED_OPERATING_AND_CABLE_RULES - reviewed_successors) | LEGACY_TITANIUM_RULES
+    assert new_rules.keys() == (old_rules.keys() - retired_rules) | {cable_rule_id}
     assert old_rules[cable_rule_id] != new_rules[cable_rule_id]
+    decisions = load_uvek_quality_review()["decisions"]
+    compiled = remove_retired_operating_and_cable_reviews(
+        historical, {key: decision for key, decision in decisions.items() if key != cable_rule_id}
+    )
+    projected = remove_retired_titanium_reconstruction(compiled, decisions)
+    assert not (retired_rules & {rule["id"] for rule in projected["replace"]})
+    for rule in select_profile_sign_rules(projected, context)["replace"]:
+        if rule["id"] in reviewed_successors:
+            assert rule == new_rules[rule["id"]]
     regenerated = deepcopy(active)
     regenerated["replace"] = [entry for entry in regenerated["replace"] if entry["id"] != cable_rule_id]
     del regenerated["recipes"][cable_recipe]
@@ -264,13 +292,27 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
             continue
         status = old_rules[key].get("reference_flow_sign_review", {}).get("status")
         assert status == rule.get("reference_flow_sign_review", {}).get("status")
-        if status != "unresolved":
-            assert old_rules[key] == rule
+        if status == "unresolved" or old_rules[key] == rule:
+            continue
+        old_sign = old_rules[key]["reference_flow_sign_review"]
+        new_sign = rule["reference_flow_sign_review"]
+        narrative_fields = {"evidence", "reason"}
+        assert {k: old_sign[k] for k in old_sign.keys() - narrative_fields} == {
+            k: new_sign[k] for k in new_sign.keys() - narrative_fields
+        }
+        assert old_rules[key] == {**rule, "reference_flow_sign_review": old_sign}
+        decision = decisions[key]
+        assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}
+        assert decision["fingerprint"] == compatibility_rule_fingerprint(
+            active, "replace", rule, context, UVEK_IMPORT_TARGET
+        )
     assert [r for r in before["delete"] if tuple(r["source"][f] for f in fields) in available] == [
         r for r in after["delete"] if tuple(r["source"][f] for f in fields) in available
     ]
-    retired_recipes = {key for key in historical["recipes"] if key.startswith("cable-39-")}
-    assert retired_recipes and historical["recipes"].keys() - active["recipes"].keys() == retired_recipes
+    retired_cable = {key for key in historical["recipes"] if key.startswith("cable-39-")}
+    retired_titanium = compiled["recipes"].keys() - projected["recipes"].keys()
+    assert retired_cable and len(retired_titanium) == 34
+    assert historical["recipes"].keys() - active["recipes"].keys() == retired_cable | retired_titanium
     assert active["recipes"].keys() - historical["recipes"].keys() == {cable_recipe}
     assert active["recipes"][cable_recipe] == cable["recipe"]
     for recipe_id, recipe in active["recipes"].items():
