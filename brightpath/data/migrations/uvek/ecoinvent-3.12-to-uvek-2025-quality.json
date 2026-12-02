@@ -379676,6 +379676,27 @@
         }
       }
     },
+    "bp-ae632332ea38e930": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "9702d3ad0f17a28a2b0162be82c9c5ceb1c931169e88b0579db076c8d96f4707",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.2790/658143",
+        "https://zenodo.org/records/24278693 (CLIC record 1599, fresh-fruit-bunch farming inventory)",
+        "Exact UVEK 2025 xx Compost, at plant reference and documented operating boundary"
+      ],
+      "foregrounds": [
+        {"code": "bf8663827716cb01263382b5eab52f97","identity": ["farming and supply of fresh fruit bunches (FFBs) for palm oil","Fresh Fruit Bunches (FFBs) production","ID","kilogram"]
+        }
+      ],
+      "reason": "The archived oil-palm field purchases compost as an organic amendment by fresh mass. Reuse the native open-composting process on its positive one-kg fresh-weight basis. Retain the archived fresh kilograms and separate nutrient inputs and field emissions. Compost feedstock, 50 percent native moisture, production, geography and collection differ from the original generic market; the source does not specify a nutrient assay.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for compost","compost","GLO","kilogram"],"inventory_sha256": "d59bf434a745744cca299b08e54ca3f9f2b0a09efde2506d7017710d0e061d61","metadata_sha256": "fc659d97513576351b46944f56d5768a100ec89eab0449be27283698ce737c5c","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["xx Compost, at plant","xx Compost, at plant","CH","kilogram"],"inventory_sha256": "fd662014891143e34d5a6956febe23696fa5740911a1c7bc73c07d7fc9b36441","metadata_sha256": "67929c146ea3ffcdeb484a9388f4eb72987868f29f21ee9ff57bddcf4078c1b9","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-ae6556a505cab8fe": {
       "disposition": "reject",
       "family": "ventilation equipment supplied or treated at the wrong stage",
@@ -382553,18 +382574,19 @@
       }
     },
     "bp-afd07e4d1223d368": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 87},"identity": ["irrigation, drip","irrigation","RoW","cubic meter"],"inventory_sha256": "1f88d684c81c8d5ad0a7a2db897b194db85db6e7d1e469dc4650d3c33fa9549e","metadata_sha256": "3885b10f15b384e120bc037cffd35af807ce7c8549bd19097bb486e2558fc2e6","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 124},"identity": ["irrigation, sprinkler","irrigation","RoW","cubic meter"],"inventory_sha256": "86b335baed376b78e7e14b7789c157c27a6ad1cea4105fe51d3365a4a28326cd","metadata_sha256": "4947d7afded91871955fefa95e79c4e9cd6b3356e50c50993d06633708741aec","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["irrigation, surface","irrigation","RoW","cubic meter"],"inventory_sha256": "5bca3db1146797d5f713b24f311dd1a6f30e427e2f5c5f3979c42b1fcaa07ae4","metadata_sha256": "21a5f94eee231bf1e21f9f68427b29dd222c7f9f0913bf040060724ad120c505","reference_outputs": [[1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "501137160f9bc700daa1c01f1534ed2b4d5c15c9ac2d2b8c69a24b74fc23d22d",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.2790/658143",
+        "https://zenodo.org/records/24278693 (CLIC record 1599, fresh-fruit-bunch farming inventory)",
+        "Exact UVEK 2025 Irrigation, sprinkler reference and documented operating boundary"
+      ],
+      "foregrounds": [
+        {"code": "bf8663827716cb01263382b5eab52f97","identity": ["farming and supply of fresh fruit bunches (FFBs) for palm oil","Fresh Fruit Bunches (FFBs) production","ID","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "irrigation method mix versus sprinkler",
-      "fingerprint": "c14ce4f163d66745d8984ab6b67158ba1bd147ddfee18ff5138b7422385b8dfa",
-      "reason": "The ecoinvent market supplies a mix of irrigation methods with a positive surface or drip share. The native inventory supplies sprinkler irrigation only. The replacement changes the technology mix and its pumping and irrigation efficiency.",
+      "reason": "The archived oil-palm field specifies irrigation by delivered volume and reports evaporation, surface-water return and groundwater return that sum to the recorded irrigation volume up to rounding. Reuse the native pumping and equipment service per cubic metre delivered. Preserve the published water exchanges because the native process explicitly excludes crop water flows. The Swiss sprinkler system is a representative service; pumping head, electricity and actual field equipment are unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","RoW","cubic meter"],"inventory_sha256": "043d959ae2e545dddd74f091b89c6d26dd351b13f5cfc807cbb78f042f4422db","metadata_sha256": "d1b542447f2485510d11bce1cf074f343e0e0d6bacd588f6e47d45f14b18af64","reference_outputs": [[1.0,true]]
         },
