@@ -134933,14 +134933,41 @@
       }
     },
     "bp-3e11dbba3332ecb2": {
-      "disposition": "reject",
-      "family": "industrial-material-or-function",
-      "fingerprint": "46c25fbf86ec1677309c83a8f516e77a8e42b1ccb6c7e7e5cdef946b0fac0155",
-      "reason": "The source supplies polyvinylidene fluoride polymer. The selected UVEK target supplies hydrogen fluoride. Their material grades or functions are different.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["1,1-difluoroethane, HFC-152a, at plant","1,1-difluoroethane, HFC-152a, at plant","US","kilogram"],"inventory_sha256": "092672633a9df1950d1dbb76e7ebb11efe4a2ef9d403b164391ccfcb604b02bd","metadata_sha256": "ca35c50a01a28bebc054ce8bdce102318e7d2cdc8639e8a958594c5fc6e9664d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production CN, at grid","Electricity, medium voltage, production CN, at grid","CN","kilowatt hour"],"inventory_sha256": "86c267381670cbfe975b5e41490b1912c3f2c81bb289b09ea7b3dd1cbaa74e7b","metadata_sha256": "b5503f21f7871fc581af6dd960d68f4d69112ddbfc52b73402a0ad96abb7f3c2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steam, for chemical processes, at plant","Steam, for chemical processes, at plant","RER","kilogram"],"inventory_sha256": "ba0f7ea2b31a7918ad24cc03d139ec3040c098e1350067c94d14e5c192f4080b","metadata_sha256": "710e73607e36b3601e05fd466a9c398fbc9c0fb0efc7aa0c70c951babe81b2af","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","CN","kilogram"],"inventory_sha256": "dc8957a35cc5796841435c816d5af8c771ff5f0a9ebd204668c877afa6890cef","metadata_sha256": "5a8f0505ec9469cc5860d13d96f6d470763cfbaaf95cd526a7d4f568ae76f43b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "2fb1e48169138b91ff97a57a8379f1a8bb23c8abe3010c328610be34ea8142a2",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1293, purchased cathode binder polymer)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (sections 4.32.6 and Tables 4.32.8-2 and 4.32.8-8, PVDF operations, inputs and utilities)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "foregrounds": [
+        {"code": "c1de89169b332e52f6ea7ab2c55ee723","identity": ["cathode, NMC955, for Li-ion battery","cathode, NMC955, for Li-ion battery","GLO","kilogram"]
+        }
+      ],
+      "reason": "The NMC955 cathode uses purchased PVDF polymer as a binder. Represent its resin using the industrial suspension polymerization design for battery PVDF. Use the public plant's VDF, site water, grid power, steam and process wastewater quantities. Reuse the scoped VDF manufacturing recipe once, inside the polymer supply. The native tap water and wastewater treatment services represent site water and hydraulic burdens. Deionization, initiator and auxiliaries, fluoride treatment, direct emissions and delivery remain unquantified. Keep the separate NMC cathode inputs and its binder kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for polyvinylidene fluoride","polyvinylidene fluoride","GLO","kilogram"],"inventory_sha256": "1d6b67fa105df98efa2763ebc7ebd513d389626455674724e7636781a158d616","metadata_sha256": "b85d64788469ba297f7ece432e805be627633410172dab5fceb087654aa410ce","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Hydrogen fluoride, at plant","Hydrogen fluoride, at plant","GLO","kilogram"],"inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5","metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -150515,14 +150542,19 @@
       }
     },
     "bp-4535df8ba0d2a220": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 18},"identity": ["Cobalt, at plant","Cobalt, at plant","GLO","kilogram"],"inventory_sha256": "ec2d310e64b4ec143f974d815232dd6afca05a9f3bfa0153601878184a67a814","metadata_sha256": "739e440252eee96e23e7716c471e64069848ae1261d267c530331c8621c26143","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "9b0ef7600e2b3f8bbbf77cd5f4e4164a59a2f9c24553ef4b53f0a6626b208496",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1295, NMC955 dry sulfate precipitation input)",
+        "https://doi.org/10.1021/acs.est.8b05317 (UVEK cobalt sulfate inventory reference for battery materials)",
+        "Exact UVEK 2025 GLO cobalt sulfate inventory, native one-kilogram reference"
+      ],
+      "foregrounds": [
+        {"code": "4537e18c918a2b1900ac12d4881c9ea8","identity": ["NMC955 hydroxide","NMC955 hydroxide","GLO","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "cobalt sulfate feedstock and allocation",
-      "fingerprint": "cf4d8b13be7d88df73ca78b6897f42f1d199a2b0da2d7566f4f98e62f34ce06b",
-      "reason": "The ecoinvent battery-grade sulfate is produced from cobalt hydroxide and carries its process and waste-treatment inputs. The UVEK inventory links elemental cobalt and applies negative inputs for other services. The substitution would change the feedstock and the basis for the production burdens.",
+      "reason": "This NMC955 precursor requires cobalt sulfate for coprecipitation. Its cobalt-sulfate dose is consistent with anhydrous cobalt sulfate, as the native battery-material reference. Keep the published kilograms and the separate hydroxide manufacturing inputs. The native battery inventory uses elemental cobalt rather than cobalt hydroxide. Its geography, allocation of cobalt metal and sulphuric acid processing, coproduct credits and waste treatment differ from the China refinery. Use the complete native battery-material supplier as a scoped production proxy.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["cobalt sulfate production","cobalt sulfate","CN","kilogram"],"inventory_sha256": "06127889f1d53041722d7c22c89ea8e41b28458b6c1762a6ff485238ad6d8084","metadata_sha256": "716ed77ff1c4bf304493b0e5f4c93a3d32d9cc39ddc36d67b67f60876673c3bf","reference_outputs": [[1.0,true]]
         },
@@ -191753,6 +191785,12 @@
     },
     "bp-58981d0406fe685b": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "documented battery precursor raw material or residue",
       "fingerprint": "40cfc8fcff1b8df7fc5512854805de8a1254d6badb1861ec40310d925f87e1dc",
@@ -240459,6 +240497,12 @@
     },
     "bp-6e3f61d03dd09ea6": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "hazardous solvent incineration for reviewed BAT4EVER synthesis and electrolyte production",
       "fingerprint": "f616297929c6098cfe78cb38d3d5528745f0668bd18b8cd7c3d3125b9c4762ec",
@@ -252422,14 +252466,34 @@
       }
     },
     "bp-73b5b823540eb127": {
-      "disposition": "reject",
-      "family": "different-supplied-material-or-function",
-      "fingerprint": "6ed8ab82cbfa5152f195e6c645608922c6e4fc7ef3ba274eeb3f0a21d5af73f4",
-      "reason": "The source supplies vinylidene fluoride. The target supplies vinyl fluoride, a distinct monomer.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["1,1-difluoroethane, HFC-152a, at plant","1,1-difluoroethane, HFC-152a, at plant","US","kilogram"],"inventory_sha256": "092672633a9df1950d1dbb76e7ebb11efe4a2ef9d403b164391ccfcb604b02bd","metadata_sha256": "ca35c50a01a28bebc054ce8bdce102318e7d2cdc8639e8a958594c5fc6e9664d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "cba85dda50770b5a5b4b0ef36f755a54b827fe464fdf0b6c9133467dca6b1285",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1388, FKM gasket monomer purchase)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "foregrounds": [
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
+        }
+      ],
+      "reason": "The FKM gasket recipe uses the vinylidene fluoride monomer to make the copolymer. Represent the industrial HFC-152a chlorination and intermediate dehydrochlorination sequence. The Chinese VDF unit consumes 1.67 kg of R142b precursor per kilogram VDF. Apply that requirement to the stoichiometric HFC-152a and chlorine needed for the intermediate. Include active caustic sufficient to neutralize both acid streams instead of taking a credit for recovered acid. Use the Ningxia design's VDF-unit energy ceiling as a fuel proxy and the Gansu VDF wastewater volume as a hydraulic treatment proxy. The precursor stage's separate utilities, process emissions, fluoride removal, brine disposal, and delivery are unquantified. Native HFC-152a supply is represented by the UVEK US plant. Preserve the archived kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for vinylidene fluoride","vinylidene fluoride","GLO","kilogram"],"inventory_sha256": "6507cecfdbd4a70e0e081ae63e6895cadd33d95facede08cbdb70b30598efdd3","metadata_sha256": "ba2623eeb0f00a68606ba801cef76acbd95930cc6280317000b5c194b788a12f","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Vinyl fluoride, at plant","Vinyl fluoride, at plant","US","kilogram"],"inventory_sha256": "ad5c5954d8ccf5aa07ecfddfc19a7751a15353d201d4c2448cd1b7b9d4598eee","metadata_sha256": "b88b9ac4589ec66502c78f23185f0d688a46ff52cff71c711a090154e7962e80","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -410259,6 +410323,12 @@
     },
     "bp-bce58f1fed0f56b1": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "wet waste treatment",
       "fingerprint": "9dfc6b441ab234a894634ae106e44c249cd1e587e3c1461afa66990a623d2c2b",
@@ -519239,52 +519309,36 @@
       }
     },
     "bp-effadcf67d6cad91": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 37},"identity": ["barium carbonate production","barium carbonate","GLO","kilogram"],"inventory_sha256": "3161ec485e2a5cb7e3f5f2f30ad5c0dfe776380c47292d5e84e2363d2b98c559","metadata_sha256": "1d859c1d65356de1246c03b2c24f3f2c8fcd1b771a6d5f8065745ddc06a7536e","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Barite, at plant","Barite, at plant","RER","kilogram"],"inventory_sha256": "4ac83ede0155a567ff569938d59f628f537d6a5e6957ba92e55c64d41d668478","metadata_sha256": "0d97478d7f3c0a4dc5925be86edf7a7ba1f06ed493cb30c09229ec58e9d33669","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production CN, at grid","Electricity, medium voltage, production CN, at grid","CN","kilowatt hour"],"inventory_sha256": "86c267381670cbfe975b5e41490b1912c3f2c81bb289b09ea7b3dd1cbaa74e7b","metadata_sha256": "b5503f21f7871fc581af6dd960d68f4d69112ddbfc52b73402a0ad96abb7f3c2","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Petroleum coke, at refinery","Petroleum coke, at refinery","RER","kilogram"],"inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5","metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 1},"identity": ["Concentrated lithium brine (6.7 %  Li), at plant","Concentrated lithium brine (6.7 %  Li), at plant","GLO","kilogram"],"inventory_sha256": "16f5bfd6bfc916fc0331c64f23c2ca903e3c80855771672e7a6c26cf1c834bb7","metadata_sha256": "6c0e446abfe64bb1e0119fc5973aca9e39b036b1ca92a42803df8321ee751374","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Sodium carbonate from ammonium chloride production, at plant","Sodium carbonate from ammonium chloride production, at plant","GLO","kilogram"],"inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d","metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different carbonate species replaced by lithium carbonate",
-      "fingerprint": "735117deaace651b5fc8f73d15824356915f074cadf8ff9e2b15d5c01c2f2d22",
-      "reason": "The source supplies barium carbonate, strontium carbonate or a different carbonate compound. The target supplies lithium carbonate. The shared carbonate name does not preserve the chemical species or its use.",
+      "disposition": "keep",
+      "fingerprint": "bcea4a52390eeafabebdb6e2c3e3dad52389da045a211d1ef3c85b0f283cbc5f",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)",
+        "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)",
+        "https://www.usitc.gov/publications/701_731/pub5098.pdf#page=34 (industrial barium carbonate and barite reduction)",
+        "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057554/c3607795/part/3607796.pdf#page=24 (barium carbonate energy and electricity benchmark)",
+        "https://sthjt.hunan.gov.cn/xxgk/zcfg/jsxm/hpgs/jsslgk/200810/t20081021_4696367.html (industrial barite reduction and sodium sulfide coproduct)"
+      ],
+      "foregrounds": [
+        {"code": "clic-ae9ca1428d8440eab3cc5b27155f7d51","identity": ["barium titanate production, for capacitors","barium titanate, for capacitors","GLO","kilogram"]
+        }
+      ],
+      "reason": "The capacitor ceramic uses barium carbonate as the dry barium reagent. Represent black ash reduction of barite followed by soda ash precipitation. The material and process CO2 balance assumes complete conversion of pure reagents, oxidation of the reducing coke, and 90 percent fixed carbon in that coke. Use the official Chinese power and aggregate energy benchmarks. Estimate external kiln and drying fuel as the balance after subtracting benchmark power and the nominal energy content of the metallurgical coke already counted. UVEK gas firing represents provision of this fuel energy; regional kiln fuels, reagent losses and actual plant energy vary. Hold the sodium sulfide coproduct without credit, with sulfide residues, impurity removal, transport and mine grade unresolved.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for barium carbonate","barium carbonate","GLO","kilogram"],"inventory_sha256": "8d9e338a593ef00b42695160196b5f25bcfda185b79403b6a3d12321019cbf7d","metadata_sha256": "99ef41f4edd2f3d953617b3f77cf0a5ed743c66c1904c351dfa8f0050078a527","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Lithium carbonate, at plant","Lithium carbonate, at plant","GLO","kilogram"],"inventory_sha256": "f6fa5c2051c57b7e042a932373943372a444a70cd8c4775ae36f77a6de35d906","metadata_sha256": "2c1ce824b8280032c7c31b964f7cc9a46acc17fc364a8f47b57296e99fa7f2f9","reference_outputs": [[1.0,true]]
         }
       }
     },

@@ -128335,6 +128335,72 @@
       "reference product": "useful heat from blast furnace gas",
       "unit": "megajoule"
     },
+    "clic-capacitor-barium-carbonate": {
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)",
+        "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)",
+        "https://www.usitc.gov/publications/701_731/pub5098.pdf#page=34 (industrial barium carbonate and barite reduction)",
+        "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057554/c3607795/part/3607796.pdf#page=24 (barium carbonate energy and electricity benchmark)",
+        "https://sthjt.hunan.gov.cn/xxgk/zcfg/jsxm/hpgs/jsslgk/200810/t20081021_4696367.html (industrial barite reduction and sodium sulfide coproduct)"
+      ],
+      "inputs": [
+        {
+          "amount": 1.1826796392013783,
+          "location": "RER",
+          "name": "Barite, at plant",
+          "reference product": "Barite, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.1352431787214396,
+          "location": "RER",
+          "name": "Petroleum coke, at refinery",
+          "reference product": "Petroleum coke, at refinery",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.5370933414411675,
+          "location": "GLO",
+          "name": "Sodium carbonate from ammonium chloride production, at plant",
+          "reference product": "Sodium carbonate from ammonium chloride production, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 12.807264638356813,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.4460322286409243,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.2,
+          "location": "CN",
+          "name": "Electricity, medium voltage, production CN, at grid",
+          "reference product": "Electricity, medium voltage, production CN, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        }
+      ],
+      "location": "GLO",
+      "name": "Barium carbonate from barite, capacitor grade",
+      "rationale": "The capacitor ceramic uses barium carbonate as the dry barium reagent. Represent black ash reduction of barite followed by soda ash precipitation. The material and process CO2 balance assumes complete conversion of pure reagents, oxidation of the reducing coke, and 90 percent fixed carbon in that coke. Use the official Chinese power and aggregate energy benchmarks. Estimate external kiln and drying fuel as the balance after subtracting benchmark power and the nominal energy content of the metallurgical coke already counted. UVEK gas firing represents provision of this fuel energy; regional kiln fuels, reagent losses and actual plant energy vary. Hold the sodium sulfide coproduct without credit, with sulfide residues, impurity removal, transport and mine grade unresolved.",
+      "reference product": "barium carbonate",
+      "unit": "kilogram"
+    },
     "clic-cell-free-module-hardware-treatment": {
       "evidence": [
         "https://zenodo.org/records/24278693 (module hardware and retirement mass in record 3798)",
@@ -140641,6 +140707,58 @@
       "reference product": "polycarbonate waste incineration",
       "unit": "kilogram"
     },
+    "clic-polyvinylidene-fluoride-binder": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1293, purchased cathode binder polymer)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (sections 4.32.6 and Tables 4.32.8-2 and 4.32.8-8, PVDF operations, inputs and utilities)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "inputs": [
+        {
+          "amount": 1.03,
+          "recipe": "clic-vinylidene-fluoride-monomer"
+        },
+        {
+          "amount": 44,
+          "location": "CN",
+          "name": "Tap water, water balance according to MoeK 2013, at user",
+          "reference product": "Tap water, water balance according to MoeK 2013, at user",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.895,
+          "location": "CN",
+          "name": "Electricity, medium voltage, production CN, at grid",
+          "reference product": "Electricity, medium voltage, production CN, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 9.6,
+          "location": "RER",
+          "name": "Steam, for chemical processes, at plant",
+          "reference product": "Steam, for chemical processes, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.00492,
+          "location": "CH",
+          "name": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "reference product": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "type": "technosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "CN",
+      "name": "Polyvinylidene fluoride resin, suspension polymerization",
+      "rationale": "The NMC955 cathode uses purchased PVDF polymer as a binder. Represent its resin using the industrial suspension polymerization design for battery PVDF. Use the public plant's VDF, site water, grid power, steam and process wastewater quantities. Reuse the scoped VDF manufacturing recipe once, inside the polymer supply. The native tap water and wastewater treatment services represent site water and hydraulic burdens. Deionization, initiator and auxiliaries, fluoride treatment, direct emissions and delivery remain unquantified. Keep the separate NMC cathode inputs and its binder kilograms.",
+      "reference product": "polyvinylidene fluoride",
+      "unit": "kilogram"
+    },
     "clic-powdered-activated-lignite-for-waste-flue-gas": {
       "evidence": [
         "https://zenodo.org/records/24278693 (published waste-incineration and capture inventories)",
@@ -142982,6 +143100,61 @@
       "name": "Lithium titanate spinel, UVEK 2025 supply",
       "rationale": "The CLIC LTO electrode material is a one-to-one purchase of finished lithium titanate spinel. Its foreground identity is also the native UVEK activity identity. Referencing that identity directly would create a self-link. This distinct supplier reproduces the exact UVEK 2025 production inventory, including its freight, fossil carbon dioxide and exchange uncertainty. It uses the native carbonate route and its global supply assumptions for the recorded mass.",
       "reference product": "lithium titanate spinel",
+      "unit": "kilogram"
+    },
+    "clic-vinylidene-fluoride-monomer": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1388, FKM gasket monomer purchase)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "inputs": [
+        {
+          "amount": 1.0976564832321625,
+          "location": "US",
+          "name": "1,1-difluoroethane, HFC-152a, at plant",
+          "reference product": "1,1-difluoroethane, HFC-152a, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.1782565429395961,
+          "location": "RER",
+          "name": "Chlorine, liquid, production mix, at plant",
+          "reference product": "Chlorine, liquid, production mix, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.329485520947358,
+          "location": "RER",
+          "name": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "reference product": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 8.206128000000001,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.00023,
+          "location": "CH",
+          "name": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "reference product": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "type": "technosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "CN",
+      "name": "Vinylidene fluoride monomer, HFC-152a route",
+      "rationale": "The FKM gasket recipe uses the vinylidene fluoride monomer to make the copolymer. Represent the industrial HFC-152a chlorination and intermediate dehydrochlorination sequence. The Chinese VDF unit consumes 1.67 kg of R142b precursor per kilogram VDF. Apply that requirement to the stoichiometric HFC-152a and chlorine needed for the intermediate. Include active caustic sufficient to neutralize both acid streams instead of taking a credit for recovered acid. Use the Ningxia design's VDF-unit energy ceiling as a fuel proxy and the Gansu VDF wastewater volume as a hydraulic treatment proxy. The precursor stage's separate utilities, process emissions, fluoride removal, brine disposal, and delivery are unquantified. Native HFC-152a supply is represented by the UVEK US plant. Preserve the archived kilograms.",
+      "reference product": "vinylidene fluoride",
       "unit": "kilogram"
     },
     "clic-weber-copper-scrap-electrorefining": {
@@ -948452,7 +948625,7 @@
     {"confidence": 0.291667, "id": "bp-5b23410890d3b642", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "cobalt production", "reference product": "sulfur", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
     {"confidence": 0.268398, "id": "bp-a6c687a778b5e5be", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "cobalt production", "reference product": "sulfuric acid", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Sulphuric acid from viscose production, at plant", "reference product": "Sulphuric acid from viscose production, at plant", "unit": "kilogram"}},
     {"confidence": 0.279615, "id": "bp-f58e71e77bef7676", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "cobalt production", "reference product": "zinc sulfide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
-    {"confidence": 0.790714, "id": "bp-4535df8ba0d2a220", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "cobalt sulfate production", "reference product": "cobalt sulfate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
+    {"confidence": 0.790714, "id": "bp-4535df8ba0d2a220", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 1295, NMC955 dry sulfate precipitation input)", "https://doi.org/10.1021/acs.est.8b05317 (UVEK cobalt sulfate inventory reference for battery materials)", "Exact UVEK 2025 GLO cobalt sulfate inventory, native one-kilogram reference"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 1295, NMC955 dry sulfate precipitation input)", "https://doi.org/10.1021/acs.est.8b05317 (UVEK cobalt sulfate inventory reference for battery materials)", "Exact UVEK 2025 GLO cobalt sulfate inventory, native one-kilogram reference"], "reason": "This NMC955 precursor requires cobalt sulfate for coprecipitation. Its cobalt-sulfate dose is consistent with anhydrous cobalt sulfate, as the native battery-material reference. Keep the published kilograms and the separate hydroxide manufacturing inputs. The native battery inventory uses elemental cobalt rather than cobalt hydroxide. Its geography, allocation of cobalt metal and sulphuric acid processing, coproduct credits and waste treatment differ from the China refinery. Use the complete native battery-material supplier as a scoped production proxy.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "source": {"location": "CN", "name": "cobalt sulfate production", "reference product": "cobalt sulfate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
     {"confidence": 0.790714, "id": "bp-22ba92acae445e3c", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "cobalt sulfate production", "reference product": "cobalt sulfate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
     {"confidence": 0.179783, "id": "bp-5f9df59115c17356", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "cobalt(II) chloride production, cobalt oxide hydrochlorination", "reference product": "cobalt(II) chloride, anhydrous", "unit": "kilogram"}, "target": {"location": "RER", "name": "Phosphorous chloride, at plant", "reference product": "Phosphorous chloride, at plant", "unit": "kilogram"}},
     {"confidence": 0.20388, "id": "bp-fe047843290206f7", "mapping_method": "heuristic_similarity", "source": {"location": "US", "name": "cobalt(II) chloride production, cobalt oxide hydrochlorination", "reference product": "cobalt(II) chloride, anhydrous", "unit": "kilogram"}, "target": {"location": "US", "name": "Cadmium chloride, semiconductor-grade, at plant", "reference product": "Cadmium chloride, semiconductor-grade, at plant", "unit": "kilogram"}},
@@ -956799,7 +956972,7 @@
     {"confidence": 0.729737, "id": "bp-eda8bb5a956cc7cf", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barge", "reference product": "barge", "unit": "unit"}, "target": {"location": "RER", "name": "Barge", "reference product": "Barge", "unit": "unit"}},
     {"confidence": 0.785, "id": "bp-a0b1f04e0e05c5a7", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barge tanker", "reference product": "barge tanker", "unit": "unit"}, "target": {"location": "RER", "name": "Barge tanker", "reference product": "Barge tanker", "unit": "unit"}},
     {"confidence": 0.338333, "id": "bp-bf25b1ee28b51441", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf", "Meili et al. (2021), onshore and offshore drilling inventories, tables 6.2 and 6.3", "Exact UVEK 2025 suppliers named in the two published drilling inventories"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf", "Meili et al. (2021), onshore and offshore drilling inventories, tables 6.2 and 6.3", "Exact UVEK 2025 suppliers named in the two published drilling inventories"], "reason": "The native European plant supplies processed barium sulfate for the drilling-mud weighting input. Tables 6.2 and 6.3 name the native supplier and record bulk drilling freight separately. Restore the study's original material supply and retain its quantities and freight. The native inventories use their own production mixes, utilities and modelling assumptions.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"location": "RER", "name": "Barite, at plant", "reference product": "Barite, at plant", "unit": "kilogram"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "source": {"location": "GLO", "name": "market for barite", "reference product": "barite", "unit": "kilogram"}, "target": {"location": "RER", "name": "Barite, at plant", "reference product": "Barite, at plant", "unit": "kilogram"}},
-    {"confidence": 0.368235, "id": "bp-effadcf67d6cad91", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barium carbonate", "reference product": "barium carbonate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Lithium carbonate, at plant", "reference product": "Lithium carbonate, at plant", "unit": "kilogram"}},
+    {"confidence": 0.368235, "id": "bp-effadcf67d6cad91", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693", "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)", "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)", "https://www.usitc.gov/publications/701_731/pub5098.pdf#page=34 (industrial barium carbonate and barite reduction)", "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057554/c3607795/part/3607796.pdf#page=24 (barium carbonate energy and electricity benchmark)", "https://sthjt.hunan.gov.cn/xxgk/zcfg/jsxm/hpgs/jsslgk/200810/t20081021_4696367.html (industrial barite reduction and sodium sulfide coproduct)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693", "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)", "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)", "https://www.usitc.gov/publications/701_731/pub5098.pdf#page=34 (industrial barium carbonate and barite reduction)", "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057554/c3607795/part/3607796.pdf#page=24 (barium carbonate energy and electricity benchmark)", "https://sthjt.hunan.gov.cn/xxgk/zcfg/jsxm/hpgs/jsslgk/200810/t20081021_4696367.html (industrial barite reduction and sodium sulfide coproduct)"], "reason": "The capacitor ceramic uses barium carbonate as the dry barium reagent. Represent black ash reduction of barite followed by soda ash precipitation. The material and process CO2 balance assumes complete conversion of pure reagents, oxidation of the reducing coke, and 90 percent fixed carbon in that coke. Use the official Chinese power and aggregate energy benchmarks. Estimate external kiln and drying fuel as the balance after subtracting benchmark power and the nominal energy content of the metallurgical coke already counted. UVEK gas firing represents provision of this fuel energy; regional kiln fuels, reagent losses and actual plant energy vary. Hold the sodium sulfide coproduct without credit, with sulfide residues, impurity removal, transport and mine grade unresolved.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-capacitor-barium-carbonate"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-e116f8b9328ccbc9", "source": {"location": "GLO", "name": "market for barium carbonate", "reference product": "barium carbonate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Lithium carbonate, at plant", "reference product": "Lithium carbonate, at plant", "unit": "kilogram"}},
     {"confidence": 0.368235, "id": "bp-701a060fe7cc12dd", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barium hydroxide", "reference product": "barium hydroxide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Lithium hydroxide, at plant", "reference product": "Lithium hydroxide, at plant", "unit": "kilogram"}},
     {"confidence": 0.259714, "id": "bp-dd444350291f9f44", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barium oxide", "reference product": "barium oxide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Boric oxide, at plant", "reference product": "Boric oxide, at plant", "unit": "kilogram"}},
     {"confidence": 0.252092, "id": "bp-fe875fa143011dc8", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for barium sulfide", "reference product": "barium sulfide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Polyphenylene sulfide, at plant", "reference product": "Polyphenylene sulfide, at plant", "unit": "kilogram"}},
@@ -961667,7 +961840,7 @@
     {"confidence": 0.560929, "id": "bp-c0698abbe76a5b58", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for polyvinylfluoride, film", "reference product": "polyvinylfluoride, film", "unit": "kilogram"}, "target": {"location": "US", "name": "Polyvinylfluoride film, at plant", "reference product": "Polyvinylfluoride film, at plant", "unit": "kilogram"}},
     {"confidence": 0.705, "id": "bp-8e9f403e98e6923c", "mapping_method": "heuristic_similarity", "source": {"location": "RER", "name": "market for polyvinylidenchloride, granulate", "reference product": "polyvinylidenchloride, granulate", "unit": "kilogram"}, "target": {"location": "RER", "name": "Polyvinylidenchloride, granulate, at plant", "reference product": "Polyvinylidenchloride, granulate, at plant", "unit": "kilogram"}},
     {"confidence": 0.625, "id": "bp-e4bc68ac17f9f2e0", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for polyvinylidenchloride, granulate", "reference product": "polyvinylidenchloride, granulate", "unit": "kilogram"}, "target": {"location": "RER", "name": "Polyvinylidenchloride, granulate, at plant", "reference product": "Polyvinylidenchloride, granulate, at plant", "unit": "kilogram"}},
-    {"confidence": 0.26, "id": "bp-3e11dbba3332ecb2", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for polyvinylidene fluoride", "reference product": "polyvinylidene fluoride", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Hydrogen fluoride, at plant", "reference product": "Hydrogen fluoride, at plant", "unit": "kilogram"}},
+    {"confidence": 0.26, "id": "bp-3e11dbba3332ecb2", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 1293, purchased cathode binder polymer)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (sections 4.32.6 and Tables 4.32.8-2 and 4.32.8-8, PVDF operations, inputs and utilities)", "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)", "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 1293, purchased cathode binder polymer)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (sections 4.32.6 and Tables 4.32.8-2 and 4.32.8-8, PVDF operations, inputs and utilities)", "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)", "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"], "reason": "The NMC955 cathode uses purchased PVDF polymer as a binder. Represent its resin using the industrial suspension polymerization design for battery PVDF. Use the public plant's VDF, site water, grid power, steam and process wastewater quantities. Reuse the scoped VDF manufacturing recipe once, inside the polymer supply. The native tap water and wastewater treatment services represent site water and hydraulic burdens. Deionization, initiator and auxiliaries, fluoride treatment, direct emissions and delivery remain unquantified. Keep the separate NMC cathode inputs and its binder kilograms.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-polyvinylidene-fluoride-binder"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-8aaf07089fbf7316", "source": {"location": "GLO", "name": "market for polyvinylidene fluoride", "reference product": "polyvinylidene fluoride", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Hydrogen fluoride, at plant", "reference product": "Hydrogen fluoride, at plant", "unit": "kilogram"}},
     {"confidence": 0.162786, "id": "bp-ea1b957f9b44c49b", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for pomegranate", "reference product": "pomegranate", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Cobalt sulfate", "reference product": "Cobalt sulfate", "unit": "kilogram"}},
     {"classification": "proxy", "confidence": 1.0, "conversion_factor": 1, "id": "bp-ea131e9abe8941ab", "mapping_method": "reviewed_ships_312_native_boundaries", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_ships_312_remaining_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_ships_312_remaining_review.json"], "reason": "Use the complete native RER Port facilities inventory for both original port-construction producer shares, retaining each source quantity and supported statistics separately. Both source and native describe the construction/use/disposal boundary of one port with Rotterdam-based modelling; native documentation uses100years. Do not confuse the copied word airport in native free text with the actual port inventory and supplier topology. Native whole-port model replaces the source regional producer inventories. Civil materials, maintenance, excavation/disposal, land occupation, infrastructure scale, regional supplies, vintage, allocation and internal uncertainty differ. Preserve the caller per-port-unit demand without invented capacity, utilisation or lifetime scaling. Do not add a second port construction, disposal or land inventory; score effects remain unquantified. Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed. Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}}], "reason": "Only the independently inspected source3.12cutoff profile is qualified.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-ea24d49daec8acbd", "source": {"location": "GLO", "name": "market for port facilities", "reference product": "port facilities", "unit": "unit"}, "target": {"recipe_ref": "ships-312-ea131e9abe8941ab-native-market"}, "technosphere_information_loss": "Use the complete native RER Port facilities inventory for both original port-construction producer shares, retaining each source quantity and supported statistics separately. Both source and native describe the construction/use/disposal boundary of one port with Rotterdam-based modelling; native documentation uses100years. Do not confuse the copied word airport in native free text with the actual port inventory and supplier topology. Native whole-port model replaces the source regional producer inventories. Civil materials, maintenance, excavation/disposal, land occupation, infrastructure scale, regional supplies, vintage, allocation and internal uncertainty differ. Preserve the caller per-port-unit demand without invented capacity, utilisation or lifetime scaling. Do not add a second port construction, disposal or land inventory; score effects remain unquantified. Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed. Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects."},
     {"confidence": 0.413235, "id": "bp-81970d02813591de", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for portachrom", "reference product": "portachrom", "unit": "kilogram"}, "target": {"location": "RER", "name": "Portachrom, at plant", "reference product": "Portachrom, at plant", "unit": "kilogram"}},
@@ -964200,7 +964373,7 @@
     {"confidence": 0.501167, "id": "bp-00cd528cea13eebe", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for vinyl chloride", "reference product": "vinyl chloride", "unit": "kilogram"}, "target": {"location": "RER", "name": "Vinyl chloride, at plant", "reference product": "Vinyl chloride, at plant", "unit": "kilogram"}},
     {"confidence": 0.486167, "id": "bp-d4179f26521aabd1", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for vinyl fluoride", "reference product": "vinyl fluoride", "unit": "kilogram"}, "target": {"location": "US", "name": "Vinyl fluoride, at plant", "reference product": "Vinyl fluoride, at plant", "unit": "kilogram"}},
     {"confidence": 0.317443, "id": "bp-8e9541ecfb3ec2a5", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for vinylidene chloride", "reference product": "vinylidene chloride", "unit": "kilogram"}, "target": {"location": "RER", "name": "Vinyl chloride, at plant", "reference product": "Vinyl chloride, at plant", "unit": "kilogram"}},
-    {"confidence": 0.302443, "id": "bp-73b5b823540eb127", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for vinylidene fluoride", "reference product": "vinylidene fluoride", "unit": "kilogram"}, "target": {"location": "US", "name": "Vinyl fluoride, at plant", "reference product": "Vinyl fluoride, at plant", "unit": "kilogram"}},
+    {"confidence": 0.302443, "id": "bp-73b5b823540eb127", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 1388, FKM gasket monomer purchase)", "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)", "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 1388, FKM gasket monomer purchase)", "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)", "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)", "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"], "reason": "The FKM gasket recipe uses the vinylidene fluoride monomer to make the copolymer. Represent the industrial HFC-152a chlorination and intermediate dehydrochlorination sequence. The Chinese VDF unit consumes 1.67 kg of R142b precursor per kilogram VDF. Apply that requirement to the stoichiometric HFC-152a and chlorine needed for the intermediate. Include active caustic sufficient to neutralize both acid streams instead of taking a credit for recovered acid. Use the Ningxia design's VDF-unit energy ceiling as a fuel proxy and the Gansu VDF wastewater volume as a hydraulic treatment proxy. The precursor stage's separate utilities, process emissions, fluoride removal, brine disposal, and delivery are unquantified. Native HFC-152a supply is represented by the UVEK US plant. Preserve the archived kilograms.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-vinylidene-fluoride-monomer"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-b97e89961c969dd1", "source": {"location": "GLO", "name": "market for vinylidene fluoride", "reference product": "vinylidene fluoride", "unit": "kilogram"}, "target": {"location": "US", "name": "Vinyl fluoride, at plant", "reference product": "Vinyl fluoride, at plant", "unit": "kilogram"}},
     {"confidence": 0.775556, "id": "bp-fc6f8f410ea133f8", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for wafer factory", "reference product": "wafer factory", "unit": "unit"}, "target": {"location": "DE", "name": "Wafer factory", "reference product": "Wafer factory", "unit": "unit"}},
     {"classification": "proxy", "confidence": 1, "conversion_factor": 1, "id": "bp-fb36b57c4751ac7d", "mapping_method": "reviewed_deferred_wafer", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_deferred_wafer_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_trucks_five_markets_38_review.json"], "reason": "Generic fabricated IC wafer and complete native logic-type fabricated wafer both reference1m2 of processed wafer. Use the previously reviewed logic subtype as a screening proxy, not a raw wafer or a measured logic/memory mix. Native fabrication includes its own substrate, chemicals/gases, energy, releases, water/waste treatment and infrastructure. Preserve both source rail/road legs, caller area and uncertainty. Source technology/circuit type, native Ireland2017/Asian-energy representation, process generation/yield/thickness and internal uncertainty differ. No area-to-mass/count, fabricated-yield, energy or process-node multiplier. The existing complete recipe is reused: nominal values and metadata match, with only adjacent-float rounding of two uncertainty-scale fields. Only the independently inspected exact source ecoinvent3.8cut-off context gains permission to the UVEK2025/native2026 route with canonical ecoinvent3.10biosphere. Other releases/patches, inverse and consequential routes gain no new approval. All previously approved selected rules and their recipes remain unchanged. Preserve signed caller quantities, formulas, ownership, supported marginal uncertainty and separate caller inputs/emissions. Negative-reference source waste uses factor-1 exactly once to a positive treatment-service helper; positive product references retain factor+1. Formula and uncertainty coordinates follow the same factor, without taking absolute values. Complete native processing/material/fuel inventories replace source producer internals with their own technology, allocation, upstream delivery, emissions and uncertainty. Retained explicit source-market freight is additional; source and native boundaries are not claimed identical. Grade/design, geography, vintage, internal uncertainty, native biosphere exclusions and scores differ; source/native LCIA and stochastic equivalence are unverified. No source foreground omission, zeroing of a nonempty processor, invented recovery credit or concentration/yield/density/energy calibration.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.8"}, "target": {"recipe_ref": "deferred-wafer-25644cb27de4f11c68be"}}, {"conversion_factor": 1, "review": {"evidence": ["https://doi.org/10.54175/hsustain4010003", "https://doi.org/10.17632/w3gyzc4x5s.1", "Exact UVEK 2025 logic and memory fabricated wafer inventories and read-only source delivery sensitivity"], "reason": "The original SHIFT6m foregrounds use positive square metres of fabricated wafer in specifically named logic or memory integrated circuits. UVEK supplies the fabricated wafer at the plant gate and covers its substrate, wafer processing, utilities and residues. Apply the reviewed logic and memory endpoints to the corresponding foregrounds and keep the recorded area and separate package assembly. Use the native inventory's fabrication and waste treatment. Finished wafer delivery falls outside the native plant.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"location": "GLO", "name": "Wafer, fabricated, for integrated circuit, logic type, at plant", "reference product": "Wafer, fabricated, for integrated circuit, logic type, at plant", "unit": "square meter"}, "technosphere_information_loss": null}], "reason": "Select an exact inspected market profile; no unreviewed component or profile fallback is approved.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-51125f2262c90405", "source": {"location": "GLO", "name": "market for wafer, fabricated, for integrated circuit", "reference product": "wafer, fabricated, for integrated circuit", "unit": "square meter"}, "target": {"recipe_ref": "deferred-wafer-25644cb27de4f11c68be"}, "technosphere_information_loss": "Autonomously approved exact3.12cut-off complete-functional fabricated-wafer screening proxy. Source generic fabricated integrated-circuit wafer and native logic-type fabricated wafer both explicitly reference positive1m2 of processed wafer, including layering/patterning/doping/heat treatment, substrate, chemicals/gases, energy, emissions, waste/water treatment, infrastructure and internal chemical transport. Keep the complete native logic-fabrication inventory as a representative non-memory manufacturing route, including its own substrate and yield. Source circuit type is unspecified; do not claim the logic subtype or its process generation is verified. Native memory fabrication is another available subtype, not a measured source mix; no invented logic/memory split or average is introduced. No raw-silicon, unfabricated-wafer, mass-based or wafer-count substitution. Caller area, signs, formulas and supported uncertainty use factor+1. Retain every original market-delivery road/rail leg separately, in addition to the native factorys internal chemical freight. Source European circa2000 versus native Ireland2017/Asian-energy global representation, generic versus logic circuit, wafer thickness/mass, fabrication yield, substrate inputs, chemicals/gases, factory throughput/capacity/lifetime, electricity/heat, emissions, effluent/waste management, allocation, native internal uncertainty and vintage differ substantially. Source nominal wafer mass .7kg/m2 versus native documented1.68kg/m2 is not an area conversion factor; keep1m2 per source1m2 and make no thickness/mass/yield compensation or extra substrate addition. Native logic uses17500kWh and14760MJheat per m2 versus source27600kWh and58959MJ; preserve complete native process quantities without tuning an energy match. The source generic silicon-wafer model itself is a proxy in the host silicon-carbide module; this mapping does not establish a SiC-specific manufacturing inventory or remove that limitation. Market delivery uses complete native RER road/rail with geographic/fleet/vintage warnings and no extra multiplier. No source chemical/emission vector is copied, no isolated avoided-emission/yield credit, source-market freight omission or added die cutting/packaging is introduced. Upstream2991biosphere exclusions and unquantified score effects remain explicit. This is a complete functional screening proxy, not scientific/LCIA equivalence. Other releases, inverse and cross-system-model conversions are not qualified."},
     {"confidence": 0.806667, "id": "bp-a3fc8a7839162435", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for washing machine", "reference product": "washing machine", "unit": "unit"}, "target": {"location": "CH", "name": "Washing machine", "reference product": "Washing machine", "unit": "unit"}},
@@ -983063,6 +983236,16 @@
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact market for sewage sludge, 70% water, WWT, WW from black chrome coating / CH / kg external exchange with a warning. All inspected direct service comments for black chrome coating document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. The market supplies 100% treatment of its own industrial residue plus freight; omit that market freight too. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
     },
+    "r-8aaf07089fbf7316": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1293, purchased cathode binder polymer)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (sections 4.32.6 and Tables 4.32.8-2 and 4.32.8-8, PVDF operations, inputs and utilities)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "rationale": "The NMC955 cathode uses purchased PVDF polymer as a binder. Represent its resin using the industrial suspension polymerization design for battery PVDF. Use the public plant's VDF, site water, grid power, steam and process wastewater quantities. Reuse the scoped VDF manufacturing recipe once, inside the polymer supply. The native tap water and wastewater treatment services represent site water and hydraulic burdens. Deionization, initiator and auxiliaries, fluoride treatment, direct emissions and delivery remain unquantified. Keep the separate NMC cathode inputs and its binder kilograms."
+    },
     "r-8aba1d8773977874": {
       "evidence": [
         "Exact ecoinvent 3.12 and UVEK 2025 inventory comparison",
@@ -985111,6 +985294,15 @@
       ],
       "rationale": "Approved on 2026-11-05: replace the GLO/kg screen-manufacturing target for mechanical treatment of used CRT displays with the dedicated GLO/kg mechanical dismantling service and factor -1. Preserve original waste mass. The source describes shredding/separation; UVEK explicitly describes manual dismantling before shredding/separation. This broader boundary is an approved screening approximation."
     },
+    "r-b97e89961c969dd1": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1388, FKM gasket monomer purchase)",
+        "https://patents.google.com/patent/US2722558A/en (chlorination of HFC-152a and preparation of vinylidene fluoride)",
+        "https://gxt.nx.gov.cn/zwgk/fdzdgknr/glfw/xzxk/202110/t20211019_3617846.html (official energy review for integrated R152a, R142b, VDF and PVDF design)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf#page=278 (Table 4.32.8-8, precursor feed and VDF process wastewater)"
+      ],
+      "rationale": "The FKM gasket recipe uses the vinylidene fluoride monomer to make the copolymer. Represent the industrial HFC-152a chlorination and intermediate dehydrochlorination sequence. The Chinese VDF unit consumes 1.67 kg of R142b precursor per kilogram VDF. Apply that requirement to the stoichiometric HFC-152a and chlorine needed for the intermediate. Include active caustic sufficient to neutralize both acid streams instead of taking a credit for recovered acid. Use the Ningxia design's VDF-unit energy ceiling as a fuel proxy and the Gansu VDF wastewater volume as a hydraulic treatment proxy. The precursor stage's separate utilities, process emissions, fluoride removal, brine disposal, and delivery are unquantified. Native HFC-152a supply is represented by the UVEK US plant. Preserve the archived kilograms."
+    },
     "r-b9ae9a19f5daf8d1": {
       "evidence": [
         "https://zenodo.org/records/24278693 (record 2732, polyacrylamide purchase for tailings flotation)",
@@ -987040,6 +987232,17 @@
         "Automatic approval: user instruction auto-approve coming decisions within the UVEK2026cutoff/ecoinvent3.10biosphere electricity pilot. Only the exact ecoinvent3.9cutoff European waste-glass group qualifies. Preserve its two original CH/non-CH group shares, all36country routes and every market-level treatment and collection coefficient with original signed marginal uncertainty, without aggregation or renormalization. Keep market stages distinct and reuse existing qualified uncontrolled-treatment and SwissFAE helpers, including their exact publisher identities and existing limitations. Negative source waste reference-1 maps to positive1kg service through factor-1; transform every negative waste-supplier coefficient once. Ordinary municipal incineration uses complete native glass-specific incineration with previously inspected44documented wet-composition coordinates. New screening choice: replace the sanitary-glass-landfill treatment portion (29.31391935221355% of European source routing) with complete native glass-specific construction-waste landfill per signedkg, not with empty recycling or cement-composition inert waste. The44documented waste-composition/heating-value coordinates agree, including2%wet-model water despite reserved0%labels; composition agreement does not establish landfill or LCIA equivalence. Source sanitary landfill is20m high,30year operation, with collected/treated leachate for100years and carbonate-phase estimate5693years; native mineral-construction landfill is11m high,15year operation,60,000year extrapolation and carbonate phase beyond60,000years. Landfill design, leachate collection/treatment, climate/hydrology, release timing, short/long-term speciation, land use, infrastructure, auxiliary materials/energy, allocation, internal uncertainty, geography and vintage differ; the full native service replaces the source internal inventory, including21direct elementary and49technosphere terms. Do not add source leachate, land use, infrastructure or operations on top of complete native service. Retain SwissFAE proxy warnings; no new recovery/energy credit or omission of a market branch. Source original uncontrolled fates remain uncontrolled at their exact infiltration classes. Use complete native genericRERheavy-road freight per originaltkm and marginal uncertainty; its fleet/geography/internal uncertainty/vintage are proxies, without new distance/load multiplier or duplicate collection. Native upstream biosphere exclusions and every score effect remain explicitly unquantified. Preserve caller ownership, formulas, signed uncertainty, foreground suppliers and separate emissions/purchases. No reverse, cross-system-model, other release, standalone country/treatment or full electricity-scenario/certification/export approval is established."
       ],
       "rationale": "Automatic approval: user instruction auto-approve coming decisions within the UVEK2026cutoff/ecoinvent3.10biosphere electricity pilot. Only the exact ecoinvent3.9cutoff European waste-glass group qualifies. Preserve its two original CH/non-CH group shares, all36country routes and every market-level treatment and collection coefficient with original signed marginal uncertainty, without aggregation or renormalization. Keep market stages distinct and reuse existing qualified uncontrolled-treatment and SwissFAE helpers, including their exact publisher identities and existing limitations. Negative source waste reference-1 maps to positive1kg service through factor-1; transform every negative waste-supplier coefficient once. Ordinary municipal incineration uses complete native glass-specific incineration with previously inspected44documented wet-composition coordinates. New screening choice: replace the sanitary-glass-landfill treatment portion (29.31391935221355% of European source routing) with complete native glass-specific construction-waste landfill per signedkg, not with empty recycling or cement-composition inert waste. The44documented waste-composition/heating-value coordinates agree, including2%wet-model water despite reserved0%labels; composition agreement does not establish landfill or LCIA equivalence. Source sanitary landfill is20m high,30year operation, with collected/treated leachate for100years and carbonate-phase estimate5693years; native mineral-construction landfill is11m high,15year operation,60,000year extrapolation and carbonate phase beyond60,000years. Landfill design, leachate collection/treatment, climate/hydrology, release timing, short/long-term speciation, land use, infrastructure, auxiliary materials/energy, allocation, internal uncertainty, geography and vintage differ; the full native service replaces the source internal inventory, including21direct elementary and49technosphere terms. Do not add source leachate, land use, infrastructure or operations on top of complete native service. Retain SwissFAE proxy warnings; no new recovery/energy credit or omission of a market branch. Source original uncontrolled fates remain uncontrolled at their exact infiltration classes. Use complete native genericRERheavy-road freight per originaltkm and marginal uncertainty; its fleet/geography/internal uncertainty/vintage are proxies, without new distance/load multiplier or duplicate collection. Native upstream biosphere exclusions and every score effect remain explicitly unquantified. Preserve caller ownership, formulas, signed uncertainty, foreground suppliers and separate emissions/purchases. No reverse, cross-system-model, other release, standalone country/treatment or full electricity-scenario/certification/export approval is established."
+    },
+    "r-e116f8b9328ccbc9": {
+      "evidence": [
+        "https://zenodo.org/records/24278693",
+        "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)",
+        "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)",
+        "https://www.usitc.gov/publications/701_731/pub5098.pdf#page=34 (industrial barium carbonate and barite reduction)",
+        "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057554/c3607795/part/3607796.pdf#page=24 (barium carbonate energy and electricity benchmark)",
+        "https://sthjt.hunan.gov.cn/xxgk/zcfg/jsxm/hpgs/jsslgk/200810/t20081021_4696367.html (industrial barite reduction and sodium sulfide coproduct)"
+      ],
+      "rationale": "The capacitor ceramic uses barium carbonate as the dry barium reagent. Represent black ash reduction of barite followed by soda ash precipitation. The material and process CO2 balance assumes complete conversion of pure reagents, oxidation of the reducing coke, and 90 percent fixed carbon in that coke. Use the official Chinese power and aggregate energy benchmarks. Estimate external kiln and drying fuel as the balance after subtracting benchmark power and the nominal energy content of the metallurgical coke already counted. UVEK gas firing represents provision of this fuel energy; regional kiln fuels, reagent losses and actual plant energy vary. Hold the sodium sulfide coproduct without credit, with sulfide residues, impurity removal, transport and mine grade unresolved."
     },
     "r-e11e8b6ce4f1888e": {
       "evidence": [
