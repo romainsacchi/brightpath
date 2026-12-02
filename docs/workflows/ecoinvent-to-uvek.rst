@@ -7532,6 +7532,24 @@ which final delivery exceeded ten percent of either supplier's score.
 `Ecoinvent 3.9 change report, battery supply rename <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf>`_,
 `Published CLIC archive, records 1839 and 4065 <https://zenodo.org/records/24278693>`_.
 
+The concentrating solar plant construction inventory (1839) uses ceramic
+tile as a placeholder for receiver refractory. Gasa et al. identify it as
+basic refractory, and the archived kilograms agree with their nine-hour
+case. Restore the German packed basic refractory production reference.
+The solar field also retains the study's coated flat glass proxy using
+the European plant-gate supplier. This glass model represents the
+recorded material and gives no assurance of finished heliostat performance.
+
+In the companion decommissioning inventory (1840), waste mineral oil
+matches the installed lubricating oil mass. Reuse the Swiss used mineral
+oil incineration service. Inert waste matches the combined installed
+refractory, stone wool and glass fibre. Use the native landfill for
+mixed mineral construction waste. Both links book positive treatment
+demand on the archived mass. The native services start at waste receipt
+and use their own moisture, emissions and energy recovery assumptions.
+`Gasa et al., Table 2 and the decommissioning boundary <https://doi.org/10.1016/j.est.2022.105219>`_,
+`Published CLIC archive, records 1839 and 1840 <https://zenodo.org/records/24278693>`_.
+
 The SHIFT6m and Fairphone component inventories and three RAWCLIC metal
 inventories reuse the reviewed pig iron at its plant gate. The conversion
 preserves the purchased kilograms, retaining repeated purchases and

@@ -158571,7 +158571,9 @@
         "https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)",
         "https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (French and European EPR original supplier labels)",
         "https://zenodo.org/records/24278693 (records 2156–2158, same study and exchanged materials)",
-        "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)"
+        "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., Table 2, solar field components, coated flat glass in the nine-hour case)",
+        "https://zenodo.org/records/24278693 (matching solar plant construction and decommissioning, records 1839 and 1840)"
       ],
       "foregrounds": [
         {"code": "clic-96a99b15e0a1547796195324ff8d8319","identity": ["cabin, for lorry","cabin, for lorry","RER","kilogram"]
@@ -158581,9 +158583,11 @@
         {"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]
+        },
+        {"code": "f1c64b09979ee4c5496e8db7c76fc75a","identity": ["concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW","CH","unit"]
         }
       ],
-      "reason": "The original UVEK lorry cabin uses coated flat glass from the same Interpane sputtering study as the producer in the ecoinvent European market. Use the native coated-glass kilograms and retain the archived glass mass. Coating metals and factory inputs follow the native model. The plant-gate link omits the finished-glass delivery represented by the market. The French and European EPR inventories record Flat glass, coated, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Flat glass, coated, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty.",
+      "reason": "The original UVEK lorry cabin uses coated flat glass from the same Interpane sputtering study as the producer in the ecoinvent European market. Use the native coated-glass kilograms and retain the archived glass mass. Coating metals and factory inputs follow the native model. The plant-gate link omits the finished-glass delivery represented by the market. The French and European EPR inventories record Flat glass, coated, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Flat glass, coated, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. The solar field inventory uses coated flat glass as its published heliostat material proxy. Gasa et al. Table 2 gives the same positive mass of coated flat glass for the nine-hour plant. The native coated flat glass restores the modelled material by kilogram using the same European production reference. Retain the archived mass. The native plant-gate model does not supply a finished heliostat or establish its optical performance.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for flat glass, coated","flat glass, coated","RER","kilogram"],"inventory_sha256": "705e0b765bd44b46c26dc740b9d466646bc5907fadddce7459b1772237970075","metadata_sha256": "a7fd8b69ccd5438f1459bcdeba841d874763b0dd64872aea2f0ed3fc7027cd73","reference_outputs": [[1.0,true]]
         },
@@ -225703,6 +225707,10 @@
         {"code": "2b95d319f1c85591ba7b8d32023293f0","identity": ["battery pack component production, excluding cells, BYD Tang 2021, LFP chemistry","battery pack components, excluding cells, BYD Tang 2021, LFP chemistry, per kWh specified capacity","GLO","kilowatt hour"]
         },
         {"code": "141843e593045833ab52a07839ab6815","identity": ["battery pack component production, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry","battery pack components, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity","GLO","kilowatt hour"]
+        }
+      ],
+      "native_alternative": [
+        {"evidence": ["https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., Table 2, receiver system, basic refractory in the nine-hour column)","https://zenodo.org/records/24278693 (CLIC record 1839, ceramic tile row marked as standing in for refractory brick)","Exact UVEK 2025 German basic refractory production witness, also verified for bp-24fc644479ca58d3"],"exchange_match": {"amount": 240000,"comment": "Receiver system, instead of \"refractory brick\""},"foregrounds": [{"code": "f1c64b09979ee4c5496e8db7c76fc75a","identity": ["concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW","CH","unit"]}],"reason": "The archived solar receiver uses ceramic tile as a placeholder for refractory brick. Gasa et al. Table 2 explicitly models basic refractory and reports the same mass for the nine-hour storage case. Restore basic packed refractory using the exact German UVEK 2025 plant reference. Preserve positive kilograms per plant and the other receiver materials. The native supply uses its own production and ends at the plant gate.","target_witness": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 15},"identity": ["Refractory, basic, packed, at plant","Refractory, basic, packed, at plant","DE","kilogram"],"inventory_sha256": "28daffeef44b4070d3fce51f45d1a629a5c69644d64ee477c6f969ae8c3b15b3","metadata_sha256": "a4e9fca76252779c2f0d89d045a8cee26030b2194aea67b2e8e51a6d3a47ab19","reference_outputs": [[1.0,true]]}
         }
       ],
       "reason": "The published lorry exhaust uses ceramic tile as its mass proxy for the ceramic input. Its companion UVEK edition specifies the Swiss regional stock of oxidic ceramic tiles. Keep that proxy and the signed kilograms. The native mix, glazing and Swiss transport assumptions differ from the global market. The eight Glans pack inventories model fuse bodies using the published ceramic-tile mass proxy. The UVEK oxidic ceramic tile supplies that same modelled material on the kilogram basis. Its Swiss regional supply has different inputs, plant technology, glazing and freight. Preserve the separately specified low-alloy steel and metalworking. The proxy represents the ceramic stage only.",
@@ -335317,16 +335325,21 @@
       }
     },
     "bp-9b61f70d244c42eb": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 21},"identity": ["treatment of inert waste, sanitary landfill","inert waste","RER","kilogram"],"inventory_sha256": "114475ff448d3e40a366c68758aaebea1558843bdbf400a423f413d620b9b887","metadata_sha256": "6fddb6992a71d56ad7e557f52d343cbc03717ea43f41c4e13ec1bc288b8da0c3","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "empty supplier placeholder",
       "fingerprint": "3f4ba79e7a5ecb581cbda43c7aee2d7dacc66dd3857335e0047b1399fb4d1b4b",
-      "reason": "The ecoinvent activity includes an explicit freight or waste-treatment service with inventory burdens. The UVEK entry is documented as a placeholder with only a reference exchange. Using it would erase those burdens.",
+      "native_alternative": [
+        {"evidence": ["https://zenodo.org/records/24278693 (records 1839 and 1840; the six mineral construction purchases sum to the inert waste mass)","https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., receiver and insulation materials, and plant decommissioning boundary)","Exact UVEK 2025 material-receipt landfill reference for mixed mineral construction waste"],"exchange_match": {"amount": -688484,"comment": null},"foregrounds": [{"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]}],"reason": "The solar decommissioning inventory records the combined mass of its installed refractory, stone wool and glass fibre. UVEK explicitly supplies landfill for mixed mineral construction waste, with a five percent water model. Use it for the documented aggregate mineral stream. The ecoinvent market routes inert waste to sanctioned landfill and includes collection. The UVEK service begins at the receiving facility. Preserve the recorded as-discarded mass and convert the waste reference sign once. The mineral mixture and moisture in the landfill model are representative assumptions.","target_witness": {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The ecoinvent activity includes an explicit freight or waste-treatment service with inventory burdens. The UVEK entry is documented as a placeholder with only a reference exchange. Using it would erase those burdens. Use the separate scoped landfill alternative for the documented mineral construction stream.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for inert waste","inert waste","RER","kilogram"],"inventory_sha256": "549c97194b5989a8aa06d3e2b7d7b96382b542f66047ce8122f2806a641cdd33","metadata_sha256": "bf3266480d53406e06c5e50617055205f1ac3d37962ef2bc62924abba1d1e3d0","reference_outputs": [[-1.0,true]]
         },
@@ -514848,13 +514861,17 @@
       "fingerprint": "b022d19ab25043828235dd7a2eb06ced02ca9cc961842a564da53e33e7f8cf53",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (records 2075–2081)",
-        "https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf (section 4.1 and residential end-use inventory tables)"
+        "https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf (section 4.1 and residential end-use inventory tables)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., Table 2, solar field lubricating oil in the nine-hour case, and section 2.2.5 on decommissioning)",
+        "https://zenodo.org/records/24278693 (matching solar plant construction and decommissioning, records 1839 and 1840)"
       ],
       "foregrounds": [
         {"code": "clic-5b0c5a85dbf452f4802ebcaee68d0f2d","identity": ["electricity, residential, by combustion of hydrogen using CHP, allocated by exergy, distributed by pipeline, produced by electrolysis, PEM using electricity from grid","electricity, from residential heating system","CH","kilowatt hour"]
+        },
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
         }
       ],
-      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix.",
+      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix. The decommissioning record sends the same mass of waste mineral oil as the linked solar field buys as lubricating oil. The exact Swiss ecoinvent market routes waste oil to hazardous-waste incineration, with and without energy recovery. Use the native Swiss spent mineral oil incinerator from waste receipt. Preserve the recorded mass and convert the negative waste reference to positive disposal demand once. UVEK assumes ten percent water and uses its own energy recovery and facility assumptions. The archived model does not specify actual moisture or collection.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste mineral oil","waste mineral oil","CH","kilogram"],"inventory_sha256": "60e199b6f984b82a21680a8b542c82b6c69d569cda3ee001896b37bea0d460e1","metadata_sha256": "01e33d5fb79afa470b056b6a245cdd32fec62cc398b4bcb8a691f62353c2cfd6","reference_outputs": [[-1.0,true]]
         },
