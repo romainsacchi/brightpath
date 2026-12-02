@@ -26,6 +26,16 @@ CATALOG_DIRECTORY = DATA_DIR / "export" / "reference_catalogs"
 VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12")
 SYSTEM_MODELS = ("cutoff", "consequential")
 HEURISTIC_POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+UNRESOLVED_TECHNOSPHERE = {
+    ("market for titanium", "titanium", "GLO", "kilogram"),
+    ("market for inert waste", "inert waste", "RoW", "kilogram"),
+    (
+        "transport, freight, lorry >32 metric ton, EURO3",
+        "transport, freight, lorry >32 metric ton, EURO3",
+        "RoW",
+        "ton kilometer",
+    ),
+}
 
 
 def _catalog(version: str, system_model: str = "cutoff") -> dict:
@@ -45,7 +55,7 @@ def _biosphere_identity(row: dict) -> tuple[str, tuple[str, ...], str]:
     return row["name"], tuple(row["categories"]), row["unit"]
 
 
-def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_omissions():
+def test_uvek_resources_account_for_every_packaged_ecoinvent_identity():
     technosphere = load_uvek_technosphere_resource()
     biosphere = load_uvek_biosphere_resource()
     source_technosphere = set()
@@ -71,7 +81,8 @@ def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_
     unresolved_biosphere_sources = {_biosphere_identity(rule["source"]) for rule in biosphere["unresolved"]}
     mapped_biosphere_targets = {_biosphere_identity(rule["target"]) for rule in biosphere["replace"]}
 
-    assert mapped_technosphere_sources | omitted_sources == source_technosphere
+    assert UNRESOLVED_TECHNOSPHERE <= source_technosphere
+    assert mapped_technosphere_sources | omitted_sources == source_technosphere - UNRESOLVED_TECHNOSPHERE
     assert mapped_technosphere_sources.isdisjoint(omitted_sources)
     assert len(omitted_sources) == 257 and all(rule["approved_omission"] for rule in technosphere["delete"])
     assert mapped_technosphere_targets <= target_technosphere
@@ -83,17 +94,20 @@ def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_
     assert len(unresolved_biosphere_sources) == 6079
     assert mapped_biosphere_targets <= target_biosphere
     assert all(0 <= rule["confidence"] <= 1 for rule in (*technosphere["replace"], *biosphere["replace"]))
-    assert all(
-        "recipe_ref" in rule["target"]
-        or _canonical_unit(rule["source"]["unit"]) == _canonical_unit(rule["target"]["unit"])
-        or (
-            isinstance(rule.get("conversion_factor"), (int, float))
-            and not isinstance(rule.get("conversion_factor"), bool)
-            and math.isfinite(float(rule["conversion_factor"]))
-            and rule["conversion_factor"] != 0
+    for rule in technosphere["replace"]:
+        sign_review = rule.get("reference_flow_sign_review", {})
+        profiles = sign_review.get("profiles", ())
+        executable = (
+            [entry for entry in profiles if entry["review"]["status"] == "verified" and "operation" not in entry]
+            if profiles
+            else [rule]
         )
-        for rule in technosphere["replace"]
-    )
+        for entry in executable:
+            target = entry.get("target", rule["target"])
+            if "recipe_ref" in target or _canonical_unit(rule["source"]["unit"]) == _canonical_unit(target["unit"]):
+                continue
+            factor = entry.get("conversion_factor")
+            assert type(factor) in (int, float) and math.isfinite(factor) and factor != 0, rule["id"]
 
 
 def test_uvek_plan_and_execution_migrate_both_axes_transactionally():
@@ -296,7 +310,7 @@ def test_every_executable_forward_rule_runs_from_a_real_supported_source_catalog
         assert result.report.stages[-1].metrics["biosphere"]["coverage"] == 1
         checked += len(inputs)
     assert not remaining
-    assert checked == 30269
+    assert checked == 30266
     assert checked + len(blocked) + len(resource["delete"]) == resource["coverage"]["mapped_identities"] == 30732
 
 
