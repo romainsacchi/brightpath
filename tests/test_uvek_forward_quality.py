@@ -89,6 +89,40 @@ def test_provisional_wastewater_approval_warns_and_cannot_leak_to_other_owners(m
 
 
 @pytest.mark.parametrize(
+    "rule_id, amount, supplier",
+    [
+        ("bp-c18ecb96190b0d92", -2, "Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill"),
+        ("bp-17557527b93c3bc6", 3, "Transport, freight, lorry, fleet average"),
+    ],
+)
+def test_vanadium_landfill_and_freight_use_scoped_native_suppliers(rule_id, amount, supplier):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    alternative = next(
+        alternative
+        for alternative in uvek_quality.reviewed_native_alternatives(decision)
+        if alternative["target_witness"]["identity"][0] == supplier
+    )
+    owner = alternative["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+        ],
+    }
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded
+    assert len(result.value.data) == 1
+    assert result.value.data[0]["exchanges"][1]["name"] == supplier
+    assert result.value.data[0]["exchanges"][1]["amount"] == abs(amount)
+    assert not any(loss.code == "migration.technosphere_information_loss" for loss in result.report.losses)
+
+
+@pytest.mark.parametrize(
     "name,product,unit,disposition,rule_id",
     [
         (

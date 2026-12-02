@@ -16318,6 +16318,17 @@ The earlier review of the combined waste quantities remains open.
 `UNIDO, Highveld process and local coal <https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23>`_,
 `Published CLIC archive, records 1407, 1415 and 1417 <https://zenodo.org/records/24278693>`_.
 
+The vanadium-slag inventory (1417) uses that same native facility for
+its direct furnace-dust disposal exchange. Keep the recorded mass as
+positive treatment demand. The native service uses its own landfill
+operation, dust moisture and release assumptions. The vanadium
+pentoxide inventory (1405) uses the complete European diesel lorry
+fleet for the single road freight demand in Weber's Table S14. It
+retains the original tonne-kilometres and separate rail freight.
+`Weber et al., Tables S12 and S14 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Doka, unalloyed furnace dust, section 4.20.2 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
+`Bauer, European diesel freight fleet, Table 84 <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf#page=112>`_.
+
 The Highveld cast-iron inventory sends its discarded smelting slag to
 the native dry furnace-slag residual landfill. Site documentation places
 the discarded slag in a dedicated dump. Both migrated shares retain their
