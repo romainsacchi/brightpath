@@ -68,8 +68,9 @@ all their dependencies, up from 202 and 152 before the final three mappings.
 The audit accepted all 27 titanium exchanges and both solar salt exchanges.
 Solar plant construction (1839) passes. The used-salt exchange also passes
 an isolated dry run on the archived 1840 retirement record, retaining its
-signed mass. The complete retirement record still has a separate Swiss
-waste aluminium mapping issue.
+signed mass. A subsequent review reused the native Swiss dry-aluminium
+incineration service for the last open retirement exchange. The complete
+retirement record and its electricity and heat users (1837–1838) now pass.
 
 The audit reads the extracted archive directory containing its manifest
 and inventory ZIP. To replay the same records and their dependencies,

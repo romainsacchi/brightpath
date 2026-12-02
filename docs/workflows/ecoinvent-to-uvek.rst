@@ -16633,6 +16633,38 @@ seconds. After recalculating coverage, both produced the same coverage
 and blockers for all 4,731 published inventories and four workbook
 dependencies.
 
+The next reuse batch reviewed three supplier identities and cleared eleven
+exchanges. The Swiss dry-aluminium incinerator completed CLIC 1840 and its
+two solar energy users (1837–1838). The archived and hub waste markets both
+use municipal incineration with fly-ash extraction. The native plant-gate
+service takes the full discarded cast-aluminium mass with a positive
+treatment sign and uses its own ash and recovery assumptions.
+
+The existing transoceanic freight ship covers the generic construction
+input in nine alternative-fuel ship records (2688–2696). The records retain
+their published vessel shares, separate operation and propulsion equipment.
+Six complete chains pass. The other three still need a marine electric motor,
+three rechargeable battery grades, or magnetite for the ammonia catalyst.
+The existing regional coal supply also covers the Indonesian hard-coal
+purchase in the nickel oxide inventory (4710), clearing that inventory and
+two downstream users (4711–4712). This purchase retains the recorded mass
+and foreground emissions. The native model uses Indian coal mining and
+regional storage as a proxy for Indonesia.
+`CLIC inventory archive <https://zenodo.org/records/24278693>`_,
+`Ingwersen et al., alternative marine fuel scenarios <https://doi.org/10.1016/j.scitotenv.2024.177880>`_,
+`Lai et al., RAWCLIC inventories <https://doi.org/10.1016/j.resconrec.2025.108709>`_,
+`FOEN solid fuels update, section 3.2.1 <https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_.
+
+The targeted replay with both sets of original workbooks checked 62
+published inventories and verified 55 complete chains. The three supplier
+decisions completed twelve of those chains. It took 47 seconds from the
+start of the workbook import to writing the report. Replay the same batch
+with ``--dry-runs``, both workbook options below, and repeated
+``--dataset-id`` options for 1837–1840, 2688–2696 and 4710–4712. Keeping the
+workbook options matters for a comparable result. Three of the six newly
+complete shipping chains use the reviewed Premise workbook links or
+supplier corrections.
+
 To include the original bus component inventories, place
 ``buses_bw_ei_38.xlsx`` and ``passenger_cars_bw_ei_371.xlsx`` in one directory
 and add ``--vehicle-workbooks path/to/workbook-directory``. The audit checks

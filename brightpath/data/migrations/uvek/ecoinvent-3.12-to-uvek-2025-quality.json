@@ -260356,13 +260356,17 @@
       "foreground_scope_evidence": [
         "https://www.mdpi.com/1996-1073/13/21/5664 (Table 8, Case 4, sintering fuel)",
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR5_NPI_ID_BlastSmelt_Laterite, row 23)",
-        "https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3.2.1, Indonesian origin and Indian regional storage proxy)"
+        "https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3.2.1, Indonesian origin and Indian regional storage proxy)",
+        "https://zenodo.org/records/24278693 (CLIC 4710, purchased Indonesian hard coal and separate emissions)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (Lai et al., RAWCLIC nickel oxide inventory)"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0394","identity": ["nickel pig iron production and refining","nickel pig iron","ID","kilogram"]
+        },
+        {"code": "rawclic-reviewed-0386","identity": ["nickel oxide production and refining","nickel oxide","ID","kilogram"]
         }
       ],
-      "reason": "The Indonesian nickel pig iron inventory uses hard coal by mass for sintering fuel. The UVEK solid-fuel update uses Indian coal at regional storage as the production and storage proxy for Indonesian hard coal. Use that native unburned supply for this fuel purchase and keep the published mass, the separate blast-furnace coke and the foreground emissions. Indian mining, coal grade, delivery to storage and storage assumptions approximate the Indonesian supply.",
+      "reason": "The Indonesian nickel pig iron inventory uses hard coal by mass for sintering fuel. The UVEK solid-fuel update uses Indian coal at regional storage as the production and storage proxy for Indonesian hard coal. Use that native unburned supply for this fuel purchase and keep the published mass, the separate blast-furnace coke and the foreground emissions. Indian mining, coal grade, delivery to storage and storage assumptions approximate the Indonesian supply. CLIC 4710 also purchases Indonesian hard coal as a solid material for nickel oxide production and records process emissions separately. Apply the same unburned supply to its positive mass without changing how the foreground accounts for coal use. The source inventory gives no further coal grade for this exchange.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","ID","kilogram"],"inventory_sha256": "0496a9f13711c7407775f9af976ca619f33a73c7145798e39a313a51fff91f51","metadata_sha256": "39e2cbab1b9c1e933e5263d8688b1fa21eaf76a0e89643a63017d88c5a46a2e4","reference_outputs": [[1.0,true]]
         },
@@ -385930,6 +385934,10 @@
       "disposition": "keep",
       "family": "same municipal incineration and downstream freight",
       "fingerprint": "31cbaa0f10ff6f205b40e6f17227e3da5cd4f37c06e9536b6ebe6bef6fa2a695",
+      "native_alternative": [
+        {"evidence": ["https://zenodo.org/records/24278693 (CLIC 1839 and 1840, matching aluminium purchase and retirement)","https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., Table 2, aluminium in the power block)","https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf (aluminium incineration, section 4.4.2)","Read-only check of the exact 3.9 and 3.12 treatment routes and native UVEK 2025 reference"],"foregrounds": [{"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]}],"reason": "CLIC 1840 retires the full cast-aluminium purchase from the solar plant's power block in record 1839. The archived Swiss scrap market and its 3.12 successor both route the metal to municipal incineration with fly-ash extraction. Reuse the native Swiss dry-aluminium incineration service for the complete kilogram demand. The native boundary starts at the plant and uses its own ash, recovered metal and energy accounting. Keep the archived material mass and translate the waste-reference sign.","target_witness": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 11},"identity": ["Disposal, aluminium, 0% water, to municipal incineration","Disposal, aluminium, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "4e514343fac8a1ca770cce9e2da01a82d22d4cdc1c1609e621672ac26b375815","metadata_sha256": "8f16b464a9bee44b3f15d0e5ccd76919e81c2d6948169c0e677ccc2d836884ce","reference_outputs": [[1.0,true]]}
+        }
+      ],
       "reason": "The helper treats the same waste aluminium and preserves the original treatment shares and collection. The native models auxiliary supply and transport of incineration residues separately. The Swiss inventory uses its own metal and energy recovery assumptions.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste aluminium","waste aluminium","CH","kilogram"],"inventory_sha256": "4b99ca0ee7f9a7a868877a2388ab56e130530e655450ac70a2380efbd5535599","metadata_sha256": "f4db0b96cac087f3e2ace1dadc19792e3934ab7e7c1375a7e842d7236d857d24","reference_outputs": [[-1.0,true]]
@@ -395266,6 +395274,11 @@
       "disposition": "keep",
       "family": "original vessel construction proxy for reviewed LNG shipping",
       "fingerprint": "31647535cd5d5f5779115e30536a8f688b3bc96c15ce5970161e345c93546df8",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 2688–2696, fractional vessel infrastructure and separate operation)",
+        "https://github.com/polca/premise/blob/850286212ca71e44ebbc0c90909640a5c5db62ae/premise/data/additional_inventories/lci-ships.xlsx (vessel infrastructure)",
+        "https://doi.org/10.1016/j.scitotenv.2024.177880 (alternative marine fuel scenarios)"
+      ],
       "foregrounds": [
         {"code": "ec32123f8e2cc02dc64aa3ece4831f78","identity": ["transport, liquefied natural gas DZ, freight ship","transport, liquefied natural gas DZ, freight ship","OCE","ton kilometer"]
         },
@@ -395278,9 +395291,27 @@
         {"code": "74f358c304557ec12fb2dd96533d4e87","identity": ["transport, liquefied natural gas RU, freight ship","transport, liquefied natural gas RU, freight ship","OCE","ton kilometer"]
         },
         {"code": "7d54b4d01862bcb0656189c196b9496b","identity": ["transport, liquefied natural gas US, freight ship","transport, liquefied natural gas US, freight ship","OCE","ton kilometer"]
+        },
+        {"code": "c212e2745b91a372ea9b3a6980ca4737","identity": ["transport, freight, sea, container ship, powered with hydrogen","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "a263caac2c2537c9dc4278f0c461d2fc","identity": ["transport, freight, sea, container ship, powered with electricity","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "035d9a445a87d6f98fd9f51c32ffbd01","identity": ["transport, freight, sea, container ship, powered with liquid ammonia","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "1f72efb3cc4f2d9c4fd45d835cb7026a","identity": ["transport, freight, sea, container ship, powered with methanol","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "374bf0e1c24af589a142fb66a0a0a23a","identity": ["transport, freight, sea, container ship, powered with synthetic methane","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "33c63347ae2d5718ad923f6b36cf77d7","identity": ["transport, freight, sea, container ship, powered with synthetic liquefied petroleum gas","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "c512e01d15d65ad4baf2bce3db451d9b","identity": ["transport, freight, sea, container ship, powered with diesel","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "f62689f6882791da948aff45b617ab41","identity": ["transport, freight, sea, container ship, powered with synthetic diesel","transport, freight, sea, container ship","RER","ton kilometer"]
+        },
+        {"code": "a3602a772d572e614985b9ed7459e639","identity": ["transport, freight, sea, container ship, powered with biodiesel","transport, freight, sea, container ship","RER","ton kilometer"]
         }
       ],
-      "reason": "The six LNG transport inventories use the original study's generic freight ship construction proxy on a vessel-unit basis. The native ship models hull and construction materials for a different design and carrying capacity than the newer container ship market and omits LNG-specific fit-out. Keep the published vessel share and the foreground's separate LNG operation, maintenance and port-related demands.",
+      "reason": "The reviewed LNG and alternative-fuel sea freight inventories buy a fractional vessel for generic ship construction. Use the existing native transoceanic freight ship on the same vessel-unit basis. Its vessel design, cargo capacity and construction mix differ, and its own engine is part of the generic ship. The foregrounds retain their duty cycles, lifetime transport shares, fuel, emissions and any separately modelled propulsion or port equipment. This proxy provides generic vessel infrastructure for these transport scenarios.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for container ship","container ship","GLO","unit"],"inventory_sha256": "2dad74d1e00bbc4273912446d955f35b361a308031a3e4282129a444504c88f5","metadata_sha256": "cb8e439e25ed5837152a589868a0d3b3fe8a1ee28ee75f35b581198f43d16719","reference_outputs": [[1.0,true]]
         },
