@@ -65,6 +65,31 @@ and its inputs. The migration report identifies the selected supplier.
 When a helper is used, its report entry and the converted exchange note
 explain the approval that applies to that foreground.
 
+Experimental CLIC supplier fallbacks
+------------------------------------
+
+For an exploratory Premise run, generate a separate BrightPath checkout
+with six low-confidence fallbacks scoped to the exact CLIC records in
+archive 24278693. The standard package retains the medium-confidence
+threshold. The experimental checkout has its own migration resource
+fingerprint and reports each fallback as
+``migration.uvek_supplier_quality_provisional`` with confidence ``low``.
+
+.. code-block:: console
+
+   python -m scripts.prepare_clic_provisional_uvek /tmp/brightpath-clic-provisional
+   PYTHONPATH="/tmp/brightpath-clic-provisional:/path/to/premise" python your_premise_run.py
+
+The fallbacks use Swiss average sewage treatment for R-132b waste,
+Chinese neodymium oxide as a production proxy for both separated
+rare-earth oxides, and a global impoundment for Zambian sulfidic
+tailings. The casting helper uses a Czech foundry design and
+representative shell materials and waste treatments. The
+methanesulfonic acid helper uses near-stoichiometric feeds and assumed
+purification energy. The waste chemistry, rare-earth extraction and
+allocation, casting waste destinations, acid purge, and tailings
+leaching remain major uncertainties for interpreting results.
+
 A direct link requires the same supplied function and a compatible inventory
 boundary. Check where each dataset starts and ends, which stages it includes,
 and which burdens it assigns to the reference output. Equivalent services can

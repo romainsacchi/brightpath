@@ -51,6 +51,43 @@ def test_packaged_quality_review_covers_the_source_catalog():
     assert audit["after"].get("stale", 0) == 0
 
 
+def test_provisional_wastewater_approval_warns_and_cannot_leak_to_other_owners(monkeypatch):
+    rule_id = "bp-abc1d07ff55a5bbe"
+    source_exchange = {**rule(rule_id)["source"], "type": "technosphere", "amount": -1}
+    owner = foreground(source_exchange).data[0]
+    owner["code"] = "provisional-test-owner"
+    identity = [owner[key] for key in ("name", "reference product", "location", "unit")]
+    data = [owner, {**owner, "code": "unreviewed-test-owner"}]
+    resource = load_uvek_technosphere_resource()
+    published = uvek_quality.load_uvek_quality_review()
+    original, _, _ = uvek_quality.audit_uvek_supplier_quality(
+        data, resource, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, ()
+    )
+    assert original.has_errors
+    assert {issue.details["disposition"] for issue in original.issues} == {"outside_foreground_scope"}
+
+    decisions = dict(published["decisions"])
+    decisions[rule_id] = {
+        **decisions[rule_id],
+        "provisional_foregrounds": [{"code": owner["code"], "identity": identity}],
+        "provisional_reason": "Use the modelled generic treatment for this experiment.",
+    }
+    monkeypatch.setattr(
+        uvek_quality, "load_uvek_quality_review", lambda: {"experimental": True, "decisions": decisions}
+    )
+    report, _, recipes = uvek_quality.audit_uvek_supplier_quality(
+        data, resource, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, ()
+    )
+    assert recipes == {}
+    by_code = {issue.code: issue for issue in report.issues}
+    provisional = by_code["migration.uvek_supplier_quality_provisional"]
+    blocked = by_code["migration.uvek_supplier_quality_blocked"]
+    assert provisional.severity.value == "warning"
+    assert provisional.details["confidence"] == "low"
+    assert tuple(provisional.details["matching_paths"]) == ("datasets[0].exchanges[1]",)
+    assert blocked.details["disposition"] == "outside_foreground_scope"
+
+
 @pytest.mark.parametrize(
     "name,product,unit,disposition,rule_id",
     [

@@ -20,6 +20,7 @@ from brightpath.migrations.resources import _load_resource_manifest, _verify_man
 REVIEW_FILE = "ecoinvent-3.12-to-uvek-2025-quality.json"
 STAGE = StageKind.BACKGROUND_MIGRATION
 OUTSIDE_FOREGROUND_SCOPE = "outside_foreground_scope"
+PROVISIONAL = "provisional"
 
 
 @lru_cache(maxsize=1)
@@ -41,6 +42,7 @@ def load_uvek_quality_review():
         or not isinstance(payload.get("decisions"), dict)
     ):
         raise MigrationError("The UVEK supplier quality review has an invalid scope or schema.")
+    experimental = payload.get("experimental") is True
     for review_id, decision in payload["decisions"].items():
         if not isinstance(decision, dict):
             raise MigrationError(f"Invalid UVEK supplier quality decision {review_id}.")
@@ -68,7 +70,23 @@ def load_uvek_quality_review():
                 or not witness.get("identity")
                 for witness in dependencies
             )
-            or (disposition == "keep" and confidence not in ("medium", "high"))
+            or (
+                disposition == "keep"
+                and confidence not in ("medium", "high")
+                and not (experimental and confidence == "low" and _valid_foreground_scope(foregrounds))
+            )
+            or (
+                "provisional_foregrounds" in decision
+                and (
+                    not experimental
+                    or disposition != "keep"
+                    or not foregrounds
+                    or not _valid_foreground_scope(decision["provisional_foregrounds"])
+                    or any(owner in foregrounds for owner in decision["provisional_foregrounds"])
+                    or not isinstance(decision.get("provisional_reason"), str)
+                    or not decision["provisional_reason"].strip()
+                )
+            )
             or ("foregrounds" in decision and (disposition != "keep" or not _valid_foreground_scope(foregrounds)))
             or ("native_alternative" in decision and not _valid_native_alternative(decision))
             or ("recipe_alternative" in decision and not _valid_recipe_alternative(decision))
@@ -436,7 +454,11 @@ def supplier_review(
                 return "stale", rule_id, "The foreground recipe or its reference evidence changed since review."
             return "keep", rule_id, recipe_alternative["reason"]
         if exchange_only or (scope and owner not in scope):
+            if owner in decision.get("provisional_foregrounds", ()):
+                return PROVISIONAL, rule_id, decision["provisional_reason"]
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, "This supplier approval is limited to its reviewed foregrounds."
+    if disposition == "keep" and decision["confidence"] == "low":
+        return PROVISIONAL, rule_id, decision["reason"]
     return disposition, rule_id, decision["reason"]
 
 
@@ -489,7 +511,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                             if key in alternate
                         },
                     )
-                elif outcome[0] == "keep":
+                elif outcome[0] in ("keep", PROVISIONAL):
                     rule = candidates[0][1]
                     if recipe_alternate:
                         selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
@@ -509,24 +531,28 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                 grouped[outcome, alternate is not None].append(f"datasets[{dataset_index}].exchanges[{exchange_index}]")
             for ((disposition, rule_id, reason), uses_native_alternative), paths in grouped.items():
                 accepted = disposition in ("keep", "omit")
+                provisional = disposition == PROVISIONAL
+                if provisional:
+                    severity, code, confidence = Severity.WARNING, "migration.uvek_supplier_quality_provisional", "low"
+                elif accepted:
+                    severity, code = Severity.INFO, "migration.uvek_supplier_quality_approved"
+                    confidence = decisions.get(rule_id, {}).get("confidence") if disposition == "keep" else None
+                else:
+                    severity, code, confidence = Severity.ERROR, "migration.uvek_supplier_quality_blocked", None
                 decision = decisions.get(rule_id, {})
                 details = {
                     "source": identity,
                     "rule_id": rule_id,
                     "disposition": disposition,
-                    "confidence": decision.get("confidence") if disposition == "keep" else None,
+                    "confidence": confidence,
                     "matching_paths": paths,
                 }
                 if disposition == "keep" and not uses_native_alternative and "foreground_quantity_basis" in decision:
                     details["foreground_quantity_basis"] = decision["foreground_quantity_basis"]
                 issues.append(
                     Issue(
-                        severity=Severity.INFO if accepted else Severity.ERROR,
-                        code=(
-                            "migration.uvek_supplier_quality_approved"
-                            if accepted
-                            else "migration.uvek_supplier_quality_blocked"
-                        ),
+                        severity=severity,
+                        code=code,
                         message=f"{identity[0]} ({identity[2]}). {reason}",
                         stage=STAGE,
                         path=paths[0],
