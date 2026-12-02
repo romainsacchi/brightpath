@@ -135988,6 +135988,39 @@
       "reference product": "polyethylene, high density, granulate, recycled",
       "unit": "kilogram"
     },
+    "clic-mountain-pass-pit-water-road-reuse": {
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass mining, row 15)",
+        "https://doi.org/10.1021/acssuschemeng.7b04165.s001 (Marx et al., Table S7 and reference 26)",
+        "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm (Tables 13-4 and 13-8 and section 13.6.5)",
+        "https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf (mine-pit corrective action wells and use for dust control)",
+        "https://www.scribd.com/document/763413719/Komatsu-Performance-Handbook-fuel-consumption-tables (Komatsu Performance Handbook, HM400-3 medium-load fuel range)"
+      ],
+      "inputs": [
+        {
+          "amount": 14.898624977587259,
+          "location": "GLO",
+          "name": "Diesel, burned in building machine, with particle filter",
+          "reference product": "Diesel, burned in building machine, with particle filter",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 1,
+          "categories": [
+            "air"
+          ],
+          "name": "Water",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "US",
+      "name": "Mine pit water, application to haul roads, Mountain Pass",
+      "rationale": "CLIC 4801 transfers an estimated mine wastewater volume based on the Mount Weld analogy. Keep the volume and use road dust control as the receiving service. The Mountain Pass technical report records approximately 18 million US gallons applied on mine roads over six months in 2025. Use the planned HM400 water truck and the midpoint of the scheduled support-equipment hours as a truck time proxy. Use 25 litres of diesel per operating hour and native non-road diesel combustion. The existing foreground retains its dust estimate and aggregate mining energy. Possible overlap of the truck fuel with that mining estimate is small. Assume eventual evaporation of the applied water in the arid setting. Dissolved solids remain on the road, with unquantified later runoff, infiltration and resuspension. The service starts at receipt of pumped water and gives no avoided freshwater credit.",
+      "reference product": "mine pit water management",
+      "unit": "cubic meter"
+    },
     "clic-municipal-wastewater-treatment-class-4-plant-gate": {
       "evidence": [
         "https://doi.org/10.1039/D0SE01637C",

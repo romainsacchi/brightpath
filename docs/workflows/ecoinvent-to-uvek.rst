@@ -9810,17 +9810,20 @@ problems. Those records would help establish the routing and utilisation
 for a helper. Technical reports from 2023–2025 confirm continued reuse
 of pit water for road dust control.
 The 2025 report records exclusive reuse for dust control during the first
-six months, covering about 18 million US gallons. Its mining plan gives
-the water truck's capacity and a range of hours for the combined support
-fleet. The diesel use attributable to water application is unspecified.
-Marx et al. transfer their wastewater estimate from Mount Weld and already
-account for dust suppression in the mine's dust emissions. A replacement
-needs a consistent basis for the volume, the water-application service and
-the residual emissions.
-UVEK 2025 offers municipal treatment, and the published NETL evaporation
-inventory handles downstream solvent-extraction brine. The documented
-mine-water route still needs a suitable treatment inventory. This is the
-only observed blocker for inventory 4801.
+six months, covering about 18 million US gallons. A medium-confidence
+helper represents road application per cubic metre of received pit water.
+It uses the planned HM400 water truck, the midpoint of the published
+support-equipment operating-hour range, and a representative truck fuel
+rate of 25 litres per hour. Those assumptions give about 15 MJ of diesel
+per cubic metre. The added fuel is about 0.2% of the archived mining energy
+and may overlap part of that aggregate. The helper keeps the archived
+volume, which Marx et al. transferred from Mount Weld, and the foreground's
+existing dust estimate. It assumes the applied water eventually evaporates
+and leaves the dissolved material onsite. It gives no freshwater credit and
+does not quantify later runoff, infiltration or resuspension.
+The targeted nine-record replay passed eight inventories individually and
+three with their dependencies. The mining inventory (4801) is the newly
+complete chain. The separation wastewater link still blocks six chains.
 `Lai et al., rare earth workbook, PR2_REO_US_Mt.Pass_Bastnaesite, row 15 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 162 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `Marx et al., supporting information, Tables S6–S7 and reference 26 <https://doi.org/10.1021/acssuschemeng.7b04165.s001>`_,
@@ -9829,13 +9832,11 @@ only observed blocker for inventory 4801.
 `SRK Consulting, Mountain Pass 2025 technical report, table 13-4 and figure 15-2 <https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm>`_,
 `SRK Consulting, 2024 technical report, table 13-4 <https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mpmcexhibit961123124.htm>`_,
 `SRK Consulting, 2023 technical report, table 13-4 <https://www.sec.gov/Archives/edgar/data/1801368/000180136824000014/d781499dex961.htm>`_,
-`NETL, brine evaporation pond, goal and scope <https://www.netl.doe.gov/projects/files/DF_Stage1_O_brine_evaporation_2014-01.pdf>`_.
+`Komatsu Performance Handbook, HM400-3 fuel-consumption range <https://www.scribd.com/document/763413719/Komatsu-Performance-Handbook-fuel-consumption-tables>`_.
 
-The 2026 Mountain Pass permit amendment covers a new pond for tailings
-seepage returned to the mill. It places extraction-system and open-pit
-water treatment under a separate permit. The new pond's design flows
-therefore apply to tailings, and the mine-pit stream still needs measured
-routing through treatment, disposal or reuse.
+The 2026 Mountain Pass permit amendment covers a separate pond for tailings
+seepage returned to the mill. The road application helper applies only to
+the mine-pit stream in CLIC 4801.
 `Lahontan amended order R6V-2010-0047-A1, findings 2, 4 and 6 <https://www.waterboards.ca.gov/lahontan/board_decisions/adopted_orders/2026/docs/r6v-2010-0047-a1-mp-mine-amended.pdf>`_.
 
 For the Mountain Pass separation stage (4804), Marx et al. model the
@@ -9868,8 +9869,13 @@ The archived chlorine and caustic purchases are close to the mass ratio
 of their paired chlor-alkali outputs. The current Mountain Pass operation
 purifies the brine, concentrates it in a four-effect evaporator, and
 crystallizes the salt using steam from the site's combined heat and power
-plant. It reuses the condensate. The pilot calcium concentrations before
-and after purification imply about 63 g of soda ash per litre if the
+plant. It reuses the condensate. The four-effect unit concentrates about
+100 g/L NaCl to 300 g/L. Conserving salt through this step gives about
+0.33 m³ of concentrate per cubic metre of purified feed, before the
+separate crystallizer. The published concentrations cover the combined
+purified brine. They leave the split among separation, impurity removal
+and water-treatment streams unresolved. The pilot calcium concentrations
+before and after purification imply about 63 g of soda ash per litre if the
 volume is constant and all removed calcium precipitates as carbonate.
 On the same assumptions that would add 27 g of sodium per litre, while
 the reported sodium concentration fell. The assays need the associated
@@ -9885,6 +9891,20 @@ its existing reagent purchases if the treatment route changes.
 `Mountain Pass 2025 technical report, Table 10-17 and section 14.5 <https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm>`_,
 `Mojave Desert Air Quality Management District, crystallizer permit B014219, conditions 3 and 5 <https://records.mdaqmd.ca.gov/permit/download/B014219>`_,
 `RAWCLIC rare earth workbook, Mountain Pass rows 78–85 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
+
+NETL also published a balance for the historical membrane chlor-alkali
+recycling route. Applying its default rates to the wastewater mass in
+Marx et al. would produce about 3.8 kg of chlorine and 4.3 kg of caustic
+per kg of neodymium, roughly twice the reagent purchases in that study.
+The balance would also add about 410 MJ of steam on top of the foreground's
+178 MJ. The original engineering report labels its process steam as
+excluding chlor-alkali, but the purchased reagent inventories already
+cover production. A scoped treatment model needs a balance for the
+brine preparation and residues that excludes reagent manufacture already
+modelled through those purchases. NETL's Table 1 combines those stages.
+`NETL, brine chlor-alkali processing, Table 1 <https://www.netl.doe.gov/projects/files/DF_Stage1_O_brine_cholralkali_2014-01.pdf#page=5>`_,
+`SRK engineering study, Table 11.12, process steam excluding chlor-alkali <https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm>`_,
+`Marx et al., Table S12 <https://acs.figshare.com/articles/6127844>`_.
 
 The Oxkem-based vanadium electrolyte (1384) keeps its active phosphoric
 acid dose, derived from the chosen molarity and solution density, and its

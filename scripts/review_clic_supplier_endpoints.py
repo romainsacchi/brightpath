@@ -18843,6 +18843,55 @@ def _reviewed_taycan_thermal_paste():
     }
 
 
+def _reviewed_mountain_pass_mine_water():
+    """Represent on-site road application of Mountain Pass pit water."""
+    reason = (
+        "CLIC 4801 transfers an estimated mine wastewater volume based on the Mount Weld analogy. Keep the "
+        "volume and use road dust control as the receiving service. The Mountain Pass technical report "
+        "records approximately 18 million US gallons applied on mine roads over six months in 2025. Use the "
+        "planned HM400 water truck and the midpoint of the scheduled support-equipment hours as a truck time "
+        "proxy. Use 25 litres of diesel per operating hour and native non-road diesel combustion. The existing "
+        "foreground retains its dust estimate and aggregate mining energy. Possible overlap of "
+        "the truck fuel with that mining estimate is small. Assume eventual evaporation of the applied water "
+        "in the arid setting. Dissolved solids remain on the road, with unquantified later runoff, infiltration "
+        "and resuspension. The service starts at receipt of pumped water and gives no avoided freshwater credit."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass mining, row 15)",
+        "https://doi.org/10.1021/acssuschemeng.7b04165.s001 (Marx et al., Table S7 and reference 26)",
+        "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm"
+        " (Tables 13-4 and 13-8 and section 13.6.5)",
+        "https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf"
+        " (mine-pit corrective action wells and use for dust control)",
+        "https://www.scribd.com/document/763413719/Komatsu-Performance-Handbook-fuel-consumption-tables"
+        " (Komatsu Performance Handbook, HM400-3 medium-load fuel range)",
+    ]
+    six_month_volume_m3 = 18_000_000 * 0.003785411784
+    six_month_truck_hours = (1_512 + 3_025) / 4
+    diesel_mj_per_m3 = 25 * 35.8 * six_month_truck_hours / six_month_volume_m3
+    return {
+        "recipe_id": "clic-mountain-pass-pit-water-road-reuse",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Mine pit water, application to haul roads, Mountain Pass",
+            "reference product": "mine pit water management",
+            "location": "US",
+            "unit": "cubic meter",
+            "inputs": [
+                {
+                    **_native("Diesel, burned in building machine, with particle filter", "GLO", "megajoule"),
+                    "type": "technosphere",
+                    "amount": diesel_mj_per_m3,
+                },
+                {"name": "Water", "categories": ["air"], "unit": "cubic meter", "type": "biosphere", "amount": 1},
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -19142,6 +19191,7 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
         "bp-3f469d7044efc437": _reviewed_liquid_industrial_epoxy_coating(),
         "bp-03942baa1554f280": {
             "recipe_id": "clic-genesis-airframe-carbon-epoxy-prepreg",
