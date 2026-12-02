@@ -39231,6 +39231,27 @@
         }
       }
     },
+    "bp-12a50a02dac97d63": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "c13f011ee7bd0cb73988010c07a25526c3aa8b69112fdaf0b0831f4dd9eed7d2",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1316)",
+        "https://doi.org/10.1016/j.resconrec.2023.107362"
+      ],
+      "foregrounds": [
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
+        }
+      ],
+      "reason": "The PVDF binder inventory buys sodium tetrahydroborate (sodium borohydride) by mass. The native Brown-Schlesinger chemical supply produces the same reagent. Keep the recorded mass and use the native process allocation and factory-gate boundary.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sodium tetrahydridoborate","sodium tetrahydridoborate","GLO","kilogram"],"inventory_sha256": "3aa5bd2d465b68aaa6ec79942175825f87521d8b1a1416d88b71e5b6558e76b9","metadata_sha256": "6550ae1e9d028b6147a8a30646302aaadd9c48f65b02a57d7f6d90713d1e6746","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sodium tetrahydroborate, at plant","Sodium tetrahydroborate, at plant","GLO","kilogram"],"inventory_sha256": "502469d39adabb8d2483902df31ecdb8c1e0210fd6653064e321a6b18e7e6c43","metadata_sha256": "fbe846c00ade822011ad22d000ff804c097116709644b988d7f3b48b1d6a4123","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-12a6a51ce2657daf": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["mini CHP plant construction, common components for heat+electricity","mini CHP plant, common components for heat+electricity","CH","unit"],"inventory_sha256": "247d8b14ec9789bb474ac9042478e92f852fbfa765b2e19bbbcab83ce6ca2558","metadata_sha256": "fb9ebc459dcd8f1f07f6d73ea779c845e1b05bf30174b5438d31a8f98c479088","reference_outputs": [[1.0,true]],"role": "source"
@@ -45107,7 +45128,9 @@
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR, row 14)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 65)",
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World, row 67)",
-        "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR3_Si_US_Drying, row 22)"
+        "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR3_Si_US_Drying, row 22)",
+        "https://zenodo.org/records/24278693 (records 1416)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0353","identity": ["mining and concentration of dolomite ore, in brazil","dolomite ore","BR","kilogram"]
@@ -45123,9 +45146,11 @@
         {"code": "rawclic-reviewed-0410","identity": ["concentration of nickel concentrate","nickel concentrate","GLO","kilogram"]
         },
         {"code": "rawclic-reviewed-0609","identity": ["mining and concentration of high-quality silica sand","silica sand","US","kilogram"]
+        },
+        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
         }
       ],
-      "reason": "The Chinese and Brazilian dolomite inventories use generic heavy machinery as lifetime capital stock by kilogram. The source producer and UVEK use the same legacy rock-crusher model for the machinery materials and forming. UVEK sources its own metals and includes its own upstream road freight. Outbound delivery to the mine is omitted. Its contribution was minor in a read-only EF 3.1 check of the source market. Preserve each separately recorded equipment demand and the foreground operations. Cherubini Table 2 confirms that the Bolzano ingot-production exchange counts the mass of steel machinery per tonne of magnesium. Use the existing generic heavy industrial equipment proxy. The original study gives no machinery design. Four RAWCLIC steel, nickel and silica-sand stages explicitly buy generic heavy machinery as a mass of equipment. Use the same European generic machinery at the plant gate. Preserve the purchased mass and separately recorded operations and infrastructure. The original workbooks specify no machine design or finished-equipment delivery route.",
+      "reason": "The Chinese and Brazilian dolomite inventories use generic heavy machinery as lifetime capital stock by kilogram. The source producer and UVEK use the same legacy rock-crusher model for the machinery materials and forming. UVEK sources its own metals and includes its own upstream road freight. Outbound delivery to the mine is omitted. Its contribution was minor in a read-only EF 3.1 check of the source market. Preserve each separately recorded equipment demand and the foreground operations. Cherubini Table 2 confirms that the Bolzano ingot-production exchange counts the mass of steel machinery per tonne of magnesium. Use the existing generic heavy industrial equipment proxy. The original study gives no machinery design. Four RAWCLIC steel, nickel and silica-sand stages explicitly buy generic heavy machinery as a mass of equipment. Use the same European generic machinery at the plant gate. Preserve the purchased mass and separately recorded operations and infrastructure. The original workbooks specify no machine design or finished-equipment delivery route. The magnetite inventory estimates heavy machinery from a limestone crushing inventory and records the equipment stock by mass. Apply the same reviewed machinery manufacturing proxy by kilogram and leave the mining operations separate.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for industrial machine, heavy, unspecified","industrial machine, heavy, unspecified","RoW","kilogram"],"inventory_sha256": "dac167001507f20c216b7488f47bb13312ec606cb5dd6c6e11a0824cd85f7f9e","metadata_sha256": "6fb9254747b94f3acd6d0cfe9fa7cc67ffc64f6db3b2e4adf00ad26a510b2954","reference_outputs": [[1.0,true]]
         },
@@ -63250,7 +63275,9 @@
         "https://zenodo.org/records/15075067/files/Sb_LCIs_BW_Final_v1.xlsx (PR1_Sb_CN, row 18)",
         "https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx (PR1_Be_US, row 16)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR, row 11)",
-        "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR3_Si_US_Drying, row 21)"
+        "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR3_Si_US_Drying, row 21)",
+        "https://zenodo.org/records/24278693 (records 1416)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "clic-c32efb4487475c6d850b3df7ee4a226a","identity": ["limestone crushing and washing","crushed and washed limestone","RER","kilogram"]
@@ -63268,9 +63295,11 @@
         {"code": "rawclic-reviewed-0251","identity": ["mining and concentration of iron ore concentrate, in brazil","iron ore concentrate","BR","kilogram"]
         },
         {"code": "rawclic-reviewed-0609","identity": ["mining and concentration of high-quality silica sand","silica sand","US","kilogram"]
+        },
+        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
         }
       ],
-      "reason": "The strontium sulfate mine uses an installed mining conveyor by metre as capital equipment. The native UVEK conveyor covers the same belt, structure, foundation and retirement. It uses its own materials and freight and omits finished conveyor delivery. UVEK sends conveyor steel to municipal incineration. The source uses a waste steel treatment market. Steel treatment was a minor contribution in both backgrounds across EF 3.1 midpoint categories. Preserve the metre demand and separate mine operation. The ocean-liming limestone crushing and washing inventory also uses installed conveyor infrastructure by metre and records machinery and operation separately. Apply the same whole-conveyor boundary and retain the archived metre demand. The BAT4EVER Chilean sulphide and Australian oxide ore mines represent installed belt conveyors by length and list mine operations separately. Reuse the complete European conveyor per installed metre, including the support structure and foundation. The native materials, retirement and freight coverage differ from the global market. Keep the recorded lengths and separate mine operations. Four additional RAWCLIC extraction and concentration stages record the same mine conveyor infrastructure by installed length. Reuse the European conveyor including belt, support and foundation. Preserve metres and the separately inventoried mine operations. The native model uses its own materials and retirement route and omits finished-equipment delivery.",
+      "reason": "The strontium sulfate mine uses an installed mining conveyor by metre as capital equipment. The native UVEK conveyor covers the same belt, structure, foundation and retirement. It uses its own materials and freight and omits finished conveyor delivery. UVEK sends conveyor steel to municipal incineration. The source uses a waste steel treatment market. Steel treatment was a minor contribution in both backgrounds across EF 3.1 midpoint categories. Preserve the metre demand and separate mine operation. The ocean-liming limestone crushing and washing inventory also uses installed conveyor infrastructure by metre and records machinery and operation separately. Apply the same whole-conveyor boundary and retain the archived metre demand. The BAT4EVER Chilean sulphide and Australian oxide ore mines represent installed belt conveyors by length and list mine operations separately. Reuse the complete European conveyor per installed metre, including the support structure and foundation. The native materials, retirement and freight coverage differ from the global market. Keep the recorded lengths and separate mine operations. Four additional RAWCLIC extraction and concentration stages record the same mine conveyor infrastructure by installed length. Reuse the European conveyor including belt, support and foundation. Preserve metres and the separately inventoried mine operations. The native model uses its own materials and retirement route and omits finished-equipment delivery. The magnetite inventory estimates the installed mining conveyor as a length from a limestone crushing inventory. Reuse the complete installed conveyor proxy for equipment manufacture and preserve the separately inventoried operations.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]]
         },
@@ -65043,6 +65072,27 @@
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["electricity production, wind, <1MW turbine, onshore","electricity, high voltage","CY","kilowatt hour"],"inventory_sha256": "5c706279944ee4be4eaf53ae846939078a256e4f204efb98e891078b9b831b64","metadata_sha256": "761136e5c3c05bb856ef1101449e40e38334f8cd76fd07e590732053bc2b2173","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Electricity, at 100MW wind farm, onshore, 2.3MW turbines","Electricity, at 100MW wind farm, onshore, 2.3MW turbines","RER","kilowatt hour"],"inventory_sha256": "4b17ef16d6c6d037a236db82a87d9244e9b1d6d52beae0d6a1957a0e5e173b35","metadata_sha256": "c0fab2c737cbce9f6659157733b5f6a09dfb6a7788ea5d33accdb6c9bae299b8","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-1db267d42c18e2bd": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "044c8684d58deb84bdcf7e8466f7d23fab621b13e9b0146a8294bd580cb196bc",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1416)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
+        }
+      ],
+      "reason": "The magnetite inventory uses the historical ilmenite mine recultivation market by area. Its supplier already uses Swiss limestone mine recultivation as a proxy for topsoil cover and restoration. Use the same native service by square metre and keep the area separate from mine operation. The native restoration model represents that historic assumption.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for recultivation, ilmenite mine","recultivation, ilmenite mine","GLO","square meter"],"inventory_sha256": "47273828dff4c173c6836d08f4b458a3538aae0dd31de6f343d4e847a08a3d56","metadata_sha256": "11bb3221999dabfe4a871158bd6e4b3c6e4b3cbbd6bf57a0560c93436b522484","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["Recultivation, limestone mine","Recultivation, limestone mine","CH","square meter"],"inventory_sha256": "21dd2e03037640afdd0ff35ba1eae829425e4d64e14a0f989a1a79867929985e","metadata_sha256": "ab293bb767fdb0b03d84811678aa2b8ec4d5fe8032208aecff629f2101522b11","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -70257,52 +70307,19 @@
       }
     },
     "bp-2016f06332c370d1": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 13},"identity": ["ferromanganese production, high-coal, 74.5% Mn","ferromanganese, high-coal, 74.5% Mn","RER","kilogram"],"inventory_sha256": "dcc34570662b701dfda0f28f81d96cec791275d7ba7abac14194b5f442924269","metadata_sha256": "52fa73bb03921548a931c1b3d6d118a1a3c0ed57cdfe0aff5d367ab301967d13","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 18},"identity": ["ferromanganese production, high-coal, 74.5% Mn","ferromanganese, high-coal, 74.5% Mn","RoW","kilogram"],"inventory_sha256": "14ead15b9b973de177394eaedfb2833d60aead1594c085952457697debf116f0","metadata_sha256": "268eba1507ef60f69a82ba5ba899d18907c7324c22004713a5f82b2fa62fa7bd","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for electric arc furnace slag","electric arc furnace slag","CH","kilogram"],"inventory_sha256": "a9dde368e6042a24bcdcdd6304dbd0e81de0f2124782953c846b4883f5c2a3f9","metadata_sha256": "db6c716c7c2e6fe2f09066862965f7d154ec41fc21b21486689f73ff23af0bd5","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electric arc furnace slag","electric arc furnace slag","Europe without Switzerland","kilogram"],"inventory_sha256": "7aa0bcea5b4063bf673f691563c11094ff7833857864495a2f4e56bf3ed1775c","metadata_sha256": "d21657dd99502900c59c07fec9104e61024e0e707eee7d04ecceb165ee00c42b","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for electric arc furnace slag","electric arc furnace slag","IN","kilogram"],"inventory_sha256": "7864f1348804f07437ca52847a90af10a6e24d771df819dabfb8be1e49476811","metadata_sha256": "1423a89a3020978d5514282f53283d6c72d8dad80b8e740d3c7fd024a1a9e1db","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric arc furnace slag","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "fa0d5e525f85cfcb3abf3ab5d62519b227f03173a197e28aaaa7257c5b81cf90","metadata_sha256": "2c3d3f9523caa59174732804b3439463b8130bae265a54a75a097869cfbe95c6","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for manganese concentrate","manganese concentrate","GLO","kilogram"],"inventory_sha256": "166482d60b94363378354ea509e15bd891a471d21911eb81c9cc9c537ee14aba","metadata_sha256": "22ce932cc2ca4df105f9683bd55388371ef84ce5d422a9b3b82d9ba2a4003a44","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 11},"identity": ["Manganese concentrate, at beneficiation","Manganese concentrate, at beneficiation","GLO","kilogram"],"inventory_sha256": "35e5a0722627c8ce87504c65ce0364774f4af3a96511af0518338bec33300998","metadata_sha256": "03f768582150a2fcbc6803cfa471523e4b47f2c0963157a24a7a06803e8ed5c1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "688082f68bc82a3893680fc0d716d2fb62000e177a8a96e0d21023ac0f9abfb8",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1417)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         }
       ],
-      "disposition": "pending",
-      "family": "establish which ferromanganese freight carries ore or finished alloy",
-      "fingerprint": "078433dde3a76576f04d3648f48afa62468cfd61b385bbaedbde5163dad6985a",
-      "reason": "Both represent the same high-coal alloy grade and named production basis. The source carries manganese concentrate in its input market and its alloy market explicitly has no delivery. The native regional inventory has a substantial sea freight leg with no commodity named in the exchange comment. Verify the legacy freight and slag boundaries before approving a direct substitute.",
+      "reason": "The slag recipe uses the named high-carbon ferromanganese at 74.5 percent manganese as an alloy charge. Keep the purchased mass and use the native same-grade European alloy supply. Its ore feed, smelting, coproducts and storage reflect the European model.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for ferromanganese, high-coal, 74.5% Mn","ferromanganese, high-coal, 74.5% Mn","GLO","kilogram"],"inventory_sha256": "0827ec17ea8c5179b04f1c63884489517f70724373b20de373a21d27eefa6f2e","metadata_sha256": "00c195615cd84b4992f474832e4384007deae9cea6b798965202d8245346b93c","reference_outputs": [[1.0,true]]
         },
@@ -87255,13 +87272,19 @@
       "foreground_scope_evidence": [
         "https://doi.org/10.1111/jiec.13328 (Supporting Information S2, Table S2-5, row 10)",
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs, row 157)",
-        "https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3 and South African hard-coal supply)"
+        "https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3 and South African hard-coal supply)",
+        "https://zenodo.org/records/24278693 (records 1407, 1415)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0694","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
+        },
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
+        },
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         }
       ],
-      "reason": "The South African Mapochs workbook buys hard coal by mass for the roast-leach energy stage. Blume et al. specify South African hard coal separately from coke, natural gas and electricity. The native South African supply covers mine production and delivery to regional storage. Keep the recorded kilograms and the separate process energy and foreground releases. Native mine selection, coal grade, transport and storage follow the UVEK model.",
+      "reason": "The South African Mapochs workbook buys hard coal by mass for the roast-leach energy stage. Blume et al. specify South African hard coal separately from coke, natural gas and electricity. The native South African supply covers mine production and delivery to regional storage. Keep the recorded kilograms and the separate process energy and foreground releases. Native mine selection, coal grade, transport and storage follow the UVEK model. The two Mapochs-linked Weber stages buy South African hard coal by kilogram and record their other fuels and utilities separately. Reuse the South African storage supply and keep the amounts.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","ZA","kilogram"],"inventory_sha256": "f9fdaca9199ee83e3cf25a9883f994d5a751dd0b939089da0f79cb6cbcee2ec6","metadata_sha256": "26f389e7af72fa9f690b4f6c6918011300a0867712933efedaecf09b91e9282d","reference_outputs": [[1.0,true]]
         },
@@ -171620,7 +171643,9 @@
         "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf",
         "https://epd-online.com/Epd/PdfDownload?id=19830&stat=true",
         "CLIC record 1367, cast-and-rolled electrode foil inventory",
-        "https://zenodo.org/records/24278693 (positive European lubricant purchases in records 40, 42, 45, 46, 50, 55, 56, 74, 75, 1818, 1839, 2042, 2059, 2076, 2079, 2156, 2246, 2247, 2251, 2731, 2977, 3709, 3785, 4121, 4131, 4240, 4277, 4279, 4286, 4304, 4306, 4317)"
+        "https://zenodo.org/records/24278693 (positive European lubricant purchases in records 40, 42, 45, 46, 50, 55, 56, 74, 75, 1818, 1839, 2042, 2059, 2076, 2079, 2156, 2246, 2247, 2251, 2731, 2977, 3709, 3785, 4121, 4131, 4240, 4277, 4279, 4286, 4304, 4306, 4317)",
+        "https://zenodo.org/records/24278693 (records 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "014f9a5d926ec591cdc7ae4c270c9734","identity": ["diesel, burned in diesel-electric generating set","diesel, burned in diesel-electric generating set","GLO","megajoule"]
@@ -171712,9 +171737,11 @@
         {"code": "f1c64b09979ee4c5496e8db7c76fc75a","identity": ["concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW","CH","unit"]
         },
         {"code": "fddbb1a4869fe0cde75539bfbb1e8c94","identity": ["other components, for hybrid electric lorry","other components, for hybrid electric lorry","RER","kilogram"]
+        },
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
         }
       ],
-      "reason": "The EPR inventories' original SimaPro metadata and the published well-drilling and diesel-generator inventories identify European factory-gate lubricant. UVEK supplies liquid lubricant on that same kilogram basis. The regional ecoinvent market supplies onward freight, while the native production model uses different feedstock and utilities and has limited process-emission data. Restore the documented supply boundary and preserve the foreground's separate freight, where recorded, and waste treatment. The original inventory used for the reviewed motorcycle powertrain also specifies this factory-gate lubricant. The deep-borehole foreground names this plant-gate lubricating-oil proxy. The inventory reports freight directly. The native petroleum route uses its own feedstock and lubricant-production inventory. The original European electric and hybrid lorry component sets also use this native lubricating oil for their aggregate oil input. Keep the generic lubricant mass from the published CLIC variants. The native petroleum model uses other refining, utility and process-emissions assumptions. It ends at the factory gate and omits the finished-lubricant freight modelled by the ecoinvent market. The hybrid flow-battery foil inventory uses European generic lubricant for casting and rolling. The European market obtains lubricating oil from a regional production model. The native plant supplies the same generic liquid lubricant by kilogram. The industrial rolling reference reports an emulsion and CLIC models it using generic oil. Keep the archived approximation, the small processing input and the separate electricity and zinc. The native refinery uses its own feedstock and utility assumptions, has limited process-emission coverage and omits the market's finished-lubricant delivery. The reviewed CLIC power, industrial equipment, mining, packaging and aircraft records buy generic European lubricating oil by kilogram. Their exchanges give no oil grade or supplier-specific specification. The existing European lubricant plant supplies the same generic liquid product by mass. Preserve the positive amount and leave recorded process energy, waste treatment and freight in their original exchanges. The UVEK plant uses its own base-oil refining, additives and manufacturing assumptions and omits finished-product market freight. The approval extends only to the enumerated CLIC foreground records.",
+      "reason": "The EPR inventories' original SimaPro metadata and the published well-drilling and diesel-generator inventories identify European factory-gate lubricant. UVEK supplies liquid lubricant on that same kilogram basis. The regional ecoinvent market supplies onward freight, while the native production model uses different feedstock and utilities and has limited process-emission data. Restore the documented supply boundary and preserve the foreground's separate freight, where recorded, and waste treatment. The original inventory used for the reviewed motorcycle powertrain also specifies this factory-gate lubricant. The deep-borehole foreground names this plant-gate lubricating-oil proxy. The inventory reports freight directly. The native petroleum route uses its own feedstock and lubricant-production inventory. The original European electric and hybrid lorry component sets also use this native lubricating oil for their aggregate oil input. Keep the generic lubricant mass from the published CLIC variants. The native petroleum model uses other refining, utility and process-emissions assumptions. It ends at the factory gate and omits the finished-lubricant freight modelled by the ecoinvent market. The hybrid flow-battery foil inventory uses European generic lubricant for casting and rolling. The European market obtains lubricating oil from a regional production model. The native plant supplies the same generic liquid lubricant by kilogram. The industrial rolling reference reports an emulsion and CLIC models it using generic oil. Keep the archived approximation, the small processing input and the separate electricity and zinc. The native refinery uses its own feedstock and utility assumptions, has limited process-emission coverage and omits the market's finished-lubricant delivery. The reviewed CLIC power, industrial equipment, mining, packaging and aircraft records buy generic European lubricating oil by kilogram. Their exchanges give no oil grade or supplier-specific specification. The existing European lubricant plant supplies the same generic liquid product by mass. Preserve the positive amount and leave recorded process energy, waste treatment and freight in their original exchanges. The UVEK plant uses its own base-oil refining, additives and manufacturing assumptions and omits finished-product market freight. The approval extends only to the enumerated CLIC foreground records. The bipolar plate purchases generic lubricating oil by mass as a manufacturing input. Use the reviewed European plant-gate oil and preserve the separate transport and process operations.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for lubricating oil","lubricating oil","RER","kilogram"],"inventory_sha256": "18c7cb40f7f423cc8d5481f82e6385f5e495ab455c9a49468f5499f5458fd0b8","metadata_sha256": "9c73f5049605605f1a964fe1038960f93f90ff6fc12a0dcdf76e6f72c057c448","reference_outputs": [[1.0,true]]
         },
@@ -173271,15 +173298,19 @@
         "https://zenodo.org/records/24278693 (records 3824 and 3843, negative sodium sulfate by-product)",
         "https://zenodo.org/records/12724733 (0.Precursors rows 118 and 549)",
         "Exact ecoinvent 3.12 European anhydrous sulfate and UVEK 2025 dry European mix checked read-only.",
-        "Read-only EF 3.1 screen of market delivery and UVEK alternatives."
+        "Read-only EF 3.1 screen of market delivery and UVEK alternatives.",
+        "https://zenodo.org/records/24278693 (records 1405)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "987ce0c7c6e85b409639e4c8391d15bd","identity": ["nickel acetate synthesis, baseline supply scenario","nickel acetate","Europe without Switzerland","kilogram"]
         },
         {"code": "9aab49b68da250a5a754f4da530ac3f7","identity": ["nickel acetate synthesis, supply sensitivity, low case","nickel acetate","CA","kilogram"]
+        },
+        {"code": "dbcbc19a776cf5c97481432ec1c45831","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
         }
       ],
-      "reason": "The BAT4EVER baseline and low nickel acetate scenarios model a co-product credit for dry sodium sulfate. Their workbook identifies the by-product and uses the molecular mass of Na2SO4. Use the European UVEK powder mix as the displaced supply, including both Mannheim process production and natural extraction. Both references count kilograms of dry salt, so the original negative amount is preserved. The UVEK model uses its own allocation, process inputs and production shares and ends before final delivery. The omitted delivery is material in some impact categories. The high scenario refers to a different regional market.",
+      "reason": "The BAT4EVER baseline and low nickel acetate scenarios model a co-product credit for dry sodium sulfate. Their workbook identifies the by-product and uses the molecular mass of Na2SO4. Use the European UVEK powder mix as the displaced supply, including both Mannheim process production and natural extraction. Both references count kilograms of dry salt, so the original negative amount is preserved. The UVEK model uses its own allocation, process inputs and production shares and ends before final delivery. The omitted delivery is material in some impact categories. The high scenario refers to a different regional market. The revised Weber foreground retains a separate positive purchase explicitly declared as dry sodium sulfate. Map the purchase to the same dry sodium sulfate powder supply by mass, distinct from the study's separately allocated output. Preserve the positive quantity and native factory-gate boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for sodium sulfate, anhydrite","sodium sulfate, anhydrite","RER","kilogram"],"inventory_sha256": "3a1078fe2dfe9806cbff1a47cc2546d3f406ecfc009691aed215c226539731a6","metadata_sha256": "34a18a00c044aa81ed05fa0869f0876355e2ea4e9b8a21b247663db0f06494e0","reference_outputs": [[1.0,true]]
         },
@@ -192536,7 +192567,9 @@
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 12)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 66)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR3_SiMn_AU_Tasmania, row 19)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs, row 13)"
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs, row 13)",
+        "https://zenodo.org/records/24278693 (records 1415)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "2e170e8522756aae32f107a845fc1616","identity": ["biodiesel production, via fischer-tropsch, from forest product (non-residual), energy allocation","biodiesel, from forest residues","RER","kilogram"]
@@ -192560,9 +192593,11 @@
         {"code": "rawclic-reviewed-0363","identity": ["mining, concentration, production and refining of silicomanganese","silicomanganese","AU","kilogram"]
         },
         {"code": "rawclic-reviewed-0692","identity": ["mining, concentration and production of iron","iron","ZA","kilogram"]
+        },
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         }
       ],
-      "reason": "The five reviewed European forest-biomass Fischer-Tropsch inventories purchase ordinary dolomite separately from silica sand. VTT uses uncalcined dolomite as the corresponding bed material in comparable biomass gasification tests. The native European quarry and mill supply the same raw carbonate mineral by kilogram. Both production models use limestone quarrying as an approximation. Preserve the original mineral mass, separate silica sand and other input demands. The native plant gate omits generic finished delivery. The CLIC records give no supplier, particle specification or delivery route. The Mapochs soft-blowing table separately buys ordinary dolomite and quicklime. Keep the allocated dolomite mass using European quarried and milled dolomite at the plant gate. The additional steelmaking, sintering, silicomanganese and Mapochs iron workbooks buy ordinary dolomite directly by mass. The Shandong stages distinguish it from lime. Use the native quarried and milled carbonate at the plant gate. Keep the reported masses and separately inventoried processing and freight. The workbooks give no specialised mineral grade or finished delivery route.",
+      "reason": "The five reviewed European forest-biomass Fischer-Tropsch inventories purchase ordinary dolomite separately from silica sand. VTT uses uncalcined dolomite as the corresponding bed material in comparable biomass gasification tests. The native European quarry and mill supply the same raw carbonate mineral by kilogram. Both production models use limestone quarrying as an approximation. Preserve the original mineral mass, separate silica sand and other input demands. The native plant gate omits generic finished delivery. The CLIC records give no supplier, particle specification or delivery route. The Mapochs soft-blowing table separately buys ordinary dolomite and quicklime. Keep the allocated dolomite mass using European quarried and milled dolomite at the plant gate. The additional steelmaking, sintering, silicomanganese and Mapochs iron workbooks buy ordinary dolomite directly by mass. The Shandong stages distinguish it from lime. Use the native quarried and milled carbonate at the plant gate. Keep the reported masses and separately inventoried processing and freight. The workbooks give no specialised mineral grade or finished delivery route. Weber's pre-reduced magnetite explicitly uses dry dolomite as a mineral input alongside lime and other additives. Reuse the reviewed quarried and milled dolomite on the same mass basis.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for dolomite","dolomite","RoW","kilogram"],"inventory_sha256": "5a339bd94c6d3264f48232dc52cb78423c34625979b49355b23725cff21323dc","metadata_sha256": "8d5506d512636903978960150350c7c95d4b5be71f2fbd5c91e5c32341bdde73","reference_outputs": [[1.0,true]]
         },
@@ -214584,6 +214619,27 @@
         }
       }
     },
+    "bp-6405b8335e873e4f": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "bad5b97a58c06cf432194d201bdf6f0a05a1063bf45561b319297aef7dd091c4",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
+        }
+      ],
+      "reason": "The bipolar plate inventory identifies core board as a separate board input by kilogram. Use the native European core-board mill. The mill, sourcing and finished delivery differ from the global market. Keep the recorded board mass.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for core board","core board","GLO","kilogram"],"inventory_sha256": "5af1788906efc2a0ef7ff2f134e6bf8e22d10c74e5a755b8ad4ad5fa9a7e6189","metadata_sha256": "aa74206742f2fb76e33885a4a3dbef0fa86089059e75a658edbb625b49e73862","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 11},"identity": ["Core board, at plant","Core board, at plant","RER","kilogram"],"inventory_sha256": "1b203d1c8939062968901f71b64d9cf9e08b140fc79650dde9337cc31e574952","metadata_sha256": "c56ff869a33d0f775e7d08c154d5a2de2e45b6169733a3d81d1e18471b1edf06","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-64066ac74a5d7e88": {
       "confidence": "medium",
       "disposition": "keep",
@@ -223171,15 +223227,19 @@
         "https://eplca.jrc.ec.europa.eu/EUFRP/showProcess.xhtml?stock=SASLAB&uuid=6af6a4f9-80ed-409a-84de-3c60484175b3",
         "Exact UVEK 2025 Chinese battery-grade graphite output and supporting inventory",
         "https://zenodo.org/records/12724733 (4.Anode pastes, row 61)",
-        "https://doi.org/10.1007/s11367-021-01976-0 (corrected supplement, Tables S2-3 and S7-3)"
+        "https://doi.org/10.1007/s11367-021-01976-0 (corrected supplement, Tables S2-3 and S7-3)",
+        "https://zenodo.org/records/24278693 (records 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "d79aabf94a8d7716c4f46a00f4a3b113","identity": ["anode paste, LTO","Anode paste, LTO","JP","kilogram"]
         },
         {"code": "415399fb4c65517e99d1bfc785268c9d","identity": ["graphite anode slurry mixing","anode slurry, graphite","Europe without Switzerland","kilogram"]
+        },
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
         }
       ],
-      "reason": "The revised CLIC LTO anode paste buys battery-grade graphite material separately from carbon black and binders. The native Chinese supplier provides battery-grade graphite by mass without electrode manufacture. Its legacy model adds coke and electricity to a generic graphite inventory. Its feedstock blend and production assumptions differ from the synthetic market. Use it for this paste's grade-specific ingredient and preserve the archived mass. The supplier ends at the factory gate. The graphite slurry recipe uses synthetic battery-grade graphite as an ingredient. Use native battery-grade graphite by mass, with its own coke and electricity model, and keep electrode manufacture and mixing in the foreground.",
+      "reason": "The revised CLIC LTO anode paste buys battery-grade graphite material separately from carbon black and binders. The native Chinese supplier provides battery-grade graphite by mass without electrode manufacture. Its legacy model adds coke and electricity to a generic graphite inventory. Its feedstock blend and production assumptions differ from the synthetic market. Use it for this paste's grade-specific ingredient and preserve the archived mass. The supplier ends at the factory gate. The graphite slurry recipe uses synthetic battery-grade graphite as an ingredient. Use native battery-grade graphite by mass, with its own coke and electricity model, and keep electrode manufacture and mixing in the foreground. The bipolar plate uses synthetic battery-grade graphite as a separately weighed composite ingredient. Reuse the native graphite production proxy and keep the separate polypropylene and plate manufacturing. The legacy graphite production route differs from the synthetic source market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for synthetic graphite, battery grade","synthetic graphite, battery grade","RoW","kilogram"],"inventory_sha256": "10b44dde380547714a138218fb40f3108eea5b1dcb8b41b80a8372ac96bce1b4","metadata_sha256": "9e994bfd0dc0f4969be19d3db4e38337ea3894123c2726ccc870ff0e93879bf7","reference_outputs": [[1.0,true]]
         },
@@ -298031,7 +298091,9 @@
         "https://zenodo.org/records/17348137 (LCI_leaching_recovery, rows 31–189)",
         "Exact UVEK 2025 plant-gate deionised water and regeneration inputs",
         "https://zenodo.org/records/24278693 (records 1340 and 1346)",
-        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=8 (section S2.1 and TEMPO synthesis)"
+        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=8 (section S2.1 and TEMPO synthesis)",
+        "https://zenodo.org/records/24278693 (records 1332)",
+        "https://doi.org/10.1039/C6EE00640J"
       ],
       "foregrounds": [
         {"code": "4e737beeaa365cc4a62f01687c09da81","identity": ["recovery of copper from leachate","recovered copper","GLO","kilogram"]
@@ -298047,9 +298109,11 @@
         {"code": "815dad10eec51e9a9a547a21233879c9","identity": ["production of 4-HO-TEMPO","4-HO-TEMPO","GLO","kilogram"]
         },
         {"code": "e4708565c35985ea38c7000d8c16daef","identity": ["TEMPO-4-sulfate potassium production, for RFB","TEMPO-4-sulfate potassium, electroactive material, RFB","RER","kilogram"]
+        },
+        {"code": "8561a2eecd6e4f8a9bfd165b2a7332e0","identity": ["nickel carbonate production","nickel carbonate, anhydrous, at plant","RER","kilogram"]
         }
       ],
-      "reason": "Five reviewed Francini stages specify deionised water to make reagent or wash solutions. The workbook gives separate gram quantities and no more specific purity grade. Use the native plant-gate deionised water on the same positive kilogram basis, with Swiss energy, ion-exchange regeneration and operating inputs. The native purification uses more electricity. Keep tap water, reagents and separately recorded laboratory electricity as distinct supplies. The two TEMPO foregrounds purchase deionised process water by mass, with no stated analytical purity specification. Reuse the native Swiss deionised water at the plant gate, with its own purification inputs. Keep separate tap water, peroxide purchases and outgoing treatment.",
+      "reason": "Five reviewed Francini stages specify deionised water to make reagent or wash solutions. The workbook gives separate gram quantities and no more specific purity grade. Use the native plant-gate deionised water on the same positive kilogram basis, with Swiss energy, ion-exchange regeneration and operating inputs. The native purification uses more electricity. Keep tap water, reagents and separately recorded laboratory electricity as distinct supplies. The two TEMPO foregrounds purchase deionised process water by mass, with no stated analytical purity specification. Reuse the native Swiss deionised water at the plant gate, with its own purification inputs. Keep separate tap water, peroxide purchases and outgoing treatment. The nickel carbonate inventory buys deionised process water by kilogram to make its aqueous process stream. Keep the recorded water and separate effluent demand. The same UVEK plant-gate water proxy applies.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["water production, deionised","water, deionised","Europe without Switzerland","kilogram"],"inventory_sha256": "4e40ff8ea572ba309f7c22c65c242fa1366359ac8451ee320286c8ac7c05fad6","metadata_sha256": "935a80024c6ecff7e4a20b85ae3d0addf6d1b6c26f10e73d23a37e9312d62514","reference_outputs": [[1.0,true]]
         },
@@ -302172,7 +302236,9 @@
         "https://zenodo.org/records/8074042 (D’Angelo et al., SI-Tables-LCI, catalyst recipes and rows 237–243)",
         "https://doi.org/10.1016/j.heliyon.2024.e27547 (Boyce et al., linked catalyst recipes)",
         "https://www.rsc.org/suppdata/d3/ee/d3ee03875k/d3ee03875k1.pdf (PEM Balance of Plant, original powder bill)",
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni, row 99)"
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni, row 99)",
+        "https://zenodo.org/records/24278693 (records 2715)",
+        "https://clic.psi.ch/datasets/carbon-dioxide-captured-at-steel-production-plant-using-direct-reduction-iron-using-vacuum-pressure-swing-adsorption/"
       ],
       "foregrounds": [
         {"code": "10ef20d83bc15b27de1cf679c2d59c9c","identity": ["kerosene production, via fischer-tropsch, from forest residues, energy allocation","kerosene, from forest residues","RER","kilogram"]
@@ -302212,9 +302278,11 @@
         {"code": "clic-ee6ac1b657e25e3fbbd20c8811a0e42d","identity": ["kerosene production, via fischer-tropsch, from forest product (non-residual), with carbon capture and storage, energy allocation","kerosene, from forest residues","RER","kilogram"]
         },
         {"code": "ef1d6b453668bca852b8e82f54aaef52","identity": ["electrolyzer production, 1MWe, PEM, balance of plant","electrolyzer, 1MWe, PEM, Balance of Plant","RER","unit"]
+        },
+        {"code": "3f45c2eee0911946e8ec6eaec0f7d8b3","identity": ["carbon dioxide, captured at steel production plant using direct reduction iron, using vacuum pressure swing adsorption","carbon dioxide, captured","GLO","kilogram"]
         }
       ],
-      "reason": "The published reverse water–gas shift reactor uses zeolite powder to represent its water sorbent. Table S18 specifies the European powder at the plant by kilogram. The native inventory uses the historical aggregate powder production model. It restores that material and gate after the archived exchange was linked to a delivered market. Keep the original sorbent mass, catalyst demand and lifetime basis. Five European forest-biomass Fischer-Tropsch records buy generic powder by mass. The Brazilian sugarcane-straw record explicitly uses generic dry powder manufacture as an adsorbent-makeup proxy. Both production routes feeding the original market and the native plant use the same historical EMPA average for European Zeolite A powder. Keep the dry powder demand per kilogram of product. The native gate omits market delivery. The conversion preserves the foreground proxy and supplies no additional adsorbent shaping, grade-specific performance or service-life assumptions. The eight reviewed reformer scenarios use the same powder proxy and dose as the native reformers. The supplier models the dry powder, with no change to the foreground's adsorbent function. The two Boyce catalyst recipes, the PEM balance of plant and the BAT4EVER Cyanex 272 synthesis also purchase the same generic powder by mass. The two catalyst records use the powder as a constituent, the equipment bill names it as the ion-exchanger material, and the extractant workbook supplies it as a separate generic powder input. Preserve the published positive kilograms, independently of the foreground's catalyst preparation, equipment assembly or organic chemical formulation. The native European production model omits the delivery stage and carries no additional certification of zeolite grade, performance or shaping.",
+      "reason": "The published reverse water–gas shift reactor uses zeolite powder to represent its water sorbent. Table S18 specifies the European powder at the plant by kilogram. The native inventory uses the historical aggregate powder production model. It restores that material and gate after the archived exchange was linked to a delivered market. Keep the original sorbent mass, catalyst demand and lifetime basis. Five European forest-biomass Fischer-Tropsch records buy generic powder by mass. The Brazilian sugarcane-straw record explicitly uses generic dry powder manufacture as an adsorbent-makeup proxy. Both production routes feeding the original market and the native plant use the same historical EMPA average for European Zeolite A powder. Keep the dry powder demand per kilogram of product. The native gate omits market delivery. The conversion preserves the foreground proxy and supplies no additional adsorbent shaping, grade-specific performance or service-life assumptions. The eight reviewed reformer scenarios use the same powder proxy and dose as the native reformers. The supplier models the dry powder, with no change to the foreground's adsorbent function. The two Boyce catalyst recipes, the PEM balance of plant and the BAT4EVER Cyanex 272 synthesis also purchase the same generic powder by mass. The two catalyst records use the powder as a constituent, the equipment bill names it as the ion-exchanger material, and the extractant workbook supplies it as a separate generic powder input. Preserve the published positive kilograms, independently of the foreground's catalyst preparation, equipment assembly or organic chemical formulation. The native European production model omits the delivery stage and carries no additional certification of zeolite grade, performance or shaping. The published top-gas capture inventory explicitly buys dry zeolite powder as the adsorbent by mass. Reuse the native average zeolite manufacturing proxy and preserve the separate spent adsorbent and its reported mass. Adsorbent grade and shaping are unspecified in the archived purchase.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for zeolite, powder","zeolite, powder","GLO","kilogram"],"inventory_sha256": "e5b4f51f9a19dbdd167d14d490949d590d6026bfd4e57d9d5b869fb0a7391f1e","metadata_sha256": "e6f1035c939d1cacff6dac25d2eea8d9c3256511bf1b495e4b9991a1e4d21ae4","reference_outputs": [[1.0,true]]
         },
@@ -307030,7 +307098,9 @@
         "https://zenodo.org/records/24278693 (records 1118, 1339, 1360 and 1362, declared European hydrogen purchases)",
         "https://doi.org/10.1016/j.heliyon.2024.e27547 (ammonia synthesis, generic merchant hydrogen)",
         "https://pubs.rsc.org/en/content/articlelanding/2024/eb/d4eb00027g (organic flow battery inventories)",
-        "https://patents.google.com/patent/CN115010650A/en (gaseous hydrogen reagent in piperidinol synthesis)"
+        "https://patents.google.com/patent/CN115010650A/en (gaseous hydrogen reagent in piperidinol synthesis)",
+        "https://zenodo.org/records/24278693 (records 2833, 2834)",
+        "https://doi.org/10.1021/es500191g"
       ],
       "foregrounds": [
         {"code": "51530d42ba4f6188010bdebeed664975","identity": ["methanol synthesis, market-average hydrogen, CO2 from DAC","methanol, unpurified","RER","kilogram"]
@@ -307070,6 +307140,10 @@
         {"code": "c8cd361f8ee89f0e1bdedc0d8da6f742","identity": ["4-dimethylamino-2,2,6,6-tetramethylpiperidine production, intermediate 1, for RFB","4-dimethylamino-2,2,6,6-tetramethylpiperidine, intermediate 1, for RFB","RER","kilogram"]
         },
         {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        },
+        {"code": "88031f77cf4ea8b41666c84a7acf8c3c","identity": ["syngas, RWGS, production, for fischer tropsch process, market-average hydrogen","Syngas, RWGS, Production, for Fischer Tropsch process, market-average hydrogen","RER","kilogram"]
+        },
+        {"code": "0614af51f84b11271b6584790b5d4e54","identity": ["carbon monoxide, from RWGS, for fischer tropsch process, market-average hydrogen","Carbon monoxide, from RWGS","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -307078,7 +307152,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (published records 2246 and 2247)","https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/ (reference-flow revision and normalization)","https://doi.org/10.1177/0957650912440549 (source publication)","Exact UVEK 2025 counterpart, Uranium, enriched 4.75%, at URENCO enrichment plant (RER), named material and waste exchanges"],"foregrounds": [{"code": "bf53ba184e572c2f093bbb704db52055","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]},{"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]}],"reason": "Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. Restore the archived liquid-hydrogen purchase at its original mass.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrogen, liquid, at plant","Hydrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "383fb837ce46f39747db5820cd49368fe1b2c3e2961231448a8d8f46252bccc3","metadata_sha256": "7ef635f24bd868b66092afcf4e13eb8b0695896bd50c2edb9af7ac8eacdc5a62","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed methanol-based fuel inventories purchase generic merchant hydrogen as a reagent. The historical liquid label was replaced by the 200-bar gaseous merchant product in ecoinvent 3.10. The helper uses native 25-bar natural-gas steam reforming, public 20-to-200-bar compression electricity as a proxy for the native inlet pressure, and a published 200-bar regional trailer scenario. The road model represents both trips per net payload, using the native lorry at its reference load. The helper uses a single regional road scenario for the European market, which also includes rail. It represents delivery before unloading or customer-side conditioning, with no separate compressor or trailer fabrication inventory. Preserve the original hydrogen mass and any separately modelled process energy. Two published rare-earth recipes name the same European hydrogen supply as their proxy for oxide pre-reduction. The terbium recipe uses the documented legacy 3.9 label. The normal ecoinvent migration resolves it to the same gaseous merchant product. Both recipes explicitly exclude separate liquefaction. The existing model covers the European supply proxy used in those recipes and preserves the recorded hydrogen mass and foreground reduction process. The supplier model does not infer a plant location. The two CLIC magnet recipes buy the same European gaseous merchant product for hydrogen decrepitation. The 200-bar delivery pressure describes the merchant supply. The foreground separately models the decrepitation energy and hydrogen release on sintering. This approval preserves both exchanges and the purchased mass without adding process energy or assuming a particular supplier or plant site. The European tungsten carbide case buys gaseous merchant hydrogen for oxygen removal. Use the existing 200-bar European delivery helper for this archived supply link. The delivery pressure refers to the supplier, and the original reduction process and hydrogen quantity are preserved. The helper uses its established steam-reforming, compression and road delivery assumptions. The catalyst model uses hydrogen to reduce nickel oxide. The historic liquid label is a supply proxy. Hydrogen is consumed as gas and the migrated European supplier is merchant compressed hydrogen. Reuse the existing delivered gas helper, with its European reforming, compression and road transport. The helper represents merchant supply and adds no process-side heating or dilution. Preserve the reagent mass. The four reviewed chemical inventories buy the same generic European hydrogen by mass. The ammonia inventory uses merchant feedstock. The two piperidine inventories use gaseous hydrogen as a reactant. The methyl viologen foreground preserves the inherited generic European purchase. The archive gives no independent cryogenic delivery specification for these uses. The ecoinvent migration identifies the European 200-bar merchant gas as the successor to the older liquid-labelled market. Reuse the existing European delivered supply, including its reforming, compression and road scenario. Retain the positive hydrogen mass and all separate process inputs.",
+      "reason": "The reviewed methanol-based fuel inventories purchase generic merchant hydrogen as a reagent. The historical liquid label was replaced by the 200-bar gaseous merchant product in ecoinvent 3.10. The helper uses native 25-bar natural-gas steam reforming, public 20-to-200-bar compression electricity as a proxy for the native inlet pressure, and a published 200-bar regional trailer scenario. The road model represents both trips per net payload, using the native lorry at its reference load. The helper uses a single regional road scenario for the European market, which also includes rail. It represents delivery before unloading or customer-side conditioning, with no separate compressor or trailer fabrication inventory. Preserve the original hydrogen mass and any separately modelled process energy. Two published rare-earth recipes name the same European hydrogen supply as their proxy for oxide pre-reduction. The terbium recipe uses the documented legacy 3.9 label. The normal ecoinvent migration resolves it to the same gaseous merchant product. Both recipes explicitly exclude separate liquefaction. The existing model covers the European supply proxy used in those recipes and preserves the recorded hydrogen mass and foreground reduction process. The supplier model does not infer a plant location. The two CLIC magnet recipes buy the same European gaseous merchant product for hydrogen decrepitation. The 200-bar delivery pressure describes the merchant supply. The foreground separately models the decrepitation energy and hydrogen release on sintering. This approval preserves both exchanges and the purchased mass without adding process energy or assuming a particular supplier or plant site. The European tungsten carbide case buys gaseous merchant hydrogen for oxygen removal. Use the existing 200-bar European delivery helper for this archived supply link. The delivery pressure refers to the supplier, and the original reduction process and hydrogen quantity are preserved. The helper uses its established steam-reforming, compression and road delivery assumptions. The catalyst model uses hydrogen to reduce nickel oxide. The historic liquid label is a supply proxy. Hydrogen is consumed as gas and the migrated European supplier is merchant compressed hydrogen. Reuse the existing delivered gas helper, with its European reforming, compression and road transport. The helper represents merchant supply and adds no process-side heating or dilution. Preserve the reagent mass. The four reviewed chemical inventories buy the same generic European hydrogen by mass. The ammonia inventory uses merchant feedstock. The two piperidine inventories use gaseous hydrogen as a reactant. The methyl viologen foreground preserves the inherited generic European purchase. The archive gives no independent cryogenic delivery specification for these uses. The ecoinvent migration identifies the European 200-bar merchant gas as the successor to the older liquid-labelled market. Reuse the existing European delivered supply, including its reforming, compression and road scenario. Retain the positive hydrogen mass and all separate process inputs. The CO and syngas variants explicitly use market-average hydrogen as the positive RWGS reactant by kilogram. The same migration replaces their inherited liquid-labelled market with the European gaseous merchant input used in the reviewed methanol fuel routes. Reuse the existing delivery model and preserve the separate reactor and fuel synthesis.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for hydrogen, gaseous, medium pressure, merchant","hydrogen, gaseous, medium pressure, merchant","RER","kilogram"],"inventory_sha256": "2b6aed2a65cf9fd4acfb89981bf8e1ad8bba6e234c83e21e398519f99bf97dbe","metadata_sha256": "a7b59913d7d28e3530f3437dbaf878a1ac6f96b7bc92017982451e8ddf9ab1a4","reference_outputs": [[1.0,true]]
         }
@@ -319375,6 +319449,27 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, softwood, dried (u=10%), planed","sawnwood, softwood, dried (u=10%), planed","CH","cubic meter"],"inventory_sha256": "f2ae4c8dcd1beeb6161989630046093a9890518b8e20cbcb7b6cc12f3489d3af","metadata_sha256": "cdb58151924d3c0bddc028c89b1c192e02fb346979d5131ae41cd00b7ed3297e","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sawnwood, production mix, softwood, dried (u=10%), planed, at sawmill","Sawnwood, production mix, softwood, dried (u=10%), planed, at sawmill","CH","cubic meter"],"inventory_sha256": "f8f84c4faa3b1b95becd3f9123c097abccabfb544c3f1f0b8f2cc9a4335f907d","metadata_sha256": "de6ed4981e763c4669d57b45d6d0dc7c80fa7137ad936ed1a3851fe806ee7413","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-93ee78d8de9d24cd": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "4e773dc26c69eea3d3d41c16170186be398c2a0b652e9e4f0e6091e14f8cb2df",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
+        }
+      ],
+      "reason": "The bipolar plate exchange specifically labels this packaging input particle board. Use native uncoated particleboard by cubic metre. The composite plate and other packaging inputs stay separate. The archived specification leaves the board adhesive unspecified.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for laminated timber element, transversally prestressed, for outdoor use","laminated timber element, transversally prestressed, for outdoor use","RER","cubic meter"],"inventory_sha256": "8e1af9e72654181f6327bafa4fb57cf5df5cc911b9dad32353c641f9fcd399df","metadata_sha256": "ea10efd61715b6999f199dffeff9b615119e254da0fbe1479aba9b0c2d47c230","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 42},"identity": ["Particleboard, average glue mix, uncoated, at plant","Particleboard, average glue mix, uncoated, at plant","RER","cubic meter"],"inventory_sha256": "05f136655bd862ebac9f898942760c42b9feea57c14135190dfda49169c22eb8","metadata_sha256": "cf38041260b3b9f2a485802a04a979dca5301dbb1770432a79c37036549f4929","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -353923,6 +354018,27 @@
         }
       }
     },
+    "bp-a3c515458cd0a130": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "613374013aa1a05edde2ce7791d42991eea950be3c601130e15d295fb75bad2b",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1416)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
+        }
+      ],
+      "reason": "The magnetite inventory records generic unleaded petrol as a positive mining fuel purchase. Use the European regional-storage fuel on the recorded mass basis. Its refining blend and regional delivery are proxies. Preserve the foreground's machinery and emission exchanges.",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 115},"identity": ["market for petrol, unleaded","petrol, unleaded","RoW","kilogram"],"inventory_sha256": "3dec24fa8d0cc3d82fe1e1152824705bf724dd92bdc71112df3d4f71def42025","metadata_sha256": "7d7b5cd20f840bcb48d927c9ea7be0208153ed5ecb9a9287c19a13f7a780d1c2","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 16},"identity": ["Petrol, at regional storage","Petrol, at regional storage","RER","kilogram"],"inventory_sha256": "ddd8d5773b048cb5363b93ed968ff73563c6a3487fabd95cc4453ec943772e52","metadata_sha256": "29f6ab1d925a8027af417a3e685e09dcf803384687f41d62f3439836148816e0","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-a3c7180f1d090b09": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 9},"identity": ["chlorobenzenes production, benzene chlorination","p-dichlorobenzene","RER","kilogram"],"inventory_sha256": "536d8167ed605fc587cb3886838c5ae28517a312583afdc1b285508dac69e3bc","metadata_sha256": "2b8939cc8bad505d1ad3b15e420a7751880564ca2fcd5923381a99f20f46d74d","reference_outputs": [[1.0,true]],"role": "source"
@@ -358657,13 +358773,17 @@
       "fingerprint": "3983bfe4f8414f4221398611bf7a99ab1a793acc8be534debccd1ac3c6f6edb6",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC archive record 351)",
-        "Exact UVEK 2025 and ecoinvent 3.12 cut-off reference flow and functional scope"
+        "Exact UVEK 2025 and ecoinvent 3.12 cut-off reference flow and functional scope",
+        "https://zenodo.org/records/24278693 (records 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "710c7514bba9b2da174d10bacdbbfac0","identity": ["photovoltaic panel installation, 0.5kWp, perovskite","photovoltaic panel, perovskite","DE","unit"]
+        },
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
         }
       ],
-      "reason": "The perovskite module wrapper specifies a European flat pallet for packaging by item. The native inventory supplies the same pallet by item. The source market adds final distribution and the native production assumptions differ. Preserve the pallet fraction and the separate corrugated box without imposing another reuse or lifetime factor.",
+      "reason": "The perovskite module wrapper specifies a European flat pallet for packaging by item. The native inventory supplies the same pallet by item. The source market adds final distribution and the native production assumptions differ. Preserve the pallet fraction and the separate corrugated box without imposing another reuse or lifetime factor. The Weber bipolar plate buys a European flat pallet as a packaging item. Keep the recorded fraction with the native pallet in the same item unit and native end-at-plant boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for EUR-flat pallet","EUR-flat pallet","RER","unit"],"inventory_sha256": "8a291a7948d1d0358e86658dbc12d559a4b6e00d8964566282d26c4e6ad7d89c","metadata_sha256": "2b3f50a6582a93c32a1e22af70fe83f68a69319e5542aaa1a6048378098695a7","reference_outputs": [[1.0,true]]
         },
@@ -389346,7 +389466,9 @@
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S3)",
         "https://zenodo.org/records/24278693 (record 5011)",
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 74)",
-        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Table B-1, sourced from Chen et al.)"
+        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Table B-1, sourced from Chen et al.)",
+        "https://zenodo.org/records/24278693 (records 1405)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0136","identity": ["mining, concentration, production and refining of cobalt","cobalt","AU","kilogram"]
@@ -389358,6 +389480,8 @@
         {"code": "rawclic-reviewed-0679","identity": ["vanadium pentoxide production, through calcium roasting in china","vanadium pentoxide","CN","kilogram"]
         },
         {"code": "rawclic-reviewed-0687","identity": ["vanadium pentoxide production, through pansteel route in china","vanadium pentoxide","CN","kilogram"]
+        },
+        {"code": "dbcbc19a776cf5c97481432ec1c45831","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
         }
       ],
       "mass_basis": {
@@ -389367,7 +389491,7 @@
         "source_mass_fraction": 0.21,
         "target_mass_fraction": 1
       },
-      "reason": "The two Australian high-pressure acid leaching inventories credit the same co-produced ammonium sulfate by mass after allocation between nickel and cobalt. The workbook uses a generic ammonium sulfate market for the displaced product. Match its nominal 21% fertiliser grade to the native storehouse supplier in kilograms of nitrogen. Keep the negative credit and the published allocation. The European supplier models its own production portfolio and distribution. Zhang et al., Table S4 lists the positive precipitation reagent by ammonium sulfate compound mass. Use the existing native regional storehouse supply and its nominal 21 percent nitrogen basis. The source gives no assay, named supplier or solution concentration. The native model uses its own European supply mix and distribution. The calcium-roasting and Pangang vanadium workbooks also buy ammonium sulfate by compound mass. Zhang et al. report the calcium-roasting dose, and the Pangang purchase reproduces Chen et al.'s ammonium sulfate dose to the published precision after the workbook's roughly 48% allocation. Retain those positive demands and use the same native nominal 21% nitrogen basis. The native storehouse uses its own European supply and delivery.",
+      "reason": "The two Australian high-pressure acid leaching inventories credit the same co-produced ammonium sulfate by mass after allocation between nickel and cobalt. The workbook uses a generic ammonium sulfate market for the displaced product. Match its nominal 21% fertiliser grade to the native storehouse supplier in kilograms of nitrogen. Keep the negative credit and the published allocation. The European supplier models its own production portfolio and distribution. Zhang et al., Table S4 lists the positive precipitation reagent by ammonium sulfate compound mass. Use the existing native regional storehouse supply and its nominal 21 percent nitrogen basis. The source gives no assay, named supplier or solution concentration. The native model uses its own European supply mix and distribution. The calcium-roasting and Pangang vanadium workbooks also buy ammonium sulfate by compound mass. Zhang et al. report the calcium-roasting dose, and the Pangang purchase reproduces Chen et al.'s ammonium sulfate dose to the published precision after the workbook's roughly 48% allocation. Retain those positive demands and use the same native nominal 21% nitrogen basis. The native storehouse uses its own European supply and delivery. The vanadium pentoxide inventory buys ammonium sulfate by dry compound mass. Reuse the positive reagent approval and convert the compound mass to kilograms of nitrogen using the native nominal 21 percent grade.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for ammonium sulfate","ammonium sulfate","RoW","kilogram"],"inventory_sha256": "08fa5f9a2762657a3343a8659f6df8108b5f07fc53cff9d7b3ae36c6d6cdfb67","metadata_sha256": "66ee38ae9588a00425e69a79b5a839f7b6cc32d9217fcc581b9d316ae16a0412","reference_outputs": [[1.0,true]]
         },
@@ -425510,15 +425634,19 @@
       "fingerprint": "2a29d7e79e31c50408038f6db2c3477b345147b912c2a1cf7afb5219b31f19bd",
       "foreground_scope_evidence": [
         "https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13)",
-        "https://zenodo.org/records/24278693 (records 1407 and 1417, inventory and allocation notes)"
+        "https://zenodo.org/records/24278693 (records 1407 and 1417, inventory and allocation notes)",
+        "https://zenodo.org/records/24278693 (records 1405)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "af3094a745d77168256103f4b698cb84","identity": ["treatment of stack, for VRFB system","used stack, for VRFB system","RER","kilogram"]
         },
         {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        },
+        {"code": "dbcbc19a776cf5c97481432ec1c45831","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
         }
       ],
-      "reason": "The original cut-off stack retirement inventory hands unsorted ferrous scrap to the Recycled Content cut-off stock by kilogram, at the point of separation. The archived CLIC copy records the same handoff via a market with upstream scrap transport. Reuse the approved input-free cut-off stock for this exact handoff. Preserve the negative material exchange and the separate foreground dismantling energy and waste services. The Weber slag inventory lists unsorted ferrous scrap leaving the process. Its economic allocation assigns the process burdens to steel and vanadium slag. Use the existing cut-off stock at the point of separation, preserving the negative mass and the separate slag, waste and emission exchanges.",
+      "reason": "The original cut-off stack retirement inventory hands unsorted ferrous scrap to the Recycled Content cut-off stock by kilogram, at the point of separation. The archived CLIC copy records the same handoff via a market with upstream scrap transport. Reuse the approved input-free cut-off stock for this exact handoff. Preserve the negative material exchange and the separate foreground dismantling energy and waste services. The Weber slag inventory lists unsorted ferrous scrap leaving the process. Its economic allocation assigns the process burdens to steel and vanadium slag. Use the existing cut-off stock at the point of separation, preserving the negative mass and the separate slag, waste and emission exchanges. The economically allocated vanadium pentoxide inventory has a separate negative unsorted iron scrap flow. Reuse the same point-of-separation stock as the upstream Weber vanadium slag and preserve the mass and separate process allocation.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for iron scrap, unsorted","iron scrap, unsorted","GLO","kilogram"],"inventory_sha256": "ca70e9542f74f4da353b0305c928d813411f0695f032b96bc87c79b870338593","metadata_sha256": "03e60fe071c762c74ff140d335eaa8870e61694cf90516d4610f61c193d07933","reference_outputs": [[1.0,true]]
         }
@@ -475479,6 +475607,27 @@
         }
       }
     },
+    "bp-dc31a9f499822217": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "reviewed CLIC manufacturing material purchase",
+      "fingerprint": "a3bd0ba6368f8eb5c90036327052646239d8aadbff3451a7f46098a169f8ec54",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1382)",
+        "https://doi.org/10.1021/acs.est.8b02073"
+      ],
+      "foregrounds": [
+        {"code": "ff3d576ead8245a872d5e3c418ff6834","identity": ["bipolar plate production, for VRFB system","bipolar plate, for VRFB system","RER","kilogram"]
+        }
+      ],
+      "reason": "The bipolar plate exchange identifies bleached board. Use the native European solid bleached board by kilogram with its own pulping and bleaching model. Keep the recorded mass and separate core board, pallet and particleboard.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid bleached and unbleached board carton","solid bleached and unbleached board carton","RER","kilogram"],"inventory_sha256": "199e8b948e092330f111aadda3ec3a67b91e37a0dc56793dc3c9586d97393721","metadata_sha256": "f1b944e82e01f4f0f85bb81f9a2be14085efa87b72b35e865549de7d8f68fb40","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 46},"identity": ["Solid bleached board, SBB, at plant","Solid bleached board, SBB, at plant","RER","kilogram"],"inventory_sha256": "b1f8ad47dbc25b8384ab4e50caa339f18e180910f327b36f12028878232bf292","metadata_sha256": "8c4c5c4001f2e0f8ca7320a99dbdc756b44d2865a1d2982bf927917a18f2bdf0","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-dc338f364a79dbb4": {
       "disposition": "reject",
       "family": "land use",
@@ -493430,7 +493579,9 @@
         "https://doi.org/10.1016/j.jclepro.2022.131327 (Da Silva Lima et al., Tables 1 and 2, plant inputs by group)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR, row 64)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 91)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN, row 84)"
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN, row 84)",
+        "https://zenodo.org/records/24278693 (records 1407)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0369","identity": ["ferromolybdenum production and refining","ferromolybdenum","US","kilogram"]
@@ -493448,9 +493599,11 @@
         {"code": "rawclic-reviewed-0259","identity": ["refining of steel in shandong, china","steel","CN-SD","kilogram"]
         },
         {"code": "rawclic-reviewed-0265","identity": ["refining of steel through basic oxygen furnace in china","steel","CN","kilogram"]
+        },
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         }
       ],
-      "reason": "The FeMo charges buy scrap as a positive iron-bearing feed. The source market includes sorting and pressing. The native European process includes collection, transport to the scrap yard, sorting and pressing, with its own freight modes, sourcing and preparation estimates. It supplies prepared scrap before furnace use and final delivery. Keep each recorded mass and the separate pellet charge. The Mapochs soft-blowing step uses iron scrap already sorted and pressed. Keep its allocated mass using previously reviewed prepared scrap. Native European collection and preparation serve as proxies. The Araxá ferroniobium inventory buys prepared iron scrap as an iron-bearing feed. Use the native European collection, sorting and pressing model for the recorded positive mass. European scrap supply and its preparation serve as proxies, with delivery ending at the scrap yard. The Brazilian crude steel, Shandong refining and Chinese basic oxygen furnace workbooks explicitly buy sorted and pressed iron scrap. Reuse the European collection, sorting and pressing inventory at the published positive mass. Its input mix and supply to the scrap yard approximate these regional markets. Keep separate steel scrap inputs and credits.",
+      "reason": "The FeMo charges buy scrap as a positive iron-bearing feed. The source market includes sorting and pressing. The native European process includes collection, transport to the scrap yard, sorting and pressing, with its own freight modes, sourcing and preparation estimates. It supplies prepared scrap before furnace use and final delivery. Keep each recorded mass and the separate pellet charge. The Mapochs soft-blowing step uses iron scrap already sorted and pressed. Keep its allocated mass using previously reviewed prepared scrap. Native European collection and preparation serve as proxies. The Araxá ferroniobium inventory buys prepared iron scrap as an iron-bearing feed. Use the native European collection, sorting and pressing model for the recorded positive mass. European scrap supply and its preparation serve as proxies, with delivery ending at the scrap yard. The Brazilian crude steel, Shandong refining and Chinese basic oxygen furnace workbooks explicitly buy sorted and pressed iron scrap. Reuse the European collection, sorting and pressing inventory at the published positive mass. Its input mix and supply to the scrap yard approximate these regional markets. Keep separate steel scrap inputs and credits. The cast-iron inventory buys the sorted and pressed iron scrap charge by mass. The native processed scrap retains the preparation boundary and European sourcing is a proxy for the delivered market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for iron scrap, sorted, pressed","iron scrap, sorted, pressed","RoW","kilogram"],"inventory_sha256": "dec904fd5ffeb3f4d5aebe565c422e97f2dda6ffafef0f7ec26feb8d460bfbf0","metadata_sha256": "6bd16b06df9eb154ae0e9fc57cc52a9fc44cd4099e4fa738e44a3a733a60c3ea","reference_outputs": [[1.0,true]]
         },

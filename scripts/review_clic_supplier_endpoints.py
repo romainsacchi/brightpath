@@ -18149,7 +18149,104 @@ def reviewed_clic_endpoints():
     reviews["bp-d77c499a4733bd9a"] = _reviewed_static_nca_pack()
     reviews["bp-3f2bdc14588c01de"] = _reviewed_static_nmc_pack("NMC532")
     reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
+    reviews.update(_reviewed_premise_material_purchases())
     return reviews
+
+
+def _reviewed_premise_material_purchases():
+    """Use native material supplies for the reviewed CLIC manufacturing purchases."""
+    weber = "https://doi.org/10.1021/acs.est.8b02073"
+    zhang = "https://doi.org/10.1016/j.resconrec.2023.107362"
+    purchases = (
+        (
+            "bp-a3c515458cd0a130",
+            "Petrol, at regional storage",
+            "RER",
+            "kilogram",
+            1416,
+            weber,
+            "The magnetite inventory records generic unleaded petrol as a positive mining fuel purchase. "
+            "Use the European regional-storage fuel on the recorded mass basis. Its refining blend and "
+            "regional delivery are proxies. Preserve the foreground's machinery and emission exchanges.",
+        ),
+        (
+            "bp-2016f06332c370d1",
+            "Ferromanganese, high-coal, 74.5% Mn, at regional storage",
+            "RER",
+            "kilogram",
+            1417,
+            weber,
+            "The slag recipe uses the named high-carbon ferromanganese at 74.5 percent manganese as an "
+            "alloy charge. Keep the purchased mass and use the native same-grade European alloy supply. "
+            "Its ore feed, smelting, coproducts and storage reflect the European model.",
+        ),
+        (
+            "bp-12a50a02dac97d63",
+            "Sodium tetrahydroborate, at plant",
+            "GLO",
+            "kilogram",
+            1316,
+            zhang,
+            "The PVDF binder inventory buys sodium tetrahydroborate (sodium borohydride) by mass. "
+            "The native Brown-Schlesinger chemical supply produces the same reagent. Keep the recorded "
+            "mass and use the native process allocation and factory-gate boundary.",
+        ),
+        (
+            "bp-93ee78d8de9d24cd",
+            "Particleboard, average glue mix, uncoated, at plant",
+            "RER",
+            "cubic meter",
+            1382,
+            weber,
+            "The bipolar plate exchange specifically labels this packaging input particle board. "
+            "Use native uncoated particleboard by cubic metre. The composite plate and other packaging "
+            "inputs stay separate. The archived specification leaves the board adhesive unspecified.",
+        ),
+        (
+            "bp-6405b8335e873e4f",
+            "Core board, at plant",
+            "RER",
+            "kilogram",
+            1382,
+            weber,
+            "The bipolar plate inventory identifies core board as a separate board input by kilogram. "
+            "Use the native European core-board mill. The mill, sourcing and finished delivery differ "
+            "from the global market. Keep the recorded board mass.",
+        ),
+        (
+            "bp-dc31a9f499822217",
+            "Solid bleached board, SBB, at plant",
+            "RER",
+            "kilogram",
+            1382,
+            weber,
+            "The bipolar plate exchange identifies bleached board. Use the native European solid "
+            "bleached board by kilogram with its own pulping and bleaching model. Keep the recorded "
+            "mass and separate core board, pallet and particleboard.",
+        ),
+        (
+            "bp-1db267d42c18e2bd",
+            "Recultivation, limestone mine",
+            "CH",
+            "square meter",
+            1416,
+            weber,
+            "The magnetite inventory uses the historical ilmenite mine recultivation market by area. "
+            "Its supplier already uses Swiss limestone mine recultivation as a proxy for topsoil cover "
+            "and restoration. Use the same native service by square metre and keep the area separate "
+            "from mine operation. The native restoration model represents that historic assumption.",
+        ),
+    )
+    return {
+        rule_id: {
+            "target": _native(name, location, unit),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": [f"https://zenodo.org/records/24278693 (CLIC record {record_id})", source],
+        }
+        for rule_id, name, location, unit, record_id, source, reason in purchases
+    }
 
 
 def _reviewed_marine_induction_motor():

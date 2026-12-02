@@ -16550,6 +16550,18 @@ component versions. Their chains still have background supplier gaps.
 `Zhang et al., supplementary Table S2 <https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf>`_,
 `Weber et al., vanadium flow battery <https://doi.org/10.1021/acs.est.8b02073>`_.
 
+For the Weber inventories selected by Premise, reuse native supplies for
+the weighed South African coal, dolomite, prepared iron scrap and
+ammonium sulfate. Keep the separate negative iron scrap handoff at the
+recycling cut-off. The mine equipment keeps its installed conveyor length
+and machinery mass. The bipolar-plate model keeps the recorded graphite,
+pallet, lubricant and board purchases. Its exchange notes identify
+particleboard and bleached board, which guide the choice of native
+suppliers. The native production and delivery assumptions represent
+proxies for the original markets.
+`Weber et al., supporting inventory <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Published CLIC inventory and exchange notes <https://zenodo.org/records/24278693>`_.
+
 Coal-based methane production uses the low-pressure hydrogen inventory
 linked in its published CLIC exchange table. The original Premise workbook
 identifies the same input by kilogram. An ecoinvent supplier has the same

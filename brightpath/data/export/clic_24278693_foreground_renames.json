@@ -6421,6 +6421,68 @@
           }
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": 0,
+      "basis": "The published retained-design revision disables the overlapping historical waste allowance. The archived technosphere exchange has fixed zero demand.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1136, retained-design alignment and zero waste exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1136,
+          "consumer_publication": 4322,
+          "exchange_index": 11,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "7c10694c549aee692b5e95298a2fa159",
+            "identity": [
+              "terminals production, for Li-O2 battery",
+              "terminals",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": 0,
+      "basis": "The published retained-design revision disables the overlapping historical waste allowance. The archived technosphere exchange has fixed zero demand.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1139, retained-design alignment and zero waste exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1139,
+          "consumer_publication": 4324,
+          "exchange_index": 13,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "0dcecde570d57621218ff010e65cce9d",
+            "identity": [
+              "module packaging, for Li-O2 battery",
+              "module packaging",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
     }
   ]
 }
