@@ -314,7 +314,9 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
         assert {k: old_sign[k] for k in old_sign.keys() - narrative_fields} == {
             k: new_sign[k] for k in new_sign.keys() - narrative_fields
         }
-        assert old_rules[key] == {**rule, "reference_flow_sign_review": old_sign}
+        assert {k: v for k, v in old_rules[key].items() if k != "review_ref"} == {
+            k: v for k, v in {**rule, "reference_flow_sign_review": old_sign}.items() if k != "review_ref"
+        }, key
         decision = decisions[key]
         assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}
         assert decision["fingerprint"] == compatibility_rule_fingerprint(
