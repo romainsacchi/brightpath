@@ -18150,7 +18150,30 @@ def reviewed_clic_endpoints():
     reviews["bp-3f2bdc14588c01de"] = _reviewed_static_nmc_pack("NMC532")
     reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
     reviews.update(_reviewed_premise_material_purchases())
+    reviews["bp-6e92a90be37a3d27"] = _reviewed_spent_zeolite_landfill()
     return reviews
+
+
+def _reviewed_spent_zeolite_landfill():
+    """Use native mineral landfill for the reviewed spent gas adsorbent."""
+    return {
+        "target": _native("Disposal, zeolite, 5% water, to construction waste landfill", "CH", "kilogram"),
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The top-gas capture inventory retires the same mass of zeolite adsorbent as it buys. "
+            "Its source market sends the solid to inert landfill. Use the native landfill for mineral "
+            "zeolite on the recorded waste mass and convert the negative exchange to a positive "
+            "treatment demand. The native residue moisture, leaching and site conditions are a proxy. "
+            "The selected landfill begins at waste receipt and omits the market's collection freight."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (record 2715, equal new and spent zeolite masses)",
+            "https://clic.psi.ch/datasets/carbon-dioxide-captured-at-steel-production-plant-using-direct-reduction-iron-using-vacuum-pressure-swing-adsorption/",
+            "https://www.doka.ch/13_V_building_material_disposal.pdf (native mineral landfill inventory)",
+            "Exact ecoinvent 3.12 Rest-of-World waste-zeolite market, its inert landfill supplier and native UVEK 2025 disposal.",
+        ],
+    }
 
 
 def _reviewed_premise_material_purchases():

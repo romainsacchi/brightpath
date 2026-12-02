@@ -16562,6 +16562,14 @@ proxies for the original markets.
 `Weber et al., supporting inventory <https://doi.org/10.1021/acs.est.8b02073>`_,
 `Published CLIC inventory and exchange notes <https://zenodo.org/records/24278693>`_.
 
+The direct-reduction top-gas capture inventory (2715) buys dry zeolite
+powder and retires the same mass after use. It uses the native European
+powder and the native landfill for mineral zeolite. The conversion
+expresses spent zeolite as a positive landfill demand by kilogram.
+The native landfill starts at waste receipt and uses its own moisture
+and leaching assumptions.
+`Published CLIC top-gas capture inventory <https://clic.psi.ch/datasets/carbon-dioxide-captured-at-steel-production-plant-using-direct-reduction-iron-using-vacuum-pressure-swing-adsorption/>`_.
+
 Coal-based methane production uses the low-pressure hydrogen inventory
 linked in its published CLIC exchange table. The original Premise workbook
 identifies the same input by kilogram. An ecoinvent supplier has the same

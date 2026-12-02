@@ -240315,6 +240315,29 @@
         }
       }
     },
+    "bp-6e92a90be37a3d27": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "spent zeolite from waste-gas adsorption",
+      "fingerprint": "3bf34170473cf6001ac481aa96743629bd381dcfd914eb732fd499c412b9872c",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 2715, equal new and spent zeolite masses)",
+        "https://clic.psi.ch/datasets/carbon-dioxide-captured-at-steel-production-plant-using-direct-reduction-iron-using-vacuum-pressure-swing-adsorption/",
+        "https://www.doka.ch/13_V_building_material_disposal.pdf (native mineral landfill inventory)",
+        "Exact ecoinvent 3.12 Rest-of-World waste-zeolite market, its inert landfill supplier and native UVEK 2025 disposal."
+      ],
+      "foregrounds": [
+        {"code": "3f45c2eee0911946e8ec6eaec0f7d8b3","identity": ["carbon dioxide, captured at steel production plant using direct reduction iron, using vacuum pressure swing adsorption","carbon dioxide, captured","GLO","kilogram"]
+        }
+      ],
+      "reason": "The top-gas capture inventory retires the same mass of zeolite adsorbent as it buys. Its source market sends the solid to inert landfill. Use the native landfill for mineral zeolite on the recorded waste mass and convert the negative exchange to a positive treatment demand. The native residue moisture, leaching and site conditions are a proxy. The selected landfill begins at waste receipt and omits the market's collection freight.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste zeolite","waste zeolite","RoW","kilogram"],"inventory_sha256": "8aa05d7f2e8584b87d70cca25221cf63346e441af12be383ce345066a2afd8f3","metadata_sha256": "5a89b9d959d891c5dec7f7b99db2ae3261734166fce031700a5797db1f7bc906","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 18},"identity": ["Disposal, zeolite, 5% water, to construction waste landfill","Disposal, zeolite, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "99364d8abf9726ca3ba2bd00afb5398b402a814a1e2b6ebc8488f95c0654d892","metadata_sha256": "2d6903eec050826625a98f405cb59ee743e87750a5d682eb661021c3598ed86d","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-6e93ce41f64f3cfd": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
