@@ -34002,22 +34002,19 @@
       }
     },
     "bp-10799085709611fb": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 63},"identity": ["glider production, electric scooter","glider, for electric scooter","GLO","kilogram"],"inventory_sha256": "ef7aaaba6bfedb25b3ec26d4bf8a8a0985a7817071a70693a8c2f94435f49601","metadata_sha256": "a1424342540c6869d45863d908fad6ca68fe2d41bea6e33f22f065393ba96a26","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for used glider, electric scooter","used glider, electric scooter","GLO","kilogram"],"inventory_sha256": "3cbdd7a38ddd5abd4e4ec97981573122decea06fa291b328b3b1404a9e2f9b9c","metadata_sha256": "6e52c3eadd0d8e8f8e8567cf6f0800152e1825d656b5f418e1825f3402252529","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 15},"identity": ["treatment of used glider, electric scooter, shredding","used glider, electric scooter","GLO","kilogram"],"inventory_sha256": "da5eb89ab9629697860f27851bdca9f6ecb90fb3abbf00fe91c8b740ab1034d1","metadata_sha256": "b6fc10ccffdb205eb4c02ce7d9b9b68f2b0665726888ebac4261ab18846e2e1b","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 5},"identity": ["Disposal, glider, for electric scooter","Disposal, glider, for electric scooter","RER","kilogram"],"inventory_sha256": "541f7904f0f47b6930aa9bfad4de256118e902c95019c489ee4a48e5fa98aba6","metadata_sha256": "c5739b6c232b9b5494bc7deb23dbd2b7e4f38606f3fbf2b6c27010c554b9baeb","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "bfa789e40a29184c7db580001d4de49ad57f9ca8509da0c099061082870dab7e",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 3088)",
+        "Exact UVEK 2025 electric scooter glider inventory",
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+      ],
+      "foregrounds": [
+        {"code": "19b8495a074e0d84094ddacb36ba99cc","identity": ["motorbike, battery electric, 11-35kW","Motorbike, battery electric, 11-35kW","CH","unit"]
         }
       ],
-      "disposition": "reject",
-      "family": "scooter-glider-lifecycle-boundary",
-      "fingerprint": "b786564f04ef82a0aeaf554c2069fa27fb7f6d9abe6c17c5cf87c1d12ab12949",
-      "reason": "Both manufacture the same electric-scooter body and include its end-of-life treatment. The source end-of-life branch sends most of the glider plastic fraction to landfill or dump treatment, while the UVEK branch incinerates the entire fraction. The source market still includes that end-of-life treatment.",
+      "reason": "Use the native electric scooter glider on the same mass basis for this Swiss motorbike. Both inventories include the glider's eventual waste treatment. The receiving Swiss background incinerates plastics instead of the landfill and dump routes used in most of the source disposal mix. This is a regional disposal scenario for the same vehicle component. Keep the archived glider kilograms, freight, and separate facility-only dismantling.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for glider, for electric scooter","glider, for electric scooter","GLO","kilogram"],"inventory_sha256": "631a2b76f30b0d663c55e33eb072126ef7c36244fb27217a1a07a56aae29dbb6","metadata_sha256": "273044503b87e190a31d51d0c0a8de89467a14949a1231ffd3f7f11abcbe054c","reference_outputs": [[1.0,true]]
         },
@@ -37464,6 +37461,14 @@
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 4},"identity": ["Shredding, electrical and electronic scrap","Shredding, electrical and electronic scrap","CH","kilogram"],"inventory_sha256": "4ab56e6aeec0d02306bde65f1bd929870eb2a2d820feb83895f76557cbcfae52","metadata_sha256": "e6a456e941ef5a2f10639ccfe025fdb321c56481810f0cf3d9746993bfc832a3","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["Manual treatment plant, WEEE scrap","Manual treatment plant, WEEE scrap","GLO","unit"],"inventory_sha256": "da587bcca8d780da8b5025c691e07b4bcf6871eba332a03e185d01348a4b348c","metadata_sha256": "86b38ebfece95f7a356048e80ee4d8c56dae0abfbf354338fa5b08bdb8d7ba77","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
@@ -37789,15 +37794,12 @@
         }
       ],
       "reason": "Both accept a kilogram of spent lithium-ion battery packs and account for collection and mixed hydrometallurgical and pyrometallurgical treatment. The original PSI passenger-car study selects this native UVEK treatment for the same service. UVEK uses road collection, its own treatment mix and residue routes, and hands off recoverable nonferrous material where the source includes separate further refining. The reviewed scope is the vehicle's disposal demand. One kilogram of discarded pack becomes one kilogram of positive treatment service. The same lorries send their complete spent pack mass to collection and treatment. The native mixed-technology service accepts the same waste on a positive kilogram basis. Preserve the recorded throughput with one sign conversion. The native treatment mix, collection freight and residue routes apply. The reviewed conventional stationary and mobile packs and the SHIFT6m battery send the recorded pack mass to the generic mixed-treatment proxy. The two home storage systems use the same proxy for the finished cells only. The LTO capacity inventory partitions retirement between separate cell and fixed noncell hardware purchases. Its two negative demands together represent the archived mass sent to treatment, with controls outside that split and no second treatment at the capacity level. Use the same native mixed treatment for both portions to preserve this mass accounting. The native model uses representative lithium-ion composition, collection and treatment. The scope does not establish chemistry-specific recovery outcomes or a stand-alone hardware treatment route. The NMC955 case sends fully assembled cell rejects to the generic lithium-ion treatment. The original SHIFT6m openLCA process also records used conventional lithium-ion cells as a waste output. Use the existing mixed-technology treatment for the negative demand on the archived mass basis. The conversion changes the sign once and retains the cell throughput, foreground yields and any separately recorded material or recovery exchanges. UVEK uses its own collection, treatment and residue routes. The solid-state polymer and oxide capacity inventories explicitly retire the hardware through an equal-mass generic lithium-ion treatment proxy. Each demand equals its separately modelled hardware mass without central controls. The standalone control-and-cooling assembly sends the combined mass of its boards, controller and cooling equipment through the same explicit proxy in a single end-of-life exchange. Reuse the native mixed-technology service for these scoped modelling decisions. Convert each negative waste output to a positive treatment demand and preserve the archived waste mass by kilogram. The native collection, composition and recovery routes represent the generic service. Specific solid-state recovery and composition-specific treatment of controls remain unverified. The sulfidic capacity inventory uses the same published retirement proxy as the polymer and oxide variants. Keep the recorded equal-mass treatment of hardware with the separate control accounting. The lithium-sulfur capacity and sodium-ion cell inventories explicitly use a generic lithium-ion  retirement proxy for the mass bought. The capacity inventory purchases controls and cooling separately.  The sodium-ion inventory keeps its cell manufacture and delivery separate. Reuse the native mixed  treatment for the archived kilograms, with one conversion to positive service demand. The native  collection, treatment mix and residue handling model the stated generic proxy. Chemistry-specific  recovery outcomes and substitution credits remain outside these published scenarios. The retained fuel-cell passenger car, truck and bus capacity worksheets retire their lithium-ion buffer batteries by mass. Use the existing mixed-technology lithium-ion treatment for those rows and keep the complete retired battery mass. The retained rail LFP converter sends the spent cell and non-cell pack mass to treatment. Reuse the reviewed mixed lithium-ion pack treatment for that same spent mass, excluding separately treated controls.",
-      "recipe_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (module hardware and retirement mass in record 3798)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (section 8.8.4, mechanical treatment and freight)","https://en.acatech.de/wp-content/uploads/sites/6/2023/04/2_202304_Battery-Pass_Rules-for-calculating-the-Carbon-Footprint_upd.pdf (page 40, separated passive pack components)","Exact UVEK 2025 shredding, low-moisture polyethylene incineration and PE/PP product disposal references"
-        ],
-        "fingerprint": "48e3ba40daa0b30a6a63261c4602ca3ddd7abfae9eedf841bdacd3164be509ea",
-        "foregrounds": [{"code": "75927e0e1b4359069482acb232cfbb9d","identity": ["battery pack component production and end-of-life treatment, sodium-ion, without cells and controls","battery pack component provision, Sodium-ion, SiB, without cells and controls","GLO","kilowatt hour"]}
-        ],
-        "reason": "The sodium-ion inventory sends only the fixed module casing and busbars for treatment. Use native collection and mechanical shredding as the proxy for one kilogram of separated hardware. Send the recorded polypropylene mass share to low-moisture polyolefin incineration. UVEK also uses this polyethylene treatment in its PE/PP products route. The remaining ferrous and nonferrous hardware leaves as scrap at the treatment cut-off. The scenario carries the native transport, plant and residue assumptions. Recovery yields remain unspecified and the cells follow their separate route.",
-        "recipe_id": "clic-cell-free-module-hardware-treatment"
-      },
+      "recipe_alternative": [
+        {"evidence": ["https://zenodo.org/records/24278693 (module hardware and retirement mass in record 3798)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (section 8.8.4, mechanical treatment and freight)","https://en.acatech.de/wp-content/uploads/sites/6/2023/04/2_202304_Battery-Pass_Rules-for-calculating-the-Carbon-Footprint_upd.pdf (page 40, separated passive pack components)","Exact UVEK 2025 shredding, low-moisture polyethylene incineration and PE/PP product disposal references"],"fingerprint": "48e3ba40daa0b30a6a63261c4602ca3ddd7abfae9eedf841bdacd3164be509ea","foregrounds": [{"code": "75927e0e1b4359069482acb232cfbb9d","identity": ["battery pack component production and end-of-life treatment, sodium-ion, without cells and controls","battery pack component provision, Sodium-ion, SiB, without cells and controls","GLO","kilowatt hour"]}],"reason": "The sodium-ion inventory sends only the fixed module casing and busbars for treatment. Use native collection and mechanical shredding as the proxy for one kilogram of separated hardware. Send the recorded polypropylene mass share to low-moisture polyolefin incineration. UVEK also uses this polyethylene treatment in its PE/PP products route. The remaining ferrous and nonferrous hardware leaves as scrap at the treatment cut-off. The scenario carries the native transport, plant and residue assumptions. Recovery yields remain unspecified and the cells follow their separate route.","recipe_id": "clic-cell-free-module-hardware-treatment"
+        },
+        {"evidence": ["Premise premise-CLIC-UVEK 3227bdbd, lci-battery-capacity.xlsx, sodium–nickel chloride capacity records","https://www.atlantis-press.com/article/125987285.pdf (Nikolic et al., sections 3.2.3 and Figure 6)","https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=1004 (plant A electricity per tonne of nickel metal, used as an engineering proxy)"],"fingerprint": "520291bcd6e8ff5f33b510862fc42babe79364af0a902b554e673869d3aceb32","foregrounds": [{"code": "b1e3b7026beb4577a6987a6807ce92e23d8b42be5a97b7446f567a1b681f8e6a","identity": ["market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl","electricity storage capacity","GLO","kilowatt hour"]},{"code": "1ed0fc61a23f27c0277307f937fb152fee7ebda127f9aa2d63db90bd191400e0","identity": ["market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl, stationary","electricity storage capacity","GLO","kilowatt hour"]}],"reason": "In these two retained workbooks, the negative used-battery exchange belongs to the sodium-nickel chloride pack and has the same absolute mass as the pack input. Model dismantling, submerged-arc recovery of nickel, and treatment of the documented separated plastics. Use published nickel recovery and a representative 1.6 kWh/kg recovered nickel from the EU nickel-smelter benchmark. Use a nominal 100 km truck collection haul. Keep a cut-off boundary and no displacement credit. Off-gas, slag treatment, and site-specific energy use and allocation are unquantified. Preserve the original pack mass and convert the waste sign once.","recipe_id": "clic-sodium-nickel-chloride-battery-recovery"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used Li-ion battery","used Li-ion battery","GLO","kilogram"],"inventory_sha256": "8544e918a7781053f3a4e8a8661bc35032192f08c8c00f9608fb9334c923a5a5","metadata_sha256": "886a1328582decd31254b0412bab6d4360760e33d9f3097f355e7d177f773341","reference_outputs": [[-1.0,true]]
         },
@@ -267086,20 +267088,46 @@
       }
     },
     "bp-7a38e8a58e458e09": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["battery production, Na-NiCl, rechargeable","battery, Na-NiCl, rechargeable","CH","kilogram"],"inventory_sha256": "4b6608d4c5435dd27ffda3e98ffbe1e35b0bf9cc44046813aa3322cb269bbb63","metadata_sha256": "5ea7e71fa9727aef68129b1ae76e6a8dfd4790ae12d5f72228a1fd3b5d2f2a39","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 17},"identity": ["Aluminium oxide, at plant","Aluminium oxide, at plant","RER","kilogram"],"inventory_sha256": "c517cb807d4e0b165327d132899d73ef082c74964039d3edc4f02a7d2392266f","metadata_sha256": "d88cb51dece7ef6215b76c2b6cc2d29fe706ed5f4820893e4b4fcbfea7151209","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Aluminium, production mix, wrought alloy, at plant","Aluminium, production mix, wrought alloy, at plant","RER","kilogram"],"inventory_sha256": "a49772b4ef467c0cd38b5dad369137cb16f1669b2a3c2aa7b10b3c00c596fc4a","metadata_sha256": "36ffc88d8b434b698c3462679d0341a82682c3eb263ffbffb1149b4e40b532ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Battery BoP","Battery BoP","GLO","kilogram"],"inventory_sha256": "2e6671daeba65dbc8496326b8449fbd0d17c11ea5f914d9d4ef166fbc18d5247","metadata_sha256": "25bd1b79eafcde17d6e4ebc50e3e220c88e4bdf0dfa2382a46cd6675a146e469","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 12},"identity": ["Ferronickel, 25% Ni, at plant","Ferronickel, 25% Ni, at plant","GLO","kilogram"],"inventory_sha256": "9cfaf6ee95eef7b5422a5f4a7a6b6379b4a1d80976dbdfc92d765d8fb1c55a2a","metadata_sha256": "6e76a73fc2ba9dc393638596547e48eef4b3fa1b513645e034f0f07305b2105d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Sodium chloride, powder, at plant","Sodium chloride, powder, at plant","RER","kilogram"],"inventory_sha256": "61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9","metadata_sha256": "15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 16},"identity": ["Steel, electric, chromium steel 18/8, at plant","Steel, electric, chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "41b081e3b2e1820ba7b83892e03c520e70eb093b917b757e4013dc1ca11dc4cd","metadata_sha256": "5eca2f758625b1e6a6359665960a155ab2c649bde9fa833c7c0dd84853d41b3c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "3badd3489210762c0c2941befd68711041996073575420f4ab700fd80d34fdee",
-      "reason": "The inspected ecoinvent reference is battery, Na-NiCl, rechargeable. The UVEK reference is Battery, NiMH, rechargeable, prismatic, at plant. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "disposition": "keep",
+      "fingerprint": "688fdbaaaffe5eba5774ffcf3d64c81f393dee51e95b5ca453d53013b83d215d",
+      "foreground_scope_evidence": [
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-battery-capacity.xlsx, sodium–nickel chloride capacity records",
+        "https://www.atlantis-press.com/article/125987285.pdf (Nikolic et al., sections 3.2.1 and Table 2)"
+      ],
+      "foregrounds": [
+        {"code": "b1e3b7026beb4577a6987a6807ce92e23d8b42be5a97b7446f567a1b681f8e6a","identity": ["market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl","electricity storage capacity","GLO","kilowatt hour"]
+        },
+        {"code": "1ed0fc61a23f27c0277307f937fb152fee7ebda127f9aa2d63db90bd191400e0","identity": ["market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl, stationary","electricity storage capacity","GLO","kilowatt hour"]
+        }
+      ],
+      "reason": "The two capacity records require sodium-nickel chloride packs by mass. Use the published bill of materials for a commercial tubular sodium-nickel chloride pack. Count nickel, steel, insulation, battery controls, and the published rolling, sintering and salt-melt energy. Use native alumina for the separator precursor and bulk silica for the insulation materials. The published electrolyte salt is represented by sodium chloride and the detailed additives, supplier-specific assembly energy and atomisation are unquantified. Preserve capacity, battery mass and the separate retirement exchange.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Na-NiCl, rechargeable","battery, Na-NiCl, rechargeable","GLO","kilogram"],"inventory_sha256": "fe5bc8f529c3b1cddcb3a9a7cee704b613654dfa64c342a2e49155fbb330e109","metadata_sha256": "8061d513398a6af8bc75976856bb81f232c83b5b6242258343603fd83a842eb4","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 23},"identity": ["Battery, NiMH, rechargeable, prismatic, at plant","Battery, NiMH, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "0b87bcc76c478cbdc5278830e9f7479242668f70e226ce3006584b156b92e2c9","metadata_sha256": "74d5b537347392e2db59f1af376ce2cc591191b328860ef87dc8b02f0ca31c9f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -482096,6 +482124,29 @@
         }
       }
     },
+    "bp-de7bbb22092c2263": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["Manual treatment plant, WEEE scrap","Manual treatment plant, WEEE scrap","GLO","unit"],"inventory_sha256": "da587bcca8d780da8b5025c691e07b4bcf6871eba332a03e185d01348a4b348c","metadata_sha256": "86b38ebfece95f7a356048e80ee4d8c56dae0abfbf354338fa5b08bdb8d7ba77","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "86a9d90c8b33af96949ec4e52b83aa46a3c200ef438e854a196b37ec462f294a",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 3088, glider and powertrain mass-based dismantling)",
+        "UVEK 2025 Manual treatment plant, WEEE scrap, plant lifetime and throughput",
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+      ],
+      "foregrounds": [
+        {"code": "19b8495a074e0d84094ddacb36ba99cc","identity": ["motorbike, battery electric, 11-35kW","Motorbike, battery electric, 11-35kW","CH","unit"]
+        }
+      ],
+      "reason": "The manual dismantling dataset documents treatment per kilogram of scooter even though the reference unit is labelled unit. Its boundary is the dismantling facility for already collected glider or drivetrain. Use the native manual WEEE dismantling facility at one kg of lifetime throughput per exchange unit, using the facility's published 2,500 tonnes per year and 25-year life. Preserve both archived amounts. Labour and facility operation are unspecified. Component treatment is part of the separate scooter flows.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["manual dismantling of used electric scooter","manual dismantling of electric scooter","GLO","unit"],"inventory_sha256": "1299c805065ed82abe16287a8ef68121999efb3abe35c5505308aec59d42e65d","metadata_sha256": "9778a3a65d272910124fec697d6cc002b52e7268fb04f60743c61b61c99d927f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-de7ee89fabca73b3": {
       "disposition": "pending",
       "family": "pipeline transport, mode and regional infrastructure",
@@ -489918,14 +489969,19 @@
       }
     },
     "bp-e235ec08e7729377": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 26},"identity": ["maintenance, electric scooter, without battery","maintenance, electric scooter, without battery","GLO","unit"],"inventory_sha256": "32eebfcb91918de0fbff9665ce5501c7d41b47b5178127f1071e0e228a3e9330","metadata_sha256": "3b0854366022af8d4ed4f7c43b0e56b3b10c5a5082e4dea850719630fe5f51a6","reference_outputs": [[1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "e3d42f686b74a35e79f791fd495b6957cbb50e0a16d7ac598b5b75dcff674499",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 3089)",
+        "Exact UVEK 2025 electric scooter maintenance inventory",
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+      ],
+      "foregrounds": [
+        {"code": "61c88b7cbbbf3525a52f2acb16013504","identity": ["transport, motorbike, battery electric, 11-35kW","transport, Motorbike, battery electric, 11-35kW","CH","kilometer"]
         }
       ],
-      "disposition": "pending",
-      "family": "scope of non-battery scooter maintenance",
-      "fingerprint": "05ea69ed72b1f276df987f375598b81902b611813347566b06cefae768d105c9",
-      "reason": "Both cover lifetime replacement of parts other than the battery on the same scooter. Replacement materials match, but the route taken by half the replaced rubber in UVEK needs confirmation.",
+      "reason": "Use the native Swiss lifetime maintenance service for the same type of scooter, excluding its battery. The exchange buys a fraction of one service per vehicle-kilometre. Preserve that fraction, the replacement components accounted for in the native service, and the separate foreground tyre wear. The native service sends half the modelled replacement rubber to municipal incineration. The rest of the native rubber fate and differences in disposal assumptions remain unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for maintenance, electric scooter, without battery","maintenance, electric scooter, without battery","GLO","unit"],"inventory_sha256": "0ac713a1a1247e48827c908ac548c4140203acf1ebb8b77e3456192061eb1485","metadata_sha256": "5d191a9a96a56a194d45e70a52a60888fc7e1925bd220a1fd307ea3d9c4947af","reference_outputs": [[1.0,true]]
         },
