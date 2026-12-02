@@ -11056,9 +11056,8 @@ and one battery-pack bill of materials. Keep the resin and separate filler
 mass where specified. The UVEK model ends at the plant gate and uses
 European production. The two SHIFT6m mainboard scenarios use a separate
 Asian resin proxy for their rest-of-world purchases. The Porsche Taycan
-inventory uses liquid epoxy as a proxy for thermal paste. That link
-is still open in the Taycan component inventory and its dependent pack
-inventory, records 3978 and 3979. Porsche identifies the cooling-unit paste
+workbook uses liquid epoxy as a proxy for thermal paste in the component
+inventory (3978) used by the finished pack (3979). Porsche identifies the cooling-unit paste
 as part 9J1915471, also sold as V04015009C. The safety data sheet lists
 at least 75% aluminium hydroxide by mass and a paste density of 2.06
 g/cm³ at 20 °C. CAS 21645-51-2, EC 244-492-7 and the local name in
@@ -11105,11 +11104,22 @@ examples contain 92.7% and 91.6% aluminium hydroxide by mass and give
 thermal conductivities of 3.06 and 3.17 W/(m·K), respectively. Both
 use a blend of oleic acid and oleylamine to disperse the filler. The
 mineral-oil comparison with oleic acid alone shows filler separation
-during mixing. This supports a filled-oil alternative for screening.
-Approval still requires evidence that the carrier represents the
-Taycan part, UVEK supplies or justified proxies for both dispersants,
-and a blending energy estimate on the finished-paste mass basis.
+during mixing. The medium-confidence helper uses LG's non-curing
+mineral-oil formulation, consistent with the safety sheet's minimum
+filler content and the close commercial paste's density. Native
+lubricating oil represents the carrier. Mixed fatty acids and a generic
+organic chemical represent the two dispersants, together under 1% of
+the paste by mass. An industrial mixer specification gives an estimated
+0.070 kWh per kilogram for blending and vacuum operation. This assumes
+a half-full vessel and an hour at rated motor power plus auxiliaries.
+The model ends at the factory gate. The actual carrier, particle grade,
+factory energy, packaging and delivery remain unquantified. The mapping
+preserves the archived finished-paste mass and applies only to record 3978.
+Both the component and finished pack passed a UVEK 2025 dry run with
+their full dependencies. The same two records had zero complete chains
+before the paste mapping.
 `LG patent KR102253511B1, examples 1 and 2 and Table 1 <https://patents.google.com/patent/KR102253511B1/en>`_.
+`ROSS DPM-100 rated power and working capacity <https://cdn.mixers.com/Specifications/DPM%2010%20-%20750%20Spec%20Sheet%202016.pdf>`_.
 
 The Hunan Petrochemical assessment identifies a Chinese production route
 for liquid bisphenol A epoxy. Its existing and proposed lines report
@@ -11128,6 +11138,16 @@ the same total resin mass and a separate silica-filled resin. One helper
 supplies the rest-of-world purchases on the recorded mass basis. The
 Taiwan case retains its direct European purchase. The two mainboards and
 three published inventories that use them pass against UVEK 2025.
+
+The resin and Western U.S. electricity helpers use stable summation so
+their packaged coefficients match the authored values across Python
+versions. Exact provenance checks had rejected both recipes because
+the sums differed at floating-point precision. The replay verified
+the five SHIFT6m chains and two Mountain Pass chains (4802 and 4803).
+The other seven Mountain Pass chains in the replay still depend on
+reviewed routing and treatment for the mining or separation wastewater.
+In total, 14 of the 16 records passed individually and nine passed
+with their dependencies. The targeted replay took 31 seconds.
 
 The Guangzhou assessment provides a separate balance for a 30,000-tonne
 saleable output of liquid bisphenol A epoxy. The total resin output

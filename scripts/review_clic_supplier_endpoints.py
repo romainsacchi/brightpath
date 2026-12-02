@@ -1,6 +1,7 @@
 """Author exact 3.12 supplier changes for the published CLIC inventories."""
 
 import json
+from math import fsum
 
 from brightpath import DATA_DIR
 from brightpath.background.migration import UVEK_IMPORT_SOURCE
@@ -1486,7 +1487,7 @@ def reviewed_mountain_pass_electricity():
         ("Electricity from waste, at municipal waste incineration plant", "CH", biomass * waste / biomass_total),
         ("Electricity, oil, at power plant", "IE", 0.000052879153),
     )
-    domestic_multiplier = (1 - canadian_share) / sum(amount for _, _, amount in domestic)
+    domestic_multiplier = (1 - canadian_share) / fsum(amount for _, _, amount in domestic)
     # Follow the native U.S. voltage chain from delivered medium voltage to plant production.
     high_voltage = 1.00736587231101
     generation = 1.02108753803508 * high_voltage
@@ -18592,7 +18593,7 @@ def reviewed_shift_asian_liquid_epoxy():
     steam_heat = steam * (2777.2 - 83.91) / 1000
     fresh_carbon_cloth = (8_910 + 5_973 + 4_455 + 2_986.5) / 1000 + 0.99
     # The same licensed route takes the waste resin, contaminated filters, brine sludge, spent carbon and solvents.
-    hazardous_waste = sum((539.01, 41.6, 0.24, 260, 323.57, 26.4607, 25.96, 37.892, 0.48))
+    hazardous_waste = fsum((539.01, 41.6, 0.24, 260, 323.57, 26.4607, 25.96, 37.892, 0.48))
     technosphere = (
         ("Bisphenol A, powder, at plant", "RER", "kilogram", 20_824.65),
         ("Epichlorohydrin, from hypochlorination of allyl chloride, at plant", "RER", "kilogram", 22_489.91),
@@ -18788,6 +18789,54 @@ def _reviewed_liquid_industrial_epoxy_coating():
             "location": "GB",
             "unit": "kilogram",
             "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_taycan_thermal_paste():
+    """Represent the battery cooling paste bought by CLIC 3978."""
+    reason = (
+        "The Taycan pack workbook buys a finished thermal-interface paste and uses liquid epoxy as a proxy. "
+        "Use LG's non-curing mineral-oil and aluminium hydroxide formulation for battery cooling. Its filler "
+        "loading is consistent with the Porsche safety sheet. Use native lubricating oil as a proxy for the "
+        "mineral carrier, mixed fatty acids for oleic acid and generic organic chemicals for the small "
+        "oleylamine fraction. Estimate blending and vacuum electricity using a half-filled 100 US gallon "
+        "industrial mixer with one hour at 30 horsepower and a 5 kW auxiliary allowance. This is a plant-gate "
+        "estimate. Carrier chemistry, milling grade, plant energy and the exact formulation are unspecified. "
+        "Preserve the recorded paste mass and the separate materials and pack assembly."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 52)",
+        "https://zenodo.org/records/24278693 (CLIC 3978, positive thermal paste purchase)",
+        "https://static.nhtsa.gov/odi/rcl/2023/RCRIT-23V840-3854.pdf (Porsche service bulletin APB5, page 6)",
+        "https://www.vw-group.pl/data/MSDS/0532-0429.pdf (Porsche safety sheet, sections 3, 8 and 9)",
+        "https://patents.google.com/patent/KR102253511B1/en (LG mineral oil formulation, Example 1 and Table 1)",
+        "https://cdn.mixers.com/Specifications/DPM%2010%20-%20750%20Spec%20Sheet%202016.pdf (ROSS DPM-100)",
+    ]
+    blend_parts = 100 + 1400 + 10
+    batch_mass_kg = 50 * 3.78541 * 2.06
+    blending_kwh_per_kg = (30 * 0.7457 + 5) / batch_mass_kg
+    return {
+        "recipe_id": "clic-taycan-battery-thermal-paste",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Thermal-interface paste, aluminium hydroxide and mineral oil, at plant",
+            "reference product": "thermal-interface paste",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Aluminium hydroxide, at plant", "RER", "kilogram", 1400 / blend_parts),
+                    ("Lubricating oil, at plant", "RER", "kilogram", 100 / blend_parts),
+                    ("Fatty acids, from vegetarian oil, at plant", "RER", "kilogram", 7.5 / blend_parts),
+                    ("Chemicals organic, at plant", "GLO", "kilogram", 2.5 / blend_parts),
+                    ("Electricity, medium voltage, at grid", "DE", "kilowatt hour", blending_kwh_per_kg),
+                )
+            ],
             "rationale": reason,
             "evidence": evidence,
         },
@@ -19143,6 +19192,7 @@ def reviewed_clic_recipe_alternatives():
         },
         "bp-ed9567d915d3e1af": reviewed_anode_grade_calcined_coke(),
         "bp-82ca8cadae025cdb": reviewed_shift_asian_liquid_epoxy(),
+        ("bp-82ca8cadae025cdb", 3978): _reviewed_taycan_thermal_paste(),
         "bp-4a50212522570988": reviewed_chinese_primary_aluminium_ingot(),
         "bp-8c81d7f44cf4e235": {
             "recipe_id": "clic-delivered-nmc622-static-capacity-pack",

@@ -139173,7 +139173,7 @@
           "unit": "cubic meter"
         },
         {
-          "amount": 0.04142201910000001,
+          "amount": 0.041422019100000006,
           "location": "CH",
           "name": "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
           "reference product": "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
@@ -139850,6 +139850,63 @@
       "name": "Treatment, reinforcing steel, after removal",
       "rationale": "The solar plant retirement records a separate reinforcement steel mass, reconciled to the installed reinforcement across the construction groups. Use the two downstream Swiss services in the native reinforcing steel disposal model to represent collection and separation for recovery. Apply the native 80 percent concrete crushing and 20 percent mixed rubble treatment per kilogram of steel. These are service demand proxies per kilogram of the allocated waste material. Keep the separately recorded concrete stream. The helper excludes deconstruction, ends at the recycling cut-off and uses a different treatment mix from the source market without adding a recovered steel credit.",
       "reference product": "treatment of reinforcing steel after removal",
+      "unit": "kilogram"
+    },
+    "clic-taycan-battery-thermal-paste": {
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 52)",
+        "https://zenodo.org/records/24278693 (CLIC 3978, positive thermal paste purchase)",
+        "https://static.nhtsa.gov/odi/rcl/2023/RCRIT-23V840-3854.pdf (Porsche service bulletin APB5, page 6)",
+        "https://www.vw-group.pl/data/MSDS/0532-0429.pdf (Porsche safety sheet, sections 3, 8 and 9)",
+        "https://patents.google.com/patent/KR102253511B1/en (LG mineral oil formulation, Example 1 and Table 1)",
+        "https://cdn.mixers.com/Specifications/DPM%2010%20-%20750%20Spec%20Sheet%202016.pdf (ROSS DPM-100)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.9271523178807947,
+          "location": "RER",
+          "name": "Aluminium hydroxide, at plant",
+          "reference product": "Aluminium hydroxide, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.06622516556291391,
+          "location": "RER",
+          "name": "Lubricating oil, at plant",
+          "reference product": "Lubricating oil, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.004966887417218543,
+          "location": "RER",
+          "name": "Fatty acids, from vegetarian oil, at plant",
+          "reference product": "Fatty acids, from vegetarian oil, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.0016556291390728477,
+          "location": "GLO",
+          "name": "Chemicals organic, at plant",
+          "reference product": "Chemicals organic, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.07020055002699045,
+          "location": "DE",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        }
+      ],
+      "location": "RER",
+      "name": "Thermal-interface paste, aluminium hydroxide and mineral oil, at plant",
+      "rationale": "The Taycan pack workbook buys a finished thermal-interface paste and uses liquid epoxy as a proxy. Use LG's non-curing mineral-oil and aluminium hydroxide formulation for battery cooling. Its filler loading is consistent with the Porsche safety sheet. Use native lubricating oil as a proxy for the mineral carrier, mixed fatty acids for oleic acid and generic organic chemicals for the small oleylamine fraction. Estimate blending and vacuum electricity using a half-filled 100 US gallon industrial mixer with one hour at 30 horsepower and a 5 kW auxiliary allowance. This is a plant-gate estimate. Carrier chemistry, milling grade, plant energy and the exact formulation are unspecified. Preserve the recorded paste mass and the separate materials and pack assembly.",
+      "reference product": "thermal-interface paste",
       "unit": "kilogram"
     },
     "clic-technical-grade-sodium-downs": {
@@ -141013,7 +141070,7 @@
       ],
       "inputs": [
         {
-          "amount": 0.3538323784384581,
+          "amount": 0.35383237843845805,
           "location": "US",
           "name": "Electricity, from natural gas",
           "reference product": "Electricity, from natural gas",
@@ -141021,7 +141078,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.14636506286587844,
+          "amount": 0.14636506286587841,
           "location": "US",
           "name": "Electricity, hard coal, at power plant",
           "reference product": "Electricity, hard coal, at power plant",
@@ -141029,7 +141086,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.11030344795250441,
+          "amount": 0.11030344795250438,
           "location": "RER",
           "name": "Electricity, at wind farm",
           "reference product": "Electricity, at wind farm",
@@ -141037,7 +141094,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.10102351285846553,
+          "amount": 0.1010235128584655,
           "location": "US",
           "name": "Electricity, production mix photovoltaic, at plant",
           "reference product": "Electricity, production mix photovoltaic, at plant",
@@ -141045,7 +141102,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.13403798036022532,
+          "amount": 0.1340379803602253,
           "location": "RER",
           "name": "Electricity, hydropower, at reservoir power plant, non alpine regions",
           "reference product": "Electricity, hydropower, at reservoir power plant, non alpine regions",
@@ -141053,7 +141110,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.09662309112622339,
+          "amount": 0.09662309112622337,
           "location": "RER",
           "name": "Electricity, hydropower, at run-of-river power plant",
           "reference product": "Electricity, hydropower, at run-of-river power plant",
@@ -141061,7 +141118,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.011406047628963335,
+          "amount": 0.011406047628963334,
           "location": "US",
           "name": "Electricity, nuclear, at power plant boiling water reactor",
           "reference product": "Electricity, nuclear, at power plant boiling water reactor",
@@ -141069,7 +141126,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.061551795865607425,
+          "amount": 0.06155179586560741,
           "location": "US",
           "name": "Electricity, nuclear, at power plant pressure water reactor",
           "reference product": "Electricity, nuclear, at power plant pressure water reactor",
@@ -141077,7 +141134,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 2.5469881108938736e-05,
+          "amount": 2.546988110893873e-05,
           "location": "US",
           "name": "Electricity, nuclear, at power plant",
           "reference product": "Electricity, nuclear, at power plant",
@@ -141085,7 +141142,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.003720298088344334,
+          "amount": 0.0037202980883443335,
           "location": "CH",
           "name": "Electricity, at cogen 1MWth, wood chips, allocation exergy",
           "reference product": "Electricity, at cogen 1MWth, wood chips, allocation exergy",
@@ -141093,7 +141150,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.0010612900214598117,
+          "amount": 0.0010612900214598115,
           "location": "CH",
           "name": "Electricity, at cogen with biogas engine, allocation exergy",
           "reference product": "Electricity, at cogen with biogas engine, allocation exergy",
@@ -141101,7 +141158,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 0.0016690418753230185,
+          "amount": 0.001669041875323018,
           "location": "CH",
           "name": "Electricity from waste, at municipal waste incineration plant",
           "reference product": "Electricity from waste, at municipal waste incineration plant",
@@ -141109,7 +141166,7 @@
           "unit": "kilowatt hour"
         },
         {
-          "amount": 5.654108346360585e-05,
+          "amount": 5.654108346360584e-05,
           "location": "IE",
           "name": "Electricity, oil, at power plant",
           "reference product": "Electricity, oil, at power plant",
