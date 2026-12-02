@@ -18145,6 +18145,7 @@ def reviewed_clic_endpoints():
         },
     }
     reviews["bp-cbbb65bb6db46822"] = _reviewed_marine_induction_motor()
+    reviews["bp-a756bfb30d94e11d"] = _reviewed_catalyst_magnetite()
     return reviews
 
 
@@ -18230,6 +18231,89 @@ def reviewed_priority_materials():
         rule_identifier("ecoinvent-3.x-to-uvek-2025-technosphere", titanium["new_source"]): titanium,
         "bp-cfcab3636e7a220d": _reviewed_mined_solar_salt(),
         "bp-eaef795b21447963": _reviewed_retired_solar_salt(),
+    }
+
+
+def _reviewed_catalyst_magnetite():
+    """Represent dry catalyst-grade mined magnetite at the plant gate."""
+    reason = (
+        "Both ammonia catalyst inventories buy magnetite as the iron-bearing precursor. Use the documented "
+        "Malmberget fine magnetic concentration and dry finishing route as a plant-gate proxy for the dry "
+        "71.4 percent iron catalyst grade. Use the global 65 percent iron concentrate to represent upstream "
+        "mining and beneficiation burdens. It provides no assurance of feed mineralogy. Use the Malmberget "
+        "enrichment model's 98 percent iron recovery and the measured tertiary mill rate on a dry basis. "
+        "Allow 5 kWh per tonne of product for filtration, classification and finishing. Assume seven percent "
+        "filter cake moisture from analogous measured magnetite filtration and 4.5 MJ per kg of removed water "
+        "for industrial drying. Recirculate the remaining grinding water and use low-sulfide tailings disposal "
+        "for the wet mineral reject. Grade-specific output, drying fuel and site-specific reject emissions are "
+        "unverified. Preserve the recorded positive kilograms and the separate catalyst manufacture."
+    )
+    evidence = [
+        "https://zenodo.org/records/8074042 (published ammonia catalyst recipes)",
+        "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)",
+        "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)",
+        "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)",
+        "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)",
+        "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/"
+        "laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)",
+        "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)",
+    ]
+    dry_product_kg = 0.997
+    concentrate_kg = dry_product_kg * 0.714 / (0.65 * 0.98)
+    evaporated_water_kg = dry_product_kg / 0.93 - 1
+    wet_tailings_kg = (concentrate_kg - dry_product_kg) / 0.72
+    makeup_water_kg = evaporated_water_kg + 0.003 + wet_tailings_kg * 0.28
+    mill_kwh_per_kg = 2_550 / (250 * 0.72 * 1_000)
+    return {
+        "new_source": {
+            "name": "market for magnetite",
+            "reference product": "magnetite",
+            "location": "GLO",
+            "unit": "kilogram",
+        },
+        "target": {"recipe_ref": "clic-dry-magnetite-for-ammonia-catalysts"},
+        "replace_in_place": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Magnetite, dry catalyst grade, at plant",
+            "reference product": "magnetite",
+            "location": "SE",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Iron ore, 65% Fe, at beneficiation", "GLO", "kilogram", concentrate_kg),
+                    (
+                        "Electricity, medium voltage, at grid",
+                        "SE",
+                        "kilowatt hour",
+                        concentrate_kg * mill_kwh_per_kg + 0.005,
+                    ),
+                    ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 4.5 * evaporated_water_kg),
+                    ("Disposal, non-sulfidic tailings, off-site", "GLO", "kilogram", wet_tailings_kg),
+                )
+            ]
+            + [
+                {
+                    "name": "Water, lake",
+                    "categories": ["natural resource", "in water"],
+                    "unit": "cubic meter",
+                    "type": "biosphere",
+                    "amount": makeup_water_kg / 1_000,
+                },
+                {
+                    "name": "Water",
+                    "categories": ["air"],
+                    "unit": "cubic meter",
+                    "type": "biosphere",
+                    "amount": evaporated_water_kg / 1_000,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
     }
 
 

@@ -5284,11 +5284,39 @@ its documented industrial roasting, emissions controls and delivery.
 `Fused magnetite catalyst, example 1 <https://patents.google.com/patent/WO2010031247A1/en>`_,
 `High-temperature shift catalyst, claim 1 <https://patents.google.com/patent/US7037876B2/en>`_.
 
-Magnetite is the remaining supplier gap in both catalyst recipes.
-The replay identifies nine published inventories that would pass with
-all dependencies if this shared supply were verified.
-After migration to ecoinvent 3.12, the market links mined magnetite
-and synthetic magnetite modelled as a toner carrier. UVEK's synthetic
+The two ammonia catalyst recipes use a medium-confidence helper for dry
+mined magnetite. LKAB's industrial flowsheet documents selection of high
+quality ore, wet magnetic separation, and final classification, screening
+and drying for special concentrates. Its dry commercial powder contains
+71.4% iron and up to 0.3% moisture. The helper models this grade using
+UVEK's global 65% iron concentrate for upstream burdens, the published
+98% iron recovery estimate, Swedish mill power and estimated drying heat.
+It recirculates process water and accounts for wet mineral reject. The
+global upstream dataset does not identify mineralogy. The grade-specific
+recovery and dryer energy are estimates. The native tailings dataset adds
+land use, with site-specific aqueous and dust releases left unquantified.
+The helper ends at the plant gate and preserves the two recorded masses
+and the separate catalyst manufacturing steps.
+`Sandgren, LKAB super-grade concentrates, Figure 7 <https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183>`_,
+`LKAB technical report, section 7.2.1 <https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf>`_.
+
+The UVEK 2025 EF v3.1 climate calculation gives 0.041 kg CO₂e per kg of
+dry powder, with 0.026 kg CO₂e from assumed natural-gas drying. LKAB's
+mixed wet concentrate and fines declaration gives 0.013 kg CO₂e per kg.
+Those declarations cover different products and boundaries. A dryer
+with lower inlet moisture, electric heat or heat recovery could change
+the dry powder's result substantially.
+`LKAB magnetite declaration, A1–A3 GWP-total <https://manage.epdhub.com/declarations/file/download/epdSigned/lang/2957/en/>`_.
+
+The targeted replay verified 44 of 46 inventories with their dependencies.
+The ten catalyst and ammonia inventories (1114, 1115 and 1117–1124) all
+pass. The separate ammonia-powered container-ship replay verified the
+catalyst and ammonia production. That ship and the electric container ship
+both still depend on the same three unresolved battery cell supplies in
+record 3640.
+
+The ecoinvent 3.12 market includes mined magnetite and synthetic
+magnetite modelled as a toner carrier. UVEK's synthetic
 inventory gives no assay to establish a catalyst-grade supply and warns
 against using its estimates when magnetite is a substantial part of
 the inventory. Its 65% iron steelmaking concentrate is also below
@@ -16729,6 +16757,14 @@ in 34 seconds. The independent wider replay checked 719 records in 202
 seconds. After recalculating coverage, both produced the same coverage
 and blockers for all 4,731 published inventories and four workbook
 dependencies.
+
+The pinned full replay at ``e90bca8`` passed 4,250 of 4,731 published
+inventories individually and 3,360 with their dependency chains. It
+validated all 317 native UVEK 2025 inventories and all four reviewed
+workbook dependencies. Using both sets of original workbooks, the
+replay took 20 minutes and 47 seconds. At this revision, barium
+carbonate was the only observed mapping blocker for 58 chains and
+the enzyme supply for 32 chains.
 
 The next reuse batch reviewed three supplier identities and cleared eleven
 exchanges. The Swiss dry-aluminium incinerator completed CLIC 1840 and its

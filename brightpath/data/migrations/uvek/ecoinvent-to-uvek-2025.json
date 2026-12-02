@@ -47,7 +47,7 @@
       "reviewed_chemical_markets_39_retained_delivery": 6,
       "reviewed_clic_public_cable_materials_and_manufacturing": 1,
       "reviewed_clic_reagent_identity": 1,
-      "reviewed_clic_supplier": 9,
+      "reviewed_clic_supplier": 10,
       "reviewed_complete_fossil_petrol_delivery_39": 1,
       "reviewed_complete_kerosene_delivery_39": 1,
       "reviewed_complete_packed_wool_market": 1,
@@ -221,7 +221,7 @@
       "reviewed_sewer_throughput_service": 4,
       "reviewed_ships_312_native_boundaries": 7,
       "reviewed_ships_38_native_market": 4,
-      "reviewed_ships_39_market_boundaries": 3,
+      "reviewed_ships_39_market_boundaries": 2,
       "reviewed_slf_landfarming_service": 22,
       "reviewed_source_gas_flare_service": 4,
       "reviewed_spent_solvent_market_39_retained_collection": 1,
@@ -131041,6 +131041,75 @@
       "name": "Aluminium, wrought alloy, delivered to a European customer",
       "rationale": "Both supply a delivered kilogram of aluminium, wrought alloy before downstream forming. The native wrought alloy combines primary aluminium with metal from new and old scrap. Hydro's European extrusion-ingot delivery scenario represents the global finished-ingot freight. Ingot sourcing, recycling allocation, freight mode and vessel size differ.",
       "reference product": "aluminium, wrought alloy",
+      "unit": "kilogram"
+    },
+    "clic-dry-magnetite-for-ammonia-catalysts": {
+      "evidence": [
+        "https://zenodo.org/records/8074042 (published ammonia catalyst recipes)",
+        "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)",
+        "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)",
+        "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)",
+        "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)",
+        "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)",
+        "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)"
+      ],
+      "inputs": [
+        {
+          "amount": 1.1175164835164835,
+          "location": "GLO",
+          "name": "Iron ore, 65% Fe, at beneficiation",
+          "reference product": "Iron ore, 65% Fe, at beneficiation",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.020831483516483517,
+          "location": "SE",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.3241935483870967,
+          "location": "CH",
+          "name": "Heat, natural gas, at industrial furnace 1MW",
+          "reference product": "Heat, natural gas, at industrial furnace 1MW",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.16738400488400484,
+          "location": "GLO",
+          "name": "Disposal, non-sulfidic tailings, off-site",
+          "reference product": "Disposal, non-sulfidic tailings, off-site",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.00012191053212020953,
+          "categories": [
+            "natural resource",
+            "in water"
+          ],
+          "name": "Water, lake",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        },
+        {
+          "amount": 7.204301075268816e-05,
+          "categories": [
+            "air"
+          ],
+          "name": "Water",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "SE",
+      "name": "Magnetite, dry catalyst grade, at plant",
+      "rationale": "Both ammonia catalyst inventories buy magnetite as the iron-bearing precursor. Use the documented Malmberget fine magnetic concentration and dry finishing route as a plant-gate proxy for the dry 71.4 percent iron catalyst grade. Use the global 65 percent iron concentrate to represent upstream mining and beneficiation burdens. It provides no assurance of feed mineralogy. Use the Malmberget enrichment model's 98 percent iron recovery and the measured tertiary mill rate on a dry basis. Allow 5 kWh per tonne of product for filtration, classification and finishing. Assume seven percent filter cake moisture from analogous measured magnetite filtration and 4.5 MJ per kg of removed water for industrial drying. Recirculate the remaining grinding water and use low-sulfide tailings disposal for the wet mineral reject. Grade-specific output, drying fuel and site-specific reject emissions are unverified. Preserve the recorded positive kilograms and the separate catalyst manufacture.",
+      "reference product": "magnetite",
       "unit": "kilogram"
     },
     "clic-european-high-voltage-electricity": {
@@ -958404,7 +958473,7 @@
     {"confidence": 0.169776, "id": "bp-690c800bab11e4e8", "mapping_method": "heuristic_similarity", "source": {"location": "US", "name": "market for magnesium, for reuse in zirconium sponge production", "reference product": "magnesium, for reuse in zirconium sponge production", "unit": "kilogram"}, "target": {"location": "RER", "name": "Magnesium, at plant", "reference product": "Magnesium, at plant", "unit": "kilogram"}},
     {"confidence": 0.590625, "id": "bp-20d1279c4fa891d8", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for magnesium-alloy, AZ91", "reference product": "magnesium-alloy, AZ91", "unit": "kilogram"}, "target": {"location": "RER", "name": "Magnesium-alloy, AZ91, at plant", "reference product": "Magnesium-alloy, AZ91, at plant", "unit": "kilogram"}},
     {"confidence": 0.562407, "id": "bp-c4048c132a408542", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for magnesium-alloy, AZ91, diecast", "reference product": "magnesium-alloy, AZ91, diecast", "unit": "kilogram"}, "target": {"location": "RER", "name": "Magnesium-alloy, AZ91, diecasting, at plant", "reference product": "Magnesium-alloy, AZ91, diecasting, at plant", "unit": "kilogram"}},
-    {"classification": "proxy", "confidence": 1.0, "conversion_factor": 1.0, "id": "bp-a756bfb30d94e11d", "mapping_method": "reviewed_ships_39_market_boundaries", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_ships_39_market_boundaries_review.json"], "profiles": [{"conversion_factor": 1.0, "review": {"evidence": ["brightpath/data/export/uvek_ships_39_market_boundaries_review.json"], "reason": "Retain both original producer entries and all four road/light-commercial/rail/container-ship delivery quantities separately, with source statistics. Use complete native Fe3O4magnetite for the chemical producer; both inventories describe the same estimated toner-carrier precipitation/filtration/drying process and warn against use where magnetite dominates inventory mass. The source2.83386367882951%mined co-product branch uses complete native chemically produced magnetite as a screening route proxy. Retain that branch quantity separately; mining/co-product allocation, ore, precursor supply, solution-basis, energy and freight differences have unquantified effects. Do not invent a mining allocation or stoichiometric correction. Native upstream precursor freight remains internal; retain only original final-market freight additionally. Keep original signed tonne-km and uncertainty through complete native heavy-diesel fleet,3.5t light-commercial fleet,European rail and transoceanic-container services as applicable. Source fleet/traction/fuel/load/geography/vintage mixtures are screening proxies; add no payload, distance, vehicle, road, rail or vessel infrastructure multiplier. Only the independently inspected ecoinvent3.9cutoff profile is admitted, through the existing UVEK2025-to2026 route. Preserve signed caller quantities, reference units, formulas, supported uncertainty, separate emissions and foreground ownership. No inverse or cross-system-model permission is inferred. Retain complete native inventories once. Geographic, technology, allocation, age, internal uncertainty and native biosphere-exclusion differences remain screening limitations with unquantified score effects; no LCIA equivalence is claimed.", "source_sign": 1.0, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.9"}}], "reason": "Only the exact independently inspected3.9cutoff profile is qualified.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-86c401fee1874b43", "source": {"location": "GLO", "name": "market for magnetite", "reference product": "magnetite", "unit": "kilogram"}, "target": {"recipe_ref": "ships-39-magnetite-delivered-market"}, "technosphere_information_loss": "Retain both original producer entries and all four road/light-commercial/rail/container-ship delivery quantities separately, with source statistics. Use complete native Fe3O4magnetite for the chemical producer; both inventories describe the same estimated toner-carrier precipitation/filtration/drying process and warn against use where magnetite dominates inventory mass. The source2.83386367882951%mined co-product branch uses complete native chemically produced magnetite as a screening route proxy. Retain that branch quantity separately; mining/co-product allocation, ore, precursor supply, solution-basis, energy and freight differences have unquantified effects. Do not invent a mining allocation or stoichiometric correction. Native upstream precursor freight remains internal; retain only original final-market freight additionally. Keep original signed tonne-km and uncertainty through complete native heavy-diesel fleet,3.5t light-commercial fleet,European rail and transoceanic-container services as applicable. Source fleet/traction/fuel/load/geography/vintage mixtures are screening proxies; add no payload, distance, vehicle, road, rail or vessel infrastructure multiplier. Only the independently inspected ecoinvent3.9cutoff profile is admitted, through the existing UVEK2025-to2026 route. Preserve signed caller quantities, reference units, formulas, supported uncertainty, separate emissions and foreground ownership. No inverse or cross-system-model permission is inferred. Retain complete native inventories once. Geographic, technology, allocation, age, internal uncertainty and native biosphere-exclusion differences remain screening limitations with unquantified score effects; no LCIA equivalence is claimed."},
+    {"confidence": 1.0, "id": "bp-a756bfb30d94e11d", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/8074042 (published ammonia catalyst recipes)", "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)", "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)", "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)", "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)", "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)", "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/8074042 (published ammonia catalyst recipes)", "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)", "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)", "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)", "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)", "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)", "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)"], "reason": "Both ammonia catalyst inventories buy magnetite as the iron-bearing precursor. Use the documented Malmberget fine magnetic concentration and dry finishing route as a plant-gate proxy for the dry 71.4 percent iron catalyst grade. Use the global 65 percent iron concentrate to represent upstream mining and beneficiation burdens. It provides no assurance of feed mineralogy. Use the Malmberget enrichment model's 98 percent iron recovery and the measured tertiary mill rate on a dry basis. Allow 5 kWh per tonne of product for filtration, classification and finishing. Assume seven percent filter cake moisture from analogous measured magnetite filtration and 4.5 MJ per kg of removed water for industrial drying. Recirculate the remaining grinding water and use low-sulfide tailings disposal for the wet mineral reject. Grade-specific output, drying fuel and site-specific reject emissions are unverified. Preserve the recorded positive kilograms and the separate catalyst manufacture.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-dry-magnetite-for-ammonia-catalysts"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-5b9b187e32ffd851", "source": {"location": "GLO", "name": "market for magnetite", "reference product": "magnetite", "unit": "kilogram"}, "target": {"recipe_ref": "clic-dry-magnetite-for-ammonia-catalysts"}},
     {"confidence": 0.425273, "id": "bp-b0b86adb62506029", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for maintenance, aircraft, long haul, airframe", "reference product": "maintenance, aircraft, long haul, airframe", "unit": "unit"}, "target": {"location": "RER", "name": "Aircraft, long haul", "reference product": "Aircraft, long haul", "unit": "unit"}},
     {"confidence": 0.425273, "id": "bp-7f1d9de22cc008b3", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for maintenance, aircraft, long haul, engine", "reference product": "maintenance, aircraft, long haul, engine", "unit": "unit"}, "target": {"location": "RER", "name": "Aircraft, long haul", "reference product": "Aircraft, long haul", "unit": "unit"}},
     {"confidence": 0.443556, "id": "bp-6fbac31395d86b1b", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for maintenance, aircraft, medium haul, airframe", "reference product": "maintenance, aircraft, medium haul, airframe", "unit": "unit"}, "target": {"location": "RER", "name": "Aircraft, medium haul", "reference product": "Aircraft, medium haul", "unit": "unit"}},
@@ -978535,6 +978604,18 @@
       ],
       "rationale": "Auto-approved under the similar unsupported-CRT-wastewater-residue omission authorization on 2026-11-05: omit the exact market for bottom ash, MSWI[F]-WWT, WW from CRT production / CH / kilogram exchange and continue conversion with a warning. The inspected ash/residue comes from incinerating CRT-production wastewater sludge. Frit manufacturing, frit landfill, mechanical CRT-screen residue incineration and generic process-specific slag burdens do not establish a complete matching treatment inventory for this industrial wastewater residue. No suitable UVEK counterpart was established. Omitted contributions include slag-compartment burdens, metal leaching and landfill infrastructure/operation contributions. Any associated credits are excluded too; score effects are method-dependent and unquantified. The source market supplies treatment of this exact residue plus freight only; additional market freight is omitted too."
     },
+    "r-5b9b187e32ffd851": {
+      "evidence": [
+        "https://zenodo.org/records/8074042 (published ammonia catalyst recipes)",
+        "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)",
+        "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)",
+        "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)",
+        "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)",
+        "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)",
+        "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)"
+      ],
+      "rationale": "Both ammonia catalyst inventories buy magnetite as the iron-bearing precursor. Use the documented Malmberget fine magnetic concentration and dry finishing route as a plant-gate proxy for the dry 71.4 percent iron catalyst grade. Use the global 65 percent iron concentrate to represent upstream mining and beneficiation burdens. It provides no assurance of feed mineralogy. Use the Malmberget enrichment model's 98 percent iron recovery and the measured tertiary mill rate on a dry basis. Allow 5 kWh per tonne of product for filtration, classification and finishing. Assume seven percent filter cake moisture from analogous measured magnetite filtration and 4.5 MJ per kg of removed water for industrial drying. Recirculate the remaining grinding water and use low-sulfide tailings disposal for the wet mineral reject. Grade-specific output, drying fuel and site-specific reject emissions are unverified. Preserve the recorded positive kilograms and the separate catalyst manufacture."
+    },
     "r-5bb7b79914dee590": {
       "evidence": [
         "brightpath/data/export/uvek_wwt_residue_omission_review.json: exact inspected source/profile fingerprints. Source references are -1 kg; all direct service comments document 0% biogenic carbon, and markets supply 100% treatment of their own residue plus freight. The target catalogs and candidate inventories were inspected for the relevant industrial function and disposal boundary.",
@@ -980675,19 +980756,6 @@
         "Exact independently inspected cut-off profiles only, to nativeUVEK2026 via the existing2025edge. Preserve signed caller quantities, formulas, supported uncertainty, foreground ownership and separately listed emissions. Keep complete native supplier inventories unchanged; add no extra production, disposal or recovery credit. Native biosphere exclusions, geography, vintage, internal uncertainty and unquantified score differences remain explicit. No LCIA equivalence, impact completeness, purity/density/LHV/capacity factor, inverse or cross-system-model approval is inferred."
       ],
       "rationale": "The earlier nativeQuicklime,milled,loosematch was wrong. All five inspected sourceCHinventories consume1kgcrushed limestone plus grinding energy/infrastructure and no calcination step. Native milled loose limestone shares the characteristic1kgcrushed-limestone,0.016kWhgrid,0.016kWhhydro,0.000225machine and0.0898MJindustrial-oil-heat coordinates; it supplies the complete grinding product without a kiln. Ecoinvent3.12explicitly identifies this same grinding inventory as limestone and separately models quicklime with an upstream calcination process."
-    },
-    "r-86c401fee1874b43": {
-      "evidence": [
-        "brightpath/data/export/uvek_ships_39_market_boundaries_review.json"
-      ],
-      "limitations": [
-        "Retain both original producer entries and all four road/light-commercial/rail/container-ship delivery quantities separately, with source statistics. Use complete native Fe3O4magnetite for the chemical producer; both inventories describe the same estimated toner-carrier precipitation/filtration/drying process and warn against use where magnetite dominates inventory mass.",
-        "The source2.83386367882951%mined co-product branch uses complete native chemically produced magnetite as a screening route proxy. Retain that branch quantity separately; mining/co-product allocation, ore, precursor supply, solution-basis, energy and freight differences have unquantified effects. Do not invent a mining allocation or stoichiometric correction. Native upstream precursor freight remains internal; retain only original final-market freight additionally.",
-        "Keep original signed tonne-km and uncertainty through complete native heavy-diesel fleet,3.5t light-commercial fleet,European rail and transoceanic-container services as applicable. Source fleet/traction/fuel/load/geography/vintage mixtures are screening proxies; add no payload, distance, vehicle, road, rail or vessel infrastructure multiplier.",
-        "Only the independently inspected ecoinvent3.9cutoff profile is admitted, through the existing UVEK2025-to2026 route. Preserve signed caller quantities, reference units, formulas, supported uncertainty, separate emissions and foreground ownership. No inverse or cross-system-model permission is inferred.",
-        "Retain complete native inventories once. Geographic, technology, allocation, age, internal uncertainty and native biosphere-exclusion differences remain screening limitations with unquantified score effects; no LCIA equivalence is claimed."
-      ],
-      "rationale": "Retain both original producer entries and all four road/light-commercial/rail/container-ship delivery quantities separately, with source statistics. Use complete native Fe3O4magnetite for the chemical producer; both inventories describe the same estimated toner-carrier precipitation/filtration/drying process and warn against use where magnetite dominates inventory mass."
     },
     "r-86cfe752f14de9df": {
       "evidence": [

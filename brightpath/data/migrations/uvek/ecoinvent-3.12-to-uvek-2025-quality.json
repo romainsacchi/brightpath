@@ -363617,6 +363617,42 @@
         }
       }
     },
+    "bp-a756bfb30d94e11d": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 2},"identity": ["Iron ore, 65% Fe, at beneficiation","Iron ore, 65% Fe, at beneficiation","GLO","kilogram"],"inventory_sha256": "a6db9dffd4d345ca772d816c70c08b24faef7341b9fd4a21c3b9796f256376e1","metadata_sha256": "7d9071d9e3c8ea463b8882af4e357e1a2a0b0e492af0b124e7381c2ae1d636fd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","SE","kilowatt hour"],"inventory_sha256": "deafd2445b3240bdb5ca136de29ee295c5dbc0fbc7476ac80a72864ba8e186bd","metadata_sha256": "3c4d0aa6d7b08c7451977e5acb5f1f74ebdc06f0e487df8de759a7ec6291dcc3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["Disposal, non-sulfidic tailings, off-site","Disposal, non-sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "be0b4c4308ce53095b069f08dcf6f05ace9238408eb298036b57b9d2c61ed7ec","metadata_sha256": "32131d137e6c7e377fb82af19c25b7e467028da804bd8064c75dae1be16665f1","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "dry catalyst-grade magnetite",
+      "fingerprint": "a387c4b74fc7a7cb80591483c6aa946012462bcab57535d36ce6319edec39248",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/8074042 (published ammonia catalyst recipes)",
+        "https://dev.cloudfile.egi.utah.edu/files/GL01185/GL01185.pdf#page=183 (Sandgren, Figure 7, LKAB flowsheet)",
+        "https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf (sections 5.2 and 7.2.1)",
+        "https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf (dry product)",
+        "https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf (Tano, section 4.2)",
+        "https://emrlibrary.gov.yk.ca/emrlibrary/minerals/MajorMines/whitehorse-copper/laboratory-testing-report-magnetite-concentrate-and-tails-2011.pdf (filter cakes, Table 3)",
+        "https://researchonline.jcu.edu.au/4286/ (Sheehan, industrial mineral drying study)"
+      ],
+      "foregrounds": [
+        {"code": "764c3debc6b570fd65957bca3ba82fef","identity": ["ammonia synthesis catalyst production","ammonia synthesis catalyst","GLO","kilogram"]
+        },
+        {"code": "99133e7c444f742b8eab940d5f90350b","identity": ["catalyst production for ammonia synthesis from steam methane reforming","catalysts for ammonia from steam methane reforming","GLO","kilogram"]
+        }
+      ],
+      "reason": "Both ammonia catalyst inventories buy magnetite as the iron-bearing precursor. Use the documented Malmberget fine magnetic concentration and dry finishing route as a plant-gate proxy for the dry 71.4 percent iron catalyst grade. Use the global 65 percent iron concentrate to represent upstream mining and beneficiation burdens. It provides no assurance of feed mineralogy. Use the Malmberget enrichment model's 98 percent iron recovery and the measured tertiary mill rate on a dry basis. Allow 5 kWh per tonne of product for filtration, classification and finishing. Assume seven percent filter cake moisture from analogous measured magnetite filtration and 4.5 MJ per kg of removed water for industrial drying. Recirculate the remaining grinding water and use low-sulfide tailings disposal for the wet mineral reject. Grade-specific output, drying fuel and site-specific reject emissions are unverified. Preserve the recorded positive kilograms and the separate catalyst manufacture.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for magnetite","magnetite","GLO","kilogram"],"inventory_sha256": "e3a4b4d06138a73474aaefd2e09fb1247f4b54a541c02f1ed2793cb5875adf81","metadata_sha256": "d47291c268748d6f349bdcfe393f5698f03e9b06b25a70964f7cc467a4006e04","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-a757d6a08c94b501": {
       "disposition": "reject",
       "family": "wrong asset or activity for scooter maintenance",
