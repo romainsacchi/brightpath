@@ -2663,10 +2663,23 @@ global inorganic chemicals basket and global charcoal production.
 Both purchases come from their shared mining and concentration stage.
 Keep the positive kilograms, allocations and separate fuel and
 chemical exchanges. The UVEK suppliers use their own production
-assumptions and end at the plant gate. The two inventories still need
-a conveyor transport service and evidence for the receiving routes
-of the mixed solid waste and hazardous waste.
+assumptions and end at the plant gate. The shared mining stage also
+specifies underground disposal for a separate hazardous waste. The
+ecoinvent market sends this waste to underground treatment and adds
+collection freight. Use the existing German UVEK salt repository for
+the same treatment class from waste receipt. Convert the negative
+kilograms to a positive disposal demand and preserve the allocated
+mass. The model assumes dry waste. Actual conditioning, moisture,
+local acceptance and collection are unspecified.
+
+The municipal waste rows come from two stages, mining and smelting.
+The same market label does not establish a single treatment facility.
+The ecoinvent market mixes incineration, burning and several disposal
+routes. A direct link to the Swiss sanitary landfill would select one
+treatment without evidence for either stream. Both municipal waste
+rows remain open.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC lead workbook, PR5 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Jia et al., lead–zinc life cycle inventory <https://doi.org/10.1016/j.jclepro.2022.135218>`_.
 
 Both lead and zinc inventories request positive tonne-kilometres of
