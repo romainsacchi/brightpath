@@ -60,6 +60,17 @@ def _index_reviews(proof):
     return indexed
 
 
+def reviewed_clic_market_links():
+    """Return exact archive links approved for runtime foreground resolution."""
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    return tuple(
+        link
+        for review in proof.get("foreground_market_reviews", ())
+        if review.get("premise_runtime") is True
+        for link in review["links"]
+    )
+
+
 def reviewed_exchange_edits(dataset, source, *, proof=None):
     """Return uniquely matched edits keyed by exchange position in an exact source owner."""
     if source.family != "ecoinvent" or source.system_model != "cutoff":

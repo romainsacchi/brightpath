@@ -684,6 +684,7 @@
     },
     {
       "basis": "The calcium-reduction inventories buy generic global holmium oxide and terbium oxide by oxide mass. The existing RAWCLIC global markets supply Ho2O3 and Tb4O7 on the same positive kilogram basis. The terbium inventory explicitly pre-reduces Tb4O7 before fluorination. The 2023 supply model preserves the public shares of the distinct production routes and uses mixed-vintage source inventories. The source recipes do not specify a preferred producer or a separate delivery route. Preserve each foreground mass and validate every selected market dependency.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/24278693 (records 3694, 3695, 4762 and 4772)",
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, oxide mass markets at rows 190 and 328, compared with the separately named metal-content markets)",
