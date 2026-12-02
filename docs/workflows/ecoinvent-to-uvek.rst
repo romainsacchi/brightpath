@@ -9961,6 +9961,17 @@ before it can share the plating or rinse-water decisions.
 `Chordia et al., Tables S5-10, S5-11 and S7-20 <https://doi.org/10.1007/s11367-021-01976-0>`_,
 `Doka, wastewater system boundary and sewer grid <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.
 
+The diaphragm model's plastic reject matches the polysulfone lost at
+95 percent coating retention. The mesh is fully retained. Zirconia
+fines and spent solvent are recorded separately. The foreground uses
+a generic German mixed-plastic waste market for the binder loss.
+Reuse native Swiss mixed-plastic incineration at waste receipt and
+keep the recorded kilograms as positive treatment demand. The native
+service uses generic plastic moisture, sulfur and residue assumptions.
+The original market also covers collection and additional routes.
+`Published CLIC archive, record 3711 <https://zenodo.org/records/24278693>`_,
+`Brauns et al., zirconia-polysulfone diaphragm construction <https://doi.org/10.1149/1945-7111/abda57>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
