@@ -1,0 +1,37 @@
+# Priority ecoinvent to UVEK 2025 mappings
+
+These are the 17 requested supplier identities at the ecoinvent 3.12 cut-off
+hub. The status describes the relevant CLIC uses. A scoped approval applies
+only to its listed foregrounds and exchange conditions.
+
+| Exchange and location | Decision or evidence still needed |
+| --- | --- |
+| Market for titanium, GLO | Open. UVEK 2025 has titanium compounds, but no elemental titanium supplier. A helper needs an independently documented metal production route through the grade and form required by each use. |
+| Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | Open. The primary alumina candidate does not preserve the recycling coproduct and cut-off boundary. Verify the oxide grade and a secondary supply or recovery route. |
+| Market for SOx retained in hard coal flue gas desulfurisation, RER | Existing scoped approval for CLIC 43–45. The helper combines native retention and gypsum disposal. |
+| Treatment of inert waste in sanitary landfill, RER | Existing scoped approvals. The biomass IGCC and wood gasification uses still need a model for their mixed ash, char or spent sorbent. |
+| Market for ceramic tile, GLO | Verified for the solar receiver in CLIC 1839, where the study specifies basic refractory. Other approved tile uses retain their own targets. |
+| Market for coated flat glass, RER | Verified for the published material proxy in CLIC 1839. The thermochemical tower in CLIC 2098 specifies heliostat mirrors. Its reflector and coating basis remain open. The role of the coated glass in 2101 and 2251 also needs confirmation. |
+| Market for fresh solar nitrate salts, GLO | Open. The study identifies a 60:40 sodium nitrate and potassium nitrate blend. The exact UVEK catalog has potassium nitrate on nutrient reference bases and no sodium nitrate supply. Build any blend only after obtaining compatible salt supply models. |
+| Market for used solar nitrate salts, GLO | Open. Resolve the disposition of the retired salt, including the basis and destination for any recovery. Fresh salt supply is a separate function. |
+| Market for inert waste, RER | Verified for CLIC 1840 after reconciling the recorded waste to the installed refractory and insulation. |
+| Market for waste reinforcement steel, CH | Open. The market includes sorting, recycling and final disposal. Preserve the applicable routes and the mass basis. |
+| Market for unreinforced waste concrete, CH | Open. The market includes sorting, recycling and final disposal. The native concrete demolition, aggregate recycling and landfill references need compatible boundaries and independently supported routing. |
+| Market for waste glass, CH | Open. The market includes incineration with fly ash extraction and unmanaged routes. Identify a defensible route for the retired coated glass or an independently sourced representative mix. |
+| Market for waste mineral oil, CH | Verified for CLIC 1840 and previously for the reviewed CHP use. CLIC 1415 apportions an inherited waste estimate between Swiss and other European markets, and its source table aggregates the records. Confirm that split. CLIC 2251 still needs a source and treatment check. |
+| Market for waste steel, CH | Open. Both landfill and fly ash extraction incineration are active routes. The native building-waste candidate adds a deconstruction service. |
+| Market for waste copper, CH | Open. The archived scrap market and its 3.12 successor both use incineration with fly ash extraction. The native copper incinerator handles slag but lacks the separate recovered copper route. |
+| Market for mixed plastic waste, DE | Existing scoped approval for reviewed polyethylene pipe retirement. CLIC 3711 needs treatment evidence for its diaphragm production waste. |
+| Sodium production by molten salt electrolysis, RER | Open. The requested output is elemental sodium. A helper needs a public metal production inventory with utilities and residue treatment on a saleable kilogram basis. |
+
+Some existing recipes are specific to the older 3.9 pilot. The nitrate,
+concrete and fly ash extraction recipes retain ecoinvent inventory coefficients
+or treatment shares. They do not provide an independent data basis for new
+helpers on the 3.12 cut-off to UVEK 2025 route.
+
+Sources include [CLIC archive 24278693](https://zenodo.org/records/24278693),
+[Gasa et al., solar plant construction and retirement](https://doi.org/10.1016/j.est.2022.105219),
+[SQM's description of mined solar salts](https://sqm.com/en/producto/sales-termo-solares/),
+the packaged UVEK 2025 catalog, and read-only checks of the local 3.9 and 3.12
+cut-off supplier routes. See the [conversion workflow](workflows/ecoinvent-to-uvek.rst)
+for the reviewed mapping methods and boundaries.
