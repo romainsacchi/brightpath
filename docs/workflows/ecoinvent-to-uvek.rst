@@ -8284,6 +8284,15 @@ heat inputs. The trimethylchlorosilane inventory keeps both of its
 steam purchases.
 `Published CLIC archive, records 1159, 1244, 1601, 1602, 3878–3880 and 4736 <https://zenodo.org/records/24278693>`_.
 
+The BAT4EVER tributyl phosphate inventory (3878) buys 1-butanol by
+mass. The source workbook and archived exchange agree on the quantity
+per kilogram of tributyl phosphate. The conversion restores the named
+alcohol with the existing European UVEK production model. It keeps the
+recorded mass and uses the native production and allocation assumptions
+at the plant gate. The wastewater entry remains open until its flow
+direction and receiving treatment are established.
+`BAT4EVER workbook, sheet 0.Ni, rows 50–79 <https://zenodo.org/records/12724733>`_.
+
 The Japanese lithium iron phosphate inventory and the palm oil refinery
 use the native industrial phosphoric acid on the active-mass basis.
 The cathode inventory's phosphorus and iron balances are consistent
@@ -13741,6 +13750,19 @@ leachate and infrastructure assumptions. The scoped approval covers the
 refinery's original treatment choice at the landfill gate.
 `Haarman, antimony refinery inventory, Figure 5.2 rows 21 and 24 <https://publicationslist.org/data/arthur.haarman/ref-2/2015_Arthur%20Haarman%20-%20The%20Anthropogenic%20Antimony%20Cycle.pdf>`_,
 `RAWCLIC antimony workbook, PR1_Sb_CN rows 82 and 85 <https://zenodo.org/records/15075067/files/Sb_LCIs_BW_Final_v1.xlsx>`_.
+
+The Chinese stibnite concentrate inventory (4385) restores the original
+generic organic chemicals, sodium cyanide and off-site sulfidic tailings
+disposal from Haarman's Figure 5.1. The archived quantities agree with
+the study at its reported precision per kilogram of 70% stibnite
+concentrate. The conversion keeps both material purchases by mass and
+expresses the tailings as a positive disposal service. It restores the
+study's plant-gate chemical supply and generic disposal model. Delivery
+and local tailings emissions remain outside that evidence. The concentrate,
+Chinese antimony route and refined antimony market pass with their
+dependencies.
+`Haarman, stibnite mine inventory, Figure 5.1 rows 14, 15 and 20 <https://publicationslist.org/data/arthur.haarman/ref-2/2015_Arthur%20Haarman%20-%20The%20Anthropogenic%20Antimony%20Cycle.pdf>`_,
+`Published CLIC archive, records 4384–4387 <https://zenodo.org/records/24278693>`_.
 
 Three silicon-carbide device inventories and one lead-acid battery use
 native Chinese refined antimony for elemental metal. The switch package
