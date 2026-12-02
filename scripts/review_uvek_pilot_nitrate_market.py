@@ -19,7 +19,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pilot_nitrate_market_review.json"
-REVIEW_SHA256 = "1fb583db04a8e749dea13b9fda56e0eddd15dee35bc6d56b8d53d5d5af2fa593"
+REVIEW_SHA256 = "ac11346cd9345d1552ec682c8d74c5058ee1e4401083d78c993d279c91f64408"
 
 
 def apply_pilot_nitrate_market_review(resource, root=ROOT):

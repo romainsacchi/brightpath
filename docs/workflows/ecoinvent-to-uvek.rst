@@ -183,9 +183,26 @@ inputs on the battery mass basis.
 `Jasper et al., sections 2.2 and 2.5 and Table 3 <https://doi.org/10.1039/D5YA00057B>`_,
 `Hoppecke grid power V H product specification <https://www.hoppecke.com/en/product/grid-power-v-h-bloc/>`_.
 
+Two public reports reproduce the stationary AGM battery's Spanos
+material inventory. It distinguishes dry glass-mat separator, active
+sulfuric acid, dilution water, and the balancing electronics. The
+reported materials sum to within 0.1% of the reference kilogram.
+The MECS appendix also gives electricity, gas and oil use for five
+manufacturing stages, including moulding and formation. Spanos et al.
+used ecoinvent for the stationary battery. Use the figures to understand
+the manufacturing boundary and seek independent coefficients for a
+helper. The native catalog has glass fibre and barite. A helper needs
+representative supplies for the finished AGM separator, battery-grade
+barium sulfate and sodium lignosulfonate, along with the treatment of
+production residues and direct lead releases.
+`MECS lead-acid production inventory, Appendix F <https://mecs.org.uk/wp-content/uploads/2020/12/V3_Cradle-to-Gate-Environmental-Assessment-of-Cooking-Devices.pdf>`_,
+`Efficiency for Access, stationary AGM application and Table 59 <https://efficiencyforaccess.org/wp-content/uploads/01-ENE118_001_Lifecycle-Analysis-Report_160323_C.pdf>`_,
+`Spanos et al., stationary VRLA battery study <https://doi.org/10.1016/j.rser.2014.10.072>`_.
+
 The Hubei Changhai assessment identifies an AGM separator and lists the
-material purchases for its battery plant. The battery table leaves the
-annual electricity quantity and finished battery mass basis uncertain.
+material purchases for its battery plant. Table 8 lists 216 kWh per year
+alongside several thousand tonnes of annual materials. Verify the
+electricity unit and finished battery mass basis before using its figures.
 Leoch's Bàu Bàng assessment gives a production mass and water balance for
 the whole plant. The figures combine industrial and vehicle batteries.
 A manufacturing model still needs a product-specific mass and utility
@@ -193,7 +210,7 @@ balance for stationary AGM batteries.
 `Hubei Changhai assessment, Table 8 <https://gdkfq.ezhou.gov.cn/zwdt/hbgs/201802/P020250918549232153220.pdf>`_,
 `Leoch Bàu Bàng assessment, Tables 1.4 and 1.10–1.14 <https://thamvan.mae.gov.vn/Uploads/21022025/IF20.2.%20BC%20DTM%20DA%20Leoch%20Energy.pdf>`_.
 
-Leoch's Jiangsu plant lists a valve-regulated industrial model at
+Leoch's Anhui plant lists a valve-regulated industrial model at
 29.5 kilograms per nominal kilowatt-hour, close to the capacity
 inventory's 33.3 kilograms. Its reported industrial output for 2024
 accounts for about 24% of plant output by nominal capacity. Reported
@@ -204,7 +221,7 @@ a stationary battery bill of materials, including lead, acid, casing and
 glass. They model battery manufacturing through a separate dataset.
 These sources establish a suitable product and mass basis. An AGM
 helper still needs manufacturing energy and releases on that basis.
-`Leoch Jiangsu assessment, Tables 3.1-1 to 3.1-3 and section 3.2.1 <https://www.leoch.cn/uploads/ueditor/file/20250325/6387851291918228479664387.pdf>`_,
+`Leoch Anhui assessment, Tables 3.1-1 to 3.1-3 and section 3.2.1 <https://www.leoch.cn/uploads/ueditor/file/20250325/6387851291918228479664387.pdf>`_,
 `UPS Product Environmental Footprint Category Rules, section 6.1.2 and Table 24 <https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf>`_.
 
 The auxiliary battery's case-production offcuts use the same Swiss
@@ -305,17 +322,21 @@ named in the source inventory. The archived HDPE row carries the published
 factory count per kilogram of delivered hydrogen, with the count labelled
 as kilograms. The scoped conversion restores the factory unit and uses the
 existing UVEK factory construction inventory. The study gives no throughput
-or lifetime basis for the assigned factory fraction. The complete inventory
-remains blocked by a direct copper emission to unspecified air. The source
-export uses the elemental copper flow. Appendix 10 lists copper under
-heavy metals to air and gives no oxidation state or measured inventory
-reference. The reported emission is about 32 times the separate copper
-purchase on the same delivered-hydrogen basis. The UVEK 2025 biosphere
-provides an ionic copper flow in the same compartment. The original flow
-identity and the basis of the reported release still need confirmation.
+or lifetime basis for the assigned factory fraction. Appendix 10 lists
+copper under heavy metals to air without an oxidation state. The
+archived row has no flow identifier. Its literal name selects metallic
+copper in the declared biosphere. The reviewed foreground correction
+uses the legacy general copper-emission flow, which ecoinvent renamed
+“Copper ion”. UVEK 2025 has this flow in the same unspecified air
+compartment. The correction keeps the reported copper mass, its sign
+and the original qualification. The emission is about 32 times the
+separate copper purchase on the same delivered-hydrogen basis and
+remains unverified as a measured release. The scope is limited to this
+one publication.
 `Alghool et al., supplementary material, Appendix 10 <https://ars.els-cdn.com/content/image/1-s2.0-S0360319924025862-mmc1.docx>`_,
 `CLIC hydrogen compression inventory <https://clic.psi.ch/datasets/hydrogen-compression-to-70-bar/versions/1.0.0/>`_,
-`Brightway elemental copper flow correspondence <https://flows.brightway.dev/flows/fe0acd60-3ddc-11dd-a7a0-0050c2490048>`_.
+`ecoinvent 3.9 change report, legacy copper emission names <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=15>`_,
+`European Commission, ILCD characterization factors for unqualified metal emissions, p. 13 <https://eplca.jrc.ec.europa.eu/uploads/LCIA-characterization-factors-of-the-ILCD.pdf#page=13>`_.
 
 The SHIFT6m chip packaging inventories use the supplier models found in the
 corresponding UVEK 2025 memory and logic chip inventories. These supply
@@ -686,6 +707,15 @@ issue and retains the archived quantities.
 `BAT4EVER workbook, sheet 3.Anode materials, rows 213–214 <https://zenodo.org/records/12724732>`_,
 `Li et al., supporting information, tables S9 and S10 <https://doi.org/10.1021/es4037786>`_.
 
+The nanowire inventory reuses the European UVEK hydrogen peroxide
+supply. The study gives the peroxide dose on a 100% active-mass basis
+and the BAT4EVER workbook carries the same mass into its supplier for
+50% aqueous peroxide. The native supplier counts active kilograms and
+includes the carrier water. The mapping preserves the reported active
+dose and leaves the separate foreground chemicals and water in place.
+`Li et al., supporting information, table S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`BAT4EVER workbook, 3.Anode materials row 219 <https://zenodo.org/records/12724733>`_.
+
 Six of the same package models use native European white liquid phosphorus
 for their declared phosphorus proxy. Three use native gaseous chlorine
 for the nominal elemental material input. The plated connector retains
@@ -884,14 +914,23 @@ leaving the direct fossil carbon balance open.
 Steam-activated coconut-shell carbon is a commercial palladium support.
 Arena et al. report a production balance for a comparable activation
 route in Indonesia, including electricity, water and direct air releases.
-Their assumed product contains one percent sulfur. Published palladium
-catalyst examples use carbon with sulfur levels in the hundreds of parts
-per million. The Indonesian balance remains a starting point for
-modelling the process. Approval needs a balance for suitable low-sulfur
-carbon or evidence for the extra purification needed to make that grade.
-`Arena et al., Tables 3 and 4 <https://doi.org/10.1016/j.jclepro.2016.03.073>`_,
+Table 3 assigns the finished carbon one percent sulfur. Table 1 does not
+report the shell's sulfur content. The tables therefore give no sulfur
+balance for making a catalyst grade. Haycarb specifies less than 300 ppm
+sulfur for its granular coconut-shell carrier and lists palladium as an
+application. Its range includes acid-washed grades. A study commissioned
+by Haycarb on a separate energy-storage grade identifies acid washing
+and drying among the main sources of fossil greenhouse gas emissions.
+Use the catalyst specification to select the grade. A linked model needs
+the corresponding char supply, wash and drying inputs, and wastewater
+treatment on a finished-carrier mass basis. The native catalog has
+wood-derived charcoal and activated lignite. Neither supplies the
+finished coconut-shell carrier. The two catalyst inventories remain open.
+`Arena et al., Tables 1, 3 and 4 <https://doi.org/10.1016/j.jclepro.2016.03.073>`_,
 `Gurrath et al., tests of palladium on coconut-shell carbon <https://doi.org/10.1016/S0008-6223(00)00026-9>`_,
-`US3804779A, carbon support assay and coconut-carbon example <https://patents.google.com/patent/US3804779A/en>`_.
+`US3804779A, carbon support assay and coconut-carbon example <https://patents.google.com/patent/US3804779A/en>`_,
+`Haycarb, catalyst carrier technical specification <https://www.haycarb.com/wp-content/uploads/2025/04/Catalyst-Support-Carbon.pdf>`_,
+`Haycarb, production footprint for the separate HCE grade <https://www.haycarb.com/media/powering-energy-transition-with-a-renewable-carbon-why-coconut-shell-matters-in-energy-storage/>`_.
 
 The coal-gasification inventories with and without carbon capture use
 separate capital shares for an organic chemical plant and liquid storage.
@@ -991,6 +1030,17 @@ inventories have no dedicated toluene freight exchange.
 `Published CLIC archive, records 342, 1361 and 1362 <https://zenodo.org/records/24278693>`_,
 `Zhang et al., intermediate solvent and methyl viologen proxy, Figure 4 and section 2.3 <https://doi.org/10.1039/D4EB00027G>`_.
 
+The perovskite deposition and methyl viologen inventories also use the
+native European aniline plant, as do the two BAT4EVER self-healing polymer
+inventories. The conversion preserves five positive kilogram demands.
+The BAT4EVER workbook expresses aniline hydrochloride as its aniline
+and acid components, and the acid remains a separate exchange. The
+native supply uses the same production route as the European market
+and ends at the plant gate. Finished-product delivery was within 10%
+of the source market score in each of the 16 screened EF 3.1 indicators.
+`Published CLIC archive, records 342 and 1362 <https://zenodo.org/records/24278693>`_,
+`BAT4EVER source workbook, 3.Anode materials rows 53–54 and 245–246 <https://zenodo.org/records/12724733>`_.
+
 Felder's gasification inventory lists gypsum and hard-coal ash separately.
 The Swiss inert landfill takes the same gypsum mineral fraction by mass.
 The mapping keeps the received mass and changes the sign to UVEK's
@@ -1036,19 +1086,20 @@ two direct waste mappings clear 33 inventories with their dependencies.
 The capture workbook still needs a review of its two water returns.
 
 The capture case also has a foreground quantity issue in the published
-workbook. The return calculation in cell B36 starts with 42.24 litres of
-cooling and desalinated water per kilogram of hydrogen. It subtracts an
-evaporation rate stated per kilogram of captured CO₂ without multiplying
-by the 15.29 kilograms of CO₂ in B32. Using the workbook's own inputs and
-scaling that rate would give about 7.51 litres of freshwater return per
-kilogram of hydrogen. The published exchange is about 39.97 litres. Cell
-B28 also counts the 10.24 litres of desalinated water separately. Both
-discharges need to be reconciled, and the cooling-water assumption in B34
-needs its reference basis confirmed. The cited Argonne analysis estimates
-incremental water consumption for coal power with storage and does not
-identify the plant's freshwater return stream. The archive audit records
-the quantity issue alongside the open wastewater supplier link. It affects
-the 31 inventories that still depend on the capture workbook.
+workbook. The return calculation in cell B36 combines cooling and
+desalinated water. It subtracts an evaporation rate stated per kilogram
+of captured CO₂ without multiplying by the 15.29 kilograms of CO₂ in B32.
+The published exchange is about 39.97 litres per kilogram of hydrogen.
+Applying the evaporation rate on its stated basis gives 7.51 litres if
+both streams go to the freshwater return. That counts the 10.24 litres
+of desalinated water twice because B28 assigns it to a separate discharge.
+Counting only the cooling stream gives a negative return if the cooling
+figure is per kilogram of hydrogen, or 454.55 litres if the B34 comment
+is read literally as per kilogram of captured CO₂. The cited Argonne
+analysis estimates incremental water consumption for coal power with
+storage. It leaves the plant's cooling-water basis and freshwater return
+unverified. The archive audit keeps the quantity and wastewater supplier
+link open for the capture inventory and its 33 downstream inventories.
 `Felder, coal-gasification inventory, Table C-23 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf>`_,
 `Doka, building-material disposal <https://www.doka.ch/13_V_building_material_disposal.pdf>`_,
 `IEA ammonia production routes <https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary>`_,
@@ -1242,6 +1293,71 @@ Both approvals apply to these four motor designs.
 `Doka, used mineral oil incineration, section 4.27.1 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
 `Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
+Six GENESIS powerplant inventories use the same copper conversion proxy
+for manufacturing scrap or the copper-bearing fraction from battery
+treatment. The original workbooks reproduce the positive mass in each
+powerplant once the separately modelled motors and generators are left
+with their own treatment exchanges. The native Boliden converter retains
+that mass and ends at the blister-copper intermediate. It uses its own
+scrap mix, slag treatment and allocation. Three of those powerplants
+also use the existing generic synthetic-rubber proxy for the rubber in
+their metal fuel-line assemblies. The UVEK EPDM supply represents the
+recorded material mass. The workbooks give no fuel-contact specification
+for that rubber. Separate line fabrication and rubber disposal remain
+in the original foregrounds.
+`GENESIS assembled powerplant, battery and fuel-system worksheets <https://zenodo.org/records/8250228>`_,
+`Published CLIC archive, records 4268, 4275, 4282, 4291, 4299 and 4313 <https://zenodo.org/records/24278693>`_.
+
+The two conventional powerplants and the gas-turbine hybrid model the
+same fuel heater and filter. In the heater, the workbook labels both the
+plain copper and the copper share of the alloy as copper-rich feed.
+Engineering Table D1.7 specifies 70% copper and 30% nickel for the alloy.
+The assembled workbooks and published records use 30% copper and 70%
+nickel. The CLIC audit restores the engineering split, keeping the
+separate plain copper mass and the combined alloy mass. The corrected
+purchases link to regional European copper stock and plant-gate nickel
+in UVEK 2025. Each approval applies only to its corrected quantity in
+the reviewed foreground. Both native suppliers use historical
+production mixes and different delivery boundaries.
+
+For the filters, the assembled workbook derives the area of 2 mm
+tin-plated sheet from a steel density of 7,300 kg/m³. The existing
+UVEK sheet helper preserves the archived area and uses 7,900 kg/m³ for its
+304 stainless steel. The resulting steel mass per square metre is about
+8% higher than the workbook's assumption. The sheet helper includes
+rolling, plating and delivery. Filter assembly stays in the foreground.
+`GENESIS fuel-heater and fuel-filter worksheets <https://zenodo.org/records/8250228>`_,
+`GENESIS powerplant engineering workbooks, Manufacturing Table D1.7 <https://zenodo.org/records/8155003>`_,
+`Published CLIC archive, records 4268, 4275 and 4291 <https://zenodo.org/records/24278693>`_.
+
+The two GENESIS battery charging stations use the same copper converter
+for the metal stream from decommissioning power electronics. Both
+workbooks reproduce the positive conversion demand in the CLIC archive.
+The direct Swedish link keeps each reported mass and ends at the
+blister-copper intermediate. The circuit components and cables use
+the native European control-unit treatment. Their workbook contributions
+have opposite signs and describe treatment of two separate waste streams.
+Their absolute masses reconcile to the archive's single waste demand.
+The conversion preserves the total as a positive treatment quantity.
+Four contributions per charger also reproduce the used mineral oil mass
+from casing machining, which uses the native Swiss hazardous incinerator.
+The positive bulk purchase for control cabinets, fuses and signal cables
+uses the native passive-component basket and preserves the recorded mass.
+The display-unit purchases use the native active-component basket. It
+covers the same broad categories of diodes, integrated circuits and
+transistors, with its own technology mix and factory-gate boundary.
+Finished delivery contributed at most five percent of the source
+market score in each of the 16 EF 3.1 headline categories.
+Transformer insulating paper remains open for a grade-specific review.
+The decommissioning worksheets combine ferrite, aluminium, steel and
+other metal treatment in the slag-landfill exchange. Ferrite accounts for
+most of that mass. The available slag approval covers other residue
+mixtures, so the two chargers still need evidence for this waste's
+composition and treatment.
+`Published CLIC archive, records 4277 and 4306 <https://zenodo.org/records/24278693>`_,
+`GENESIS medium-term GT-battery and long-term PEM fuel cell charging station workbooks <https://zenodo.org/records/8250228>`_,
+`Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
+
 Four companion power-electronics inventories use the same mineral-oil
 incinerator for waste from machining their inverter and converter casings.
 The same plant treats the used mineral oil recorded in the Brazilian
@@ -1303,13 +1419,32 @@ supplies their recorded reagent masses with its own production assumptions.
 The workbooks specify the reagent at the process and give no delivery route.
 `GENESIS manufacturing workbooks <https://zenodo.org/records/8250228>`_.
 
-The 2050 conventional turboprop has one remaining supplier gap for its
-propeller composite. The assembled workbook's ``1. processes`` sheet
-multiplies a carbon-fibre-reinforced plastic purchase by ten and matches
-the positive kilogram demand in CLIC. The engineering workbook identifies
-the material as Hartzell ASC-II but assigns zero propellers to the electric
-motors in that version of the design. The audit follows the assembled
-inventory's quantity. Hartzell documents resin transfer into a carbon-fibre
+The five GENESIS airframe structure inventories use the injection-moulded
+carbon fibre market as a proxy for structural composite. The engineering
+workbooks identify carbon fibre reinforced polymer across the wings,
+fuselage and other components. Their material rows account for 98.5–99.3%
+of the archived composite mass. The separately reported electricity, heat
+and steam match the archived manufacturing and assembly exchanges. The five
+airframes share one production proxy for continuous carbon-fibre epoxy prepreg.
+It uses the published 65% fibre and 35% resin mass split for structural tape,
+native sized fibre and liquid epoxy, and the U.S. Department of Energy's
+typical onsite electricity demand for prepreg production. The helper
+ends at the material supplier's gate. The native epoxy approximates the
+full matrix mass, and the electricity estimate describes typical supply.
+The archived manufacturing and assembly utilities remain as recorded.
+`GENESIS airframe engineering workbooks, Manufacturing sheets <https://doi.org/10.5281/zenodo.8155003>`_,
+`Thonemann et al., airframe material scenarios <https://doi.org/10.1016/j.jclepro.2023.140314>`_,
+`Hexcel 8552/AS4 prepreg specification, nominal resin content <https://www.wichita.edu/industry_and_defense/NIAR/Research/hexcel-8552/AS4-Unitape-1.pdf#page=2>`_,
+`U.S. Department of Energy, typical prepreg energy at the plant, Table 3-3 <https://www.energy.gov/sites/prod/files/2017/12/f46/Carbon_fiber_bandwidth_study_2017.pdf>`_.
+
+The 2050 conventional turboprop has a foreground question and a supplier
+gap for its propeller composite. The assembled workbook's
+``1. processes`` sheet includes ten electric propeller assemblies. Their
+composite purchase matches the positive kilogram demand in CLIC. The
+engineering workbook assigns zero assemblies to electric propulsion and
+lists a separate gas-turbine propeller assembly with Hartzell ASC-II
+composite. The audit preserves the archived quantity pending confirmation
+of the intended assembly. Hartzell documents resin transfer into a carbon-fibre
 preform and curing in a mould. The glass-filled polyamide candidate changes
 the reinforcement and the UVEK carbon-fibre inventory supplies dry fibre.
 A measured aerospace laminate study supports the use of fibre, resin and
@@ -1323,6 +1458,42 @@ and composite scrap incineration in separate rows.
 `GENESIS conventional powerplant engineering workbook, Manufacturing, Tables C1 and C2 <https://zenodo.org/records/8155003>`_,
 `Hartzell ASC-II manufacturing description <https://hartzellprop.com/wp-content/uploads/white_paper_composite_prop_rev.pdf>`_,
 `Silva et al., laboratory laminate inventory, Table 1 and section 3.1 <https://doi.org/10.3390/su16083253>`_.
+
+Hartzell also identifies a low-density urethane core within the composite
+blade and a co-moulded metal shank and erosion shield. Fraunhofer publishes
+a distinct material balance for a braided resin-transfer-moulded laminate,
+including preform offcuts and residual resin. The US Department of Energy
+reports on-site resin-transfer energy separately from fibre and resin
+production. These sources bound the laminate stage. The remaining scope
+question is how much of the assembled workbook's composite purchase
+represents the laminate and how much represents the core. The workbook
+records metal purchases and scrap treatment separately.
+`Hartzell, ASC-II blade construction, pp. 2 and 4 <https://hartzellprop.com/wp-content/uploads/white_paper_composite_prop_rev.pdf>`_,
+`Fraunhofer, braided resin-transfer-moulding case, section 5.5 <https://www.weiterbildung.ifam.fraunhofer.de/content/dam/ifam/weiterbildung/de/Dokumente/Startseite/Blog/Recommendations%20for%20resource%20efficient%20and%20environmentally%20responsible%20manufacturing%20of%20CFRP%20products.pdf>`_,
+`US Department of Energy, CFRP process energy, Table 3-3 <https://www.energy.gov/sites/prod/files/2019/05/f62/CFRP_bandwidth_study_2017_0.pdf>`_.
+
+The assembled workbook records 15.53 kg of composite and 5.18 kg of
+composite scrap per propeller activity. The purchase is 1.5 times the
+retained mass, which matches the engineering workbook's ratio of purchased
+to finished composite. The engineering workbook bases its utilities on
+generic aircraft manufacturing. The assembled workbook records site
+electricity, heat and water separately. A supplier model needs a clear
+boundary before adding process losses or utilities on top of those in the
+foreground.
+`GENESIS assembled conventional workbook, 2050, 1. processes, rows 57–69 <https://zenodo.org/records/8250228>`_,
+`GENESIS engineering workbook, Manufacturing, Table C2 <https://zenodo.org/records/8155003>`_.
+
+Zhang et al. produced resin-transfer-moulded test blades and found a
+71.2 g difference between the hollow and foam-core versions. Removing the
+reported metal insert from the denominator gives an inferred core share of
+about 17% of non-metal mass for that comparison. The experiment used
+polyetherimide foam with its own density and geometry. In the UVEK
+material-supply screen, substituting the same share of the braided
+laminate with rigid polyurethane foam reduced the 16 EF 3.1 indicators
+by 9–17%. The screen shows the effect of the core assumption for one
+kilogram of composite and leaves the Hartzell core share open. The
+battery-pack composite recipe uses a different matrix and forming process.
+`Zhang et al., propeller test, section 3 and Table 1 <https://doi.org/10.3390/engproc2026133048>`_.
 
 Six GENESIS powerplants, four power-electronics assemblies and two
 charging stations reuse Swiss class 3 average wastewater treatment.
@@ -1441,6 +1612,10 @@ powerplant aluminium treatment declares a negative production quantity in
 row 42. The slag total still differs from the archive after reconciling
 waste signs. Confirm the aluminium treatment's reference quantity before
 approving the combined slag link.
+Record 4312 therefore remains outside the existing landfill approval until
+the original retirement workbook reconciles that quantity basis. The UVEK
+helper is already available; no additional helper is justified for this
+unresolved foreground amount.
 
 All four hybrid aircraft still need suppliers for permanent-magnet
 treatment. The workbooks assign one battery-treatment proxy to the full
@@ -1567,6 +1742,68 @@ balance and separate production and assembly exchanges are preserved.
 `GENESIS electronics and casing workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `Nordelöf inverter workbook, summary rows 55, 57 and 96 and Electronic subparts row 77 <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43>`_.
 
+The three SHIFT6m circuit boards and the lithium–sulfur battery board
+assembly also use that native dipropylene glycol monomethyl ether. The
+original SHIFT6m exchanges retain European location notes for all six
+solvent purchases. The lithium–sulfur inventory matches the original
+Nordelöf cleaning-liquid dose per square metre. The conversion keeps all
+seven solvent quantities and the separate assembly inputs. The UVEK plant
+uses estimated production inputs and ends at the plant gate. Finished
+delivery was within 10% of the rest-of-world market result in all 16
+EF 3.1 indicators screened.
+`SHIFT6m original circuit-board inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Nordelöf inverter workbook, Electronic subparts row 69 <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43>`_.
+
+The lithium–sulfur board assembly also uses existing UVEK suppliers for
+deionised water, monoethanolamine, lead-free solder paste, isohexane and
+n-butyl acetate. Nordelöf's unscaled grams per square metre reproduce
+the five archived demands. The cleaning-water, active solvent and solder
+inputs remain separate. Isohexane preserves the author's solvent proxy
+for conformal coating, and n-butyl acetate preserves the thinner selected
+in the original model. At the recorded isohexane dose, finished freight
+was within 1% of the recorded electricity input in each of the 16 EF 3.1
+indicators. The monoethanolamine and acetate markets' delivery stayed
+within 10% across the same indicators. The native plant-gate models keep
+their separate production assumptions. The board assembly (1187) now passes
+against UVEK 2025 with its dependencies.
+`Nordelöf inverter workbook, Electronic subparts rows 70–77 <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43>`_.
+
+The Li–S rack board's selective-soldering step (1188) uses the native
+PCI bus connector as a material proxy for its larger external connector.
+Wickerts adopts Nordelöf's assembly process for the rack-level board.
+Nordelöf specifies a panel-mounted through-hole connector with a moulded
+plastic housing, brass pins and gold contacts and models it with a PCI bus
+connector. The native PCI bus dataset includes those material groups.
+The archived wire-clamp link would supply a three-wire clamp. The
+mapping keeps CLIC's 19 kg per square metre and the separate soldering
+inputs. Nordelöf's inverter uses 70 kg per square metre, based on 49 g
+over 7 cm². The reason for the different CLIC dose remains undocumented.
+The approval covers this one board and uses UVEK's plant-gate production.
+`CLIC selective soldering inventory, record 1188 <https://clic.psi.ch/datasets/selective-soldering-for-mounting-larger-external-connector-on-bms-board-for-lis-battery/versions/1.0.0/>`_,
+`Wickerts et al., corrected supporting information, section S3.8 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_,
+`Nordelöf and Alatalo, logic board and selective soldering, sections 4.1.5 and 5.6.1 <https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf>`_,
+`Nordelöf inverter workbook, Assembly and building services rows 13–22 <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43>`_.
+
+The selective soldering method uses lead-free Sn95.5Ag3.9Cu0.6 bar and
+applies the flux separately. It uses the same mass per square metre as the
+workbook row linked to solder paste. The conversion restores that documented
+bar supply with native UVEK bar and keeps the separate deionised water,
+adipic acid and solder waste. The two flux inputs retain their original
+grams per square metre. Native European adipic acid production uses its
+own energy and emission controls and ends at the plant gate. Finished
+delivery was within 10% of the source market result across all 16 EF 3.1
+indicators screened.
+`Nordelöf and Alatalo, sections 4.1.5 and 5.6.1 and Tables 51–52 <https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf>`_.
+
+The rack battery-management system (1185) uses the original ABS proxy
+for the gland. Its ABS, brass, nylon, steel and moulding quantities follow
+the same scaling of Ellingsen's interface inventory. Use the existing
+native European ABS at the plant gate and preserve the archived resin mass
+and separate moulding. The system still depends on the selective soldering
+inventory for its assembled board.
+`Ellingsen et al., Table S35 <https://media.springernature.com/original/springer-static/esm/art%3A10.1111%2Fjiec.12072/MediaObjects/44498_2014_1801016_MOESM1_ESM.pdf>`_,
+`Wickerts et al., supporting information, section S3.8 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_.
+
 The isohexane links remain open. ecoinvent 3.12 identifies its global
 market as 3-methylpentane. The UVEK description gives that CAS number,
 lists 2-methylpentane as a synonym and gives an oxygen-containing formula.
@@ -1574,6 +1811,54 @@ The inverter's older ecoinvent exchange is labelled 2-methylpentane.
 Resolving the chemical identity is necessary before selecting a supplier.
 `NIST 3-methylpentane <https://webbook.nist.gov/cgi/cbook.cgi?ID=C96140>`_,
 `NIST 2-methylpentane <https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835>`_.
+
+Six GENESIS power-electronics and charging-station inventories use the
+same logic-board flux and conformal coating as the Nordelöf model. The
+component workbooks reproduce the archived positive adipic acid and
+isohexane amounts. Use native European adipic acid and the existing
+plant-gate isohexane proxy for the coating's isoparaffin. The coating
+gives no isomer purity. The same workbooks deliberately use elemental
+antimony for the diantimony trioxide flame retardant in frames and lids.
+They retain that proxy by mass with the native Chinese refinery supply.
+Oxide manufacture and finished-product delivery are outside these links.
+
+The six alumina-substrate inventories also retain the kilograms of
+active acrylic dispersion recorded in the original component worksheets.
+The archive carries those same numbers under the newer 58% wet market
+name. For these exchanges, the native European dispersion supplies
+kilograms of active base at the plant gate. The separate acrylic-binder
+rows also carry the original dry kilograms under a wet market name.
+They use the native active-binder supply at the recorded mass. The
+Chinese wafer inventory records wet binder, so that scope still
+converts one kilogram of solution to 0.54 kg of active binder.
+`GENESIS component and assembled power-electronics and charging-station workbooks <https://zenodo.org/records/8250228>`_,
+`Nordelöf, inverter manufacturing, section 4.2 and the board assembly inventory <https://doi.org/10.1007/s11367-018-1491-3>`_,
+`Ecoinvent release 3.9, acrylic reference changes in Table 2 and section 5.6.2 <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf>`_.
+
+The same six GENESIS inventories use native UVEK supplies for four more
+inputs. The original plating sheets use refined nickel for the plated
+layers, though the archive names a nickel refinery feed. The bus bars
+use film extrusion for the separately purchased PET insulation. A native
+glycerine plant supplies the tape-casting plasticizer, and the generic
+organic chemical mix represents the unspecified photoresist. The two
+charging stations also share the native monoethanolamine already used
+for the aircraft electronics. These approvals preserve the original
+kilograms and apply only to the documented manufacturing uses.
+`GENESIS original component workbooks <https://zenodo.org/records/8250228>`_,
+`Nordelöf and Alatalo, sections 4.2 and 5.2.3 and Tables 21, 35 and 39 <https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf>`_.
+
+The same factories group their waste under a worksheet named “Solder paste
+waste”. The worksheet feeds the spent-solvent treatment. At least 97% of
+the waste mass comes from cleaning and etching in the power module. The
+remaining board waste matches the recorded glycol-ether inputs. The
+original inverter study lists solid solder residues separately. Reuse the
+Swiss hazardous incinerator for the documented spent-solvent stream. Keep
+the kilograms of waste and the separate wastewater and fresh solder inputs.
+The Swiss treatment begins at the incinerator and uses its own mixture,
+heat recovery and residue model. The four aircraft electronics records
+now pass with their dependencies.
+`GENESIS assembly and waste worksheets <https://zenodo.org/records/8250228>`_,
+`Nordelöf and Alatalo, Tables 15–16, 38, 40, 48 and 50 <https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf>`_.
 
 The German copper indium selenide (CIS) laminate uses kilograms of
 nitrogen for its urea input. The conversion preserves that quantity
@@ -1663,6 +1948,64 @@ reuse the approved Swiss 100 kWe microturbine heat used for the EPR
 transformers. Both backgrounds allocate the microturbine's useful heat
 using exergy. UVEK uses its own fuel supply and maintenance assumptions.
 `Published CLIC archive, records 2041, 2246 and 2247 <https://zenodo.org/records/24278693>`_.
+
+The 110 MW solar tower electricity and heat records (1837 and 1838)
+reuse the existing native inorganic chemical average for the aggregate
+process-water treatment chemicals. The electricity purchase agrees with
+the 9-hour storage scenario's annual dose and generation. The heat
+record uses the same demand on its megajoule basis. The zinc-coating
+inventory (2041) uses the same native average for the generic inorganic
+input in the original galvanizing table. The native average has its own
+chemical mix and ends at the plant gate. The conversion preserves the
+three positive masses, the separate water and named chemicals, and the
+published foreground operations.
+`Gasa et al., Tables 1 and 3 <https://repositori.udl.cat/server/api/core/bitstreams/ab9761d3-7f45-4e17-a8ec-7f19741d1796/content>`_,
+`Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`_.
+
+The two inherited EPR service packages also retain eleven published
+material or waste inputs each. Comparing their quantities before the
+published bookkeeping normalization identifies the corresponding
+UVEK supplies. The migration preserves the original published amounts.
+The caustic-soda and bulk-polymerised PVC purchases each split during
+the ecoinvent version migration. Each split maps to one native supplier
+on the same mass basis. The historical liquid-hydrogen input uses the
+native liquid reference. The bilge-oil row specifies a positive waste
+treatment demand and keeps that sign at the native incinerator. The
+municipal-waste row restores the documented landfill fate and converts
+the waste sign once. The service packages retain their bookkeeping
+reference.
+`Published CLIC archive, records 2246 and 2247 <https://zenodo.org/records/24278693>`_,
+`CLIC service package, version 1.0.1 release notes <https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/>`_.
+
+Both variants also restore the original factory-gate soap and spent
+water-treatment resin incineration. The soap link retains the wet
+product mass. The resin exchanges already record positive treatment
+demand. Their approval requires the reviewed inventory, exchange
+quantity, source note and waste category. The continental variant
+uses the approved medium-voltage ENTSO-E grid for its UCTE purchase.
+The French variant retains its separate national supply. The grid
+and material links preserve the recorded quantities and uncertainty.
+`Published CLIC archive, records 2246 and 2247 <https://zenodo.org/records/24278693>`_.
+
+The two service packages use the existing Swiss low-activity disposal
+reference for their separate low-level waste volumes. The corresponding
+UVEK enrichment inventory names that disposal proxy and reports a
+different volume. The conversion keeps the archived volumes and converts
+each negative waste exchange to positive treatment demand once. The
+native model represents preliminary surface or trench disposal and
+excludes leakage. The ecoinvent global market includes interim storage
+and other routes.
+
+The packages' natural-uranium purchases use the UVEK conversion mix
+named by the corresponding enrichment inventory. The historical PSI
+inventory defines the reference in kilograms of uranium content. A
+read-only comparison of the exact inventories found matching scales
+for the named uranium feed and several independent inputs. The native
+global mix uses different production regions and upstream transport
+assumptions from the rest-of-world market. The scoped mapping preserves
+both recorded purchases and the published bookkeeping reference.
+`Published CLIC archive, records 2246 and 2247 <https://zenodo.org/records/24278693>`_,
+`PSI energy-system inventories, chapter VII.6 <https://www.psi.ch/sites/default/files/import/ta/PublicationTab/Frischknecht_1996.pdf#page=811>`_.
 
 The SHIFT6m paper packaging and printed matter inventories (4121 and
 4128) purchase Swiss natural-gas heat in useful megajoules. The source
@@ -1852,6 +2195,83 @@ remain as published. Both approvals apply to these specific electricity
 inventories.
 `Wickerts et al., supporting information, Tables S31 and S39 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
 `UVEK wind energy inventories, sections 4.1 and 4.3 <https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true>`_.
+
+The Danish onshore PEM hydrogen inventory (2052) uses the native European
+3.4 MW onshore wind farm. The archived exchange specifies a turbine above
+3 MW, while the CLIC description gives 1–3 MW. The approval follows the
+archived exchange. Danish project records document comparable turbines.
+UVEK supplies the recorded kilowatt hours at the farm connection with
+European average wind yield and a representative farm layout.
+
+The Spanish photovoltaic PEM inventory (2050) uses the matching native
+570 kWp open-ground installation with multicrystalline silicon modules.
+The same report documents a separate 569 kWp plant. The scoped conversion
+keeps each scenario's electricity demand and other foreground inputs.
+Both chains still depend on the titanium supply for the PEM stack.
+`Published CLIC archive, records 2050 and 2052 <https://zenodo.org/records/24278693>`_,
+`CLIC onshore hydrogen scenario, published description <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-onshore-wind-electricity/>`_,
+`UVEK wind energy inventories, European onshore wind model <https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=34>`_,
+`Danish Energy Agency, project certificates for Overgaard and Grønkærvej <https://www.cas.ens.dk/english/certification/list-project-certificates>`_,
+`Jungbluth et al., photovoltaic inventories, Tables 14.18 and 14.22 <https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=172>`_.
+
+The Danish offshore PEM inventory (2053) and the 2030 generation
+portfolio (4234) both use Denmark's 1–3 MW offshore profile, which
+represents the class with 2 MW turbines. The older UVEK Middelgrunden
+inventory supplies that technology and includes lubrication, waste-oil
+treatment and fixed and moving equipment. It uses Middelgrunden's own
+wind yield and lifetime assumptions. The Danish Energy Agency renewed
+the site's operating licence in 2025. The PEM inventory still depends
+on the shared stack's titanium supply.
+
+The generation portfolio also uses native Norwegian pumped storage
+and a native combined-cycle gas plant based on German operating data.
+The storage inventory includes Norwegian electricity for pumping and
+shares reservoir burdens with storage hydropower. The gas inventory
+uses its own plant efficiency and regional fuel supply. The conversion
+keeps the archived kilowatt hours and scenario shares. The Danish rooftop
+solar entry uses a Swiss UVEK inventory for the same 3 kWp slanted-roof,
+mounted multi-Si installation. It includes the installation, water use
+and sewage treatment, and uses Swiss operating assumptions. IEA PVPS
+reports comparable national rooftop yields for Denmark and Switzerland
+(971 and 976 kWh per kWp per year, respectively). The approval applies to
+this portfolio.
+`Published CLIC archive, records 2053 and 4234 <https://zenodo.org/records/24278693>`_,
+`Jungbluth et al., Danish offshore wind inventory, section 3.2 <https://esu-services.ch/fileadmin/download/jungbluth-2004-PV-wind.pdf#page=8>`_,
+`Danish Energy Agency, Middelgrunden operating permits <https://ens.dk/energikilder/etablerede-havvindmoelleparker>`_,
+`Krogh et al., generation scenarios and supporting Table 6 <https://doi.org/10.1016/j.scitotenv.2024.173660>`_,
+`FOEN electricity inventories, generation technologies <https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf#page=17>`_,
+`IEA PVPS photovoltaic inventory report, Table 3 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=22>`_.
+
+The wood-fired entry uses a one-input helper for dedicated power
+generation. It buys 15 MJ of the UVEK Swiss wood-chip combustion
+inventory per generator kWh. This uses a representative 24% electrical
+efficiency from the manufacturer's published power-only design range.
+The helper assigns the entire combustion inventory to electricity,
+with no heat credit. The Swiss inventory supplies the fuel, equipment,
+emissions control and ash disposal. The archived 2.4% share is preserved.
+`Published CLIC archive, record 4234 <https://zenodo.org/records/24278693>`_,
+`Turboden, biomass ORC power-only design, slide 7 <https://www.ligna.de/apollo/ligna_2025/obs/Binary/A1411336/Turboden_ORC_Presentation.pdf#page=7>`_.
+
+The portfolio and the German geothermal PEM inventory (2054) use
+the same deep geothermal electricity helper. The PEM inventory
+description and supplier identify German geothermal power. An
+exchange comment copied from the offshore-wind case was disregarded.
+The helper uses the published Kirchstockach binary plant inventory
+and its assessed single-stage R134a scenario. The nearby Traunreut
+plant uses that fluid in a single-stage system of comparable capacity.
+Construction, operation and closure are divided by 30 years of net
+generator output. The helper uses UVEK refrigerant supply and air
+emissions for the study's 1% annual leakage scenario. It takes the
+drilling-mud diesel unit from the original inventory, which reports
+megajoules per metre separately from the main rig's drilling energy.
+The model includes geothermal heat extraction and uses its own well
+design, refrigerant, grid energy and regional material and disposal
+proxies. The public inventory leaves land occupation unquantified.
+The PEM inventory still depends on the shared stack's titanium supply.
+`Menberg et al., plant inventory and refrigerant scenarios <https://doi.org/10.1016/j.renene.2020.11.028>`_,
+`Menberg et al., Appendix Table A.1 <https://geo.uni-halle.de/wp-content/uploads/2025/12/2025-12-11_075146_d550d7b0.pdf#page=9>`_,
+`Frick et al., construction inventory, Table 6 <https://doi.org/10.1016/j.energy.2010.02.016>`_,
+`Technical University of Munich, Traunreut operator data <https://mediatum.ub.tum.de/download/1360572/1360572.pdf#page=52>`_.
 
 The 16 country production tables name two plant-gate chemical proxies
 and a Swiss disposal proxy for mineral scale from extraction equipment.
@@ -2263,6 +2683,68 @@ auxiliary electricity, off-gas emissions and captured dust.
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `European Commission non-ferrous metals BREF, Tables 8.1, 8.7 and 8.25 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`_.
 
+The Colombian ferronickel workbook (4714) reproduces the three refining
+reagent masses from Wei et al. Its ferrosilicon uses the same FeSi75
+procurement proxy as the Australian case. The study gives the purchased
+alloy mass without an assay. The Colombian regulator describes dolomitic
+lime at Cerro Matoso. The UVEK catalog has uncalcined dolomite and the
+Swiss quicklime supply, so the Colombian lime charge remains open.
+`Wei et al., Table 8, case 3 <https://doi.org/10.3390/en13215664>`_,
+`Colombian Constitutional Court, section 4.5.2.1, quoting the environmental regulator <https://www.corteconstitucional.gov.co/relatoria/2017/t-733-17.htm>`_,
+`RAWCLIC nickel workbook, PR4_FeNi_CO_RKEF_Laterites, rows 31–34 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+The Chinese ferronickel workbook (4723) records a packed lime charge and
+a separate crushed limestone charge. Chinese laterite smelting practice
+documents quicklime as a furnace flux. The conversion uses the Swiss
+packed quicklime plant as a proxy at the recorded product mass. The
+source gives no particle size or assay. Swiss calcination and packaging
+apply at the factory gate. The separate limestone exchange keeps its
+own supplier mapping.
+`Ma et al., Chinese ferronickel production <https://doi.org/10.1007/s11367-019-01600-2>`_,
+`Chinese ferronickel smelting patent, example 1 <https://patents.google.com/patent/CN101363096A/zh>`_,
+`RAWCLIC nickel workbook, PR8_FeNi_CN_Smelting_Laterites, rows 13–21 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+The same inventory records separate municipal solid waste, used oil and
+sewage sludge. Ma et al.'s costing model assumes landfill for solid waste.
+The recorded municipal waste mass uses the existing Swiss sanitary
+landfill as a proxy, with native moisture, treatment and release
+assumptions. The conversion changes the negative waste exchange to
+positive treatment demand. The study specifies a separate wastewater
+treatment cost and leaves the sludge volume basis and receiving service
+open.
+
+The supplement distinguishes purchased coal from coke. If the archived
+electricity, coke and reported comprehensive energy use share the same
+boundary, the reported total leaves about 2.6 MJ per kilogram of the
+recorded coal. Confirm the fuel and reductant split and coal grade
+before extending the steam-coal approval. The workbook also records
+12.67 kg of elemental nickel extraction per kilogram of alloy. At the
+supplement's 1.05% ore grade, 12.67 kg of ore would contain about
+0.133 kg of nickel. Confirm whether the original entry is on an ore or
+contained-metal basis before changing the biosphere quantity.
+`Ma et al., supplemental costing method and Tables S1–S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-019-01600-2/MediaObjects/11367_2019_1600_MOESM1_ESM.doc>`_,
+`RAWCLIC nickel workbook, PR8_FeNi_CN_Smelting_Laterites, rows 11–31 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+Bai et al.'s inventory confirms that both Gansu nickel routes (4721 and
+4722) use one lime charge in mining and beneficiation and a second in
+pyrometallurgy. The workbook reconciles both amounts per kilogram of
+nickel. The source label leaves the grade and hydration state open for
+both stages. The Chinese ferronickel flux approval is specific to that
+separate inventory.
+`Bai et al., supporting information S1, mining and pyrometallurgy <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`RAWCLIC nickel workbook, PR6_Ni_CN_GFEM and PR7_Ni_CN_LEM, rows 22 and 64 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+The Chinese ferronickel and Shandong steel inventories, five aluminium
+refining inventories and the Weber vanadium-slag inventory use the native
+European liquid argon producer. Each purchase keeps its positive product
+mass. In the vanadium case, the original inventory also reports a separate
+argon release to air, which remains a biosphere exchange. The UVEK
+supplier uses European air separation and allocation and ends at the
+plant gate. The records give no individual delivery routes.
+`Published CLIC archive, records 1417, 4332, 4338, 4343, 4357, 4366, 4583 and 4723 <https://zenodo.org/records/24278693>`_,
+`RAWCLIC metal supply workbooks <https://zenodo.org/records/15075067>`_,
+`Weber et al., supporting Table S13 <https://doi.org/10.1021/acs.est.8b02073>`_.
+
 The Turkish steel and Chinese vanadium-slag refining inventories (4610
 and 5010) reuse the same 97% fluorspar plant. Their RAWCLIC workbooks give
 the supplier grade and positive product kilograms. The separate Weber
@@ -2273,6 +2755,24 @@ and end before final material delivery.
 `RAWCLIC Turkish steel, PR11 row 20 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC Chinese vanadium, PR3 row 45 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Weber et al., supporting Table S13 <https://doi.org/10.1021/acs.est.8b02073>`_.
+
+The Turkish refining inventory also buys ungraded ferrosilicon by mass
+and generic electricity at low voltage. It reuses the existing FeSi75
+procurement model and the native Turkish low-voltage grid. The alloy
+model uses Chinese production and delivery as a proxy for the unspecified
+supplier. The grid keeps the voltage and kilowatt-hours. UVEK uses its own
+generation and trade mix and accounts for losses through upstream voltage
+levels. The archived market connects some photovoltaic production directly
+at low voltage. The granular carbon line needs a foreground review.
+Its dose coincides with the low end of a Turkish survey's graphite
+electrode range. A separate survey identifies activated-carbon injection
+at some steel plants. The workbook gives no use for its carbon purchase.
+`RAWCLIC Turkish steel, PR11 rows 12 and 15–19 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Elkem, ferrosilicon use and grades <https://www.elkem.com/products/silicon/ferrosilicon/>`_,
+`Tural, Turkish FeSi75 supply specification <https://www.turalgrup.com/tural-hammadde>`_,
+`FOEN, UVEK 2025 electricity mix and grid losses <https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US>`_,
+`Türkiye, steel plant input survey, Table 3.1.b <https://webdosya.csb.gov.tr/db/ippceng/icerikbelge/icerikbelge866.pdf#page=85>`_,
+`Türkiye, steel plant abatement survey, section 3.7.1 <https://webdosya.csb.gov.tr/db/pops/editordosya/SIA%20Report%20-%20Final%20EN.pdf#page=37>`_.
 
 The bimetallic and copper busbars and the lithium–sulfur battery's
 high-voltage system all buy sorted copper scrap alongside cathode copper
@@ -2419,18 +2919,28 @@ silica. The case supports the casting stages and a partial mass balance.
 `Yadav et al., investment casting, Table 3 and Appendix A <https://www.mdpi.com/2071-1050/17/21/9709>`_.
 
 The Czech Alucast expansion assessment gives a design basis for
-small-series precision aluminium castings. It reports annual shell
-ingredients, purchased wax, electricity, natural gas, process water and
-waste on the same plant basis. The report covers internal wax recovery
-and burning residual wax in the shell kiln. Annual utilities include
-whole-site demand, and the air figures for the expansion cover the new
-sources. The supplier identifies the shell binder as a formulated
-polymer-based product. A casting helper still needs defensible binder
-and wax inputs and a closed waste and emissions balance per kilogram of
-castings. The archived pack already buys aluminium and casting-plant
-infrastructure separately.
+small-series precision aluminium castings. It reports site-wide annual
+shell ingredients, pattern materials, electricity, natural gas, process
+water and waste. The process description sends the recovered soluble wax
+to a contractor for regeneration and burns residual wax in the shell kiln.
+The manufacturer's safety sheet identifies the soluble material as
+polyethylene glycol with carbonates, fillers and nylon. The separate soft
+wax contains waxes, resins, polymers and filler. The permit gives a single
+annual total for both pattern materials. The Customcote binder base is
+colloidal silica, with 23–25% silica solids by mass. On the permit's
+reported design basis, the purchased shell minerals and binder silica
+total about 347–349 tonnes per year, while the listed used mould and core
+waste is 260 tonnes. A helper still needs the destinations of the remaining
+solids, the wax split and recovery inputs, and verified supplies for the
+shell ingredients. The archived pack buys aluminium and casting-plant
+infrastructure separately. Wang et al. specify shape casting in Table S15
+and list the facility separately. The table gives no casting method. The
+CLIC foreground specifies lost-wax processing and counts the same kilograms
+for the metal and the forming service.
 `Alucast Tupesy phase III, sections B.I.2, B.I.6 and B.II–III <https://portal.cenia.cz/eiasea/download/RUlBX1pMSzgwNV9vem5hbWVuaURPQ18xMTMzNzc1MjgzODE0Mzk4OTg0LnBkZg/ZLK805_oznameni.pdf>`_,
-`Ransom and Randolph, Customcote binder <https://www.ransom-randolph.com/customcote>`_.
+`Alucast Tupesy phase II, manufacturer safety sheets in the appendix <https://portal.cenia.cz/eiasea/download/RUlBX1pMSzU1OF9vem5hbWVuaURPQ18xLnBkZg/ZLK558_oznameni.pdf>`_,
+`Ransom and Randolph, Customcote technical data sheet <https://www.ransom-randolph.com/customcote>`_,
+`Wang et al., supporting information, Table S15 <https://doi.org/10.1016/j.jclepro.2020.121339>`_.
 
 The Li–O2 thermal pad (1155) retains the European glass fibre and German
 electronic-grade silicon specified in the original recipe. The two
@@ -3287,11 +3797,16 @@ receiving repository.
 `National Bureau of Statistics, 2013 municipal-waste treatment by region <https://www.stats.gov.cn/zt_18555/ztsj/hjtjzl/2013/202303/t20230302_1921001.html>`_,
 `Sanming municipal government, separation project status in 2021 <https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm>`_.
 
-The 2026 Changting relocation assessment distinguishes filter-pressed
+The original study uses the 2015 design assessment for the proposed
+Sanming Jinming plant. The assessment author confirms the project's
+identity, and the site was still described as unbuilt in 2021. Treat its
+sludge figure as a design estimate. The 2026 Changting relocation
+assessment distinguishes filter-pressed
 industrial wastewater sludge for recovery or industrial landfill from
 low-activity residues for licensed disposal. It reports two low-activity
 streams at 80 percent moisture. The general wastewater sludge comes
-from a separate treatment line and has no documented moisture content.
+from treating cooling-water and demineralized-water concentrates. The
+assessment gives no moisture content for that stream.
 The planned plant's 12 tonnes of that sludge per 5,000 tonnes of oxide
 design capacity are close to the 2.14 kg per tonne of oxide in the
 original Sanming table. This supports checking the general wastewater
@@ -3302,6 +3817,8 @@ municipal sludge incinerator represents a different material and fate.
 The native dry brine filtration landfill could represent a mineral
 filter cake if its solids basis, composition and route to landfill
 were established.
+`BGRIMM, Sanming Jinming design assessment listing <https://hjgc.bgrimm.com/kyly/5034.htm>`_,
+`Fujian environmental authority, Sanming planning review, Appendix 9 <https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=83>`_,
 `Fujian regulator, Changting relocation assessment, sections 5.3.4 and 8.5.2 <https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf>`_,
 `Vahidi and Zhao, original wastewater-sludge amount, Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx>`_.
 
@@ -3310,7 +3827,17 @@ modelling proxy. Its 433 kg dose reproduces the RAWCLIC purchase per
 kilogram of oxide. China’s industrial standard specifies oxalic acid
 dihydrate, and Fengyuan identifies rare-earth separation as a use for
 its industrial grade. The Sanming table leaves open whether its mass
-counts industrial crystals or active anhydrous equivalent.
+counts industrial crystals or active anhydrous equivalent. Precipitating
+all listed oxides via oxalate would require at least 475 kg of active
+acid, even before the grouped minor oxides. The reported dose is 433 kg.
+The table also lists soda ash and gives no split by product or precipitation
+route. Changting accounts for industrial acid at 0.695 kg of carbon dioxide
+per kilogram of acid in both the existing and proposed plants. This is
+close to the theoretical 0.698 for dihydrate and supports a regional
+dihydrate scenario. The Sanming basis still needs to be reconciled before
+assigning a mass conversion.
+`Vahidi and Zhao, Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx>`_,
+`Fujian regulator, Changting relocation assessment, section 5.3.1.5 and Table 8.9-3 <https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf>`_.
 
 Fengyuan’s 2016 prospectus gives actual 2015 purchases and production for
 its carbohydrate-oxidation route. It reports 69,256 tonnes of industrial
@@ -3357,15 +3884,30 @@ reports describe conversion to a gas boiler. A helper for the 2015
 coal-fired case still needs the purchased reagent strengths, the
 upstream glucose and mother-liquor inventories, and a consistent split
 of site utilities and releases. Hualu's dimethyl oxalate route is an
-alternative. Its published acceptance report redacts the feed and utility
-table. Both Fujian supplier gaps remain open.
+alternative. Four days of acceptance monitoring report 0.505–0.506 kg
+of co-produced methanol per kilogram of solid acid, consistent with
+the 0.508 kg expected from hydrolysis to oxalic acid dihydrate. The
+same report identifies the acid finishing line's purchased steam and
+installed electrical load, and separately reports heat recovered within
+the precursor line. It gives a water balance and measured drying dust
+at operating load. The feed and utility table is redacted. The missing
+inputs include actual electricity use and a complete inventory of the
+dimethyl oxalate precursor. The methanol loop and its allocation need
+to be resolved before connecting the two stages. Tongliao provides
+another commercial dimethyl oxalate route.
+It produced about 99,300 tonnes of oxalic acid and 133,000 tonnes of
+ethylene glycol in 2024 from shared coal-based intermediate production.
+Product output confirms scale. An inventory would still need product-specific
+finishing inputs, shared precursor burdens, and waste and emissions on the
+same year and plant basis. Both Fujian supplier links remain open.
 `National Standards Administration, GB/T 1626-2008, industrial oxalic acid <https://std.samr.gov.cn/gb/search/gbDetailed?id=ETjRkeMPuvc%3D&mode=p>`_,
 `Fengyuan prospectus, pp. 105–114, 144–145 and 230–231 <https://static.cninfo.com.cn/finalpage/2016-06-20/1202374794.PDF>`_,
 `Xiwang Sugar, measured 2016 glucose inventory, tables 3.4–3.5 <https://31495134.s21i.faiusr.com/61/ABUIABA9GAAgq4-kvgYoxI6hgQQ.pdf>`_,
 `Jining environmental bureau, Shandong Lutai assessment, project overview <https://jnhj.jining.gov.cn/module/download/downfile.jsp?classid=0&filename=e8439d8297e04e9cbf2b6cfeb876aa6f.pdf>`_,
 `Fengyuan plant assessment, Table 3.7-2 and Figure 6.2-1 <https://www.fengyuanhuaxue.com/upload/default/20240105/38f5a47ad92892d62d7a699db51e4e23.pdf>`_,
 `Fengyuan 2021 annual report, environmental disclosures <https://static.cninfo.com.cn/finalpage/2022-04-28/1213305195.PDF>`_,
-`Hualu Hengsheng acceptance report, Table 3-7 <https://www.hl-hengsheng.com/GSGG/2025-04-16/17489463-ccce-4160-a7ee-383ee2200199.pdf>`_.
+`Hualu Hengsheng acceptance report, sections 3.3–3.4, Tables 9-1 and 9-2 <https://www.hl-hengsheng.com/GSGG/2025-04-16/17489463-ccce-4160-a7ee-383ee2200199.pdf>`_,
+`Tongliao Jinmei 2024 production, operator's stock exchange filing <https://static.cninfo.com.cn/finalpage/2025-06-13/1223860451.PDF>`_.
 
 The clay-leaching workbook buys dry ammonium sulfate. The native
 regional stock supplies the same salt by kilograms of nitrogen.
@@ -3504,22 +4046,61 @@ electricity. It gives nameplate capacity, but the public tables give no
 matching annual output by sodium sulfide grade. The site also recovers a
 thiosulfate coproduct from flue-gas treatment and uses chromium-bearing
 waste sulfate as its main feed. Both affect the allocation and the choice
-of upstream sulfate supplier. The projected relocation inventory applies
+of upstream sulfate supplier. The proposed flake and crystal lines share
+one upstream liquor supply sized for 160,000 tonnes of industrial-grade
+product. At the maximum crystal output of 40,000 tonnes, the assessment
+reduces flake output to 131,100 tonnes. Adding the two maximum capacities
+would overstate the available production. The utility section specifies
+45 tonnes per hour of recovered steam and five of purchased steam. The
+greenhouse gas section reports no net imported heat. The steam balance
+needs reconciliation before per-kilogram inputs can be assigned.
+
+The projected relocation inventory applies
 its combustion factor to the full stated coal reductant and then adds
 separate process CO₂. Together those two entries are 44% above the CO₂
 implied by applying the report's factor to the stated coal input alone.
 The published figures do not establish independent carbon streams for
 these entries. The Ningxia acceptance summary also identifies unreacted
-carbon leaving in solid residues. A production credit still needs
-grade-specific throughput and a material and carbon balance that tracks
+carbon leaving in solid residues. Ningxia's 2016 acceptance and January
+2024 measurements used different controls. The reported combined kiln
+stack sulfur dioxide rates averaged about 35.7 kg per hour and 0.158 kg
+per hour, respectively. Each measurement needs its own production rate
+before it can support a product-level release factor. A production
+credit still needs grade-specific throughput and a material and carbon balance that tracks
 the reductant and coproducts. This link remains the sole observed gap for
 the soda-ash strontium carbonate inventory and four dependent inventories
 (4948, 4949, 4951, 4952 and 4953).
 `UNIDO inorganic chemicals report, sodium sulphide section <https://www.unido.org/publications/ot/9637308/pdf>`_,
 `Ningxia Aos Chemical environmental assessment, sections 2.4.1 and 2.5.1 <https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202410/P020241010601816325541.pdf>`_,
 `Qinghai Leqing expansion assessment, Tables 4-10 to 4-12 and 4-15 to 4-18 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf>`_,
-`Chongqing Liyuan relocation assessment, sections 2.2.1 and 3.1.3–3.1.4 and Tables 11.5-1 and 11.6.2-1 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202609/P020260903615569637938.pdf>`_,
-`Ningxia Aos Chemical acceptance summary, existing sodium sulfide line, solid waste <https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202007/P020200708620520291685.pdf>`_.
+`Chongqing Liyuan relocation assessment, sections 3.1.4, 3.1.8 and 11.4–11.6 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202609/P020260903615569637938.pdf>`_,
+`Ningxia Aos Chemical acceptance summary, Table 11 and solid waste from the existing line <https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202007/P020200708620520291685.pdf>`_.
+
+The supplier gap for sodium sulfide also covers six positive purchases.
+Lee and Wen report the Sichuan separation dose as sodium sulfide and
+identify ecoinvent as their production background. The original cobalt
+workbook records both sodium sulfide and sodium sulfite, and the two
+Gansu nickel routes use the same sulfide dose before scaling to their
+different nickel yields. These uses need a sulfide supplier on a stated
+active-mass basis. The strontium credit and the tungsten nonahydrate
+scenario also need the grade of the displaced or purchased product.
+
+The Leuna chemical park confirms commercial production of liquid sodium
+sulfide from refinery-supplied hydrogen sulfide and caustic soda. UVEK
+has both reactants. Its hydrogen sulfide inventory models a dedicated
+gaseous product using hydrogen and sulfur and flags weak process and
+emissions data. A Leuna-based helper would need representative refinery
+gas inputs, grade-specific output, utilities and waste on a common basis.
+Solvay documents a second commercial route that produces hydrated
+sodium sulfide flakes as a coproduct of strontium carbonate. A helper
+for the strontium substitution credit needs an independent source of
+the displaced product to avoid crediting the same production route back
+to itself.
+`Lee and Wen, Table 2 and footnote a <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
+`Published RAWCLIC cobalt, nickel and strontium workbooks <https://zenodo.org/records/15075067>`_,
+`InfraLeuna, Quadrimex sodium sulfide grades and gas supply <https://www.infraleuna.de/firmen-am-standort-details/quadrimex-sulfur-chemicals-gmbh-co-kg>`_,
+`Leuna site operating information <https://www.domochemicals.com/sites/domo/files/2025-08/2025_leuna_chemical_park_information_of_the_public.pdf#page=17>`_,
+`Solvay sodium sulfide product summary, p. 2 <https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Sulfide.pdf#page=2>`_.
 
 The paraformaldehyde inventory now buys active formaldehyde from the
 European UVEK chemical dataset, which allocates part of production to
@@ -3978,6 +4559,20 @@ separately recorded loose ore, scrap, fluxes and furnace energy.
 `Harpprecht et al., section 2.2.1 <https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee01356a>`_,
 `CLIC iron ore pellet preheating <https://clic.psi.ch/datasets/preheating-of-iron-ore-pellets/versions/1.0.0/>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 44 and PR10_CrudeSteel_RU row 12 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The Australian and South African gold and the Australian silver
+inventories label their iron inputs as pellets. The original tables
+identify the input as iron without stating its form. Recombining the
+Australian gold and silver allocations reproduces the source iron total.
+The South African gold input uses the same allocation share. The Chinese
+tungsten concentrate workbook's pellet input also reproduces a published
+iron entry after converting from the tungsten carbide to the concentrate
+basis. The original comparison gives no iron grade or use. These four
+links need evidence of the iron form and function before the pellet
+approval can be extended.
+`Andrae et al., supporting Tables S4–S5 <https://acs.figshare.com/articles/journal_contribution/Life_Cycle_Assessment_of_Japanese_High_Temperature_Conductive_Adhesives/2944687>`_,
+`RAWCLIC source selection, references rows 292 and 354 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Furberg et al., supporting comparison with Ma et al., mining and transport <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
 Three direct supplier approvals apply only to their reviewed CLIC inventories.
 The flow-battery additive uses industrial-grade phosphoric acid from the
@@ -4519,6 +5114,64 @@ scenarios.
 `U.S. Maritime Administration, lightship weight estimate, group 400 <https://www.maritime.dot.gov/sites/marad.dot.gov/files/docs/national-defense/office-ship-operations/rrf/2611/lightship-weight-report.pdf>`_,
 `Jain et al., lightship weights, Table 2 <https://doi.org/10.1016/j.resconrec.2015.11.017>`_.
 
+A public inspection of a container ship identifies the installed models
+for its bridge electronics. Combining the device counts with manufacturer
+specifications gives about 341 kg for a documented subset comprising two
+chart-display sets, one medium- and high-frequency radio set, two VHF
+transceivers and two radar antenna assemblies. This is a lower bound for
+that vessel's equipment. The assembly weights still need a material split
+for displays, circuit boards, housings, drives and cables. The remaining
+equipment and installation materials also need a bound before this example
+can support a mapping for the UVEK reference vessel. A separate Panamax
+tanker inventory gives a cross-check on engine steel per unit of installed
+power. The tanker is a check on the scale of the propulsion model, while
+the container ship class sets the power basis for the proposed mapping.
+`NTSB, installed bridge equipment, Table 4 <https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Dali+-+DCA24MM031+-+Nautical+Operations+-+Factual+Report+-+FINAL-Rel.pdf&ID=19280064>`_,
+`JRC chart-display dimensions and weights <https://www.jrc.co.jp/en/product/jan9201_7201>`_,
+`JRC radio-set dimensions and weights <https://www.jrc.co.jp/en/product/jss2150>`_,
+`JRC VHF transceiver dimensions and weights <https://www.jrc.co.jp/hubfs/jrc-corp/assets/pdf/en/product/JHS-770S-780D.pdf>`_,
+`JRC radar antenna dimensions and weights, pp. 7–8 <https://www.jrc.co.jp/hubfs/jrc-corp/assets/pdf/en/product/jmr-9200_7200/jmr9200_7200-e.pdf>`_,
+`Chatzinikolaou, Panamax machinery inventory, Tables 6 and 12 <https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/50942/PhD_Stefanos_Chatzinikolaou_final_submitted.pdf?isAllowed=y&sequence=1>`_.
+
+Four additional documented navigation systems add 44 kg to the
+hardware subtotal using standard equipment weights. This includes
+4.7 kg for the automatic identification system's controller and
+transponder, 8 kg for the two GPS displays and sensors, 23.3 kg for
+the voyage recorder's control unit and panel, and 8 kg for the depth
+sounder's display. Recorder capsules, transducers, cables, mounting
+and optional equipment are outside that subtotal. UVEK has a complete
+17-inch desktop LCD production inventory that includes the module,
+casing and mounted boards. It also has a separate mounted-board
+supplier per kilogram. Independent industrial operator-panel
+declarations provide a check on the split between aluminium housing,
+glass and electronics. Their electronics category combines components
+and gives no separate board fraction. Use a complete display or its
+components for each device. Keep navigation processors, radio hardware
+and installed radar antennas separate when estimating the rest of the
+onboard electronics.
+`NTSB, installed bridge equipment, Table 4 <https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Dali+-+DCA24MM031+-+Nautical+Operations+-+Factual+Report+-+FINAL-Rel.pdf&ID=19280064>`_,
+`JRC automatic identification system, JHS-183 <https://www.jrc.co.jp/en/product/jhs183>`_,
+`JRC GPS navigator, JLR-7800, p. 5 <https://www.jrc.co.jp/hubfs/jrc-corp/assets/pdf/en/product/JLR-7500-7800.pdf#page=5>`_,
+`JRC voyage data recorder, JCY-1900 <https://www.jrc.co.jp/en/product/jcy1900>`_,
+`JRC navigational echo sounder, JFE-680, p. 2 <https://www.jrc.co.jp/hubfs/jrc-corp/assets/pdf/en/product/discontinued/JFE-680.pdf#page=2>`_,
+`Siemens 21.5-inch industrial operator panel declaration, p. 2 <https://cache.industry.siemens.com/dl/files/780/109976780/att_1304695/v1/SIMATIC_HMI_Unified_Comfort_6AV2128-3XB06-0AX1_DI_FA_EPD00076.01.pdf#page=2>`_.
+
+The six fuel scenarios were screened using four of the native desktop
+displays per ship for the two chart and two radar displays. A second
+test increased the demand by the square of the ratio of the 26- and
+17-inch diagonals, holding the aspect ratio fixed. Under both
+assumptions the displays contributed less than five percent of the
+trial result in all 16 EF 3.1 categories for every scenario. In a
+separate sensitivity test, mineral and metal resource use was the
+first category to reach five percent of the trial result when adding
+native mounted circuit boards. The board mass at that threshold spans
+about 129 to 3,853 kg per ship across the six fuel scenarios. These
+are screening thresholds derived from the UVEK model. The installed
+board mass for the separate navigation processors, radar and radio
+hardware remains unknown, and the ship construction link also needs
+the propulsion equipment. The trial is excluded from the archive
+coverage count.
+
 The diesel container-ship inventory (2694) buys European low-sulfur
 diesel at the refinery. The UVEK refinery documentation gives the same
 43 MJ per kilogram lower heating value and specifies European
@@ -4601,15 +5254,17 @@ The Malmberget declaration describes mining, concentration, and an
 additional milling step for concentrate, with electric rail transport
 to Luleå included in the declared gate. It gives a mass-weighted result
 for multiple grades and allocates shared energy and wastes by mass.
-The total energy result cannot serve as electricity demand. LKAB's
-technical report identifies dry waste rock, wet separation tailings,
-water recirculation and pre-sorted feed from another mine. A helper
-still needs the concentrate-specific electricity, fuel and material
-inputs, the share of common mine and mill operations, and physical
-residue and water flows on the same output basis.
+LKAB's published figure of 250 kWh per tonne matches the declaration's
+roughly 901 MJ per tonne of primary energy for energy use across modules
+A1–A3. The indicator includes upstream energy. A helper needs metered
+process electricity and fuel by stage. LKAB's technical report identifies
+dry waste rock, wet separation tailings, water recirculation and pre-sorted
+feed from another mine. The share of common mine and mill operations
+and the residue and water flows still need a common product basis.
 `CLIC ammonia synthesis catalyst inventory <https://clic.psi.ch/datasets/ammonia-synthesis-catalyst-production/>`_,
 `LKAB magnetite for iron catalysts <https://www.lkabminerals.com/product-application/iron-catalyst/>`_,
-`Malmberget magnetite environmental product declaration, pp. 3–4 and 9 <https://manage.epdhub.com/declarations/file/download/epdSigned/lang/2957/en/>`_,
+`Malmberget magnetite environmental product declaration, pp. 3–4, 9 and 11 <https://manage.epdhub.com/declarations/file/download/epdSigned/lang/2957/en/>`_,
+`LKAB Minerals' 250 kWh per tonne figure <https://www.lkabminerals.com/news/new-environmental-product-declarations/>`_,
 `LKAB Malmberget technical report, sections 5.2 and 5.3 <https://minedocs.com/29/Malmberget-Technical-Report-12312024.pdf>`_.
 
 LKAB's operating note identifies a separate drying and fine-milling step
@@ -4621,6 +5276,42 @@ for the catalyst feed needs quantities for its own finishing step and its
 share of the common mining and concentration operations.
 `LKAB, Malmberget concentrate production <https://lkab.com/nyheter/bolagets-basta-korn-malet-ar-produktion-aret-om/>`_,
 `LKAB, industrial production of super-grade concentrates <https://www.onetunnel.org/documents/the-production-of-super-grade-iron-ore-concentrates-at-lkab>`_.
+
+The concentrator's reported capacity of up to 400,000 tonnes per year
+covers all Malmberget concentrate grades. Only the finest fraction goes
+to LKAB Minerals for drying and fine milling. LKAB's dry MagnaChem 10
+powder provides a commercial grade benchmark, with typical dry iron
+content of 71.4% and a maximum moisture content of 0.3%. The declaration
+covers wet MagnaChem WT and two other product lines. Its aggregate
+results cannot quantify the dry powder's finishing inputs. The next
+evidence needed is the mass sent to finishing and the electricity,
+heat, water and residues per tonne of finished dry powder.
+`LKAB, Malmberget concentrate capacity and further processing <https://lkab.com/nyheter/bolagets-basta-korn-malet-ar-produktion-aret-om/>`_,
+`LKAB Minerals, MagnaChem 10 product specification <https://www.lkabminerals.com/wp-content/uploads/2025/03/MagnaChem-10-09-08EN-23-06.pdf>`_,
+`Malmberget magnetite environmental product declaration, pp. 2–4 and 9 <https://manage.epdhub.com/declarations/file/download/epdSigned/lang/2957/en/>`_.
+
+An operating study measured 2.55 MW at a nominal feed rate of 250 tonnes
+per hour in the Malmberget concentrator's tertiary wet grinding mill.
+That corresponds to 10.2 kWh per tonne of reported mill feed. The study
+reports 72% solids in the slurry. Its boundary ends at that mill, before
+the special-concentrate drying and finishing documented by LKAB. The
+wet grinding figure can check a future stage balance. The catalyst
+product's dry finishing energy, production yield and share of the mill
+output are still needed.
+`Tano, Malmberget operating study, section 4.2 <https://www.diva-portal.org/smash/get/diva2%3A999128/FULLTEXT01.pdf>`_.
+
+The Minnesota upgrading study gives an independent mass balance for two
+stages of wet magnetic separation. After fine grinding, a 67.82% iron feed
+yields a 71.02% iron concentrate at 91.7% dry mass recovery. The concentrate
+contains 1.07% silica, and X-ray diffraction identifies magnetite and quartz.
+Per kilogram of dry concentrate, that test used about 1.09 kg of dry feed
+and left about 0.09 kg of dry solids. The test reaches the iron content in
+LKAB's catalyst product description. The Minnesota grinding energy result
+covers a coarser grind than the one used for that separation test. These
+results bound an upgrading option. A helper still needs a compatible
+feedstock, finishing electricity and drying, and a water and residue balance
+for the same product and operating conditions.
+`Tripathy et al., grinding results, Tables 8 and 27, and Appendix E, Figure XVI <https://www.lrl.mn.gov/docs/2025/mandated/251736.pdf>`_.
 
 The Canadian Iron Bear pilot reports 71.3% total iron in the
 direct-reduction concentrate. Its reconciled size assay reports about
@@ -4634,6 +5325,28 @@ collector, frother and anionic polyacrylamide. This design would need a
 catalyst-feed assay and a consistent physical inventory before reuse.
 `Iron Bear, 2024 pilot assays and Appendix Table 1 <https://api.investi.com.au/api/announcements/cle/9b6a0fce-87d.pdf>`_,
 `Iron Bear, 2026 pre-feasibility study, sections 5.2.7–5.2.13 <https://api.investi.com.au/api/announcements/ibr/0b16823c-4b1.pdf>`_.
+
+The Qingdao Tianxian acceptance report documents a separate industrial
+route that converts ferric oxide to magnetite in a gas-fired rotary kiln.
+It reports 1.055 kg of 99% ferric oxide per kilogram of rated magnetite
+production. The iron balance implies about 99% recovery if the finished
+material is pure magnetite. The report includes measured exhaust flow,
+oxygen, particulates and sulfur and nitrogen oxides from the acceptance
+campaign. A dry methane combustion balance gives a preliminary fuel
+estimate of 65–72 normal cubic metres per hour while the kiln was sampled.
+This estimate assumes complete combustion and omits oxygen exchange
+with the solids and other process gases. Its point of comparison is
+metered fuel in the same campaign.
+
+UVEK 2025 has no direct ferric oxide supplier. The European steel
+processing reference identifies ferric oxide recovered in pickling acid
+regeneration as a commercial coproduct and reports energy and outputs
+per tonne of steel. A linked ferric oxide supply would need a matching
+assay and a basis for dividing shared burdens with the recovered acid.
+The Qingdao route still needs the finished magnetite assay, electricity,
+metered fuel and the quantities of kiln dust and scrubber residues.
+`Qingdao Tianxian acceptance report, Tables 3-4 and 9-1 through 9-8 <https://www.huaeia.com/uploads/allimg/20250222/1-250222093ZT60.pdf>`_,
+`European Commission, ferrous metals processing reference, Table 3.10 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-12/FMP%20BREF_Final%20Version.pdf#page=287>`_.
 
 The milling-ball inventory uses the native European single-stroke cold
 impact extrusion process. The original workbook specifies one stroke by
@@ -4650,6 +5363,61 @@ forming and coating quantities. The workbook's numerical steel and
 coating masses reconcile to the reported part mass. Its written 90/10
 split differs from those numerical rows.
 `Francini et al., LCI_equipment Table A10 <https://doi.org/10.5281/zenodo.17348137>`_.
+
+Eight stages of the Francini waste-memory recycling experiment use the
+native Italian low-voltage consumption mix. The author's workbook uses
+grid electricity for equipment operation. UVEK supplies it from
+medium voltage and uses its own mix and distribution losses. Five of
+those stages also use the native Swiss deionised water plant for
+reagent and wash solutions. UVEK uses its own electricity and
+ion-exchange regeneration inputs. The conversion keeps each recorded
+amount, including the 76.9% treatment allocation in the first leaching
+stage. Tap water and reagent purchases remain separate.
+`Francini et al., LCI_leaching_recovery, rows 31–189 <https://zenodo.org/records/17348137>`_,
+`Published CLIC archive, records 4008–4015 <https://zenodo.org/records/24278693>`_.
+
+The same eight stages and the lab coat use the European 7.5-tonne
+Euro VI diesel lorry for the study's 100 km deliveries. This extends the
+existing lorry approval for the gloves and goggles. The native regional
+service uses its own vehicle load, road and fuel assumptions. Each
+archived tonne-kilometre demand and the first leaching stage's allocation
+stay as published.
+`Francini et al., LCI_equipment and LCI_leaching_recovery <https://doi.org/10.5281/zenodo.17348137>`_,
+`Bauer, life-cycle inventories for on-road vehicles, European diesel truck characteristics <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf#page=109>`_.
+
+The lab coat uses UVEK's dry ginned cotton from China. The original
+workbook gives no growing region. The native inventory uses its own
+cultivation and coproduct allocation. The laundry row uses European
+tap water delivered to the user, including distribution. It keeps the
+recorded lifetime water mass and the separate detergent and wastewater
+treatment. The coat still needs batch dyeing, knit finishing and
+unsanitary landfill treatment. The workbook accounts for all three
+separately. The native cotton refinement entry includes wet processing
+on a general textile or yarn basis. Its overlap with the separate batch
+dyeing operation remains unresolved. The European Environment Agency
+describes preparation, dyeing, rinsing and finishing as distinct stages
+within a cotton knitwear route. The JRC's fabric-dyeing inventory draws
+on background database data. An independently sourced model would need
+to distinguish the fibre dye bath from the subsequent knit finish and
+identify the treatment of both waste streams. The German textile survey
+reports wastewater from complete knit finishing lines and separately
+from individual dye baths. The complete-line data include the dyeing
+stage and would overlap with a separate dyeing inventory.
+`Francini et al., lab coat inventory, Table A4 <https://zenodo.org/records/17348137>`_,
+`European Environment Agency, cotton knitwear example, section 6.2 <https://www.eea.europa.eu/en/analysis/publications/tec01/6.html>`_,
+`Joint Research Centre, textile model consultation, Box 12 <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2024-12/Supporting_document_for_LCA-LCC_model_20241217.pdf#page=27>`_,
+`German Environment Agency, knit finishing and reactive dye baths, Figure 3.3 and Tables 3.9 and 3.17–3.19 <https://www.umweltbundesamt.de/system/files/medien/publikation/long/2274.pdf#page=76>`_.
+
+The second leaching stage uses the existing European ammonium sulfate
+stock. The workbook specifies dry salt by mass. Each kilogram supplies
+0.212 kg of nitrogen on the native reference basis. The photovoltaic
+inventories that reuse the same rule explicitly report their demands as
+nitrogen, so those quantities keep their published basis. The copper
+recovery stage uses the native European direct-synthesis HCl for the
+wash. The workbook's volume and molarity reproduce the active acid mass.
+The conversion keeps dilution water and the separate HCl release.
+`Francini et al., leaching and recovery, rows 72, 136–137 and 154 <https://zenodo.org/records/17348137>`_,
+`NIST Chemistry WebBook, ammonium sulfate molecular mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=C7783202&Mask=1>`_.
 
 The milling-ball inventory passes with the shared steel recycling
 treatment described below. The laboratory PVC pipe's end-of-life link
@@ -4728,7 +5496,7 @@ masses. The five EPR purchases still need evidence for their intended
 hydrogen service before the scope can be extended to them.
 `Published CLIC chemical inventories, records 1118, 1339, 1360 and 1362 <https://zenodo.org/records/24278693>`_,
 `Piperidinol process, patent CN115010650A <https://patents.google.com/patent/CN115010650A/en>`_,
-`Ecoinvent 3.10 change report, section 4.2 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf>`_.
+`Ecoinvent 3.10 change report, section 4.2 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf>`__.
 
 Five SHIFT6m component inventories record oxide inputs for components made
 in Suzhou. The published process files confirm the neodymium and
@@ -4932,6 +5700,64 @@ recovery and its saleable 60% stream.
 `Spanish environment ministry, Oxaquim recovered nitric acid determination, sections 1–2 <https://www.miteco.gob.es/content/dam/miteco/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/informeacido_tcm30-534755.pdf>`_,
 `Thiemann et al., Ullmann’s nitric acid inventory, Table 6 and Figure 32 <https://www.ugr.es/~tep028/pqi/descargas/Industria%20quimica%20organica/tema_7/acido_nitrico_a17_293.pdf>`_,
 `RCF Trombay concentration assessment, sections 3.6–3.9 <https://environmentclearance.nic.in/writereaddata/Online/TOR/20_Dec_2021_15064425788365602Annexure-PFRCNAPlant.pdf>`_.
+
+The Aragón authority records completion of thermal oxidizer trials in
+October 2021. The 2019 emissions therefore represent the plant before
+that control change. The 2022 register gives 0.86 tonnes of carbon
+monoxide and 2.78 tonnes of nitrogen oxides for the full site. The
+published EU production range for the investigation period covers two
+producers. An actual Alcañiz output and the source study's reporting
+period are still needed to turn those later emissions into a product
+inventory. The operator's September 2026 update schedules the first
+production increase for early 2027. Keep the expanded output outside
+the denominator for the 2024 releases.
+
+Arfelis's current publication repeats the detailed plant input table.
+On the joint production basis per kilogram of oxalic acid crystals,
+0.157 kg of active nitric acid enters as fresh acid and 0.107 kg leaves
+in the recovered coproduct. The sugar and ethylene glycol inputs also
+contain about 0.058 kg of carbon outside the crystals. Neither balance
+assigns the remainder to a particular emission or waste stream. The
+study reports lower gas use than the expansion design and leaves the
+wastewater quantity unspecified. Use the study and the expansion permit
+as separate operating scenarios.
+`Aragón, 2023 operating amendment, chronology <https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1291297440707>`_,
+`Spain PRTR, Alcañiz plant 2022 releases <https://ca.prtr-es.miteco.gob.es/informes/fichacomplejo.aspx?Id_Complejo=2766>`_,
+`European Commission, investigation recital 259 and production table <https://eur-lex.europa.eu/eli/reg_impl/2024/2211/oj/eng>`_,
+`Oxaquim, September 2026 operating update <https://oxaquim.com/oxaquim-strengthens-its-presence-in-the-united-states/>`_,
+`Arfelis, current publication, Tables 1 and 2 <https://sergiarfelis.com/publications/oxalic-acid-production.pdf>`_.
+
+The Gebeng design gives 8,924 tonnes of solid acid and 22,500 tonnes
+of oxide-equivalent output per year, or about 0.397 kg of acid per
+kilogram of mixed output. Its didymium line alone is designed for 5,600
+tonnes and uses oxalic acid for precipitation. Assigning the full acid
+purchase to that line would give 1.59 kg per kilogram of oxide. The
+stoichiometric requirement for the Pr and Nd oxides is approximately
+0.79–0.80 kg of anhydrous acid or 1.11–1.12 kg of dihydrate per
+kilogram of oxide. The design dose exceeds both theoretical quantities.
+It establishes the reagent function and purchased solid form, while
+the actual excess and split between oxide products remain unknown.
+The design's overall dose also differs from the RAWCLIC workbook's
+0.589 kg per kilogram. A February 2024 cargo record
+identifies Barcelona and Port Klang for the Oxaquim shipment to Lynas.
+These ports provide the endpoints for a dated delivered-supply scenario.
+The CLIC oxalic acid dose, generic inorganic chemical dose and road
+freight all use the same scaling from Marx et al.'s inventory. The
+oxalic acid dose inherits the mass of Marx's generic organic chemical
+allowance. The later SUSMAGPRO report explicitly models it with a
+dedicated oxalic acid production route. It identifies extractants and
+oxalic acid in the earlier allowance and leaves the hydrate basis of its
+mass unstated. Keep the later foreground choice and the published mass
+pending a verified oxalic acid supplier. Marx's road freight already
+covers local delivery of extraction and precipitation chemicals. Treat
+ocean transport and any additional road transport as a separate check
+for the dated supply scenario.
+`Marx et al., supplementary Table S13 <https://acs.figshare.com/articles/6127844>`_,
+`SUSMAGPRO D7.1, pp. 22 and 34 <https://zenodo.org/records/7521125>`_,
+`Lynas Gebeng assessment, sections 2.4.2 and 2.4.4 <https://www.parlimen.gov.my/images/webuser/jkuasa%20lamp/Memorandum/Laporan%20Preliminary%20Environmental%20Impact%20Assessment%20%28PEIA%29/Preliminary%20Environmental%20Impact%20Assessment%20and%20Quantitative%20Risk%20Assessment.pdf>`_,
+`Lynas process diagram, Exhibit 2.2 <https://www.parlimen.gov.my/images/webuser/jkuasa%20lamp/Memorandum/Laporan%20Preliminary%20Environmental%20Impact%20Assessment%20%28PEIA%29/Exhibits/Exhibit%202.2.pdf>`_,
+`RAWCLIC rare-earth workbook, row 145 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_,
+`Lynas Malaysia shipment record, 22 February 2024 <https://data.cic-tp.com/sample-data/malaysia/import-data/company/lynas-malaysia-sdn-bhd/>`_.
 
 The US tungsten carbide powder inventory uses the native carbon black
 plant for the separately recorded reagent. Its merchant hydrogen now
@@ -5560,12 +6386,15 @@ reuses the earlier wet-to-active conversion and the native European
 plant-gate supply originally selected by Notter. The regional branches
 retain their combined active mass and the separate acid purchases.
 The source assigns the acid and caustic residue to spent-solvent
-treatment. Its composition, dilution and receiving treatment still
-need evidence for a UVEK waste link. Swiss guidance distinguishes
-spent acidic and alkaline baths from rinse water containing metals.
-The archived mass gives the sum of the cleaning chemicals. It provides
-no rinse-water quantity or evidence that the baths were combined or
-treated separately.
+treatment. The three archived waste exchanges add up to the mass of
+the caustic solution and active sulfuric acid. The copper waste entry
+in the NMC111 sheet is one thousandth of the NMC811 entry under the same
+kilogram unit. The four archived inventories all use the larger mass
+rounded to two decimal places. The audit flags the waste quantity and
+treatment in each inventory. Swiss guidance distinguishes spent acidic
+and alkaline baths from rinse water containing metals. The workbook
+gives no rinse-water quantity and leaves the decision to combine,
+separate or recover the liquid residues open.
 `Notter et al., Supporting Information Table S13 <https://sources-acontresens.nousprod.ch/wp-content/uploads/2020/03/Notter_etal_Contribution_of_LiIon_Batteries_final_es903729a_si_001.pdf>`_,
 `Crenna et al., supplementary inventory, collector-foil pretreatment <https://doi.org/10.1016/j.resconrec.2021.105619>`_,
 `FOEN, waste from chemical surface treatment of metals <https://www.bafu.admin.ch/de/klassierung-von-abfaellen-aus-der-chemischen-oberflaechenbearbeitung-von-metallen>`_,
@@ -5833,6 +6662,18 @@ sulfidic treatment as a major influence. A replacement needs evidence
 for those releases from comparable copper-cobalt tailings and the
 receiving water compartments. Keep the two waste masses separate.
 `Arvidsson et al., sections 2.3 and 3.1 <https://doi.org/10.1007/s11367-022-02084-3>`_.
+
+At Werner's Dam in Chambishi, groundwater sampling shows zinc in the
+seepage and a plume buffered by carbonate-rich rock. Table 2 does not
+report arsenic. Tests of covered and exposed Zambian copper tailings
+also show that a cover may reduce copper leaching while increasing zinc
+mobility. The regulator's 2026 Chambishi report describes an accidental
+discharge to surface water. A routine disposal model still needs zinc
+and arsenic release loads per kilogram of comparable wet tailings, with
+the receiving water compartment and time horizon of each load.
+`von der Heyden and New, Werner's Dam, Table 2 and section 4.4 <https://sadc-gla.org/sadcreports/ZAM21Zambia%20copperbeltgwpollution.pdf>`_,
+`Makangila et al., covered and exposed tailings tests <https://doi.org/10.1007/s10661-026-15932-8>`_,
+`Zambia Environmental Management Agency, Chambishi incident report <https://www.zema.org.zm/wp-content/uploads/2026/01/ESIIA-Report-for-the-Tailings-Dam-failure-at-Sino-Metals_Rev-2_05.01.26.pdf>`_.
 
 The same two cobalt inventories use native Swiss medium-voltage
 hydroelectricity for the documented mine power supply. The archive uses a
@@ -6412,16 +7253,30 @@ electrolyte make-up, direct emissions and co-product allocation.
 `French pollutant register, 2024 release <https://files.georisques.fr/irep/2024.zip>`_,
 `Saint-Marcel water inspection, findings 3–5 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/NuHAJHqj2JI1HuciIDM03jSknHZoJB6e>`_.
 
-The Nafion study's supplementary inventory explicitly calls for sodium
-from chloride electrolysis in its potassium-amide modelling approximation.
-The native membrane's sodium chloride input supplies a different substance.
+The 2023 inspection locates chlorine liquefaction and filling in a
+separate plant area after electrolysis and gas treatment. It identifies
+sodium purification, filtration and shaping on the sodium line. Keep
+those operations with the product they serve. The inspector also
+describes separate treatment of bromine-rich residues and carbon
+tetrachloride from chlorine purification. This specifies their proposed
+destinations and leaves the quantities unreported. The report's 22,000
+tonnes of sodium provides a scale for the proposed ingot expansion. A
+product-level balance still needs matched sodium and chlorine outputs,
+cell and refining inputs, and the plant's actual release quantities.
+`Saint-Marcel inspection of 29 March 2023, process description and findings 5–7 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/SkaNQtBsaSfcsQiF46j6oOJemQtRB9fn>`_.
+
+Table S9 of the original Nafion study explicitly lists metallic sodium
+from chloride electrolysis as an input for the potassium-amide proxy and
+sodium chloride as a separate waste output. This supports the metallic
+sodium identity in CLIC version 1.0.1.
 A 2025 French investigation confirms that the current plant treats
 production residues and sends the resulting effluent to its treatment
 plant. The U.S. EPA's historical sodium inventory describes waste streams
 at one Downs-cell facility, including loads routed to another production
 line for treatment. Neither gives the current French plant's residue
 and utility quantities per kilogram of saleable sodium.
-`Notter et al., supplementary membrane inventory <https://www.rsc.org/suppdata/c5/ee/c5ee01082a/c5ee01082a1.pdf>`_,
+`Notter et al., supplementary membrane inventory, Table S9 <https://www.rsc.org/suppdata/c5/ee/c5ee01082a/c5ee01082a1.pdf>`_,
+`CLIC polymer electrolyte membrane, version 1.0.1 <https://clic.psi.ch/datasets/polymer-electrolyte-membrane-nafion-production/versions/1.0.1/>`_,
 `French BEA-RI report, section III.4 <https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/bea-ri_rapport_mssa_vdiff_cle2162d1.pdf>`_,
 `U.S. EPA inorganic chemicals development document, sodium metal <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91022TYE.TXT>`_.
 
@@ -6440,6 +7295,15 @@ shared with lithium production. The sodium-only residue and release
 balances remain open.
 `Lantai feasibility assessment, sections 5.1.2, 8.1.1, 10 and 11 and finance table 1 <https://static.cninfo.com.cn/finalpage/2016-06-30/1202438584.PDF>`_,
 `CNSIG acceptance report, sections 1.2 and 3.4 <https://16548068.s21i.faiusr.com/61/ABUIABA9GAAgz-HfnQYooITbzQc.pdf>`_.
+
+The 2025 Luoyang Wanji permit identifies capacity for 18,000 tonnes of
+metallic sodium and 27,000 tonnes of liquid chlorine per year. The producer
+confirms those capacities and specifies at least 99.7% sodium. The capacity
+ratio is 1.5 kg of liquid chlorine per kilogram of sodium. A sodium inventory
+based on this plant would still need same-period operating output, net inputs,
+residues and a basis for allocating shared production burdens.
+`Henan production licence, row 5 <https://xcoss.henan.gov.cn/typtfile/20250826/a9af8f2494ec46e9a39f353d08ef6f54.pdf>`_,
+`Luoyang Wanji production capacity and specification <https://www.qualitysodium.com/>`_.
 
 The historical U.S. inventory separates purchased material inputs,
 final salt drying, and electrolysis electricity. UVEK has refined
@@ -6491,6 +7355,30 @@ energy estimate is available, while the destination of the salt and the
 treatment of the residual streams still need evidence for a single route.
 `US Bureau of Mines, pp. 157–159 and Appendix Table A-3 <https://stacks.cdc.gov/view/cdc/206934/cdc_206934_DS1.pdf>`_,
 `US EPA, sodium metal production, Figure 23 and accompanying text <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91012EKH.TXT>`_.
+
+The later U.S. solid-waste survey separates spent cell material and
+brine-purification residues from sodium-calcium sludge filtered out of
+the product. It reports on-site recovery of the latter as chlorides at
+the three manufacturers surveyed. This documents a route that returns
+some material to the bath. The earlier hazardous-waste survey describes
+different management at two plants. The surveys bound the alternatives.
+A closed input balance needs measured recovery and make-up for the same
+plant and operating period.
+`U.S. EPA solid-waste survey, pp. 106–109 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`_,
+`U.S. EPA hazardous-waste survey, section 6 on the Downs cell <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910122JZ.TXT>`_.
+
+The Japanese NIMS report gives a separate historical Downs-cell balance
+based on the Nihongi works. On its assumed basis, 2.60 kg of dried salt
+yields 1 kg of refined sodium, 1.539 kg of chlorine, 58 g of unrecovered
+cell material and 3 g of refining residues. The reported cell electricity
+of 10.6 kWh per kilogram of electrolytic sodium is close to the historical
+U.S. estimate. The table's 100 GJ per tonne is a primary-energy value.
+The salt refining and drying balance assumes a specific recrystallisation
+route. The publication gives no bath salt make-up, refining electricity
+or destination of the two residues on the same route. Keep the Japanese
+balance as a cross-check for the French supply and its coproduct allocation.
+`NIMS metal refining environmental load report, pp. 28–31 <https://circular-industries.net/download/2531/>`_,
+`Yajima, Nihongi plant operating description <https://doi.org/10.2473/shigentosozai1953.97.1122_879>`_.
 
 The electroplating inventory uses the refined gold from UVEK's combined
 Peruvian gold and silver production. The original study names the joint
@@ -6604,22 +7492,25 @@ UVEK supplies the local grid with its own generation and network model.
 `RAWCLIC iron and aluminium inventories <https://doi.org/10.5281/zenodo.15075067>`_,
 `Published CLIC archive, records 2670 and 4602 <https://zenodo.org/records/24278693>`_.
 
-The Indian steel chain still needs a granular activated-carbon supplier.
-The workbook records 87.4 kg per tonne of refined steel but gives no
-use for this input. An Indian integrated steel plant assessment documents
-activated carbon for wastewater filtration, which is a possible use.
-The purchased mass still needs a link to the operation it represents
-before extending the granular filtration approval. The RAWCLIC route
-table describes primary steel from iron ore without identifying the
-furnace or carbon use. It cites Liu et al. (2020) among the sources.
-The country-level steel inventory in Table A9 of Liu and colleagues'
-global trade study is a candidate for checking the original carbon
-entry. The accessible article summary gives no carbon input or use
-for the Indian case.
+The Indian steel workbook records 87.4 kg of granular activated carbon
+per tonne of crude steel and gives no end use. The Nagarnar design
+uses activated-carbon filtration for coke-oven by-product wastewater. At the
+documented design rates of 100 m³ of effluent per hour and 3 million
+tonnes of steel per year, assigning the workbook purchase to that
+filtration step would imply about 299 kg of carbon per cubic metre.
+That is roughly 190 times the highest use rate in a separate U.S. EPA
+groundwater filtration case series. The studies cover different
+wastewaters. The comparison tests the scale of the filtration hypothesis
+and leaves the original carbon's role and mass basis open. The RAWCLIC
+route table describes primary steel from iron ore and cites Liu et al.
+(2020) among the sources. The accessible article summary gives no
+carbon input or use for the Indian case. The audit flags the purchase
+for a foreground review before selecting a UVEK supplier.
 `RAWCLIC iron workbook, PR7_CrudeSteel_IN, row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC production routes, Indian crude steel, ProductionRoutes_Details row 58 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `Liu et al., 2020 country-level steel inventory study <https://doi.org/10.1016/j.jclepro.2020.122239>`_,
-`Nagarnar integrated steel plant assessment, wastewater treatment <https://environmentclearance.nic.in/writereaddata/modification/Amendment/Attach_file/18052018OR3MW29ZAnnexureEnvAppraisalReport.pdf>`_.
+`Nagarnar integrated steel plant assessment, sections 2.1 and 2.10.2 <https://environmentclearance.nic.in/writereaddata/modification/Amendment/Attach_file/18052018OR3MW29ZAnnexureEnvAppraisalReport.pdf>`_,
+`U.S. EPA groundwater filtration, Table 3 and p. F-10 <https://semspub.epa.gov/work/09/88129430.pdf#page=9>`_.
 
 The LFP and NMC811 lifetime system variants reuse the cable and
 control-unit electronics approvals. Their original component table
@@ -6646,6 +7537,22 @@ the finished cathode that Jasper uses.
 `Crenna et al., Table 1 <https://doi.org/10.1016/j.resconrec.2021.105619>`_,
 `Argonne GREET battery materials, Table 41 <https://afdc.energy.gov/files/u/publication/cradle_to_grave_report.pdf>`_,
 `Published CLIC archive, records 2024 and 3746 <https://zenodo.org/records/24278693>`_.
+
+The oxidic and sulfidic solid-state cells (3737 and 3738) buy NMC811
+active powder and model the rest of the cathode separately. Their
+rest-of-world market buys the regional NMC811 oxide producer. A
+read-only check confirmed that its calcination electricity,
+hydroxide precursor and factory capacity match the scales in the
+published Crenna oxide inventory (1227). Generic market freight
+contributed less than 5% in each screened EF 3.1 category. The audit
+links both powder purchases to that published global inventory,
+retains the recorded quantities and uses its documented freight.
+The new foreground links share the existing precursor and cobalt
+dependencies. The cell inventories pass their own checks and wait
+on nickel and manganese sulfate supply and copper tailings treatment.
+`Crenna et al., NMC811 active oxide rows 190–201 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
+`Zhang et al., section 2.2 <https://uu.diva-portal.org/smash/get/diva2%3A2005153/FULLTEXT01.pdf#page=3>`_,
+`Rietdorf et al., supplementary file 2, Scenario 1 row 44 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-024-02355-1/MediaObjects/11367_2024_2355_MOESM2_ESM.xlsx>`_.
 
 EverBatt Table 18 gives an industry-based process for one kilogram of
 NMC811 active powder. Its nickel, cobalt and manganese sulfate inputs
@@ -6686,6 +7593,59 @@ The plant diagram quantifies internal streams and supports the treatment
 route. It leaves the allocation of shared loads to NMC811 open.
 `Huayou–POSCO operating acceptance report, precursor and sulfate flow diagrams on pp. 18 and 21 <https://www.jxjwjc.com/upfile/20210107144600_761.pdf>`_,
 `Argonne GREET cathode update, section 2.2 and Tables 6–7 <https://greet.anl.gov/files/update_bom_cm>`_.
+
+The Yueyang manganese sulfate design separates 25,000 tonnes per year
+of high-purity product from 5,000 tonnes of feed-grade product. Its
+material balance distinguishes shared ore leaching from the finishing
+steps for the high-purity grade. It gives a useful basis for checking
+inputs and residues per kilogram of product, but the listed power and
+steam cover both grades. The route uses purchased pyrite and gives the
+assay for its manganese ore. A corresponding pyrite supplier is absent
+from the native UVEK catalog. The Shaoyang report identifies a different
+battery-grade finishing route that recrystallizes feed-grade sulfate.
+It still uses pyrite upstream. A separate industry filing describes a
+commercial route from manganese metal, which avoids a pyrite purchase at
+the sulfate plant. It gives the product and route, with no plant utility
+or residue inventory for that route. The manganese sulfate mapping stays
+open while these inputs and their mass bases are checked.
+`Yueyang assessment, sections 5.4.1.1 and 6.2.2.2 and Table 6.3-1-2 <https://www.yylq.gov.cn/uploadfiles/202408/2024082009320961651.pdf>`_,
+`Shaoyang assessment, Figures 3-2 and 3-3 and Table 3-9 <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201604/daofile/45897395108caf8f24a8bafd1440ad9aa1b44.pdf>`_,
+`Shenzhen Stock Exchange filing, comparative production routes, p. 3-1-109 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202401/RAS_202401_021500BFF052092ADA4F469F487B2F48BD8B2B.pdf>`_.
+
+The Chvaletice feasibility study gives a separate finishing design that
+dissolves high-purity manganese metal to make battery-grade manganese
+sulfate monohydrate. It recovers the hydrogen for shared steam supply,
+removes heavy metals and iron, and concentrates, crystallises and dries
+the product. On the reported 97% finishing recovery, one kilogram of
+anhydrous-equivalent sulfate needs about 0.375 kg of high-purity
+manganese metal. The reported acid, lime and electricity totals cover
+both the metal and sulfate lines. The finishing process still needs
+its own allocation of reagents, power and steam and a treatment link
+for the precipitated impurities. The GREET manganese update
+uses a lower-purity proxy for the preceding metal production. Its
+published inventory describes that metal step. UVEK has a manganese-metal
+supply and lacks a battery-grade sulfate endpoint.
+`Chvaletice feasibility study, Table 17-1 and sections 17.2.2 and 21.2.2.2–21.2.2.3 <https://company-announcements.afr.com/asx/emn/5eafcfbd-347b-11ed-a4b1-da7fa416e624.pdf>`_,
+`Argonne GREET manganese update, section 2.2 and Table 2 <https://greet.anl.gov/files/mn_update_2021>`_.
+
+The BAT4EVER NMC811 oxide synthesis and the Weber magnetite inventory
+specify useful natural-gas heat. Both use the native European gas heat
+mix, which supplies heat from dedicated plants and combined heat and
+power. The conversion keeps the recorded megajoules and the separate
+electricity and fuel inputs. The native mix uses its own equipment,
+fuel sourcing, distribution and allocation assumptions. Each archived
+inventory gives a generic heat purchase without a plant specification.
+`BAT4EVER source workbook, 1.Cathode materials row 93 <https://zenodo.org/records/12724733>`_,
+`Weber et al., Table S9 <https://doi.org/10.1021/acs.est.8b02073>`_.
+
+The BAT4EVER baseline self-healing anode slurry (3921) uses commodity
+metallurgical-grade silicon as its proxy for the silicon input. It reuses
+the native Asia-Pacific silicon plant on the same positive kilogram basis.
+The native model has its own production mix and ends at the plant gate.
+The low and high scenarios (3919 and 3922) keep their separate published
+nanoparticle production routes.
+`BAT4EVER workbook, 4.Anode pastes rows 24, 93 and 124 <https://zenodo.org/records/12724733>`_,
+`Lavigne Philippot et al., silicon supply scenarios <https://doi.org/10.1016/j.jclepro.2024.144645>`_.
 
 The two lifetime storage variants separately retire the same electronics,
 cable and rubber masses. The native mechanical dismantling service takes
@@ -6863,17 +7823,19 @@ incinerator gate.
 `Wickerts et al., corrected supporting information, Tables S2–S6 and S19 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_.
 
 The dioxolane inventory (1164) uses the European formaldehyde supplier
-named in the original study. The archived active formaldehyde mass and
-separate water agree with the published table. UVEK uses its own
-European production mix and shares burdens with exported steam. The
-same table lists the waste in litres, while the CLIC inventory records
-a substantially different waste amount in kilograms. The CLIC mass
-is consistent with allocating the combined mass of feed and water left
-after subtracting the product to one waste stream. The table does not
-reconcile that stream with its listed waste and emissions. Waste
-treatment is the remaining supplier gap for this record.
+named by Deng et al. The active formaldehyde mass and separate water agree
+with the source table. The published Premise workbook also reproduces the
+CLIC inventory's 1.02 kg of spent solvent, which is consistent with booking
+the remaining feed and water as one mass-balanced waste stream. Deng et al.
+list 0.053 litres of waste plus separate releases and name the same Swiss
+hazardous solvent incinerator. BrightPath keeps the CLIC model's waste
+mass and restores that treatment link as a positive demand. The native
+incinerator uses its own mixture, water content and operating assumptions.
+The supplier review covers this published scenario. Actual waste
+composition and discharge quantities remain uncertain.
 `Deng et al., supplementary Table S14 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
-`Published CLIC archive, record 1164 <https://zenodo.org/records/24278693>`_.
+`Premise Li–S workbook, rows 188–204 <https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-batteries-LiS.xlsx>`_,
+`Published CLIC dioxolane inventory <https://clic.psi.ch/datasets/dol-production-for-lis-battery/versions/1.0.0/>`_.
 
 The lithium–sulfur precursor inventory (1156) requires methanesulfonic
 acid. The published synthesis identifies the reagent, and the native
@@ -6896,6 +7858,13 @@ its dependent record 1157.
 `BASF EP4038051B1, paragraph 0063 <https://patents.google.com/patent/EP4038051B1/en>`_,
 `BASF US12479795B2, heat-integration examples <https://patents.google.com/patent/US12479795B2/en>`_,
 `BASF, 2022 production announcement <https://www.basf.com/dam/jcr%3A2138f609-62bb-313e-a4ec-fd3323a1f865/basf/www/global/documents/en/news-and-media/news-releases/2022/05/P220e_Capacity_expansion_methane_sulfonic_acid.pdf>`_.
+
+Kappenthuler et al. compare the conventional and direct routes with
+different upstream materials and energy demands. Their published
+impact comparison provides a check on a future inventory. It cannot
+replace the direct-route material and utility data or specify the
+purge treatment for the selected plant design.
+`Kappenthuler et al., comparative assessment <https://doi.org/10.1016/j.jclepro.2018.07.284>`_.
 
 The Pluronic P123 inventory (1166) records the same mass and treatment
 route for organic process waste as its published inventory table.
@@ -6969,6 +7938,22 @@ foreground retains its other reagents and co-product allocation.
 `Mahmoodinia et al., metallurgical silicon in the direct synthesis of methylchlorosilanes <https://doi.org/10.1021/acs.iecr.3c02940>`_,
 `Published CLIC archive, records 1159 and 3738 <https://zenodo.org/records/24278693>`_.
 
+Methyl chloride and process wastewater are still open for the
+trimethylchlorosilane inventory. The UNEP technical assessment identifies
+methanol hydrochlorination as an industrial route and shows where plants
+recycle acid from downstream silicone production. The open Process Atlas
+concept keeps the methyl chloride production step separate. Its steam
+and electricity estimates total about 1.10 MJ per kilogram. The US
+Department of Energy reports 0.93 MJ per kilogram of input energy for a
+different, liquid-phase design. The comparison supports the order of
+magnitude. A helper still needs one consistent design for the hydrogen
+chloride supply, cooling and treatment of spent acids and off-gas.
+The archive's three wastewater exchanges remain open pending evidence
+of the condition and treatment of those separate process streams.
+`UNEP 2022 MCTOC assessment, section 2.10.10.1 and Figure 2.9 <https://downloads.regulations.gov/EPA-HQ-OAR-2022-0707-0009/content.pdf>`_,
+`Process Atlas, chloromethane concept inventory <https://atlas.cheme-as-code.org/processes/chloromethane-1/>`_,
+`US Department of Energy, Chemical Bandwidth Study, Table 5 <https://www.energy.gov/sites/default/files/2013/11/f4/chemical_bandwidth_report.pdf>`_.
+
 The sulfidic solid-state cell (3738) uses native Western European
 tetrachloroethylene for the casing solvent. The market's Western European
 producer and the UVEK plant draw on the same Boustead inventory. The cell's
@@ -6985,6 +7970,18 @@ the factory gate.
 `Rietdorf et al., supplementary file 2, Scenario 1, rows 26, 61, 70 and 73 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-024-02355-1/MediaObjects/11367_2024_2355_MOESM2_ESM.xlsx>`_,
 `CLIC sodium salt production, tetrahydrofuran input <https://clic.psi.ch/datasets/cf3so22nna-production-for-lis-battery/>`_,
 `CLIC methyl viologen inventory, hydrogen sulfide input <https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/>`_.
+
+The sodium salt also uses native European dichloromethane for its
+extraction solvent. Four other inventories use the same plant for
+their recorded dichloromethane purchases in perovskite coating,
+flow-battery materials and laboratory ionic liquid production. The
+European and rest-of-world suppliers use the same underlying Boustead
+production model as UVEK. The native process has its own disposal
+links and ends at the factory gate. All five mappings preserve the
+solvent mass, separate reagents and any foreground emissions and wastes.
+`Wickerts et al., section S3.1.5 and Table S6 <https://acs.figshare.com/articles/journal_contribution/23531017>`_,
+`BAT4EVER inventory workbook, electrolyte sheet <https://zenodo.org/records/12724733>`_,
+`Published CLIC archive, records 342, 1362, 1375 and 3925 <https://zenodo.org/records/24278693>`_.
 
 The same solid-state cell (3738) uses recycled HDPE for its insulation
 ring. Reuse the existing delivered recycled-pellet helper from the lorry
@@ -7028,6 +8025,12 @@ European plant has its own production model and ends before delivery.
 Finished acid freight accounts for more than 10% of the absolute
 market score for marine eutrophication, terrestrial eutrophication and
 land use in an EF 3.1 supplier comparison.
+
+The BAT4EVER organometallic PVDF inventory uses that same active-mass
+acetic acid supply. The original workbook names the 98% solution grade
+and counts the acid without the water. The conversion preserves the
+archived mass and keeps the borohydride and process water separate.
+`BAT4EVER precursor workbook, 0.Precursors rows 41–50 <https://zenodo.org/records/12724733>`_.
 
 The high lithium acetate scenario uses the same recorded ultrapure
 water dose as the baseline and low scenarios. Its water link and four
@@ -7166,6 +8169,34 @@ recorded active hydrogen peroxide masses using the native 50% aqueous supply.
 These links use existing UVEK datasets. The workbook rows and approved
 foreground identities are recorded in the supplier quality review.
 `Published CLIC archive, record 24278693 <https://zenodo.org/records/24278693>`_.
+
+Chlorosulfonic acid is the last supplier gap in the BAT4EVER
+peroxydisulfuric acid inventory (3912) and is also used in four
+dichlorosulfonimide routes (3828–3831). Their acid doses use the molar
+mass of chlorosulfonic acid. The same 0.97 divisor also appears in
+other reactant and coproduct rows, so it does not establish the acid's
+purchased purity. PVS sells a standard 99% grade in Europe. Its Ghent
+permit confirms production and lists a capacity of 10,000 tonnes per
+year in 2025. The product sheet describes bulk delivery by road and
+rail. The plant shares utilities with other acid and salt lines.
+
+The public Kutch plant balance identifies anhydrous hydrogen chloride
+and liquid sulphur trioxide as the main inputs. UVEK has references for
+both on the required mass bases. The Kutch assessment also identifies
+drying, an acid bleed and a scrubber with wastewater routed to treatment.
+The Sree Rayalaseema annual reports give 43–51 kWh of electricity per
+tonne of product. The Daqing design reports electricity and steam for
+combined production, and routes the acid plant's tail gas to a shared
+treatment system. These data help identify a small candidate helper.
+Approval still needs quantified drying and scrubbing inputs, wastewater
+and direct air releases on a compatible production basis. Delivery
+needs its own evidence if included in the supplier model.
+`BAT4EVER source workbook, 0.Precursors rows 211, 236, 258 and 281 and 3.Anode materials row 170 <https://zenodo.org/records/12724733>`_,
+`PVS Belgium, commercial chlorosulphonic acid <https://www.pvschemicals.be/products/>`_,
+`East Flanders, Ghent plant permit, pp. 2–3 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=b08643e0-6b04-4ff6-993e-3133e36dd047#page=3>`_,
+`Kutch Chemical Industries, Form 1, section 11 <https://environmentclearance.nic.in/writereaddata/modification/PreviousTOR/11042016ET4TIB60Form-I.pdf#page=39>`_,
+`Sree Rayalaseema, 2009–10 annual report, p. 11 <https://www.srhhl.com/wp-content/uploads/2024/07/srhhl-ar-2009-10.pdf#page=11>`_,
+`Daqing Haoqing expansion assessment, Table 3.2-1 <https://13188632.s21i.faiusr.com/61/2/ABUIABA9GAAg1LGLoQYog4zB7gI.pdf>`_.
 
 The BAT4EVER polyvinyl acetate inventory uses European factory-gate vinyl
 acetate and Swiss regional methanol storage. It retains the recorded methyl
@@ -7484,6 +8515,18 @@ quarry and mining exchanges. Finished-product delivery is outside
 the native plant model.
 `Foteinis et al., section 3.1 <https://doi.org/10.1021/acs.est.2c08633>`_,
 `BAT4EVER workbook, sheet 0.Co, row 34 <https://zenodo.org/records/12724733>`_.
+
+The coastal olivine inventory reuses native agricultural-machine diesel
+combustion for the quarrying activities that the study models with a
+tractor proxy. The conversion expresses the recorded fuel energy as fuel
+mass using 43 MJ per kilogram. The native service uses Swiss fuel and its
+own machinery and emissions assumptions. The separate overburden haul uses
+the European 40-tonne Euro V regional freight service for the recorded
+tonne-kilometres. The native model uses its own payload and duty cycle.
+The Euro VI trip to the coast, coastal loading and spreading remain
+separate exchanges.
+`Foteinis et al., section 3.1 and supplementary Table S1 <https://doi.org/10.1021/acs.est.2c08633>`_,
+`IPCC 2006 Guidelines, volume 2, Table 1.2 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`_.
 
 The artisanal cobalt inventory also reuses the native generic sulfidic
 tailings disposal model. The BAT4EVER authors adapted a Peruvian gold
@@ -7894,6 +8937,47 @@ chemicals amount also require confirmation.
 `Zhang et al., sub-molten-salt process, Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
 `Wang et al., sub-molten-salt demonstration <https://jproeng.ipe.ac.cn/EN/abstract/abstract3453.shtml>`_.
 
+The calcium-roasting and Pangang vanadium inventories (5003 and 5011)
+reuse the regional-storehouse ammonium sulfate supplier. The calcium
+process records compound mass. The Pangang workbook matches the published
+compound dose to its reported precision after the workbook's roughly
+48% allocation. The conversion preserves both purchases and expresses
+them on the native 21% nitrogen basis. The European supply uses its own
+production mix and distribution.
+
+The allocated Pangang crude-steel inventory (5010) uses the same
+German bentonite quarry already approved for the generic iron-ore
+pellet binder. The source study reports bentonite, and published
+pelletizing tests for vanadium-bearing titanomagnetite confirm its binder
+function. The direct link preserves the workbook mass and ends at the
+mine. The workbook gives no supplier, specified activation or delivery
+route. All three inventories still have separate open links.
+`RAWCLIC vanadium workbook, calcium-roasting row 18 and Pangang rows 36 and 74–76 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`Zhang et al., calcium-roasting inventory, Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`California Energy Commission report, Table B-1, reproducing the Chen et al. inventory <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf>`_,
+`Chen et al., titanomagnetite pellet tests, section 3.1 <https://doi.org/10.3390/cryst11020188>`_.
+
+The Pangang extraction inventory (5011) also buys salt separately
+from its other sodium reagent. Its published salt dose matches the
+workbook after allocation. The original market supplies salt from
+seawater evaporation. The existing UVEK European sodium chloride
+powder represents the solid reagent on the recorded mass basis.
+The plant-gate link omits finished-salt delivery and supplies salt
+without a Pangang-specific assay.
+
+Three slag exchanges need clarification. The allocated crude-steel
+inventory (5010) buys blast-furnace slag and sends out a separate
+basic oxygen furnace slag stream. The published flow diagram shows
+the vanadium slag transferred to extraction. It gives no receiving
+operation for the purchased blast-furnace slag or the additional waste
+stream. The extraction inventory (5011) uses the same generic waste
+market for a residue from the downstream vanadium plant. Confirm the
+material and its destination before choosing recovery or disposal.
+UVEK's native basic oxygen furnace slag is a steelmaking co-product.
+`Pangang source workbook, rows 43, 49, 75 and 79 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`California Energy Commission report, Chen et al. process diagram and inventory, Figure and Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf>`_,
+`Pangang Research Institute, common salt and other sodium roasting reagents <https://www.gtft.cn/cn/article/pdf/preview/94edd941-10f9-4176-be9a-bc59eb3dc891.pdf>`_.
+
 The nickel anode plate inventory (4731) uses the native generic inorganic
 chemicals mix for the single combined chemicals input in Bai et al.,
 Table S6. The anode plate and two Gansu nickel inventories reuse the
@@ -8016,6 +9100,25 @@ loads and matching waste throughput. The public IRMA timeline records
 draft review of an assessment that includes all five tailings facilities.
 `Source International, water and sediment report, pp. 30–32 <https://cdn.prod.website-files.com/5d9954966e7b48dc0509576b/6a21368c263afc973539fd62_June%202026_Report%20on%20water%2Bsediment%20quality.pdf>`_,
 `IRMA, Tenke Fungurume audit scope and timeline <https://responsiblemining.net/audits/tenke-fungurume-mining/>`_.
+
+Tenke reports 23.28 million tonnes of tailings in 2024 and 75.3% recycled
+water across its operations. That year includes the start of East Plant
+operations. The tailings denominator and water reuse share cover the
+whole site. A treatment factor still needs measured releases and
+deposited waste for the same facility, period and moisture basis.
+`Tenke Fungurume 2024 ESG report, pp. 16, 19 and 48 <https://cms.tfmofficial.com/uploads/TFM_ESG_Report_2024_EN_17d46e2516.pdf>`_.
+
+The Werner's Dam groundwater study uses shallow-soil measurements to
+estimate how fast the plume travels. It leaves the total flow of seepage
+from the impoundment and the corresponding deposited waste mass
+unquantified. The Konkola feasibility study gives storage figures for
+Muntimpa and Lubengele, mine dewatering measurements, and a separate
+estimate of historical oxide tailings reclaimed at Nchanga. These figures
+cover different facilities and waste streams. The two cobalt hydroxide
+links still require facility-level arsenic and zinc releases and a matching
+quantity of sulfidic tailings on a stated moisture basis.
+`Von der Heyden and New, section 4.3 <https://doi.org/10.1016/j.scitotenv.2003.08.028>`_,
+`Konkola Copper Mines feasibility study, sections 13.4, 14.3 and 15.8 <https://www.sec.gov/Archives/edgar/data/2093018/000157587226000304/filename3.htm>`_.
 
 The BAT4EVER mine inventory reports 49.56 kg of sulfidic tailings
 per kilogram of mined copper-cobalt ore. The deposited worksheet and
@@ -8219,14 +9322,121 @@ native fluosilicic acid mix supplies the 22% grade on the same active
 acid mass basis as the lead and zinc workbooks. All three inventories
 end at the plant gate, before delivery to the metal producer.
 
-Jiangxi lead refining still lists a separate hard-coal purchase with no
-specified grade or role. Its wastewater row gives a volume, and the
-water-footprint study identifies metal pollutants in the refining
-chain. Identifying the wastewater stream and its receiving treatment
-is necessary before reusing a sewage treatment supplier.
+The Jiangxi lead refinery (4619) reuses the Chinese bulk hard-coal
+supply for the study's mass-based purchase. The study reports coke and
+powdered coal separately and gives no grade for the bulk coal. The
+native supply uses its own coal mix and regional delivery.
+The study treats smelting and refining wastewater at the plant and
+recirculates part of the water. The workflow reuses the existing
+plant-gate pig-iron effluent treatment helper for the recorded
+wastewater volume. It converts the negative waste amount to a positive
+treatment demand and retains the separate water withdrawal and direct
+releases. The Swiss treatment proxy represents metal-bearing
+wastewater with its own treatment and sludge assumptions. In an EF 3.1
+screen that included the study's direct releases, changing the treatment
+model lowered freshwater ecotoxicity by at least 10% and less than
+25%. The other 15 headline indicators changed by less than 5%.
 `RAWCLIC lead, zinc, nickel and magnesium workbooks <https://zenodo.org/records/15075067>`_,
-`Yang et al., Jiangxi lead-refining water footprint <https://doi.org/10.1007/s11367-018-01578-3>`_,
+`Yang et al., Jiangxi lead-refining process diagram, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3>`_,
+`Swiss Federal Office for the Environment, blast-furnace treatment inventory, Table 8 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=28>`_,
 `Published CLIC archive, records 4619, 4621, 4622, 4629, 4675, 4723, 4731 and 5029 <https://zenodo.org/records/24278693>`_.
+
+The Jiangxi lead-concentration inventory (4618) uses the native
+European aniline plant for the study's phenylamine reagent and the
+native German potato-starch plant for its recorded starch purchase.
+The aniline inventories use nitrobenzene hydrogenation. Both starch
+inventories report 20% water in the saleable product. The conversion
+keeps both purchase masses. The native suppliers stop at the factory
+gate and use their own upstream feedstocks, including Swiss potatoes
+with different irrigation assumptions. Finished-product delivery was
+at most 10% of each market result in all 16 EF 3.1 indicators
+screened. The published study gives no starch crop. This approval
+preserves the workbook's choice of potato starch for this use.
+`Yang et al., Jiangxi lead-concentration reagents, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3>`_,
+`RAWCLIC lead workbook, PR1_Pb_CN_Jiangxi, rows 16 and 22 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Potato starch production, moisture basis <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/6167/lci>`_.
+
+The Jiangxi zinc-concentration inventory (5023) also retains its
+workbook's potato-starch purchase. Qi et al.'s diagram gives the same
+starch dose after scaling to the concentrate reference. It identifies
+the reagent recorded as p-phenylenediamine in the workbook as
+phenylamine. The scoped UVEK link uses aniline, the compound named in
+the original study, and keeps the positive kilogram quantity. The same
+diagram distinguishes domestic sewage from mining-process wastewater.
+The smaller, domestic exchange uses the native Swiss class 3 sewage
+treatment per cubic metre, with the waste sign converted once. The
+larger process-water exchange still needs a treatment match.
+`Qi et al., Jiangxi zinc-concentration flows, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`RAWCLIC zinc workbook, PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_.
+
+The Brazilian iron-concentration workbook (4575) records the entire
+starch dose under potato starch. The underlying study gives the same
+combined quantity and identifies maize and cassava starch in the
+beneficiation model. The quantities for the individual crops remain
+open. The Jiangxi potato-starch approval does not cover this use.
+`Ferreira and Leite, iron ore treatment and starch, Tables 1 and 6 <https://doi.org/10.1016/j.jclepro.2015.05.140>`_,
+`RAWCLIC iron workbook, PR1_CrudeSteel_BR, row 21 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`RAWCLIC source selection, LCI_Review&Analysis_Details, row 174 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_.
+
+Both Jiangxi concentration inventories use native European zinc sulfate
+monohydrate. The source market and its two kinds of supplier declare
+the anhydrous zinc sulfate reference, CAS 7733-02-0. UVEK supplies
+the monohydrate, CAS 7446-19-7. The conversion uses 1.112 kg of
+monohydrate per kilogram of reported dry salt, preserving the active
+zinc sulfate. The original studies give no commercial hydrate grade.
+The dedicated source producer describes monohydrate crystallisation.
+The conversion uses the market's declared dry reference.
+The European production dataset stops at the plant gate and uses
+dedicated production in place of a mix that also includes a smelter
+coproduct. Finished-product freight contributed at most 1% in every
+EF 3.1 category for the modeled background purchases of each Jiangxi
+inventory. At the supplier level alone it exceeded 10% in five
+categories.
+`Zinc sulfate reference from primary zinc production <https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/21289/history>`_,
+`United States Pharmacopeia, anhydrous and monohydrate molecular masses <https://doi.usp.org/USPNF/USPNF_M89840_02_01.html>`_.
+
+Four links remain open in the Jiangxi lead-concentration inventory.
+The study gives the mass of lime without specifying its chemical form.
+A Jiangxi flotation study confirms that lime is used to control pH,
+but it does not state the form used in this inventory. The powdered
+activated lignite approval covers incinerator flue-gas cleaning.
+The lead inventory's activated carbon still needs a verified grade or
+use. Chinese suppliers offer sodium ethyl xanthate as both dry powder
+and granules. The existing liquid collector helper represents a
+different finishing and delivery route.
+
+The UVEK 2025 catalog has no matching copper sulfate supplier. The
+archived cobalt sulfate candidate supplies a different metal salt. The
+remaining chains with mapping gaps alone include copper sulfate purchases
+in ten Chinese mineral-processing inventories and one Spanish eucalyptus
+inventory. Each of these eleven exchanges uses positive kilograms. The
+eucalyptus inventory inherits its exchange from a forestry model and needs
+its own application and grade check.
+
+The Tongling assessment documents a Chinese copper sulfate route on
+the crystal mass basis. It reports copper, acid, oxygen and water
+inputs, along with acid mist, drying dust and filter residue. The
+reported copper content is consistent with the pentahydrate. Steam and
+electricity are reported for several product lines combined, and the
+plant makes its own copper cuttings. A helper based on this route would
+need a defensible share of those utilities, a matching copper source,
+and confirmation of the quantity basis used in the flotation purchases.
+`Jiangxi lead-zinc flotation study <https://html.rhhz.net/YSJSYKXGC/html/201202016.htm>`_,
+`Chinese sodium ethyl xanthate grades <https://bdxkyj.com/en/product/%E4%B9%99%E5%9F%BA%E9%BB%84%E5%8E%9F%E9%85%B8%E9%92%A0/>`_,
+`Tongling copper sulfate assessment, Tables 3.4-2, 3.4-3 and 3.10-3 <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf>`_.
+
+The Southwest Copper refinery reports 2.0–2.5 tonnes of steam per hour
+to concentrate 9.5–11 cubic metres of spent electrolyte per hour. Those
+measurements cover the evaporation stage of a coproduct route. They give
+no finished-crystal output on the same basis. The Yiyang assessment gives
+a documented pentahydrate purity for a separate etching-waste recovery
+project. Its electricity and heat budgets cover several recovery lines.
+Neither source resolves the Tongling crystal line's electricity and
+drying heat. Keep both Jiangxi copper sulfate purchases open while the
+line-level utilities, cuttings supply and reported reagent basis are
+unverified.
+`Wang et al., refinery operating data, Tables 5 and 7 <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230208>`_,
+`Aoshikang Yiyang assessment, Table 2-5 and sections 7.3–7.4 <https://www.yiyang.gov.cn/yyshjbhj/uploadfiles/202408/2024081315392954745.pdf>`_.
 
 The earlier Chaerhan inventory divides the same process into ion exchange,
 membrane separation and carbonate precipitation. Its original workbook
@@ -8320,6 +9530,38 @@ its own European deposit and finishing assumptions.
 `Lai et al., lithium workbook, PR6_Li2CO3_CN_Zha, row 32 <https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx>`_,
 `Tianqi Lithium Jiangsu emergency plan, sections 2.2.1 and 2.2.3 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
 
+The Zhangjiagang lithium carbonate, Chinese copper concentrate, Brazilian
+iron ore concentrate, Anhui recycled lead and BAT4EVER Cyanex 272
+inventories reuse the Swiss packed hydrated lime supply. The workbooks
+confirm the purchased form and positive kilograms. Tianqi documents
+bagged calcium hydroxide powder. The conversion keeps the purchase
+masses and uses the Swiss plant's production and packing at the gate.
+Jiang et al. assume local trucking for additives, which falls outside
+the selected plant-gate supply.
+`RAWCLIC copper, iron, lead and lithium workbooks <https://zenodo.org/records/15075067>`_,
+`BAT4EVER workbook, 0.Ni, row 96 <https://zenodo.org/records/12724733>`_,
+`Jiang et al., Table 1 and additive transport assumptions <https://doi.org/10.1016/j.jenvman.2020.110253>`_,
+`Tianqi plant plan, Table 2.2-2 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
+
+The same Zhangjiagang study identifies the workbook's generic inorganic
+input as diatomaceous earth used for filtration. UVEK 2025 has no
+diatomaceous-earth supply. A verified filter-grade declaration provides
+a production benchmark for washing, drying and flux calcination. Its
+impact totals give no physical inventory for those operations. The study
+gives a hydrogen peroxide mass without specifying the concentration.
+It reports two solid residues in kilograms at the quantities carried into
+the workbook as landfill leachate in cubic metres. Both the study and
+the site plan report sale of the residues for building materials. These
+links remain open, along with the wastewater treatment links. The
+study's wastewater inventory records organic and nutrient releases
+alongside the measured volumes. The site plan describes a later
+sewer handoff. The treatment and discharge boundary of the earlier
+figures needs to be reconciled before adding a UVEK wastewater service.
+`Jiang et al., Table 1 and section 3.1 <https://doi.org/10.1016/j.jenvman.2020.110253>`_,
+`RAWCLIC lithium workbook, Zhangjiagang rows 25–35 <https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx>`_,
+`Tianqi plant plan, section 2.2.7 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_,
+`LB Minerals filter diatomaceous earth declaration <https://www.environdec.com/library/epd24843>`_.
+
 Twenty-four mineral supply inventories buy generic lubricating oil by
 kilogram. The existing European UVEK plant uses its own feedstock,
 utilities, additive modelling and process emissions. It omits delivery
@@ -8333,6 +9575,19 @@ on-site treatment, recycling and evaporation. The worksheet gives no stream
 description or route that supports the Swiss municipal treatment candidate.
 `Lai et al., original mineral supply workbooks <https://zenodo.org/records/15075067>`_,
 `Mountain Pass mine and mill waste discharge requirements <https://www.waterboards.ca.gov/lahontan/board_decisions/adopted_orders/2026/docs/r6v-2010-0047-a1-mp-mine-amended.pdf>`_.
+
+The pre-reduced magnetite inventory, three Canadian BAT4EVER nickel
+operations, and the SHIFT6m cardboard-packaging inventory also buy
+generic lubricating oil. Reuse the same UVEK plant for these five
+purchases. Each keeps the source mass and its separate waste treatment.
+For the magnetite inventory, Weber et al. give the oil input per
+1.46 kg of product, and CLIC has already normalized it per kilogram.
+The separate vanadium-bearing pellet inventory bases its oil quantity
+on a study of waste oil used as fuel. That use remains open pending
+confirmation of the intended oil and its role.
+`Weber et al., article and supporting information <https://doi.org/10.1021/acs.est.8b02073>`_,
+`BAT4EVER nickel workbook, rows 235, 302 and 350 <https://zenodo.org/records/12724733>`_,
+`SHIFT6m original cardboard packaging process <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
 Thirty-two other CLIC records use the European lubricating oil market for
 positive purchases by kilogram. They include power plants, industrial
@@ -8394,6 +9649,14 @@ are required to include monthly flow by stream and treatment operating
 problems. Those records would help establish the routing and utilisation
 for a helper. Technical reports from 2023–2025 confirm continued reuse
 of pit water for road dust control.
+The 2025 report records exclusive reuse for dust control during the first
+six months, covering about 18 million US gallons. Its mining plan gives
+the water truck's capacity and a range of hours for the combined support
+fleet. The diesel use attributable to water application is unspecified.
+Marx et al. transfer their wastewater estimate from Mount Weld and already
+account for dust suppression in the mine's dust emissions. A replacement
+needs a consistent basis for the volume, the water-application service and
+the residual emissions.
 UVEK 2025 offers municipal treatment, and the published NETL evaporation
 inventory handles downstream solvent-extraction brine. The documented
 mine-water route still needs a suitable treatment inventory. This is the
@@ -8407,6 +9670,99 @@ only observed blocker for inventory 4801.
 `SRK Consulting, 2024 technical report, table 13-4 <https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mpmcexhibit961123124.htm>`_,
 `SRK Consulting, 2023 technical report, table 13-4 <https://www.sec.gov/Archives/edgar/data/1801368/000180136824000014/d781499dex961.htm>`_,
 `NETL, brine evaporation pond, goal and scope <https://www.netl.doe.gov/projects/files/DF_Stage1_O_brine_evaporation_2014-01.pdf>`_.
+
+The 2026 Mountain Pass permit amendment covers a new pond for tailings
+seepage returned to the mill. It places extraction-system and open-pit
+water treatment under a separate permit. The new pond's design flows
+therefore apply to tailings, and the mine-pit stream still needs measured
+routing through treatment, disposal or reuse.
+`Lahontan amended order R6V-2010-0047-A1, findings 2, 4 and 6 <https://www.waterboards.ca.gov/lahontan/board_decisions/adopted_orders/2026/docs/r6v-2010-0047-a1-mp-mine-amended.pdf>`_.
+
+For the Mountain Pass separation stage (4804), Marx et al. model the
+two phosphorus-based extractants with equal masses of hexane and
+phosphoric acid. They use a generic organic chemical for the other
+extraction reagents. The conversion keeps all three purchases and uses
+the existing UVEK European hexane and phosphoric acid plants and the
+generic organic chemical basket. UVEK has its own composition and
+production mix and ends at the factory gate. The European algae-biodiesel
+inventory (1605) uses the same hexane supply for its positive purchase.
+`Marx et al., supporting information, p. S7 <https://doi.org/10.1021/acssuschemeng.7b04165.s001>`_,
+`RAWCLIC rare earth workbook, Mountain Pass rows 76 and 80–81 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_,
+`Published CLIC algae-biodiesel inventory <https://clic.psi.ch/datasets/biodiesel-production-via-transesterification-from-algae-energy-allocation/versions/1.0.0/>`_.
+
+The Mountain Pass separation inventory also uses the existing UVEK
+gaseous chlorine from membrane-cell production. This follows the
+technology identified in the engineering study underlying the chlorine
+mass calculation. The 3.10 cut-off market splits into two regional
+suppliers in 3.12. Both links keep the same gas mass and use the native
+European plant, which has its own energy, brine and coproduct accounting.
+The separation wastewater remains open. Marx et al. send its brine to
+salt recovery and reagent recycling. A model for that separate service
+needs its own treatment inputs and residues and must account for the
+chlorine and caustic supply already listed in the foreground.
+`Marx et al., Tables S12 and S20 <https://acs.figshare.com/articles/6127844>`_,
+`SRK engineering study, Table 8.2 and section 9.4 <https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm>`_,
+`RAWCLIC rare earth workbook, Mountain Pass rows 78 and 85 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
+
+The archived chlorine and caustic purchases are close to the mass ratio
+of their paired chlor-alkali outputs. The current Mountain Pass operation
+purifies the brine, concentrates it in a four-effect evaporator, and
+crystallizes the salt using steam from the site's combined heat and power
+plant. It reuses the condensate. The pilot calcium concentrations before
+and after purification imply about 63 g of soda ash per litre if the
+volume is constant and all removed calcium precipitates as carbonate.
+On the same assumptions that would add 27 g of sodium per litre, while
+the reported sodium concentration fell. The assays need the associated
+flow volumes and sodium-bearing streams before they can quantify a
+treatment dose. The air district's crystallizer permit lists an equipment
+rating of 697 brake horsepower and requires the operator to log annual
+salt solids throughput. Those records identify where to verify actual
+production. The rating and the permitted throughput bound equipment size
+and leave operating electricity and steam per cubic metre unknown. A
+model still needs those measurements and the mass and fate of the treatment
+residues. The historical inventory also needs consistent accounting for
+its existing reagent purchases if the treatment route changes.
+`Mountain Pass 2025 technical report, Table 10-17 and section 14.5 <https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm>`_,
+`Mojave Desert Air Quality Management District, crystallizer permit B014219, conditions 3 and 5 <https://records.mdaqmd.ca.gov/permit/download/B014219>`_,
+`RAWCLIC rare earth workbook, Mountain Pass rows 78–85 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
+
+The Oxkem-based vanadium electrolyte (1384) keeps its active phosphoric
+acid dose, derived from the chosen molarity and solution density, and its
+separate conditioning water. The NMVP precursor (1325) also uses the
+verified active-acid references for phosphoric and acetic acid. The
+phosphoric acid amount supplies enough phosphorus for the recorded NMVP
+product when counted as active acid. The UVEK plants use European sourcing
+and omit finished-product delivery.
+`Oxkem VOS16 technical data sheet <https://www.oxkem.com/wp-content/uploads/2025/04/Vanadium-Electrolyte-TDS-1.6mol.L.pdf>`_,
+`Published CLIC archive, records 1325 and 1384 <https://zenodo.org/records/24278693>`_.
+
+The average wastewater links for the NMVP and Prussian-blue-analogue
+precursors (1325 and 1328) need separate checks. The NMVP foreground lists
+several solvents and acids. Zhang et al.'s supporting workbook gives a
+different phosphate cathode formulation. The archived wastewater volume
+needs a documented treatment stage and solvent separation. The
+Prussian-blue-analogue recipe sends the sodium chloride by-product to
+municipal waste and also records wastewater. Confirm how the salt is
+separated and whether remaining salts or cyanide-bearing materials need
+dedicated treatment.
+`Zhang et al., supporting inventory workbook, inventory_chemical sheet <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
+`Published CLIC archive, records 1325 and 1328 <https://zenodo.org/records/24278693>`_.
+
+The trimethylchlorosilane and TEMPO-4-sulfate foregrounds (1159 and
+1346) reuse the native Swiss class 3 wastewater service for their
+declared average treatment volumes. The silane model keeps its three
+regional volumes and accounts for cooling water and direct releases
+separately. The TEMPO-4-sulfate process neutralises the reaction mix and
+routes spent solvent and other hazardous residues separately. The native
+treatment uses Swiss influent, collection and sludge assumptions. It
+supplies conventional treatment for the recorded volume. Residual
+contaminants and site-specific pretreatment remain unspecified.
+The TEMPO-4-sulfate and 4-HO-TEMPO foregrounds also reuse the existing
+Swiss deionised process water supply by kilogram and keep their other
+water purchases separate.
+`Published CLIC archive, records 1159, 1340 and 1346 <https://zenodo.org/records/24278693>`_,
+`Wickerts et al., section S3.1.3 <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
+`Zhang et al., TEMPO syntheses <https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=8>`_.
 
 Five battery inventories send a nominal volume of assembly or anode-paste
 water to treatment. The archived lithium-sulfur assembly and the graphite
@@ -8654,7 +10010,7 @@ itself for separator manufacture. All five links retain the recorded
 resin mass and any separate freight. The native plant uses its own
 polymerisation utilities and ends before finished resin distribution.
 `Published CLIC archive, records 1268, 1269, 3736, 3737 and 4276 <https://zenodo.org/records/24278693>`_,
-`Zhang et al., Table 1 <https://doi.org/10.1016/j.jclepro.2025.146607>`_,
+`Zhang et al., Table 1 <https://doi.org/10.1016/j.jclepro.2025.146607>`__,
 `GENESIS 2040 PEMFC battery workbook <https://zenodo.org/records/8250228>`_.
 
 These lithium–sulfur and lithium-ion separator models also use liquid
@@ -8919,6 +10275,24 @@ helper still needs fuel and electricity use and a defensible allocation
 of shared emissions and residue per kilogram of finished powder.
 `Hongtai assessment, Attachment 8, Table 2-9 and Attachment 9, sections I and IV <https://sthj.qdn.gov.cn/xxgk_0/fdzdgknr/xzsp_5819700/spqgs_5819703/202204/P020220414593805428114.pdf#page=125>`_.
 
+The capacitor-powder recipe uses a mass of carbonate that agrees with
+the dry carbonate needed to make a kilogram of barium titanate. An
+intermediate slurry would need a solids correction and an equivalent
+processing boundary. Hongtai's chairman gives actual 2024 carbonate
+output of 220,000 tonnes. The earlier phase-one assessment lists
+180,000 tonnes per year of capacity and a separate sulfate line that
+uses carbonate. At design output, that sulfate line would need about
+25,400 tonnes per year of pure carbonate equivalent. Check whether the
+carbonate capacity is gross or saleable before using it as a denominator.
+The assessment also reports 82.5 m³ per hour entering the shared
+wastewater plant and about 8.3 m³ per hour discharged after treatment,
+with the rest returned to the site. These flows include several processes.
+The 2024 output cannot establish per-kilogram releases from the 2020
+stack measurements.
+`CLIC titanate recipe <https://clic.psi.ch/datasets/barium-titanate-production-for-capacitors/versions/1.0.0/>`_,
+`Hongtai assessment, Table 14, Figure 7 and p. 48 <https://sthj.qdn.gov.cn/xxgk_0/fdzdgknr/xzsp_5819700/spqgs_5819703/202204/P020220414593805428114.pdf>`_,
+`Hongtai chairman, 2024 output reported by Guizhou Daily <https://szb.eyesnews.cn/pc/cont/202510/05/content_162941.html>`_.
+
 The Tianzhu residue assessment estimates 170,000 tonnes of wet residue
 per year from Hongtai's operating first phase, which includes several
 barium products. It reports 33.2% moisture in the incoming waste.
@@ -8955,6 +10329,22 @@ Tianzhu ratio to check a model of that route's coproduct. Net operating
 inputs and the split of shared burdens still need plant-level evidence.
 `Redstar 2025 annual report, production table and Tianzhu investment <https://static.cninfo.com.cn/finalpage/2026-04-25/1225185982.PDF>`_,
 `Redstar 2026 interim report, Tianzhu line design <https://static.cninfo.com.cn/finalpage/2026-08-22/1225488504.PDF>`_.
+
+The separate Huaihua filing gives 0.15 kg of sulfur per kilogram of
+electronic-grade carbonate at design output. At Tianzhu's ratio of
+0.16 kg, allocating the shared process by
+product mass would assign 86% of its burdens to barium carbonate.
+Using Redstar's quarterly average selling prices from late 2025 through
+September 2026 gives 69–85% by economic allocation. The comparison
+combines a plant design ratio with group prices for ordinary carbonate
+and sulfur. A ceramic-grade model needs a compatible allocation basis
+and a process split that assigns separate finishing and sulfur-recovery
+burdens to their respective products.
+`Huaihua project filing, output capacities in item 4 <https://www.huaihua.gov.cn/fgw/c100594/202504/c3c9da69fe394c659369fbe5c1bbe3f3.shtml>`_,
+`Redstar quarterly sales prices, Q4 2025 <https://static.cninfo.com.cn/finalpage/2026-04-25/1225186025.PDF>`_,
+`Q1 2026 sales prices <https://static.cninfo.com.cn/finalpage/2026-04-25/1225185981.PDF>`_,
+`Q2 2026 sales prices <https://static.cninfo.com.cn/finalpage/2026-08-22/1225488592.PDF>`_,
+`Q3 2026 sales prices <https://static.cninfo.com.cn/finalpage/2026-10-24/1225621436.PDF>`_.
 
 The Yichang environmental inspection identifies the electronic-grade
 carbonate line as unbuilt when the facility was inspected. Its measured
@@ -8997,6 +10387,22 @@ output balances still need verification before a helper can be approved.
 `Redstar operating update <https://www.redstarchem.com.cn/news/247.html>`_,
 `Redstar exchange filing, product markets <https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-04-18/600367_20230418_T237.pdf>`_,
 `Redstar patent CN117088394A <https://patents.google.com/patent/CN117088394A/en>`_.
+
+Redstar's 2022 filing for the 6,000-tonne line identifies filter presses,
+rotary drying and milling, and mechanical vapour recompression. Its 2023
+filing records a larger production building, changes to tank storage and
+additional automation. Use the press, dryer, mill and evaporator as
+checks on the finishing boundary. Verify final equipment duties against
+the revised design or acceptance report before assigning electricity and
+heat. The park's wastewater assessment reports 410.98 cubic metres per
+day for the whole Redstar site, including production and domestic flows.
+It identifies barium in the wastewater but gives no load or volume for
+the carbonate line. The remaining requirements are fresh feed and liquid
+make-up, finishing utilities, and the split of recycled and discharged
+liquids for this line.
+`Redstar original investment filing, section II <https://static.cninfo.com.cn/finalpage/2022-04-22/1213021918.PDF>`_,
+`Redstar revised investment filing, sections I–II <https://static.cninfo.com.cn/finalpage/2023-08-12/1217520265.PDF>`_,
+`Zhenning industrial park wastewater assessment, chapter 5 <https://sthjj.anshun.gov.cn/zwgk/gggs/xzgs/slgs/202406/P020240605615443765591.pdf>`_.
 
 The Redstar patent describes finishing ordinary carbonate with circulating
 mother liquor. The liquor ratios measure recirculation. A production
@@ -9071,6 +10477,30 @@ still needs a documented material and utility balance from one route.
 `Qiannan plant assessment, Tables 3.2-5, 3.4-11 and 3.4-13 <https://www.qiannan.gov.cn/zwgk/zdlygk/sthj/sthjaqjg/202107/P020220529233475627261.pdf>`_,
 `US EPA barium carbonate plant survey, Table 1.2 and sections 2 and 3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101DXFA.txt>`_.
 
+Kandelium identifies barium titanate for ceramic capacitors among the
+uses of its carbonate range. Its Bad Hönningen plant produces barium
+carbonate, strontium carbonate and recovered sulfur. It uses lignite for
+kiln energy and separates carbonation CO₂ from water at its own sources.
+The European Commission reports 16,000–20,000 tonnes of barium carbonate
+production in 2023 for this producer, across the grades it investigated.
+The German pollutant register reports 1,386 tonnes of carbon monoxide
+released to air and 63,250 tonnes of non-hazardous waste sent for disposal
+for the same year. Both are site totals for the multiproduct operation.
+The residue treatment application describes a common facility that would
+stabilize mixed carbonate residues with gypsum from the site's flue-gas
+scrubber. At design throughput, the mix uses about 0.125 kg of as-received
+gypsum per kilogram of incoming wet residue. Recycled aggregate is added
+as needed, especially for the strontium residue. The application also
+allows previously landfilled material to enter the mixer. Keep the
+treatment facility's throughput on that service basis. A carbonate model
+still needs fuel and electricity use, the share of releases and fresh
+residue attributable to carbonate, and the separate ceramic finishing inputs.
+`Kandelium, ceramic capacitor applications <https://www.kandelium.com/barium-strontium/barium-and-strontium-solutions>`_,
+`Kandelium, Bad Hönningen operations and coproducts, pp. 4 and 9 <https://www.kandelium.com/fileadmin/Sustainability_Safety/29477_LY_Stoerfallbroschuere_Werk_Hoenningen_2022_2024_01.pdf#page=4>`_,
+`European Commission, production range, Table 5 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32025R1724#page=30>`_,
+`German Environment Agency, pollutant register, site 1000729, 2023 air and waste rows <https://thru.de/downloads/>`_,
+`Kandelium residue treatment application, explanatory report, sections 5.5–5.7 <https://www.uvp-verbund.de/documents-ige-ng/igc_rp/beadc543-ab31-4c82-969d-10be7e7772ff/2025.03.28%20%C3%BCberarbeitete%20Antragsunterlagen%20komplett_digital_geschw%C3%A4rzt_norm.pdf>`_.
+
 India's Central Pollution Control Board inspected an operating plant in
 Puducherry that made finished barium carbonate powder and sodium sulfide
 solution. Its report identifies where milling, drying and wastewater
@@ -9135,6 +10565,92 @@ for modelling a qualified carbonate powder for capacitors.
 `Chengkou County witherite project review <https://www.cqck.gov.cn/bm/sthjj/gggs/202210/t20221024_11216261.html>`_,
 `Chengkou County approval decision <https://www.cqck.gov.cn/bm/sthjj/gggs/202211/t20221107_11269626.html>`_,
 `Chengkou County industrial park plan <https://www.cqck.gov.cn/zwgk_270/zcwj/qtwjzcwj/202210/t20221008_11167653.html>`_.
+
+The Yufu Qingtian consultation describes a separate fine barium carbonate
+line with a design capacity of 89,600 tonnes per year. The project also
+includes other barium salts and sulfur coproducts. The public
+consultation points to a separate environmental assessment.
+That assessment's carbonate material, fuel and waste balances still need
+to be verified before they can support a helper.
+`Tianzhu County, Yufu Qingtian environmental consultation, first and third notices <https://www.tianzhu.gov.cn/xwzx/tzgg/202403/P020240308636462001340.pdf>`_.
+
+A 2026 Indonesian process design considers producing dry barium
+carbonate directly from barium sulfate and soda ash. Its stated sulfate
+feed and carbonate output imply virtually complete conversion of pure
+barium sulfate. The same abstract gives an 85% reaction yield. A pilot
+patent for the direct route reports that yield range based on the
+sulfate entering the process. Before using the proposed plant figures,
+verify whether the design recycles unreacted sulfate and whether both
+streams use a pure-substance basis. The proposed sodium sulfate and
+wash-water balances, a clear electricity basis and a finished carbonate
+assay are also needed. The design remains a candidate for investigation
+and has no approval for the capacitor inventories.
+`Ambarwati, barium carbonate process design, abstract <https://repository.upnjatim.ac.id/59487/>`_,
+`Bayer direct carbonate process, experimental example <https://patents.google.com/patent/US3304155A/en>`_.
+
+An Ontario engineering study gives a second soda-ash route with
+matched design data for both barite reduction and finished carbonate.
+The carbonate and sodium sulfide outputs agree with the reaction
+balance within rounding. Normalizing the upstream inputs by their
+barium sulfide output and adding the carbonate stage gives 1.29 kg
+of 94% barite, 0.323 kg of coal, 0.538 kg of soda ash, 0.336 m³ of
+natural gas and 0.154 kWh of electricity per kilogram of carbonate
+before allocation between carbonate and the sodium sulfide coproduct.
+The annual operating costs reproduce the stated gas and electricity
+loads. The study gives preliminary engineering estimates and a
+typical carbonate specification of at least 98.5% purity. It leaves
+the designed product's capacitor-grade assay, kiln exhaust and
+water and residue treatment unquantified. The exact UVEK barite
+inventory is a mining estimate and gives no ore assay. Its soda
+ash has a separate native coproduct allocation.
+
+The archived titanate recipe's carbonate and titanium dioxide purchases
+and its carbon dioxide release all match the pure-compound reaction
+balance. Use the dry active-carbonate basis when screening a supplier.
+A correction for a commercial powder needs that powder's actual assay.
+The carbonate-stage model also needs the split between shared utilities
+and separate sodium sulfide finishing before it can support the CLIC
+capacitor chain.
+`Ontario Ministry of Northern Development and Mines, IMBP016, Tables 21–23, 30–31 and 33 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf#page=45>`_,
+`CLIC titanate recipe, record 3660 in the published archive <https://zenodo.org/records/24278693>`_.
+
+Nippon Chemical lists a 98.5% powder in its electronic ceramics
+range, with published limits for strontium and calcium carbonate and a
+specified surface area. This is the same bulk assay as the Ontario
+design's typical minimum. One kilogram of active carbonate would use
+about 1.015 kg of powder at that assay. This supports screening the
+Ontario process for the dry active basis. The equipment list specifies
+a grinder rated to take the carbonate down to 10 µm. A published
+titanate comparison example starts with carbonate with a median particle
+size of 10 µm and mills it further. The CLIC recipe also includes its
+own milling. The grinder rating leaves the finished powder's particle
+size distribution and strontium and calcium content unverified.
+`Ontario Ministry of Northern Development and Mines, IMBP016, Appendix B <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf#page=80>`_,
+`Titanate production patent CN120289176A, comparison example 1 <https://patents.google.com/patent/CN120289176A/zh>`_.
+
+The Ontario design credits the sodium sulfide at $250 per tonne of dry
+equivalent and reports $550–800 per tonne for high-grade carbonate.
+On that basis, economic allocation would assign 85–89% of shared
+burdens to carbonate. Allocation by dry product mass assigns 72%.
+Using the roughly 60%-active sodium sulfide as sold assigns 60% because
+its water of crystallization enters the denominator. These choices
+change the shared barite, coal and soda ash quantities. The equipment
+list identifies a separate carbonate dryer and a separate sodium
+sulfide evaporator. The published concentration of the barium sulfide
+solution gives 2.01–2.58 kg of water entering in that stream per kilogram
+of carbonate. With the 60%-solids filter cake observed in a different
+carbonate process, 1.08–1.65 kg of that water remains to be accounted
+for after subtracting the water in the cake and sold sodium sulfide.
+The design leaves fresh water, evaporation, discharge and condensate
+recovery unquantified. A historical U.S. EPA survey gives ore residue of 0.10–0.20 kg
+and kiln CO₂ of about 0.45 kg per kilogram of carbonate. These are
+separate checks for industrial production. The candidate model still
+needs a documented water and residue balance and controlled kiln
+releases for the selected route.
+`Nippon Chemical Industrial, electronic ceramic carbonate grades <https://www.nippon-chem.co.jp/en/products/ceramic/barium_carbonate/>`_,
+`Ontario Ministry of Northern Development and Mines, IMBP016, Tables 22 and 29A–33 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf#page=54>`_,
+`Barium carbonate production patent US4383936A, example 1 <https://patentimages.storage.googleapis.com/39/a0/c5/feec5b2c32e245/US4383936.pdf#page=5>`_,
+`U.S. EPA inorganic chemicals waste assessment, printed p. 102 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`_.
 
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
@@ -9278,8 +10794,55 @@ by mass. The aircraft records use it for terminal frames and lids. They
 record the glass reinforcement separately, as does the lorry inverter.
 The conversion uses the existing UVEK solid resin and preserves both
 material quantities. The native resin model has limited data on process
-emissions and ends at the plant gate. Four battery-pack inventories that
-specify polyphenylene oxide in their material lists need a separate review.
+emissions and ends at the plant gate.
+
+Four Glans battery-pack inventories explicitly use solid polyphenylene
+sulfide as the modelling proxy for their polyphenylene oxide parts. They
+reuse the native resin on the same kilogram basis. Six packs explicitly
+use rigid polyurethane foam for their polyurethane parts. The European
+and rest-of-world background models use the same main foam formulation.
+The native European plant also uses isocyanate, polyols and pentane. Both
+links preserve the recorded material masses and separate injection
+moulding. Native production and the absence of finished-product delivery
+can affect impacts. The sensitivity check found larger differences in
+ozone depletion for both materials, and in freshwater ecotoxicity or
+ionising radiation for some resin purchases. The foam with the largest
+recorded doses also shifts land and water use in the check. These are
+changes relative to the recorded metal inputs in the pack inventories.
+The approvals cover the material proxies chosen in the workbook.
+`Glans et al., LCI per kWh rows 41 and 44 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`ISOPA polyol eco-profile, section 2.2 <https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_.
+
+The BYD Tang pack reuses the Mercedes EQS helper for the same published
+injection-moulded carbon-fibre composite proxy. The conversion keeps the
+finished composite mass and models moulding once. The source does not
+identify the actual fibre or resin in these pack parts. The Tesla Model Y
+AWD workbook uses tetrafluoroethylene for its fluorine-rubber material
+proxy and records a separate processing exchange. The native European
+fluorochemical plant supplies that proxy by kilogram. It uses historical
+production assumptions and ends at the plant gate. The recorded processing
+exchange keeps its separate role. In the sensitivity check, the change in
+the fluorochemical proxy exceeded 10% of the recorded metal inputs' scores
+for ozone depletion and ionising radiation.
+`Glans et al., LCI per kWh rows 14 and 24 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_.
+
+The BYD Dolphin and Toyota bZ4X pack inventories also reuse the
+injection-moulded carbon-fibre composite helper for the same workbook row.
+The BYD Dolphin keeps finished glass-filled polyamide as the workbook's
+synthetic-fibre proxy. Both moulded composites retain their published
+positive mass and include moulding once. The Toyota bZ4X workbook uses
+adipic acid as a precursor proxy for adipic acid dihydrazide. The native
+European adipic acid plant preserves the proxy mass. The proxy omits the
+downstream production of the crosslinker. The two pack-component
+inventories and their corresponding complete pack inventories pass
+UVEK 2025 validation with their dependencies.
+`Glans et al., LCI per kWh rows 4, 14 and 51 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`Yang et al., adipic acid dihydrazide synthesis <https://doi.org/10.13353/j.issn.1004.9533.2014.02.004>`_.
+
+The Porsche Taycan uses the same finished composite proxy from row 14.
+The existing helper preserves the positive composite mass and includes
+moulding once. The pack still needs a match for its thermal paste.
+`Glans et al., LCI per kWh rows 14 and 52 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_.
 
 Nine additional CLIC inventories use that solid resin supplier for
 battery high-voltage components, a rail-converter power module, historical
@@ -9299,11 +10862,59 @@ mass where specified. The UVEK model ends at the plant gate and uses
 European production. The two SHIFT6m mainboard scenarios use a separate
 Asian resin proxy for their rest-of-world purchases. The Porsche Taycan
 inventory uses liquid epoxy as a proxy for thermal paste. That link
-needs evidence for the thermal interface material.
+is still open in the Taycan component inventory and its dependent pack
+inventory, records 3978 and 3979. Porsche identifies the cooling-unit paste
+as part 9J1915471, also sold as V04015009C. The safety data sheet lists
+at least 75% aluminium hydroxide by mass and a paste density of 2.06
+g/cm³ at 20 °C. CAS 21645-51-2, EC 244-492-7 and the local name in
+section 8 identify aluminium hydroxide despite the translated name in
+section 3. UVEK 2025 has a European aluminium hydroxide supply per
+kilogram. The Porsche service part's sheet describes a blue paste.
 The aircraft motor and drive inventories still have waste-oil and
 electronics-scrap links to review.
 `Original SHIFT6m process files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
-`Published CLIC archive, records 3978, 4107 and 4109 <https://zenodo.org/records/24278693>`_.
+`Published CLIC archive, records 3978, 3979, 4107 and 4109 <https://zenodo.org/records/24278693>`_,
+`Porsche service bulletin APB5, page 6 <https://static.nhtsa.gov/odi/rcl/2023/RCRIT-23V840-3854.pdf>`_,
+`Porsche Taycan parts catalogue, part 9J1915471 <https://www.boutiqueporschepoitiers.fr/produit/9J1915471/>`_,
+`Porsche safety data sheet 0532-0429, sections 1, 3, 8 and 9 <https://www.vw-group.pl/data/MSDS/0532-0429.pdf>`_.
+
+Polytec VP 2106-408 is a close commercial match by application, colour
+and density. The manufacturer's datasheet describes the blue paste as a
+single-component, non-curing silicone-free fluid filled with non-abrasive
+ceramics. Its reported density is 2.1 g/cm³, consistent with the Porsche
+sheet's 2.06 g/cm³ at the reported precision. The sheets give no supplier
+cross-reference, exact carrier identity or filler proportions. Even a
+two-ingredient estimate assuming additive volumes gives about 91% aluminium
+hydroxide with a polyalphaolefin and 89% with a polyol ester. A blend with
+other mineral fillers can also match the density. The grade and production
+review can now focus on a silicone-free fluid and the associated ceramic
+fillers and blending inputs.
+`Polytec VP 2106-408 datasheet, pp. 2–4 <https://www.polytec-pt.com/fileadmin/polytec-pt/PDF/Englisch/Polytec_Klebstoffe/Polytec_VP2106-408_E_V6-2024_Bostik.pdf>`_,
+`Nabaltec aluminium hydroxide datasheet <https://nabaltec.de/fileadmin/user_upload/03_produkte/03-1_aluminiumhydroxid/TDS_APYRAL_440_EN_Rev4.pdf>`_,
+`ExxonMobil SpectraSyn 6 datasheet <https://www.exxonmobilchemical.com/en/chemicals/webapi/dps/v1/datasheets/150000000352/0/en>`_,
+`Cargill Priolube 1435 datasheet <https://www.cargill.com/bioindustrial/lubricants/priolube-1435>`_.
+
+The archived demand is a positive purchase of 0.1408 kg of paste per
+kWh of specified pack capacity. At that mass, neat UVEK liquid epoxy
+adds 9.5% to the climate change score of the mapped wrought aluminium,
+copper and low-alloy steel inputs. Trial blends of UVEK aluminium
+hydroxide with generic oil or silicone add 1.0–1.6% on the same basis.
+The two trial carriers also give substantially different ozone depletion
+scores. These material comparisons exclude paste manufacture and
+application.
+`Glans et al., LCI per kWh row 52 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_.
+
+LG's published battery-pack gap-filler tests provide two formulations
+for the same cooling function. The mineral-oil and polyalphaolefin
+examples contain 92.7% and 91.6% aluminium hydroxide by mass and give
+thermal conductivities of 3.06 and 3.17 W/(m·K), respectively. Both
+use a blend of oleic acid and oleylamine to disperse the filler. The
+mineral-oil comparison with oleic acid alone shows filler separation
+during mixing. This supports a filled-oil alternative for screening.
+Approval still requires evidence that the carrier represents the
+Taycan part, UVEK supplies or justified proxies for both dispersants,
+and a blending energy estimate on the finished-paste mass basis.
+`LG patent KR102253511B1, examples 1 and 2 and Table 1 <https://patents.google.com/patent/KR102253511B1/en>`_.
 
 The Hunan Petrochemical assessment identifies a Chinese production route
 for liquid bisphenol A epoxy. Its existing and proposed lines report
@@ -9459,6 +11070,21 @@ the plant reference.
 `Gerloff, electrolyzer inventories <https://doi.org/10.1016/j.est.2021.102759>`_,
 `CLIC, EPR cast-iron exchange metadata <https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/>`_.
 
+The vanadium slag, hydrogen refuelling station and NVIDIA A100
+inventories (1417, 2031 and 4242) also reuse the native European cast-iron
+foundry. The vanadium slag purchase is separate from the vanadium-bearing
+iron feed and the scrap output. Its mass agrees with Weber et al. after
+the published slag allocation is applied. The station study lists cast
+iron separately from both steels. The A100 workbook specifies a European
+primary cast-iron module and converts the component grams to kilograms
+with an allowance for manufacturing losses. The conversion keeps all
+three amounts. The native foundry uses 65% pig iron and 35% scrap in its
+iron charge, its own production data and a factory-gate boundary. This
+approximates the A100 primary module and the two generic purchases.
+`Weber et al., supporting Tables S12–S13 <https://doi.org/10.1021/acs.est.8b02073.s001>`_,
+`Wulf et al., refuelling station, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`_,
+`Falk et al., A100 unit-process workbook, row 685 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_.
+
 The French and European EPR inventories also retain six original
 supplier names in their exchange metadata. They reuse acetylene at
 regional storage, liquid carbon dioxide, generic cement, coated flat
@@ -9589,22 +11215,38 @@ interliner. It supports a representative filler fraction for seating.
 The test result applies to the assembly. The archived charging cable
 and biofibre composite uses need different evidence.
 
-The Jixi expandable graphite assessment reports annual flake, acid and
-oxidant inputs, electricity, drying fuel, and releases for a 3,000-tonne
-line. Its material table balances within rounding. It sends 4,590 tonnes
-of recovered acid to a different production line, and the table gives no
-concentration for that stream. The assessment describes lime
-neutralisation and recirculation of industrial wash water, and does not
-quantify the shared treatment inputs per tonne of graphite. The
-alternative Zhanjiang process recirculates acid and water within its
-line, recovers manganese sulfate and sends its wash water through
-chemical and biological treatment. UVEK has milled natural graphite and
-several of the chemicals. The expandable grade needs the intercalation
-stage. Before approving a seating-foam helper, establish the acid and
-wastewater treatment balance for one production route.
+The Jixi expandable graphite assessment reports a design for a
+3,000-tonne line. It sends 4,590 tonnes of acid at 90–92% concentration
+to an older line. The new line uses the gas-fired hot-air furnace. The
+biomass furnace in the combined utility table serves the older line.
+The overall material table balances by mass. The fluoride table uses
+the total mass of the 40% hydrofluoric acid solution and does not close
+the active fluorine balance. The reported graphite feed is also below
+the product's implied carbon mass if the process description's 99.5%
+specification is applied to the reported finished output. The site sends
+acidic wash water to lime neutralisation and then to the industrial park
+for treatment and reuse. A model still needs a reconciled feed and
+product balance, a basis for allocating the recovered acid, and quantified
+treatment inputs. The alternative Zhanjiang process recirculates acid and
+water within its line, recovers manganese sulfate and sends its wash
+water through chemical and biological treatment.
 `Aircraft seat foam patent, Example 11 <https://patents.google.com/patent/US4698369A/en>`_,
-`Jixi high-purity expandable graphite pilot line, Tables 2-4, 2-5, 2-7 and 4-12 to 4-14 <https://www.jixi.gov.cn/jixi/c100078/202504/330214/files/%E5%B9%B4%E4%BA%A73000%E5%90%A8%E9%AB%98%E7%BA%AF%E5%8F%AF%E8%86%A8%E8%83%80%E7%9F%B3%E5%A2%A8%E4%B8%AD%E8%AF%95%E7%94%9F%E4%BA%A7%E7%BA%BF%E9%A1%B9%E7%9B%AE.pdf>`_,
+`Jixi high-purity expandable graphite pilot line, Tables 2-1, 2-4 to 2-7 and 4-14, and process description <https://www.jixi.gov.cn/jixi/c100078/202504/330214/files/%E5%B9%B4%E4%BA%A73000%E5%90%A8%E9%AB%98%E7%BA%AF%E5%8F%AF%E8%86%A8%E8%83%80%E7%9F%B3%E5%A2%A8%E4%B8%AD%E8%AF%95%E7%94%9F%E4%BA%A7%E7%BA%BF%E9%A1%B9%E7%9B%AE.pdf>`_,
 `Zhanjiang Dongdao assessment, sections 3.1.4.1 and 3.2.2.4 <https://www.zhanjiang.gov.cn/attachment/0/178/178421/1713882.pdf>`_.
+
+A second aircraft cushion design uses melamine powder and tris(1,3-
+dichloro-2-propyl) phosphate in each tested polyurethane formulation.
+The five melamine-filled formulations contain 6–10% of the phosphate by
+input mass. UVEK has melamine, epichlorohydrin and phosphoryl chloride.
+It lacks the finished phosphate. The Tai'an assessment gives its
+production capacity and describes washing and distillation. The public
+material balance leaves the quantities blank. A helper using this design
+needs a quantified phosphate production inventory and a check of which
+foam-forming stages fit the archived purchase. The aircraft furnishing
+links remain open.
+`Japanese aircraft cushion patent, Tables 1–3 <https://patentimages.storage.googleapis.com/2d/86/08/1053d601fc5193/JP2009153562A.pdf>`_,
+`Japan National Institute of Health Sciences, CRP trade name and chemical identity <https://www.nihs.go.jp/hse/ehc/sum3/ehc209/ehc209.pdf>`_,
+`Tai'an environmental assessment, section 2.4.11.3 and Table 2.4-19 <https://sthjj.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=1799630bff2a4583b80634372fe4a793.pdf>`_.
 
 Seven GENESIS aircraft-system inventories use the same six scoped UVEK
 suppliers. The assembled worksheets reproduce the positive demands for
@@ -9627,6 +11269,33 @@ The conversion preserves the positive kilograms and the recorded
 manufacturing and recovered-material accounting. The native European
 suppliers use their own production models and end at the plant gate.
 `GENESIS conventional Powerplant and 1. processes worksheets <https://zenodo.org/records/8250228>`_.
+
+Both powerplants also use a generic carbon-fibre composite input for nacelle
+and propeller manufacture. Keep it outside the battery-pack and airframe
+composite approvals: those use different targets, and the powerplant
+workbooks do not establish the fibre architecture, resin system or forming
+route, or whether the separate utilities already cover forming. Verify the
+component material and processing before choosing either existing helper.
+
+Eight GENESIS inventories use bottle-grade PET granulate as a material
+proxy in laminated busbars and fuel-cell subgaskets. The positive
+kilograms reconcile to the charging-station, power-electronics and PEMFC
+worksheets. A direct link keeps the recorded resin grade and each quantity
+with the native European supply. The UVEK model ends at the plant gate.
+Finished-product freight contributed at most 10% in each of the 16 EF 3.1
+indicators screened for the source market.
+`GENESIS original inventories <https://zenodo.org/records/8250228>`_,
+`PlasticsEurope bottle-grade PET eco-profile <https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/>`_.
+
+Six of these GENESIS charging-station and power-electronics inventories
+also use native European glass-filled nylon 6. The archived quantities
+match the original converter and power-module purchases. The UVEK model
+uses the same generic grade and ends at the plant gate. Finished-nylon
+freight exceeded 10% of the source market's own result in three indicators.
+At the recorded nylon dose, it was within 0.1% of the combined wrought
+aluminium, copper anode and electricity inputs in each inventory across
+all 16 EF 3.1 indicators screened.
+`GENESIS charging-station and power-electronics worksheets <https://zenodo.org/records/8250228>`_.
 
 Sixteen more flow-battery, electrolyser, aircraft and road-vehicle
 inventories reuse the native control electronics by kilogram. For the
@@ -9774,6 +11443,96 @@ freight and fabrication.
 `PlasticsEurope suspension PVC profile <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=0a149b76-27a3-4209-9b00-0207ca1a44a2&version=00.00.001>`_,
 `Federal Office for the Environment, municipal waste incineration <https://www.bafu.admin.ch/en/municipal-waste-incineration-plants-mwi>`_.
 
+Three more inventories reuse the emulsion PVC supplier. The GENESIS
+oxygen-mask resin demand follows the study's 70 masks with a 50% PVC
+mass share. The two SHIFT6m ribbon connectors use measured emulsion PVC
+masses and originally selected a global market. The archived Chinese
+supplier is a proxy for that purchase. The same connectors also buy
+suspension PVC separately on a positive kilogram basis. The original
+files use a global supplier with a legacy European location note, and
+the archive chooses a North American market. Both grades use the
+corresponding European plant-gate supplies. The conversion keeps each
+resin mass and uses UVEK's own production geography and delivery
+boundary.
+`GENESIS workbooks, Operative equipment row 81 <https://zenodo.org/records/8250228>`_,
+`Thonemann et al., supplementary section 2.1 <https://doi.org/10.1016/j.jclepro.2023.140314>`_,
+`SHIFT6m original connector inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+Seven SHIFT6m connector, circuit-board and resin inventories assign a
+separate share of their generic hazardous waste to Swiss incineration.
+Both branches of the Swiss market use specialised incineration. The
+native Swiss service keeps that treatment function and uses its own
+nominal moisture, energy accounting and residue treatment at the
+incinerator gate. The mapping keeps each waste mass and expresses the
+Swiss share as a positive treatment demand. Collection to the
+incinerator is outside this link. The other regional waste shares
+remain separate. The connectors' mixed plastic waste also remains a
+separate stream. Several of its source markets include uncontrolled
+disposal, which needs its own treatment review.
+`SHIFT6m source process files, hazardous waste exchanges <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The same two ribbon connectors buy LPG by mass. UVEK's Swiss supply
+includes the propane–butane refinery mix, storage and regional delivery.
+The original global purchase retains a legacy European location note.
+The mapping preserves the recorded kilograms and applies the Swiss
+and European procurement and distribution assumptions.
+`SHIFT6m source process files, connector LPG exchanges <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The GENESIS lithium-sulfur pack (4276) uses liquid white phosphorus
+on the elemental mass basis of its germanium-based electrolyte. It also
+uses generic lithium-ion battery management for the module and pack.
+The native mobility management system supplies circuit assembly,
+interface hardware and high- and low-voltage systems on the same
+kilogram basis. Its manufacture and freight differ. Generic final
+delivery in the source market contributed at most 10% in the screened
+EF 3.1 categories. Both decisions preserve the workbook quantities.
+`GENESIS workbooks, Battery Li-S rows 59, 164 and 190 <https://zenodo.org/records/8250228>`_,
+`Barke et al., solid-electrolyte composition, Table 1 <https://doi.org/10.1111/jiec.13345>`_,
+`Schmidt et al., battery management system inventory <https://doi.org/10.1021/acs.est.8b05317>`_.
+
+The long-term GENESIS lithium-air pack (4300) uses the same generic
+lithium-ion management system for the module and pack. The sum of the
+two workbook purchases matches the archived mass. The native UVEK
+management system supplies the same electronics proxy. Its production
+mix and delivery boundary differ. The conversion retains the recorded
+mass, cell chemistry and separate pack hardware and treatment.
+`GENESIS 2050 PEMFC-bat workbook, lithium-air branch, rows 208–209 and 234–235 <https://zenodo.org/records/8250228>`_.
+
+Four inputs to the graphene-sulfur composite repeat the published
+quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
+and hydrochloric acid in Deng et al. The GENESIS workbooks link those
+quantities to graphite, sodium sulfite, emulsion PVC and liquid chlorine.
+The emulsion PVC approval for the cathode is withdrawn. All four
+exchanges need confirmation of the intended chemicals and whether the
+recorded links are deliberate proxies. The liquid-chlorine row combines
+the composite dose and a separate germanium-refining dose. The refining
+quantity also matches the stoichiometric hydrochloric acid demand per
+kilogram of germanium. The US EPA describes both hydrochloric acid and
+chlorine routes. The intended refining route and both dose bases need
+verification before substituting the combined link.
+`GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
+`Deng et al., graphene-sulfur composite, Table 2 and section 3.1 <https://doi.org/10.1016/j.jpowsour.2017.01.036>`_,
+`U.S. EPA, germanium process flow, Exhibit 3 <https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part5.pdf>`_.
+
+The GENESIS operative equipment inventory also buys finished printed
+paper for manuals and specifies HFC-152a as its modelled fire-extinguisher
+halocarbon. A two-input helper combines one kilogram of native European
+uncoated woodfree paper at regional storage with the native European
+monochrome laser printing service per kilogram of pages. The service
+includes printer operation and toner. The paper stock is a separate input.
+The proxy represents ordinary text manuals and leaves print losses,
+binding and finished-manual delivery outside its boundary.
+
+The native United States HFC-152a plant supplies the same chemical on
+the recorded kilogram basis. Its production geography differs and the
+plant-gate substitution omits generic finished-product delivery. The
+delivery contribution stayed below 10% in each of 16 screened EF 3.1
+categories. The link preserves the workbook's modelling choice for the
+halocarbon. It supplies no evidence about the actual extinguisher charge.
+`GENESIS workbooks, Operative equipment rows 55 and 67 <https://zenodo.org/records/8250228>`_,
+`UPM, uncoated woodfree paper for manuals and laser printing <https://prod-upmpaper.solitaonline.fi/siteassets/images/products--services/paper-catalog/public/upm_office_presentation_en_230906.pdf>`_,
+`Federal Office for the Environment, HFC-152a chemical identity <https://www.bafu.admin.ch/en/aerosol-dispensers>`_.
+
 The same AlMg3 stock supply covers the named alloy purchases in 17 more
 aircraft inventories and the Porsche Taycan and Mercedes EQS battery-pack
 inventories. The archive identifies the alloy grade and its use in each
@@ -9800,8 +11559,11 @@ away from verification. They still require a titanium metal supply.
 The titanium market names sponge in its boundary text. Its actual producer
 link includes vacuum arc remelting and supplies titanium metal. The CLIC
 Chinese Kroll inventory ends at sponge and still has unresolved upstream
-links. UVEK has titanium minerals and titanium dioxide. The native counterpart
-to the PEM electrolyzer stack (2057) links the same quantity to titanium-zinc
+links. The retired titanium reconstruction's coefficient-bearing evidence is
+kept in the local ignored ``dev/logs/uvek-private-review-evidence/`` directory
+for historical generator replay. BrightPath's active migration leaves this
+supplier unresolved. UVEK has titanium minerals and titanium dioxide. The
+native counterpart to the PEM electrolyzer stack (2057) links the same quantity to titanium-zinc
 plate. The archived stack specifies titanium metal. A suitable supply needs
 to cover chlorination, reduction, magnesium and chlorine recovery,
 and remelting. Argonne publishes stage-level material and energy data for
@@ -9894,8 +11656,14 @@ still need to be put on the same product and process basis.
 
 The Henderson plant later added vacuum distillation, and Nevada reports
 that it replaced the evaporation ponds with on-site water treatment in
-2005. Keep the Bureau of Mines leaching inputs with the historical
-process. Its chlorination table gives 91 short ton-miles of residue haul
+2005. The U.S. International Trade Commission identifies the historical
+Henderson leach as a buffered nitric and hydrochloric acid wash. It also
+describes how integrated producers removed residual volatiles during
+vacuum arc melting of acid-leached sponge. A historical ingot model
+therefore needs the net acid purchases, the spent liquor treatment, and
+the melting and vacuum utilities for that sponge grade. Keep the Bureau
+of Mines leaching inputs with the historical process. Its chlorination
+table gives 91 short ton-miles of residue haul
 over 650 miles per short ton of sponge, implying 0.14 kg of chlorination
 residue per kilogram of sponge on the table's reported mass basis.
 
@@ -9924,6 +11692,7 @@ inventory used the plant's earlier chlorinator exhaust configuration.
 `EPA 2017 National Emissions Inventory, facility and process data, EIS facility 8177411 <https://www.epa.gov/air-emissions-inventories/2017-national-emissions-inventory-nei-data>`_,
 `Clark County carbon monoxide inventories, 2017 Table 3-1 <https://www.clarkcountynv.gov/adobe/assets/urn%3Aaaid%3Aaem%3Acc542034-d7d7-4cda-ad07-b9fa38e7ec12/original/as/20190521-co-limited-msip.pdf>`_,
 `Clark County 1990 carbon monoxide inventory, sections 2.3.1–2.3.2 <https://www.clarkcountynv.gov/adobe/assets/urn%3Aaaid%3Aaem%3A7d3b2a54-c494-4767-af6a-4156262fdf90/original/as/app-a-emission-inventory.pdf>`_,
+`U.S. International Trade Commission, sponge purification and melting, pp. A-3 to A-5 <https://www.usitc.gov/publications/701_731/pub1600.pdf#page=43>`_,
 `BIS Section 232, Henderson plant upgrade <https://www.govinfo.gov/content/pkg/FR-2021-10-26/pdf/2021-23301.pdf>`_,
 `Nevada Division of Environmental Protection, Henderson waste treatment history <https://ndep.nv.gov/environmental-cleanup/black-mountain-industrial-bmi-complex/titanium-metals-corporation-timet>`_.
 
@@ -9984,6 +11753,52 @@ purchases that separate internal recovery from external supply.
 `Doka, residual material landfill model, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_,
 `U.S. EPA, nonferrous metals waste survey, sections 7.2–7.3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT>`_.
 
+The Bureau of Mines reports 3.70 kWh of purchased electricity per
+kilogram of ingot for two vacuum arc melts, including preparation,
+conditioning and air controls. The first melt accounts for 1.87 kWh.
+This provides a gate-to-gate check independent of sponge production.
+A newer primary Ti-6Al-4V study gives a climate benchmark for sponge
+and electron-beam melting. Its reported results aggregate supplier
+data and include alloying, so the exchange quantities for pure titanium
+remain open.
+
+Baoji's 2025 Jiacheng assessment describes two vacuum arc melts of
+titanium sponge to make commercially pure TA2 ingot. Its design calls
+for 1.017 kg of sponge per kilogram of ingot and reports 0.217 g of
+bottled argon per kilogram. The cooling calculation and water table
+give about 4.06 litres of fresh municipal water, 0.54 litres of cooling
+tower discharge to sewer and 0.31 litres of separate wash water reused
+on site per kilogram of ingot. The discharge paragraph's higher cooling
+figure exceeds the water balance. The scrap estimate is also 4 tonnes
+per year above the difference between the sponge and ingot masses.
+The design gives a welding particulate estimate and describes the melt
+emissions qualitatively. It gives no line electricity or dose of the
+purchased pure water for coil cooling.
+
+A separate Baoji design makes TA2 from sponge and prepared scrap in
+separate charges. Its reported electricity corresponds to 0.009 kWh
+per kilogram of ingot at design throughput, far below the independent
+3.70 kWh double-melt figure. The report does not establish a correction.
+Its scrap and emissions figures apply to the combined plant and cannot
+fill the same gaps in the sponge-only design. These checks narrow the
+remelting evidence needed to connect a pure-ingot stage to the sponge
+supply.
+`Baoji, Jiacheng pure titanium ingot assessment, Tables 2-2 to 2-10, 4-1, 4-3 and 4-12 <https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf>`_,
+`Baoji, mixed-feed TA2 ingot assessment, Tables 2-3, 2-5, 2-6 and 4-8 <https://bjgx.baoji.gov.cn/zzzb/tzgg/202410/P020241228336872548026.pdf>`_.
+
+The EPA's historical Nevada case estimates 0.33 kg of dry chlorinator
+and condenser sludge per kilogram of sponge, with about 40% of the
+sludge described as water-soluble. The report describes pond settling
+and disposal of dredged solids. UVEK's candidate landfill treats
+neutralised pigment residue. The water content and fate of dissolved
+chlorides and metals during treatment need to be established on the
+same basis before using that candidate. The 0.14 kg estimate from the
+Bureau of Mines freight table covers the hauled chlorination residue
+in its own scenario. Keep the two residue estimates separate.
+`U.S. Bureau of Mines, titanium ingotmaking, Table 57 <https://stacks.cdc.gov/view/cdc/206198/cdc_206198_DS1.pdf#page=155>`_,
+`Lessard et al., supplementary Table S-2 <https://doi.org/10.1007/s40831-025-01258-1>`_,
+`U.S. EPA, chlorination and condenser sludge, sections 7.2.2–7.2.3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT>`_.
+
 Toho's fiscal 2007 material balance separates purchased inputs from the
 recycled loop. It reports 6,958 tonnes of chlorine and 279 tonnes of
 magnesium purchased. The fiscal 2012 report lists 9,181 and 234 tonnes
@@ -9991,6 +11806,34 @@ at group level. Both reports give mixed product output, so the totals
 can check purchases but give no dose per kilogram of sponge.
 `Toho environmental report, fiscal 2007, p. 4 <https://www.toho-titanium.co.jp/pdf/csr/csr_2007.pdf>`_,
 `Toho CSR report, fiscal 2012, p. 23 <https://www.toho-titanium.co.jp/pdf/csr/csr_2013.pdf>`_.
+
+Toho's annual report gives 14,176 tonnes of sponge and 9,264 tonnes
+of ingot for the fiscal year ending March 2008. That is the same period
+as the fiscal 2007 materials report. Assigning all reported purchases
+to sponge gives ceilings of 0.491 kg of chlorine and 0.0197 kg of
+magnesium per kilogram of sponge. The same calculation gives 20.35 kWh
+of electricity per kilogram. These ceilings include operations serving
+other products. The environmental report counts purchased electricity
+in its carbon total. Adding its full total to electricity from UVEK
+would count grid emissions twice.
+`Toho annual report, titanium metal segment and production totals <https://www.toho-titanium.co.jp/pdf/csr/annualreport_2008.pdf>`_,
+`Toho environmental report, fiscal 2007, pp. 3–4 and 7 <https://www.toho-titanium.co.jp/pdf/csr/csr_2007.pdf>`_.
+
+The same-year Toho process paper describes mainly synthetic rutile
+at 94–96% titanium dioxide and two vacuum melts for ordinary ingot.
+The native Australian natural rutile has a comparable titanium dioxide
+grade. Its extraction inventory omits the upstream ilmenite upgrading.
+As a scale check on that stage, Iluka's 2024 operating and emissions
+disclosures imply about 1.13 kg CO₂-equivalent from the coal used per
+kilogram of synthetic rutile. Iluka's reported product is typically
+about 92% titanium dioxide. This estimate indicates the size of the
+missing stage and does not establish an inventory for Toho's ore supplier.
+A Japanese scenario still needs a representative synthetic-rutile
+inventory and a split of shared electricity, treatment and residues.
+`Kosemura et al., Toho process, sections 3.1 and 3.4 <https://doi.org/10.2473/journalofmmij.123.693>`_,
+`Iluka 2024 annual report, production and climate metrics <https://www.iluka.com/media/hlbhtwnj/2024-annual-report-including-appendix-4e.pdf>`_,
+`Iluka 2024 emissions assurance <https://www.iluka.com/media/dojgadg5/kpmg-iluka-2024-final-signed-assurance-opinion.pdf>`_,
+`Iluka Capel process disclosure, investor briefing, p. 12 <https://www.iluka.com/documents/2025/asx-announcements/iluka-investor-briefing/>`_.
 
 Wakamatsu's fiscal 2024 filing reports 8,504.56 tonnes of sludge sent
 for external treatment, including 2,845.75 tonnes sent to recyclers. It
@@ -10011,8 +11854,16 @@ for electrolyser plates, record 3710 uses it as an alloying input and
 seven aircraft records use it in auxiliary power unit manufacturing.
 The finished plates, alloy and aircraft equipment are modelled in the
 foregrounds. One verified bulk metal supply could clear the last
-observed supplier gap for 79 published inventories, including downstream
+observed supplier gap for 81 published inventories, including downstream
 users of these nine records.
+
+The archive audit's ``supplier_grouped_review_batches`` groups by the
+exact supplier identity and rule. It retains every foreground that still
+needs a scope check and counts each inventory chain once. Across all
+uses, titanium and sodium together could clear 88 published inventories.
+Eighty-one depend only on a titanium mapping, six depend only on a
+sodium mapping, and one requires both. Each count assumes that the
+relevant foreground uses pass review.
 
 Pangang's expansion assessment specifies 74% titanium dioxide slag as
 feed for its chlorination process. The grade and feed chemistry differ
@@ -10045,16 +11896,89 @@ tonnes. The national reference reports 17,534 and 17,989 tonnes of sponge
 in 2021 and 2022. Treat the specific electricity figures as stage checks
 pending confirmation of the annual column's scale and reporting period.
 
-The plant has source-specific air monitoring, a separate specification
-for the treated water outfall and a plan for chloride-bearing residues.
-UVEK supplies the Kazakh grid at high voltage. The upstream ilmenite
-grade and slag yield, the share of magnesium recovery serving titanium,
-and the releases and wastes per kilogram of saleable ingot still need
-to be tied to one operating period. The stage figures provide a plant-level
-comparison for sponge and remelting while the titanium link remains open.
+Reading the electricity column as megawatt-hours gives plausible volumes
+for the individual stages. It also gives 3.962 kg of purified titanium
+tetrachloride per kilogram of sponge, essentially the stoichiometric
+ratio at complete conversion. On the same reading, its slag and sponge
+figures would require the slag to contain about 92% titanium dioxide
+equivalent at complete recovery. The national reference describes slag
+at 80–90%. The annual production figures for 2021 and 2022 give the same
+imbalance if each year's slag is treated as the only titanium feed for
+the sponge produced that year. The combined inventory needs matched
+records of slag and other feed purchases, transfers and stock changes.
+
+The operator's annual report gives about 543.5 GWh of electricity for
+2025 and 1.8 million cubic metres of discharge at outfall 77. Combined
+with the monitored concentrations in the permit application, the outfall
+volume gives site-level estimates of roughly 1,010 tonnes of chloride
+and 128 tonnes of magnesium. The outfall receives both industrial water
+and runoff. Keep these as site checks. UVEK supplies the Kazakh grid at
+high voltage. Linking the stages still needs the share of magnesium
+recovery serving titanium, the losses and releases for the matched
+production boundary, and the ingot yield. The titanium links stay open.
 `Kazakhstan titanium and magnesium reference, tables 3.1, 3.3 and 3.9 <https://adilet.zan.kz/rus/docs/P2500000339>`_,
 `Ust-Kamenogorsk permit application, tables 2.2–2.3 and 3.1–3.2 <https://hearings.ndbecology.gov.kz/Public/PubHearings/LoadFile/330175>`_,
+`Ust-Kamenogorsk 2025 annual report, sections 9.2–9.6 <https://kase.kz/files/emitters/UTMK/utmkp_2025_rus.pdf#page=18>`_,
 `Ust-Kamenogorsk waste management plan <https://hearings.ndbecology.gov.kz/Public/PubHearings/LoadFile/330173>`_.
+
+The air permit's annual returns report about 29.35 tonnes of chlorine,
+29.19 tonnes of hydrogen chloride and 313.94 tonnes of carbon monoxide
+for the site in 2025. The same permit identifies individual sources
+and proposes limits using monitoring and engineering calculations. The
+annual totals include shared and separate magnesium operations. The
+proposed stack limits provide bounds. A titanium inventory still needs
+actual stack loads and the corresponding product throughput to attribute
+those releases to the stages that serve titanium.
+`Ust-Kamenogorsk air permit application, Appendix 3, 2025 annual return <https://hearings.ndbecology.gov.kz/Public/PubHearings/LoadFile/330161#page=378>`_.
+
+Chaoyang Jinda's 2025 operating disclosures give enough detail to check
+electricity use for three stages on the same reporting basis. The northern
+works produced 26,328 tonnes of sponge. Electricity use was 0.194 kWh per
+kilogram of titanium tetrachloride produced, 11.67 kWh per kilogram of
+electrolytic magnesium produced and 7.21 kWh per kilogram of sponge at the
+reduction and finishing works. Applying the intermediate electricity in
+proportion to the amount used by the northern works gives 18.05 kWh per
+kilogram of sponge. This calculation precedes any coproduct allocation and
+excludes the upstream production of purchased inputs. The plant also used
+0.256 kg of purchased magnesium per kilogram of northern sponge and sold
+part of its magnesium chloride output. That rules out treating the plant's
+magnesium loop as fully closed.
+
+The chlorination records give actual mineral-feed shares, including about
+43% synthetic rutile, 28% high-titania slag and 26% natural rutile. A helper
+needs verified suppliers for that mix and a consistent split of the chlorine
+and magnesium chloride streams. The prospectus identifies the site's
+wastewater and air treatment routes. The available quantities still need
+to be tied to the saleable products and matched to a remelting inventory.
+This supply remains open for the nine foregrounds whose titanium link could
+clear 81 published inventories with their dependencies.
+`Chaoyang Jinda, 2025 operating disclosures, pp. 20–21 and 226–241 <https://pdf.dfcfw.com/pdf/H2_AN202606171823631493_1.pdf?1781712549000.pdf=>`_,
+`Chaoyang Jinda, prospectus, pp. 1-1-126 to 1-1-128 and 1-1-160 to 1-1-161 <https://www.bse.cn/disclosure/2026/2026-08-17/1786961425_848429.pdf>`_.
+
+The historical Japanese NIMS balance is a model built from production
+literature. Its frequently cited 6.90 kg of CO₂ per kilogram includes
+vacuum arc remelting, which accounts for 0.69 kg on that basis. The
+reported subtotal through sponge is 6.21 kg and leaves tetrachloride
+purification unquantified. Much of the subtotal comes from electricity
+and make-up chlorine production. The chlorination stage reports 0.77 kg
+of direct CO₂ and separately shows carbon monoxide before final gas
+treatment. The grid and chlorine burdens are already included when using
+their UVEK supplies. The report's 3, 12 and 2 kWh per kilogram for
+reduction, magnesium recovery and remelting are process electricity on a
+final-energy basis.
+
+The same table implies make-up of 0.41 kg of chlorine and 0.010 kg of
+magnesium per kilogram, before any allocation. Its magnesium recovery
+balance closes within rounding. The chlorine recovery output exceeds the
+chlorine in the listed inputs by about 0.06 kg per kilogram. The crude
+tetrachloride mass and grade imply about 526 tonnes of contained titanium
+in the monthly balance, consistent with the chlorination row and the 95%
+assumed purification yield. The purification row instead prints 554
+tonnes. A linked titanium supply still needs the purification inputs,
+the missing chlorine stream and the waste treatment routes on a common
+product basis.
+`NIMS metal refining environmental load report, pp. 36–39 <https://circular-industries.net/download/2531/>`_,
+`Nippon Steel titanium manufacturing review, reference 3 <https://www.nipponsteel.com/en/tech/report/pdf/128-02.pdf#page=2>`_.
 
 Gao's primary inventory also gives a check on the direct-emissions
 boundary. Table 2 reports 11.9 tonnes of carbon dioxide with 14.5 MWh of
@@ -10066,6 +11990,47 @@ links UVEK electricity therefore needs a separate direct-emissions
 inventory to avoid counting grid emissions twice. It also needs the
 active concentration or solution basis for the sodium hydroxide charge.
 `Gao et al., titanium sponge inventory, Table 2 and section 3.1 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
+
+The Chinese titanium sponge inventory (4974) reuses the existing
+UVEK refinery coke and milled graphite supplies. The workbook buys
+coke separately for high-titania slag production and chlorination,
+and graphite for the slag stage. The mappings retain all three
+positive masses and the separate pitch and foreground processing.
+The native supplies use European production and omit generic
+finished-product delivery. The sponge inventory
+still has open background links, and the titanium metal link requires
+remelting after sponge production.
+`RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 47–55 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
+
+The two Chinese pigment inventories, the magnesium chloride inventory
+and the titanium sponge inventory use the native 2023 Chinese grid
+for seven medium-voltage electricity purchases. China's published
+direct power-sector carbon dioxide factors for Central China and the
+national grid differ by less than one percent in both 2022 and 2023.
+The regional boundary covers Henan, Hubei, Hunan and Jiangxi. The native
+inventory uses national generation, losses and network assumptions.
+The conversion keeps each purchase on its original kilowatt-hour basis.
+The sponge and magnesium chloride inventories also carry published CO₂
+rows for reduction and electrolysis. The source attributes electrolysis
+CO₂ to grid generation. Those rows remain a foreground review item
+because the electricity supplies already include generation emissions.
+`RAWCLIC titanium workbook, PR1–PR3 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`China Ministry of Ecology and Environment, grid boundary, Table 1 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202404/W020240412827267566470.pdf#page=2>`_,
+`2022 electricity factors, Tables 1 and 2 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202412/t20241226_1099413.html>`_,
+`2023 electricity factors, Tables 1 and 2 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/W020251231726284332528.pdf#page=1>`_.
+
+The titanium workbook uses the same waste-treatment proxy in
+chlorination, sponge reduction and magnesium electrolysis. The
+Zunyi assessment treats wet chlorination solids and chloride-rich
+electrolysis salt as separate streams. The workbook's electrolysis
+row amounts to about 0.000166 kg per kilogram of sponge, while
+Chinese guidance gives 0.08–0.15 kg for the full salt slag stream.
+The audit records separate questions about the three rows, including
+whether the chlorination mass is measured before or after treatment
+and whether the electrolysis row covers only part of the waste stream.
+`RAWCLIC titanium workbook, PR3 rows 54, 111 and 141 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Zunyi plant assessment, sections 3.2 and 4.2 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=74>`_,
+`China Ministry of Ecology and Environment, HJ 983–2018, Appendix B <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wrfzjszc/201812/W020181204315090471649.pdf#page=44>`_.
 
 The Chinese pigment inventories (4967 and 4970) reuse native phosphoric
 acid, potassium hydroxide, aluminium hydroxide and refinery-gate petroleum
@@ -10247,6 +12212,13 @@ dependencies.
 `Eurostat, EU-27 municipal waste treatment in 2022 <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=EN&unit=THS_T&geo=EU27_2020&time=2022>`_,
 `Doka, municipal waste collection, section 5 and table 5.1 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
 `Doka, matching municipal waste treatment inventories <https://www.doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf>`_.
+
+The same supplier rule appears in the polycarbonate and PMMA production
+inventories (records 4125 and 4126), but the airport approval does not cover
+them. Its treatment shares and collection distance describe wet airport waste.
+The production records do not establish a matching wet-mass basis, waste
+composition or collection route. Keep both links blocked until their original
+production workbooks verify those details.
 
 The three aluminium inventories also specify Swiss certified renewable
 electricity at medium voltage. UVEK supplies certified electricity at the
@@ -10535,7 +12507,31 @@ production sites in Shenzhen and list positive tap-water purchases. They
 reuse the native Chinese tap-water network at the user and keep the
 recorded masses and separate utilities. UVEK supplies the water balance
 and distribution assumptions. The authors give no specific water supplier.
-`SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_.
+`SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__.
+
+The SHIFT6m aerial cable (4058) also uses one metre of new 50 mm
+aluminium/polyethylene sealing tape. The native European manufacturing
+inventory includes foil, polyethylene and adhesive lamination. It uses
+its own utility mix and ends at the plant gate. The conversion retains
+the positive metre and the other cable materials and processes.
+`SHIFT6m original inventory, LP:Aerial cable process 284f2795-b818-443c-b2c3-f721a4615ce2 <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The same aerial-cable inventory specifies film capacitors, a miniature
+radio-frequency chip inductor, and steel wire drawing. It also purchases
+the Swedish copper-bearing intermediate from electronics recycling.
+The four links use the matching native manufacturing and conversion
+activities by kilogram. The native Swedish model ends at the
+blister-copper converter and uses its own scrap and allocation model.
+
+The source file gives two one-kilogram capacitor purchases and one
+kilogram each of radio-frequency inductors and silver for a single
+cable. Each exceeds the manufacturer's 199 g mass for the whole
+phone. The audit flags both capacitor rows for confirmation of the
+intended foreground quantity basis. This keeps the aerial cable and
+its transport inventory open. The published amounts are retained.
+`SHIFT6m original aerial-cable inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`SHIFT6m manufacturer specifications, dimensions and weight <https://shop.shift.eco/shift6m>`_,
+`Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
 The SHIFT6m source and CLIC both record one kilogram of passive earpiece
 and speaker electronics and 27.93 kilograms of copper working for one
@@ -10545,7 +12541,7 @@ in grams. It gives context for the first discrepancy but provides no dose
 for the submitted SHIFT6m process. The published values need confirmation
 of the mass, allocation and shipment bases. The passive component supplier
 also remains open.
-`SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
 `Fairphone 1 assessment, Table 5 and accompanying text <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf>`_.
 
 The original SHIFT6m resistor and radio-frequency filter files identify
@@ -10564,7 +12560,7 @@ plant, keeping all three positive kilogram quantities. The plant uses its
 own quarrying and packing model and ends before generic market delivery.
 The resistor supply and its transport inventory pass with all dependencies.
 `Original SHIFT6m inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
-`Ecoinvent 3.11 change report, section 10.3 and Table 68 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en>`_.
+`Ecoinvent 3.11 change report, section 10.3 and Table 68 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en>`__.
 
 The resistor, radio-frequency filter and display glass each buy
 non-metallurgical alumina in two positive kilogram exchanges. All six
@@ -10769,18 +12765,43 @@ the native European regional rigid-truck service for vehicles under
 7.5 tonnes. Both mappings preserve the recorded tonne-kilometres
 and keep heavy freight separate.
 
+Both sand-preparation worksheets buy hydrogen fluoride from a market
+defined per kilogram of pure HF. They reuse the approved UVEK
+plant-gate supplier and retain their recorded HF masses. The related
+beneficiation flowsheets report aqueous acid, and the magnetic-separation
+workbook's dose differs substantially from the published design. This
+conversion preserves the workbook's HF demand and leaves that dose
+discrepancy in the source inventory. The magnetic-separation worksheet
+also selects the historical loose milled-limestone market. The UVEK
+Swiss mill supplies the same ground carbonate by mass. The treatment
+design gives no chemical grade for the lime used in fluoride removal.
+Both native supplies end at the plant gate.
+
 The drying, magnetic-separation and flotation silicon worksheets all
 instruct the modeller to remove the standard furnace's silica-sand
 purchase because each foreground supplies its own sand. One helper
 uses the UVEK U.S. metallurgical-silicon furnace with that purchase
 removed. It retains the native electricity, reductants, freight,
-slag treatment and direct releases. The drying chain now passes
-with its dependencies. The other two furnace links also pass their
-individual checks, and their upstream sand-preparation chains remain
-open.
+slag treatment and direct releases.
+
+The flotation worksheet models its two collectors as purchases of
+generic fatty alcohol and unrefined tallow. The native European
+petrochemical fatty alcohol preserves the first proxy on the
+workbook's mass basis. The related beneficiation flowsheet specifies
+a formulated fossil-based anionic collector for this purchase.
+The native Swiss rendering plant supplies tallow and assigns it a
+share of rendering burdens. It preserves the second proxy by
+kilogram. The related flowsheet reports a substantially different
+tallow amine dose. Both approvals preserve the workbook quantities
+and cover the material proxies at the plant gate. The drying,
+magnetic-separation and flotation chains now pass with their
+dependencies.
 `RAWCLIC silicon workbook, PR3, PR4 and PR5 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Grbeš, silica-sand beneficiation, Figures 2 and 3 <https://doi.org/10.3390/su8010011>`_,
+`Cytec AERO 855, composition and function <https://iaac-aeic.gc.ca/050/documents/p80021/94952F.pdf>`_,
+`European Commission Scientific Steering Committee, definition of tallow <https://food.ec.europa.eu/system/files/2020-12/sci-com_ssc_out11_en.pdf>`_,
 `PSI vehicle inventories, HBEFA rigid-truck classes <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf>`_,
-`IEA PVPS 2020 metallurgical silicon, Table 6 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=26>`_.
+`IEA PVPS 2020 metallurgical silicon, Table 6 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=26>`__.
 
 The Indonesian nickel pig iron inventory (4718) keeps its blast-furnace
 coke in megajoules and its sinter and furnace quicklime charges as two
@@ -10950,7 +12971,7 @@ use the native European plant-gate supply. The original markets include
 finished-product delivery. Three more RAWCLIC purchases, in the Jiangxi
 lead and zinc stages and the world nickel sulfate route, use the separately
 verified UVEK sodium sulfate powder. The mappings preserve the distinct salt
-inputs. `RAWCLIC source workbooks <https://zenodo.org/records/15075067>`_.
+inputs. `RAWCLIC source workbooks <https://zenodo.org/records/15075067>`__.
 
 The European tungsten trioxide study assigns its process residues to
 specialized hazardous waste incineration. The conversion uses the native
@@ -10971,8 +12992,15 @@ give no hydration state for their original dose. The native dry sodium
 sulfite mapping cannot supply the sulfide. A common sulfide supplier
 would need its own production evidence and a confirmed active-mass basis
 before use here and in the strontium carbonate credit.
-`Syrrakou et al., Table 1 <https://doi.org/10.1016/j.solmat.2004.03.005>`_,
+`Syrrakou et al., Table 1 <https://doi.org/10.1016/j.solmat.2004.03.005>`__,
 `Bianco, original inventory model, Table 44 <https://iris.polito.it/retrieve/e384c430-13f1-d4b2-e053-9f05fe0a1d67/Bianco_Isabella_PhD_Thesis.pdf>`_.
+
+Giannetti et al. model sulfate reduction to dry sodium sulfide from
+stoichiometry, an assumed loss and a theoretical heat requirement.
+That estimate describes the reaction. A supplier for the follow-up
+nonahydrate grade still needs plant data for crystallisation and the
+associated utilities and residues.
+`Giannetti et al., Appendix A.2.1.4 and Table A2.4 <https://www.advancesincleanerproduction.net/papers/journals/2015/2015_EIAR.pdf>`_.
 
 For the Tenke Fungurume copper and cobalt inventories, the archived
 power quantities match the allocated mine and processing demand in
@@ -11025,6 +13053,124 @@ their three dependent copper inventories pass.
 `Dong et al., supplementary Tables S10, S11 and S14 <https://ars.els-cdn.com/content/image/1-s2.0-S0956053X2200174X-mmc1.docx>`_,
 `Ecoinvent 3.11 change report, section 10.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en>`_,
 `RAWCLIC copper workbook, sheets PR5, PR6 and PR7 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
+
+The Shandong steel inventory's main packed-lime purchase accompanies a
+separate dolomite charge. A Shandong converter plant survey identifies
+quicklime and dolomite as separate slag formers. The Russian integrated
+steel workbook records a packed-lime purchase and a separate outgoing
+exchange labelled basic oxygen furnace slag. Russian producers document kiln-made lime for that
+steelmaking function. Both purchases use the existing Swiss packed
+quicklime on the recorded material mass basis after the release migrations
+relabel them as packed limestone. The native supply uses Swiss quarrying,
+kiln, milling and packaging assumptions and ends at the plant gate. The
+second Shandong lime row still needs confirmation of its intended use.
+`RAWCLIC iron workbook, Shandong rows 66–67 and 75 and Russia rows 14–15 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Shandong converter survey, section 2.3 and Table 1 <https://doi.org/10.1155/2020/8863941>`_,
+`NLMK metallurgical lime production <https://www.nlmk.com/en/media-center/press-releases/nlmk-expands-capacity-and-efficiency-of-auxiliary-material-production/>`_.
+
+The Australian copper concentrate workbook (4501) uses the same three
+flotation doses as SERENE for lime, sodium ethyl xanthate and sodium
+cyanide after converting tonnes to kilograms. SERENE gives the doses
+per tonne of ore, while the CLIC inventory supplies copper concentrate.
+All three exchanges stay open for confirmation of ore throughput per
+kilogram of concentrate. The lime grade for pH control also needs
+confirmation before the packed-lime label can be mapped.
+`RAWCLIC copper workbook, PR11_Cu_AU rows 18–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_.
+
+The Colombian open-pit gold inventory (4535) records one unspecified
+organic flotation agent and two quicklime purchases for leaching and
+detoxification. The original table specifies CaO for both doses. The
+conversion keeps the three kilograms-based quantities, using the existing
+organic chemical basket and Swiss packed quicklime. Both use their own
+plant-gate production and omit finished-product delivery. The source table
+also identifies gold adsorption with separate elution and carbon
+regeneration. That application needs suitably hard granules with verified
+gold loading. The activated-lignite filter proxy remains outside this use.
+The source lists a potassium xanthate while the workbook selects sodium
+ethyl xanthate. The combined inorganic chemical quantity for elution and
+regeneration needs confirmation of the share of fresh purchased reagents
+and whether it includes water or recirculated liquor.
+`RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
+
+The Colombian alluvial gold inventory (4537) records four positive exchanges under
+the same generic organic chemical label. The material balance identifies
+two rows as the emulsifying and flotation agents. They reuse the native
+organic chemical basket on the recorded positive kilogram basis. The
+study models these unspecified formulations as generic chemicals. The
+native mix has its own composition and ends at the plant gate. The largest
+row matches organic material carried in domestic wastewater. Its intended
+treatment and quantity basis need review. The fourth row matches the
+wastewater coagulant. Its chemistry and concentration are unspecified.
+The two approvals apply to the individual reagent exchanges.
+The casting recipe calls for calcium carbonate alongside sodium borate.
+The workbook puts the calcium carbonate mass under soda ash. The
+sodium carbonate approval is withdrawn for this inventory pending
+confirmation of the calcium carbonate grade and form.
+`RAWCLIC alluvial gold workbook, PR9 reagent and casting rows <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_.
+
+The same alluvial gold inventory buys a separate nonionic frothing agent.
+Its recorded mass matches the study's foaming agent. The native European
+alcohol ethoxylate mix represents production of a generic nonionic
+frother on the recorded kilogram basis. Its feedstocks and degree of
+ethoxylation vary across the constituent inventories. The study gives no
+specific frother formulation or delivery route. The separate flotation
+and emulsifying agents keep their own links.
+`Cano-Londoño et al., alluvial foaming agent, Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Mineral flotation tests with fatty alcohol ethoxylates <https://doi.org/10.3390/min13010093>`_,
+`Polyglycol ether frothers, molecular families and flotation tests <https://www.sciencedirect.com/science/article/pii/S0892687517302455>`_.
+
+The Colombian alluvial gold inventory also buys electricity from a
+run-of-river generator. Its recorded kilowatt hours per kilogram of gold
+agree with the study's annual electricity and gold quantities. The native
+European run-of-river plant is a generation proxy on the same kilowatt-hour
+basis. It uses European plant designs and local conditions. The mine's own
+transmission and distribution network falls outside the archived exchange.
+`Cano-Londoño et al., annual electricity input and gold output, Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`RAWCLIC alluvial gold workbook, PR9_Au_CO_Alluvial row 10 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Mineros sustainability report, p. 30 <https://ungc-production.s3.us-west-2.amazonaws.com/attachments/cop_2020/485696/original/V19_Memoria_Mineros_2019_COMPLETA_marzo11_VERSION_FINAL.pdf?1588608825=#page=30>`_,
+`ANLA inspection, generation and 44 kV distribution <https://www.anla.gov.co/images/documentos/autos/2024-05-30-anla-auto-11568-31122021.pdf#page=20>`_.
+
+The Gansu nickel leaching and electrowinning inventory (4722) uses the same
+archived surfactant label for sodium dodecyl sulfate. The reproduced
+production inventory names the compound, and its dose matches the
+workbook on the same scaling as the acid, carbonate and other reagents.
+The audit restores the sodium alkyl sulfate class and uses native European
+fatty alcohol sulfate as a production proxy. The native mix uses several
+feedstocks and ends at the plant gate. The primary inventory gives no
+solution concentration. The separate unspecified extractant reuses
+native generic organic chemical production. The naphtha purchase reuses
+native European naphtha at regional storage, which includes distribution.
+The original kilograms and separate process exchanges are preserved.
+`Bai et al., nickel leaching and electrowinning <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`TianGong reproduction of the Gansu inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=22a556dc-9ece-461c-820a-57ca3d3c3b96&version=00.01.005>`_,
+`RAWCLIC Gansu nickel workbook, PR7 rows 106–113 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`European C12–C14 fatty alcohol sulfate production <https://doi.org/10.1007/s11367-017-1384-x>`_.
+
+The Peruvian gold workbook (4539) assigns the same packed-lime market
+to the loose lime used in acid-water treatment and the much smaller
+loose lime entry in the reclamation subinventory. The audit flags the
+reclamation exchange separately. Its quantity is consistent with
+dividing the source lime entry by gold output and applying allocation,
+but the source tables give reclamation its own reference flow. Verify
+the reclamation activity per kilogram of gold and the lime grade
+before choosing a supplier. The acid-water treatment entry needs
+its own lime-grade and quantity evidence.
+`RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_.
+
+The Australian gold and silver inventories (4543 and 4942) and the
+South African gold inventory (4545) use the lime quantities in Andrae
+et al.'s regional production balances after economic allocation. The
+two Australian purchases therefore share the same source and lime-grade
+question. Both regional tables give lime by mass without specifying the
+grade, hydration state, or packaging. Confirm the lime form in the
+underlying Stewart and Petrie balances before approving a UVEK supplier.
+`Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
+`RAWCLIC gold and silver workbooks, PR12_Au_AU row 13, PR2_Ag_AU row 13 and PR13_Au_ZA row 14 <https://zenodo.org/records/15075067>`_.
 
 Five RAWCLIC alumina inventories use quantities that match the calcined
 lime row in the International Aluminium Institute's 2019 survey. The
@@ -11133,10 +13279,15 @@ and the UVEK supplier counts kilograms of active peroxide. A factor of
 0.5 preserves the active dose in all six records. These mappings use
 the native plant-gate supplies. The second soda-ash exchange represents
 green liquor, a pulp-industry by-product used for pH adjustment and
-precipitation. Its exact concentration and supply remain open. The
-archived sodium sulfide exchange also remains open because the original
-study calls the material sodium disulfite and gives a sodium sulfite
-formula and supplier.
+precipitation. Its exact concentration and supply remain open.
+The original workbook spells the reagent ``Sodiumdisulfite`` and gives
+the sodium sulfite formula Na2SO3 and the sodium sulfite supplier.
+The six RAWCLIC allocations retain the mass of that row under a sodium
+sulfide label. Their scoped conversion restores sodium sulfite using the
+existing UVEK ``Sulphite, at plant`` dataset on the same positive dry
+salt mass. It uses European plant-gate supply and omits finished-product
+market delivery. The strontium carbonate model's recovered sodium sulfide
+credit requires a separate decision.
 `Sanjuan-Delmás et al., Rönnskär original inventory, SM-B rows 56–61, 75 and 84 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `RAWCLIC Rönnskär workbooks, rows 71–99 of the six metal sheets <https://zenodo.org/records/15075067>`_,
 `Dall’Acqua et al., hydrogen peroxide functional unit <https://www.euzepa.eu/images/5.LCIProdDet.pdf>`_,
@@ -11153,6 +13304,14 @@ They apply to the raw material proxies used by the published smelter
 model.
 `Sanjuan-Delmás et al., Rönnskär workbook SM-B, rows 67, 68, 76 and 83 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `RAWCLIC Rönnskär workbooks, rows 82, 83, 91 and 98 of the six metal sheets <https://zenodo.org/records/15075067>`_.
+
+The six Rönnskär inventories also share an organic-chemical exchange.
+The original study identifies the purchase as bone glue and uses a gypsum
+board adhesive dataset as its proxy. The RAWCLIC workbooks record a generic
+organic chemical at the corresponding allocated mass. This purchase needs
+an independently supported collagen-based adhesive supply. The existing
+commodity-organics basket covers generic chemical allowances.
+`Sanjuan-Delmás et al., Rönnskär original inventory, SM-B row 64 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_.
 
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
@@ -11252,6 +13411,80 @@ credit in the matte stage require separate substitution evidence.
 `RAWCLIC nickel workbook, PR11_NiSO4_World, records 4734, 4736 and 4737 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Dall’Acqua et al., peroxide functional unit <https://www.euzepa.eu/images/5.LCIProdDet.pdf>`_.
 
+The global nickel sulfate workbook also records light soda ash in the
+concentrate, matte and refinery stages. The named commercial grade is
+anhydrous sodium carbonate powder. The approved European powder supply
+keeps each recorded mass and the separately reported water. The Brazilian
+steel and nickel sulfate refining workbooks also use the same native
+powdered sodium chloride. The Brazilian crude steel, Shandong refining and
+Chinese basic oxygen furnace workbooks each record a positive purchase of
+sorted and pressed iron scrap. Reuse the European scrap-yard supply with
+its own collection and preparation assumptions. Keep the distinct steel
+scrap purchases and credits.
+`RAWCLIC nickel workbook, PR11_NiSO4_World, rows 62, 124 and 197–198 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC iron workbook, PR1, PR3 and PR4, rows 64–65, 91 and 84 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Tata Chemicals, light soda ash technical specification <https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf>`_.
+
+The same European scrap-yard supply covers five positive charges from
+the European market in the Taranto converter, German refining and
+route-level steel, Russian integrated steel and Turkish steel inventories.
+It models collection, inbound transport, sorting and pressing. The
+conversion keeps each recorded kilogram, including the separate German
+charges. The factory-gate reference omits final haul to the furnace and
+uses its own collection geography. The published inventories give no final
+delivery route. Taranto's sinter plant has a different row under the same
+market label. Its mass matches the primary study's iron residues in Figure
+3, which also lists blast-furnace sludge separately. The source and
+preparation of the iron residues remain open in the foreground audit.
+`RAWCLIC iron workbook, PR6 rows 13 and 76, PR8 rows 19 and 43, PR10 row 13 and PR11 row 50 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_,
+`NLMK prospectus, scrap collection and preparation <https://ise-prodnr-eu-west-1-data-integration.s3-eu-west-1.amazonaws.com/legacy/Base%20Prospectus_caf7e6bb-743f-434b-b06f-831ae79ff738.PDF#page=140>`_,
+`German Federal Environment Agency, steelmaking process description <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2488.pdf#page=24>`_,
+`Türkiye steel inventory, scrap preparation and furnace processes <https://webdosya.csb.gov.tr/db/dongusel_en/icerikler/lca-case-stud-es-for-construct-on-steel-_-raw-steel_en-20231213164501.pdf#page=41>`_.
+
+The Canadian nickel-matte inventory and the separate nickel-sulfate
+wastewater treatment in BAT4EVER (3881 and 3885) use native Swiss ferric
+chloride. The workbook records kilograms of active salt. The iron and
+chlorine inputs of the native 40% solution also correspond to an active
+kilogram. Both exchanges keep the reported dose. The concentration and
+production model differ, and the native link ends before finished-product
+delivery. Both inventories keep their other treatment inputs.
+`BAT4EVER source workbook, 0.Ni rows 237 and 464 <https://zenodo.org/records/12724733>`_.
+
+The same wastewater inventory (3885) records a positive purchase of
+gaseous chlorine by mass. The workbook and the Nickel Institute's public
+summary leave the production and delivery route unspecified. Verify
+whether the gas is supplied directly or delivered as liquefied chlorine
+before reusing a supply model. The Mountain Pass approval is based on
+documented on-site membrane-cell production.
+`BAT4EVER source workbook, 0.Ni rows 450 and 459 <https://zenodo.org/records/12724733>`_,
+`Nickel Institute nickel sulphate study summary <https://nickelinstitute.org/en/resources/publications/life-cycle-data-nickel-sulphate/>`_.
+
+The nickel sulfate wastewater inventory still needs a polyacrylamide
+flocculant. The same supplier gap appears in other BAT4EVER and RAWCLIC
+inventories. UVEK has the acrylonitrile and acrylic acid feedstocks but
+no finished polyacrylamide inventory. The SNF feasibility report gives
+separate powder, liquid and emulsion inputs. Its acrylonitrile figure
+can make at most about 60,000 tonnes of active acrylamide, while the
+final assessment describes 120,000 tonnes of acrylamide on a 100%
+basis. Reconcile that difference before using the plant data per
+kilogram of polymer. Verify the flocculant form, production utilities
+and waste treatment. The published oil-recovery polymer study models
+an oil-containing formulation with its own cooling and steam demands.
+Those data do not establish a dry wastewater flocculant inventory.
+`SNF feasibility report, sections 2.3.1–2.3.2 <https://environmentclearance.nic.in/writereaddata/Online/TOR/02_Mar_2017_200739483PNJUITDKPFR.pdf>`_,
+`SNF final environmental impact assessment, Table 2.3 <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_30_Aug_2018_2032107131ADS_ForwardingLetter.pdf>`_,
+`Oil-recovery polymer study, Tables 3–4 <https://pmc.ncbi.nlm.nih.gov/articles/PMC7803974/>`_.
+
+The two Turkish borax refining records (4406 and 4409) label their
+flocculant purchase as a generic inorganic chemical. Türkbay et al.
+specify nonionic polyacrylamide at the same reported mass. The existing
+inorganic chemical approval does not cover this polymer. The audit
+records the foreground mismatch and the need for a supplier of the
+same polymer with a verified formulation and mass basis.
+`Türkbay et al., supplementary Table S2 <https://www.mdpi.com/article/10.3390/su14031787/s1>`_,
+`RAWCLIC boron workbook, PR2 row 36 and PR3 row 10 <https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx>`_.
+
 Fourteen fermentation, ore-processing and chemical inventories reuse
 the native European liquid sulfuric acid at the factory gate. The archived
 links specify positive purchases on the generic active-acid basis. The
@@ -11263,7 +13496,7 @@ mass basis. The European powdered aluminium sulfate supplier also covers
 five documented nickel, tungsten and pipeline coating uses. Native
 production and allocation assumptions apply for these purchases.
 `Published CLIC archive, reagent purchases <https://zenodo.org/records/24278693>`_,
-`RAWCLIC source workbooks <https://doi.org/10.5281/zenodo.15075067>`_,
+`RAWCLIC source workbooks <https://doi.org/10.5281/zenodo.15075067>`__,
 `BAT4EVER source workbook <https://doi.org/10.5281/zenodo.12724732>`_.
 
 The Indonesian nickel oxide workbook (4710) labels a converter input
@@ -11314,6 +13547,17 @@ sole observed gap for CLIC records 4710–4712.
 `Darapwanto et al., Sambarata inventories, Tables 1–2 <https://ejournal.undip.ac.id/index.php/ilmulingkungan/article/download/44355/pdf>`_,
 `Berau Coal, Sambarata grades <https://beraucoalenergy.co.id/our-profile/frequently-asked-questions/>`_.
 
+Wei et al.'s Appendix B lists 1,638 kg of reductant input in the
+calcination balance per tonne of nickel oxide. That is exactly 70% of
+the 2,340 kg raw coal purchase in Table 8. The balance therefore
+supports keeping the archived raw kilograms while treating the
+reduction input as elemental carbon in the calculation. It supplies
+no kiln coal moisture or assay. Appendix B also gives the total
+calcination off-gas mass. A total gas mass leaves the fossil carbon
+and other pollutant species unresolved, and cannot be entered as a
+single elementary exchange.
+`Wei et al., Appendix B Table A2 and Table 8 <https://doi.org/10.3390/en13215664>`_.
+
 The Australian nickel and cobalt flash-smelting inventories (4708 and
 4462) share the Case 1 inputs and use different allocation multipliers.
 Both reuse European hard-coal coke for slag settling. The archived
@@ -11322,14 +13566,32 @@ also reuse German dried silica sand as a proxy for the converter's
 nominal 99% silica flux and the existing merchant hydrogen recipe for
 the gas bought for refining. The conversion preserves the published
 quantities and separate refining inputs. The suppliers use European
-production and the hydrogen recipe uses European delivery. The remaining
-flash-furnace flux is 54% silica by raw mass and its other constituents
-are unspecified. The separate hard coal is a fuel and reductant with
-70% carbon on a dry basis. The native storage reference gives no carbon
-specification for that use.
+production and the hydrogen recipe uses European delivery. Both inventories
+reuse Australian hard coal at regional storage for the furnace coal
+purchase. The published furnace model assigns the coal 70% elemental
+carbon on a dry basis. A supplier specification for Collie coal gives
+about 68.7% on the same basis after accounting for ash. UVEK models
+Australian mining, freight and storage with national assumptions and
+gives no grade assay. The mapping retains the raw coal mass, the
+foreground furnace emissions, and the separate slag-settling coke.
+The study uses 54% silica for the flash furnace's dry process balance.
+For the upstream supply, it applies the same foundry- and glass-grade
+silica-sand production factors per kilogram of raw flux to both the
+furnace and converter. Both inventories therefore reuse the UVEK silica
+sand extraction and drying inventory for their two separately recorded
+flux purchases. The mapping keeps each raw mass and the original furnace
+balance. German mining and processing stand in for the Australian supply.
+The plant's flux varied with the operating period. A survey reports
+75.6% silica, and an earlier field study describes a nickel-bearing
+blend. The archived process uses its stated composition assumption.
 `RAWCLIC nickel workbook, PR2_Ni_AU_FlashSmelting, rows 27–37 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC cobalt workbook, PR6_Co_AU_FlashSmelting, rows 27–37 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
-`Wei et al., Tables 5 and 8, Case 1 <https://www.mdpi.com/1996-1073/13/21/5664>`_,
+`Wei et al., Tables 3, 5 and 8, Case 1 <https://www.mdpi.com/1996-1073/13/21/5664>`_,
+`Mitterpach et al., foundry sand mining and processing <https://doi.org/10.3390/su71215822>`_,
+`Grbeš, glass-grade silica sand extraction and beneficiation <https://doi.org/10.3390/su8010011>`_,
+`Iluka supplier coal specifications, Collie, Table 1 <https://patents.google.com/patent/WO2011123889A1/en>`_,
+`Warner et al., operating survey of conventional flash smelters, Table II <https://pyrometallurgy.co.za/Mintek/Files/2007NickelSurvey.pdf#page=2>`_,
+`Elias et al., historical flux supplies at Kalgoorlie <https://doi.org/10.2113/gsecongeo.76.6.1775>`_,
 `Wolff & Müller, industrial quartz sand specification <https://www.wm-quarzsande.de/en/industries/foundry>`_.
 
 The Mapochs steel and vanadium pentoxide inventories (5017 and 5018)
@@ -11467,6 +13729,18 @@ concentrate grade, effective iron fraction and disposal route are the
 foreground's recorded assumptions. The oxidation route and the market
 that combines both oxide routes pass against UVEK 2025.
 `Published CLIC archive, records 3684–3686 <https://zenodo.org/records/24278693>`_.
+
+The RAWCLIC Chinese antimony refinery (4386) restores the original
+supply of beneficiated iron ore at 65% Fe and the original landfill for
+dry lead-smelter slag. The workbook's crude-ore and slag-market exchanges
+match the original masses. UVEK supplies the ore at beneficiation and
+treats the slag at the receiving landfill. The conversion keeps both
+masses, expresses slag disposal as a positive service demand and
+preserves the separate freight exchanges. The landfill uses its own
+leachate and infrastructure assumptions. The scoped approval covers the
+refinery's original treatment choice at the landfill gate.
+`Haarman, antimony refinery inventory, Figure 5.2 rows 21 and 24 <https://publicationslist.org/data/arthur.haarman/ref-2/2015_Arthur%20Haarman%20-%20The%20Anthropogenic%20Antimony%20Cycle.pdf>`_,
+`RAWCLIC antimony workbook, PR1_Sb_CN rows 82 and 85 <https://zenodo.org/records/15075067/files/Sb_LCIs_BW_Final_v1.xlsx>`_.
 
 Three silicon-carbide device inventories and one lead-acid battery use
 native Chinese refined antimony for elemental metal. The switch package
@@ -11662,7 +13936,7 @@ delivery assumptions. These scope extensions clear 14 exchanges across
 eight inventories. Each inventory still has other open links in its
 chain. The flexible circuit basis has three ultrapure-water branches,
 including a still-blocked Quebec supplier that needs a separate decision.
-`Original SHIFT6m process files <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Original SHIFT6m process files <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
 `Published CLIC archive <https://zenodo.org/records/24278693>`_.
 
 The SHIFT6m cardboard and paper packaging sources describe their generic
@@ -11715,6 +13989,84 @@ at the plant gate. Finished-market freight for the rare-earth supply
 contributed less than 5% in each of the 16 screened EF 3.1 categories.
 `SHIFT6m original microphone/speaker inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `Ecoinvent 3.7 change report, market and product renames <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change-report_v3-7_20200918.pdf>`_.
+
+The SHIFT6m semiconductor inventory buys metallurgical cadmium before
+its own purification step. Native primary cadmium supplies the same
+metal input by kilogram and ends at the plant gate. Keep the separate
+purification electricity and emissions. The two electricity inputs use
+the native New Zealand and African regional medium-voltage grids on
+their recorded delivered kilowatt-hour basis. The African native mix
+uses different country coverage and generation weights. Its approval
+covers the regional supply chosen in the source inventory. The
+semiconductor and its transport inventory now pass with their
+dependencies. The electric freight train also uses the same New
+Zealand medium-voltage link in its regional traction mix, alongside
+its separate high-voltage input.
+`SHIFT6m semiconductor source inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Published CLIC archive, semiconductor and electric freight train <https://zenodo.org/records/24278693>`_.
+
+The A100 inventory also uses the native plant-gate primary cadmium for
+four material inputs. The original unit-process table confirms the
+archived values in its converted kilogram column. The copied notes
+attach the raw column's gram unit to those converted values. The
+conversion keeps all four recorded kilogram demands.
+`A100 original inventory workbook, UPR rows 650, 681, 713 and 746 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_.
+
+The BAT4EVER gas-phase PVDF inventory reuses the primary cadmium link.
+The published workbook represents the cadmium sulfate used in vinylidene
+fluoride production by purchasing its elemental cadmium content. The
+archived quantity already uses that elemental mass basis. The link preserves
+the published proxy, whose boundary covers primary cadmium production and
+leaves sulfate preparation outside the model. The native reference ends at
+the cadmium plant gate. The PVDF inventory has other supplier gaps.
+`BAT4EVER source workbook, 0.Precursors row 74 <https://zenodo.org/records/12724733>`_,
+`Vinylidene fluoride inputs, Table S8 <https://www.rsc.org/suppdata/d5/se/d5se00717h/d5se00717h1.pdf>`_.
+
+The BAT4EVER organometallic and gas-phase PVDF inventories both use the
+native European mixed-butene supply. The gas-phase workbook originally
+specified the European market. The organometallic workbook chose the
+rest-of-world market and gives no specific producer or transport route.
+The conversion keeps each recorded kilogram. The native supply uses a
+European plastics-industry model and ends at the plant gate. Finished-product
+freight contributed at most 10% of the archived market in each of the 16
+EF 3.1 indicators screened. Both inventories still have other open links.
+`BAT4EVER source workbook, 0.Precursors rows 46 and 77 <https://zenodo.org/records/12724733>`_.
+
+The BAT4EVER 3-aminophenylboronic acid inventory (3913) uses the same
+UVEK trimethyl borate plant already approved for the ecoinvent producer.
+The workbook formula and the archived positive kilogram demand agree.
+The native model covers manufacture and inbound freight. In a read-only
+comparison of the ecoinvent market, finished-product delivery accounted
+for at most 10% in each of the 16 EF 3.1 indicators screened. The scoped
+mapping keeps the published mass and omits that delivery. Both coproduct
+credits retain their negative sign. The European urea storehouse uses
+kilograms of nitrogen, so the conversion expresses the credited urea as
+0.466 kg of nitrogen per kilogram of urea. The methanol credit keeps its
+recorded kilograms and uses the existing Swiss regional storage model,
+with its own production and delivery mix. The workbook's p-phenylenediamine
+proxy for an organometallic reagent is the remaining supplier gap.
+The medium-confidence aniline substitution is limited to phenylamine in
+the Jiangxi zinc-concentration inventory. Record 3913 uses its diamine input
+as a proxy for an organometallic reagent, so the same kilogram basis does
+not establish the same function. Keep this supplier blocked; the available
+evidence does not support an aniline substitution or a new helper.
+`BAT4EVER source workbook, 3.Anode materials rows 191–195 <https://zenodo.org/records/12724733>`_,
+`Australian Industrial Chemicals Introduction Scheme, alkyl borate esters, p. 9 <https://www.industrialchemicals.gov.au/sites/default/files/2025-06/EVA00161%20-%20Evaluation%20statement%20-%2026%20June%202025.pdf>`_.
+
+The Fushun assessment gives a dedicated p-phenylenediamine production
+case, including product purity, material inputs, wastewater and
+hazardous waste. The hydrogen table's annual total and per-tonne entry
+differ by a factor of about ten when divided by the stated product
+output. The reported demand for the on-site nitroaniline intermediate
+also exceeds the line's stated annual output. Its precursor,
+p-nitrochlorobenzene, has no matching UVEK 2025 supplier. The Zhejiang
+Runtu commissioning report documents industrial production of that
+precursor alongside its ortho isomer. It gives raw material use and
+measured output for the combined nitration line. A helper still needs
+the corresponding utilities and isomer split, and a separate allocation
+for the ammonium chloride coproduct at Fushun.
+`Fushun environmental assessment, sections 3.2.1 and 4.2 and summary material table on p. 402 <https://sthj.fushun.gov.cn/hbsp%EF%BC%88zdjsxmpzhss%EF%BC%89/014001/20250630/14e5c06b-22a8-483f-88cf-c59cfcc782d4.html>`_,
+`Zhejiang Runtu commissioning report, Tables 2.6 and 3.4 <https://www.runtuchem.com/Public/Uploads/5938e1148a19a.pdf>`_.
 
 The BAT4EVER charger uses three scoped native supplier links. The UVEK
 low-voltage three-conductor cable has the mass per metre assumed in the
@@ -11891,7 +14243,38 @@ need confirmation before assigning a production credit. The phosphoric
 acid exchange stands for P507 extractant, whose formulation and mass basis
 need confirmation. The audit records both questions separately from the
 ordinary calcium chloride purchase and retains the published quantities.
+The positive purchase uses the native dry calcium chloride model at
+regional storage. On the recorded masses, the dry supply can account for
+the calcium in the recovered fluoride. The dihydrate alone would fall
+short. UVEK applies European production and distribution assumptions to
+the positive purchase. The separately recorded fluoride credit remains
+open until the avoided product and grade can be verified.
 `RAWCLIC rare-earth workbook, PR1_REO_CN_Sichuan_Bastnaesite rows 45, 49 and 50 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
+
+Lee and Wen's Sichuan inventory lists calcium fluoride as a coproduct at
+the recorded mass and gives no assay or end use. UVEK's fluorspar product
+specifies 97% calcium fluoride, at the usual threshold for acid grade.
+A separate trial on Mianning bastnaesite reports recovered fluorspar at
+89.39% in one example. Its grade and recovery route are specific to that
+experiment. The credit remains open pending evidence that the recovered
+product displaces the UVEK grade or a verified lower-grade supply.
+`Lee and Wen, Sichuan inventory, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
+`Mianning bastnaesite recovery trial, CN112522528A, examples <https://patents.google.com/patent/CN112522528A/zh>`_,
+`USGS, fluorspar grades and end uses <https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-fluorspar.pdf#page=2>`_.
+
+The Sichuan separation inventory (4781) uses the native European Euro VI
+regional diesel lorry for its positive road freight. The workbook has a
+7.5–16 tonne vehicle class and a separate Chinese rail leg. The PSI model
+uses an 18-tonne vehicle for the broader 7.5–18 tonne group of rigid
+trucks. Its European fuel, payload and duty cycle are proxy assumptions.
+The native lorry differs by more than 25% in 15 of 16 EF 3.1 scores per
+tonne-kilometre. At the recorded dose, substituting it changes each score
+by at most 5% of the original inventory's background technosphere
+contribution. The approval covers this road leg and preserves the
+archived tonne-kilometres. The separation inventory and its dependent
+chains still have outstanding chemical links.
+`RAWCLIC rare-earth workbook, PR1_REO_CN_Sichuan_Bastnaesite rows 60–61 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_,
+`Bauer, Life-cycle inventories for on-road vehicles, Table 77 <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf#page=108>`_.
 
 The Luoyang Sannuo plant assessment gives a Chinese industrial P507
 production design. Figure 3-6 gives 1,426 kg of active extractant in a
@@ -11919,6 +14302,21 @@ its own grade and displacement evidence.
 `Luoyang Sannuo assessment, Tables 3-3 and 3-11 and Figures 3-1 and 3-6 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf>`_,
 `Taixing high-end chemicals assessment, Table 4.1.2-4 <https://hbj.taizhou.gov.cn/cms_files/filemanager/1960401028/attach/202511/c6ac24d30827477db59dac8509f924f5.pdf?fileName=%E6%B3%B0%E5%B7%9E%E6%96%B0%E6%B5%A6%E5%8C%96%E5%AD%A6%E9%AB%98%E7%AB%AF%E5%8C%96%E5%AD%A6%E5%93%81%E9%A1%B9%E7%9B%AE.pdf>`_.
 
+Vahidi and Zhao's published 2-ethylhexanol model gives propylene and
+carbon monoxide purchases about 37% above the stoichiometric feed and
+hydrogen at roughly 2.8 times the reaction requirement. The table
+leaves the fate of the excess material and the distillation heat open.
+The Anqing retrofit assessment confirms that an operating Chinese
+facility makes 2-ethylhexanol through the standard oxo-alcohol route.
+It describes separate finishing for octanol and butanols, with shared
+aldehyde production, steam and water treatment. It also records the
+recovery of tail gas and residues. The published plant data give an
+industrial comparison for the generic inventory. A helper still needs
+an allocation of the shared inputs and releases to the 2-ethylhexanol
+product, including steam for finishing and the syngas supply.
+`Vahidi and Zhao, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx>`_,
+`Anqing Shuguang retrofit assessment, sections 2.1–2.2 <https://qxb-img-osscache.qixin.com/qianlima/%E3%80%90%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA%E3%80%91%E5%85%B3%E4%BA%8E%E3%80%8A%E5%AE%89%E5%BA%86%E7%82%BC%E5%8C%96%E6%9B%99%E5%85%89%E4%B8%81%E8%BE%9B%E9%86%87%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B825%E4%B8%87%E5%90%A8/%E5%B9%B4%E4%B8%81%E8%BE%9B%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_256549846_161759516.pdf#page=42>`_.
+
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
 Its high-pressure gas uses the native Chinese supply, with the reviewed
@@ -11934,6 +14332,18 @@ and its dependent advanced high-strength steel inventory.
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
 `CLIC steel production and refining <https://clic.psi.ch/datasets/steel-production-and-refining-2/>`_.
+
+CLIC record 4584 is a separate Shandong coke-production inventory. Its
+published RAWCLIC row 98 records 1.333 kg of generic hard coal per kilogram
+of coke, without a coking grade or preparation basis. The existing Chinese
+hard-coal approval covers thermal uses and the UVEK supply represents steam
+coal. UVEK's generic coke model shows that its database also uses an
+unspecified hard-coal mix for coke, but that model uses a different regional
+supply and does not establish the grade of this Shandong purchase. Keep this
+link blocked until its coking-coal grade and supply basis are documented. A
+helper would need those inputs and would otherwise invent a product mix.
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, activity row 98 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+``UVEK 2025 Hard coal coke, at plant (GLO)``.
 
 Five Chinese graphite and borate inventories use hard coal for heat. The
 approved UVEK supply includes Chinese production, imports, freight, handling
@@ -11957,6 +14367,25 @@ purchase remains open.
 `Yang et al., alumina extraction fuel inputs, figure 1 <https://doi.org/10.1016/S1003-6326(19)65086-7>`_,
 `Bai et al., Gansu mining and beneficiation energy, table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `Sichuan bastnaesite process survey, coal and natural gas comparison <https://doi.org/10.3390/su132313205>`_.
+
+The Chinese lime-soda Bayer alumina inventory (4369) reuses two existing
+UVEK approvals. The workbook uses a generic chemical purchase for the
+study's unspecified flocculant. The native inorganic mix preserves that
+generic purchase and its recorded mass at the plant gate. The workbook
+routes the reported red mud mass to residual landfill on a dry reference
+basis. The native disposal proxy preserves the mass and uses positive
+treatment demand, Swiss containment and leaching, and no collection haul.
+The study gives no site moisture content or containment design. A survey
+of Chinese alumina plants documents dry and semi-dry disposal in China.
+The remaining exchange is a foreground issue. The study reports spent
+carbide slag, which the workbook links to fresh calcium carbide. A Bayer
+process patent describes wet carbide slag from PVC manufacture and its
+preparation. The study's slag grade, mass basis and preparation inputs
+still need confirmation before the exchange can be linked to UVEK.
+`Yang et al., figure 1 and section 3 <https://doi.org/10.1016/S1003-6326(19)65086-7>`_,
+`RAWCLIC workbook, PR9_Al_CN, rows 28, 29 and 34 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Liu et al., Chinese red mud disposal survey <https://doi.org/10.1016/j.jclepro.2014.06.080>`_,
+`Bayer carbide slag preparation, claims 1 and 2 <https://patents.google.com/patent/CN101708859B/zh>`_.
 
 The Qinghai gold and Chinese sulfate-route titanium dioxide inventories
 also use the native Chinese steam-coal mix. The gold study reports coal
@@ -12012,10 +14441,17 @@ The Pangang coke inventory (5012) buys unburned coal by mass and records
 the coking emissions separately. Its source workbook calls the input hard
 coal. Pangang's plant assessment identifies a blend of purchased washed
 coking coals with 9.5–10.5% ash and 24–26% volatile matter. The assessment's
-material balances use dry coal. The workbook gives no moisture basis for
-its coal input. UVEK's Chinese mine inventory includes
-preparation and represents ungraded hard coal. Its delivered Chinese mix
-models steam coal, with different supply regions and import routes. Pangang's
+material balances use dry coal. The Pangang and integrated ironmaking coke
+inventories (5012 and 4595) both use the generic Chinese hard-coal market
+for procurement and model coke production separately. The conversion
+keeps each published purchase mass and reuses the UVEK Chinese hard-coal
+supply for mining, preparation and delivery. UVEK's own coke inventory
+uses a general coal supply in a similar way. Its Chinese supply is about
+93% domestic and uses steam-coal trade statistics. Reported production
+and imports for 2019 imply about 86% domestic supply for coking coal.
+The native data use their own mine and delivery assumptions and give no
+plant-specific blend or moisture specification. The foreground coke yield,
+utilities and direct releases remain as published. Pangang's
 parent company identifies suppliers in southwest China, and Panjiang reports
 a long-term sales relationship with Pangang. The Tengqing preparation plant
 also identifies Pangang as a customer. Tengqing uses its own mine's coal
@@ -12023,14 +14459,15 @@ and some purchased coal, with dense-medium separation and fine flotation.
 Its washed product has 16–18% volatile matter, below Pangang's specified
 blend range. It is evidence for one potential blend component. The reported
 share of low-density material in that product describes its composition.
-A helper for the blend still needs a representative dry-product yield,
-preparation inputs, and a mine supply that accounts for washing only once.
-The Pangang coal link remains the only observed blocker for 5012. The
-Shandong and integrated Chinese coke inventories also use this generic
-market as a source of coking feed. The integrated ironmaking coke
-inventory (4595) now has the coal feed as its sole observed blocker.
-The workbook gives the mass charged to coke production. China’s
-Wujiamao mine and preparation plant approval documents recirculation
+A plant-specific supply model would need a representative dry-product
+yield, preparation inputs, and a mine inventory that accounts for washing
+once. The two coke inventories and the linked Pangang quicklime inventory
+(5013) pass with their dependencies. The Chinese coke inventory (4591)
+records credits for sulfur, benzene and coal tar. Its workbook gives no
+coal purchase or link to the separate coal production inventory (4590).
+That coal production inventory still needs a verified interpretation of
+its own coal purchase. China's Wujiamao mine and preparation plant
+approval documents recirculation
 of wash water and rail dispatch. Its water-discharge permit quantifies
 mine water separately. A prepared coking coal inventory still needs
 the output yield and grade, energy and mine methane on the same
@@ -12043,8 +14480,163 @@ production basis.
 `Guizhou Panjiang, 2026 interim report, coal production and customer relationships <https://static.cninfo.com.cn/finalpage/2026-08-22/1225490204.PDF>`_,
 `Shi and Du, Tengqing coal-preparation plant and product quality <https://m.fx361.com/news/2016/0119/17756881.html>`_,
 `RAWCLIC iron workbook, PR5_FeLiquid_CN rows 55–62 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 94–132 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`FOEN solid-fuel inventories, sections 3.1, 3.4 and 5.4 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_,
+`2019 Chinese coking coal production and imports, industry overview <https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0323/2020032300499.pdf#page=31>`_,
 `Wujiamao environmental assessment approval <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/202112/t20211208_963497.html>`_,
 `Wujiamao mine-water permit <https://huanghejg.mee.gov.cn/zfxxgk/xkjd/202410/P020241031639618461766.pdf>`_.
+
+The Chinese and Italian coke inventories (4591 and 4600) credit recovered
+coal tar by negative mass. UVEK's global coke-plant tar inventory represents
+the same recovered product at the plant gate. The mapping retains the
+negative kilograms. UVEK uses its own allocation and plant data, and the
+credit excludes the original market's delivery assumptions. The Chinese
+coke inventory's benzene and sulfur credits still need evidence of product
+quality. Commercial coke ovens can produce crude benzol and sulfur at
+different grades, so the workbook labels alone leave the displaced-product
+basis open for those two exchanges. The synthetic graphite inventory
+(4559) labels a purchase coal tar, and the corresponding graphite coating
+step uses coal-tar pitch. The coke-plant tar reference ends before pitch
+production. The graphite link still needs a finished pitch supply.
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 128–130 and PR6_Steel_IT row 109 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Radó-Fóty et al., coke oven gas cooling and tar recovery <https://link.springer.com/article/10.1007/s11367-025-02455-6>`_,
+`Graphite coating material in the Carrère-based process, Figure 1 and supplementary Table S3 <https://doi.org/10.1039/D5VA00171D>`_,
+`China Ministry of Ecology and Environment, coke-oven gas recovery products <https://www.mee.gov.cn/ywgz/fgbz/bz/bzjd/202501/t20250120_1100962.shtml>`_.
+
+Taranto's coke inventory (4600) credits ammonium sulfate by compound mass.
+The workbook's credit reconciles with the reported ammonium sulfate
+output per kilogram of coke. The operator's report confirms that the
+plant crystallises, dries and sells the salt in bulk as fertilizer.
+The study's inventory text identifies ammonium sulfate, and the plant
+report confirms the product despite the different label in Figure 2.
+The conversion uses the native European regional-storehouse supplier and
+retains the negative credit on the existing nitrogen basis of 0.212 kg
+nitrogen per kilogram of dry salt. The native inventory uses a rounded
+commercial grade and its own production and distribution assumptions.
+This review preserves the archive's substitution convention. The source
+study used allocation for its original steel-mill results.
+
+The Russian integrated steel inventory (4608) also credits coal tar and
+ammonium sulfate. Its workbook specifies substitution. Russian coke
+producers list raw tar for further processing and crystalline fertilizer
+with at least 21% nitrogen on a dry basis. Reuse the native coke-plant tar
+and the European regional-storehouse fertilizer. Both credits keep their
+negative sign. The tar keeps its original kilograms and the fertilizer
+uses the existing conversion to kilograms of contained nitrogen. The
+native suppliers use their own allocation and delivery assumptions. The
+steel workbook gives no displaced supplier or delivery distance.
+`RAWCLIC iron workbook, Russia rows 6 and 16–17 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Ural Steel, coke and coproduct recovery <https://en.uralsteel.com/about/production/>`_,
+`Altai-Koks, crystalline ammonium sulfate specification <https://altai.nlmk.com/en/our-business/products/>`_,
+`Severtar, coal tar processing <https://www.raincarbon.com/Upload/PDF/severtar-opening.pdf>`_.
+
+The Russian workbook assigns 414 kg of outgoing material per tonne of
+steel to its basic oxygen furnace slag row. Worldsteel's industry survey
+reports 275 kg of blast-furnace slag and 126 kg of basic oxygen furnace
+slag per tonne for the integrated route. The workbook quantity is close
+to the combined industry figure. Confirm which slags the row includes
+and their receiving operations before selecting a supplier or treatment.
+The industry figures provide a comparison for the reported quantity.
+`RAWCLIC iron workbook, Russia row 15 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Worldsteel co-products survey summary, p. 2 <https://worldsteel.org/wp-content/uploads/Co-Products-2020.pdf#page=2>`_.
+
+The Russian workbook reports 586 kg of hard coal per tonne of steel.
+The Russian best available techniques reference gives purchased dry coal
+for coking separately from injected pulverised coal and finished coke.
+For example, its Novolipetsk case uses 337 kg of coke and 104 kg of injected
+coal per tonne of pig iron. Combining those figures with the reported
+coking charge of 1.2 to 1.3 kg of dry coal per kilogram of coke gives about
+508 to 542 kg of coal per tonne of pig iron. This provides a comparison
+for two coal uses on a pig-iron basis. The workbook has a finished-steel
+basis and gives no split or moisture content. UVEK's supply review
+documents a steam-coal basis for the updated mixes. The archived entry
+still needs a suitable production and delivery model for its coal uses.
+`Russia BAT reference ITS 26-2022, Tables 2.14 and 3.14 <https://burondt.ru/NDT/NDTDocsDetail.php?UrlId=1846&etkstructure_id=>`_,
+`RAWCLIC iron workbook, Russia row 10 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`FOEN solid fossil fuel inventories, section 5.4 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_.
+
+Taranto's hard-coal purchase matches the study's coal input per kilogram
+of coke and coke dust. The release migrations split the purchase into 22
+country markets. All 22 links now use one medium-confidence helper
+specific to the published Taranto coke inventory. The native UVEK
+European and Italian generic mixes contain about 45% and 78% Russian
+coal, respectively. The archive names a market excluding Russia and
+Türkiye, and the steelworks receives mainly overseas raw materials.
+
+The helper uses national coking-coal import masses for 2010–2014 from
+Eurostat. The United States, Australia, Canada and Colombia account for
+about 97% of the eligible tonnes. Their shares are normalized to one
+kilogram. The regional UVEK mine inventories include preparation and
+use generic hard-coal technology. The four sources share one diesel-rail
+proxy and one ocean-freight inventory. The Canadian route represents
+rail from the Elk Valley to British Columbia's Westshore terminal and
+shipment via Panama and Gibraltar. The ocean model uses UVEK's full
+and empty voyage convention. Taranto receives the coal at the
+steelworks port, with onward handling by onsite conveyor. The import
+shares, mine technology and freight distances are representative
+assumptions. The published coal mass, coke yield and foreground
+exchanges are preserved.
+
+Taranto's row labelled light fuel oil has the same quantity as the
+anthracene oil purchase in Figure 2. The steelworks' permit confirms
+that the oil removes residual naphthalene from coke-oven gas. The
+supplier link represents the purchased make-up oil. The plant
+regenerates its wash oil separately. The permit records a shutdown of
+the original removal line in 2013, with a later proposal for restarting
+it. The native light fuel oil inventory covers petroleum fuel. The
+native creosote inventory uses coke production and provides no assay
+or separate coal-tar distillation stage. A verified supply for the
+wash-oil grade is still needed.
+`RAWCLIC iron workbook, PR6_Steel_IT rows 103 and 110 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Renzulli et al., section 3 and Figure 2 <https://doi.org/10.3390/su8080719>`_,
+`Taranto operating permit review, section CO-1, pp. 72–74 <https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=73>`_,
+`ILVA Taranto safety report, ammonium sulfate plant, p. 39 <https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=39>`_,
+`Port of Taranto, steelworks terminals <https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals>`_,
+`Eurostat Comext, annual Italian imports of coking coal (CN 27011210) <https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV>`_,
+`FOEN solid fuels, Table 3.6 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_,
+`Elkview coal operations technical report, section 5.1 <https://minedocs.com/24/Elkview_TR_12312022.pdf>`_,
+`Panama Canal Authority, FY 2010–2012 trade routes, Table 11 <https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf>`_,
+`NGA port distances, Publication 151 <https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf>`_,
+`European Commission iron and steel reference, tar distillation products <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=144>`_.
+
+The JICA engineering review reports fuel, electricity and separate
+heating and ejector steam for two coal-tar distillation designs. The
+fuel demand is 0.33–0.84 MJ per kilogram of tar across the two Otto
+designs. The Haixing assessment separately lists two anthracene-oil
+cuts, wash oil, pitch and other products. Its existing operation
+reports about 45 kWh of electricity, 87 m³ of coke-oven gas and
+137 kg of steam per tonne of tar. These totals cover the whole
+facility, including naphthalene refining and pitch modification.
+The proposed retrofit reports combined emissions from gas-fired
+heaters and the steam boiler. It leaves the anthracene fraction's
+share of common inputs open. To use these data in a focused helper,
+verify the cut suitable for Taranto's absorber and match the utilities
+and releases to the distillation stage, including the steam boundary.
+`JICA, coal-tar distillation, p. 28 <https://openjicareport.jica.go.jp/pdf/11511847_03.pdf#page=28>`_,
+`Haixing environmental assessment, Tables 3.1-4, 3.1-5 and 3.2.8-6 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_.
+
+The Nyborg permit identifies light and heavy anthracene oil at the
+primary distillation outlet. It places naphthalene-plant wash oil and
+finished creosote in separate downstream operations. In 2014 and 2015,
+the reported pitch, oils and intermediate naphthalene oil totalled
+0.994 kg per kilogram of tar processed. Reported process wastewater
+added another 0.018–0.019 kg per kilogram. These figures bound the
+process inventory but leave the output balance open. The permit allows
+purchased oil additions and does not report the two anthracene grades
+separately. The permit distinguishes tank releases from the measured
+distillation releases. It expresses the PAH result in benzo[a]pyrene
+equivalents, which describe the combined PAH mixture.
+
+The permit identifies natural gas and internally produced tar oils as
+the primary distillation heater fuels. It requires the operator to record
+fuel and electricity use. Its wastewater review documents oil separation
+and on-site biological treatment before the municipal sewer, with separate
+off-site industrial treatment for some streams. A helper still needs a
+compatible absorber grade and the quantities of distillation fuel,
+electricity and wastewater treatment on a common production basis. The
+Nyborg figures give a measured comparison for screening those quantities.
+`Danish EPA, 2017 Nyborg permit, technical report pp. 9–17 and baseline report section 2.1 <https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=107>`_,
+`Nyborg Municipality, 2026 wastewater review, sections 6d–6e <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8>`_.
 
 The Mangyuan mine expansion in Guizhou provides a washing design with
 grade, yield, magnetite and water on a common feed basis. The design
@@ -12059,6 +14651,27 @@ A prepared-coal helper remains open pending a suitable product assay, a
 reconciled electricity basis, flotation reagent quantities and mine
 methane emissions on the same production basis.
 `Mangyuan environmental assessment, Tables 2.5-7 to 2.5-9 and sections 2.5.10 and 11.2.3 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202203/P020251022577078767279.pdf>`_.
+
+The Xiangshui mine's public assessment separates its coking-coal and
+steam-coal washing lines. The provincial technical review lists Pangang
+among the main buyers of its washed coking coal. For the coking lines,
+the assessment's design balance sends 31.74% of the feed mass to clean
+coal, 24.78% to middlings and 43.48% to mineral rejects. That implies
+about 3.15 tonnes of raw feed per tonne of clean coal before assigning
+burdens to the middlings. The wash circuit reuses treated water and
+does not discharge wash effluent during normal operation. The reported
+make-up water is a shared estimate. The report also gives a 2021
+reject total across the whole wash plant. A mapping still needs the
+finished grade and moisture basis, the coking lines' utility and reagent
+loads, and an allocation basis for the saleable outputs. The mine's
+gas balance distinguishes ventilation from capture for power generation.
+Its design rates cover different parts of the mine and need reconciliation
+before they can be used to estimate annual methane emissions. The generic
+UVEK mine reference already includes preparation, so using it as raw
+coal feed for a second wash would count preparation twice.
+`Xiangshui mine environmental assessment, sections 3.2.8, 3.3, 4.2.4 and 13.2 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202211/P020250622776231658208.pdf>`_,
+`Guizhou technical review, section V on coal processing and sales <https://zrzy.guizhou.gov.cn/wzgb/zwgk/kyqgl/kyqgl/202412/P020241217356025335775.pdf>`_,
+`FOEN solid-fuel inventories, hard-coal production and supply mix <https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_.
 
 The linked liquid-iron inventory (4594) has a separate hard-coal purchase
 alongside coke from its own coking inventory. Li and colleagues' process
@@ -12108,17 +14721,94 @@ delivery.
 `NETL Chromium Products, tracked input flows <https://www.netl.doe.gov/projects/files/DF_Stage12345_M_chromium_products_2016.01.pdf>`_,
 `RAWCLIC chromium workbook, PR1–PR3 rows 20–22 <https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx>`_.
 
+The three ferrochromium worksheets use generic graphite by mass as a
+proxy for the NETL electrode paste. The approved UVEK milled graphite
+preserves the proxy and the separate furnace reductants. It covers
+mining and milling. The binder and electrode fabrication fall outside
+that process. The chromium-metal worksheet explicitly credits dry
+sodium sulfate from chromate conversion. Its signed mass agrees with
+the NETL by-product output on the same product basis. Reuse the
+approved European powder supply and keep the credit as a negative
+purchase. Both UVEK inventories end at the plant gate.
+`NETL Chromium Products, PS rows 24 and 34 <https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx>`_,
+`RAWCLIC chromium workbook, PR1–PR3 row 25 and PR4 row 26 <https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx>`_.
+
+The furnace worksheets use the same hard-coal market for two
+separate reductant rows. NETL distinguishes bulk coal from anthracite.
+The existing steam-coal approval applies to fuel use. Extending it
+to these rows requires a supported reductant grade and carbon basis,
+including a separate check for the anthracite input. The exact UVEK 2025
+catalog offers anthracite combustion as a stove service per megajoule.
+The furnaces need unburned anthracite by kilogram. The audit keeps
+these two reductant rows separate even though the archive assigns them
+the same supplier.
+`NETL Chromium Products, PS rows 18 and 22 <https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx>`_,
+`RAWCLIC chromium workbook, PR1–PR3 rows 19 and 23 <https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx>`_.
+
+In UVEK 2025, the stove inventory takes generic hard coal from the
+European regional mix. The South African hard-coal supply covers
+mining, preparation and storage on a country-average basis and
+does not specify an anthracite grade. Ferrochrome furnace trials
+report different fixed carbon and volatile matter for the two
+reductants. South Africa's Nkomati mine supplies anthracite to
+ferrochrome producers, but its public resource estimate for washed
+coal does not give a full operating inventory per kilogram shipped.
+The U.S. Life Cycle Inventory database has a public prepared
+anthracite process for Pennsylvania. Its mining and combustion
+datasets refer to one another, and its documentation identifies
+gaps in mine water and material balance. A helper for the
+ferrochrome recipes still needs a defensible production and
+delivery basis for the required grade. The three archived supplier
+rules are excluded from routine reuse for these furnace rows.
+`Mintek ferrochrome trials, Table IV <https://www.pyro.co.za/Mintek/Files/2007Curr.pdf#page=8>`_,
+`Afrimat operating update <https://www.afrimat.co.za/press-releases/afrimat-delivers-on-asset-integration-and-improved-performance/>`_,
+`Afrimat annual report, page 69 <https://www.afrimat.co.za/wp-content/uploads/wpfd/preview_files/Integrated-Annual-Report-2025%28991dd9faea5cbc36496c78470abec386%29.pdf#page=71>`_,
+`U.S. Life Cycle Inventory, processed anthracite at mine <https://www.lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/de182d9f-35b5-333a-8012-445b93549447>`_.
+
 The two closed-furnace scenarios and the chromium-metal scenario record
 petrol in machinery at energies within 0.2% of the NETL beneficiation
 LPG quantities expressed in megajoules on the corresponding product
-bases. The open-furnace amount differs substantially and needs
-confirmation of both fuel and quantity. In all four cases, the generic
-inorganic chemical row matches NETL's unspecified beneficiation
-flocculant. The tailings masses also match, but NETL does not establish
-the sulphidic classification used in the CLIC records. These exchanges
-remain open pending the corresponding fuel, reagent and waste reviews.
+bases. The scoped approval uses UVEK's Swiss propane–butane
+combustion inventory for the three reconciled quantities. Its
+reference is the fuel energy burned. The stationary boiler is a
+proxy for the unspecified beneficiation equipment and supplies
+fuel production and exhaust emissions. The conversion preserves
+the archived megajoules and the separate roasting heat and
+process emissions. The open-furnace amount differs substantially
+and remains under foreground review. All four recipes use the
+native inorganic chemical mix as a proxy for the unspecified
+flocculant and keep the beneficiation residue treatment separate.
 `NETL Chromium Products, PS rows 15, 17 and 30 <https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx>`_,
 `RAWCLIC chromium workbook, PR1–PR4 fuel, flocculant and tailings <https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx>`_.
+
+The chromium-metal inventory (4443) books the theoretical reaction
+water as a wastewater volume. The NETL water mass reproduces the
+RAWCLIC volume within 0.02% on the same allocation basis as the
+sodium sulfate coproduct. The conversion uses the existing Swiss
+class 3 unpolluted-water service to represent this hydraulic load.
+It keeps the water volume as a positive treatment demand, with the
+separate chromium release from beneficiation and the sodium sulfate
+credit. The approved service represents the modelled volume. The
+workbook gives no measured composition for an industrial effluent.
+The chromium-metal inventory and its downstream supply record (4444)
+now pass with all identified dependencies.
+`NETL Chromium Products, PS rows 34–38 and metal_refining rows 12–18 <https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx>`_,
+`RAWCLIC chromium workbook, PR4 rows 24–30 <https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx>`_,
+`Doka, volume-dependent wastewater treatment <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.
+
+The BAT4EVER low nickel matte and RAWCLIC global nickel matte recipes
+(3881 and 4735) reuse native milled graphite at the same positive
+kilograms as their published generic graphite purchases. The two
+GENESIS fuel-cell plant recipes (4283 and 4301) also reuse it for their
+combined graphite input to gas diffusion and microporous layer
+manufacture. The GENESIS authors use a portion of the purchased
+graphite as a material proxy for the microporous layer and model PTFE
+reinforcement separately. UVEK supplies European milled graphite at the
+plant gate.
+`BAT4EVER workbook, 0.Ni row 218 <https://zenodo.org/records/12724733>`_,
+`RAWCLIC nickel workbook, PR11 row 109 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`GENESIS 2040 workbook <https://zenodo.org/records/8155003>`_,
+`GENESIS 2050 workbook <https://zenodo.org/records/8250228>`_.
 
 The Chinese iron and liquid-iron furnace inventories (4588 and 4594)
 reuse plant-gate wood charcoal for the separate charcoal input in the
@@ -12314,6 +15004,29 @@ hybrids. Its four manufacturing inputs reproduce the archived diesel
 demand by mass.
 `GENESIS assembled assessment, long-term SOFC hybrid, PP processes sheet <https://zenodo.org/records/8250228>`_.
 
+Four GENESIS hybrid powerplant inventories (4275, 4282, 4299 and 4313)
+also reuse the approved UVEK copper cable. The original powerplant
+workbooks buy unspecified cable by mass and give no conductor gauge
+or insulation specification. The conversion uses the native reference
+of 1.04 kg per metre to preserve each recorded cable mass. It keeps
+the separate equipment, assembly and treatment exchanges. The UVEK
+factory-gate model uses its own conductor and insulation proportions.
+It represents the generic material purchase in the foreground.
+`GENESIS 2040 assessment, PP1. processes row 23 and Powerplant row 20 <https://zenodo.org/records/8155003>`_,
+`GENESIS 2050 assessment, PP processes row 20 in the PEMFC and SOFC workbooks <https://zenodo.org/records/8250228>`_.
+
+The same four GENESIS powerplants reuse the existing Swiss polyethylene
+incineration mapping for battery-pack packaging. In each workbook the
+two packaging rows add up to the archived waste demand after scaling
+to the powerplant. The three CCS power-plant dismantling inventories
+(41, 76 and 77) specify the same treatment for their incinerated
+polyethylene and retain their separate landfill demand. All seven links
+preserve the waste mass as a positive treatment demand. The native
+incinerator uses its own moisture, energy recovery and residue model.
+`GENESIS 2040 assessment, battery packaging treatment <https://zenodo.org/records/8155003>`_,
+`GENESIS 2050 assessment, battery packaging treatment <https://zenodo.org/records/8250228>`_,
+`Published CLIC archive, power-plant dismantling and aircraft powerplants <https://zenodo.org/records/24278693>`_.
+
 The Chinese gold, selenium, silver and copper telluride refining
 inventories (4541, 4925, 4940 and 4956) buy ammonium chloride for copper
 anode slime processing. All four use the previously approved native
@@ -12411,7 +15124,7 @@ European fleet and loading assumptions. The separate South African iron
 inventory needs its own regional rail review.
 `Boyce et al., ammonia inventory workbook <https://github.com/premise-community-scenarios/ammonia-prospective-scenarios>`_,
 `Dai et al., cobalt supply and transport <https://greet.anl.gov/files/update_cobalt>`_,
-`Weber et al., Table S14 <https://doi.org/10.1021/acs.est.8b02073.s001>`_,
+`Weber et al., Table S14 <https://doi.org/10.1021/acs.est.8b02073.s001>`__,
 `BAT4EVER workbook, 0.Cu rows 131–132 <https://zenodo.org/records/12724733>`_,
 `Messmer and Frischknecht, rail inventories, Table 4.10 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Rail-Transport-Services-v2.0.pdf>`_.
 
@@ -12553,7 +15266,7 @@ form. They need sourcing evidence for the finished commodity, including
 dry finishing and packaging if the reagent was delivered as a solid.
 `Takalani, South African plant data, Table 14 and Appendix D <https://open.uct.ac.za/server/api/core/bitstreams/80bfc837-7adf-4c4f-bdce-b2cc4dc82595/content>`_,
 `AECI flotation reagents and liquid supply <https://aecimining.com/brochure/Metallurgy/AECI-MC-COMPANY-BROCHURE.pdf>`_,
-`RAWCLIC source workbooks <https://zenodo.org/records/15075067>`_.
+`RAWCLIC source workbooks <https://zenodo.org/records/15075067>`__.
 
 The iridium inventory's potable-water purchase comes from company-wide
 water reporting. Its amount deducts softened water already carried by
@@ -12661,6 +15374,47 @@ and the other fuels and power. The proxy uses its own coking model
 and leaves finished-coke delivery outside the plant gate.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 59 and 146 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The original Chinese aluminium electrolysis study specifies calcium
+fluoride for tank maintenance and magnesium fluoride as an electrolyte
+additive. TianGong's transcription matches the quantities labelled
+calcium chloride and magnesium sulfate in the RAWCLIC workbook. The
+conversion uses native commercial fluorspar for the calcium fluoride on
+the original product mass basis and native milled graphite for the
+separately recorded graphite powder. Both end at the plant gate. The
+magnesium sulfate approval was withdrawn for this inventory because
+UVEK 2025 has no verified magnesium fluoride supplier.
+`Yang et al., section 3.2 <https://tnmsc.csu.edu.cn/EN/Y2019/V29/I8/1784>`_,
+`TianGong, aluminium electrolysis inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=a9d48d92-9954-4e9f-bedd-87540cf3b111&version=00.01.005>`_,
+`RAWCLIC aluminium workbook, PR9_Al_CN rows 52–56 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+Nine RAWCLIC electrolysis inventories use the native European aluminium
+fluoride plant for solid bath material. The background models share the
+same production estimate, which uses recovered fluorosilicic acid from
+phosphate processing without an upstream burden. UVEK uses a different
+alumina supply and electricity mix and ends before finished-product
+delivery. The Chinese electrolysis inventory also uses native European
+cryolite on the same solid-mass basis. Its hydrofluoric-acid route covers
+one of the synthetic routes in the original market. In the Chinese case,
+the supplier change attributable to cryolite was larger for metal and
+mineral resource use when compared with the recorded electricity demand.
+`RAWCLIC aluminium workbook, PR1–PR9 electrolysis rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Althaus et al., aluminium fluoride and cryolite, chapter 10 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_.
+
+The Zhejiang Xinhuan assessment gives a material balance for a
+commercial-grade magnesium fluoride line, including the saleable mass,
+water, wastewater and residual emissions. The line buys magnesium
+hydroxide, which also lacks a native UVEK 2025 supplier. A helper still
+needs that feedstock and the electricity and drying energy attributable
+to this line within the multi-product plant.
+`Zhejiang Xinhuan assessment, Tables 4.1-2 and 5.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf>`_.
+
+A Chinese patent describes commercial oxide- and carbonate-based
+magnesium fluoride routes as sources of aluminium-electrolysis additive.
+The oxide route could use the existing UVEK magnesia supply. It still
+needs industrial quantities for yield, utilities and waste treatment
+on the applicable grade basis.
+`Chinese patent CN101376514A, background and product applications <https://patents.google.com/patent/CN101376514A/zh>`_.
+
 The RAWCLIC beryllium hydroxide and Tasmanian ferromanganese inventories
 use the same named diesel generating-set combustion service. The
 existing UVEK approval retains the purchased fuel megajoules and uses a
@@ -12673,6 +15427,48 @@ kraft paper supply preserves that mass and ends at the mill gate.
 `RAWCLIC manganese workbook, PR2_FeMn_AU_Tasmania row 11 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC archive, aircraft hydrogen-storage record 4284 <https://zenodo.org/records/24278693>`_.
 
+The two 2050 GENESIS hydrogen storage systems use the same unbleached
+kraft paper supply. Both original workbooks specify two tanks per system
+and 0.30 kg of European kraft paper per tank. The conversion retains
+the 0.60 kg per system and the separate tank materials and manufacturing.
+UVEK uses its own fibre and energy inputs and ends at the paper mill.
+`GENESIS long-term PEMFC and SOFC workbooks, H2_storage rows 13, 25 and 30 <https://zenodo.org/records/8250228>`_.
+
+The two cryogenic tanks also share the existing carbon-fibre prepreg
+helper. Their engineering workbooks specify purchased prepreg before
+tank manufacture. The generic structural formulation approximates the
+cryogenic material on the recorded kilogram basis. For their vacuum
+insulation, both tanks use native Swiss expanded perlite. The native
+inventory covers mineral expansion and includes silicone treatment.
+The original workbooks give the insulation mass and leave the perlite
+grade and additives unspecified. Both purchases retain the separate
+tank manufacturing exchanges.
+
+Liquid epoxy paint for the vacuum pumps is the remaining supplier gap
+in both tank inventories. The native powder is measured dry, and the
+existing lorry cabin proxy uses a liquid alkyd formulation. A suitable
+epoxy supply needs a representative binder, carrier and solids content
+on the purchased kilogram basis. The engineering workbooks describe
+the paint as a non-qualified estimate.
+`GENESIS tank engineering workbooks, Use and Manufacturing sheets <https://doi.org/10.5281/zenodo.8155003>`_,
+`GENESIS assembled tank workbooks, H2_storage rows 13–45 <https://doi.org/10.5281/zenodo.8250228>`_,
+`Zheng et al., carbon fibre and epoxy prepreg in cryogenic tanks <https://doi.org/10.5772/intechopen.73127>`_,
+`NASA, expanded perlite for cryogenic vacuum insulation, section 2 <https://ntrs.nasa.gov/citations/20240000073>`_.
+
+The 2040 compressed-hydrogen vessel also uses the prepreg helper. Its
+engineering workbook gives a purchased mass of Japanese T1000 carbon
+fibre epoxy prepreg. The native fibre represents a standard-modulus
+PAN fibre, and the helper describes material production at the European
+plant gate. The engineering workbook's sea delivery from Japan falls
+outside that boundary. The same engineering workbook identifies the two
+ferrochromium-labelled purchases as carbon-steel valves and miscellaneous
+carbon-steel parts. The audit restores the combined mass with the
+existing delivered low-alloy steel supply. The separate stainless-steel
+purchase retains its own link. This inventory passes with its dependencies.
+`GENESIS 2040 pressure-vessel engineering workbook, Manufacturing rows 39 and 65–68 <https://doi.org/10.5281/zenodo.8155003>`_,
+`GENESIS 2040 assembled workbook, H2_storage rows 27 and 44–47 <https://doi.org/10.5281/zenodo.8250228>`_,
+`Toray T1000G fibre data sheet <https://www.toraycma.com/wp-content/uploads/T1000G-Data-Sheet_02.16.2024.pdf>`_.
+
 The two U.S. beryllium stages and the U.S. ammonium paratungstate
 inventory buy anhydrous liquid ammonia by kilogram. They reuse the
 European regional store, which supplies the same reagent and uses its
@@ -12680,6 +15476,47 @@ own feedstock and delivery mix. Water and recorded ammonia releases
 stay separate.
 `RAWCLIC beryllium workbook, PR1_Be_US rows 10 and 38 <https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC tungsten workbook, PR2_WC_US row 40 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The U.S. beryllium refining inventory (4393) also buys hydrogen fluoride.
+The supporting inventory lists the HF by chemical mass and accounts for
+ammonia and water separately. The scoped mapping keeps the archived HF
+mass and uses the native active-HF supply at the plant gate. UVEK uses its
+own European production model. The original market also includes recovered
+HF and final delivery.
+`Nuss and Eckelman, Supporting Table S3 <https://doi.org/10.1371/journal.pone.0101298.s001>`_,
+`RAWCLIC beryllium workbook, PR1_Be_US rows 35 and 38–42 <https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx>`_.
+
+The same beryllium study models metallic magnesium with a European
+plant-gate supplier. The A100 unit-process workbook names European
+primary magnesium for four components. Both foregrounds use UVEK's
+average European magnesium production and keep the recorded metal
+masses. This restores the original regional production boundary.
+The global market includes final delivery and a different production mix.
+`Nuss and Eckelman, Supporting Tables S3 and S38 <https://doi.org/10.1371/journal.pone.0101298.s001>`_,
+`Falk et al., A100 unit-process workbook, rows 657, 688, 720 and 753 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_.
+
+The two SHIFT6m camera inventories use the same elemental magnesium
+allowance. The German Spiro-OMeTAD inventory uses magnesium metal in its
+precursor synthesis and accounts for magnesium sulfate separately.
+All three retain their original metal masses. The scoped direct link uses
+European average magnesium production as a plant-gate proxy for the
+global market. Production technology and finished-metal delivery differ.
+`SHIFT6m original inventory, camera exchange 34 <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Roffeis et al., magnesium contribution and Spiro-OMeTAD precursor <https://doi.org/10.1039/D2SE00096B>`_.
+
+The three Volkart syngas inventories label both magnesium and scrap iron
+as bed material. The Güssing reference describes an olivine bed and uses
+silica sand as its inventory proxy. UVEK has olivine quarrying and a
+comminution inventory for 10 µm powder. The gasifier uses coarser
+particles. An olivine link needs the total bed-material mass and a supply
+that includes the appropriate sizing. The Shandong steel workbook also
+buys generic magnesium. The underlying study identifies magnesium oxide
+in its supply chain. The steel exchange still needs confirmation of its
+material and mass basis.
+`Published CLIC archive, records 69–71 and 4583 <https://zenodo.org/records/24278693>`_,
+`Jungbluth et al., Bioenergy, section 18.4.8 <https://pubdb.bfe.admin.ch/en/publication/download/2616>`_,
+`Kirnbauer and Hofbauer, Güssing bed material, particle size <https://doi.org/10.1016/j.powtec.2013.04.022>`_,
+`Ma et al., Shandong steel study <https://doi.org/10.1016/j.jenvman.2018.07.027>`_.
 
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses
@@ -12766,6 +15603,22 @@ and a way to assign the site's wastewater and other releases to pitch.
 `Danish Environmental Protection Agency, 2022 pitch production permit, process heater appendix <https://dma.mst.dk/vis-sag/1533593>`_,
 `Nyborg Municipality, wastewater review, sections 6 and 7 <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf>`_.
 
+The Xinhe plant design gives a balance for distilling high-temperature
+coal tar and modifying the residue to make binder pitch. It projects
+72,573 tonnes of modified pitch and 70,075 tonnes of other products from
+150,000 tonnes of coal tar per year, with separate work-up reagents and
+post-treatment air releases. Its fuel balance assigns 8.64 million of
+the 11.15 million standard cubic metres of natural gas to on-site steam
+generation. Counting the full gas input and the steam as purchases
+would double count that boiler. The listed 6 tonne/hour boiler could
+make at most 43,200 tonnes of steam during the stated 7,200 operating
+hours, below the 66,000 tonnes in the utility table. The product plan
+also lists 73,503 tonnes of pitch, about 1.3% above the material balance.
+The water diagram uses recycled process water for pitch cooling. The
+steam balance and the separation of pitch-specific and joint burdens
+still need reconciliation.
+`Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
+
 Fourteen RAWCLIC anode-paste and liquid-aluminium inventories use German
 packed high-alumina refractory for the recorded refractory purchases. The
 native plant models brick production and packing. Its boundary ends at
@@ -12797,8 +15650,7 @@ unsaturated polyester for the resin fraction of a glass-filled
 component. The conversion keeps the published resin and glass-fibre
 purchases and the separate moulding service. The resin proxy uses
 European production at the plant gate and omits the original market's
-embedded finished-product delivery. The pack still has other supplier
-gaps.
+embedded finished-product delivery.
 `Published CLIC archive, record 3982 and the three exchanges from supplementary row 53 <https://zenodo.org/records/24278693>`_.
 
 The eight Glans vehicle packs use existing UVEK suppliers for ABS,
@@ -12807,10 +15659,35 @@ published workbook confirms the corresponding positive material
 masses per kilowatt-hour of pack capacity and the separate injection
 moulding. The generic plastic row uses the study's PA6 proxy. The
 native European profiles end at the plant gate, so generic market
-distribution is omitted. The PET and polycarbonate approvals apply
-to the identified material rows. The workbook also uses PET for PBT
-and polycarbonate for PEI. Those two material proxies remain open.
+distribution is omitted. The PET and polycarbonate approvals cover
+the identified material rows, including the study's choices of amorphous
+PET for PBT and polycarbonate for PEI. For glass-filled PBT, the conversion
+keeps the workbook's 70% resin and 30% glass fibre as separate purchases
+and preserves moulding for the full component mass. The approvals apply
+to the identified pack exchanges and retain the archived quantities.
 `Glans et al., supplementary workbook 2, LCI per kWh and material mapping sheets <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_.
+
+The Mercedes EQS pack now passes with its dependencies. A helper retains
+the workbook's injection-moulded composite proxy at the published mass.
+It combines UVEK sized carbon fibre before weaving, PA66 resin, electricity
+for compounding and the native injection moulding service. It uses a
+published 30% fibre formulation and the native moulding yield. The energy
+for compounding uses a published estimate for glass-filled polyamide.
+The workbook gives no measured fibre grade or resin formulation for this
+component. Finished delivery was within 10% of the source market score
+in each of the 16 EF 3.1 indicators screened.
+`Glans et al., supplementary workbook 2, LCI per kWh row 14 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`Hermansson et al., section 3.1 <https://doi.org/10.1007/s11367-022-02039-8>`_,
+`Ensinger, commercial PA66-CF30 grade <https://www.ensingerplastics.com/en-us/compounds/tecacomp-pa66-cf30-black>`_,
+`EuCIA, compounding energy, Table 2 <https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload>`_.
+
+Four Glans packs use feldspar as the published mica proxy. The native
+European plant supplies the same modelled mineral and preserves the
+archived masses per kilowatt-hour of capacity. At those doses, finished
+freight was within 0.1% of the combined wrought aluminium, copper cathode
+and low-alloyed steel inputs in each pack across all 16 EF 3.1 indicators
+screened. The uncertain native production inventory ends at the plant gate.
+`Glans et al., supplementary workbook 2, LCI per kWh row 28 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_.
 
 The same workbook uses ceramic tile for the ceramic fraction of the
 fuses and PCI-bus connectors for the generic connector purchases. The
@@ -12894,6 +15771,36 @@ allocation. UVEK uses its own sourcing, network and loss models.
 `Weber et al., supporting Tables S11 and S13 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `Published CLIC archive, records 1407 and 1417 <https://zenodo.org/records/24278693>`_.
 
+Both Weber steelmaking foregrounds also reuse German packed basic
+refractory. Table S13 specifies a separate South African low-voltage
+purchase for the vanadium slag (1417). It uses the native national
+grid at the recorded kilowatt hours and preserves the distinct
+medium-voltage purchase. The slag foreground reuses the existing
+ethylene glycol, FeSi75 and technical molybdenum trioxide supplies
+at the recorded masses. The alloy grade is a procurement proxy for
+an unspecified ferrosilicon grade. The two glycol links created by
+version migration use the same European production model and keep the
+total mass. The European share includes its existing delivery service.
+The separate spent solvent goes to Swiss hazardous incineration. The
+unsorted scrap leaves at the recycling cut-off with its negative mass.
+Table S12 allocates the production burden between the steel and
+vanadium slag. The conversion preserves that allocation.
+`Weber et al., supporting Tables S11–S13 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Published CLIC archive, records 1407 and 1417 <https://zenodo.org/records/24278693>`_.
+
+Weber's pre-reduced magnetite inventory (1415) buys conventional tap
+water separately from process water. The native South African tap-water
+distribution model supplies the recorded kilograms at the point of use.
+The original study gives the purchased tap water by mass and the separate
+process water by volume. The native model uses its own treatment,
+network and water-balance assumptions. The spent-solvent and waste-oil
+rows still need a quantity check. Their combined regional amounts in
+the archive each reconstruct to about 56 percent of the corresponding
+published batch total on the stated output basis. The use of lognormal
+medians accounts for only a small part of the difference.
+`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Published CLIC archive, record 1415, archived amount and uncertainty notes <https://zenodo.org/records/24278693>`_.
+
 The graphite purification inventory (2003) reuses the same 15 regional
 deliveries. Its archive used 38.3 MJ per cubic metre to express the
 published drying energy as a volume. For this exchange, reverse that
@@ -12914,7 +15821,7 @@ al. The ecoinvent release migrations identify that market as loose
 milled limestone. Reuse the Swiss mill for this mass. The native
 inventory uses Swiss quarrying and milling and ends at the plant gate.
 `Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
-`Ecoinvent 3.11 change report, section 10.3 and Table 68 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_.
+`Ecoinvent 3.11 change report, section 10.3 and Table 68 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`__.
 
 The same magnetite inventory records active sodium hydroxide and process
 water separately. The two outstanding branches of its historical global
@@ -12925,17 +15832,163 @@ with the foreground.
 `Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `Published CLIC archive, record 1415 <https://zenodo.org/records/24278693>`_.
 
-Two legacy lime purchases remain open. The ferroniobium inventory (4742)
-combines concentration and metal production. Its sources describe
-hydrated lime at concentration and lime flux at metal production. The
-archived purchase needs a stage and a chemical form. The US silica-sand
-inventory (4935) covers magnetic separation. A related published silica
-sand inventory uses packed milled lime at a different dose. The lime form
-for the archived magnetic-separation route remains uncertain.
-`Da Silva Lima et al., ferroniobium inventory <https://doi.org/10.1016/j.jclepro.2022.131327>`_,
-`Dolganova et al., ferroniobium inventory <https://doi.org/10.1007/s11367-019-01714-7>`_,
-`Smith et al., silica-sand inventory, Table A1 <https://doi.org/10.2172/2311142>`_,
-`Published CLIC archive, records 4742 and 4935 <https://zenodo.org/records/24278693>`_.
+The published Araxá ferroniobium inventory (4742) buys prepared scrap and
+ferrosilicon. Native European sorted and pressed scrap and the existing
+Chinese FeSi75 procurement model cover the two purchases on the recorded
+alloy and scrap mass bases. The ferrosilicon assay and sourcing are
+unspecified. The archived lime and silica sand sum to the primary study's
+metallurgy chemicals total. The study lists hydrated lime separately among
+the concentration chemicals. The published analysis of Araxá slags
+identifies calcium oxide flux. The metallurgy row therefore uses native
+loose milled quicklime at the recorded mass, with Swiss production and a
+plant-gate boundary. Both the ferroniobium and the niobium pentoxide
+inventory (4746) use the existing refinery-gate petroleum coke supply for
+their modelled unburned fuel purchase. It retains the fuel mass and the
+foreground combustion boundary. The refinery uses European crude and
+production assumptions. These five links use existing suppliers. Both
+inventories retain additional background gaps. The workbook's separate
+contained-niobium activity confirms that the ferroniobium production
+reference is an alloy with nominally 66% niobium by mass.
+Both records also have a negative wastewater-service link. The published
+rows do not say whether this is a return flow, a treatment credit or a sign
+convention, and do not identify the stream quality or receiving treatment.
+The existing UVEK wastewater helper is based on other, explicitly balanced
+water flows. Keep these two links blocked until the sign and treatment are
+confirmed; a matching cubic-metre unit alone does not establish the same
+service. No additional helper is justified from the available evidence.
+`RAWCLIC niobium workbook, PR1 and PR2 <https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx>`_,
+`Da Silva Lima et al., ferroniobium and oxide inventories <https://doi.org/10.1016/j.jclepro.2022.131327>`_,
+`Mitchell and Mariano, analysis of Araxá ferroniobium slags <https://doi.org/10.1180/minmag.2016.080.009>`_.
+
+The separate EPR niobium inventory (3644) buys ferroniobium on the same
+66% alloy basis. The old UVEK candidate points to nylon 66, an unrelated
+material. The matching alloy grade in the published Araxá inventory makes
+it a candidate supplier. That chain still needs its furnace electrode
+and wastewater links, and the EPR purchase needs a verified delivery
+boundary before reusing the Araxá supply.
+`Published CLIC archive, records 3644 and 4742 <https://zenodo.org/records/24278693>`_.
+
+The two Araxá inventories and the pre-reduced magnetite inventory (1415)
+use native German activated bentonite as their pellet binder. Both
+background inventories represent a mix of activated clay grades and
+include mining, activation, milling, drying and wastewater treatment.
+The native pellet production inventory also uses this German supplier.
+Keep the positive binder kilograms, including the inherited dose in the
+magnetite inventory. The German supply ends at the processing plant and
+uses its own activation mix and operating data.
+`CBMM pyrometallurgical refining and pellet preparation <https://assets.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-evolution-of-fenb-manufacturing-1.pdf>`_,
+`Building products inventory report, Part XIX, section 5.5 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_,
+`FOEN iron and steel inventory, Table 5 <https://www.bafu.admin.ch/dam/it/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
+
+The niobium pentoxide workbook uses the same generic inorganic chemical
+supplier for two different stages. The smaller purchase is the combined
+concentration allowance. The larger purchase is the combined mass of
+potassium hydroxide, sodium hydroxide and sulfuric acid used to process
+the oxide. The study gives stage totals and leaves the proportions and
+concentrations open. Both exchanges reuse the native twenty-chemical
+average and keep their individual masses, the separate bentonite demand
+and the wastewater volume. The average represents the workbook's
+generic chemical proxy. It uses its own product mix and supply boundary.
+`Da Silva Lima et al., Table 2 <https://doi.org/10.1016/j.jclepro.2022.131327>`_,
+`RAWCLIC niobium workbook, PR2 rows 16 and 19 <https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx>`_.
+
+The two Araxá inventories buy industrial LPG by mass. The European
+refinery propane–butane mix preserves the original fuel kilograms and
+the foreground's combustion boundary. The proxy uses its own European
+crude supply and refining allocation and ends at the refinery gate.
+The Brazilian blend and distribution to the plant are unspecified.
+The ferroniobium workbook also records the concentration chemicals as
+one mass. The existing native inorganic chemical basket preserves that
+generic purchase. It uses its own mix and does not resolve the named
+individual processing aids. The oxide inventory records two purchases
+against the same source market, including a larger allowance for the
+oxide processing acids and alkalis. Their use remains open.
+`RAWCLIC niobium workbook, PR1 rows 13 and 16 and PR2 rows 10, 16 and 19 <https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx>`_,
+`Da Silva Lima, Tables 3.1 and 3.2 <https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E>`_,
+`Jungbluth et al., European refinery inventories <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
+
+The ferroniobium study assigns 15% of its aluminium charge to secondary
+metal. That share matches the archived post-consumer scrap purchase.
+Native European secondary aluminium from old scrap represents recycled
+metal supply by the same positive mass, including scrap preparation,
+remelting and casting. The proxy ends at the metal plant gate, before
+powder preparation and final delivery.
+`RAWCLIC niobium workbook, PR1 rows 21–22 <https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx>`_,
+`Da Silva Lima, Table 3.1 <https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E>`_,
+`CBMM standard ferroniobium declaration <https://www.environdec.com/library/epd12952>`_.
+
+Both Araxá workbooks record a separate refined-oil purchase alongside
+diesel combustion. The underlying study identifies the renewable fuel
+as biodiesel. The recorded kilograms use native Brazilian soybean
+methyl ester at the esterification plant. Soybean oil was the predominant
+Brazilian biodiesel feedstock in the study year. The site blend and its
+delivery are unspecified. One shared helper preserves the recorded
+diesel megajoules and UVEK's 35 fossil machinery exhaust exchanges along
+with the equipment, lubricant and used-oil treatment. It replaces the
+native blended fuel with a legacy fossil-only UVEK supply at the same
+fuel mass per megajoule. The helper retains Swiss machinery and regional
+fuel storage as proxies. The separate biodiesel link covers production
+at the plant gate. Both links preserve the archived combustion boundary.
+`RAWCLIC niobium workbook, PR1 rows 17–18 and PR2 rows 11–12 <https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx>`_,
+`Da Silva Lima, fuel composition and modelling notes, Tables 3.1 and 3.2 <https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E>`_,
+`Brazilian National Agency of Petroleum, 2019 biodiesel feedstocks, Table 4.13 <https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2023/anuario-2023.pdf/%40%40download/file>`_.
+
+In 2019, Araxá settled process water in lined tailings ponds and returned
+most of it to production. Part of the stream passed through the industrial
+effluent treatment plant (ETEL) before release to the Pirapitinga stream.
+Sanitary sewage passed through a separate treatment plant first. At the
+industrial outfall (EFT), the March and September 2019 samples measured
+320.27 and 517.24 mg/L of chloride, 1.48 and 2.33 mg/L of fluoride, and
+0.11 and 0.19 mg/L of total barium, respectively. These are two samples
+of the treated discharge from the site. The annual site water balance
+reports 2,523 megalitres discharged to surface water in 2019. A treatment
+inventory per cubic metre would need the relationship between the
+archived wastewater volumes and the plant's treated and discharged
+volumes, along with the treatment's inputs and residue handling. Keep
+both wastewater links open. The existing UVEK approval covers treatment
+of unpolluted water. The 2025 oxide line permit covers a later plant
+configuration.
+`CBMM 2019 outfall samples, Labware 2206552 and 2382406 <https://cbmm.com/-/media/cbmm/pdf/barragens/2024/barragem-5--setembro.pdf#page=310>`_,
+`CBMM annual water balance <https://cbmm.com/reports/sustainability-report-2021/dimensao-ambiental/en.html>`_,
+`CBMM 2023 operating report, water and effluent management <https://cbmm.com/relatorio-sustentabilidade/assets/files/cbmm-relatorio-completo.pdf>`_,
+`Minas Gerais oxide line permit, sections 2.4–2.5 <https://sistemas.meioambiente.mg.gov.br/licenciamento/uploads/IGTiPT5OotAQbICcnWOUsTRa9sOn0wgx.pdf>`_.
+
+The two Araxá inventories still need a furnace graphite electrode
+supply. Their source study identifies a graphite electrode and the
+workbook represents it with a battery anode supply. The Minas Gerais
+permit records graphite electrode scrap from the dephosphorisation
+and metallurgy departments, and the producer documents electric arc
+furnaces in ferroniobium production. The archived inputs give no
+electrode dimensions or power class. The Graphite India
+plant study gives purchased coke and pitch, freight, electricity and
+water per kilogram of finished electrode. Its listed coke and pitch
+total 1.491 kg per kilogram of electrode. The separate fuel table also
+records carbon burning and pitch volatile losses. The rows need to be
+reconciled with internally reused material, furnace emissions and
+residues before they can support an electrode inventory. The scope of
+the electrode grade and binder pitch supply also need confirmation.
+`Da Silva Lima et al., process inputs <https://doi.org/10.1016/j.jclepro.2022.131327>`_,
+`Minas Gerais Araxá operating review, Table 4 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/XJpfdM_NTeXQ1GMjaB_GblG-CFEUFf8A.pdf>`_,
+`CBMM, metallurgy and refining process description <https://cbmm.com/assets/infographic/en/index.html>`_,
+`Graphite India plant inventory, pp. 10–14 <https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf>`_.
+
+An independent TBEA plant design follows large graphitised furnace
+electrodes from raw petroleum coke through calcination, baking,
+graphitisation and machining. Per kilogram of finished electrode, the
+balance lists about 0.919 kg of fresh raw petroleum coke, 0.372 kg of
+solid pitch and 0.434 kg of fresh metallurgical-coke packing material.
+The design budgets 4.5 kWh of electricity, 0.18 standard cubic metres
+of natural gas and 0.88 litres of fresh water per kilogram.
+The plant returns its own offcuts to electrode manufacture and sells
+some used furnace packing. Its waste list separates recovered packing,
+controlled air releases, landfill solids and tar sent for hazardous
+waste treatment. The design's product meets a standard for large
+submerged-arc furnace electrodes. The native baked anodes use refinery
+bitumen and include cast iron. The TBEA design gives a basis for testing
+a separate electrode inventory. The fit to the Araxá grade, purchased
+binder supply, allocation to coproduct packing and residue treatments
+still need review.
+`TBEA graphite-electrode assessment, Tables 3.3-1 and 3.5-1 and section 3.5.3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202403/c07911a39c2f40f1a213fe483791ed3b/files/%E9%80%81%E5%AE%A1%E7%A8%BF-%E7%89%B9%E5%8F%98%E7%94%B5%E5%B7%A5%E7%A1%85%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A710%E4%B8%87%E5%90%A8%E5%A4%A7%E8%A7%84%E6%A0%BC%E7%9F%B3%E5%A2%A8%E5%8C%96%E7%94%B5%E6%9E%81%E9%A1%B9%E7%9B%AE.pdf>`_.
 
 Ten chemical, hydrometallurgical and mineral-processing inventories use
 the native European steam heat supply. Their published background
@@ -13012,7 +16065,7 @@ Liaoning scenario for industrial procurement. UVEK supplies the acid and
 vehicle inventories. Four other foregrounds record an acid credit or
 combine a purchase and credit, so the delivered-purchase approval excludes
 those foregrounds.
-`RAWCLIC source workbooks <https://zenodo.org/records/15075067>`_,
+`RAWCLIC source workbooks <https://zenodo.org/records/15075067>`__,
 `Chinese fertilizer procurement scenario, table 2 <https://www.chinaagrisci.com/EN/abstract/abstract23805.shtml>`_.
 
 Thirteen more sulfuric acid purchases use existing delivery models.
@@ -13039,7 +16092,7 @@ mass and the conversion retains both Zhangjiagang purchases separately.
 The alumina study identifies steam as process energy. The Shandong
 energy survey includes steam in sintering, coking and blast-furnace
 ironmaking, and the Zhangjiagang plant documents imported process
-steam. The Shandong coke inventory's steam entry is about 145 times
+steam. The Shandong coke inventory (4584) has a steam entry about 145 times
 the steam demand in the two other published Chinese coke recipes.
 It remains open pending confirmation of its unit and reference basis.
 `RAWCLIC aluminium, iron and lithium workbooks <https://zenodo.org/records/15075067>`_,
@@ -13460,21 +16513,26 @@ pass their own supplier checks. Storage still has separate supplier gaps.
 `Doka, inert material landfills <https://www.doka.ch/13_III_Landfills.pdf>`_.
 
 Two other solvent-capture inventories label their supplier industrial
-steam and explicitly specify high-temperature process heat. Their heat
-amount comes from the National Academies estimate for the complete
-liquid-solvent process. Its calciner runs at about 900 °C. The existing
-UVEK chemical-plant steam approval covers solvent regeneration and other
-steam duties. These two variants need a documented split between calciner
-heat and the duties that can use steam, or clarification of the published
-scenario, before choosing a supplier.
+steam. National Academies Table 5.2 assigns 3.18 MJ per kilogram of
+captured CO₂ to heating and drying and 6–9 MJ to about 900 °C calcination.
+These add to the archive's 9.18–12.18 MJ. The calciner accounts for 65–74%
+of the total thermal duty. The existing UVEK chemical-plant steam
+approval covers steam duties. The published thermal total includes the
+separate high-temperature duty.
 `CLIC industrial-steam capture scenario <https://clic.psi.ch/datasets/carbon-dioxide-captured-with-a-solvent-based-direct-air-capture-system-1mtco2-with-industrial-steam-heat-and-grid-electricity/versions/1.0.0/>`_,
 `Qiu et al., liquid-solvent capture technology <https://doi.org/10.1038/s41467-022-31146-1>`_,
-`National Academies, chapter 5, table 5.2 and figure 5.3 <https://www.ncbi.nlm.nih.gov/books/NBK541435/>`_.
+`National Academies, chapter 5, Table 5.2 and Figure 5.3 <https://www.ctc-n.org/sites/default/files/resources/negative_emission_technologies.pdf#page=154>`_.
 
 The audit flags the heat exchange in both publications (1771 and 1772).
-A gas-fired or electric calciner would change the published energy
-scenario. The foreground review needs to establish the intended calciner
-heat source and how much of the recorded demand is for steam duties.
+The remaining question is what supplies the calciner in the published
+steam scenario. The reference study assumes oxy-firing. Its oxygen demand
+and co-captured combustion CO₂ differ from a model buying heat from a
+boiler. Assigning an electric or gas-fired calciner would require a
+revised foreground scenario with that energy and gas balance. The
+heat-pump and hydrogen variants purchase electricity and hydrogen fuel,
+respectively. Their matched UVEK suppliers cover those purchases. The
+calciner design and the stated thermal assumptions remain foreground
+model limitations.
 `CLIC capture and storage variant <https://clic.psi.ch/datasets/carbon-dioxide-captured-and-stored-with-a-solvent-based-direct-air-capture-system-1mtco2-with-industrial-steam-heat-and-grid-electricity/>`_,
 `McQueen et al., thermal and electric calciner designs <https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2020.618644/full>`_.
 
@@ -13522,6 +16580,81 @@ link clears the cement direct-separation and biomass-fermentation variants.
 `National Academies, solvent capture energy, Figure 5.3 <https://www.nationalacademies.org/read/25259/chapter/7>`_,
 `ecoinvent 3.11 change report, PVC markets <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_,
 `Swiss Federal Roads Office, standard transport distances <https://www.astra.admin.ch/dam/astra/fr/dokumente/standards_fuer_nationalstrassen/astra_8b001_anwendung_der_oekobilanz.pdf.download.pdf/8B001d.pdf#page=27>`_.
+
+The lithium–sulfur battery installation, hydrogen refuelling station
+and two Chinese titanium dioxide production inventories (1195, 2031,
+4967 and 4970) reuse the same delivered normal-strength concrete. Each
+retains its purchased volume. The hydrogen station's original purchase
+splits into Austrian and rest-of-world supplies during the migration.
+Both shares use the existing Swiss recipe, with its own cement mix and
+road delivery.
+The lithium–sulfur battery rack (1192) reuses generic copper cable for
+the wiring and the native desktop power-supply fan for the study's
+cooling proxy. The cable conversion uses 1.04 kg per metre. The fan
+keeps the published mass and covers manufacture at the plant gate.
+`Wickerts et al., supporting Tables S27 and S30 <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
+`CLIC hydrogen refuelling station materials <https://clic.psi.ch/datasets/hydrogen-refuelling-station/>`_,
+`RAWCLIC titanium workbook, PR1 row 13 and PR2 row 15 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
+
+The stationary lithium–sulfur and vanadium-flow battery inventories
+(1195 and 1401) use the native 500 kW inverter as their documented
+hardware proxy. The electric-drive assembly for the container ship
+(3790) uses the same inverter as a mass-based manufacturing proxy.
+The conversion preserves the respective power and mass sizing assumptions
+and each recorded demand. The native European inventory includes
+manufacturing and specified disposal. The marine model keeps retirement
+within the inverter proxy.
+`Wickerts et al., supporting Table S30 <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
+`Weber et al., supporting section 1.4.4 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Jungbluth et al., photovoltaic inverter inventory, Table 11.26 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=130>`_.
+
+The container ship assembly (3790) also uses the native global NMC111
+prismatic battery pack per kilogram. The pack includes the cells,
+housing, cooling materials and battery management system. The link
+preserves the published mass of the purchased packs and leaves
+retirement on its own exchange. UVEK uses its own manufacturing and
+freight assumptions. Finished-pack delivery contributed less than
+10 percent in each of the 16 EF 3.1 indicators screened for the source
+market. This approval covers the CLIC buffer pack in assembly 3790.
+`CLIC container ship drive and buffer battery <https://clic.psi.ch/datasets/electric-drive-and-buffer-battery-assembly-container-ship/>`_,
+`Swiss Federal Office for the Environment, lithium-ion battery inventory <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=22>`_.
+
+The propulsion motor exchange in 3790 still needs a manufacturing and
+retirement model on a verified finished-motor mass basis. The native
+vehicle motors supply different equipment and boundaries. ABB's AMI
+710 declaration describes an induction motor used for applications
+including marine propulsion and reports manufacturing inputs and
+recycling. It leaves the finished motor mass and the treatment of
+production scrap in the reported material totals to be verified before
+those inputs can support a mass-based helper.
+`ABB AMI 710 environmental product declaration <https://library.e.abb.com/public/ada630f840b9a73dc1257600002bd83a/AC%20machine%2C%20Type%20AMI%20710%2C%209400%20kW.pdf#page=2>`_.
+
+The Chinese manganese inventory (4682) purchases glued laminated timber
+with an average glue mix. Native regional stock supplies the same cubic
+metre reference and includes road and rail freight. Swiss and European
+wood supply, adhesive and delivery assumptions represent the generic
+purchase requested in the source workbook.
+`RAWCLIC manganese workbook, PR1 row 14 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_,
+`Werner et al., glulam at regional storage, section 16.2 <https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=99>`_.
+
+The hydrogen station reuses the native chromium-steel machining process,
+European copper stock and assembled control electronics. Its material
+purchases remain separate from fabrication. The 2040 and 2050 GENESIS
+intercooler and humidifier models use the same machining process. The
+110 MW solar tower construction uses the same control electronics on
+the mass basis specified for its nine-hour storage design.
+
+The station's foundation waste now links to a two-input collection and
+landfill model. It retains each kilogram of waste as a positive treatment
+demand. The Swiss construction landfill handles the concrete. Its own
+freight inputs carry landfill infrastructure materials. For hauling the
+waste itself, the conversion uses the Bavarian concrete demolition
+study's 20 km landfill scenario and the native European lorry service.
+The actual receiving landfill and haul distance are unspecified.
+`CLIC hydrogen refuelling station materials and discard <https://clic.psi.ch/datasets/hydrogen-refuelling-station/>`_,
+`GENESIS, 2040 and 2050 intercooler and humidifier worksheets <https://zenodo.org/records/8250228>`_,
+`Gasa et al., solar field inventory, Table 2 <https://doi.org/10.1016/j.est.2022.105219>`_,
+`Bavarian concrete demolition study, 20 km landfill scenario <https://www.lbb-bayern.de/fileadmin/news/20210804-Abschlussbericht-Oekobilanz-Abbruchrecycling.pdf#page=30>`_.
 
 Both cement capture variants with monoethanolamine pass with their
 identified dependencies. The direct water link uses treated European tap
@@ -13669,6 +16802,25 @@ demand. The UVEK service uses its own collection and recovery model.
 Chemistry-specific recovery and treatment outcomes remain unverified.
 `Published CLIC archive, records 3716 and 3742–3744 <https://zenodo.org/records/24278693>`_.
 
+The lithium–sulfur capacity inventory (1427) and the sodium-ion cell
+inventory with retirement (3797) explicitly choose that same generic
+treatment proxy. Each sends the mass it buys to treatment once. The
+capacity inventory accounts for controls and cooling separately. The
+sodium-ion inventory keeps its cell supply and delivery separate. The
+native service preserves the waste mass as positive treatment demand
+and uses its own collection and residue handling. It represents the
+published scenario, with chemistry-specific recovery still unverified.
+`CLIC lithium–sulfur capacity inventory <https://clic.psi.ch/datasets/market-for-battery-capacity-li-sulfur-li-s/>`_,
+`CLIC sodium-ion cell inventory and use limitations <https://clic.psi.ch/datasets/market-for-battery-cell-sodium-ion-including-end-of-life-treatment/>`_.
+
+The six Rönnskär allocations use the same archived waste-market label
+for a different stream. The original smelter inventory lists mixed
+discarded batteries, including lead batteries, under waste outputs. The
+workbook gives no sorting proportions or receiving facility. Those
+links need evidence for the mixed battery treatment.
+`Sanjuan-Delmás et al., supplementary sheet SM-B, row 35 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`RAWCLIC metal workbooks, Rönnskär route row 106 <https://zenodo.org/records/15075067>`_.
+
 The NMC955 cell (1292) uses the existing European polypropylene and
 HDPE granulate supplies for its casing and separator resin purchases.
 The 80:20 separator mix, forming services and cell-yield assumptions
@@ -13811,14 +16963,12 @@ inventory. Its aluminium purchase uses the European secondary metal
 made from new production scrap. Both preserve the material masses and
 the separate wire drawing and impact extrusion operations. The native
 processes use their own feedstock origins, refining and casting
-assumptions. The chiller still needs electrorefining for the separate
-copper recycling service, to which the workbook assigns half the
-burden. The European industry reference gives 360 to 380 kWh per tonne
-of cathode for electrorefining and reports the anode-slime yield. Its
+assumptions. The workbook assigns half the burden to a separate copper
+electrorefining treatment. The European industry reference gives
+360–380 kWh per tonne of cathode and reports the anode-slime yield. Its
 acid figures describe the circulating bath. CHMM's separate design
-gives fresh acid, steam and water per tonne of cathode. A linked
-service still needs consistent electrolyte and effluent handling and
-the route for the metal-bearing slime on the same throughput basis.
+gives fresh acid, steam and water per tonne of cathode. These are
+comparisons for the native electrorefining assumptions.
 `Francini et al., equipment workbook, rows 154 to 166 <https://zenodo.org/records/17348137>`_,
 `European Commission, non-ferrous metals BREF, Table 3.28 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`_,
 `CHMM, scrap-to-cathode design, Table 3-2 <https://www.chmme.com/er-cathode-copper-project>`_.
@@ -13833,13 +16983,24 @@ scaled by its cathode output to obtain a local electrolyte-treatment
 inventory. The U.S. EPA survey also reports substantial variation in
 spent electrolyte discharge across secondary refineries. One surveyed
 plant recirculated all of its electrolyte. Recirculation can reduce
-discharge while still requiring purification. The remaining evidence
-needed for a helper is the local treatment load and associated utilities
-and residues per kilogram of anode accepted. The chiller link remains
-open pending that evidence.
+discharge while still requiring purification.
 `Aurubis Lünen process description, sections 1.1 and 2.3.3 <https://www.aurubis.com/dam/jcr%3A5ec1c94b-eb0e-43bc-85d5-b90e79ba3adb/IMS-Dokument%20Verfahrensanweisung.pdf>`_,
 `Aurubis raw nickel sulfate life cycle inventory, process description and site data <https://www.aurubis.com/dam/jcr%3A9633b3f9-db18-484e-ba84-cbb8812ab05f/Aurubis_LCA%2520Report%2520Raw%2520Nickel%2520Sulphate%25202023.pdf>`_,
 `U.S. EPA secondary copper survey, Table V-5 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100Q76G.TXT>`_.
+
+One scoped helper now supplies the chiller's electrorefining service.
+The three UVEK Swedish refinery records for copper, nickel and anode
+slime give the same utilities and releases per kilogram of incoming
+copper intermediate, within rounding. The helper restores that common
+mass basis and assigns half the refinery burden to the treatment as in
+the workbook. It keeps the native infrastructure, utility supply and
+direct air and water releases. It starts at the refinery, after the
+upstream smelting of scrap, and uses the native model's treatment and
+recovery boundary. The chiller keeps its recorded waste copper mass,
+its separate primary copper purchase and wire drawing. The helper adds
+no avoided-metal credit.
+`Francini et al., equipment workbook, Table A16, row 166 <https://zenodo.org/records/17348137>`_,
+`International Copper Association, inventory worksheet M11 for copper electrolysis <https://internationalcopper.org/resource/copperoefsr/>`_.
 
 The magnetic stirrer uses native primary HDPE granulate for the
 material sent to blow moulding. It also uses native refined copper
@@ -13911,18 +17072,18 @@ sludge. All twelve kerosene variants match the corresponding values in
 the original European kerosene distribution model for tap water, ordinary
 wastewater, contaminated runoff, mixed solid waste and wet separator
 sludge. That model sends the sludge to hazardous-waste incineration and
-records the other waste treatments as demands. This evidence points to an
-exchange sign issue at the foreground, where interpreting the exchange
-as a credit would subtract disposal. The review question for the CLIC
-maintainers is whether the twelve published exchanges should be corrected
-to indicate a demand for disposal at the recorded wet mass.
-The trial changes this sign in a working copy and applies the existing
-native incineration mapping. Six inventories pass with all their
-dependencies in that trial (2793, 2795, 2807, 2809, 2821 and 2823).
-The other six still have additional open links. Published coverage is
-calculated from the archived inventories and their recorded signs. The
-audit records a foreground supplier-intent finding for each of the twelve
-signed exchanges, separately from the scope of the UVEK mapping.
+records the other waste treatments as demands. The original positive
+sludge demand uses a positive treatment reference. Against the later
+negative waste reference, the same sign subtracts the treatment.
+For these twelve pinned CLIC records, the audit logs a sign correction
+in the conversion copy. The scoped approval uses the existing native
+incinerator only for the corrected waste exchange at the recorded wet
+mass. It maps the exchange to one positive treatment demand in UVEK.
+Eight kerosene inventories pass with all their dependencies. The four
+remaining inventories pass individually and still depend on unresolved
+upstream suppliers.
+`Jungbluth and Meili, Table 9.4 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf>`_,
+`Premise Fischer–Tropsch source workbook, FT fuel - Diesel rows 14, 36, 58 and 80 <https://github.com/polca/premise/blob/b333de75b47bd720f57203cd12a763c3dcbb1b8f/premise/data/additional_inventories/lci-synfuels-from-FT.xlsx>`_.
 
 Three aluminium inventories use the same supplier label for solid waste
 from other operations. The original RAWCLIC workbook reproduces each
@@ -14324,15 +17485,18 @@ The workbook applies its Btu-to-megajoule factor to the 106.73 grams.
 The audit converts grams to kilograms and preserves the three
 allocation variants. This reduces each recorded enzyme demand by about
 5.2%. The three fermentation inventories and their fuel-station
-dependencies still need a verified cellulase supply.
-The public manufacturing analysis estimates cellulase
-ingredients using NREL's assayed protein basis and combines them with
-manufacturer-reported energy demand. The delivered formulation and its
-conversion to wet product mass remain unspecified.
+dependencies still need a verified cellulase supply. The studies that
+use the same 10 g/kg dose express it as assayed enzyme protein per
+kilogram of dry feedstock. The current GREET lignocellulose pretreatment
+sheet uses the protein production inventory. Together these support
+using a protein basis to evaluate a supplier for the three sorghum
+inventories. They give no equivalent conversion for the other enzyme
+dose notes.
 `Published CLIC forage-sorghum conversion <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-forage-sorghum-economic-allocation/>`_,
 `Premise workbook, GREET rows 2234, 2254 and 2274 and Parameters B3, B4 and B12 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
 `Argonne, GREET 2021 updates, section 2.1.12 and Table 6 <https://www.osti.gov/servlets/purl/1824336/>`_,
-`Dunn et al., Tables 1, S3 and S5 <https://doi.org/10.1007/s10529-012-1057-6>`_.
+`Dunn et al., Tables 1, S3 and S5 <https://doi.org/10.1007/s10529-012-1057-6>`_,
+`Johnson, cellulase-to-biomass loading and protein assay basis <https://doi.org/10.1002/bbb.1634>`_.
 
 Cellulase is the last observed issue for 32 inventories in the latest
 archive audit, including 16 that use it directly. The public
@@ -14362,15 +17526,39 @@ in prose. They can be used to compare climate results. Building a UVEK
 helper requires the underlying exchanges to avoid counting the
 upstream emissions twice.
 
+The GREET1 workbook distributed with the September 2026 U.S.
+Department of Energy fuel model gives separate physical production
+inputs. Per kilogram of cellulase protein, it specifies 3.90 kg of
+glucose, 0.26 kg of corn steep liquor, 0.19 kg of ammonia and about
+9.63 kWh of electricity. The formulated-product column has different
+proportions and includes glycerin and salt. These are separate production
+inventories. The glucose stage gives starch, caustic and fuel inputs.
+The steep liquor stage gives boiler fuel and electricity and assigns
+the full upstream burden of 5.56 kg of wet corn to each kilogram of
+liquor. It provides no allocation of the crop burden to other wet-mill
+products. All three stages have a zero direct water factor. The
+published equations include upstream water consumption and leave the
+fermentation water, wastewater and direct fermentation releases
+unquantified. A helper still needs those flows and a documented
+glucose refining boundary and steep liquor solids and allocation basis.
+`U.S. Department of Energy, GREET1_2025.xlsm, Enzymes_Yeast columns F, L, R and X, WCF rows 285, 288 and 291 and Pretreatment H159 <https://www.energy.gov/documents/45zcf-greet-2026-09102026>`_.
+
 UVEK 2025 has maize starch and US corn at the farm. It has no dedicated
-glucose or corn steep liquor supplier. The Dunn glucose estimate leaves
+glucose or corn steep liquor supplier. The native German starch contains
+14% water. Using its wet mass for the GREET charge of 0.94 kg gives enough
+dry starch for at most 0.90 kg of anhydrous glucose, even at complete
+conversion. If the GREET charge is dry starch, the equivalent native
+purchase would be about 1.09 kg. The workbook leaves the starch and
+glucose moisture bases unspecified. The Dunn glucose estimate leaves
 purification and concentration utilities unquantified and gives a
 starch-per-litre basis that needs verification. The newer US wet-mill
-survey gives fuel, electricity and chemical inputs per kilogram of
-finished dextrose. Its supplement distinguishes allocation by process
-and allocation across the entire mill. A helper still needs to match
-the specified glucose solids fraction and account for the amylases and
-filtering carbon. The public USLCI corn steep liquor record supplies
+survey uses one kilogram of dry dextrose. Its system-wide mass allocation
+assigns that kilogram 4.4 MJ of fossil fuel, 0.11 kWh of grid electricity
+and 1.51 litres of process water. This is a whole-mill inventory and
+already includes the corn milling stage. The survey also lists amylases
+and filtering carbon. A helper still needs to link those inputs and
+establish whether GREET's glucose charge is reported as dry solids.
+The public USLCI corn steep liquor record supplies
 aggregated emissions and resource use. A physical estimate could start
 from a public corn-to-steep-liquor solids yield and the separately
 reported steeping and evaporation utilities. It still needs a checked
@@ -14383,10 +17571,27 @@ as the main carbon source for the enzyme stage. The alternative
 still needs a separately quantified supply on the protein basis.
 `Canada Fuel LCA Model database and methodology, September 2026 <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model.html>`_,
 `Dunn et al., glucose calculation in the supporting information <https://doi.org/10.1007/s10529-012-1057-6>`_,
+`Do et al., US wet-mill survey, functional unit and allocation <https://doi.org/10.1021/acssuschemeng.4c09569>`_,
 `Do et al., US wet-mill survey, supporting Tables S3 and S5 <https://acs.figshare.com/articles/journal_contribution/Life-Cycle_Analysis_of_Ethanol_Dextrose_and_Feed_Products_from_Corn_Wet_Mills_in_the_United_States/28945462>`_,
 `NREL corn wet milling material balance, Appendix A.3 <https://www.nrel.gov/docs/fy06osti/34895.pdf>`_,
 `Lawrence Berkeley National Laboratory wet-mill utilities, Table 5 <https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-52307.pdf>`_,
 `Olofsson et al., integrated cellulase cases and additional files 1–2 <https://doi.org/10.1186/s13068-017-0733-0>`_.
+
+The U.S. EPA reports that steeping recovers solids equivalent to about
+6% of the dry corn mass and that mills concentrate the liquid to
+30–55% solids. If GREET's corn input is at 15.5% moisture and all
+recovered steep solids go to liquor, its corn-to-liquor ratio implies
+about 28% solids. The EPA also describes mills blending some liquor
+into gluten feed, so that calculation gives an upper bound under
+those assumptions. Verify the actual liquor concentration and how
+the mill divides steeping burdens between its products. Harding's
+cellulose-fed cellulase simulation documents water and effluent on a
+kilogram-of-enzyme basis, but uses a different feed and includes
+downstream separations. It provides a water-balance comparison for
+a future helper once its fermentation and finishing route is chosen.
+`U.S. EPA AP-42 corn wet milling background report, sections 2 and 4 <https://www.epa.gov/sites/default/files/2020-10/documents/b9s09-7.pdf>`_,
+`Purdue Extension, corn at standard moisture <https://www.extension.purdue.edu/extmedia/AY/AY-225.pdf#page=5>`_,
+`Harding, cellulase simulation, Table 4.4 <https://open.uct.ac.za/items/584760f5-58b9-444b-92d0-49f421d46f54>`_.
 
 Gilpin and Andrae's full-broth model publishes physical inputs on the
 enzyme mass basis for glucose, cane molasses and pretreated softwood
@@ -14741,6 +17946,20 @@ releases in each precursor recipe.
 `Published CLIC archive, records 1218, 1228, 1272, 1273 and 1295 <https://zenodo.org/records/24278693>`_,
 `CLIC NMC811 hydroxide inventory <https://clic.psi.ch/datasets/nmc811-hydroxide/versions/1.0.2/>`_.
 
+The NMC111, NMC811, NMC622 and NMC532 precursor records (1218, 1228,
+1272 and 1273) also carry the same generic wastewater balance. The
+source workbook treats the residual water by volume and includes
+ammonia recovery and sulfate removal in the separate process heat.
+The existing UVEK NMC111 hydroxide uses Swiss class 3 average sewage
+treatment for this water balance. Both branches introduced by the
+version migrations reuse that service. The conversion keeps the total
+water volume and records a positive treatment demand. The plant uses
+Swiss influent, sewer and sludge assumptions. The archived withdrawal,
+ammonia emissions and process heat are preserved. The sulfate supplies
+still need review.
+`Crenna et al., Supplement 2, NMC111 rows 203–208 and NMC811 rows 204–209 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
+`Doka, Swiss class 3 wastewater treatment <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.
+
 Two direct mappings apply to specific material inputs in the electrolysis
 equipment chain. The physical-vapour-transport wafer inventory models its
 powder input with generic Acheson silicon carbide. The European UVEK plant
@@ -15019,8 +18238,7 @@ buy European low-alloy converter steel as a construction material. The
 existing UVEK link supplies primary basic-oxygen-furnace steel on the same
 kilogram basis. It preserves the steel quantities and separate construction
 inputs, while using UVEK's own charge, alloying, utilities and waste treatment.
-The link clears one gap in each construction inventory and in three
-downstream inventories. Other supplier gaps keep all five open.
+The link clears a shared construction-material gap.
 `CLIC biomass plant construction <https://clic.psi.ch/datasets/construction-bigcc-power-plant-450mw/>`_,
 `CLIC hard-coal plant construction <https://clic.psi.ch/datasets/construction-hard-coal-igcc-power-plant-450mw/>`_,
 `Federal Office for the Environment, steel and iron inventories <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
@@ -15039,6 +18257,194 @@ kilograms. These five inventories still have other supply gaps.
 `Published CLIC archive, records 42, 45, 4604, 4610 and 4723 <https://zenodo.org/records/24278693>`_,
 `NEEDS gasification inventory, section 3.1.2.1 and Figures 3.5–3.6 <https://www.psi.ch/sites/default/files/import/ta/NeedsEN/RS1aD7.2.pdf>`_,
 `RAWCLIC steel and ferronickel workbooks <https://zenodo.org/records/15075067>`_.
+
+The biomass and hard-coal construction inventories and both hard-coal
+electricity variants pair purchases of secondary aluminium made from new
+and old scrap. The workbook's UVEK labels identify the two metal products.
+In the audit copy, BrightPath restores the metallic cast-alloy output of
+the named new-scrap refiner where the published exchange selects its
+aluminium oxide co-product. It reuses the native European refinery for
+each scrap grade. Both kilogram amounts and separate primary aluminium
+purchases stay in the inventory. The native refineries use their own
+scrap preparation, alloying, casting and allocation.
+
+The hard-coal IGCC case with carbon capture separately removes part of
+the residual sulfur dioxide. The workbook's stack emission and scrubber
+demand close the SO2 balance for this additional ten percent reduction.
+Reuse the approved wet scrubber with gypsum treatment on the positive
+mass of SO2 removed. The workbook records the initial sulfur in the
+syngas as hydrogen sulfide and retains the separate stack emissions.
+`CARMA inventory workbook, secondary aluminium and residual sulfur dioxide in the construction and generation sections <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
+
+Four Volkart hard-coal and lignite gasification inventories (42, 45, 46 and
+50) reuse three existing UVEK supplies for operating chemicals. The CARMA
+workbook lists the same supplier identities and kilogram basis in the
+generation cases with and without capture. Use the Swiss calcium chloride
+store supplied by European production and the existing delivered European
+monoethanolamine supply. Both preserve the recorded chemical mass and apply
+their own production and delivery mix. The hypochlorite purchase counts
+only active chemical. BrightPath converts that mass to the equivalent
+demand for UVEK's 15% aqueous sodium hypochlorite at the European plant
+gate. The two cases with capture retain their separate capture service.
+`CARMA inventory workbook, operating purchases rows 850–859, 1132–1141, 1242–1252 and 1597–1607 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Volkart et al., carbon capture inventories <https://doi.org/10.1016/j.ijggc.2013.03.003>`_.
+
+The same four generation inventories send dried emulsion paint and soiled
+textiles to Swiss municipal incineration. UVEK supplies the two waste-specific
+services and uses separate slag and residual-material landfills in its ash
+model. Later ecoinvent releases route these exchanges through fly-ash extraction.
+The native treatment restores the original municipal incineration choice.
+The untreated natural wood goes to native sanitary landfill, which includes
+leachate treatment. All three mappings carry across kilograms as discarded.
+
+The four generation inventories also use a generic inorganic chemical
+purchase by mass alongside their named reagents and separate freight. Reuse
+the native generic chemical mix at the plant gate. Its mix and delivery
+assumptions differ. Both lignite IGCC inventories explicitly use the hard-coal
+ash landfill proxy for their gasification residues. Reuse the native German
+residual-material landfill on the recorded dry mass. The native combustion
+ash model has its own composition and leaching assumptions. Other lignite
+inventories in the workbook specify mine backfill and do not share this
+approval.
+`CARMA inventory workbook, generation rows 852, 1134, 1244, 1264, 1599 and 1619 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`NEEDS, lignite IGCC and gasification residues, sections 3.1.2.1 and 3.1.2.5 <https://www.psi.ch/sites/default/files/import/ta/NeedsEN/RS1aD7.2.pdf>`_.
+
+The oil power inventory with capture (57) couples a plant-gate electricity
+input with a fixed amount of CO2 captured. At the workbook's electricity
+dose, the native UVEK UCTE oil generation mix supplies about 0.839 kg of
+direct combustion CO2 per kWh of foreground output. The workbook captures
+about 0.845 kg on the same basis. The oil supplier remains open pending a
+generation and capture model that can supply the recorded captured mass on a
+consistent basis.
+`CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
+
+The CARMA syngas and wood-to-gas inventories (69–72) use a carbon
+precoat for gas cleaning. Reuse BrightPath's existing powdered
+activated-lignite supply at the recorded mass. The source studies
+describe activated carbon in gasifier filters and leave the specific
+formulation and performance uncertain. The separate lime, residue and
+emission exchanges stay in the foreground. The wood-to-gas inventory
+also identifies zinc oxide as the intended material. Restore that
+purchase using native European zinc oxide powder, preserving its mass.
+The three syngas worksheets describe their zinc input only as sulfur
+absorption. Those inputs still need evidence of the intended compound.
+The wood-to-gas inventory still needs treatment links for spent olivine
+and Sorbalit, for the aluminium oxide discard recorded under scrap
+aluminium, and for the nickel discard recorded under scrap copper.
+`CARMA inventory workbook, precoat rows 2155–2156, 2185–2186, 2215–2216 and 2251, waste rows 2257–2259 and zinc oxide row 2262 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Jungbluth et al., wood gasification, section 5.3.1 <https://esu-services.ch/fileadmin/download/jungbluth-2007-KWM-Holzvergasung.pdf#page=26>`_,
+`Bolhàr-Nordenkampf, biomass gasification, gas filter trials <https://repositum.tuwien.at/handle/20.500.12708/14295>`_.
+
+The four generation and three dismantling inventories (41, 76 and 77)
+use a Swiss sanitary landfill for generic inert waste. The native service
+models the inorganic material as cement and includes leachate treatment.
+The separate wood-gasification inventory identifies its inert-labelled
+residue as olivine and Sorbalit. It still needs confirmation of the spent
+sorbent composition and its treatment. The three dismantling inventories
+also use native municipal incineration for the separate glass, polypropylene
+and solid polystyrene waste fractions. The construction inputs specify
+flat glass, polypropylene granulate and high-impact polystyrene. The
+matching reinforcement-steel sorting service includes transport to sorting.
+Each signed waste mass becomes a positive treatment demand. Other waste
+fractions remain separate.
+`CARMA inventory workbook, generation and dismantling sections and wood-gasification row 2257 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Doka, waste classes, Table A.4 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=80>`_,
+`Doka, Swiss incineration and ash treatment <https://www.doka.ch/13_II_WasteIncineration.pdf>`_,
+`Doka, construction waste treatment, section 3.4 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_.
+
+The same three dismantling inventories send scrap aluminium to ordinary
+municipal incineration, bulk iron to sorting and a separate flat-glass fraction
+to an inert landfill. Use the corresponding native Swiss services. The
+aluminium service follows the archived disposal route through slag. The
+later ecoinvent successor includes metal recovery, so this approval is
+limited to the archived uses. UVEK includes transport to bulk-iron sorting and
+models emissions from the landfilled glass. The lignite dismantling inventory
+also sends unreinforced concrete to sorting. The native service covers
+dismantling, transport, sorting and treatment of sorting residues. The
+dismantling foregrounds carry no separate demolition or collection freight.
+All four decisions preserve the discarded kilogram and apply only to the
+reviewed CARMA inventories. No helper dataset is generated.
+`CARMA inventory workbook, dismantling rows 747–773, 2380–2406 and 2423–2444 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Doka, Swiss bulk aluminium disposal, section 4.4.2 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=39>`_,
+`Doka, Swiss building waste routes, section 3.4 <https://www.doka.ch/13_V_building_material_disposal.pdf#page=27>`_.
+
+The BIGCC and hard-coal dismantling inventories also specify ordinary
+Swiss municipal incineration for scrap copper and use the fine-metal
+shredder-residue proxies for lead and zinc. UVEK supplies the three
+material-specific services with its own ash treatment. The sign changes
+from a negative waste reference to a positive treatment demand at the
+same discarded mass. The scope follows the archived routes before
+ecoinvent's switch to fly-ash extraction. The wood-gasification workbook
+uses copper as a proxy for nickel, so it requires separate evidence.
+The BIGCC dismantling workbook names the native Swiss final-disposal
+service for its separately discarded reinforcing steel. The hard-coal
+dismantling inventory has the same 27 inputs, including the matching
+steel disposal and sorting rows. Both use the named UVEK final-disposal
+service, with positive treatment demand on the original discarded-mass
+basis. The separate larger sorting fraction stays in the foreground.
+The named service covers building-machine diesel, freight and landfill.
+The ecoinvent option also includes incineration and metal recovery.
+The switch changes freshwater eutrophication, carcinogenic human
+toxicity and ionising radiation by more than 5% of the screened
+background impacts in each dismantling inventory. The comparison
+excludes direct foreground emissions. The approval follows the
+workbook's UVEK scenario and applies to these two records. The newer
+reinforcing-steel building-waste inventory includes deconstruction and
+mixed-rubble processing, which would overlap the separately recorded
+sorting service. The two dismantling inventories and three dependent
+published inventories now pass validation against UVEK 2025.
+`CARMA inventory workbook, dismantling rows 748, 751, 773, 2381, 2384 and 2406 and wood-gasification row 2259 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`CARMA workbook, named UVEK reinforcement disposal and sorting in rows 770–771 and duplicate demands in rows 2403–2404 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Doka, Swiss shredder residue treatment, section 4.27.6 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=63>`_,
+`Harmonised Swiss construction waste inventories <https://www.umweltchemie.ch/wp-content/uploads/Bericht_Prozesskette_Entsorgung_v4.pdf>`_.
+
+The two adapted biomass IGCC inventories use native European wood chips from
+forest and sawmill sources. Both supply inventories count wet chips by dry
+mass and include lorry distribution. The native mix includes Swiss wood and
+uses its own species shares, forestry operations and transport. The original
+Portuguese study uses eucalypt residues, and the CLIC adaptation chooses a
+European market. The conversion preserves dry kilograms and the separate
+foreground emissions and capture. Native carbon uptake is within 5% of the
+adaptation's emission factor per dry kilogram. In the supplier comparison,
+eight of 16 EF 3.1 categories change by more than 25%, including land use.
+
+The same inventories combine bed sand, ash and unburned char in a single
+landfill exchange. The native generic inert service represents the waste
+as cement, and the native wood-ash landfill models pure ash. Neither
+composition represents the combined gasifier residue. The landfill link
+remains open pending a representative treatment route and evidence on the
+mixed residue's carbon and leaching behaviour.
+`CLIC biomass IGCC, energy basis and solid waste <https://clic.psi.ch/datasets/electricity-production-at-biomass-fired-igcc-power-plant/>`_,
+`Briones-Hidrovo et al., Portuguese forest residue gasification <https://doi.org/10.1016/j.jclepro.2020.125680>`_,
+`IEA Bioenergy Task 33, analysis and classification of gasification residues <https://task33.ieabioenergy.com/wp-content/uploads/sites/33/2022/07/Annex-2-analytics.pdf>`_.
+
+The German steel refining inventory (4604) also reuses the native
+German low-voltage grid, the reviewed delivered European cast iron
+supply, and the native Swiss class 3 wastewater treatment. The workbook
+lists cast iron separately from pressed scrap. It sends used water to
+average treatment by cubic metre and records refinery sludge, slag and
+direct metal releases separately. The conversion preserves the purchased
+kilowatt hours and kilograms and expresses the wastewater volume as
+positive treatment demand. UVEK supplies its own grid, material delivery
+and conventional treatment assumptions. The workbook sends two masses
+to the same basic oxygen furnace slag market. The route supplement does
+not identify the furnace type or say which slag is recovered or disposed
+of. The native basic oxygen furnace slag is supplied as a product. The
+native landfill service is specified for slag from unalloyed electric
+steel. The refinery sludge label also needs confirmation of residue
+type, moisture and treatment. The native refinery sludge services model
+wet petroleum-refinery waste. These links remain open.
+`RAWCLIC iron workbook, PR8_CrudeSteel_DE rows 11, 13 and 16–30 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+`RAWCLIC production routes, German steel, ProductionRoutes_Details row 59 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
+
+The South Korean steel refining inventory (4606) uses native Korean
+low-voltage electricity for its published grid purchase. The native
+network steps down Korean national power and uses its own generation
+proxies, injection points and losses. Preserve the recorded kilowatt
+hours. The separate slag and refinery sludge links still require their
+own treatment decisions.
+`RAWCLIC iron workbook, PR9_CrudeSteel_KR rows 10 and 12–13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`FOEN electricity mix update <https://www.bafu.admin.ch/dam/en/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf>`_.
 
 The three Volkart biomass, hard-coal and lignite gasification construction
 inventories explicitly buy outdoor plywood by volume. The migration to
@@ -15238,8 +18644,8 @@ Concrete gravel demolition links retain the individual recycling, sorting and
 final-disposal routes. Collection can be part of the treatment in UVEK or
 linked through a waste market in ecoinvent. At-gate bauxite red mud landfilling
 retains the native Swiss proxy, with differences in the leachate and site
-models. Its ecoinvent market links remain blocked because they also include
-collection haul.
+models. Market links with unresolved collection requirements still need a
+scope review.
 `Doka building material disposal, §3.4 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_,
 `Doka residual landfill model <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_
 
@@ -17224,8 +20630,9 @@ the same equipment and decommissioning scope. It blocks turbine moving
 parts where the native dataset omits treatment of dismantled copper. The
 uranium mill tailings treatment remains available at the disposal site.
 The tailings market includes collection freight and stays blocked. The
-uranium hexafluoride links await confirmation that both reference
-quantities measure uranium content on the same basis.
+two reviewed EPR service packages use the verified uranium-content basis
+for their uranium hexafluoride purchase. Other uses still need a review of
+the reference quantity and supply.
 
 The organic chemical review retains diethylene and triethylene glycol from
 the same coproduct process, with documented differences in how the two

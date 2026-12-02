@@ -196,22 +196,14 @@ def _valid_native_alternative_entry(alternative):
         and alternative["evidence"]
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
         and isinstance(alternative["target_witness"], dict)
-        and (
-            "exchange_match" not in alternative
-            or _valid_exchange_match(
-                alternative["exchange_match"], allow_missing_comment="recorded_energy_unit" in alternative
-            )
-        )
+        and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
         and len(bases & alternative.keys()) <= 1
         and ("mass_basis" not in alternative or _valid_mass_basis(alternative["mass_basis"]))
         and (
             "recorded_energy_unit" not in alternative
             or (alternative["recorded_energy_unit"] == "kilowatt hour" and "exchange_match" in alternative)
         )
-        and (
-            "recorded_waste_demand" not in alternative
-            or (alternative["recorded_waste_demand"] is True and "exchange_match" not in alternative)
-        )
+        and ("recorded_waste_demand" not in alternative or alternative["recorded_waste_demand"] is True)
     ):
         return False
     witness = alternative["target_witness"]
@@ -227,14 +219,11 @@ def _valid_native_alternative_entry(alternative):
     )
 
 
-def _valid_exchange_match(match, *, allow_missing_comment=False):
+def _valid_exchange_match(match):
     return (
         isinstance(match, dict)
         and match.keys() == {"comment", "amount"}
-        and (
-            (allow_missing_comment and match["comment"] is None)
-            or (isinstance(match["comment"], str) and bool(match["comment"].strip()))
-        )
+        and (match["comment"] is None or (isinstance(match["comment"], str) and bool(match["comment"].strip())))
         and type(match["amount"]) in (int, float)
         and isfinite(match["amount"])
         and match["amount"] != 0
@@ -282,14 +271,19 @@ def native_alternative_factor(alternative, rule, source_reference):
         if (
             source_unit != "kilogram"
             or target_unit != "kilogram"
-            or factor != 1
             or source_reference != 1
             or "conversion_factor" in alternative
             or not _valid_mass_basis(basis)
         ):
             return None
         ratio = basis["source_mass_fraction"] / basis["target_mass_fraction"]
-        return ratio if 0 < ratio and isfinite(ratio) else None
+        if not (0 < ratio and isfinite(ratio)):
+            return None
+        if factor == 1 or (
+            factor == ratio and _identity(rule["target"]) == tuple(alternative["target_witness"]["identity"])
+        ):
+            return ratio
+        return None
     if source_unit != target_unit:
         factor = alternative.get("conversion_factor")
     elif "conversion_factor" in alternative or factor not in (-1, 1):
@@ -315,7 +309,7 @@ def _valid_recipe_alternative(decision):
     if not (
         decision["disposition"] == "keep"
         and "foreground_quantity_basis" not in decision
-        and _valid_foreground_scope(decision.get("foregrounds"))
+        and ("foregrounds" not in decision or _valid_foreground_scope(decision["foregrounds"]))
         and isinstance(alternatives, (list, tuple))
         and alternatives
         and all(_valid_recipe_alternative_entry(item) for item in alternatives)
@@ -323,7 +317,7 @@ def _valid_recipe_alternative(decision):
         return False
     scopes = [owner for item in alternatives for owner in item["foregrounds"]]
     other_scopes = [
-        *decision["foregrounds"],
+        *decision.get("foregrounds", ()),
         *(owner for item in reviewed_native_alternatives(decision) for owner in item["foregrounds"]),
     ]
     return _valid_foreground_scope(scopes) and all(owner not in other_scopes for owner in scopes)
@@ -351,6 +345,7 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     if (
         operation != "replace"
         or factor not in (-1, 1)
+        or rule.get("reference_flow_sign_review", {}).get("status") != "verified"
         or decision["witnesses"]["source"].get("reference_outputs") != [[factor, True]]
         or recipe is None
         or recipe.get("zero_burden")
@@ -427,7 +422,7 @@ def supplier_review(
     scope = decision.get("foregrounds")
     alternatives = reviewed_native_alternatives(decision)
     exchange_only = not scope and alternatives and all("exchange_match" in entry for entry in alternatives)
-    if scope or alternatives:
+    if scope or alternatives or reviewed_recipe_alternatives(decision):
         owner = _reviewed_owner(foreground)
         exchanges = foreground.get("exchanges", ()) if foreground else ()
         if alternative := native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
@@ -473,11 +468,12 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                 exchanges = dataset["exchanges"]
                 exchange = exchanges[exchange_index]
                 alternate = native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
+                recipe_alternate = recipe_alternative_for_owner(decision, owner)
                 outcome = (
                     supplier_review(
                         resource, candidates, decisions, source, target, foreground=dataset, exchange=exchange
                     )
-                    if assessment[0] == OUTSIDE_FOREGROUND_SCOPE or alternate
+                    if assessment[0] == OUTSIDE_FOREGROUND_SCOPE or alternate or recipe_alternate
                     else assessment
                 )
                 if outcome[0] == "keep" and alternate:
@@ -495,7 +491,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     )
                 elif outcome[0] == "keep":
                     rule = candidates[0][1]
-                    if recipe_alternate := recipe_alternative_for_owner(decision, owner):
+                    if recipe_alternate:
                         selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):

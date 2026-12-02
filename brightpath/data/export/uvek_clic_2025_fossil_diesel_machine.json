@@ -1,0 +1,507 @@
+{
+  "inputs": [
+    {
+      "amount": 1.1299e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -13.69338142473121,
+      "name": "Acetaldehyde",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.3761e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -14.64193773418018,
+      "name": "Acrolein",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.8692e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -15.49258511911419,
+      "name": "Ammonia",
+      "negative": false,
+      "scale": 0.09704271185709837,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.3364e-12,
+      "categories": [
+        "air"
+      ],
+      "loc": -26.78240983274453,
+      "name": "Arsenic ion",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.3872e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -14.89809202955986,
+      "name": "Benzaldehyde",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.7307e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -17.87215479300355,
+      "name": "Benzene",
+      "negative": false,
+      "scale": 0.5578166365012063,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.0093e-10,
+      "categories": [
+        "air"
+      ],
+      "loc": -21.07861309122668,
+      "name": "Benzo(a)pyrene",
+      "negative": false,
+      "scale": 0.5503051456653913,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.7086e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -17.11002629704122,
+      "name": "Butane",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.3364e-10,
+      "categories": [
+        "air"
+      ],
+      "loc": -22.17723964675644,
+      "name": "Cadmium II",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0736,
+      "categories": [
+        "air"
+      ],
+      "loc": -2.609110253247306,
+      "name": "Carbon dioxide, fossil",
+      "negative": false,
+      "scale": 0.04125061075587196,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00012509,
+      "categories": [
+        "air"
+      ],
+      "loc": -8.986477079737623,
+      "name": "Carbon monoxide, fossil",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.1682e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -20.56780173432234,
+      "name": "Chromium VI",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.3364e-12,
+      "categories": [
+        "air"
+      ],
+      "loc": -26.78240983274453,
+      "name": "Chromium VI",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.972e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -17.04141099776944,
+      "name": "Copper ion",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.3461e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -12.60771506941467,
+      "name": "Dinitrogen monoxide",
+      "negative": false,
+      "scale": 0.2054584433932047,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.4172e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.71946420947532,
+      "name": "Ethane",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.0768e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -13.08468231043664,
+      "name": "Formaldehyde",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.4172e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -16.41687911648128,
+      "name": "Heptane",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.215e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -20.5285217601539,
+      "name": "Lead II",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.2383e-10,
+      "categories": [
+        "air"
+      ],
+      "loc": -22.81211145870154,
+      "name": "Mercury II",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 6.0622e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -14.3160228804552,
+      "name": "Methane, fossil",
+      "negative": false,
+      "scale": 0.2054584433932047,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.0083e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -10.81563687190973,
+      "name": "NMVOC, non-methane volatile organic compounds",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.6355e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -20.23131726895011,
+      "name": "Nickel II",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00032923,
+      "categories": [
+        "air"
+      ],
+      "loc": -8.018753963301297,
+      "name": "Nitrogen oxides",
+      "negative": false,
+      "scale": 0.2054584433932047,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.6869e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -16.38116316264618,
+      "name": "PAH, polycyclic aromatic hydrocarbons",
+      "negative": false,
+      "scale": 0.5503051456653913,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.1732e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -12.3868274303526,
+      "name": "Particulate Matter, < 2.5 um",
+      "negative": false,
+      "scale": 0.5503051456653913,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.4834e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -18.02634399363204,
+      "name": "Pentane",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.4724e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -17.51549140514938,
+      "name": "Propane",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.3364e-10,
+      "categories": [
+        "air"
+      ],
+      "loc": -22.17723964675644,
+      "name": "Selenium IV",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.3845e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -15.79275658732944,
+      "name": "Styrene",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.6729e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -14.57631578699821,
+      "name": "Sulfur dioxide",
+      "negative": false,
+      "scale": 0.04125061075587196,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.4724e-09,
+      "categories": [
+        "air"
+      ],
+      "loc": -19.81807649814343,
+      "name": "Toluene",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.3364e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -17.57206946076835,
+      "name": "Zinc II",
+      "negative": false,
+      "scale": 0.8054084805546092,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.4229e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -15.23313048112707,
+      "name": "m-Xylene",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 9.8896e-08,
+      "categories": [
+        "air"
+      ],
+      "loc": -16.12919704402949,
+      "name": "o-Xylene",
+      "negative": false,
+      "scale": 0.2247728936716697,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.3456e-07,
+      "loc": -14.91044960126609,
+      "location": "RER",
+      "name": "Building machine",
+      "negative": false,
+      "reference product": "Building machine",
+      "scale": 0.5609039231356492,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 0.023364,
+      "loc": -3.756558902804074,
+      "location": "CH",
+      "name": "xxx Diesel, at regional storage",
+      "negative": false,
+      "reference product": "xxx Diesel, at regional storage",
+      "scale": 0.04125061075587196,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.000514,
+      "loc": -7.573287292509109,
+      "location": "CH",
+      "name": "Disposal, used mineral oil, 10% water, to hazardous waste incineration",
+      "negative": false,
+      "reference product": "Disposal, used mineral oil, 10% water, to hazardous waste incineration",
+      "scale": 0.06128577619409029,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.000514,
+      "loc": -7.573287292509109,
+      "location": "RER",
+      "name": "Lubricating oil, at plant",
+      "negative": false,
+      "reference product": "Lubricating oil, at plant",
+      "scale": 0.04125061075587196,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    }
+  ]
+}

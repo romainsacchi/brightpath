@@ -17,6 +17,14 @@ REVIEW_PATH = "brightpath/data/export/uvek_whole_freight_review.json"
 APPROVAL = json.loads((ROOT / REVIEW_PATH).read_text())
 REVIEW_SHA256 = "73751d418e15b987569c2df7dae8f1662124845fa97affa4d09e8c732215754d"
 SOURCES = {tuple(r["source"][f] for f in FIELDS): r for r in APPROVAL["rules"]}
+# Tallow now uses the native rendering plant, so its historical parent digests
+# remain evidence of the earlier review and are excluded from runtime checks.
+PARENT_BINDINGS = tuple(
+    row
+    for row in APPROVAL["parent_rule_bindings"]
+    if tuple(row["source"][field] for field in FIELDS)
+    != ("market for tallow, unrefined", "tallow, unrefined", "GLO", "kilogram")
+)
 EXPECTED_KINDS = {
     (f"market group for {product}", product, "GLO", "ton kilometer"): kind
     for product, kind in (
@@ -163,11 +171,10 @@ def validate_inventories(inventories, observations, native):
 
 def validate_bindings(resource):
     """Freeze the fully propagated cut-off DAG; reject a partially published primitive correction."""
-    rows = APPROVAL.get("parent_rule_bindings", [])
-    if len(rows) != 687 or APPROVAL.get("publication_status") != "ready":
+    if len(PARENT_BINDINGS) != 680 or APPROVAL.get("publication_status") != "ready":
         raise ValueError("Whole-freight parent propagation is incomplete; repeat the scientific review.")
     selected = {}
-    for row in rows:
+    for row in PARENT_BINDINGS:
         label = row["label"]
         if label not in selected:
             chosen = select_profile_sign_rules(resource, TechnosphereProfile(*label.split("-")))

@@ -17,6 +17,98 @@ CLIC_24278693_SHA256 = "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d96568
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    **dict.fromkeys(
+        (("bp-77c42f7980b13c0c", rid) for rid in (1, 2)),
+        "The biomass IGCC inventories combine bed sand, ash and unburned char in one landfill exchange. "
+        "The native generic inert service uses a cement composition and the native wood-ash service treats pure "
+        "ash. Establish the receiving treatment and the carbon and leaching behaviour of the mixed residue.",
+    ),
+    ("bp-77c42f7980b13c0c", 72): (
+        "The CARMA wood-gasification workbook identifies the residue as olivine and Sorbalit, a lime and "
+        "activated-carbon mixture. Confirm the spent sorbent composition and receiving treatment before "
+        "reusing a generic mineral-waste landfill."
+    ),
+    ("bp-ac5bc38712aa35c5", 4623): (
+        "The South China effluent-treatment activity uses a slag market with collection and transport. "
+        "The approved dry slag landfill is an at-gate service. The residue's origin, moisture and "
+        "destination still need confirmation."
+    ),
+    ("bp-454fe7a83cbaa613", 4604): (
+        "The German workbook assigns two separate outgoing masses to one basic oxygen furnace slag market. "
+        "Its route table gives no furnace type. Identify each residue and confirm disposal or recovery before "
+        "choosing a UVEK service. The native slag at plant is a product, with a different reference function."
+    ),
+    ("bp-519426444e5f99e5", 4604): (
+        "The German steelmaking inventory reports a refinery-sludge disposal proxy without identifying the "
+        "steelmaking residue, moisture basis or receiving treatment. Confirm these before selecting a service."
+    ),
+    **dict.fromkeys(
+        (
+            (rule, 1415)
+            for rule in ("bp-bce58f1fed0f56b1", "bp-6e3f61d03dd09ea6", "bp-ef0d29b6fa71b9c8", "bp-2149df101fadeeb2")
+        ),
+        "The archived regional solvent and mineral-oil waste quantities each sum to about 56% of the cited "
+        "Weber Table S10 batch total on the published output basis. Confirm the adopted distribution and "
+        "quantity before extending the existing hazardous waste treatments.",
+    ),
+    ("bp-abc1d07ff55a5bbe", 1325): (
+        "The archived NMVP precursor lists a wastewater volume alongside several acids and solvents. The cited "
+        "source workbook gives a different phosphate cathode formulation. Identify which residual stream the "
+        "volume covers and how the process separates or treats solvents before extending the sewage approval."
+    ),
+    ("bp-abc1d07ff55a5bbe", 1328): (
+        "The NaPBA recipe records sodium chloride in a separate municipal-waste exchange and an unspecified "
+        "wastewater stream. Verify the salt separation and whether residual salts or cyanide-bearing inputs "
+        "require treatment outside the generic sewage service."
+    ),
+    **dict.fromkeys(
+        (("bp-aaad45c466e08242", rid) for rid in (4543, 4545, 4942)),
+        "Andrae Tables S4 and S5 document the regional lime masses and leave the lime grade and hydration "
+        "state unspecified. The two Australian gold and silver uses share the same source and grade question.",
+    ),
+    **dict.fromkeys(
+        (("bp-2f63c1e3aad0336e", rid) for rid in (4543, 4545, 4942)),
+        "Andrae Tables S4 and S5 identify generic iron on the allocated mass basis. Its physical form and use "
+        "need evidence before substituting the reviewed ore pellets.",
+    ),
+    ("bp-2f63c1e3aad0336e", 4982): (
+        "The published tungsten inventory comparison identifies generic iron. Its quantity reconciles on the "
+        "concentrate basis. The iron form and function need evidence before substituting ore pellets."
+    ),
+    ("bp-03942baa1554f280", 4321): (
+        "The battery-pack recipe uses injection-moulded carbon fibre in nylon. This propeller needs braided "
+        "carbon-fibre laminate formed by resin transfer. The archived purchase and scrap are separate, and "
+        "the scope of the foam core and overlap with the separate manufacturing utilities need confirmation."
+    ),
+    **dict.fromkeys(
+        (("bp-03942baa1554f280", rid) for rid in (4268, 4291)),
+        "The archived powerplant records assign this composite input to nacelle and propeller manufacture. "
+        "The battery-pack recipe is injection-moulded carbon fibre in nylon; the prior propeller review identifies "
+        "a braided laminate and resin-transfer route. The airframe prepreg helper ends before part forming. "
+        "These workbooks do not establish fibre architecture, resin system, forming route or overlap with the "
+        "separate manufacturing utilities. Keep the uses outside both approvals until the powerplant workbooks "
+        "resolve those details.",
+    ),
+    **dict.fromkeys(
+        (("bp-3f469d7044efc437", rid) for rid in (4302, 4315)),
+        "The GENESIS pump workbooks specify epoxy paint by purchased mass and use a liquid-paint proxy. The "
+        "cabin approval covers aqueous alkyd. The native epoxy-polyester powder has a dry reference. Confirm "
+        "a representative supplied epoxy formulation, including its solids and carrier on the recorded basis.",
+    ),
+    ("bp-b5637b022f813882", 1411): (
+        "The pellet inventory estimates this line from waste oil burned in ore beneficiation. Confirm whether "
+        "the quantity represents a fresh lubricant purchase, recovered fuel or a waste treatment demand."
+    ),
+    **dict.fromkeys(
+        (
+            (rule, rid)
+            for rule in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
+            for rid in (4434, 4437, 4440)
+        ),
+        "RAWCLIC rows 19 and 23 use the same hard-coal market for bulk coal and anthracite. Both are "
+        "unburned furnace reductants purchased by mass. The approved fuel cases do not cover both grades. "
+        "Identify suitable supplies for each row and verify the carbon basis before approving reuse.",
+    ),
     ("bp-ef673f7bc19f4581", 1388): (
         "The original FKM gasket inventory does not list these two wastes. Identify the two streams and "
         "confirm the treatment boundary for fluoropolymer manufacturing residues."
@@ -29,10 +121,29 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The Qinghai gold workbook lists a generic incineration row separately from landfill and wastewater. "
         "Establish what waste it covers and whether it includes cyanide-process residue needing special treatment."
     ),
+    **dict.fromkeys(
+        (("bp-11eb77f35655db2a", rid) for rid in (4505, 4632, 4923, 4944, 4959, 5032)),
+        "The original Rönnskär table lists mixed discarded batteries including lead batteries. The archived "
+        "lithium-ion proxy needs a documented sorting or treatment mix for that waste stream.",
+    ),
     ("bp-c56f5f3c2b9a021a", 4991): (
         "Syrrakou et al. Table 1 identifies the tungsten reagent as sodium sulfide at the archived dose. "
         "Bianco used the nonahydrate in a later model. Confirm the original active-mass basis and find a "
         "verified sulfide supplier before replacing the workbook's sodium sulfite link."
+    ),
+    ("bp-0aaf462b149fd2fc", 4370): (
+        "Yang et al. identify magnesium fluoride as the electrolyte additive. The TianGong transcription "
+        "confirms the published dose. The archived magnesium sulfate label needs a separate verified magnesium "
+        "fluoride supplier."
+    ),
+    ("bp-0cbbd373574b3465", 4781): (
+        "The positive calcium chloride purchase has its own approval. The remaining row is a substitution credit "
+        "for recovered calcium fluoride and needs the displaced grade and mass basis."
+    ),
+    ("bp-6d6bd5e2524913cf", 4951): (
+        "The strontium carbonate workbook credits recovered sodium sulfide. The Rönnskär approval restores "
+        "purchased sodium sulfite in six other inventories. The credit requires a verified displaced sodium "
+        "sulfide supplier and confirmation of the recovered product's mass basis."
     ),
     **dict.fromkeys(
         (
@@ -45,10 +156,17 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Resolve the gross or net basis of the shared IAI survey energy once for all three inventories.",
     ),
     **dict.fromkeys(
-        ((rule, 4714) for rule in (
-            "bp-4a50212522570988", "bp-429da3042fec5ed3", "bp-e02d16ccfeda8765",
-            "bp-f9aea52c716f45a3", "bp-7bb87cea8e133871", "bp-77caad1ae56bd18e",
-        )),
+        (
+            (rule, 4714)
+            for rule in (
+                "bp-4a50212522570988",
+                "bp-429da3042fec5ed3",
+                "bp-e02d16ccfeda8765",
+                "bp-f9aea52c716f45a3",
+                "bp-7bb87cea8e133871",
+                "bp-77caad1ae56bd18e",
+            )
+        ),
         "The Colombian ferronickel recipe uses a different aluminium purchase. Establish the supply geography "
         "and delivery basis for this input before reusing the European plant-gate precedent.",
     ),
@@ -57,6 +175,11 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The RAWCLIC quantity matches the IAI alloy-additives row in the regional ingot casting inventory. "
         "The survey reports the combined alloy-additive mass without a composition. "
         "The generic inorganic-chemical model does not establish a suitable alloy-additive supply.",
+    ),
+    **dict.fromkeys(
+        (("bp-1d21220403ae07ee", rid) for rid in (4406, 4409)),
+        "Türkbay et al. Table S2 identifies nonionic polyacrylamide at the reported flocculant mass. "
+        "The generic inorganic chemical basket does not cover the named polymer.",
     ),
     **dict.fromkeys(
         (("bp-dc071fc3d9a52df4", rid) for rid in (3862, 3863)),
@@ -82,6 +205,26 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "sorbent form or establish an independent granular supplier."
     ),
     **dict.fromkeys(
+        (
+            (rule, rid)
+            for rule in ("bp-2c31977a8dd582df", "bp-34cb99481a3d69e5", "bp-e4d29736d626d202")
+            for rid in (69, 70, 71)
+        ),
+        "The archive assigns both the magnesium and scrap-iron rows to bed material. The Güssing reference "
+        "uses olivine and models it with silica sand. Confirm the combined bed-material mass and the intended "
+        "proxy for the archived rows before assigning a supplier.",
+    ),
+    ("bp-2c31977a8dd582df", 4583): (
+        "The RAWCLIC steel workbook links generic magnesium, and the underlying Ma et al. paper identifies "
+        "magnesium oxide in the supply chain. Confirm the material and quantity basis for row 73."
+    ),
+    **dict.fromkeys(
+        (("bp-cc620f28c2eab956", rid) for rid in (4505, 4632, 4923, 4944, 4959, 5032)),
+        "The six allocations retain the bone-glue mass from Rönnskär's primary smelter inventory, SM-B row 64. "
+        "The commodity organics approval covers generic allowances. This purchase needs a verified "
+        "collagen-based adhesive supply or an independently supported proxy.",
+    ),
+    **dict.fromkeys(
         (("bp-ed9567d915d3e1af", rid) for rid in (4330, 4336, 4341, 4346, 4351, 4355, 4359, 4364)),
         "The IAI survey records calcined coke for anode paste. The existing refinery approval covers green "
         "petroleum coke. These inventories need an anode-grade calcination stage on the same purchased mass basis.",
@@ -90,27 +233,50 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The coke workbook credits a negative sulfur exchange. The existing refinery coproduct approval covers "
         "positive elemental sulfur purchases. Establish the quality and quantity basis of the displaced product."
     ),
+    ("bp-0281677fb9d20241", 4559): (
+        "The synthetic graphite coating uses coal-tar pitch. The coke-plant tar approval covers crude tar "
+        "before distillation. Verify a finished pitch supplier for the coating."
+    ),
     **dict.fromkeys(
         (
-            (rule, rid)
-            for rule in ("bp-6e3f61d03dd09ea6", "bp-58981d0406fe685b")
-            for rid in (1221, 1222, 1258, 1259)
+            (rule, 4600)
+            for rule in (
+                "bp-3c23a0e236bb18e9",
+                "bp-5433552bf11f178a",
+                "bp-a3ff2bc7faadd6c0",
+                "bp-f4cfa55991a07e23",
+                "bp-6486e8e7fd39dc3e",
+                "bp-1f6ca2801dcb0f68",
+                "bp-49be4a653e82dd3a",
+                "bp-e283c32dbde2e0d9",
+                "bp-81d052f9fb6c47bc",
+                "bp-744df90ff9fcf3d9",
+            )
         ),
+        "The 22 release-migration branches represent one purchase of coal for Taranto's coke ovens. "
+        "The existing European power-plant proxy and the Italian generic coal mix both rely heavily on Russian coal. "
+        "Verify a delivered coking-coal mix from period-appropriate imports before applying a scoped approval.",
+    ),
+    **dict.fromkeys(
+        ((rule, rid) for rule in ("bp-6e3f61d03dd09ea6", "bp-58981d0406fe685b") for rid in (1221, 1222, 1258, 1259)),
         "Crenna's collector-foil tables use the spent-solvent market for the caustic and acid pretreatment "
         "residue. Establish the alkalinity, salt content and receiving treatment before reusing incineration.",
     ),
     **dict.fromkeys(
-        ((rule, 1203) for rule in (
-            "bp-bad5423fd503d150", "bp-36935fcb496acfd3", "bp-0460c70592f60770", "bp-1e572a24c4c85844",
-            "bp-64d27d9b41870b7d", "bp-7664f1609c9684c2", "bp-302e3e90194d0d8e",
-        )),
+        (
+            (rule, 1203)
+            for rule in (
+                "bp-bad5423fd503d150",
+                "bp-36935fcb496acfd3",
+                "bp-0460c70592f60770",
+                "bp-1e572a24c4c85844",
+                "bp-64d27d9b41870b7d",
+                "bp-7664f1609c9684c2",
+                "bp-302e3e90194d0d8e",
+            )
+        ),
         "Wickerts et al., section S3.13.5 and Table S38 describe carbon-rich filter cake from battery leaching. "
         "The municipal waste proxy needs evidence that the receiving treatment accepts this industrial residue.",
-    ),
-    ("bp-1c1655bacef211d9", 4742): (
-        "Sources for this ferroniobium route describe hydrated lime in concentration and lime flux in "
-        "aluminothermic reduction. Identify the stage and chemical form of the archived purchase before reusing "
-        "a limestone or quicklime decision."
     ),
     ("bp-1c1655bacef211d9", 4935): (
         "A related published silica-sand inventory selects packed milled lime at a different dose. Establish "
@@ -139,16 +305,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The global, Oceania and Russia/Other Europe alumina volumes all reproduce the IAI survey energy "
         "at 40.6 MJ per cubic metre. The published survey form and report leave gross or net unspecified. "
         "One confirmation covers all three before conversion to UVEK net megajoules.",
-    ),
-    **dict.fromkeys(
-        (("bp-25dc5bf33df45b6a", rid) for rid in (4462, 4708)),
-        "The shared Australian flash-smelting model uses hard coal as a fuel and reductant with 70% "
-        "carbon on a dry basis. The native storage model gives no matching reductant grade.",
-    ),
-    **dict.fromkeys(
-        (("bp-53c0adf7200922ad", rid) for rid in (4462, 4708)),
-        "The remaining flash-furnace flux is nominal 54% silica by raw mass. The approved industrial "
-        "silica sand covers the separate 99% converter flux. Identify a matching flux and its other constituents.",
     ),
     ("bp-c4d523bcaba06d16", 5006): (
         "The original study reports recovered iron slag as an output. The workbook buys the same mass as iron scrap."
@@ -185,15 +341,35 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Zhang et al.'s sinter inventory lists hard coal and petroleum coke separately. "
         "The hard coal needs a documented use and grade, including whether it is low-volatile fuel in the sinter bed."
     ),
-    ("bp-0d8a6f1f99941aa5", 5012): "Pangang buys a washed coking-coal blend. The native market supplies steam coal.",
+    ("bp-0d8a6f1f99941aa5", 4584): (
+        "RAWCLIC Fe_LCIs_BW_Final_v1.xlsx, PR3_Steel_CN_Shandong, activity row 98 records 1.333 kg of "
+        "unspecified hard coal per kilogram of coke. This is a coke-production feedstock, while the approved "
+        "UVEK Chinese supply represents steam coal. UVEK's generic coke model does not establish that this "
+        "Shandong purchase has a compatible grade or preparation basis. Keep this use outside the thermal-coal "
+        "approval until the coking-coal grade and supply basis are documented."
+    ),
+    ("bp-70c0f1e1bcc8e6a1", 4312): (
+        "The CLIC aircraft record documents the negative waste-service convention, but the combined slag total "
+        "still differs after reconciling signs. Confirm the aluminium treatment's reference quantity in the "
+        "original retirement workbook before extending the existing per-kilogram landfill approval."
+    ),
+    ("bp-439a18b149445111", 3913): (
+        "The archived workbook uses the p-phenylenediamine supplier as a proxy for lithium- or magnesium-based "
+        "organometallic reagents. The medium-confidence aniline substitution is scoped to phenylamine in the "
+        "Jiangxi zinc-concentration foreground. Same mass units do not establish the same chemical function. "
+        "Keep this use outside that approval until a target for the intended reagent or evidence validating the "
+        "proxy is available."
+    ),
+    **dict.fromkeys(
+        (("bp-b5bf651194b1a5a3", rid) for rid in (4125, 4126)),
+        "The existing mixed-municipal-waste helper is based on documented wet airport waste, its EU treatment "
+        "shares and a regional collection journey. These foregrounds are upstream polymer production. Their "
+        "negative waste-market links do not establish the same wet-mass basis, composition or collection route. "
+        "Keep them outside the airport approval until the original production workbooks verify those details.",
+    ),
     ("bp-0d8a6f1f99941aa5", 4590): (
         "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 103, confirms the coal purchase. "
         "The table does not specify its role in the coal production process or its grade."
-    ),
-    **dict.fromkeys(
-        (("bp-0d8a6f1f99941aa5", rid) for rid in (4591, 4595)),
-        "The workbook uses hard coal as a material charge for coke production. "
-        "A verified coking-coal supply needs grade and preparation evidence beyond the steam-coal mix.",
     ),
     ("bp-0d8a6f1f99941aa5", 4721): (
         "The mining and concentration fuel has a separate exchange approval. The remaining refining purchase "
@@ -221,7 +397,21 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "mass. The manual allows energy recovery, and the declaration gives no treatment split by material. "
         "Confirm the receiving scenario for paperboard and plywood.",
     ),
-    ("bp-3c10f9aaee8ffe42", 4801): "The mine workbook does not describe the stream or document a receiving plant.",
+    ("bp-3c10f9aaee8ffe42", 4801): (
+        "The wastewater estimate comes from a different mine. Mountain Pass records show pit water used for "
+        "dust suppression. A proxy still needs a reconciled link between that service and the recorded volume."
+    ),
+    **dict.fromkeys(
+        (("bp-3c10f9aaee8ffe42", rid) for rid in (4742, 4746)),
+        "The Araxá ferroniobium and niobium pentoxide records contain a negative wastewater-service link. Their "
+        "source rows do not identify whether this is a return, treatment credit or sign convention, and give no "
+        "effluent quality or receiving treatment. The existing UVEK treatment helper is scoped to other water "
+        "balances. Confirm the exchange direction, stream and treatment before extending that approval.",
+    ),
+    ("bp-35c7a09fc71ff9db", 4804): (
+        "The original separation model sends saline water to reagent recycling. The sewage approval covers "
+        "conventional treatment. Brine recovery needs separate treatment inputs and reagent accounting."
+    ),
     **dict.fromkeys(
         (("bp-3c10f9aaee8ffe42", rid) for rid in (4976, 4977, 5038)),
         "Gediga et al. Table 2 identifies the smaller row as incoming wastewater and the larger as effluent. "
@@ -240,10 +430,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         (("bp-3c10f9aaee8ffe42", rid) for rid in (4587, 4593)),
         "The sinter workbook gives no stream origin. Wet cleaning and cooling water need different treatment.",
     ),
-    (
-        "bp-58981d0406fe685b",
-        1164,
-    ): "The reported dioxolane disposal volume and the archived waste mass are unreconciled.",
     **dict.fromkeys(
         (("bp-58981d0406fe685b", rid) for rid in (3854, 3857)),
         "The workbook uses this row to balance input and output mass. "
@@ -467,6 +653,7 @@ INDIUM_GATE = DATA_DIR / "export" / "uvek_clic_2025_indium_factory_gate.json"
 NMC622_GATE = DATA_DIR / "export" / "uvek_clic_2025_nmc622_factory_gate.json"
 ASIAN_PRIMARY_ALUMINIUM_INGOT = DATA_DIR / "export" / "uvek_clic_2025_asian_primary_aluminium_ingot.json"
 US_SILICON_CONVERSION = DATA_DIR / "export" / "uvek_clic_2025_us_silicon_conversion.json"
+FOSSIL_DIESEL_MACHINE = DATA_DIR / "export" / "uvek_clic_2025_fossil_diesel_machine.json"
 
 
 def _native(name, location, unit):
@@ -488,6 +675,161 @@ def _clic_profile_review(decision):
             "evidence": decision["evidence"],
             "source_sign": -1 if decision["factor"] < 0 else 1,
             "target_sign": 1,
+        },
+    }
+
+
+def reviewed_wood_power_generation():
+    """Supply one plant-gate kilowatt hour from dedicated wood-fired generation."""
+    recipe_id = "clic-wood-chip-orc-electricity-only"
+    reason = (
+        "The 2030 generation portfolio buys electricity from a dedicated wood-chip generator. The Swiss UVEK "
+        "fuel-basis process covers a similarly sized wood-chip plant with NOx and particulate controls, fuel "
+        "supply, capital equipment, operation and ash treatment. Apply its full burden to electricity and "
+        "use 24% fuel-to-electric efficiency as a representative power-only operating point. The manufacturer's "
+        "diagram gives 25–30 units of power for 110–120 units of fuel energy. The helper uses Swiss wood and "
+        "emission assumptions and credits no heat. Keep the published portfolio's generator kilowatt hours."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC record 4234, wood-fired generation)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0048969724038075-mmc1.pdf (Krogh et al., Tables 2 and 6)",
+        "https://www.ligna.de/apollo/ligna_2025/obs/Binary/A1411336/Turboden_ORC_Presentation.pdf#page=7 "
+        "(power-only fuel-energy and electricity basis)",
+        "Exact UVEK 2025 unallocated Swiss 6400 kWth wood-chip combustion with emission control",
+    ]
+    return {
+        "target": {"recipe_ref": recipe_id},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Electricity, wood chips, power-only organic Rankine cycle",
+            "reference product": "electricity, high voltage",
+            "location": "CH",
+            "unit": "kilowatt hour",
+            "inputs": [
+                {
+                    **_native("xxx Wood chips, burned in cogen 6400kWth, emission control", "CH", "megajoule"),
+                    "type": "technosphere",
+                    "amount": 3.6 / 0.24,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def reviewed_german_deep_geothermal_power():
+    """Build the published German binary plant scenario per net generator kilowatt hour."""
+    recipe_id = "clic-german-deep-geothermal-electricity"
+    reason = (
+        "Both reviewed CLIC uses buy German deep geothermal electricity at the plant. Use the published "
+        "Kirchstockach hydrothermal binary plant inventory and its assessed single-stage R134a alternative. "
+        "A comparable German plant in Traunreut uses that working fluid at the same nominal capacity. "
+        "Normalize construction, operation and closure to lifetime net output after plant auxiliaries. "
+        "Use German grid energy for drilling, the original energy unit for the separate drilling-mud diesel, "
+        "and UVEK refrigerant production and air emission for the published 1% annual loss scenario. "
+        "The refrigerant and well design differ from the model being replaced. The new basis captures their own "
+        "material, resource and emission requirements. The public inventory does not quantify land occupation. "
+        "Keep the recorded generator kilowatt hours and omit downstream grid delivery."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (records 2054 and 4234, German deep geothermal generation)",
+        "https://doi.org/10.1016/j.renene.2020.11.028 (Tables 1 and 2 and section 4.2, R134a design scenario)",
+        "https://doi.org/10.1016/j.renene.2023.119251 (Table A.1, full construction, operation and closure inventory)",
+        "https://doi.org/10.1016/j.energy.2010.02.016 (Table 6, drilling mud diesel in MJ per metre)",
+        "https://mediatum.ub.tum.de/download/1360572/1360572.pdf#page=51 "
+        "(operator data for Kirchstockach reinjection and the R134a plant at Traunreut)",
+        "Exact UVEK 2025 plant materials, grid electricity, freight, waste and refrigerant supply and emissions",
+    ]
+    borehole_metres = 8664
+    wells = 2
+    years = 30
+    net_output_kwh = years * 27_645_000
+    refrigerant_charge = 70_000
+    refrigerant_loss = refrigerant_charge * 0.01 * years
+    # Water heat capacity in kJ/(kg K), with the nominal geothermal mass flow and temperature drop.
+    geothermal_heat_mj = 4.18 * 120 * (138 - 45) * 3.6 * 7582 * years
+    inputs = [
+        # Table A.1 quantities are summed across stages for the same supplier and unit.
+        ("Steel, low-alloyed, at plant", "RER", "kilogram", 124.4 * borehole_metres + 132_678 + 1250),
+        ("Bentonite, at processing", "DE", "kilogram", (0.2 + 7.7) * borehole_metres),
+        ("Chemicals inorganic, at plant", "GLO", "kilogram", (0.4 + 6.7) * borehole_metres),
+        ("Portland calcareous cement, at plant", "CH", "kilogram", 23.5 * borehole_metres),
+        ("Silica sand, at plant", "DE", "kilogram", 7 * borehole_metres),
+        ("Cement, unspecified, at plant", "CH", "kilogram", 7.3 * borehole_metres + 300 + 42_463),
+        ("Water, decarbonised, at plant", "RER", "kilogram", (16.9 + 671.4) * borehole_metres + 260_000_000 * wells),
+        ("Potato starch, at plant", "DE", "kilogram", 12.8 * borehole_metres),
+        ("Lime, hydrated, packed, at plant", "CH", "kilogram", 5.4 * borehole_metres),
+        ("Calcareous marl, at plant", "CH", "kilogram", 6.7 * borehole_metres),
+        ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", 181.3 * borehole_metres + 3e6 * wells),
+        (
+            "Disposal, drilling waste, 71.5% water, to residual material landfill",
+            "CH",
+            "kilogram",
+            456 * borehole_metres,
+        ),
+        ("Electricity, medium voltage, at grid", "DE", "kilowatt hour", 2630 * borehole_metres / 3.6),
+        ("Diesel, burned in building machine, average", "CH", "megajoule", 20_000 + 12_160 + 1000),
+        (
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, regional delivery",
+            "RER",
+            "ton kilometer",
+            144_000 * wells + 5307 + 50 + 7500,
+        ),
+        (
+            "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, regional delivery",
+            "RER",
+            "ton kilometer",
+            50,
+        ),
+        ("Transport, freight, rail, electricity only", "DE", "ton kilometer", 413_000 * wells + 53_734 + 2000 + 50),
+        (
+            "Steel, electric, chromium steel 18/8, at plant",
+            "RER",
+            "kilogram",
+            1000 * (87.6 + 289.3 + 13.7 + 96.8 + 1.1 + 135),
+        ),
+        ("Refrigerant R134a, at plant", "RER", "kilogram", refrigerant_charge + refrigerant_loss),
+        ("Copper, at regional storage", "RER", "kilogram", 6600),
+        ("Concrete, sole plate and foundation, at plant", "CH", "cubic meter", 1290),
+        ("Disposal, hazardous waste, 25% water, to hazardous waste incineration", "CH", "kilogram", 21_060 + 3300),
+        ("Disposal, steel, 0% water, to municipal incineration", "CH", "kilogram", 135_000 + 265_356 + 415.8),
+        ("Gravel, unspecified, at mine", "CH", "kilogram", 442_832),
+        ("Disposal, building, concrete, not reinforced, to final disposal", "CH", "kilogram", 19_000),
+        ("Disposal, copper, 0% water, to municipal incineration", "CH", "kilogram", 13_200),
+    ]
+    exchanges = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount / net_output_kwh}
+        for name, location, unit, amount in inputs
+    ]
+    exchanges.extend(
+        {
+            "name": name,
+            "categories": categories,
+            "unit": unit,
+            "type": "biosphere",
+            "amount": amount / net_output_kwh,
+        }
+        for name, categories, unit, amount in (
+            ("Energy, geothermal, converted", ["natural resource", "in ground"], "megajoule", geothermal_heat_mj),
+            ("1,1,1,2-Tetrafluoroethane", ["air", "non-urban air or from high stacks"], "kilogram", refrigerant_loss),
+        )
+    )
+    return {
+        "target": {"recipe_ref": recipe_id},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Electricity, deep geothermal, German binary plant, R134a scenario",
+            "reference product": "electricity, high voltage",
+            "location": "DE",
+            "unit": "kilowatt hour",
+            "inputs": exchanges,
+            "rationale": reason,
+            "evidence": evidence,
         },
     }
 
@@ -948,6 +1290,55 @@ def reviewed_airport_residual_waste():
                         landfill_kt / residual_kt,
                     ),
                     ("Transport, municipal waste collection, lorry 21t", "ton kilometer", 10 / 1_000),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def reviewed_battery_pack_carbon_fibre_composite():
+    """Represent the reviewed battery-pack composite with a UVEK-based moulded part."""
+    reason = (
+        "The Glans Mercedes EQS workbook explicitly models its generic composite with injection-moulded "
+        "carbon-fibre-reinforced plastic. Hermansson et al. and the Ensinger material specification support "
+        "a representative 30% carbon fibre and 70% PA66 formulation. Use the native sized carbon fibre "
+        "before weaving and native PA66 granulate. The fibre production inventory represents a T700G-type "
+        "fibre with its own sizing. Model compounding with the EuCIA electricity estimate for 30%-filled "
+        "polyamide and use the existing European injection moulding service once. Its documented yield is "
+        "0.994 kg of part per kilogram of service. Keep the published finished composite mass. The "
+        "proxy ends at the factory gate, and finished-product freight was within 10% in all 16 screened "
+        "EF 3.1 indicators for the source market. Actual battery-pack fibre grade and formulation are unspecified."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (Composite row 14 and ecoinvent datasets sheet)",
+        "https://doi.org/10.1007/s11367-022-02039-8 (section 3.1, independently specified 30% carbon fibre and 70% polyamide)",
+        "https://www.ensingerplastics.com/en-us/compounds/tecacomp-pa66-cf30-black (commercial PA66-CF30 for injection moulding)",
+        "https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload (EuCIA version 2, Table 2, compounding of 30%-filled polyamide)",
+        "https://doi.org/10.1016/j.jclepro.2020.123277 (native carbon fibre model before weaving)",
+        "Exact UVEK 2025 fibre, nylon 66, electricity and moulding endpoints and moulding yield",
+        "Read-only EF 3.1 screen of ecoinvent 3.12 composite market finished-product freight",
+    ]
+    moulding_yield = 0.994
+    return {
+        "target": {"recipe_ref": "clic-battery-pack-moulded-carbon-fibre-composite"},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Carbon fibre reinforced PA66, injection moulded, at plant",
+            "reference product": "carbon fibre reinforced plastic, injection moulded",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount / moulding_yield}
+                for name, location, unit, amount in (
+                    ("Carbon fiber production, fiber drying and sizing", "RER", "kilogram", 0.30),
+                    ("Nylon 66, at plant", "RER", "kilogram", 0.70),
+                    ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", 0.820),
+                    ("Injection moulding", "RER", "kilogram", 1.0),
                 )
             ],
             "rationale": reason,
@@ -1590,8 +1981,178 @@ def reviewed_francini_polyethylene_recycling():
     }
 
 
+def reviewed_francini_copper_recycling():
+    """Apply the workbook's allocation to the native secondary electrorefining stage."""
+    treatment_share = 0.5
+    air = ["air", "non-urban air or from high stacks"]
+    water = ["water", "surface water"]
+    reason = (
+        "The chiller workbook assigns half of the copper electrorefining burden to treatment per kilogram of "
+        "copper sent for recycling. Use the UVEK Swedish secondary refinery on its incoming copper-intermediate "
+        "mass basis. The native copper, nickel and slime coproduct inventories have the same load per kilogram "
+        "of incoming intermediate. Retain the native utilities, refinery facilities and direct emissions, "
+        "then assign half of them to treatment. Match the workbook's anode-refining boundary, with no copper "
+        "purchase, scrap collection, preceding smelting or avoided primary metal. The Swedish refinery uses "
+        "its own electricity, effluent and recovery model. This treatment applies to the chiller's separate "
+        "recycling service and leaves its copper purchase and wire drawing intact."
+    )
+    evidence = [
+        "https://zenodo.org/records/17348137 (Francini et al., LCI_equipment Table A16, rows 156, 161 and 166)",
+        "https://zenodo.org/records/24278693 (chiller record 4005)",
+        "Exact UVEK 2025 Swedish secondary electrorefining copper, nickel and anode-slime coproduct inventories",
+        "https://internationalcopper.org/resource/copperoefsr/ (copper electrolysis stage, worksheet M11)",
+    ]
+    return {
+        "target": {"recipe_ref": "clic-francini-copper-electrorefining-treatment"},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Recycling treatment, copper anode electrorefining, 50% allocation to treatment",
+            "reference product": "copper electrorefining recycling treatment",
+            "location": "SE",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": treatment_share * amount}
+                for name, location, unit, amount in (
+                    ("Electricity, production mix", "ENTSO-E", "kilowatt hour", 0.20667),
+                    ("Facilities anode refinery, secondary copper", "SE", "unit", 9.3599e-11),
+                    ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 0.024325),
+                    ("Sulphuric acid, liquid, at plant", "RER", "kilogram", 0.02325),
+                    ("Water, completely softened, at plant", "RER", "kilogram", 0.12917),
+                )
+            ]
+            + [
+                {
+                    "name": name,
+                    "categories": categories,
+                    "unit": unit,
+                    "type": "biosphere",
+                    "amount": treatment_share * amount,
+                }
+                for name, categories, unit, amount in (
+                    ("Arsenic ion", air, "kilogram", 4.0545e-8),
+                    ("Arsenic ion", water, "kilogram", 2.3284e-8),
+                    ("Cadmium II", water, "kilogram", 2.0562e-8),
+                    ("Copper ion", air, "kilogram", 6.9506e-8),
+                    ("Copper ion", water, "kilogram", 9.0156e-7),
+                    ("Heat, waste", air, "megajoule", 0.74399),
+                    ("Lead II", air, "kilogram", 1.5349e-7),
+                    ("Lead II", water, "kilogram", 4.8655e-8),
+                    ("Mercury II", water, "kilogram", 2.6064e-10),
+                    ("Nickel II", air, "kilogram", 2.6064e-8),
+                    ("Nickel II", water, "kilogram", 8.3118e-8),
+                    ("Particulate Matter, < 2.5 um", air, "kilogram", 1.8825e-6),
+                    ("Particulate Matter, > 10 um", air, "kilogram", 6.2749e-7),
+                    ("Particulate Matter, > 2.5 um and < 10um", air, "kilogram", 1.255e-6),
+                    ("Zinc II", water, "kilogram", 4.8655e-8),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def reviewed_carma_dismantling_endpoints():
+    """Bind the archived Swiss construction waste references to native services."""
+    evidence = [
+        "https://zenodo.org/records/24278693 (CARMA dismantling records 41, 76 and 77)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/"
+        "premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 758, 2391, 2428 and 2430)",
+        "https://www.doka.ch/13_V_building_material_disposal.pdf (section 3.4, construction waste treatment)",
+        "Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 reference flows.",
+    ]
+    return {
+        "bp-180ae2ddfbb9b03a": {
+            "target": _native("xx Disposal, building, reinforcement steel, to final disposal", "CH", "kilogram"),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The original BIGCC dismantling workbook explicitly names the Swiss UVEK reinforcement-steel "
+                "final-disposal service for its separately landfilled reinforcement fraction. The hard-coal "
+                "dismantling workbook duplicates all 27 input rows, including separate reinforcement sorting. "
+                "Use the retained native disposal service and preserve discarded kilograms as positive treatment "
+                "demand. This follows the published UVEK scenario, which includes machinery, collection freight "
+                "and landfill. The ecoinvent option includes additional incineration and recovery. The "
+                "substitution changes freshwater eutrophication, carcinogenic toxicity and ionising radiation "
+                "by more than 5% of the screened background contribution for each dismantling inventory."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CARMA dismantling records 41 and 76)",
+                "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/"
+                "premise/data/additional_inventories/lci-Carma-CCS.xlsx "
+                "(Carma CCS, columns A and N at rows 770–771 and duplicate rows 2403–2404)",
+                "Read-only inspection of exact ecoinvent 3.12 cut-off and UVEK 2025 reference flows and EF 3.1 screen",
+            ],
+        },
+        "bp-e6c831a29eb4d1fa": {
+            "target": _native("Disposal, building, concrete, not reinforced, to sorting plant", "CH", "kilogram"),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The CARMA lignite plant dismantling sends unreinforced concrete to Swiss sorting by discarded "
+                "mass. The native service includes dismantling, collection freight, sorting and disposal of "
+                "sorting residues. The foreground has no separate demolition or collection service. Preserve "
+                "the recorded waste mass and use the native sorting yields, freight and residue treatment."
+            ),
+            "evidence": evidence,
+        },
+        "bp-bcbf9e1008a58e4b": {
+            "target": _native("Disposal, glass, 0% water, to construction waste landfill", "CH", "kilogram"),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The CARMA dismantling worksheets assign a separate flat-glass fraction to Swiss inert "
+                "landfill. Use the native construction-waste landfill for broken glass, including its "
+                "glass-specific emissions, facility and freight models. Preserve the discarded kilogram "
+                "and the separate municipal incineration exchange."
+            ),
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_endpoints():
     """Return the selected targets, reference factors and evidence for these suppliers."""
+    gold_frother = {
+        "target": _native("Ethoxylated alcohols, unspecified, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The Colombian alluvial gold inventory buys a generic nonionic surfactant for frothing. "
+            "Use the native unspecified alcohol ethoxylate plant-gate supply for this purchase by positive kilogram. "
+            "The mix represents a nonionic frother production proxy with its own blend and feedstocks. "
+            "The study gives no commercial frother formula or delivery route. Keep the separately listed flotation "
+            "and emulsifying agents and the recorded frother mass."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-023-02141-5 (Cano-Londoño et al., alluvial inventory, Table 1)",
+            "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, row 16)",
+            "https://www.sciencedirect.com/science/article/pii/S0892687517302455 (nonionic polyethylene glycol alkyl ether frothers)",
+            "https://doi.org/10.3390/min13010093 (fatty alcohol ethoxylate in mineral flotation)",
+            "Exact UVEK 2025 unspecified alcohol ethoxylate mix",
+        ],
+    }
+    nickel_surfactant = {
+        "target": _native("Fatty alcohol sulfate, mix, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The reproduced Gansu nickel inventory identifies sodium dodecyl sulfate. The archived mass matches "
+            "its dose after the same scaling as the separately recorded carbonate and acid. The original nonionic "
+            "label is corrected on this foreground. Use the native fatty alcohol sulfate mix as a proxy for "
+            "manufacturing the sodium alkyl sulfate, by positive kilogram on the declared reagent basis. "
+            "The native mix includes several fatty alcohol feedstocks and ends before finished-product delivery. "
+            "The foreground gives no evidence for a distinct solution concentration or delivery route."
+        ),
+        "evidence": [
+            "https://doi.org/10.1016/j.jenvman.2022.114949 (Bai et al., leaching and electrowinning inventory)",
+            "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=22a556dc-9ece-461c-820a-57ca3d3c3b96&version=00.01.005 "
+            "(same study, declared sodium dodecyl sulfate input)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR7_Ni_CN_LEM, rows 106–113)",
+            "https://doi.org/10.1007/s11367-017-1384-x (C12–C14 fatty alcohol sulfate production)",
+            "Exact UVEK 2025 fatty alcohol sulfate mix",
+        ],
+    }
     stirrer_evidence = [
         "https://zenodo.org/records/17348137 (LCI_equipment, Table A9, rows 99 to 105)",
         "https://zenodo.org/records/24278693 (magnetic stirrer, record 3998)",
@@ -1839,6 +2400,54 @@ def reviewed_clic_endpoints():
     )
     calcination_heat_recipe = "clic-blast-furnace-gas-useful-heat"
     reviews = {
+        # The scoped LPG alternatives carry their own target. Keep the baseline MJ unit factor explicit.
+        "bp-aa2e22f8b719163b": {"base_factor_only": 1},
+        "bp-774c9a27bf253934": {
+            "target": _native("Expanded perlite, at plant", "CH", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The two GENESIS liquid hydrogen tank workbooks specify perlite insulation by mass and name "
+                "vacuum perlite in the design sheets. Use native expanded perlite as the proxy for the bulk "
+                "insulation material. The Swiss model includes expansion and uses its own mineral feed and "
+                "utilities. The workbook gives no particle distribution, supplier or final delivery route. "
+                "Retain the recorded positive kilograms and the separate tank manufacturing inputs."
+            ),
+            "evidence": [
+                "https://doi.org/10.5281/zenodo.8155003 (long-term PEMFC and SOFC tank engineering workbooks, "
+                "Use rows 37 and 36 and Manufacturing rows 47 and 45)",
+                "https://doi.org/10.5281/zenodo.8250228 (both assembled workbooks, H2_storage rows 13, 25 and 28)",
+                "https://ntrs.nasa.gov/citations/20240000073 (section 2, expanded perlite as cryogenic vacuum insulation)",
+                "Exact UVEK 2025 expanded perlite from the manufacturing plant",
+            ],
+        },
+        "bp-7c98100789140b22": gold_frother,
+        "bp-fd20caa8e0db4ed8": nickel_surfactant,
+        "bp-1fa8a941c3399048": {
+            "target": _native(
+                "Electricity, hydropower, at run-of-river power plant without reservoir", "RER", "kilowatt hour"
+            ),
+            "factor": 1,
+            "reason": (
+                "The Colombian alluvial gold inventory links its electricity demand to local run-of-river generation. "
+                "Cano-Londoño's annual electricity input and gold output agree with the archived kilowatt hours per "
+                "kilogram of gold. The operator confirms that Providencia I and III divert river water to generate "
+                "power without reservoir storage. Use the native European run-of-river generation inventory at the "
+                "power plant on the same positive kilowatt-hour basis. The native average uses European plant "
+                "designs and local conditions. It preserves the archived generation boundary and leaves the mine's "
+                "separate transmission and distribution network outside this exchange."
+            ),
+            "evidence": [
+                "https://doi.org/10.1007/s11367-023-02141-5 "
+                "(Cano-Londoño et al., alluvial electricity and gold in Table 1)",
+                "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, row 10)",
+                "https://ungc-production.s3.us-west-2.amazonaws.com/attachments/cop_2020/485696/original/"
+                "V19_Memoria_Mineros_2019_COMPLETA_marzo11_VERSION_FINAL.pdf?1588608825=#page=30 "
+                "(Mineros, generation at Providencia I and III)",
+                "https://www.anla.gov.co/images/documentos/autos/2024-05-30-anla-auto-11568-31122021.pdf#page=20 "
+                "(ANLA inspection, generation and separate 44 kV distribution lines)",
+            ],
+        },
         "bp-6206d7098aaa1c8e": {
             "target": _native("Aluminium scrap, new, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -2121,6 +2730,7 @@ def reviewed_clic_endpoints():
                 "location": "RNA",
                 "unit": "kilowatt hour",
             },
+            "replace_in_place": True,
             "target": _native("Electricity, medium voltage, at grid", "RNA", "kilowatt hour"),
             "factor": 1,
             "reason": (
@@ -2716,6 +3326,24 @@ def reviewed_clic_endpoints():
             ),
             "evidence": [PELAMIS_COATING_INVENTORY, OIL_PRODUCT_DISTRIBUTION],
         },
+        "bp-876a9a42522ab298": {
+            "target": _native("Naphtha, at regional storage", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The Gansu nickel inventory buys generic petroleum naphtha by mass alongside the extractant. "
+                "The published inventory reproduces the amount on the same basis as the other leaching and "
+                "electrowinning reagents. Use the existing European regional-storage supply as a proxy. "
+                "It covers refinery production and distribution and uses its own product mix and transport. "
+                "The study gives no specific grade, source refinery or delivery route."
+            ),
+            "evidence": [
+                "https://doi.org/10.1016/j.jenvman.2022.114949 (Bai et al., leaching and electrowinning inventory)",
+                "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=22a556dc-9ece-461c-820a-57ca3d3c3b96&version=00.01.005 "
+                "(same study, separate naphtha and extractant inputs)",
+                "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR7_Ni_CN_LEM, row 109)",
+                OIL_PRODUCT_DISTRIBUTION,
+            ],
+        },
         "bp-2da510ad761d877b": {
             "target": _native("Phenol, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -2802,6 +3430,304 @@ def reviewed_clic_endpoints():
                 "Wickerts et al., supporting information, Tables S31 and S39",
                 "https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true",
                 "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Downloads/Energy/development-renewable-energy-sources-in-germany-2024.pdf?__blob=publicationFile&v=7",
+            ],
+        },
+        "bp-756beb60d3355e3a": {
+            "target": _native("Electricity, at 200MW wind farm, onshore, 3.4MW turbines", "RER", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The archived Danish PEM electricity exchange supplies high-voltage kilowatt hours from an onshore "
+                "turbine above 3 MW. The CLIC description instead gives 1–3 MW. This approval follows the explicit "
+                "supplier recorded on the exchange while preserving the Danish onshore scenario's electricity demand. "
+                "The UVEK 3.4 MW inventory represents the same production service at the farm grid connection. Denmark "
+                "certifies turbines in the corresponding 3.45–3.6 MW class. The proxy uses European average wind yield "
+                "and a representative 200 MW farm with its own turbines, foundations, cables and substation."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 2052, version 1.0.0, electricity exchange)",
+                "https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-onshore-wind-electricity/ (foreground description)",
+                "https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=34 (onshore wind farm boundary and European yield)",
+                "https://www.cas.ens.dk/english/certification/list-project-certificates (Overgaard and Grønkærvej)",
+            ],
+        },
+        "bp-0c0c57a5117c7033": {
+            "target": _native("Electricity, PV, at 570 kWp open ground, multi-Si", "ES", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The archived PEM scenario specifies electricity from the Spanish 570 kWp open-ground multi-Si "
+                "installation. The native UVEK supplier covers that plant and module technology, with electricity "
+                "at the plant connection and the matching installation model. The neighbouring 569 kWp dataset "
+                "represents a separate installation. Preserve the electricity demand and the other foreground inputs."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 2050, version 1.0.0, electricity exchange)",
+                "https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=172 (Tables 14.18 and 14.22)",
+                "Exact Spanish UVEK 2025 570 kWp electricity and plant infrastructure inventories",
+            ],
+        },
+        "bp-c081f99a3da3bda4": {
+            "target": _native("xx Electricity, at wind power plant 2MW, offshore", "OCE", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The Danish PEM scenario buys high-voltage electricity from 1–3 MW offshore wind. The archived "
+                "background represents that class with 2 MW turbines. The historical UVEK inventory models 2 MW "
+                "turbines at Middelgrunden, Denmark, including operation, separate fixed and moving infrastructure, "
+                "and used lubricating oil treatment. It uses the plant's own lifetime and wind-yield assumptions. "
+                "Middelgrunden remains an operating example of this turbine class. Preserve the recorded kilowatt "
+                "hours at the generation connection. The 2030 generation portfolio uses the same Danish 2 MW "
+                "proxy for its specified offshore share. The approval keeps that share and preserves the mix's "
+                "existing scenario assumptions."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 2053, electricity exchange)",
+                "https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-offshore-wind-electricity/",
+                "https://esu-services.ch/fileadmin/download/jungbluth-2004-PV-wind.pdf#page=8 (Danish 2 MW offshore inventory)",
+                "https://ens.dk/energikilder/etablerede-havvindmoelleparker (Middelgrunden plant and permit extension)",
+                "Exact UVEK 2025 historical 2 MW offshore wind electricity, fixed parts and moving parts",
+                "https://clic.psi.ch/datasets/electricity-production-iea-net-zero-emissions-scenario-2030-generation-mix/",
+                "https://doi.org/10.1016/j.scitotenv.2024.173660 (generation scenarios and supporting Table 6)",
+            ],
+        },
+        "bp-ae74e3ab506f10e2": {
+            "target": _native("Electricity, hydropower, at pumped storage power plant", "NO", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The archived generation portfolio buys generic Norwegian pumped-storage electricity at generation. "
+                "The native Norwegian production inventory supplies that service, includes electricity for pumping "
+                "and shares the reservoir infrastructure and environmental loads with storage hydropower. The native "
+                "model uses more recent electricity demand data and its own Norwegian supply mix, including imports. "
+                "Keep the recorded generated kilowatt hours and the other generation shares."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 4234, Norwegian pumped-storage exchange)",
+                "https://doi.org/10.1016/j.scitotenv.2024.173660 (generation scenarios and supporting Table 6)",
+                "https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf#page=17 (production technologies)",
+                "Exact UVEK 2025 Norwegian pumped storage, electricity input and reservoir inventory",
+            ],
+        },
+        "bp-185cd7e8965b8f82": {
+            "target": _native("Electricity, natural gas, at combined cycle plant, best technology", "RER", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The archived 2030 generation portfolio uses German natural-gas combined-cycle power for its gas "
+                "share. The UVEK combined-cycle plant uses German operating data from a gas turbine with a steam "
+                "bottoming cycle. Its electricity is supplied at generation and it applies its own plant efficiency "
+                "and regional fuel supply. Keep the positive kilowatt hours and separate generation shares."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 4234, German combined-cycle exchange)",
+                "https://doi.org/10.1016/j.scitotenv.2024.173660 (generation scenarios and supporting Table 6)",
+                "Exact UVEK 2025 combined-cycle electricity and natural gas combustion inventories",
+            ],
+        },
+        "bp-bffc6eba947895c6": {
+            "target": _native("Electricity, PV, at 3kWp slanted-roof, multi-Si, panel, mounted", "CH", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The archived portfolio uses a Danish 3 kWp roof-mounted multicrystalline silicon generator. "
+                "The native Swiss inventory has the same module, capacity, roof mounting and plant-output boundary. "
+                "It uses its own installation, cleaning and yield assumptions. The IEA PVPS country comparison "
+                "reports similar annual rooftop yields in Denmark and Switzerland, supporting this regional proxy. "
+                "The fixed generation portfolio keeps the archived share and kilowatt hours without adding grid delivery."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 4234, Danish rooftop generation)",
+                "https://ars.els-cdn.com/content/image/1-s2.0-S0048969724038075-mmc1.pdf (Krogh et al., Tables 2 and 6)",
+                "https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=22 (Table 3)",
+                "Exact UVEK 2025 Swiss 3 kWp multicrystalline slanted-roof electricity and installation inventories",
+            ],
+        },
+        **reviewed_carma_dismantling_endpoints(),
+        "bp-ce0240bac22349ec": reviewed_wood_power_generation(),
+        "bp-e82b5d31f366f2ab": reviewed_german_deep_geothermal_power(),
+        "bp-57e578154669cfbc": {
+            "target": _native("Metal values from electric waste, in blister-copper, at converter", "SE", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The original SHIFT6m aerial cable inventory purchases the positive copper-bearing intermediate. "
+                "The Swedish market supplies it directly from the Rönnskär electronics recycling converter. "
+                "The reviewed UVEK Swedish blister-copper activity represents the same conversion intermediate "
+                "before electrolytic refining, with its own scrap feed, utilities and allocation. Keep the "
+                "recorded positive kilogram. The cable inventory's physical scaling is a separate foreground question."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Aerial cable, process 284f2795-b818-443c-b2c3-f721a4615ce2)",
+                "https://ecoquery.ecoinvent.org/3.4/cutoff/dataset/4349 (conversion intermediate documentation)",
+                "https://www.boliden.com/operations/smelters/boliden-ronnskar/ (electronics recycling and copper conversion)",
+                "Exact 3.12 Swedish market and previously approved UVEK 2025 blister-copper converter",
+            ],
+        },
+        "bp-8be404e7d5db36be": {
+            "target": _native("Inverter, 500kW, at plant", "RER", "unit"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The stationary lithium–sulfur and vanadium-flow batteries both select the standard 500 kW "
+                "inverter as their hardware proxy. The marine drive foreground explicitly uses the native "
+                "photovoltaic inverter on a lifetime mass basis. The native European inventory covers "
+                "manufacture and specified disposal. Retain each recorded unit demand with its original sizing "
+                "basis. The marine mapping represents material and fabrication, with no separate retirement charge."
+            ),
+            "evidence": [
+                "https://doi.org/10.1021/acssuschemeng.3c00141 (Wickerts et al., supporting Table S30)",
+                "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., supporting section 1.4.4)",
+                "https://zenodo.org/records/24278693 (CLIC records 1195, 1401 and 3790)",
+                "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=130 (Table 11.26)",
+                "Exact UVEK 2025 European 500 kW inverter and its disposal exchanges",
+            ],
+        },
+        "bp-5d17aa0c0f8191a3": {
+            "target": _native("Sealing tape, aluminum/PE, 50 mm wide, at plant", "RER", "meter"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The original SHIFT6m aerial-cable file buys one metre of new 50 mm aluminium and polyethylene "
+                "sealing tape. The native European plant makes and laminates the same tape and includes "
+                "aluminium, polyethylene and adhesive. Keep the purchased metres. The native plant has its "
+                "own foil and utility mix and ends before finished-tape distribution."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Aerial cable, process 284f2795-b818-443c-b2c3-f721a4615ce2)",
+                "https://zenodo.org/records/24278693 (CLIC record 4058)",
+                "Exact UVEK 2025 aluminium/polyethylene 50 mm sealing tape manufacturing",
+            ],
+        },
+        "bp-bc9c3e5459c393c4": {
+            "target": _native("Glued laminated timber, average glue mix, at regional storage", "CH", "cubic meter"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The Chinese manganese workbook buys generic glued laminated timber with its average glue mix "
+                "by volume. The native regional stock supplies the same product and includes freight from the "
+                "European supply. Use the Swiss and European wood production, adhesive and inbound freight as "
+                "a proxy for the workbook's generic suppliers. Keep the recorded timber volume."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN, row 14)",
+                "https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=99 (section 16.2 and Table 16-2)",
+                "Exact UVEK 2025 regional glulam supply and its road and rail freight",
+            ],
+        },
+        "bp-400fc3a6fc4f408a": {
+            "target": _native("Chromium steel product manufacturing, average metal working", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The hydrogen station and GENESIS intercooler and humidifier inventories buy generic chromium "
+                "steel fabrication by kilogram and record the retained metal stock separately. The native "
+                "chromium-steel process covers factory equipment, machine operation and 18/8 steel removed "
+                "during machining. Retain the recorded manufactured mass and its separate material purchases. "
+                "Use the native process mix and plant-gate boundary."
+            ),
+            "evidence": [
+                "https://clic.psi.ch/datasets/hydrogen-refuelling-station/ (paired chromium steel and metal working)",
+                "https://zenodo.org/records/8250228 (2040 and 2050 Intercooler / humidifier sheets)",
+                "Steiner and Frischknecht, Metals Processing and Compressed Air Supply, sections 2.3.1–2.3.3",
+                "Exact UVEK 2025 chromium-steel machining activity and 18/8 steel loss input",
+            ],
+        },
+        "bp-04610171c203b281": {
+            "target": {"recipe_ref": "clic-collected-concrete-to-landfill"},
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The hydrogen station records discarded concrete from its foundation by mass. Its source "
+                "market includes haulage and landfilling. The UVEK construction landfill treats the concrete "
+                "fraction and accounts for infrastructure freight. Add a separate 20 km haul for the waste "
+                "itself, using the Bavarian concrete demolition study scenario. Keep one kilogram of wet "
+                "waste on a positive treatment basis. The native facility uses Swiss landfill, moisture and "
+                "leachate assumptions. The helper uses European road freight and starts at waste collection."
+            ),
+            "evidence": [
+                "https://clic.psi.ch/datasets/hydrogen-refuelling-station/ (recorded concrete and disposal)",
+                "https://www.lbb-bayern.de/fileadmin/news/20210804-Abschlussbericht-Oekobilanz-Abbruchrecycling.pdf#page=30 (20 km landfill scenario)",
+                "https://www.doka.ch/13_V_building_material_disposal.pdf (concrete construction waste landfill)",
+                "Exact UVEK 2025 concrete landfill and European 32–40 tonne truck freight",
+            ],
+            "recipe": {
+                "name": "Waste concrete collection and construction waste landfill",
+                "reference product": "waste concrete",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native("Disposal, concrete, 5% water, to construction waste landfill", "CH", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 1,
+                    },
+                    {
+                        **_native("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer"),
+                        "type": "technosphere",
+                        "amount": 20 / 1000,
+                    },
+                ],
+                "rationale": "Combine one kilogram of native concrete landfill with a 20 km inbound haul for the waste.",
+                "evidence": [
+                    "https://www.lbb-bayern.de/fileadmin/news/20210804-Abschlussbericht-Oekobilanz-Abbruchrecycling.pdf#page=30",
+                    "Exact UVEK 2025 landfill freight comments distinguish infrastructure transport from waste collection",
+                ],
+            },
+        },
+        "bp-b0b9e570e34f4884": {
+            "target": {"recipe_ref": "clic-swiss-ready-mix-concrete-delivery"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The hydrogen refuelling station buys ordinary normal-strength ready-mix concrete by volume. "
+                "The version migration divides the purchase into Austrian and rest-of-world markets. Use "
+                "the existing Swiss ready-mix with a documented regional road delivery scenario for the Austrian "
+                "share. Strength-grade mix, cement and freight assumptions use the Swiss supply model. Keep the "
+                "total volume and the separate waste-concrete exchange."
+            ),
+            "evidence": [
+                "https://clic.psi.ch/datasets/hydrogen-refuelling-station/ (published normal concrete purchase)",
+                "https://doi.org/10.1016/j.jclepro.2018.07.180 (Wulf et al., hydrogen refuelling station)",
+                SWISS_CONCRETE_DELIVERY,
+                "Exact UVEK 2025 normal concrete and reviewed Swiss delivery recipe",
+            ],
+        },
+        "bp-33120325c5f49bb0": {
+            "target": _native("Electricity, low voltage, at grid", "KR", "kilowatt hour"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The South Korean steel workbook buys ordinary Korean low-voltage grid electricity. "
+                "The native supply delivers the same kilowatt hour with national generation, voltage "
+                "transformation, network infrastructure and losses. The two backgrounds place some "
+                "generation at different voltages and use different generating-technology and grid proxies. "
+                "Keep the published grid demand. The workbook specifies no dedicated on-site generation."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 4606, South Korean steel refining)",
+                "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR9_CrudeSteel_KR, row 10)",
+                UVEK_ELECTRICITY_MIXES,
+                "Exact UVEK 2025 Korean low-voltage delivery, medium- and high-voltage transmission, and national mix",
+            ],
+        },
+        "bp-df858386f29b0d49": {
+            "target": _native("Electricity, medium voltage, at grid", "CN", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The four RAWCLIC titanium inventories buy ordinary medium-voltage grid electricity for "
+                "the specified Chinese processing stages. The native 2023 national supply includes delivery "
+                "losses, transformation and grid equipment. The official direct power-sector CO2 factors "
+                "for Central China and the national supply differ by less than one percent in both 2022 and "
+                "2023. This supports a national proxy for the workbook's regional purchases. The native mix "
+                "represents national generation and network assumptions. Preserve all seven kilowatt-hour "
+                "demands and their stage assignments."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC records 4967, 4970, 4973 and 4974)",
+                "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx "
+                "(PR1 and PR2 row 10, PR3 rows 14, 53, 61, 110 and 140)",
+                "https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=104 (Central China grid boundary)",
+                "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202404/W020240412827267566470.pdf#page=2 "
+                "(official grid boundaries in Table 1)",
+                "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202412/t20241226_1099413.html (2022 Tables 1 and 2)",
+                "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/W020251231726284332528.pdf#page=1 "
+                "(2023 Tables 1 and 2)",
+                "Exact UVEK 2025 Chinese medium-voltage grid inventory, 2023 domestic electricity",
             ],
         },
         "bp-7488fb680726fd1c": {
@@ -3227,6 +4153,69 @@ def reviewed_clic_endpoints():
                     "Exact UVEK 2025 inert material landfill facility design capacity and operation",
                 ],
             },
+        },
+        "bp-685693996b181a4c": {
+            "target": {"recipe_ref": "clic-laser-printed-uncoated-paper"},
+            "factor": 1,
+            "reason": (
+                "The GENESIS operative equipment workbook purchases finished printed paper for its aircraft "
+                "manuals. The old target represented the printing service alone. Combine native European "
+                "uncoated woodfree paper at regional storage with the native European black-and-white laser "
+                "printing service. Preserve the purchased kilograms. This represents standard text manuals "
+                "and leaves colour printing, binding and finished-manual distribution outside the proxy."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (Operative equipment, row 55)",
+                "https://doi.org/10.1016/j.jclepro.2023.140314 (supporting information, section 2.1)",
+                "https://prod-upmpaper.solitaonline.fi/siteassets/images/products--services/paper-catalog/public/upm_office_presentation_en_230906.pdf",
+                "Exact UVEK 2025 regional uncoated paper and European monochrome laser printing inventories",
+            ],
+            "recipe": {
+                "name": "Printed uncoated paper, monochrome laser, at printer",
+                "reference product": "printed paper",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native("Paper, woodfree, uncoated, at regional storage", "RER", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 1,
+                    },
+                    {
+                        **_native("xx Use, printer, laser jet, b/w, per kg printed paper", "RER", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 1,
+                    },
+                ],
+                "rationale": (
+                    "For one kilogram of ordinary printed pages, use one kilogram of uncoated office paper "
+                    "and one kilogram of monochrome laser printing service. The service includes printer use "
+                    "and toner and excludes paper stock. UPM lists uncoated woodfree office paper for manuals "
+                    "and monochrome laser printing. The model omits print losses and binding."
+                ),
+                "evidence": [
+                    "https://zenodo.org/records/8250228 (manuals modelled solely as printed paper)",
+                    "https://prod-upmpaper.solitaonline.fi/siteassets/images/products--services/paper-catalog/public/upm_office_presentation_en_230906.pdf",
+                    "Exact UVEK 2025 paper stock and laser printing service; one kilogram of each per kilogram of pages",
+                ],
+            },
+        },
+        "bp-62002dd49882716c": {
+            "target": _native("Disposal, hazardous waste, 25% water, to hazardous waste incineration", "CH", "kilogram"),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The reviewed SHIFT6m connector, circuit-board and resin inventories send generic hazardous waste "
+                "to Swiss hazardous incineration. The Swiss market's two branches both incinerate hazardous waste. "
+                "The native Swiss service uses its own nominal moisture, incineration, residue disposal and energy "
+                "accounting at the plant gate. Preserve the Swiss waste mass as a positive treatment demand. "
+                "The substitution omits collection to the incinerator and keeps the separately recorded waste shares."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (SHIFT6m source processes and signed waste exchanges)",
+                "https://zenodo.org/records/24278693 (records 4093, 4122–4123, 4125–4126 and 4129–4130)",
+                "Exact Swiss 3.12 hazardous waste treatment branches and UVEK 2025 incinerator reference",
+            ],
         },
         "bp-b1ea2caff41bb098": {
             "target": _native("Phosphorous chloride, at plant", "RER", "kilogram"),
@@ -3703,6 +4692,7 @@ def reviewed_clic_endpoints():
             ],
         },
         "bp-39114f65226ce281": reviewed_francini_polyethylene_recycling(),
+        "bp-ffbfcc161cf4fac8": reviewed_francini_copper_recycling(),
         "bp-e714f5fed0be2b26": {
             "target": _native("Aluminium, secondary, from new scrap, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -4190,6 +5180,74 @@ def reviewed_clic_endpoints():
                 "lci-shift6m_20022025.zip, process 5d610b5a-4638-4d8c-844d-35dd55add521",
                 "https://doi.org/10.1016/j.jclepro.2016.07.025",
                 "Exact ecoinvent 3.12 and UVEK 2025 sodium chloride powder inventories",
+            ],
+        },
+        "bp-521936322dade114": {
+            "target": _native("Sodium chloride, powder, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The Pangang vanadium pentoxide inventory buys generic solid salt by mass. The published inventory "
+                "lists salt separately from its soda input, and the RAWCLIC workbook retains the salt dose after "
+                "allocation. Published research on the Pangang route identifies common salt as a sodium roasting "
+                "reagent. The native plant supplies the documented sodium chloride product by kilogram. It uses "
+                "European salt production and ends at the plant gate. The purchase has no reported assay or route."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 75)",
+                "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Chen et al. inventory, Table B-1)",
+                "https://www.gtft.cn/cn/article/pdf/preview/94edd941-10f9-4176-be9a-bc59eb3dc891.pdf (Pangang research institute, sodium salt distinction)",
+                "Exact UVEK 2025 sodium chloride powder and ecoinvent 3.12 cut-off salt market reference checks",
+            ],
+        },
+        "bp-374a18dc9a5b6fbe": {
+            "target": _native("Nickel, 99.5%, at plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The GENESIS component worksheets assign the nickel-rich market row to nickel metal in plated "
+                "layers. Nordelöf's underlying plating model specifies a pure nickel anode and selects class I "
+                "nickel at 99.5% purity. The native UVEK plant provides this refined nickel on the same mass basis. "
+                "Apply only to the verified plating uses. The native global model uses older production data and "
+                "its own coproduct allocation."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (original nickel plating and plated component worksheets)",
+                "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf "
+                "(section 5.2.3 and Table 21)",
+                "Exact UVEK 2025 class I nickel plant and archived ecoinvent 3.12 reference mass",
+            ],
+        },
+        "bp-9c83f1bbc3cbd31c": {
+            "target": _native("xx Glycerine, from epichlorohydrin, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The GENESIS alumina substrate sheets buy glycerine by mass for tape casting and list water "
+                "separately. The underlying manufacturing inventory specifies glycerine as a plasticizer without "
+                "a purity, origin or manufacturing route. The native European plant supplies the same chemical "
+                "as synthetic glycerine. Preserve the recorded dose. The native process represents one route in "
+                "place of the wider market mix and ends at the plant gate."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (original alumina substrate worksheets)",
+                "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf "
+                "(Table 35, glycerine for tape casting)",
+                "Exact UVEK 2025 synthetic glycerine and ecoinvent 3.12 European glycerine market",
+            ],
+        },
+        "bp-04f01cf145c75ffc": {
+            "target": _native("Extrusion, plastic film", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The GENESIS laminated bus-bar worksheets use sheet co-extrusion as the forming proxy for a "
+                "separately purchased PET insulating film. The underlying model allows either single-layer "
+                "extrusion or co-extrusion because the actual film construction was unspecified. Use the native "
+                "European film extrusion service per kilogram processed. Retain the separately modelled PET and "
+                "lamination. The native equipment, regional supply and scrap yield reflect the film extrusion model."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (original laminated bus-bar worksheets)",
+                "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf "
+                "(section 4.2 and Figure 22)",
+                "Exact ecoinvent 3.12 sheet co-extrusion and UVEK 2025 film extrusion services",
             ],
         },
         "bp-9f742d14ef4d8ca9": {
@@ -5957,6 +7015,43 @@ def reviewed_clic_endpoints():
                 IPCC_DIESEL,
             ],
         },
+        "bp-562e18e3a3a7fd55": {
+            "target": _native("Diesel, burned in agricultural machine", "CH", "kilogram"),
+            "factor": 1 / DIESEL_NET_CALORIFIC_VALUE,
+            "clear_shared_loss": True,
+            "reason": (
+                "The coastal olivine study explicitly uses agricultural tractor diesel combustion as its proxy "
+                "for quarry equipment. The native service provides agricultural-machine combustion by fuel mass. "
+                "Use the IPCC default net calorific value of 43 MJ per kilogram to preserve fuel energy. The "
+                "native Swiss fuel and machine duty and emission factors differ. Preserve the distinct coastal "
+                "loading, spreading and freight exchanges."
+            ),
+            "evidence": [
+                "https://doi.org/10.1021/acs.est.2c08633 (section 3.1 and Supporting Information Table S1)",
+                "https://zenodo.org/records/24278693 (CLIC record 1818)",
+                IPCC_DIESEL,
+            ],
+        },
+        "bp-1f834d1b8505de21": {
+            "target": _native(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, regional delivery",
+                "RER",
+                "ton kilometer",
+            ),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The coastal olivine inventory records the quarry overburden haul separately as Euro V road "
+                "freight above 32 tonnes. The native European 40-tonne regional service supplies the same "
+                "vehicle class, emissions standard and tonne-kilometre basis. The native payload, road duty and "
+                "fuel assumptions differ. The separate Euro VI trip to the coast retains its own mapping."
+            ),
+            "evidence": [
+                "https://doi.org/10.1021/acs.est.2c08633 (Supporting Information Table S1, overburden transportation)",
+                "https://zenodo.org/records/24278693 (CLIC record 1818)",
+                "UVEK 2025 European 40 tonne diesel Euro V regional freight",
+            ],
+        },
         "bp-c4e4184b24112209": {
             "target": _native("Aluminium alloy, AlMg3, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -6367,6 +7462,52 @@ def reviewed_clic_endpoints():
                 "Exact ecoinvent 3.12 and UVEK 2025 chemical-plant steam heat inventories",
             ],
         },
+        "bp-cbae1cc4dca9564a": {
+            "target": _native("Argon, liquid, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The reviewed ferronickel, aluminium, steel and vanadium inventories buy positive kilograms of "
+                "liquid argon. The existing UVEK European plant supplies the same liquid product by mass and uses "
+                "its own air separation and allocation. Keep each recorded mass and the distinct foreground inputs. "
+                "The plant-gate proxy uses European supply conditions and excludes final delivery. The workbooks "
+                "give no individual supplier routes."
+            ),
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 liquid argon reference product inspection"],
+        },
+        "bp-8eb0006bae42b8e7": {
+            "target": _native("Copper, at regional storage", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The three reviewed GENESIS fuel heaters use this source label for both plain copper and "
+                "the copper share of a cupronickel material proxy. Use the regional technical-use copper "
+                "inventory for the documented corrected metal quantities only. The native supply uses a "
+                "historical European production and delivery mix. Other uses of the source label retain "
+                "their separate review requirements."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (GENESIS assembled fuel-heater workbooks)",
+                "https://zenodo.org/records/8155003 (GENESIS powerplant Manufacturing Table D1.7)",
+                "Exact UVEK 2025 European copper at regional storage inventory",
+            ],
+        },
+        "bp-50ad9f1c16878086": {
+            "target": _native("Uranium natural, in uranium hexafluoride, at conversion plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The two reviewed EPR service packages carry the same natural-uranium purchase. "
+                "The conversion inventories share the uranium-content reference basis documented by PSI. "
+                "The original UVEK enrichment counterpart uses the global conversion mix. Restore that "
+                "supply on the recorded mass. The geography and upstream routing differ from the current "
+                "rest-of-world market. Keep the published service-package reference and all quantities."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (records 2246 and 2247)",
+                "https://www.psi.ch/sites/default/files/import/ta/PublicationTab/Frischknecht_1996.pdf (chapter VII.6)",
+                "Exact UVEK 2025 named conversion purchase in the European EPR service counterpart",
+                "Read-only comparison of the uranium balance and independent inventory scales",
+            ],
+        },
         "bp-1104956dff1c701e": {
             "target": _native("Nickel, 99.5%, at plant", "GLO", "kilogram"),
             "factor": 1,
@@ -6469,6 +7610,23 @@ def reviewed_clic_endpoints():
                 "https://clic.psi.ch/datasets/transformer-500mv-2/versions/1.0.1/",
                 EUROPEAN_ELECTRICITY,
                 "https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US",
+            ],
+        },
+        "bp-2616df26f7611a3a": {
+            "target": _native("Soap, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The two inherited EPR service inventories purchase soap by positive product mass. "
+                "The exact UVEK 2025 counterpart identifies the same soap supply at the recorded "
+                "mass before the published bookkeeping normalization. Restore the native plant-gate "
+                "product and preserve the wet product mass. The native soap model uses its own fatty "
+                "acid supply and excludes finished-product market delivery."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (records 2246 and 2247)",
+                "https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/",
+                "brightpath/data/export/uvek_recycling_materials_38_review.json",
+                "Exact UVEK 2025 named soap input in the corresponding European service inventory",
             ],
         },
         "bp-17d4104946dac764": {
@@ -6706,6 +7864,31 @@ def reviewed_clic_endpoints():
             ),
             "evidence": ["Read-only checks of exact ecoinvent 3.12 cut-off and UVEK 2025 reference production"],
         },
+        "bp-805c4edd27b94c30": {
+            "target": _native(
+                "Transport, freight, lorry, diesel, 18t gross weight, 2020, EURO-VI, regional delivery",
+                "RER",
+                "ton kilometer",
+            ),
+            "factor": 1,
+            "reason": (
+                "The Sichuan separation workbook reports diesel Euro VI road freight in the 7.5–16 tonne "
+                "class and a separate rail leg. The native European Euro VI regional-delivery service uses "
+                "the 18-tonne rigid-truck model for the broader 7.5–18 tonne category. Preserve positive freight "
+                "tonne-kilometres and the separate rail demand. The actual vehicle and driving cycle are "
+                "unspecified. The proxy uses European fuel, payload and road assumptions. Substituting it for "
+                "this one input changed the separation inventory's background contribution by less than five "
+                "percent in each of the 16 tested EF 3.1 categories."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx "
+                "(PR1_REO_CN_Sichuan_Bastnaesite, rows 60–61)",
+                "https://zenodo.org/records/24278693 (published CLIC record 4781)",
+                "https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf#page=108 "
+                "(Table 77, rigid-truck class, and section 6.4, duty cycles)",
+                "Exact UVEK 2025 and ecoinvent 3.12 reference flows and read-only EF 3.1 freight sensitivity screen",
+            ],
+        },
         "bp-d5b9cde851860952": {
             "target": _native(
                 "Transport, freight, lorry, diesel, 7.5t gross weight, 2010, EURO-V, regional delivery",
@@ -6748,7 +7931,323 @@ def reviewed_clic_endpoints():
                 "Exact ecoinvent 3.12 cut-off and UVEK 2025 freight reference outputs",
             ],
         },
+        "bp-f17f75ca2fed078c": {
+            "target": _native("Tallow, at plant", "CH", "kilogram"),
+            "factor": 1,
+            "replace_recipe_route": True,
+            "reason": (
+                "The US silica-sand flotation worksheet uses unrefined tallow by positive mass as its proxy "
+                "for a tallow-based collector. The Swiss rendering plant supplies tallow with no downstream "
+                "refining step and allocates rendering burdens between tallow and meal. It ends at the "
+                "plant gate with Swiss inbound collection. Preserve the recorded tallow mass. This models "
+                "the existing precursor proxy and leaves amine synthesis and final delivery outside the link."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR5_Si_US_Flotation, row 31)",
+                "https://doi.org/10.3390/su8010011 (Figure 3, tallow amine)",
+                "https://food.ec.europa.eu/system/files/2020-12/sci-com_ssc_out11_en.pdf (definition of tallow)",
+                "Read-only exact UVEK 2025 tallow rendering inventory and ecoinvent reference basis",
+            ],
+        },
+        "bp-3cec06f29a64bf3f": {
+            "target": _native("Fatty alcohol, petrochemical, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "replace_recipe_route": True,
+            "reason": (
+                "The US silica-sand flotation worksheet models its heavy-mineral collector as a positive "
+                "kilogram of generic fatty alcohol. Preserve that chemical proxy using the native "
+                "petrochemical fatty alcohol supply, consistent with the fossil-based collector formulation "
+                "in the beneficiation flowsheet. The native model uses European feedstocks and production "
+                "and ends at the plant gate. The archived demand and separate flotation inputs are retained. "
+                "The link represents the fatty alcohol proxy alone."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR5_Si_US_Flotation, row 36)",
+                "https://doi.org/10.3390/su8010011 (Figure 3, AERO 855 collector)",
+                "https://iaac-aeic.gc.ca/050/documents/p80021/94952F.pdf (AERO 855 composition and function)",
+                "https://www.appiareu.com/wp-content/uploads/2023/11/elliot-lake-2013-Update.pdf (AERO 855 chemistry)",
+                "https://doi.org/10.1007/s11367-017-1384-x (petrochemical fatty alcohol as surfactant precursor)",
+                "Read-only exact UVEK 2025 and ecoinvent 3.12 fatty-alcohol reference basis",
+            ],
+        },
         "bp-e0eefd00fba9a900": reviewed_rawclic_us_silicon_conversion(),
+        "bp-be2447c1b72f5c3a": {
+            "target": _native("Feldspar, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Glans et al. explicitly model the four battery-pack mica purchases with feldspar. The "
+                "original workbook confirms the positive masses per kilowatt-hour of pack capacity. Use "
+                "native European feldspar to preserve the authors' mineral proxy. The native inventory "
+                "uses estimated production inputs and ends at the plant gate. At the archived doses, "
+                "finished-feldspar freight stayed within 0.1% of the combined wrought aluminium, copper "
+                "cathode and low-alloyed steel inputs in all 16 screened EF 3.1 indicators for every pack."
+            ),
+            "evidence": [
+                "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh, row 28 and ecoinvent datasets, Mica)",
+                "Exact UVEK 2025 European feldspar plant and ecoinvent 3.12 feldspar market references",
+                "Read-only EF 3.1 screen of feldspar delivery against each pack's recorded metal inputs",
+            ],
+        },
+        "bp-d60752dc04604fa3": {
+            "target": _native("Solder, paste, Sn95.5Ag3.9Cu0.6, for electronics industry, at plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The scoped electronics solder-paste link preserves the positive kilograms of the specified "
+                "Sn95.5Ag3.9Cu0.6 alloy paste. The separate verified bar-solder scope uses the same kilogram "
+                "basis. The exact native references supply a positive kilogram."
+            ),
+            "evidence": [
+                "Exact ecoinvent 3.12 market and UVEK 2025 alloy paste and bar reference flows",
+                "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf (Table 51)",
+            ],
+        },
+        "bp-aa26b987c1edf1e9": {
+            "target": _native("Adipic acid, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The archived selective soldering inventory uses adipic acid for the acid portion of its "
+                "aqueous flux. The original Nordelof workbook confirms the purchased acid mass per square "
+                "metre and records the water separately. Supply one kilogram of active adipic acid per "
+                "archived kilogram using the native European plant. Keep the recorded flux water and solder "
+                "separate. The native process uses its own production estimates and nitrous oxide abatement "
+                "and ends at the plant gate. The source market's outbound freight stayed within 10% of "
+                "each of the 16 EF 3.1 midpoint indicators screened."
+            ),
+            "evidence": [
+                "https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43 (Assembly and building services, rows 21 and 22)",
+                "Exact UVEK 2025 adipic acid and ecoinvent 3.12 global adipic acid reference kilograms",
+                "Read-only EF 3.1 screen of the source market's finished-product freight",
+            ],
+        },
+        "bp-f24a44372cadfa5c": {
+            "target": _native("xx Butyl acetate, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The Nordelof board-assembly workbook uses butyl acetate as a conformal-coating thinner. "
+                "The original grams per square metre reproduce the archived kilograms. The older market "
+                "migrates to n-butyl acetate in 3.12. The native plant's formula, synonym and feedstocks "
+                "identify n-butyl acetate despite a CAS number for ethyl acetate in its description. Use "
+                "the previously reviewed European plant for the same thinner, retaining the archived mass. "
+                "The plant ends before finished delivery. Outbound freight stayed within 10% of each of the "
+                "16 EF 3.1 midpoint indicators screened for this source market."
+            ),
+            "evidence": [
+                "https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43 (Electronic subparts, row 77)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C123864 (n-butyl acetate)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786 (ethyl acetate)",
+                "Exact UVEK 2025 plant and previously reviewed European n-butyl acetate market",
+                "Read-only EF 3.1 screen of the rest-of-world market's finished-product freight",
+            ],
+        },
+        "bp-2b2d5846d5da5566": {
+            "target": _native("Dipropylene glycol monomethyl ether, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The SHIFT6m boards and lithium-sulfur board assembly buy dipropylene glycol monomethyl "
+                "ether as an electronics process input. All SHIFT6m solvent rows retain the European location "
+                "in their original exchange notes. The lithium-sulfur inventory follows Nordelof's cleaning "
+                "liquid entry on the same mass per square metre basis. Reuse the European plant already approved "
+                "for electronics. Keep each positive kilogram and the other recorded board inputs. The plant's "
+                "commercial solvent production is an estimate and ends before final delivery. Outbound freight "
+                "in the source market stayed within 10% across all 16 screened EF 3.1 midpoint indicators."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m flexible circuit and two mainboard processes)",
+                "https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=JT-2017-06-26-43 (Electronic subparts, row 69)",
+                "https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (printed wiring board inventory)",
+                "Read-only EF 3.1 screen of the rest-of-world market's finished-product freight",
+            ],
+        },
+        "bp-b83fcaeea2cb0de2": {
+            "target": _native("xx Nylon 6, glass-filled, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Six GENESIS charging-station and power-electronics inventories buy the same European "
+                "glass-filled nylon 6. The original power-module and converter inputs reproduce the positive "
+                "archived kilograms and give no specific glass fraction. Preserve that material supply with "
+                "the native European plant output and keep the separate assembly exchanges. The native "
+                "eco-profile ends at the plant gate. For each foreground, the omitted outbound freight stayed "
+                "within 0.1% of the combined wrought aluminium, copper anode and electricity inputs across "
+                "all 16 screened EF 3.1 midpoint indicators."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (GENESIS charging station and power-electronics worksheets)",
+                "Exact UVEK 2025 glass-filled nylon 6 and ecoinvent 3.12 European market reference",
+                "Read-only EF 3.1 screen comparing finished nylon delivery with recorded material and electricity inputs",
+            ],
+        },
+        "bp-001fdbbe5ec8ff23": {
+            "target": _native("Polyethylene terephthalate, granulate, bottle grade, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The reviewed GENESIS busbar and fuel-cell subgasket models specify positive kilograms of "
+                "bottle-grade PET granulate. The summed workbook inputs reproduce the eight archived quantities. "
+                "Use the native European production mix for the same resin grade, preserving the published "
+                "material proxy and separate forming and assembly. The UVEK supply ends at the plant gate and "
+                "uses its own production mix. Outbound freight in the source market stayed within 10% of each "
+                "of the 16 EF 3.1 midpoint indicators screened."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (GENESIS charging station, power electronics and PEMFC worksheets)",
+                "https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (bottle-grade PET)",
+                "Exact UVEK 2025 bottle-grade PET granulate and ecoinvent 3.12 market reference",
+                "Read-only EF 3.1 screen of the ecoinvent 3.12 market's finished-product freight",
+            ],
+        },
+        "bp-03942baa1554f280": reviewed_battery_pack_carbon_fibre_composite(),
+        "bp-b62c29b09bdcccc5": {
+            "target": _native("Aniline, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The reviewed perovskite and methyl viologen foregrounds specify ordinary European aniline. "
+                "The BAT4EVER polymer workbooks model the aniline content of aniline hydrochloride and "
+                "record the acid separately. The European market uses the already reviewed European "
+                "aniline producer. Use native European factory-gate aniline and preserve each positive "
+                "kilogram demand, including both purchases in the perovskite inventory. Finished-product "
+                "delivery was within 10% of each of the 16 EF 3.1 source market indicators screened."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/12724733 (BAT4EVER workbook 3.Anode materials, rows 53–54 and 245–246)",
+                "https://zenodo.org/records/24278693 (CLIC records 342 and 1362, European aniline purchases)",
+                "Exact UVEK 2025 endpoint already reviewed for the ecoinvent 3.12 European producer bp-0b7f6e17e2add8f0",
+                "Read-only EF 3.1 screen of the ecoinvent 3.12 European market's finished-product freight",
+            ],
+        },
+        "bp-439a18b149445111": {
+            "target": _native("Aniline, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The Jiangxi zinc-concentration study identifies the reagent as phenylamine. The archived "
+                "p-phenylene diamine exchange reproduces the published phenylamine mass per kilogram of concentrate. "
+                "For that reviewed exchange, use the existing native factory-gate aniline on the same mass basis. "
+                "This correction is scoped to the Jiangxi zinc foreground."
+            ),
+            "evidence": [
+                "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al., Figure 2)",
+                "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro, row 15)",
+                "https://zenodo.org/records/24278693 (Jiangxi zinc-concentration record 5023)",
+            ],
+        },
+        "bp-ee07b2f5044c48d4": {
+            "target": _native("Zinc monosulphate, ZnSO4.H2O, at plant", "RER", "kilogram"),
+            "factor": 179.45 / 161.44,
+            "mass_basis": {
+                "quantity": "kilograms of anhydrous zinc sulfate equivalent",
+                "source_mass_fraction": 1,
+                "target_mass_fraction": 161.44 / 179.45,
+                "evidence": ["https://doi.usp.org/USPNF/USPNF_M89840_02_01.html"],
+            },
+            "reason": (
+                "The Jiangxi lead and zinc concentration studies list zinc sulfate as a reagent. Their workbooks "
+                "use the market whose reference identifies anhydrous ZnSO4. The native plant supplies ZnSO4 "
+                "monohydrate. Convert the archived dry-equivalent demand to monohydrate using molecular masses "
+                "179.45 and 161.44, preserving the active zinc sulfate. The original studies do not specify the "
+                "commercial hydrate. UVEK uses dedicated European production at the plant gate. The source market "
+                "also includes zinc-smelting coproduct supply and finished-product delivery."
+            ),
+            "evidence": [
+                "https://link.springer.com/article/10.1007/s11367-018-01578-3 (Yang et al., Figure 1)",
+                "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al., Figure 2)",
+                "https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/21289/history (zinc monosulfate CAS 7733-02-0)",
+                "https://doi.usp.org/USPNF/USPNF_M89840_02_01.html (anhydrous and monohydrate, molecular masses)",
+            ],
+        },
+        "bp-27c6e14dd981fd39": {
+            "target": _native("Urea, as N, at regional storehouse", "RER", "kilogram"),
+            "factor": 0.466,
+            "reason": (
+                "The BAT4EVER 3-aminophenylboronic acid workbook credits displaced European urea using "
+                "the mass of the urea molecule. The native European storehouse reference is one kilogram "
+                "of nitrogen. Convert the published product mass to its stoichiometric nitrogen content "
+                "of 0.466 kg per kilogram and preserve the negative sign. The native inventory includes "
+                "production and regional delivery and uses its own fertiliser-grade production model."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/12724733 (BAT4EVER workbook 3.Anode materials, row 194)",
+                "Urea formula CH4N2O and workbook molar mass 60.06 g/mol give 0.466 kg nitrogen per kg urea",
+                "Exact ecoinvent 3.12 European urea market and UVEK 2025 nitrogen-based storehouse references",
+            ],
+        },
+        "bp-2ff421b49160c6d8": {
+            "target": _native("Trimethyl borate, at plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The BAT4EVER 3-aminophenylboronic acid inventory buys trimethyl borate by mass. The original "
+                "workbook's formula and archived kilograms agree. The market uses the already reviewed global "
+                "trimethyl borate producer. Use the same native factory-gate supply and preserve the positive "
+                "kilograms. The native inventory includes incoming freight and omits finished-product delivery. "
+                "Outbound freight stayed within 10% of the source market score in all 16 screened EF 3.1 indicators."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/12724733 (BAT4EVER workbook 3.Anode materials, cell B192)",
+                "https://www.industrialchemicals.gov.au/sites/default/files/2025-06/EVA00161%20-%20Evaluation%20statement%20-%2026%20June%202025.pdf (p. 9, chemical identity)",
+                "Exact UVEK 2025 endpoint already reviewed for the ecoinvent 3.12 producer bp-2b3214703586fb15",
+                "Read-only EF 3.1 screen of the ecoinvent 3.12 market's finished-product freight",
+            ],
+        },
+        "bp-aec6fefe2f583c2d": {
+            "target": _native("Butene, mixed, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The two European BAT4EVER PVDF inventories buy generic mixed butene by kilogram. "
+                "The original gas-phase recipe specifies European supply. The organometallic recipe "
+                "selects a rest-of-world market and specifies no supplying country, grade or delivery route. "
+                "Native European mixed butene preserves the commodity and the recorded positive kilograms. "
+                "The native eco-profile uses its own feedstocks and plant operations and ends at the plant gate. "
+                "The archived market's outbound freight stayed within 10% in each of 16 EF 3.1 midpoint indicators."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Precursors, rows 46 and 77)",
+                "Exact UVEK 2025 European mixed-butene factory reference and ecoinvent 3.12 market reference",
+                "Read-only EF 3.1 screen of the ecoinvent 3.12 market's finished-product freight",
+            ],
+        },
+        "bp-1ce3ff079381332d": {
+            "target": _native("Cadmium, primary, at plant", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The SHIFT6m semiconductor foreground buys metallurgical cadmium as feed for its own "
+                "purification step. Native primary cadmium supplies the elemental metal in this input grade. "
+                "Preserve the positive kilograms and keep the separately inventoried purification electricity "
+                "and releases. The native plant uses zinc-electrolysis sludge and its own recovery and "
+                "allocation assumptions. Its factory-gate reference omits finished-metal distribution."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (semiconductor process f1cf601d-e5f0-49dd-802d-008a8e0452d5)",
+                "Exact UVEK 2025 primary cadmium and ecoinvent 3.12 market reference and material grade",
+            ],
+        },
+        "bp-f1e0f62720d0e814": {
+            "target": _native("Electricity, medium voltage, at grid", "NZ", "kilowatt hour"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The SHIFT6m semiconductor specifies a separate New Zealand medium-voltage supply. "
+                "Use the native New Zealand grid at the same delivery voltage. Both references supply "
+                "one delivered kilowatt-hour. UVEK uses 2023 national consumption, its own network and "
+                "losses, and different generation assumptions. Retain the separate regional electricity purchases."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (semiconductor process f1cf601d-e5f0-49dd-802d-008a8e0452d5)",
+                "Exact UVEK 2025 and ecoinvent 3.12 New Zealand medium-voltage grid references",
+            ],
+        },
+        "bp-c87d2c64f3d8d973": {
+            "target": _native("Electricity, medium voltage, at grid", "RAF", "kilowatt hour"),
+            "factor": 1,
+            "reason": (
+                "The SHIFT6m semiconductor specifies an African regional medium-voltage mix and gives no "
+                "country-specific purchase within that region. Use the native African regional grid per "
+                "delivered kilowatt-hour. UVEK has different country coverage, generation weights and "
+                "network losses. Preserve the full regional electricity demand and the separate New Zealand "
+                "supply. The approval covers this regional proxy."
+            ),
+            "evidence": [
+                "https://doi.org/10.17632/w3gyzc4x5s.1 (semiconductor process f1cf601d-e5f0-49dd-802d-008a8e0452d5)",
+                "Exact UVEK 2025 and ecoinvent 3.12 African regional medium-voltage grid references and composition review",
+            ],
+        },
         "bp-c1a555a5e0f3b686": {
             "target": _native(
                 "xx Compressed air, average installation, <30kW, 12 bar gauge, at supply network",
@@ -7587,6 +9086,40 @@ def reviewed_clic_endpoints():
                 "Exact UVEK 2025 formaldehyde inventory",
             ],
         },
+        "bp-ce1c94b4a3defb29": {
+            "target": _native("Dichloromethane, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The Wickerts sodium-salt inventory buys dichloromethane by positive kilogram as an extraction "
+                "solvent. The source market uses a single regional producer based on the same aggregated "
+                "Boustead inventory as native UVEK. Use the native plant-gate supply on the same mass basis and "
+                "retain the separate tetrahydrofuran, solvent treatment and cooling water. The native producer "
+                "uses its own waste treatment and ends before the market's generic delivery."
+            ),
+            "evidence": [
+                "https://acs.figshare.com/articles/journal_contribution/23531017 (Wickerts et al., section S3.1.5 and Table S6)",
+                "https://zenodo.org/records/24278693 (record 1161, archived solvent purchase)",
+                "Exact ecoinvent 3.12 rest-of-world market, its producer and UVEK 2025 dichloromethane plant",
+            ],
+        },
+        "bp-029d8a00425bda84": {
+            "target": _native("Dichloromethane, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The reviewed battery, flow-battery and perovskite inventories use generic dichloromethane by "
+                "positive kilogram. The European market uses a single producer based on the same aggregated "
+                "Boustead inventory as the native European plant. Preserve the solvent mass and the separate "
+                "releases, wastes and other reagents. UVEK uses its own disposal links and covers production "
+                "through the plant gate. The reviewed purchases give no separate requirement for delivered solvent."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (records 342, 1362, 1375 and 3925)",
+                "https://zenodo.org/records/12724733 (BAT4EVER workbook, 6.Electrolyte, rows 23 and 26)",
+                "Exact ecoinvent 3.12 European market, its producer and UVEK 2025 dichloromethane plant",
+            ],
+        },
         "bp-58981d0406fe685b": {
             "target": _native(
                 "Disposal, solvents mixture, 16.5% water, to hazardous waste incineration", "CH", "kilogram"
@@ -7627,6 +9160,40 @@ def reviewed_clic_endpoints():
                 SWISS_CHEMICAL_INVENTORIES,
                 "UVEK 2025 formaldehyde chemical output and Althaus et al., section 39.6",
             ],
+        },
+        "bp-4e56f4fe21cebede": {
+            "target": _native("Propane, butane, at refinery", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The two Araxá inventories buy industrial LPG by mass as an unburned fuel. Petrobrás "
+                "documents the commercial propane–butane mix. Use the native European refinery output as a "
+                "procurement proxy and preserve the original positive fuel kilograms and foreground releases. "
+                "The model uses European crude supply and refinery allocation, and ends before market distribution. "
+                "The study gives no exact blend, burner-specific heating value or route to the site."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx (PR1 row 16 and PR2 row 10)",
+                "https://doi.org/10.1016/j.jclepro.2022.131327 (ferroniobium and oxide fuel inputs)",
+                "https://petrobras.com.br/documents/2677942/3190768/Manual%20de%20GLP%202024.pdf/"
+                "ba125b19-e073-f95f-55ae-a941be583ecd?download=true (Brazilian commercial LPG)",
+                "https://esu-services.ch/fileadmin/download/publicLCI/"
+                "jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf "
+                "(European refinery propane and butane output)",
+            ],
+        },
+        "bp-155787c4bf1ee018": {
+            "target": _native("Diesel, burned in building machine, average", "CH", "megajoule"),
+            "factor": 1,
+            "replace_base_target": True,
+            "base_rule_fields": {
+                "reference_flow_sign_review": {
+                    "status": "verified",
+                    "source_sign": 1,
+                    "target_sign": 1,
+                    "reason": "The market and native machinery service both supply positive megajoules.",
+                    "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 machinery reference-flow witnesses"],
+                },
+            },
         },
         "bp-e69da1d0d93a9f73": {
             "target": _native("Liquefied petroleum gas, at service station", "CH", "kilogram"),
@@ -11257,14 +12824,18 @@ def reviewed_clic_endpoints():
 
     reviews["bp-63feb1a58a3e75b7"] = {
         "target": _native("Acrylic binder, 34% in H2O, at plant", "RER", "kilogram"),
-        "factor": 0.54,
+        "factor": 1,
         "reason": (
-            "The CLIC Chinese wafer fabrication inventory records the whole acrylic dispersion at 54 percent solids. "
-            "The native counterpart uses the European acrylic binder supplier on an active-mass basis. Convert "
-            "each kilogram of dispersion to 0.54 kilograms of active binder. The native production and water "
-            "accounting differ and its plant gate omits final distribution."
+            "The GENESIS alumina-substrate and charging-station workbooks use the older active acrylic binder "
+            "reference. The archive assigns those same positive kilograms to the newer wet market name. "
+            "Use the native European supplier on its active binder basis and preserve the recorded mass for "
+            "these scopes. The separately reviewed wafer fabrication inventory records kilograms of wet binder "
+            "and retains its 54 percent solids conversion. The native plant uses its own water balance and "
+            "excludes finished-binder delivery."
         ),
         "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS component and assembled power-electronics and charging-station workbooks)",
+            EC_VERSION_39,
             "https://zenodo.org/records/24278693 (CLIC wafer fabrication, record 335)",
             "UVEK 2025 Single-Si wafer, photovoltaics, at plant, CN and its acrylic binder supplier",
             ACRYLIC_BINDER_WET_BASIS,
@@ -11524,6 +13095,27 @@ def reviewed_clic_endpoints():
             "clear_shared_loss": True,
             "reason": reason,
             "evidence": evidence,
+        }
+
+    for rule_id in ("bp-9de0ca70214f2aa1", "bp-2bb63f4b67e587b4"):
+        reviews[rule_id] = {
+            "target": _native("Chlorine, gaseous, membrane cell, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The Mountain Pass separation inventory models positive kilograms of gaseous chlorine from the "
+                "site's reagent-recycling design. The underlying engineering study specifies membrane-cell "
+                "electrolysis and use of the chlorine gas at the plant. The ecoinvent version migration splits "
+                "the archived demand into two regional market links. Apply the existing UVEK membrane-cell "
+                "process to both parts to preserve the combined gas mass. UVEK uses its own brine, energy and "
+                "coproduct allocation. Keep the archived separate caustic demand, freight and wastewater."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass separation row 78)",
+                "https://acs.figshare.com/articles/6127844 (Marx et al., Table S12)",
+                "https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm "
+                "(SRK Mountain Pass engineering study, sections 8.4 and 9.4)",
+                "Exact ecoinvent 3.12 gaseous chlorine references and native UVEK 2025 membrane-cell gas reference",
+            ],
         }
 
     chlorine_cell_capacity = (("membrane", 669), ("diaphragm", 127), ("mercury", 172))
@@ -11868,6 +13460,61 @@ def reviewed_clic_endpoints():
             ],
         }
 
+    reviews["bp-4387cc32c40a194a"] = {
+        "target": _native("Heat, from natural gas", "ENTSO-E", "megajoule"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The BAT4EVER NMC811 synthesis and Weber magnetite foregrounds model purchased useful heat from "
+            "natural gas. The archived links use a global heat-market group and give no plant rating, heat "
+            "grade or measured distribution loss. UVEK's European natural-gas heat mix includes heat plants "
+            "and combined heat and power. Use it as the supply proxy for the recorded positive megajoules. "
+            "Its geography, combustion technologies, fuel supply, allocation and delivery assumptions differ. "
+            "Preserve the separate foreground fuels and electricity."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER workbook, 1.Cathode materials row 93)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., supporting Table S9)",
+            "https://zenodo.org/records/24278693 (CLIC records 1416 and 3888)",
+            "Exact ecoinvent 3.12 cut-off and UVEK 2025 positive useful-heat references, checked read-only",
+        ],
+    }
+    reviews["bp-3b6503b1ba445892"] = {
+        "target": _native("Iron (III) chloride, 40% in H2O, at plant", "CH", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The BAT4EVER Canadian nickel-matte and nickel-sulfate wastewater inventories record ferric chloride "
+            "on an active-salt mass basis. The native Swiss inventory's iron and chlorine inputs are consistent "
+            "with one kilogram of active ferric chloride in a 40 percent formulation. Use the published active "
+            "dose in each foreground. The concentration, solution water, plant-gate supply and production mix "
+            "differ from the original market. Keep the separate foreground water and treatment inputs."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni rows 237 and 464)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/12013/documentation (active ferric chloride reference)",
+            "Exact UVEK 2025 ferric chloride inventory and checked iron and chlorine mass basis",
+        ],
+    }
+
+    reviews["bp-6d6bd5e2524913cf"] = {
+        "target": _native("Sulphite, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "The original Rönnskär inventory lists Na2SO3 and selects the global sodium sulfite market. "
+            "The six RAWCLIC allocations retain the positive mass of that row but label the supplier sodium "
+            "sulfide. Restore dry sodium sulfite on the recorded kilogram basis for the six reviewed owners. "
+            "UVEK supplies the dry salt at a European plant gate with its own production and freight assumptions. "
+            "Keep the separately modelled green liquor. The recovered sodium sulfide credit in strontium "
+            "carbonate production is outside this approval."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-021-02018-5 (Rönnskär SM-B rows 61 and 75, Na2SO3 formula and supplier)",
+            "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 90 of the six metal sheets)",
+            "https://zenodo.org/records/24278693 (matched positive masses in the six published allocations)",
+            "Exact UVEK 2025 Sulphite, at plant inventory and verified dry salt basis",
+        ],
+    }
+
     reviews["bp-5968433ef239f628"] = {
         "target": _native("Polyols, at plant", "RER", "kilogram"),
         "factor": 1,
@@ -11917,6 +13564,38 @@ def reviewed_clic_endpoints():
                 UVEK_ELECTRICITY_MIXES,
             ],
         }
+
+    francini_utilities = [
+        "https://zenodo.org/records/24278693 (published Francini laboratory inventories)",
+        "https://zenodo.org/records/17348137 (LCI_leaching_recovery, rows 31–189)",
+    ]
+    reviews["bp-02a7b829ce8d862e"] = {
+        "target": _native("Electricity, low voltage, at grid", "IT", "kilowatt hour"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The eight reviewed Francini laboratory stages use Italian low-voltage grid electricity for "
+            "milling, cooling, stirring, extraction ventilation and power supplies. The native Italian "
+            "consumption mix delivers the same kilowatt-hour service with its own generation, distribution "
+            "and loss model. It represents all supply as a step down from medium voltage, while the "
+            "ecoinvent market also models direct low-voltage generation. The study specifies ordinary "
+            "grid electricity. Keep the separate workloads and the archived kilowatt-hours."
+        ),
+        "evidence": [*francini_utilities, UVEK_ELECTRICITY_MIXES],
+    }
+    reviews["bp-89b0ace02c127879"] = {
+        "target": _native("Water, deionised, at plant", "CH", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "Five reviewed Francini stages specify deionised water to make reagent or wash solutions. "
+            "The workbook gives separate gram quantities and no more specific purity grade. Use the "
+            "native plant-gate deionised water on the same positive kilogram basis, with Swiss energy, "
+            "ion-exchange regeneration and operating inputs. The native purification uses more electricity. "
+            "Keep tap water, reagents and separately recorded laboratory electricity as distinct supplies."
+        ),
+        "evidence": [*francini_utilities, "Exact UVEK 2025 plant-gate deionised water and regeneration inputs"],
+    }
 
     lng_evidence = [
         GAS_TRANSPORT_INVENTORIES,
@@ -12276,6 +13955,24 @@ def reviewed_clic_endpoints():
             "rationale": molybdenum_reason,
             "evidence": molybdenum_evidence,
         },
+    }
+    reviews["bp-0281677fb9d20241"] = {
+        "target": _native("Tar, at coke plant", "GLO", "kilogram"),
+        "factor": 1,
+        "replace_recipe_route": True,
+        "reason": (
+            "The Chinese and Italian coke inventories record negative purchases of coal tar as displaced-product "
+            "credits. Native coke-plant tar represents the same recovered material by mass. Keep the negative "
+            "kilograms and use the plant-gate allocation as a proxy for displaced production. The historical "
+            "UVEK global model uses European and US operating data and omits the source market's delivery mix."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (records 4591 and 4600)",
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx "
+            "(PR4_CrudeSteel_CN row 130 and PR6_Steel_IT row 109)",
+            "https://link.springer.com/article/10.1007/s11367-025-02455-6 (coke-oven gas cooling and tar recovery)",
+            "Exact UVEK 2025 global coke-plant tar reference and positive ecoinvent 3.12 market reference",
+        ],
     }
     reviews["bp-12e7a5399b37ae6a"] = {
         "target": _native("Secondary sulphur, at refinery", "RER", "kilogram"),
@@ -14927,22 +16624,82 @@ def reviewed_clic_endpoints():
                 "Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 unit inventories",
             ],
         }
-    reviews["bp-f017f86d53ae4242"] = {
-        "target": _native(
-            "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, regional delivery",
-            "RER",
-            "ton kilometer",
+    for rule_id, work, evidence in (
+        (
+            "bp-f017f86d53ae4242",
+            "The reviewed lab coat, gloves and goggles inventories specify 100 km raw-material deliveries.",
+            "LCI_equipment, rows 46–47, 55 and 63; CLIC records 3993–3995",
         ),
+        (
+            "bp-55f74a52cc0c5217",
+            "The reviewed waste-memory milling, leaching and metal recovery inventories specify 100 km deliveries "
+            "of equipment, personal protective equipment and separately listed process chemicals.",
+            "LCI_leaching_recovery, rows 28–186; CLIC records 4008–4015",
+        ),
+    ):
+        reviews[rule_id] = {
+            "target": _native(
+                "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, regional delivery",
+                "RER",
+                "ton kilometer",
+            ),
+            "factor": 1,
+            "reason": (
+                f"{work} The workbook specifies the 3.5 to 7.5 tonne Euro VI diesel class. The native European "
+                "7.5 tonne Euro VI regional lorry covers this distance and class. It uses its own load, vehicle, "
+                "road and fuel assumptions. Keep the separately recorded tonne-kilometres and their allocations."
+            ),
+            "evidence": [
+                "https://doi.org/10.1016/j.jclepro.2025.147016",
+                f"https://zenodo.org/records/17348137 ({evidence})",
+                "https://zenodo.org/records/24278693 (archived positive transport quantities)",
+                "Exact UVEK 2025 European 7.5 tonne Euro VI regional freight",
+            ],
+        }
+    lab_coat_evidence = [
+        "https://zenodo.org/records/17348137 (LCI_equipment, Table A4, rows 41–42)",
+        "https://zenodo.org/records/24278693 (lab coat record 3993)",
+    ]
+    reviews["bp-9a0020b7d77b76ad"] = {
+        "target": _native("Cotton fibres, ginned, at farm", "CN", "kilogram"),
         "factor": 1,
+        "clear_shared_loss": True,
         "reason": (
-            "The reviewed goggles inventory uses a 100 kilometre raw-material haul in a light Euro VI diesel "
-            "lorry. The native 7.5 tonne Euro VI lorry supplies the same regional tonne-kilometres with its "
-            "own vehicle, fuel, loading and road assumptions. Preserve the recorded transport demand."
+            "The Francini lab coat needs dry ginned cotton fibres. The source includes seed-cotton "
+            "production through ginning, and the UVEK reference supplies dry lint after cultivation and "
+            "ginning. The workbook does not specify the growing region. Use the native Chinese inventory "
+            "as a procurement proxy with its own farming, electricity and coproduct allocation. Keep the "
+            "recorded fibre mass and separate dyeing, finishing and freight."
+        ),
+        "evidence": [*lab_coat_evidence, "Exact UVEK 2025 ginned-fibre reference and production boundary"],
+    }
+    reviews["bp-2a5cc877211c099f"] = {
+        "target": _native("Tap water, at user", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The lab coat workbook measures water delivered to the washing machine over its lifetime. "
+            "The archived positive kilograms originally use a water production proxy. Native European "
+            "tap water at the user includes treatment, pumping and distribution on the requested basis. "
+            "The native waterworks use their own treatment and loss assumptions. Keep detergent and the "
+            "coat's wastewater treatment separate."
+        ),
+        "evidence": [*lab_coat_evidence, "Exact UVEK 2025 European delivered tap-water reference"],
+    }
+    reviews["bp-19866c68fbf1dd65"] = {
+        "target": _native("Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The Francini copper recovery workbook calculates the active HCl mass from the volume and molarity "
+            "of the wash and records dilution water separately. The original provider specifies direct hydrogen "
+            "and chlorine synthesis. Use the equivalent European plant on its active acid basis. The Italian "
+            "laboratory's supplier is unspecified. Keep the wash water, freight and released HCl separate."
         ),
         "evidence": [
-            "https://zenodo.org/records/17348137 (LCI_equipment, row 63)",
-            "https://zenodo.org/records/24278693 (CLIC goggles inventory 3995)",
-            "Exact UVEK 2025 European 7.5 tonne Euro VI regional freight",
+            "https://zenodo.org/records/17348137 (LCI_leaching_recovery, rows 136–137 and 154)",
+            "https://zenodo.org/records/24278693 (copper recovery record 4013)",
+            "Existing European direct-synthesis hydrochloric acid approval and exact UVEK 2025 reference",
         ],
     }
     for rule_id, name, location, reason in (
@@ -16479,6 +18236,82 @@ def reviewed_chinese_primary_aluminium_ingot():
 
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
+
+    taranto_coal_reason = (
+        "The Taranto coke ovens buy coking hard coal by mass. The workbook represents that one purchase as a "
+        "European market. Existing UVEK coal mixes put substantially more weight on Russian supply than the "
+        "Taranto study and published Italian coking-coal imports support. Use a single delivered supply with "
+        "2010–2014 Italian coking-coal import masses. The four principal eligible origins cover about 97 percent "
+        "of the total excluding Russia and Türkiye. Normalize them to one kilogram. Native mine inventories "
+        "include mining and preparation and use generic hard-coal technology. Add export rail and ocean freight "
+        "to the steelworks port. Use the native North American diesel train as the export-rail proxy. UVEK's "
+        "full and empty voyage distances are used for Australia, the United States and Colombia. The Canadian "
+        "voyage uses a representative Panama route and an equal empty return. The plant receives the coal by "
+        "onsite conveyor. The mine and freight averages do not describe the plant's suppliers or coal assay. "
+        "Preserve the recorded coal mass, coke yield, utilities, coproduct credits and foreground releases."
+    )
+    taranto_coal_evidence = [
+        "https://zenodo.org/records/24278693 (record 4600)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)",
+        "https://doi.org/10.3390/su8080719 (section 3 and Figure 2)",
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/"
+        "DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV "
+        "(2010–2014 net national import masses for coking coal, CN 27011210)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf "
+        "(Table 3.6, export rail and full and empty voyages to southern Europe)",
+        "https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf "
+        "(Canadian export rail distances, Table 3)",
+        "https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)",
+        "https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)",
+        "https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf "
+        "(Vancouver, Panama, Colón and Taranto port distances)",
+        "https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)",
+        "Exact UVEK 2025 mine and freight reference inventories",
+    ]
+    # Eurostat kilograms, mine-to-port rail kilometres, and full plus empty ocean kilometres.
+    taranto_coal_origins = (
+        ("US", 12_171_731_070, 800, 19_000),
+        ("AU", 6_890_367_309, 200, 27_500),
+        ("RNA", 3_770_993_742, 1_150, 2 * (4_032 + 44 + 4_308 + 1_268) * 1.852),
+        ("RLA", 1_439_178_828, 200, 18_000),
+    )
+    taranto_coal_mass = sum(mass for _, mass, _, _ in taranto_coal_origins)
+    taranto_coal_inputs = [
+        {
+            **_native("Hard coal, at mine", location, "kilogram"),
+            "type": "technosphere",
+            "amount": mass / taranto_coal_mass,
+        }
+        for location, mass, _, _ in taranto_coal_origins
+    ]
+    taranto_coal_inputs.extend(
+        {**_native(name, location, "ton kilometer"), "type": "technosphere", "amount": ton_kilometres}
+        for name, location, ton_kilometres in (
+            (
+                "Transport, freight, rail, diesel",
+                "US",
+                sum(mass * rail for _, mass, rail, _ in taranto_coal_origins) / (taranto_coal_mass * 1_000),
+            ),
+            (
+                "Transport, transoceanic freight ship",
+                "OCE",
+                sum(mass * ocean for _, mass, _, ocean in taranto_coal_origins) / (taranto_coal_mass * 1_000),
+            ),
+        )
+    )
+    fossil_diesel_reason = (
+        "The two Araxá inventories record construction machinery diesel combustion and a separate biodiesel "
+        "purchase. Reuse the native average building-machine inventory per MJ, with its fossil exhaust, "
+        "machine, lubricant and used-oil treatment. Replace its blended diesel supply with the native "
+        "fossil-only diesel from regional storage at the same recorded fuel mass per MJ. This preserves the "
+        "separate fuel inputs without adding a second biodiesel supply. Swiss machinery and fuel delivery "
+        "are proxies. Biodiesel exhaust is outside this supplier and the separate biodiesel production link."
+    )
+    fossil_diesel_evidence = [
+        "https://zenodo.org/records/15075067/files/Nb_LCIs_BW_Final_v2.xlsx (PR1 rows 17–18 and PR2 rows 11–12)",
+        "https://doi.org/10.1016/j.jclepro.2022.131327 (Araxá diesel and biodiesel fuel inputs)",
+        "Exact UVEK 2025 Swiss average building-machine combustion and legacy fossil diesel from regional storage",
+    ]
     static_nmc622_reason = (
         "The static mix needs a complete NMC622 traction pack at 175.2 Wh/kg on a nominal capacity basis. "
         "Argonne's 2019 NMC622 graphite design gives 174 rated Wh/kg for the complete pack and 227 for the cell. "
@@ -16674,7 +18507,79 @@ def reviewed_clic_recipe_alternatives():
         "https://www.aramis.admin.ch/Default?DocumentID=65544&Load=true (Swiss resin and mineral composite waste modelling)",
         "Exact UVEK 2025 Swiss dry glass and mixed-plastic incineration inventories",
     ]
+    airframe_prepreg_reason = (
+        "The five GENESIS airframes buy structural carbon-fibre composite by mass. Their original workbooks "
+        "report manufacturing and assembly energy separately. Represent the purchased material with continuous "
+        "carbon fibre and epoxy prepreg at the supplier gate. Use the 65:35 fibre-to-matrix mass split for "
+        "HexPly 8552 AS4 tape. The native T700G-sized fibre has a comparable standard modulus. The native "
+        "liquid epoxy represents the complete matrix mass as a resin proxy. The proprietary hardener and "
+        "tougheners are unresolved. Use the U.S. DOE typical onsite electricity for prepreg preparation, "
+        "which covers coating, impregnation and associated operations before part manufacture. Apply it to "
+        "the native European grid. Keep the archived material mass and the separate foreground utilities. "
+        "This production proxy ends before part forming and curing and excludes delivery to the aircraft plant."
+    )
+    airframe_prepreg_evidence = [
+        "https://doi.org/10.5281/zenodo.8155003 (five GENESIS airframe workbooks, material and utility rows)",
+        "https://doi.org/10.1016/j.jclepro.2023.140314 (section 2.3.1, airframe materials and manufacturing)",
+        "https://www.airbus.com/en/newsroom/news/2023-04-airbus-atlantic-prepares-for-future-aircraft-production-with-advanced "
+        "(carbon fibre and thermoset prepreg in regional aircraft fuselage structure)",
+        "https://www.wichita.edu/industry_and_defense/NIAR/Research/hexcel-8552/AS4-Unitape-1.pdf#page=2 "
+        "(Hexcel AS4 and 8552 structural prepreg, nominal 35% resin content)",
+        "https://www.hexcel.com/wp-content/uploads/2025/12/AS4_HexTow_DataSheet.pdf#page=1 "
+        "(continuous standard-modulus fibre)",
+        "https://www.toraycma.com/wp-content/uploads/T700G-Technical-Data-Sheet-1.pdf#page=1 (T700G fibre)",
+        "https://www.energy.gov/sites/prod/files/2017/12/f46/Carbon_fiber_bandwidth_study_2017.pdf "
+        "(Table 3-3, onsite electricity for semi-finished prepreg, about 40 MJ/kg)",
+        "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
+    ]
     return {
+        "bp-03942baa1554f280": {
+            "recipe_id": "clic-genesis-airframe-carbon-epoxy-prepreg",
+            "reason": airframe_prepreg_reason,
+            "evidence": airframe_prepreg_evidence,
+            "recipe": {
+                "name": "Carbon fibre reinforced epoxy prepreg, at plant",
+                "reference product": "carbon fibre reinforced epoxy prepreg",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                    for name, location, unit, amount in (
+                        ("Carbon fiber production, fiber drying and sizing", "RER", "kilogram", 0.65),
+                        ("Epoxy resin, liquid, at plant", "RER", "kilogram", 0.35),
+                        ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", 40 / 3.6),
+                    )
+                ],
+                "rationale": airframe_prepreg_reason,
+                "evidence": airframe_prepreg_evidence,
+            },
+        },
+        "bp-3c23a0e236bb18e9": {
+            "recipe_id": "clic-taranto-delivered-coking-coal",
+            "reason": taranto_coal_reason,
+            "evidence": taranto_coal_evidence,
+            "recipe": {
+                "name": "Coking hard coal, delivered to Taranto steelworks",
+                "reference product": "hard coal",
+                "location": "IT",
+                "unit": "kilogram",
+                "inputs": taranto_coal_inputs,
+                "rationale": taranto_coal_reason,
+                "evidence": taranto_coal_evidence,
+            },
+        },
+        "bp-155787c4bf1ee018": {
+            "recipe_id": "clic-fossil-diesel-combustion-in-building-machine",
+            "recipe": {
+                "name": "Fossil diesel, burned in building machine",
+                "reference product": "diesel, burned in building machine",
+                "location": "CH",
+                "unit": "megajoule",
+                "inputs": json.loads(FOSSIL_DIESEL_MACHINE.read_bytes())["inputs"],
+                "rationale": fossil_diesel_reason,
+                "evidence": fossil_diesel_evidence,
+            },
+        },
         "bp-ed9567d915d3e1af": reviewed_anode_grade_calcined_coke(),
         "bp-82ca8cadae025cdb": reviewed_shift_asian_liquid_epoxy(),
         "bp-4a50212522570988": reviewed_chinese_primary_aluminium_ingot(),
@@ -16958,6 +18863,30 @@ def reviewed_clic_recipe_alternatives():
     }
 
 
+def _remove_replaced_recipes(resource, candidates):
+    recipes = resource["recipes"]
+    rule_references = {
+        target["recipe_ref"]
+        for rule in resource["replace"]
+        for entry in [rule, *rule.get("reference_flow_sign_review", {}).get("profiles", ())]
+        if "recipe_ref" in (target := entry.get("target", rule["target"]))
+    }
+    while candidates:
+        used = rule_references | {
+            exchange["recipe"]
+            for recipe in recipes.values()
+            for exchange in recipe["inputs"]
+            if "recipe" in exchange
+        }
+        removed = candidates - used
+        candidates = {
+            exchange["recipe"]
+            for key in removed
+            for exchange in recipes.pop(key)["inputs"]
+            if "recipe" in exchange
+        }
+
+
 def apply_clic_supplier_endpoints(resource):
     """Apply the exact-profile targets and retain review records used by other rules."""
     rules = {rule["id"]: rule for rule in resource["replace"]}
@@ -16966,8 +18895,15 @@ def apply_clic_supplier_endpoints(resource):
         if resource["recipes"].setdefault(recipe_id, recipe) != recipe:
             raise ValueError(f"CLIC recipe collision for {recipe_id}.")
     superseded_reviews = set()
-    added_supplier = False
+    replaced_recipes = set()
+    coverage_changed = False
     for rule_id, decision in reviewed_clic_endpoints().items():
+        if "base_factor_only" in decision:
+            rule = rules[rule_id]
+            if rule["source"]["unit"] != rule["target"]["unit"] or rule.get("reference_flow_sign_review"):
+                raise ValueError(f"CLIC base factor requires matching units without a sign override for {rule_id}.")
+            rule["conversion_factor"] = decision["base_factor_only"]
+            continue
         source = decision.get("new_source")
         previous_rule = rules.get(rule_id)
         if source and (previous_rule is None or previous_rule.get("mapping_method") != "reviewed_clic_supplier"):
@@ -16983,11 +18919,49 @@ def apply_clic_supplier_endpoints(resource):
             if previous_rule is not None:
                 if review_ref := previous_rule.get("review_ref"):
                     superseded_reviews.add(review_ref)
-                resource["replace"].remove(previous_rule)
-            resource["replace"].append(rules[rule_id])
-            added_supplier = True
+                if decision.get("replace_in_place"):
+                    resource["replace"][resource["replace"].index(previous_rule)] = rules[rule_id]
+                else:
+                    resource["replace"].remove(previous_rule)
+                    resource["replace"].append(rules[rule_id])
+            else:
+                resource["replace"].append(rules[rule_id])
+            coverage_changed = True
         rule = rules[rule_id]
         sign_review = rule.get("reference_flow_sign_review", {})
+        if decision.get("replace_recipe_route"):
+            prior = {
+                target["recipe_ref"]
+                for entry in [rule, *sign_review.get("profiles", ())]
+                if "recipe_ref" in (target := entry.get("target", rule["target"]))
+            }
+            if not prior and rule["target"] != decision["target"]:
+                raise ValueError(f"CLIC recipe replacement found an unexpected supplier for {rule_id}.")
+            replaced_recipes.update(prior)
+            if "review_ref" in rule:
+                superseded_reviews.add(rule["review_ref"])
+            superseded_reviews.update(
+                entry["review_ref"] for entry in sign_review.get("profiles", ()) if "review_ref" in entry
+            )
+            rule.pop("technosphere_information_loss", None)
+            reason, evidence = decision["reason"], decision["evidence"]
+            rule.update(
+                target=decision["target"],
+                conversion_factor=decision["factor"],
+                classification="proxy",
+                confidence=1,
+                mapping_method="reviewed_clic_supplier",
+                report_correspondence=True,
+                reference_flow_sign_review={
+                    "status": "unresolved",
+                    "reason": "The native replacement has a review for an exact source profile.",
+                    "evidence": evidence,
+                    "profiles": [_clic_profile_review(decision)],
+                },
+                review_ref=intern_review(resource, {"rationale": reason, "evidence": evidence}),
+            )
+            coverage_changed = True
+            continue
         if decision.get("replace_base_target"):
             base_fields = decision.get("base_rule_fields", {})
             if (
@@ -17035,10 +19009,14 @@ def apply_clic_supplier_endpoints(resource):
         profiles[:] = [previous for previous in profiles if previous["source_profile"] != entry["source_profile"]] + [
             entry
         ]
+        if len(profiles) == 1 and sign_review.get("reason") == "The replacement has a review for an exact source profile.":
+            sign_review["evidence"] = entry["review"]["evidence"]
         if "base_conversion_factor" in decision:
             rule["conversion_factor"] = decision["base_conversion_factor"]
 
     for review_ref in superseded_reviews - referenced_review_ids(resource):
         del resource["reviews"][review_ref]
-    if added_supplier:
+    if replaced_recipes:
+        _remove_replaced_recipes(resource, replaced_recipes)
+    if coverage_changed:
         refresh_forward_coverage(resource)

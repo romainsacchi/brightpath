@@ -310,9 +310,12 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
         r for r in after["delete"] if tuple(r["source"][f] for f in fields) in available
     ]
     retired_cable = {key for key in historical["recipes"] if key.startswith("cable-39-")}
-    retired_titanium = compiled["recipes"].keys() - projected["recipes"].keys()
+    retired_ferrosilicon = {"ferrosilicon-39-final-0281677fb9d20241"}
+    removed_recipes = compiled["recipes"].keys() - projected["recipes"].keys()
+    assert retired_ferrosilicon <= removed_recipes
+    retired_titanium = removed_recipes - retired_ferrosilicon
     assert retired_cable and len(retired_titanium) == 34
-    assert historical["recipes"].keys() - active["recipes"].keys() == retired_cable | retired_titanium
+    assert historical["recipes"].keys() - active["recipes"].keys() == retired_cable | removed_recipes
     assert active["recipes"].keys() - historical["recipes"].keys() == {cable_recipe}
     assert active["recipes"][cable_recipe] == cable["recipe"]
     for recipe_id, recipe in active["recipes"].items():

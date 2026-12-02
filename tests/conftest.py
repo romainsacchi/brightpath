@@ -4,6 +4,23 @@ from datetime import datetime
 import pytest
 
 
+@pytest.fixture(scope="session", autouse=True)
+def handle_private_titanium_replay():
+    """Skip historical generator stages that require local titanium evidence."""
+    from scripts import review_uvek_deferred_titanium as review
+
+    apply_review = review.apply_deferred_titanium_review
+
+    def replay(resource, root=review.ROOT):
+        if not (root / review.PRIVATE_EVIDENCE_PATH).is_file():
+            pytest.skip("Historical titanium replay requires the private evidence file.")
+        return apply_review(resource, root)
+
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setattr(review, "apply_deferred_titanium_review", replay)
+        yield
+
+
 @pytest.fixture(autouse=True)
 def replay_historical_uvek_reviews(request):
     """Keep the pre-hub scientific review cases as authored-resource tests."""

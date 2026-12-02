@@ -39,13 +39,30 @@ def test_39_heat_keeps_caller_basis_and_all_mapped_technology_quantities(amount,
     assert any(loss.code == "migration.technosphere_information_loss" for loss in result.last_migration_report.losses)
 
 
-@pytest.mark.parametrize("version", ["3.8", "3.9.1", "3.10", "3.12"])
+@pytest.mark.parametrize("version", ["3.8", "3.9.1", "3.10"])
 def test_cement_heat_does_not_inherit_uninspected_profiles(version):
     data = consumer(SOURCE, 1)
     source = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version))
     with pytest.raises(MigrationError):
         source.migrate_background(target_context("2026"), policy=MigrationPolicy.permissive())
     assert source.data == data
+
+
+def test_reviewed_312_heat_uses_the_native_supply():
+    data = consumer(SOURCE, 2)
+    original = deepcopy(data)
+    source = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
+    result = source.migrate_background(target_context("2025"), policy=MigrationPolicy.permissive())
+
+    (dataset,) = result.data
+    demand = dataset["exchanges"][1]
+    assert (demand["name"], demand["location"], demand["unit"], demand["amount"]) == (
+        "Heat, from natural gas",
+        "ENTSO-E",
+        "megajoule",
+        2,
+    )
+    assert data == source.data == original
 
 
 def minimal_resource():

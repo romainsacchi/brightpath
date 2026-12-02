@@ -27,7 +27,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_final_energy_models_312_review.json",
-      "sha256": "abf9ce4786f56489a08918e721478b5c492dd00c88bdefd6a7ec618c0320a510"
+      "sha256": "9bbde667ef7d95c9347f57faf8b4f62d45e680ae5b4a02082ad2ee442ab813cc"
     },
     {
       "path": "brightpath/data/export/uvek_final_energy_electronics_312_review.json",
@@ -51,7 +51,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_battery_final_310_review.json",
-      "sha256": "00e8d0cc1782f24d196382536402d00b9a437ab81820c7190ac6e9bff41dd8c3"
+      "sha256": "7b776d26c9900bf1925430e533f27a7cbc2782052a79a1163f39db41752747fa"
     },
     {
       "path": "brightpath/data/export/uvek_battery_recycled_hdpe_312_review.json",
@@ -75,7 +75,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_battery_reused_312_review.json",
-      "sha256": "231261593b7bf53f3922688dc4282209539cb0dbeba360f9c341a7a7e29fe1b3"
+      "sha256": "0d7d44bb3bef7af84893390a0b646b29f9f8927403379b82cb9162b0a37bce16"
     },
     {
       "path": "brightpath/data/export/uvek_battery_last_two_38_review.json",
@@ -103,7 +103,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_trucks_native_38_review.json",
-      "sha256": "fa6b154125dfb3fa7cc918c9ae99f80a9c975f25a8a90f412333e11d70dd5c02"
+      "sha256": "cad31c532f3ce7f6d754b523abbfd7a4812ac21bf22ac00e2a81f797c5489861"
     },
     {
       "path": "brightpath/data/export/uvek_trucks_native_40_review.json",
@@ -111,7 +111,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_trucks_five_markets_38_review.json",
-      "sha256": "6dd6a52e13d6e0b13e7299a691fb9ac050610e140bb6fcae5606e07f6d57e059"
+      "sha256": "3a4f98a3ad49a15b2f47fe7b8f90ae53ed89d40ff902aef608a55c61a2349b34"
     },
     {
       "path": "brightpath/data/export/uvek_trucks_waste_312_models_review.json",
@@ -127,7 +127,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_recycling_materials_38_review.json",
-      "sha256": "f795650dc41f014d47dbe10f9e3a16b9d7b583c7ad3a91bf54d4b7d408c9841e"
+      "sha256": "ebf1bb75af26ed2c22c4960daed1631f72035b05fab52bc0df8e9e5ed4156002"
     },
     {
       "path": "brightpath/data/export/uvek_recycling_ch_38_review.json",
@@ -139,7 +139,7 @@
     },
     {
       "path": "brightpath/data/export/uvek_trucks_materials_312_review.json",
-      "sha256": "d52914f17a8b05d2ca2cdd6c0ddd0eccc83c457a3c3c9c6cd838efa9f48caa0c"
+      "sha256": "91adc8c11e19b0a22b23e2b4da380a383573a161680eb6d3f3a72f4c13af146a"
     },
     {
       "path": "brightpath/data/export/uvek_trucks_waste_312_review.json",

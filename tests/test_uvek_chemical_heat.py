@@ -31,16 +31,28 @@ def original_resource():
             else:
                 historical = compiled_venting_rule(decision)
                 actual = deepcopy(rule)
-                if rule["id"] in {"bp-9f7197c47047750a", "bp-e1fa2902468e8014"}:
+                if rule["id"] in {"bp-9f7197c47047750a", "bp-e1fa2902468e8014", "bp-46a8f88f9ecae2d1"}:
                     # The active route has a separate scoped CLIC review for this exact profile.
+                    (active,) = [
+                        row
+                        for row in actual["reference_flow_sign_review"]["profiles"]
+                        if row["source_profile"] == asdict(UVEK_IMPORT_SOURCE)
+                    ]
+                    assert heat.identity(active["target"]) == heat.TARGET
+                    assert active["conversion_factor"] == 1
+                    assert active["review"]["status"] == "verified"
+                    assert active["technosphere_information_loss"] is None
                     for comparison in (historical, actual):
                         profiles = comparison["reference_flow_sign_review"]["profiles"]
                         profiles[:] = [row for row in profiles if row["source_profile"] != asdict(UVEK_IMPORT_SOURCE)]
                 assert historical == actual
             resource["replace"][index] = deepcopy(decision["original_rule"])
-    # Test the original frozen composition stage, before later scoped water reviews.
+    # Test the frozen composition stage before the later water reviews.
     water = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_water_review.json").read_text())
     prior_water = {row["rule_id"]: row["previous_rule"] for row in water["records"]}
+    services = json.loads((DATA_DIR / "export/uvek_fuels_38_services_review.json").read_text())
+    (tap_water,) = [row for row in services["records"] if row["rule_id"] == "bp-182cd513cb8969f1"]
+    prior_water[tap_water["rule_id"]] = tap_water["original_rule"]
     for index, rule in enumerate(resource["replace"]):
         if rule["id"] in prior_water:
             resource["replace"][index] = deepcopy(prior_water[rule["id"]])

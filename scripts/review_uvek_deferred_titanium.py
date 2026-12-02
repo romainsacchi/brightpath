@@ -17,12 +17,14 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_deferred_titanium_review.json"
+PRIVATE_EVIDENCE_PATH = Path("dev/logs/uvek-private-review-evidence") / Path(REVIEW_PATH).name
 REVIEW_SHA256 = "137a329a878193a28936b114c53ea30a83e8c1d15e3a8f0a6db9ec4da490bf72"
 
 
 def apply_deferred_titanium_review(resource, root=ROOT):
     """Preserve metal reference, allocated recovery, source utilities, direct flows and freight."""
-    raw = (root / REVIEW_PATH).read_bytes()
+    evidence_path = root / PRIVATE_EVIDENCE_PATH
+    raw = evidence_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
         raise ValueError("Deferred titanium evidence changed; repeat its scientific review.")
     review = json.loads(raw)

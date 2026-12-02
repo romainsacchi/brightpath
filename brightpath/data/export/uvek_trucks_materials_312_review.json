@@ -4655,7 +4655,7 @@
       "operation": "replace",
       "mapping_method": "curated_legacy",
       "review_path": "export/uvek_reference_flow_sign_review.json",
-      "review_sha256": "ba438a552acf53e82426c1ca3a226b93f6bd352f25dee49a745bd68929696bbc",
+      "review_sha256": "92c77f201172487a18cff2e35dbc0dad53fa29b614c927d7b1b39dde80d31a8d",
       "authorization": "Active shared-Premise all-sector goal and standing auto-approval for independently inspected same-function/product and reference-basis screening proxies. Packaged evidence is supplemented by the exact 3.9 source/native primary inspection recorded here; no name-only or blanket heuristic approval.",
       "inspection": {
         "date": "2026-11-10",

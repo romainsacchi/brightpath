@@ -203,6 +203,9 @@ def remove_retired_titanium_reconstruction(resource, decisions):
         if any(exchange.get("recipe") in retired for exchange in recipes[key]["inputs"])
     }:
         retired.update(parents)
+    # The retained hub ferrosilicon decision supplies this use without the older recipe branch.
+    if "ferrosilicon-39-final-0281677fb9d20241" in recipes:
+        retired.add("ferrosilicon-39-final-0281677fb9d20241")
     if any(
         alternative["recipe_id"] in retired
         for decision in decisions.values()

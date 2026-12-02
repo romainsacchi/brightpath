@@ -917,6 +917,14 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                     and demand.get("database") == link["archived_database"]
                     and not demand.get("code")
                 )
+            elif review.get("use_published_producer") is True:
+                product_matches_review = (
+                    not target[0].startswith("market for ")
+                    and archived[1] == target[1]
+                    and archived[2] == "RoW"
+                    and target[2] == "GLO"
+                    and archived[3] == target[3]
+                )
             else:
                 product_matches_review = (
                     target[0].startswith("market for ") and archived[1:] == target[1:] and target[2] == "GLO"
@@ -1042,6 +1050,47 @@ def apply_reviewed_foreground_amounts(latest, proof, *, kind):
             **row,
             "inventory_snapshot": {**snapshot, "exchanges": exchanges},
             f"reviewed_{key}": corrections,
+        }
+    return revised
+
+
+def apply_reviewed_foreground_biosphere_names(latest, proof, provider):
+    """Restore reviewed elementary-flow names in copies of pinned foreground exchanges."""
+    revised = dict(latest)
+    positions = set()
+    for review in proof.get("foreground_biosphere_name_corrections", ()):
+        rid, position = review["consumer_id"], review["exchange_index"]
+        row = revised[rid]
+        snapshot = row["inventory_snapshot"]
+        exchanges = list(snapshot["exchanges"])
+        error = f"Invalid biosphere name correction for CLIC publication {row['id']}, exchange {position}."
+        if row["id"] != review["consumer_publication"] or not 0 <= position < len(exchanges):
+            raise ValueError(error)
+        exchange = exchanges[position]
+        archived = review["archived_exchange"]
+        compartment, unit = tuple(archived["categories"]), archived["unit"]
+        old = archived["name"], compartment, unit
+        new = review["corrected_name"], compartment, unit
+        catalog = provider.load_biosphere(source_context(row).biosphere).identities
+        if (
+            (rid, position) in positions
+            or exchange != archived
+            or exchange["type"] != "biosphere"
+            or any(exchange.get(field) for field in ("input", "code", "flow_id", "CAS number"))
+            or old == new
+            or old not in catalog
+            or new not in catalog
+        ):
+            raise ValueError(error)
+        positions.add((rid, position))
+        exchanges[position] = {**exchange, "name": new[0]}
+        revised[rid] = {
+            **row,
+            "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+            "reviewed_foreground_biosphere_name_corrections": [
+                *row.get("reviewed_foreground_biosphere_name_corrections", ()),
+                review,
+            ],
         }
     return revised
 
@@ -1234,10 +1283,9 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
             sole_blocker_systems[gap].append(rid)
         if 2 <= len(mapping_gaps) <= 3 and not other_gaps:
             grouped_blockers[frozenset(mapping_gaps)].append(rid)
-        if mapping_gaps and not other_gaps and len(mapping_gaps) <= 3:
+        if mapping_gaps and not other_gaps:
             reviews = frozenset((node, rule) for node in blocked_by for rule in mappings[node])
-            if len(reviews) <= 3:
-                review_batches[reviews].append(rid)
+            review_batches[reviews].append(rid)
     for index, supplier in enumerate(priorities):
         if supplier["outcome"] in MAPPING_BLOCKERS:
             system_ids = sorted(sole_blocker_systems[index])
@@ -1291,23 +1339,38 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
         "systems_by_known_crosswalk_blocker_count": dict(sorted(observed_mapping_counts.items())),
         "groups_of_two_or_three_observed_mapping_blockers": blocker_groups,
         "mapping_review_batches": ranked_mapping_review_batches(
-            review_batches, priorities, review_exclusions or {}, decisions or {}
+            {reviews: ids for reviews, ids in review_batches.items() if len(reviews) <= 3},
+            priorities,
+            review_exclusions or {},
+            decisions or {},
+        ),
+        "supplier_grouped_review_batches": ranked_mapping_review_batches(
+            review_batches, priorities, review_exclusions or {}, decisions or {}, group_by_supplier=True
         ),
         "foreground_supplier_intent_review_groups": foreground_reviews,
     }
 
 
-def ranked_mapping_review_batches(review_batches, priorities, exclusions, decisions):
-    """Rank sets of supplier uses by the dependency chains that each set could finish."""
+def ranked_mapping_review_batches(review_batches, priorities, exclusions, decisions, *, group_by_supplier=False):
+    """Rank review batches by the chains they could finish, retaining every required use."""
+    grouped = defaultdict(set)
+    inventory_ids = defaultdict(set)
+    for reviews, ids in review_batches.items():
+        key = reviews
+        if group_by_supplier:
+            key = frozenset(
+                (tuple(priorities[index]["identity"]), priorities[index]["rule_id"]) for _, index in reviews
+            )
+            if len(key) > 3:
+                continue
+        grouped[key].update(reviews)
+        inventory_ids[key].update(ids)
+
     batches = []
-    for reviews in review_batches:
-        # A batch can also finish systems needing only a subset of its reviews.
-        affected = {
-            rid
-            for size in range(1, len(reviews) + 1)
-            for subset in combinations(reviews, size)
-            for rid in review_batches.get(frozenset(subset), ())
-        }
+    for key in grouped:
+        subsets = [frozenset(subset) for size in range(1, len(key) + 1) for subset in combinations(key, size)]
+        affected = {rid for subset in subsets for rid in inventory_ids.get(subset, ())}
+        reviews = {review for subset in subsets for review in grouped.get(subset, ())}
         tasks = []
         for owner, index in reviews:
             supplier = priorities[index]
@@ -1329,11 +1392,14 @@ def ranked_mapping_review_batches(review_batches, priorities, exclusions, decisi
                 task["prior_reuse_exclusion"] = exclusion
             tasks.append(task)
         tasks.sort(key=lambda task: (task["owner_id"], task["identity"], task["rule_id"] or "", task["outcome"]))
-        batches.append({"reviews": tasks, "potentially_completed_inventory_ids": sorted(affected)})
+        batch = {"reviews": tasks, "potentially_completed_inventory_ids": sorted(affected)}
+        if group_by_supplier:
+            batch["supplier_count"] = len(key)
+        batches.append(batch)
     return sorted(
         batches,
         key=lambda batch: (
-            -len(batch["potentially_completed_inventory_ids"]) / len(batch["reviews"]),
+            -len(batch["potentially_completed_inventory_ids"]) / batch.get("supplier_count", len(batch["reviews"])),
             -sum(review["existing_mapping_to_check"] for review in batch["reviews"]) / len(batch["reviews"]),
             len(batch["reviews"]),
             batch["potentially_completed_inventory_ids"],
@@ -1378,7 +1444,13 @@ def unreviewed_recipe_roots(resource, provenance):
 def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *, foreground=None, exchange=None):
     """Check a reviewed supplier for losses and unverified recipe inputs before a dry run."""
     outcome, rule_id, _ = supplier_review(
-        resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, foreground=foreground, exchange=exchange
+        resource,
+        candidates,
+        decisions,
+        UVEK_IMPORT_SOURCE,
+        UVEK_IMPORT_TARGET,
+        foreground=foreground,
+        exchange=exchange,
     )
     if outcome != "keep":
         return outcome, rule_id
@@ -1529,6 +1601,7 @@ def main(
         if restored:
             print(f"Restored reviewed workbook background suppliers in {len(restored)} inventories.", flush=True)
     if rename_evidence_sha256 is not None:
+        latest = apply_reviewed_foreground_biosphere_names(latest, rename_proof, provider)
         for kind in ("sign", "quantity"):
             latest = apply_reviewed_foreground_amounts(latest, rename_proof, kind=kind)
         latest = apply_reviewed_background_suppliers(latest, rename_proof, provider)
@@ -1798,6 +1871,8 @@ def main(
             datasets_out[rid]["reviewed_foreground_sign_corrections"] = corrections
         if corrections := selected_rows[rid].get("reviewed_foreground_quantity_corrections"):
             datasets_out[rid]["reviewed_foreground_quantity_corrections"] = corrections
+        if corrections := selected_rows[rid].get("reviewed_foreground_biosphere_name_corrections"):
+            datasets_out[rid]["reviewed_foreground_biosphere_name_corrections"] = corrections
     coverage = dependency_coverage(
         datasets_out,
         priorities,

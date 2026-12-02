@@ -1,4 +1,4 @@
-"""Replay the exact3.9Pulp-heat route market."""
+"""Replay the retained ecoinvent 3.9 pulp-heat market reviews."""
 
 import hashlib
 import json
@@ -10,7 +10,7 @@ from brightpath.migrations.schema import intern_review
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pulp_heat_route_markets_review.json"
-REVIEW_SHA256 = "32777e30418c6895e99cc2502174c3e27772ecf888b61ade0ff182e84a1f5633"
+REVIEW_SHA256 = "c07ca1b9bc16a820d653225f5759cb535edf70804ee788d9ee52bb75848f652b"
 
 
 def apply_pulp_heat_route_markets_review(resource, root=ROOT):
@@ -19,7 +19,7 @@ def apply_pulp_heat_route_markets_review(resource, root=ROOT):
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
         raise ValueError("Pulp-heat route market evidence changed; repeat review.")
     review = json.loads(raw)
-    if len(review["records"]) != 3:
+    if {row["rule_id"] for row in review["records"]} != {"bp-a0edce43a67009b0", "bp-f968f450dde9256c"}:
         raise ValueError("Pulp-heat route market scope changed.")
     pending = []
     staged = {"reviews": deepcopy(resource.get("reviews", {}))}

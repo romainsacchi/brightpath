@@ -71,7 +71,7 @@ def test_strict_consent_boundary_foreground_ownership_and_consequential_refusal(
 @pytest.mark.parametrize("release", ("2025", "native2026"))
 @pytest.mark.parametrize("amount", (-2, 0, 2))
 def test_every_propagated_parent_retains_its_reference_sign_and_complete_recipe_graph(version, release, amount):
-    rows = [r for r in review.APPROVAL["parent_rule_bindings"] if r["label"] == f"ecoinvent-{version}-cutoff"]
+    rows = [r for r in review.PARENT_BINDINGS if r["label"] == f"ecoinvent-{version}-cutoff"]
     assert rows
     data = None
     for row in rows:
