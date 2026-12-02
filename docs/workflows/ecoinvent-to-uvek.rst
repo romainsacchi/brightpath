@@ -10566,12 +10566,19 @@ per kilogram, alongside 8.72 kg of gross circulating purified water use.
 The filing predicts ammonia and particulates from finishing and identifies
 separate safe disposal of barium-bearing filter residue. Lower-grade
 carbonate returns to the ordinary-product workshop. This closes the
-design basis for finishing. A complete supply helper still needs a
-throughput-normalized balance for the ordinary feed, the burden of shared
-steam, and consistent allocation of ordinary carbonate and sulfur.
+design basis for finishing. Redstar subsequently retired the on-site coal
+boiler and began buying industrial steam in 2024. Guizhou's energy bureau
+identifies the Anshun power plant as the supplier to Redstar. The native
+Chinese hard-coal cogeneration heat is a candidate for the purchased share.
+The split between internal recovery and purchased steam, delivered heat per
+kilogram of steam and distribution losses remain to be established. A
+complete supply helper also needs a throughput-normalized balance for the
+ordinary feed and consistent allocation of ordinary carbonate and sulfur.
 `Redstar environmental assessment notice <https://www.hxfz.com.cn/news_1/8201816.html>`_,
 `2022 assessment, Tables 2.2-2, 2.2-4, 2.2-8 and 2.2-10 through 2.2-13 <https://omo-oss-file110.thefastfile.com/portal-saas/pg2024121617352441424/cms/file/f1bf2c59-bba2-4cb9-98a9-91d23e349e26.pdf#page=42>`_,
 `Redstar 2023 annual report <https://static.cninfo.com.cn/finalpage/2024-04-26/1219823138.PDF>`_,
+`Redstar 2024 annual report, environmental section <https://static.cninfo.com.cn/finalpage/2025-04-26/1223321234.PDF>`_,
+`Guizhou Energy Bureau, Anshun steam network and industrial users <https://nyj.guizhou.gov.cn/ztzl/jytazl/202507/t20250731_88360955.html>`_,
 `Redstar operating update <https://www.redstarchem.com.cn/news/247.html>`_,
 `Redstar exchange filing, product markets <https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-04-18/600367_20230418_T237.pdf>`_,
 `Redstar patent CN117088394A <https://patents.google.com/patent/CN117088394A/en>`_.
