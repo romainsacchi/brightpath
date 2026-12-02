@@ -1713,26 +1713,42 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
             remove_retired_titanium_reconstruction,
         )
         from scripts.generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
-        from scripts.review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
+        from scripts.review_clic_supplier_endpoints import (
+            apply_clic_supplier_endpoints,
+            apply_electric_road_cable,
+            reviewed_electric_road_cable,
+            reviewed_priority_materials,
+        )
     else:
         from archive_uvek_unreferenced_reviews import (
             remove_retired_operating_and_cable_reviews,
             remove_retired_titanium_reconstruction,
         )
         from generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
-        from review_clic_supplier_endpoints import apply_electric_road_cable, reviewed_electric_road_cable
+        from review_clic_supplier_endpoints import (
+            apply_clic_supplier_endpoints,
+            apply_electric_road_cable,
+            reviewed_electric_road_cable,
+            reviewed_priority_materials,
+        )
 
     historical, _ = _build_historical_review_resources(catalog_directory, curated_path, conversion_factors_path)
     technosphere = cutoff_uvek_resource(historical, catalog_directory)
     apply_pilot_reviews(technosphere)
-    ledger = Path(__file__).resolve().parents[1] / "brightpath/data/migrations/uvek/ecoinvent-3.12-to-uvek-2025-quality.json"
+    ledger = (
+        Path(__file__).resolve().parents[1] / "brightpath/data/migrations/uvek/ecoinvent-3.12-to-uvek-2025-quality.json"
+    )
     decisions = json.loads(ledger.read_text(encoding="utf-8"))["decisions"]
     cable_rule_id, _ = reviewed_electric_road_cable()
     technosphere = remove_retired_operating_and_cable_reviews(
         technosphere, {key: value for key, value in decisions.items() if key != cable_rule_id}
     )
     apply_electric_road_cable(technosphere)
-    technosphere = remove_retired_titanium_reconstruction(technosphere, decisions)
+    priority_reviews = reviewed_priority_materials()
+    technosphere = remove_retired_titanium_reconstruction(
+        technosphere, {key: decision for key, decision in decisions.items() if key not in priority_reviews}
+    )
+    apply_clic_supplier_endpoints(technosphere, priority_reviews)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 

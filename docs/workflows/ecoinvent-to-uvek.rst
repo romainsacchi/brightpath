@@ -11732,8 +11732,10 @@ link includes vacuum arc remelting and supplies titanium metal. The CLIC
 Chinese Kroll inventory ends at sponge and still has unresolved upstream
 links. The retired titanium reconstruction's coefficient-bearing evidence is
 kept in the local ignored ``dev/logs/uvek-private-review-evidence/`` directory
-for historical generator replay. BrightPath's active migration leaves this
-supplier unresolved. UVEK has titanium minerals and titanium dioxide. The
+for historical generator replay. The later priority review approves a scoped
+natural-rutile-to-ingot helper using public Japanese operating data and native
+UVEK inputs. The earlier comparison below documents the search for a suitable
+route. UVEK has titanium minerals and titanium dioxide. The
 native counterpart to the PEM electrolyzer stack (2057) links the same quantity to titanium-zinc
 plate. The archived stack specifies titanium metal. A suitable supply needs
 to cover chlorination, reduction, magnesium and chlorine recovery,

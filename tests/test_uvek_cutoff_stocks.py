@@ -87,6 +87,39 @@ def test_all_inspected_stocks_keep_signed_materials_uncertainty_formulas_and_emi
     assert result.migrate_background(target_context(kind)).data == result.data
 
 
+def test_clic_retirement_keeps_the_used_solar_salt_output_and_reports_cutoff():
+    product = "used nitrate salts, for solar power application"
+    source = dict(zip(FIELDS, (f"market for {product}", product, "GLO", "kilogram"), strict=True))
+    owner = dict(
+        zip(
+            FIELDS,
+            ("treatment of concentrating solar power plant, 110 MW", "concentrating power plant, 110 MW", "CH", "unit"),
+            strict=True,
+        )
+    )
+    data = [
+        {
+            **owner,
+            "code": "clic-96d08f7773175683b76fb8dfeae7b1db",
+            "exchanges": [
+                {**owner, "amount": -1, "type": "production"},
+                {**source, "amount": -10, "type": "technosphere"},
+            ],
+        }
+    ]
+    inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12", "cutoff"))
+    result = inventory.migrate_background(
+        target_context("2025"), policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    retirement, stock = result.data
+    exchange = retirement["exchanges"][1]
+    assert exchange["amount"] == -10 and exchange["type"] == "technosphere"
+    assert exchange["input"] == (stock["database"], stock["code"])
+    assert stock["brightpath_conversion"]["recipe_id"] == "clic-retired-solar-salt-cutoff"
+    assert stock["exchanges"] == [{**{field: stock[field] for field in FIELDS}, "amount": 1, "type": "production"}]
+    assert any(issue.code == "migration.zero_burden_supplier" for issue in result.last_migration_report.issues)
+
+
 def test_stock_scope_is_the_complete_inspected_positive_cutoff_allocation_set():
     assert len(STOCKS) == APPROVAL["source_count"] == 34
     assert sum(len(r["profiles"]) for r in STOCKS.values()) == APPROVAL["source_profile_count"] == 168

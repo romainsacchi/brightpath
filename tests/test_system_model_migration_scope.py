@@ -239,9 +239,11 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     )
     from scripts.generate_uvek_migration_resources import apply_pilot_reviews
     from scripts.review_clic_supplier_endpoints import (
+        apply_clic_supplier_endpoints,
         apply_electric_road_cable,
         reviewed_clic_endpoints,
         reviewed_electric_road_cable,
+        reviewed_priority_materials,
     )
 
     historical = cutoff_uvek_resource(historical_forward_resource(), DATA_DIR / "export/reference_catalogs")
@@ -266,17 +268,24 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
         if key in RETIRED_OPERATING_AND_CABLE_RULES and review.get("new_source")
     }
     assert reviewed_successors
+    priority = reviewed_priority_materials()
     retired_rules = (RETIRED_OPERATING_AND_CABLE_RULES - reviewed_successors) | LEGACY_TITANIUM_RULES
-    assert new_rules.keys() == (old_rules.keys() - retired_rules) | {cable_rule_id}
+    assert new_rules.keys() == (old_rules.keys() - retired_rules) | {cable_rule_id} | priority.keys()
     assert old_rules[cable_rule_id] != new_rules[cable_rule_id]
     decisions = load_uvek_quality_review()["decisions"]
     compiled = remove_retired_operating_and_cable_reviews(
         historical, {key: decision for key, decision in decisions.items() if key != cable_rule_id}
     )
-    projected = remove_retired_titanium_reconstruction(compiled, decisions)
+    projected = remove_retired_titanium_reconstruction(
+        compiled, {key: decision for key, decision in decisions.items() if key not in priority}
+    )
     assert not (retired_rules & {rule["id"] for rule in projected["replace"]})
     for rule in select_profile_sign_rules(projected, context)["replace"]:
         if rule["id"] in reviewed_successors:
+            assert rule == new_rules[rule["id"]]
+    apply_clic_supplier_endpoints(projected, priority)
+    for rule in select_profile_sign_rules(projected, context)["replace"]:
+        if rule["id"] in priority:
             assert rule == new_rules[rule["id"]]
     regenerated = deepcopy(active)
     regenerated["replace"] = [entry for entry in regenerated["replace"] if entry["id"] != cable_rule_id]
@@ -284,7 +293,7 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     apply_electric_road_cable(regenerated)
     assert regenerated == active
     for key, rule in new_rules.items():
-        if key == cable_rule_id:
+        if key == cable_rule_id or key in priority:
             continue
         if key == SALT_POND_MACHINE_RULE:
             replacement = salt_pond_machine_rule(old_rules[key]["source"], {})
@@ -293,6 +302,11 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
         status = old_rules[key].get("reference_flow_sign_review", {}).get("status")
         assert status == rule.get("reference_flow_sign_review", {}).get("status")
         if status == "unresolved" or old_rules[key] == rule:
+            continue
+        if (
+            old_rules[key]["source"]["unit"] == rule["target"].get("unit")
+            and {"conversion_factor": 1, **old_rules[key]} == {"conversion_factor": 1, **rule}
+        ):
             continue
         old_sign = old_rules[key]["reference_flow_sign_review"]
         new_sign = rule["reference_flow_sign_review"]
@@ -316,9 +330,9 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     retired_titanium = removed_recipes - retired_ferrosilicon
     assert retired_cable and len(retired_titanium) == 34
     assert historical["recipes"].keys() - active["recipes"].keys() == retired_cable | removed_recipes
-    assert active["recipes"].keys() - historical["recipes"].keys() == {cable_recipe}
-    assert active["recipes"][cable_recipe] == cable["recipe"]
+    added_recipes = {cable_recipe: cable["recipe"]}
+    added_recipes.update({review["target"]["recipe_ref"]: review["recipe"] for review in priority.values()})
+    assert active["recipes"].keys() - historical["recipes"].keys() == added_recipes.keys()
     for recipe_id, recipe in active["recipes"].items():
-        if recipe_id == cable_recipe:
-            continue
-        assert recipe == historical["recipes"][recipe_id]
+        expected = added_recipes if recipe_id in added_recipes else historical["recipes"]
+        assert recipe == expected[recipe_id]

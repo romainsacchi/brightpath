@@ -159686,6 +159686,96 @@
         }
       }
     },
+    "bp-49e229b952f6983c": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 7},"identity": ["Rutile, 95% titanium dioxide, at plant","Rutile, 95% titanium dioxide, at plant","AU","kilogram"],"inventory_sha256": "45140e9a06c87870d3d53070188fb98e9fb294aef3728f14bbeab8d1a1f9d191","metadata_sha256": "b5c5d63fac22dc85418263e36979ae3cbcf5ea21fffec9b9ad5e2dc72e3cf6e0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","JP","kilowatt hour"],"inventory_sha256": "47c762d41929f2096ff6c12a815d83cc0e3b221a3b5596d212d8e8c2aa3ed0b7","metadata_sha256": "1ddf79b59b23a31d84d6b87f056ec9ac4004eb2cdcad13f4e53fe18ad6bfe9c7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Petroleum coke, at refinery","Petroleum coke, at refinery","RER","kilogram"],"inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5","metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["Chlorine, gaseous, membrane cell, at plant","Chlorine, gaseous, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "b996584acfd72058a47a5d463e8c815740d5e6544138d36dde4808e82cd46f1c","metadata_sha256": "18b4944155c294af7cde3390302f2a5af18d82f86175b7b635d53b62c880b652","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["Magnesium, at plant","Magnesium, at plant","RER","kilogram"],"inventory_sha256": "33166c523505c665531fd9daacc0817c59cf59bd5755810d166ec2fe5b972332","metadata_sha256": "94afe244330d4fd474d7cab19c9df31ac9eb75f52e72898343996c7d0e84f607","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 2},"identity": ["xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill","xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "99d0d4d15fd6d86504888cf467f840821905a4c61e8dcd5b24aa2c2298121a87","metadata_sha256": "ae6c6c8c54edf9f0b26a8a98b32d3f650b70ec0efa027f0592aac641bbb5daeb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Argon, liquid, at plant","Argon, liquid, at plant","RER","kilogram"],"inventory_sha256": "3de7b1948f565fcba2950937dc6527be59110474a69bff6f8e7311a4e6a174b7","metadata_sha256": "d7e46fb35701a02caac2addee5919fe06039f112a4623104e663e0e18208da6f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 2","Treatment, sewage, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "4a9e365921dac65a2f26a2400c983016ed0bf174a26d40b481ff0afe2d8ddf1b","metadata_sha256": "4f07f4dc044c274481ac683d3d1766bd83f5d3361ce3c8fe4a4408eeaa780a96","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "bulk unalloyed primary titanium",
+      "fingerprint": "8c4827dd4388ab1c6b32c1df38269ec3ad0e56bf2ebbf0ac25a12f606a251e61",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (reviewed positive bulk titanium purchases)",
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_854 (Toho, section 3.1, Table 2 and closing remarks)",
+        "https://circular-industries.net/download/2531/ (NIMS, pp. 37–39)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT (EPA, section 7.2.2, dry residue rate)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (section 7, chloride-process residue)",
+        "https://stacks.cdc.gov/view/cdc/206198/cdc_206198_DS1.pdf#page=155 (Bureau of Mines, Table 57)",
+        "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (Baoji, Tables 2-2 to 2-10)"
+      ],
+      "foregrounds": [
+        {"code": "ab894f17faa765ca6bb8fad00a9eee70","identity": ["electrolyzer production, 1MWe, PEM, stack","electrolyzer, 1MWe, PEM, Stack","RER","unit"]
+        },
+        {"code": "clic-4f0a955a256e4e8e961bfa67b7046eea","identity": ["nickel alloy production, epr springs, inconel 718 type","nickel alloy, EPR springs, Inconel 718 type","GLO","kilogram"]
+        },
+        {"code": "clic-b0a76c6969a049c39af97a9a9186fc30","identity": ["permanent magnet production, neodymium-iron-boron, a1 grade","permanent magnet, neodymium-iron-boron, A1 grade","GLO","kilogram"]
+        },
+        {"code": "clic-306ca95596b44f229a7f4359f62d0935","identity": ["ferritic steel production, electrolysis interconnect, crofer 22 apu type","ferritic steel, electrolysis interconnect, Crofer 22 APU type","GLO","kilogram"]
+        },
+        {"code": "b24c167bc06b5bfc9771fb46cb7f5a25","identity": ["rear camera supply","rear camera","GLO","unit"]
+        },
+        {"code": "15c206d2a74b50aab46b130bc6f499a1","identity": ["rear camera, for front camera supply","rear camera, for front camera","GLO","unit"]
+        },
+        {"code": "194c4d08271d5b5e85a16475c060e4a4","identity": ["graphics processing unit production, NVIDIA A100, 40 GB, SXM","graphics processing unit, NVIDIA A100, 40 GB, SXM, at factory gate","TW","unit"]
+        },
+        {"code": "b82e2784aaaf46f01cb8098a227f0620","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2030 technology","airframe structure, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2030 technology","RER","unit"]
+        },
+        {"code": "5d07e1b6366c3eb4d05785a278095cae","identity": ["systems production, for regional aircraft, conventional turboprop, 2030 technology","systems, for regional aircraft, conventional turboprop, 2030 technology","RER","unit"]
+        },
+        {"code": "050092cf6b7fec5e197342f0aba59e9a","identity": ["powerplant production, for regional aircraft, conventional turboprop, 2030 technology","powerplant, for regional aircraft, conventional turboprop, 2030 technology","RER","unit"]
+        },
+        {"code": "70d26da8e031d27aebd9d77006751f77","identity": ["systems production, for regional aircraft, gas turbine and battery hybrid, 2040 technology","systems, for regional aircraft, gas turbine and battery hybrid, 2040 technology","RER","unit"]
+        },
+        {"code": "a2f501dece7128895b1cacfe510de4be","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, gas turbine and battery hybrid, 2040 technology","airframe structure, for airframe and aircraft systems, regional aircraft, gas turbine and battery hybrid, 2040 technology","RER","unit"]
+        },
+        {"code": "c3387060ea8d7ff1915493c647fb3d98","identity": ["powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology","powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology","RER","unit"]
+        },
+        {"code": "d54aa7f2c8b9b9eeb84ec1e3a736dd2f","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","RER","unit"]
+        },
+        {"code": "9e3566abc44267965edf5efd37149cba","identity": ["systems production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","systems, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","RER","unit"]
+        },
+        {"code": "0e3443feef3b33c892828488ddfb566c","identity": ["powerplant production, for regional aircraft, conventional turboprop, 2040 technology","powerplant, for regional aircraft, conventional turboprop, 2040 technology","RER","unit"]
+        },
+        {"code": "9f117cff1a112ef8d0bbfe0464164435","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2040 technology","airframe structure, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2040 technology","RER","unit"]
+        },
+        {"code": "c557f5fd22f84c4a3702cc11fa606b51","identity": ["systems production, for regional aircraft, conventional turboprop, 2040 technology","systems, for regional aircraft, conventional turboprop, 2040 technology","RER","unit"]
+        },
+        {"code": "46b3591a3f8f6a7e3508458869ae56cb","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","RER","unit"]
+        },
+        {"code": "05912c4e93c0fa0e0544c6e1fde02be1","identity": ["systems production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","systems, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","RER","unit"]
+        },
+        {"code": "bb0db534e02aaf7faf973b9bba9cc9dc","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","RER","unit"]
+        },
+        {"code": "2d89c13ce610cf28600918264e7fd0b1","identity": ["systems production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","systems, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","RER","unit"]
+        },
+        {"code": "5f1d1c4c99baadb104b72441987ef736","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, conventional turboprop, 2050 technology","RER","unit"]
+        },
+        {"code": "26aa29784a0d24815f1720f53c9e988f","identity": ["systems production, for regional aircraft, conventional turboprop, 2050 technology","systems, for regional aircraft, conventional turboprop, 2050 technology","RER","unit"]
+        }
+      ],
+      "reason": "Use 95% natural rutile, vacuum-separated Kroll sponge with internal magnesium and chlorine recovery, and double vacuum-arc remelting to produce one kilogram of unalloyed ingot. Apply Toho's stage yields and integrated Japanese sponge electricity. The historical NIMS balance supplies coke and magnesium makeup. Allow for its unclosed chlorine balance by using 0.47 kg of fresh chlorine per kilogram of sponge. Use Toho's reaction carbon balance before gas treatment. Represent chloride-rich solids using the EPA dry-residue rate and native Swiss stabilised chloride-process residue landfill at the modelled moisture. Use commercial-purity Baoji inputs for remelting yield, cooling water, and argon, and Bureau of Mines double-melt electricity. All modelled output burdens remain with the ingot. The scenario excludes delivered-market freight and separately unquantified sponge consumables, process water and stack releases. Use only for bulk titanium purchases. Preserve separate forming, alloying and recovered output exchanges.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for titanium","titanium","GLO","kilogram"],"inventory_sha256": "b33be0e19fecd66f1288d1b6b98e83e0423ee0b0aca64a1afe7f91bb3e9dfdf8","metadata_sha256": "27674bc3b55cacf78e12eb1033ff571daee4846b74afcc6901762ba29554256f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-49e3231f8dc7028f": {
       "disposition": "reject",
       "family": "chemical product",
@@ -448875,6 +448965,49 @@
         }
       }
     },
+    "bp-cfcab3636e7a220d": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CL","kilowatt hour"],"inventory_sha256": "767d07d113e76bbe300f8c7dd6538c10069f33b64f230f549caf4ce290173a2f","metadata_sha256": "0ada426939c8dd2c9eeabacd6577bbc222d1672d2c60684c23d1c388cf4ec0c4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, with particle filter","Diesel, burned in building machine, with particle filter","GLO","megajoule"],"inventory_sha256": "14e47a62fd625f9b60ce256a8bdae7b37c1e5dc8def59f32a3ae0d99d6c29a5d","metadata_sha256": "b804001ead957a39621b2a6ea53ac678af48e7504fed9f4dbd1e798947963921","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 5},"identity": ["Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","RER","megajoule"],"inventory_sha256": "b59f0c3f100887abcbd8116fe79eb1b8dd186e2879cf6125b5d649e76b765c02","metadata_sha256": "407d6713b7a4f28661d6acc044bf6a695ed4bb1ee1c95cf324d6c2b62cd140a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 10},"identity": ["Potassium chloride, as K2O, at regional storehouse","Potassium chloride, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d","metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Ammonium nitrate, as N, at regional storehouse","Ammonium nitrate, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "fd8560fea96b3be970ddfc1e0dd6ef4cc9f53e8b0704b3578eb628b8e9800ccb","metadata_sha256": "263d82424517471a22015901db147cb77b9aa1619abd1f873708862823770261","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Quicklime, milled, loose, at plant","Quicklime, milled, loose, at plant","CH","kilogram"],"inventory_sha256": "6c3e45cf13d57672732d6b06a93c33a4eb0e0d46e4fc2c914d57ed5b2b2f66da","metadata_sha256": "48c189f1eb41902532f583016b94aa0b83b674a7336b0433142f31e7e38ab207","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 2},"identity": ["Disposal, salt tailings potash mining, 0% water, to residual material landfill","Disposal, salt tailings potash mining, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "63862be2cd70ec7875fb96aac7907413d6065e47d5f075f8267ee3cb523d6f68","metadata_sha256": "101143ff1a4160e504c08d2e66a19d8ba4fd4287502dfd5c432334b3fb5b9964","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mined technical solar nitrate blend",
+      "fingerprint": "3da50db8971a1b60fa2ce2fa882516893d4b9846b7d7d4fd5a7de591bc79963c",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1839, fresh salt input)",
+        "https://doi.org/10.3390/su13073672 (Gasa et al., mined-salt supply scenario)",
+        "https://www.sec.gov/Archives/edgar/data/909037/000090903724000022/exhibit962_technicalreport.htm (sections 14 and 19, 2023 concentrate and iodine output, water and benchmark values)",
+        "https://cms.sqmnutrition.com/wp-content/uploads/2025/08/Reporte-SQM-YNV-2024_compressed.pdf (2023 site energy, Coya Sur water and crystallised production annex tables)",
+        "https://ir.sqm.com/static-files/ea38d208-65e2-4e5a-a636-afc2e2794c27#page=60 (Coya Sur potassium chloride conversion)",
+        "https://firma.sea.gob.cl/publicaciones/2025/09/17/1758125528_2166383224 (Coya Sur nitrate production and management of chloride salt)"
+      ],
+      "foregrounds": [
+        {"code": "f1c64b09979ee4c5496e8db7c76fc75a","identity": ["concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "Use the published mined-salt scenario for the positive 60:40 sodium-to-potassium nitrate purchase in CLIC 1839. Pair 2023 Nueva Victoria heap and pond production with 2023 Coya Sur crystallised output. Split the mine site energy and water by the relative reported nitrate and iodine values. Use the measured pond yield and grade to estimate concentrate mass and model road haul to Coya Sur. Estimate supplemental potash and separated salt from sodium nitrate and potassium chloride stoichiometry, treating all nitrate feed on a sodium nitrate basis. This assumes no measured share of native potassium or refining losses and uses European potash supply and furnace and lorry models as proxies. Represent the separated chloride salt with native salt tailings landfill. Use nominal mine blasting material and lime rates, keeping the neutralisation lime with nitrate and sharing the heap inputs. The plant-gate proxy excludes other ancillary chemicals, long-term heap and pond emissions, and final delivery. Keep the dry kilogram and the foreground's purchase mass and model the used salt separately.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for nitrate salts, for solar power application","nitrate salts, for solar power application","GLO","kilogram"],"inventory_sha256": "64f3338653412b14c2a44ba7d1224e90f402d9dcb36c7f5e1440710f14b9f9bc","metadata_sha256": "94a50a517075b62cc31fa398775c5d35595c3b5302ed58edb58eb9c647957024","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-cfcb344497e29534": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 26},"identity": ["Electricity, supply mix GO","Electricity, supply mix GO","CH","kilowatt hour"],"inventory_sha256": "bc8007a548d290776f583dd6cde6fe0e948a5f03899079d583aaf6d274559513","metadata_sha256": "5a5a21672776b3d9f36f2dfe2b03f4377ddc01c860894a7b4f8cad1d970fde77","reference_outputs": [[1.0,true]],"role": "target"
@@ -505521,14 +505654,24 @@
       }
     },
     "bp-eaef795b21447963": {
-      "disposition": "reject",
-      "family": "electronics-function",
-      "fingerprint": "a45b7d267702c8d32fc05df2beea93434a526b80e5f7a2acc4f65192f8a384d0",
-      "reason": "The source reference identifies a used solar-thermal nitrate salt stream. The selected UVEK target represents colour toner for printing. The supplied functions differ.",
+      "confidence": "medium",
+      "dependency_witnesses": [],
+      "disposition": "keep",
+      "family": "retired solar salt recovery handover",
+      "fingerprint": "78ec2039a60c958350911dea7dd39dd479b337c6b6c126b281427924e247f3e5",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1840, negative used-salt exchange)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., decommissioning scope and Table 2)",
+        "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63 (Solar Two, §4.4.6, full removal for fertilizer recovery)",
+        "https://support.ecoinvent.org/system-models (cut-off handover of recyclable materials)"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "CLIC 1840 releases the installed nitrate blend at retirement. Keep its recorded negative material exchange on a positive product reference with the same kilogram basis. Solar Two demonstrated removal of the full nitrate stock for fertilizer recovery. Use this as evidence for a recoverable material handover before conditioning. Keep construction and use burdens with the solar plant. The next user would carry collection, conditioning, freight and any downstream treatment. This scenario does not model the original market's allocation, later thermal grade, recovery yield or avoided fertilizer. Use only for the reviewed retirement output.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for used nitrate salts, for solar power application","used nitrate salts, for solar power application","GLO","kilogram"],"inventory_sha256": "33b85bff55c6cb2ad6d32619a013392fb85a30d530d179a561e15ca8ffeeb0ad","metadata_sha256": "95e7f4a829f80266e9c7b600f00811c686df7a0694ababf61e044532429b04ec","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 19},"identity": ["Toner, colour, used for printing, at user","Toner, colour, used for printing, at user","GLO","kilogram"],"inventory_sha256": "57987d545963355be122b36b02ea90a55649510875fdead7620544730733c6e0","metadata_sha256": "c526a8bd326465303e61be3a08995cf3e32db2c6b8eb96e097e378d80c38200e","reference_outputs": [[1.0,true]]
         }
       }
     },

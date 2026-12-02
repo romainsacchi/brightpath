@@ -13,7 +13,9 @@ from brightpath.models import InventoryDocument
 def test_packaged_route_has_no_titanium_reconstruction():
     resource = load_uvek_technosphere_resource()
     assert not any(key.startswith("deferred-titanium-") for key in resource["recipes"])
-    assert not any(rule["id"] in {"bp-49e229b952f6983c", "bp-375988c6d6244191"} for rule in resource["replace"])
+    assert not any(rule["id"] == "bp-375988c6d6244191" for rule in resource["replace"])
+    (rule,) = [rule for rule in resource["replace"] if rule["id"] == "bp-49e229b952f6983c"]
+    assert rule["target"] == {"recipe_ref": "clic-natural-rutile-titanium-ingot"}
 
 
 @pytest.mark.parametrize(
@@ -21,7 +23,7 @@ def test_packaged_route_has_no_titanium_reconstruction():
     [MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN), MigrationPolicy.permissive()],
     ids=["audit", "permissive"],
 )
-def test_global_titanium_demand_remains_unresolved(policy):
+def test_global_titanium_demand_outside_review_remains_blocked(policy):
     biosphere = BiosphereProfile("ecoinvent", "3.10")
     source = BackgroundContext(UVEK_IMPORT_SOURCE, biosphere)
     target = BackgroundContext(UVEK_IMPORT_TARGET, biosphere)
@@ -46,4 +48,4 @@ def test_global_titanium_demand_remains_unresolved(policy):
     assert not result.report.changes
     (issue,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert issue.details["source"] == ("market for titanium", "titanium", "GLO", "kilogram")
-    assert issue.details["rule_id"] is None
+    assert issue.details["rule_id"] == "bp-49e229b952f6983c"

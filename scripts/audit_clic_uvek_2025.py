@@ -44,6 +44,7 @@ from scripts.review_clic_supplier_endpoints import (
     reviewed_clic_endpoints,
     reviewed_clic_recipe_alternatives,
     reviewed_electric_road_cable,
+    reviewed_priority_materials,
 )
 
 FIELDS = ("name", "reference product", "location", "unit")
@@ -1411,8 +1412,12 @@ def reviewed_helper_provenance(resource):
     """Recognize the authored UVEK/public recipes and input-free cut-off stock."""
     authored = {
         decision["target"]["recipe_ref"]: decision["recipe"]
-        for decision in (*reviewed_clic_endpoints().values(), reviewed_electric_road_cable()[1])
-        if "recipe" in decision
+        for decision in (
+            *reviewed_clic_endpoints().values(),
+            *reviewed_priority_materials().values(),
+            reviewed_electric_road_cable()[1],
+        )
+        if "recipe" in decision and not decision["recipe"].get("zero_burden")
     }
     authored.update(
         (decision["recipe_id"], decision["recipe"]) for decision in reviewed_clic_recipe_alternatives().values()

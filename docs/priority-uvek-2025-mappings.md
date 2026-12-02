@@ -4,21 +4,20 @@ These are the 17 requested supplier identities at the ecoinvent 3.12 cut-off
 hub. The status describes the relevant CLIC uses. A scoped approval applies
 only to its listed foregrounds and exchange conditions.
 
-Thirteen identities have reviewed mappings for their observed CLIC uses.
+Sixteen identities have reviewed mappings for their observed CLIC uses.
 The aluminium oxide case is resolved in CLIC by correcting the foreground
-supplier to cast alloy. Three identities remain open across 29 active
-exchanges.
+supplier to cast alloy.
 
 | Exchange and location | Decision or evidence still needed |
 | --- | --- |
-| Market for titanium, GLO | Open across 27 active exchanges in 24 inventories. Native UVEK has 95% rutile feedstock and no elemental titanium supplier. Public operating data cover parts of the conversion to sponge and ingot. The model still needs a consistent mineral-to-metal balance that separates plant fuels and direct releases from upstream energy and includes residue treatment. |
+| Market for titanium, GLO | Medium-confidence helper for 27 bulk-metal purchases in 24 inventories. It models natural rutile conversion to Kroll sponge, magnesium and chlorine recovery, double vacuum-arc melting and chloride residue treatment. The result is unalloyed ingot at the plant gate, with Japanese operating inputs and native UVEK suppliers. |
 | Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | All four CLIC uses pass after restoring the cast-alloy output identified by the original workbook. The audit retains the original kilograms and maps the metal to native European secondary aluminium. A true purchase of the coproduct still needs a model for the recovered oxide grade and its share of the refinery burdens. |
 | Market for SOx retained in hard coal flue gas desulfurisation, RER | Existing scoped approval for CLIC 43–45. The helper combines native retention and gypsum disposal. |
 | Treatment of inert waste in sanitary landfill, RER | Verified for the biomass IGCC and wood gasification uses. The native Swiss treatment carries forward the source model's generic cement-based inert disposal. Its plant and leachate assumptions differ and provide no measured residue or carbon fate. |
 | Market for ceramic tile, GLO | Verified for the solar receiver in CLIC 1839, where the study specifies basic refractory. Other approved tile uses retain their own targets. |
 | Market for coated flat glass, RER | Verified for CLIC 1839, 2098, 2101 and 2251. The two thermochemical records retain their recorded material model with the same European Interpane coating lineage. This includes CLIC 2098's proxy for heliostat glass. The mapping gives no assurance of a particular reflector specification or optical performance. |
-| Market for fresh solar nitrate salts, GLO | Open. The study identifies a 60:40 sodium nitrate and potassium nitrate blend. The companion plant analysis models both salts from mining and treats synthetic supply as a sensitivity case. The exact UVEK catalog has potassium nitrate on nutrient reference bases and no sodium nitrate supply. The Chilean public filings have operating data for individual production stages, but the joint mine and finishing inputs still need reconciliation to the delivered blend. |
-| Market for used solar nitrate salts, GLO | Open. The 3.12 market has a positive product reference. It pools recovered outputs from four storage construction inventories and feeds the fresh salt market through a reuse link. The negative CLIC retirement exchange supplies used salt to that market. Solar Two documents recovery for fertilizer. A thermal-storage reuse model still needs a documented usable yield and the burdens allocated to the recovered salt. |
+| Market for fresh solar nitrate salts, GLO | Medium-confidence helper for CLIC 1839. Represents the dry 60:40 sodium and potassium nitrate blend using Chilean 2023 mine and finishing data, a mineral and reagent balance, and UVEK suppliers. Covers plant-gate production. Uses a European potash proxy and treats the nitrate feed on a sodium nitrate basis. |
+| Market for used solar nitrate salts, GLO | Medium-confidence cut-off scenario for CLIC 1840. Keeps the recorded salt mass and the negative material exchange, with a warning about the change in boundary. Solar Two demonstrated full removal for fertilizer recovery. The next use carries collection and processing. The original market's allocation drops out of the retirement result. |
 | Market for inert waste, RER | Verified for CLIC 1840 after reconciling the recorded waste to the installed refractory and insulation. |
 | Market for waste reinforcement steel, CH | Verified for CLIC 1840. The recorded waste matches the seven construction reinforcement purchases. The native Swiss scenario applies crushing and mixed rubble treatment for separation before recycling, without deconstruction or a recovered steel credit. |
 | Market for unreinforced waste concrete, CH | Verified for CLIC 1840. The existing Swiss helper uses native crushing, mixed rubble treatment and landfill after deconstruction. FOEN's routing distinguishes direct landfill from sorting rejects. |
@@ -40,7 +39,10 @@ Sources include [CLIC archive 24278693](https://zenodo.org/records/24278693),
 [Gasa et al., solar plant construction and retirement](https://doi.org/10.1016/j.est.2022.105219),
 [Gasa et al., mined and synthetic salt scenario comparison](https://doi.org/10.3390/su13073672),
 [SQM's Nueva Victoria production and energy data](https://www.sec.gov/Archives/edgar/data/909037/000090903724000022/exhibit962_technicalreport.htm),
+[SQM's 2024 report, 2023 operating annex](https://cms.sqmnutrition.com/wp-content/uploads/2025/08/Reporte-SQM-YNV-2024_compressed.pdf),
 [Coya Sur finishing plant assessment](https://firma.sea.gob.cl/publicaciones/2025/09/17/1758125528_2166383224#page=28),
+[Solar Two decommissioning and nitrate recovery](https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63),
+[cut-off handover of recyclable materials](https://support.ecoinvent.org/system-models),
 [SQM's description of mined solar salts](https://sqm.com/en/producto/sales-termo-solares/),
 [SQM caliche study and limits on public inventory data](https://doi.org/10.1007/s11367-023-02200-x),
 [FOEN's Swiss construction-waste inventory, Figure 41](https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf),
@@ -50,13 +52,24 @@ for the reviewed mapping methods and boundaries.
 
 ## Verification
 
+The two production helpers were also calculated in the local UVEK 2025
+Brightway project using EF v3.1 climate change. The modeled totals are 17.6 kg
+CO₂e per kg of titanium ingot and 0.51 kg CO₂e per kg of fresh salt. As a
+rough check, the published 2022 footprints of SQM's individual dried salts
+weight to 0.47 kg CO₂e per kg at 60:40. A Japanese declaration reports
+24 kg CO₂e per kg for finished titanium plate, which includes additional
+manufacturing and uses a different ore mix. These comparisons check the
+size of the climate result. [SQM Table 6](https://www.sqmsenlinea.com/uploads/documentations/298/original.pdf#page=33),
+[Nippon Steel plate declaration](https://ecoleaf-label.jp/en/epd/download/1640#page=2).
+
 Replaying the 75 priority records and their dependency chains screened 250
-published inventories. Of these, 202 pass individually and 152 pass with
-all their dependencies. Compared with the same records in the archive
-audit before this priority batch, the two biomass IGCC inventories (1
-and 2) and the Nafion inventory (1952) newly pass with all dependencies.
-The solar plant construction (1839) still needs fresh salt. Its retirement
-(1840) still needs used salt and has a separate aluminium waste issue.
+published inventories. Of these, 218 pass individually and 167 pass with
+all their dependencies, up from 202 and 152 before the final three mappings.
+The audit accepted all 27 titanium exchanges and both solar salt exchanges.
+Solar plant construction (1839) passes. The used-salt exchange also passes
+an isolated dry run on the archived 1840 retirement record, retaining its
+signed mass. The complete retirement record still has a separate Swiss
+waste aluminium mapping issue.
 
 The audit reads the extracted archive directory containing its manifest
 and inventory ZIP. To replay the same records and their dependencies,
@@ -83,8 +96,7 @@ subprocess.run(
 PY
 ```
 
-Additional evidence for unresolved cases includes the [Argonne titanium
-inventory, Table 19](https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47),
-the [Argonne 2025 update on natural-rutile feedstock](https://greet.es.anl.gov/publication-ti_update_2025),
-the [Solar Two recovered salt report](https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63),
-and the [EU reference on aluminium salt slag and recovered oxides](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=544).
+The [titanium review](uvek-deferred-titanium.md) records its operating
+assumptions and the earlier recipe's retirement. The [EU reference on
+aluminium salt slag and recovered oxides](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=544)
+supports the distinction between the coproduct and the cast alloy.

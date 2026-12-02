@@ -18146,6 +18146,251 @@ def reviewed_clic_endpoints():
     return reviews
 
 
+def reviewed_priority_materials():
+    """Add independent priority material models after retiring historical reconstructions."""
+    titanium = _reviewed_rutile_titanium_ingot()
+    return {
+        rule_identifier("ecoinvent-3.x-to-uvek-2025-technosphere", titanium["new_source"]): titanium,
+        "bp-cfcab3636e7a220d": _reviewed_mined_solar_salt(),
+        "bp-eaef795b21447963": _reviewed_retired_solar_salt(),
+    }
+
+
+def _reviewed_rutile_titanium_ingot():
+    """Represent bulk titanium with a public natural-rutile Kroll and remelting scenario."""
+    reason = (
+        "Use 95% natural rutile, vacuum-separated Kroll sponge with internal magnesium and chlorine recovery, and "
+        "double vacuum-arc remelting to produce one kilogram of unalloyed ingot. Apply Toho's stage yields and "
+        "integrated Japanese sponge electricity. The historical NIMS balance supplies coke and magnesium makeup. "
+        "Allow for its unclosed chlorine balance by using 0.47 kg of fresh chlorine per kilogram of sponge. "
+        "Use Toho's reaction carbon balance before gas treatment. Represent chloride-rich solids using the EPA "
+        "dry-residue rate and native Swiss stabilised chloride-process residue landfill at the modelled moisture. "
+        "Use commercial-purity Baoji inputs for remelting yield, cooling water, and argon, and Bureau of Mines "
+        "double-melt electricity. All modelled output burdens remain with the ingot. The scenario excludes "
+        "delivered-market freight and separately unquantified sponge consumables, process water and stack releases. "
+        "Use only for bulk titanium purchases. Preserve separate forming, alloying and recovered output exchanges."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (reviewed positive bulk titanium purchases)",
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_854 (Toho, section 3.1, Table 2 and closing remarks)",
+        "https://circular-industries.net/download/2531/ (NIMS, pp. 37–39)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT (EPA, section 7.2.2, dry residue rate)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (section 7, chloride-process residue)",
+        "https://stacks.cdc.gov/view/cdc/206198/cdc_206198_DS1.pdf#page=155 (Bureau of Mines, Table 57)",
+        "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (Baoji, Tables 2-2 to 2-10)",
+    ]
+    sponge_per_ingot = 1.017
+    rutile_per_sponge = (79.866 / 47.867) / (0.95 * 0.943)
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Rutile, 95% titanium dioxide, at plant", "AU", "kilogram", rutile_per_sponge * sponge_per_ingot),
+            ("Electricity, medium voltage, at grid", "JP", "kilowatt hour", 20 * sponge_per_ingot + 3.70),
+            ("Petroleum coke, at refinery", "RER", "kilogram", 0.33 * sponge_per_ingot),
+            ("Chlorine, gaseous, membrane cell, at plant", "RER", "kilogram", 0.47 * sponge_per_ingot),
+            ("Magnesium, at plant", "RER", "kilogram", 0.010 * sponge_per_ingot),
+            (
+                "xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill",
+                "CH",
+                "kilogram",
+                (0.33 / 0.44) * sponge_per_ingot,
+            ),
+            ("Argon, liquid, at plant", "RER", "kilogram", 0.000217),
+            ("Tap water, at user", "RER", "kilogram", 4.06),
+            ("Treatment, sewage, to wastewater treatment, class 2", "CH", "cubic meter", 0.00054),
+        )
+    ]
+    inputs.extend(
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["air"],
+            "unit": "kilogram",
+            "amount": amount * sponge_per_ingot,
+        }
+        for name, amount in (("Carbon dioxide, fossil", 0.75), ("Carbon monoxide, fossil", 0.27))
+    )
+    return {
+        "new_source": {
+            "name": "market for titanium",
+            "reference product": "titanium",
+            "location": "GLO",
+            "unit": "kilogram",
+        },
+        "target": {"recipe_ref": "clic-natural-rutile-titanium-ingot"},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Titanium ingot, unalloyed, natural rutile Kroll route, at plant",
+            "reference product": "titanium",
+            "location": "JP",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_mined_solar_salt():
+    """Represent the dry 60:40 mined nitrate blend at the Chilean finishing plant."""
+    reference_product = "nitrate salts, for solar power application"
+    reason = (
+        "Use the published mined-salt scenario for the positive 60:40 sodium-to-potassium nitrate purchase in "
+        "CLIC 1839. Pair 2023 Nueva Victoria heap and pond production with 2023 Coya Sur crystallised output. "
+        "Split the mine site energy and water by the relative reported nitrate and iodine values. Use the measured "
+        "pond yield and grade to estimate concentrate mass and model road haul to Coya Sur. Estimate supplemental "
+        "potash and separated salt from sodium nitrate and potassium chloride stoichiometry, treating all nitrate "
+        "feed on a sodium nitrate basis. This assumes no measured share of native potassium or refining losses and "
+        "uses European potash supply and furnace and lorry models as proxies. Represent the separated chloride salt "
+        "with native salt tailings landfill. Use nominal mine blasting material and lime rates, keeping the "
+        "neutralisation lime with nitrate and sharing the heap inputs. The plant-gate proxy excludes other "
+        "ancillary chemicals, long-term heap and pond emissions, and final delivery. Keep the dry kilogram and the foreground's "
+        "purchase mass and model the used salt separately."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 1839, fresh salt input)",
+        "https://doi.org/10.3390/su13073672 (Gasa et al., mined-salt supply scenario)",
+        "https://www.sec.gov/Archives/edgar/data/909037/000090903724000022/exhibit962_technicalreport.htm"
+        " (sections 14 and 19, 2023 concentrate and iodine output, water and benchmark values)",
+        "https://cms.sqmnutrition.com/wp-content/uploads/2025/08/Reporte-SQM-YNV-2024_compressed.pdf"
+        " (2023 site energy, Coya Sur water and crystallised production annex tables)",
+        "https://ir.sqm.com/static-files/ea38d208-65e2-4e5a-a636-afc2e2794c27#page=60"
+        " (Coya Sur potassium chloride conversion)",
+        "https://firma.sea.gob.cl/publicaciones/2025/09/17/1758125528_2166383224"
+        " (Coya Sur nitrate production and management of chloride salt)",
+    ]
+    potassium_nitrate_moles = 0.40 / 0.1011032
+    sodium_nitrate = 0.60 + potassium_nitrate_moles * 0.0849947
+    potassium_chloride = potassium_nitrate_moles * 0.0745513
+    separated_chloride_salt = potassium_nitrate_moles * 0.0584428
+    nitrate_tonnes = 1_261_277 * 0.537
+    iodine_tonnes = 11_374 + 11.84
+    nitrate_revenue = nitrate_tonnes * 323
+    nitrate_share = nitrate_revenue / (nitrate_revenue + iodine_tonnes * 42_000)
+    mine = sodium_nitrate * nitrate_share / nitrate_tonnes  # GJ per tonne equals MJ per kilogram
+    finishing = 1 / 642_000
+    lime_as_calcium_oxide = (2_391 * 0.75 + 2_674 * 0.95) * mine + 7_979 * 0.75 * sodium_nitrate / nitrate_tonnes
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            (
+                "Electricity, medium voltage, at grid",
+                "CL",
+                "kilowatt hour",
+                (451_606 * mine + 633_847 * finishing) / 3.6,
+            ),
+            ("Natural gas, burned in industrial furnace 1MWth", "CH", "megajoule", 1_653_063 * finishing),
+            (
+                "Diesel, burned in building machine, with particle filter",
+                "GLO",
+                "megajoule",
+                881_379 * mine + 55_037 * finishing,
+            ),
+            (
+                "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+                "RER",
+                "megajoule",
+                24_303 * mine + 9_509 * finishing,
+            ),
+            ("Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram", potassium_chloride / 1.67),
+            ("Ammonium nitrate, as N, at regional storehouse", "RER", "kilogram", 13_860 * mine * (28.014 / 80.043)),
+            ("Quicklime, milled, loose, at plant", "CH", "kilogram", lime_as_calcium_oxide),
+            (
+                "Transport, freight, lorry, 32t-40t gross weight, fleet average",
+                "RER",
+                "ton kilometer",
+                sodium_nitrate / 0.52 * 0.160,
+            ),
+            (
+                "Disposal, salt tailings potash mining, 0% water, to residual material landfill",
+                "CH",
+                "kilogram",
+                separated_chloride_salt,
+            ),
+        )
+    ]
+    inputs.extend(
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["natural resource", "in water"],
+            "unit": "cubic meter",
+            "amount": amount,
+        }
+        for name, amount in (
+            ("Water, well, in ground", 0.553 * 365 * 24 * 3600 * mine / 1000),
+            ("Water, river", 4_055_112 * finishing / 1000),
+        )
+    )
+    return {
+        "target": {"recipe_ref": "clic-chilean-mined-solar-salt"},
+        "clear_shared_loss": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Solar salt, dry sodium and potassium nitrate 60:40, mined, at plant",
+            "reference product": reference_product,
+            "location": "CL",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_retired_solar_salt():
+    """Keep the retired salt as an output at the cut-off point before further recovery."""
+    reference_product = "used nitrate salts, for solar power application"
+    loss = (
+        "The CLIC 1840 cut-off handover leaves the original used-salt market allocation out of the retirement "
+        "result. It includes neither a displacement credit nor a retirement treatment service."
+    )
+    reason = (
+        "CLIC 1840 releases the installed nitrate blend at retirement. Keep its recorded negative material "
+        "exchange on a positive product reference with the same kilogram basis. Solar Two demonstrated removal "
+        "of the full nitrate stock for fertilizer recovery. Use this as evidence for a recoverable material "
+        "handover before conditioning. Keep construction and use burdens with the solar plant. The next user "
+        "would carry collection, conditioning, freight and any downstream treatment. This scenario does not "
+        "model the original market's allocation, later thermal grade, recovery yield or avoided fertilizer. "
+        "Use only for the reviewed retirement output."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 1840, negative used-salt exchange)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Gasa et al., decommissioning scope and Table 2)",
+        "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63"
+        " (Solar Two, §4.4.6, full removal for fertilizer recovery)",
+        "https://support.ecoinvent.org/system-models (cut-off handover of recyclable materials)",
+    ]
+    return {
+        "new_source": {
+            "name": f"market for {reference_product}",
+            "reference product": reference_product,
+            "location": "GLO",
+            "unit": "kilogram",
+        },
+        "target": {"recipe_ref": "clic-retired-solar-salt-cutoff"},
+        "replace_in_place": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Used solar salt, for further recovery, at retirement handover",
+            "reference product": reference_product,
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": [],
+            "zero_burden": True,
+            "zero_burden_reason": loss,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_anode_grade_calcined_coke():
     """Use the published Vizag operating inventory for anode-grade coke."""
     reason = (
@@ -19059,17 +19304,19 @@ def _remove_replaced_recipes(resource, candidates):
         }
 
 
-def apply_clic_supplier_endpoints(resource):
+def apply_clic_supplier_endpoints(resource, reviews=None):
     """Apply the exact-profile targets and retain review records used by other rules."""
     rules = {rule["id"]: rule for rule in resource["replace"]}
-    for alternative in reviewed_clic_recipe_alternatives().values():
-        recipe_id, recipe = alternative["recipe_id"], alternative["recipe"]
-        if resource["recipes"].setdefault(recipe_id, recipe) != recipe:
-            raise ValueError(f"CLIC recipe collision for {recipe_id}.")
+    if reviews is None:
+        for alternative in reviewed_clic_recipe_alternatives().values():
+            recipe_id, recipe = alternative["recipe_id"], alternative["recipe"]
+            if resource["recipes"].setdefault(recipe_id, recipe) != recipe:
+                raise ValueError(f"CLIC recipe collision for {recipe_id}.")
+        reviews = reviewed_clic_endpoints()
     superseded_reviews = set()
     replaced_recipes = set()
     coverage_changed = False
-    for rule_id, decision in reviewed_clic_endpoints().items():
+    for rule_id, decision in reviews.items():
         if "base_factor_only" in decision:
             rule = rules[rule_id]
             if rule["source"]["unit"] != rule["target"]["unit"] or rule.get("reference_flow_sign_review"):

@@ -27,7 +27,6 @@ VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12")
 SYSTEM_MODELS = ("cutoff", "consequential")
 HEURISTIC_POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
 UNRESOLVED_TECHNOSPHERE = {
-    ("market for titanium", "titanium", "GLO", "kilogram"),
     ("market for inert waste", "inert waste", "RoW", "kilogram"),
     (
         "transport, freight, lorry >32 metric ton, EURO3",
