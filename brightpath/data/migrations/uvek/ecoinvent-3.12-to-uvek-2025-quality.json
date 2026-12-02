@@ -64508,22 +64508,28 @@
       }
     },
     "bp-1d476bd3d46cb4e7": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electric arc furnace slag to market for electric arc furnace slag, for recovery","electric arc furnace slag","RER","kilogram"],"inventory_sha256": "17356612a6914fe57ddc261995903f439e05592c7800ea1144886744a124f0dc","metadata_sha256": "bc92b49ab6f478d4a894bd1b6e8d53e4e3a946628da07103ff811fc303755104","reference_outputs": [[-1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "discarded smelting slag",
+      "fingerprint": "85df2fada920d75bacede3fdfa316d15eb2e4227150c337fe7c6ea0e8dfb1858",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1407, signed smelting slag handoff)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber supporting Tables S11–S13)",
+        "https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)",
+        "https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150 (site waste slag dump)",
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output."
+      ],
+      "foregrounds": [
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         },
-        {"exchange_counts": {"production": 1},"identity": ["electric arc furnace slag, for recovery, Recycled Content cut-off","electric arc furnace slag, for recovery","GLO","kilogram"],"inventory_sha256": "0108b1402e775dcfd7c55dc940bccef666ec06500d06851045f30dc19b42489c","metadata_sha256": "30cf55a4d47d76275313a1428c820142de9977140955edff615b61e910974eb1","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 85,"production": 1,"technosphere": 20},"identity": ["treatment of electric arc furnace slag, residual material landfill","electric arc furnace slag","CH","kilogram"],"inventory_sha256": "8be677b4fe8c816a6d1194bf216dc1e85f7f6eae1a4a411390690ae0f9050a55","metadata_sha256": "d315c84c6ccc5af62db21c80dbb4457e08d15582b073d0bc37099bb9f9efa74e","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 85,"production": 1,"technosphere": 68},"identity": ["treatment of electric arc furnace slag, residual material landfill","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "40063521b221ad3475591066f2a44c363d33f6e5d9acfd287168f522b41a8bf5","metadata_sha256": "405a5035d686a6958304ef06f2cbb4bfd2301d9f1be84dc87cd6ead78a81a4ce","reference_outputs": [[-1.0,true]],"role": "source"
+        {"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
-      "fingerprint": "50c66087c7a56c68eac4f92710feca25a6e95b3487b8f375e4d418f300accbcf",
-      "reason": "The recovery handoff ends at an empty cut-off stock with no inventory burden. The market helper still uses a rejected landfill treatment for part of the waste (bp-4ee8715e8818e111). That dependency changes the delivered grid stage and prevents approval of the full market.",
+      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electric arc furnace slag","electric arc furnace slag","Europe without Switzerland","kilogram"],"inventory_sha256": "7aa0bcea5b4063bf673f691563c11094ff7833857864495a2f4e56bf3ed1775c","metadata_sha256": "d21657dd99502900c59c07fec9104e61024e0e707eee7d04ecceb165ee00c42b","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 2},"identity": ["Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "4e36992395c0e7ffb35adbacb6f5dda43844cd6be0781966092640f590d0e42f","metadata_sha256": "66c6e9d97870416f00721f84a56e8beae50a5f1de26dbc3dea316e2e576777fa","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -97595,28 +97601,22 @@
       }
     },
     "bp-2d9efe8f54fd84e5": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["1,1-dimethylcyclopentane to generic market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "cea7a60338a1fda3bef477e4dac188591386a69c683f1ebc1247cbdddb17ab7d","metadata_sha256": "7c642e0baa926d97d3dee906a046fd5cec498931f6844c534ebf5c4e92b79bc4","reference_outputs": [[1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic process solvent",
+      "fingerprint": "90984558f89ed8f32cd5efb334ebd7987a10a735978db89fa554bb98ed84015f",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1415, corrected generic solvent allowance)",
+        "https://doi.org/10.1021/acs.est.8b02073 (supporting Table S10, row 8)",
+        "Exact UVEK 2025 unspecified organic solvent mixture, positive kilogram at plant."
+      ],
+      "foregrounds": [
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["2,3-dimethylbutane to generic market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "44b72d8a5ebfdb32aab88cd1bc19238b034d830e261502e6971dbcba91e1465c","metadata_sha256": "682c9caa67ae7fa9dd398953ad7950fd4ef48c7143cefecc0aeb2f1e47a1ef4d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 21},"identity": ["heat and power co-generation unit construction, 1MWel, 6.4 MWth","solvent, organic","CH","kilogram"],"inventory_sha256": "097fc67b13dd9cd994c64922bb7b9a3e39c51113d5d90032a1f0bb9388abbd3a","metadata_sha256": "2034b55ea5786fa972fa563d2039620e441c684bd3451ee419205b4051c2059c","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["heptane to generic market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "4618c3f7faef80bac09f56976afcc9ea1da649f0255d17a72e6aa0ea2cce1352","metadata_sha256": "49ccf9586f23fd50a5f84bf0f19001ca59203c156cc0e86a9554d9d3e803c57a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["methylcyclopentane to generic market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "1e0cfbeabb33359f7097aaca15159bbcdc60993b828b42254a9f8aab78115974","metadata_sha256": "c3bd0e9422dab93af4da92b775621ca2cbbd50e454f2be5f8aeeeb641467c6ff","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 45},"identity": ["solvent production, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "c8f4315fa349d5f4bf573f7f25be6d8b597ef71266ae9ca5c83c6c7e684e9d72","metadata_sha256": "690b6aaa9b23988e2b304f34f55594ece2b82ebb90b28a23d0fdcd2e0d293005","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Cumene, at plant","Cumene, at plant","RER","kilogram"],"inventory_sha256": "202d21819ea867e464376663b457b408c1b365b4045ef9442e280d6ebbbefd88","metadata_sha256": "ce815084eaeff449bdfe4168fe2b87230523a61f70fe76764e41247127f29e67","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Methanol, at plant","Methanol, at plant","GLO","kilogram"],"inventory_sha256": "abe81b43ad12e655ea216f697faed83dcf81dc35d61ab610917619041a0b5e1b","metadata_sha256": "4e7d05a1cdd1615d0a08a1bd1dea950c6389f24de03069c53b88c49f800f5f87","reference_outputs": [[1.0,true]],"role": "target"
+        {"code": "clic-7748df99536946ec8fe5bef887cb4d9e","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "documented organic solvent market stock replaced by a different blend",
-      "fingerprint": "5db88719278a164734cd5e2241e26f2bc3fe93e073a90bf2491a16f19c56bd61",
-      "reason": "The source solvent market draws predominantly on explicitly weighted hydrocarbon suppliers and includes allocated co-product stock. The native model equally weights fifteen different solvents. The generic functional label masks a different material supply.",
+      "reason": "Weber Table S10 specifies an unspecified organic solvent allowance for magnetite feed preparation by mass. The published model inherits a generic proxy from pellet production and gives no solvent specification. Use the native unspecified solvent mixture for this allowance and preserve the archived mass and the separate waste flows. The native model uses a different solvent blend and stops at plant; its use is limited to this generic allowance.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "2405487bce376230f4a8639b2b1d18e0be6912a351e2727c6598d265a92f475e","metadata_sha256": "e0b74def0adc25a5d2d1c521ff6b50c55760c2dfb12e1ca4352d0f2825f443fc","reference_outputs": [[1.0,true]]
         },
@@ -239557,7 +239557,9 @@
         "https://zenodo.org/records/8250228 (assembly, patterned DCB, cleaning, board and shared waste worksheets)",
         "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf (Tables 15–16, 38, 40, 48 and 50 distinguish concentrated cleaning liquids from solid solder waste)",
         "https://zenodo.org/records/24278693 (records 1415)",
-        "https://doi.org/10.1021/acs.est.8b02073"
+        "https://doi.org/10.1021/acs.est.8b02073",
+        "https://zenodo.org/records/24278693 (records 1316)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang inventory_chemical, rows 45–58)"
       ],
       "foregrounds": [
         {"code": "16e2247e39f454fdb00c0eef492b41d3","identity": ["electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case","electrolyte, lithium hexafluorophosphate, carbonate solvent mixture","Europe without Switzerland","kilogram"]
@@ -239629,13 +239631,15 @@
         {"code": "51ff087c9da2c44e53a4ffec3a69dcab","identity": ["charging station production, for regional aircraft, 2050 technology","charging station, for regional aircraft, 2050 technology","GLO","unit"]
         },
         {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
+        },
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
         }
       ],
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/12724733 (4.Anode pastes, row 67)","https://doi.org/10.1007/s11367-021-01976-0 (corrected supplement, Tables S2-3 and S7-3)"],"foregrounds": [{"code": "415399fb4c65517e99d1bfc785268c9d","identity": ["graphite anode slurry mixing","anode slurry, graphite","Europe without Switzerland","kilogram"]}],"reason": "The source recipe identifies hazardous binder residue sent to incineration. The archived spent-solvent service records the same residue mass within rounding and the mixture uses water as its carrier. Use the native generic hazardous incineration service per kilogram, preserving mass and converting the sign once. Its moisture, process emissions and energy recovery are model assumptions. The receiving facility and actual waste moisture remain unspecified.","target_witness": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed BAT4EVER synthesis and carbonate-electrolyte rows send spent solvent mixture for treatment. Both branches of the exact 3.12 cut-off European waste market use hazardous waste incineration on the wet mixture basis. The Swiss UVEK service treats the same waste class and includes flue-gas cleaning, stabilisation and disposal of residues. Convert negative kilograms of waste to positive kilograms of treatment. Use the native incinerator's energy and residue accounting. The native scope begins at the incinerator and does not include the source market's road and rail collection. The archived rows specify no collection route. The additional reviewed BAT4EVER syntheses and laboratory ionic liquid use the named wet spent-solvent waste row as either a generic chemical process-waste proxy or a waste stream from recorded solvent use. Retain those recorded proxies, quantities and separate hazardous waste. Use the same native Swiss hazardous incineration service for the mixture, without changing the water content of the recorded demand. The native composition is a general mixture and its emissions and energy accounting differ. The whole cathode slurry and graphite slurry rows require separate decisions. The reviewed GENESIS electronics and charging stations group spent cleaning and etching liquids under a  worksheet called Solder paste waste. At least 97% of the recorded waste mass comes from patterned DCB,  etching preparation and substrate or baseplate cleaning. The remaining board-cleaning masses reproduce  the glycol-ether inputs to those boards. The underlying inverter model reports the much smaller solid  solder residue separately. Preserve the published negative kilograms and their spent-solvent treatment  scenario. The native Swiss incinerator uses its own representative mixture, energy and residue model  and starts at the incinerator. Keep the separate wastewater and fresh solder inputs. The pre-reduced magnetite record sends its European spent solvent mixture to hazardous waste treatment. Reuse the reviewed native solvent incineration at the registered waste kilograms. The native mixture, energy recovery and gate boundary differ. The combined archived waste quantity is a separate foreground review.",
+      "reason": "The reviewed BAT4EVER synthesis and carbonate-electrolyte rows send spent solvent mixture for treatment. Both branches of the exact 3.12 cut-off European waste market use hazardous waste incineration on the wet mixture basis. The Swiss UVEK service treats the same waste class and includes flue-gas cleaning, stabilisation and disposal of residues. Convert negative kilograms of waste to positive kilograms of treatment. Use the native incinerator's energy and residue accounting. The native scope begins at the incinerator and does not include the source market's road and rail collection. The archived rows specify no collection route. The additional reviewed BAT4EVER syntheses and laboratory ionic liquid use the named wet spent-solvent waste row as either a generic chemical process-waste proxy or a waste stream from recorded solvent use. Retain those recorded proxies, quantities and separate hazardous waste. Use the same native Swiss hazardous incineration service for the mixture, without changing the water content of the recorded demand. The native composition is a general mixture and its emissions and energy accounting differ. The whole cathode slurry and graphite slurry rows require separate decisions. The reviewed GENESIS electronics and charging stations group spent cleaning and etching liquids under a  worksheet called Solder paste waste. At least 97% of the recorded waste mass comes from patterned DCB,  etching preparation and substrate or baseplate cleaning. The remaining board-cleaning masses reproduce  the glycol-ether inputs to those boards. The underlying inverter model reports the much smaller solid  solder residue separately. Preserve the published negative kilograms and their spent-solvent treatment  scenario. The native Swiss incinerator uses its own representative mixture, energy and residue model  and starts at the incinerator. Keep the separate wastewater and fresh solder inputs. The pre-reduced magnetite record sends its European spent solvent mixture to hazardous waste treatment. Reuse the reviewed native solvent incineration at the registered waste kilograms. The native mixture, energy recovery and gate boundary differ. The combined archived waste quantity is a separate foreground review. The organometallic PVDF workbook calls for incinerating the mixed halogenated process waste. Use the native hazardous solvent incinerator as the receiving service for the published waste mass, with its own moisture, controls, residue handling and energy recovery. The scope covers the reviewed supplier and quantity correction only.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for spent solvent mixture","spent solvent mixture","Europe without Switzerland","kilogram"],"inventory_sha256": "b269170989dea01a8c654ab3a38bcb46f8674a825f91ca4026c0d6f36702fdc2","metadata_sha256": "0aa8c9c05eab032500440471307f05d0920505f5821f80a77b2659d2d1724ce6","reference_outputs": [[-1.0,true]]
         },
@@ -317626,6 +317630,39 @@
         }
       }
     },
+    "bp-92df809e4d10f3a5": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 11},"identity": ["Liquefied petroleum gas, at service station","Liquefied petroleum gas, at service station","CH","kilogram"],"inventory_sha256": "18c1beb18ee4b84a74aba1f7994a0dce1aa8b058672ee32af359ae00a225f306","metadata_sha256": "2dca26c0a23d4d4ab08e708116fe27fc4cbfebe9781a2618799fad5bd51065ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Building machine","Building machine","RER","unit"],"inventory_sha256": "c58c95bdbc64d67ade18d74c102ffee8e6eab8eaf385c97a5986b86b30be1da5","metadata_sha256": "ce5ac419415b11d613811fd7c8fc13b624d020b96f9002451ae7b7e62535593e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Lubricating oil, at plant","Lubricating oil, at plant","RER","kilogram"],"inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e","metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mobile equipment fuel",
+      "fingerprint": "b17b6bfd66992b8079bd4ccaccda6b119c3b920b673ba43af3bbfe7b7f64bc5d",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1417, fuel burned in building machine)",
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A02012R0601-20120801 (Annex VI, LPG net calorific value)",
+        "https://unfccc.int/sites/default/files/resource/NIR9_EN_241227.pdf#page=157 (Table 3-150, mobile LPG factors)",
+        "UVEK 2025 building machine and lubricant entries per MJ from the average diesel equipment model."
+      ],
+      "foregrounds": [
+        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        },
+        {"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        }
+      ],
+      "reason": "The vanadium slag inventory calls for a megajoule of propane burned in mobile equipment. Use delivered UVEK LPG as a propane fuel proxy on a net calorific basis. Use the native average building machine model for the equipment and lubrication per megajoule, and published non-road LPG factors for combustion. The gas blend, engine age, operating load, particulate and trace emissions are unspecified. Preserve the recorded megajoules and the foreground's other fuel uses.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propane, burned in building machine","propane, burned in building machine","GLO","megajoule"],"inventory_sha256": "4ad2f65859cdfc29865c613236b1f0d5ee10fc158fd83e799bee7c04f2c9bc25","metadata_sha256": "fdcb37807a25ad2dc173c038e7f2f6902d432c57b11010861006cff532dfa378","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-92df9db960f9aceb": {
       "disposition": "reject",
       "family": "sludge moisture basis",
@@ -374585,6 +374622,15 @@
       "disposition": "keep",
       "family": "residue collection and treatment",
       "fingerprint": "036189bd2b3dbb741929ae200312267f4816eda5f4c52676c655d881d6291421",
+      "native_alternative": {
+        "evidence": ["https://zenodo.org/records/24278693 (record 1407, discarded smelting slag)","https://doi.org/10.1021/acs.est.8b02073 (cast iron process and slag)","https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)","https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150"
+        ],
+        "foregrounds": [{"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]},{"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]}
+        ],
+        "reason": "The migrated Swiss share of the Highveld cast iron slag corresponds to the same dedicated slag dump. Use the native dry unalloyed furnace-slag landfill on the original discarded mass with the treatment sign. Swiss leaching and engineering serve as the proxy and the plant gate excludes market freight.",
+        "target_witness": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 2},"identity": ["Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "4e36992395c0e7ffb35adbacb6f5dda43844cd6be0781966092640f590d0e42f","metadata_sha256": "66c6e9d97870416f00721f84a56e8beae50a5f1de26dbc3dea316e2e576777fa","reference_outputs": [[1.0,true]]
+        }
+      },
       "reason": "The exact market retains the reviewed residue treatment and freight. All nested operating, landfill and release dependencies are included. The native transport and landfill components retain their reviewed geographic and technology choices. The Swiss quarry supplies the same small sand input used in landfill construction. Its supply model replaces the source market’s road and rail delivery for that input.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for electric arc furnace slag","electric arc furnace slag","CH","kilogram"],"inventory_sha256": "a9dde368e6042a24bcdcdd6304dbd0e81de0f2124782953c846b4883f5c2a3f9","metadata_sha256": "db6c716c7c2e6fe2f09066862965f7d154ec41fc21b21486689f73ff23af0bd5","reference_outputs": [[-1.0,true]]
@@ -540090,18 +540136,28 @@
       }
     },
     "bp-fa554a8b5b5e0804": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electric arc furnace slag to market for electric arc furnace slag, for recovery","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "6643aa42605ebed532ff55616c1bf82796283f66021ef5e01bc5cb54db1656c4","metadata_sha256": "25c90dedce406a7f75124d73262dd19d1311fa5489ee39ddd150c1acb0c6d588","reference_outputs": [[-1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "discarded smelting slag",
+      "fingerprint": "bb757c4141c0a241050266b99211de0279e25f635564508dffc2047b4b9da33b",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1407, signed smelting slag handoff)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber supporting Tables S11–S13)",
+        "https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)",
+        "https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150 (site waste slag dump)",
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output."
+      ],
+      "foregrounds": [
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         },
-        {"exchange_counts": {"production": 1},"identity": ["electric arc furnace slag, for recovery, Recycled Content cut-off","electric arc furnace slag, for recovery","GLO","kilogram"],"inventory_sha256": "0108b1402e775dcfd7c55dc940bccef666ec06500d06851045f30dc19b42489c","metadata_sha256": "30cf55a4d47d76275313a1428c820142de9977140955edff615b61e910974eb1","reference_outputs": [[1.0,true]],"role": "source"
+        {"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
-      "fingerprint": "2e7f5caff65b8c92d11321f4cd5efb7293b5131c32301a7c1ecb3199508cc58a",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric arc furnace slag","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "fa0d5e525f85cfcb3abf3ab5d62519b227f03173a197e28aaaa7257c5b81cf90","metadata_sha256": "2c3d3f9523caa59174732804b3439463b8130bae265a54a75a097869cfbe95c6","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 2},"identity": ["Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "4e36992395c0e7ffb35adbacb6f5dda43844cd6be0781966092640f590d0e42f","metadata_sha256": "66c6e9d97870416f00721f84a56e8beae50a5f1de26dbc3dea316e2e576777fa","reference_outputs": [[1.0,true]]
         }
       }
     },

@@ -3507,6 +3507,11 @@ aqueous recipe. The PVDF binder uses native mixed butene and the
 reviewed European merchant hydrogen supply. The workbook names
 acetic acid for a reagent linked as acetoacetic acid. The same scoped
 correction applies in Premise and the audit, with the original mass.
+The same workbook specifies 2.0343 kg of binder process waste for
+incineration. The shared preparation restores that mass in place of
+the archived wastewater volume, and the Swiss hazardous-solvent
+incinerator provides the treatment. The plant uses its own waste
+composition, energy recovery and residue handling.
 `Zhang et al., section 2.2.2 and Table 1 <https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf>`_,
 `Zhang et al., binder workbook rows 45–57 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Argonne GREET nickel sulfate model, section 2.1 <https://downloads.regulations.gov/NHTSA-2022-0075-0024/attachment_7.pdf>`_.
@@ -16179,6 +16184,31 @@ incineration for its spent solvent and mineral oil at the recorded masses.
 The earlier review of the combined waste quantities remains open.
 `UNIDO, Highveld process and local coal <https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23>`_,
 `Published CLIC archive, records 1407, 1415 and 1417 <https://zenodo.org/records/24278693>`_.
+
+The Highveld cast-iron inventory sends its discarded smelting slag to
+the native dry furnace-slag residual landfill. Site documentation places
+the discarded slag in a dedicated dump. Both migrated shares retain their
+mass as positive disposal demand. The native landfill uses its own residue
+chemistry, leaching and operating assumptions. The shared market links in
+the separate vanadium slag inventory still need review of their different
+sign and treatment role.
+`Highveld process and waste slag <https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3>`_,
+`Historical Highveld site assessment <https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150>`_.
+
+The vanadium slag inventory's propane equipment input uses native
+delivered LPG and the building machine, lubrication and waste-oil
+requirements from native average equipment. A public mobile LPG
+inventory supplies exhaust factors per megajoule of incoming fuel.
+The conversion keeps the archived fuel energy. The LPG blend, machine
+age and operating load are representative, and trace exhaust and
+particulate emissions remain unspecified.
+`Non-road LPG factors, Table 3-150 <https://unfccc.int/sites/default/files/resource/NIR9_EN_241227.pdf#page=157>`_.
+
+The pre-reduced magnetite inventory uses native unspecified organic
+solvent for Weber's generic process allowance. The native mixture
+has its own blend and plant-gate boundary. The conversion keeps the
+allowance by mass and preserves its separate waste streams.
+`Weber et al., supporting Table S10, row 8 <https://doi.org/10.1021/acs.est.8b02073>`_.
 
 Weber's pre-reduced magnetite inventory (1415) buys conventional tap
 water separately from process water. The native South African tap-water

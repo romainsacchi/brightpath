@@ -975,7 +975,9 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 or exchange.get("code")
                 or exchange.get("database") != correction["archived_database"]
                 or original == target
-                or original[2:] != target[2:]
+                or original[2] != target[2]
+                or (original[3] != target[3] and "corrected_amount" not in correction)
+                or ("corrected_amount" in correction and "runtime_owner" not in correction)
                 or original not in catalog
                 or target not in catalog
                 or ("runtime_owner" in correction and position not in runtime_edits)

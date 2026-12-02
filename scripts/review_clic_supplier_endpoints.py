@@ -18154,7 +18154,145 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_premise_battery_suppliers())
     reviews.update(_reviewed_premise_cast_iron_waste())
     reviews.update(_reviewed_premise_methyl_chloride())
+    reviews.update(_reviewed_weber_unspecified_solvent())
+    reviews.update(_reviewed_weber_propane_equipment())
+    reviews.update(_reviewed_highveld_discarded_slag())
     return reviews
+
+
+def _reviewed_highveld_discarded_slag():
+    """Map the cast iron line's discarded smelting slag to residual landfill."""
+    reason = (
+        "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation "
+        "places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag "
+        "separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy "
+        "and carry the recorded mass as positive treatment demand. The native facility models Swiss "
+        "leaching, landfill engineering and operation for its own mineral residue. It omits source-market "
+        "distribution. The approval covers only the negative cast iron waste handoff."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 1407, signed smelting slag handoff)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber supporting Tables S11–S13)",
+        "https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)",
+        "https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150"
+        " (site waste slag dump)",
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output.",
+    ]
+    return {
+        rule_id: {
+            "target": _native(
+                "Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill",
+                "CH",
+                "kilogram",
+            ),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+        }
+        for rule_id in ("bp-1d476bd3d46cb4e7", "bp-fa554a8b5b5e0804")
+    }
+
+
+def _reviewed_weber_propane_equipment():
+    """Supply the recorded lower-heating-value fuel demand and equipment use."""
+    fuel_mj_per_kg = 47.3
+    reason = (
+        "The vanadium slag inventory calls for a megajoule of propane burned in mobile equipment. "
+        "Use delivered UVEK LPG as a propane fuel proxy on a net calorific basis. Use the native average "
+        "building machine model for the equipment and lubrication per megajoule, and published non-road "
+        "LPG factors for combustion. The gas blend, engine age, operating load, particulate and trace "
+        "emissions are unspecified. Preserve the recorded megajoules and the foreground's other fuel uses."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 1417, fuel burned in building machine)",
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A02012R0601-20120801 (Annex VI, LPG net calorific value)",
+        "https://unfccc.int/sites/default/files/resource/NIR9_EN_241227.pdf#page=157 (Table 3-150, mobile LPG factors)",
+        "UVEK 2025 building machine and lubricant entries per MJ from the average diesel equipment model.",
+    ]
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            (
+                "Liquefied petroleum gas, at service station",
+                "CH",
+                "kilogram",
+                1 / fuel_mj_per_kg,
+            ),
+            ("Building machine", "RER", "unit", 3.3456e-7),
+            ("Lubricating oil, at plant", "RER", "kilogram", 0.000514),
+            (
+                "Disposal, used mineral oil, 10% water, to hazardous waste incineration",
+                "CH",
+                "kilogram",
+                0.000514,
+            ),
+        )
+    ]
+    inputs.extend(
+        {
+            "name": name,
+            "categories": ["air"],
+            "unit": "kilogram",
+            "type": "biosphere",
+            "amount": amount,
+        }
+        for name, amount in (
+            ("Carbon dioxide, fossil", 63100 / 1e6),
+            ("Methane, fossil", 62 / 1e6),
+            ("Dinitrogen monoxide", 0.2 / 1e6),
+            ("Nitrogen oxides", 28.571 / 1000 / fuel_mj_per_kg),
+            ("Carbon monoxide, fossil", 4.823 / 1000 / fuel_mj_per_kg),
+            (
+                "NMVOC, non-methane volatile organic compounds",
+                6.720 / 1000 / fuel_mj_per_kg,
+            ),
+        )
+    )
+    return {
+        "bp-92df809e4d10f3a5": {
+            "target": {"recipe_ref": "clic-propane-mobile-equipment"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Liquefied petroleum gas, burned in mobile equipment",
+                "reference product": "propane, burned in building machine",
+                "location": "CH",
+                "unit": "megajoule",
+                "inputs": inputs,
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        },
+    }
+
+
+def _reviewed_weber_unspecified_solvent():
+    """Represent Weber's generic solvent allowance for pellet preparation."""
+    return {
+        "bp-2d9efe8f54fd84e5": {
+            "target": _native(
+                "Solvents, organic, unspecified, at plant", "GLO", "kilogram"
+            ),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "Weber Table S10 specifies an unspecified organic solvent allowance for magnetite feed "
+                "preparation by mass. The published model inherits a generic proxy from pellet production "
+                "and gives no solvent specification. Use the native unspecified solvent mixture for this "
+                "allowance and preserve the archived mass and the separate waste flows. The native model "
+                "uses a different solvent blend and stops at plant; its use is limited to this generic "
+                "allowance."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (record 1415, corrected generic solvent allowance)",
+                "https://doi.org/10.1021/acs.est.8b02073 (supporting Table S10, row 8)",
+                "Exact UVEK 2025 unspecified organic solvent mixture, positive kilogram at plant.",
+            ],
+        },
+    }
 
 
 def _reviewed_premise_methyl_chloride():

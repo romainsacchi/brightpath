@@ -1224,16 +1224,19 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
 
 
 @pytest.mark.parametrize(
-    "consumer_id, version",
-    [(4065, "3.12"), (74, "3.6"), (1316, "3.9")],
-    ids=["shift-battery", "carma-aluminium", "pvdf-acetic-acid"],
+    "consumer_id, version, corrected",
+    [(4065, "3.12", False), (74, "3.6", False), (1316, "3.9", False), (1316, "3.9", True)],
+    ids=["shift-battery", "carma-aluminium", "pvdf-acetic-acid", "pvdf-waste-treatment"],
 )
-def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(consumer_id, version):
+def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(
+    consumer_id, version, corrected
+):
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
         item
         for item in proof["background_supplier_corrections"]
-        if any(link["consumer_id"] == consumer_id for link in item["links"])
+        if ("corrected_amount" in item) == corrected
+        and any(link["consumer_id"] == consumer_id for link in item["links"])
     ]
     proof = {"background_supplier_corrections": [review]}
     link = review["links"][0]
@@ -1266,7 +1269,12 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
     provider = SimpleNamespace(load_technosphere=lambda profile: SimpleNamespace(identities=catalog))
     revised = audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
     correction = revised[rid]["inventory_snapshot"]["exchanges"][position]
-    assert correction == {**demand, **dict(zip(audit.FIELDS, target, strict=True)), "product": target[1]}
+    assert correction == {
+        **demand,
+        **dict(zip(audit.FIELDS, target, strict=True)),
+        "product": target[1],
+        "amount": review.get("corrected_amount", demand["amount"]),
+    }
     assert row["inventory_snapshot"]["exchanges"][position] == demand
     catalog.remove(target)
     with pytest.raises(ValueError, match="Invalid background supplier correction"):
@@ -1285,7 +1293,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         if "runtime_owner" in link
     ]
     assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 1316, 2060}
-    assert len(reviews) == 9
+    assert len(reviews) == 10
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -1314,7 +1322,10 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         if "supplier_identity" in link:
             (replacement,) = dataset["exchanges"]
             assert [replacement[field] for field in audit.FIELDS] == link["supplier_identity"]
-            assert replacement["amount"] == exchange["amount"]
+            expected_amount = review.get("corrected_amount", exchange["amount"])
+            assert replacement["amount"] == expected_amount
+            if "corrected_amount" in review:
+                assert change.details["corrected_amount"] == expected_amount
             assert replacement["comment"] == exchange["comment"]
         else:
             assert dataset["exchanges"] == []

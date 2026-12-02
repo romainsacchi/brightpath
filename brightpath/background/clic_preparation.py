@@ -3,10 +3,12 @@
 import json
 from collections import defaultdict
 from functools import lru_cache
+from math import isfinite
 
 from brightpath import DATA_DIR
 from brightpath.background.validation import _technosphere_identity
 from brightpath.core.reports import Change, StageKind
+from brightpath.migrations.scaling import scale_exchange
 
 CLIC_FOREGROUND_REVIEWS = DATA_DIR / "export" / "clic_24278693_foreground_renames.json"
 TECHNOSPHERE_FIELDS = ("name", "reference product", "location", "unit")
@@ -86,6 +88,17 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
             if target is not None
             else None
         )
+        if "corrected_amount" in review:
+            corrected = review["corrected_amount"]
+            if (
+                replacement is None
+                or type(corrected) not in (int, float)
+                or not isfinite(corrected)
+                or exchange["amount"] * corrected <= 0
+            ):
+                continue
+            scale_exchange(replacement, corrected / exchange["amount"])
+            replacement["amount"] = corrected
         edits[position] = (replacement, review, link)
     return edits
 
@@ -115,6 +128,7 @@ def prepare_clic_foregrounds(data, source):
                     after=_technosphere_identity(replacement) if replacement is not None else None,
                     details={
                         "amount": exchange["amount"],
+                        **({"corrected_amount": replacement["amount"]} if "corrected_amount" in review else {}),
                         "consumer_id": link["consumer_id"],
                         "consumer_publication": link["consumer_publication"],
                         "evidence": review["evidence"],

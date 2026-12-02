@@ -3,6 +3,47 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount": -0.002,
+      "archived_amount_sign": -1,
+      "corrected_amount": -2.0343,
+      "basis": "Zhang reports 2.0343 kg of waste for incineration per kilogram of PVDF. The archived wastewater volume follows the numeric scale of the original waste mass after rounding, but uses a different physical quantity and treatment. Restore the published mass and represent the mixed halogenated organic process waste with spent-solvent incineration.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang, inventory_chemical rows 45–58)",
+        "https://clic.psi.ch/datasets/polyvinylidene-fluoride-production-organometallic-polymerisation/versions/1.0.0/ (related organometallic process)",
+        "https://doi.org/10.1021/acssuschemeng.1c05350 (Hu et al., organometallic PVDF)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1316,
+          "consumer_publication": 4441,
+          "exchange_index": 7,
+          "supplier_identity": [
+            "market for spent solvent mixture",
+            "spent solvent mixture",
+            "Europe without Switzerland",
+            "kilogram"
+          ],
+          "archived_database": "ei_3.9.1_cutoff",
+          "runtime_owner": {
+            "code": "c078864363df14158335dd4ea6f9aec2",
+            "identity": [
+              "binder production, PVDF, for SIB battery",
+              "binder, PVDF",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for acetoacetic acid",
         "acetoacetic acid",
         "GLO",
