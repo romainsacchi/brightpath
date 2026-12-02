@@ -18146,6 +18146,7 @@ def reviewed_clic_endpoints():
     }
     reviews["bp-cbbb65bb6db46822"] = _reviewed_marine_induction_motor()
     reviews["bp-a756bfb30d94e11d"] = _reviewed_catalyst_magnetite()
+    reviews["bp-d77c499a4733bd9a"] = _reviewed_static_nca_pack()
     return reviews
 
 
@@ -18310,6 +18311,83 @@ def _reviewed_catalyst_magnetite():
                     "type": "biosphere",
                     "amount": evaporated_water_kg / 1_000,
                 },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_static_nca_pack():
+    """Supply the rated NCA pack in the static CLIC capacity mix."""
+    reference_product = "battery, Li-ion, NCA, rechargeable"
+    reason = (
+        "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity "
+        "with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share "
+        "falls within the published range for aluminium and steel pack structures. Use the measured Panasonic "
+        "cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and "
+        "electrolyte. Use native steel for the can and terminations, and native battery housing, controls "
+        "and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The "
+        "form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, "
+        "pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European "
+        "delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, "
+        "rated capacity share and separate spent-pack treatment."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)",
+        "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content"
+        " (NCR18650B public teardown, Table 1 and section 1.2)",
+        "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf"
+        " (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)",
+        VEHICLE_INVENTORY_STUDY + " (PSI vehicle report, section I.C.10, delivery scenario)",
+        MOBITOOL_BATTERY_INTEGRATION,
+    ]
+    cell_share = 198.8 / 256
+    hardware_share = 1 - cell_share
+    scale_cell = cell_share / 47.1
+    cathode_paste_g = 17.4 / 0.94  # Measured active material and native dry-paste active fraction.
+    return {
+        "new_source": {
+            "name": f"market for {reference_product}",
+            "reference product": reference_product,
+            "location": "GLO",
+            "unit": "kilogram",
+        },
+        "target": {"recipe_ref": "clic-delivered-nca-static-capacity-pack"},
+        "replace_in_place": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Battery, lithium-ion, NCA, 199 Wh/kg traction pack, delivered",
+            "reference product": reference_product,
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Cathode paste, NCA", "JP", "kilogram", cathode_paste_g * scale_cell),
+                    ("Cathode current collector, NCA", "JP", "kilogram", (20 - cathode_paste_g) * scale_cell),
+                    ("Anode paste, NCA", "JP", "kilogram", 11.4 * scale_cell),
+                    ("Anode current collector, NCA", "JP", "kilogram", (14.4 - 11.4) * scale_cell),
+                    ("Electrolyte, NCA", "JP", "kilogram", 4.3 * scale_cell),
+                    ("Separator, NCA", "JP", "kilogram", 1.5 * scale_cell),
+                    ("Polypropylene, granulate, at plant", "RER", "kilogram", (0.31 + 0.09 + 0.04) * scale_cell),
+                    ("Steel, low-alloyed, at plant", "RER", "kilogram", (3.65 + 1.56 + 0.69) * scale_cell),
+                    ("Nickel, 99.5%, at plant", "GLO", "kilogram", 0.56 * scale_cell),
+                    ("Electricity mix", "CN", "kilowatt hour", 4 * cell_share),
+                    ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 10.8 * cell_share),
+                    ("Water, decarbonised, at plant", "RER", "kilogram", 5.01 * cell_share),
+                    ("Battery BoP", "GLO", "kilogram", hardware_share),
+                    (
+                        "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                        "RER",
+                        "ton kilometer",
+                        1 - 0.16 * hardware_share,
+                    ),
+                    ("Transport, transoceanic container ship", "OCE", "ton kilometer", 15.9 - 4.9 * hardware_share),
+                )
             ],
             "rationale": reason,
             "evidence": evidence,

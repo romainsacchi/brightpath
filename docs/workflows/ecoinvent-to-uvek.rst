@@ -6299,32 +6299,44 @@ sea transport already included in the native components from that route.
 `Argonne EV battery benchmark, 2019 design, pp. 4–5 <https://www.anl.gov/sites/www/files/2025-09/GPRA2025_%2011Sep2025.pdf>`_,
 `PSI vehicle inventory methodology, section I.C.10 <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf>`_.
 
-The native UVEK NCA cell also has a documented passenger-car pack design.
-That design supplies about 140 Wh/kg. The static mix specifies about
-199 Wh/kg for NCA, so the archived mass would supply about 0.148 kWh of
-the stated 0.21 kWh. The NCA exchange needs a pack model on the archived
-capacity basis.
+The static mix specifies about 199 Wh/kg for the NCA pack. The native
+passenger-car design supplies about 140 Wh/kg. The medium-confidence
+helper uses a measured 256 Wh/kg NCA-80 cell and a 77.7% cell mass share
+to meet the archived capacity basis. Published aluminium and steel pack
+designs bracket that mass share. A Panasonic cell teardown gives the
+component masses, including 17.4 g of NCA active material per 47.1 g cell.
+Native UVEK supplies those materials, assembly energy and the remaining
+pack housing, controls and cooling. The model uses the reviewed European
+delivery route and counts the balance-of-plant freight once. It retains
+the archived NCA kilograms and 0.21 kWh capacity share. The cylindrical
+cell, terminal alloys and pack construction are representative assumptions.
+The UVEK 2025 EF v3.1 climate calculation gives 11.3 kg CO₂e per kilogram
+of delivered pack, or about 57 kg CO₂e per rated kWh. The isolated NCA
+exchange migrates with the exact archived amount. In the full mix replay,
+only NMC532 and NMC811 remain open for both ships and the mix itself.
 `Published CLIC archive, record 3640 <https://zenodo.org/records/24278693>`_,
-`PSI vehicle inventories, Table 19 <https://zenodo.org/records/7788737>`_.
+`PSI vehicle inventories, Table 19 <https://zenodo.org/records/7788737>`_,
+`Zülke et al., Table 1 and materials analysis <https://doi.org/10.1002/batt.202100046>`_,
+`Fraunhofer, Panasonic cell teardown, Table 1 <https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content#page=9>`_,
+`IEA HEV Task 40, Table 1 and Figures 5–6 <https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf#page=21>`_.
 
-The Crenna NCA cell (1231) specifies the mix's nominal 280 Wh/kg
-cell design. Its cathode paste and 80:15:5 active material now pass the
-UVEK supplier audit. The cell still depends on the open collector-foil
-waste and electrolyte supply links. A measured commercial NCA cell with
-the same cathode ratio gives 256 Wh/kg and uses silicon suboxide in its
-graphite anode. It supports the chemistry choice and provides a design
-comparison for the archived cell model.
-`Crenna et al., supplementary NCA cell design <https://doi.org/10.1016/j.resconrec.2021.105619>`_,
-`Zülke et al., Table 1 and materials analysis <https://doi.org/10.1002/batt.202100046>`_.
+Crenna's original parameter sheet gives 224 Wh/kg for its NCA cell and
+159 Wh/kg for its pack. The CLIC static mix assumes 280 Wh/kg at cell
+level before applying its 71% cell fraction. The measured cell and the
+adjusted pack fraction above give a separate basis for the same pack
+capacity per kilogram. The Crenna foreground cell (1231) retains its own
+approved cathode paste and 80:15:5 active material links and its open
+collector-foil waste and electrolyte links.
+`Crenna et al., Supplement 2, parameters rows 8–10 and 28–32 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_.
 
 Degen et al. publish complete cell designs near the mix's nominal cell
-bases for the three open chemistries. The NMC532 high-power model gives
+bases for all three chemistries. The NMC532 high-power model gives
 193 Wh/kg. The NMC811 and NCA high-energy models give 292 and 282 Wh/kg
 respectively. Their supporting workbook separates physical bill of
 materials and factory utilities from background impact factors. The
-remaining checks are the chemistry-specific cathode routes, complete pack
-assembly and delivery. UVEK 2025 has native NCA cell inputs and generic
-pack hardware. The stock catalog has no complete NMC532 or NMC811 cell.
+remaining checks concern the NMC532 and NMC811 cathode routes, complete
+pack assembly and delivery. UVEK 2025 has native NCA cell inputs and
+generic pack hardware. The stock catalog has no complete NMC532 or NMC811 cell.
 The NMC811 high-energy design also uses silicon monoxide in its graphite
 anode. The catalog has no exact silicon monoxide reference.
 The NCA design specifies a 90:7:3 nickel, cobalt and aluminium cathode.

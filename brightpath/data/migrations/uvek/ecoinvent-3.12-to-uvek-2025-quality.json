@@ -464838,24 +464838,55 @@
       }
     },
     "bp-d77c499a4733bd9a": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","CN","kilogram"],"inventory_sha256": "fbe4efe65e1505333a5234ec992ca35d9f647387d5f8bfc9edff6d6c8b4db6f7","metadata_sha256": "1a44ae17675bfaef9ff9852e519cebcf2d1663be54718f1d4f6c1228bb06a30f","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Cathode paste, NCA","Cathode paste, NCA","JP","kilogram"],"inventory_sha256": "599f75d055c75c7f29517a01b2ea0d080001bf271d72c378c451a2cf2fe4b0d3","metadata_sha256": "ad43203e01ac93612fc15f07f85cd215dcb465b855dee8271ebea45979879e6e","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 65},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","RoW","kilogram"],"inventory_sha256": "5f02662c22e9bc4ecdbc31b596ce5e0d3a4a031af1a8dc35f615a6f286275718","metadata_sha256": "2f97ceb1e010d4e16ed63c82abfdbaba66edae089eb8a51338c0f0b2c8bd3973","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Cathode current collector, NCA","Cathode current collector, NCA","JP","kilogram"],"inventory_sha256": "61dcaad9793b198b1c605476859706b8e1bf039ad2ab13c56700efddfc88a19c","metadata_sha256": "607411e223dbe8c4e85e5cf16fca7b00afcdda5d91c866f56848758b332dadb9","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 18},"identity": ["battery production, Li-ion, NCA, rechargeable","battery, Li-ion, NCA, rechargeable","CN","kilogram"],"inventory_sha256": "3b524649210bd7136548e862414eb8e6e50c1a85213bfd191cc08831df08003f","metadata_sha256": "8d8c4729d87bea27a638fd202561592b1f14b03444aa8ca3bc5c788f7779e416","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Anode paste, NCA","Anode paste, NCA","JP","kilogram"],"inventory_sha256": "3bb8c62b83852b5abb8afda34ec8181055b59bb7f923c9ee6cb98b5bc10f3f27","metadata_sha256": "4b0e70d33c17b4cb2ff8310aa4b0db0c12316aa5b68a034ede2d20f5cfe0bef0","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 70},"identity": ["battery production, Li-ion, NCA, rechargeable","battery, Li-ion, NCA, rechargeable","RoW","kilogram"],"inventory_sha256": "6f59d45f449f6e9bec8d37e1c656965efb74585a5407ec290ccd48bc90b117fa","metadata_sha256": "848ba3d2c25a79bc9884b27dabbc65287810fe8cc72213c44998e4882ee04d99","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Anode current collector, NCA","Anode current collector, NCA","JP","kilogram"],"inventory_sha256": "1c5d78d6991f1ec5acbc9d9b314cd6ff2436745793cb5b353a9c02361f299f59","metadata_sha256": "ac28e9bc266c2b2141b89a88753aed4ea1451c56704f616570ad87ea8cc988a6","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 20},"identity": ["Battery cell, Li-ion, NMC111","Battery cell, Li-ion, NMC111","GLO","kilogram"],"inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b","metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electrolyte, NCA","Electrolyte, NCA","JP","kilogram"],"inventory_sha256": "9e3c79cb96a9f08ca167260d6969449a7c76e15cbb661b72dda6fca092d44ca0","metadata_sha256": "37519ae1a96ff48db7df5570b0487f32b2e44b397f80c34d81119d0883d17f18","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Battery, Li-ion, NMC111, rechargeable, prismatic","Battery, Li-ion, NMC111, rechargeable, prismatic","GLO","kilogram"],"inventory_sha256": "76db97fdf763de4780ae656cde92801edff0c19b3e33dd3f14d5b06cb3908284","metadata_sha256": "712e45bc407a1e90507dd9adf86ab06f3776a5dd9b762c1b7e9639a6dd2b802e","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Separator, NCA","Separator, NCA","JP","kilogram"],"inventory_sha256": "8fd36d27d876e49303df8be2ee9ddfd7ebe65b2e0d55b58bf5ee40cd2663c1f5","metadata_sha256": "a06b4b41873af14da82e3156194126d0a0ccce9da2522917c2ebbb7a4dcdd063","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["Electricity mix","Electricity mix","CN","kilowatt hour"],"inventory_sha256": "0f8f0b1e7433739c37af05095fe2704851622434740913f26eacd4852696b3a6","metadata_sha256": "900c406c5241401a87a5268071811957b04de031298e74011ae7e68530d934fa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Battery BoP","Battery BoP","GLO","kilogram"],"inventory_sha256": "2e6671daeba65dbc8496326b8449fbd0d17c11ea5f914d9d4ef166fbc18d5247","metadata_sha256": "25bd1b79eafcde17d6e4ebc50e3e220c88e4bdf0dfa2382a46cd6675a146e469","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "battery pack helper changes electrode chemistry",
-      "fingerprint": "ff7c4907d18ed3286360b849a4d2bbb1f9ecaa4affdc849125d563da66276cd9",
-      "reason": "The helper preserves the complete pack boundary and final freight, but replaces all NCA cells with NMC111 cells. The substitution changes the specified active materials and their metal demand per kilogram. The inventory provides no basis for treating those chemistries as interchangeable.",
+      "disposition": "keep",
+      "family": "rated NCA rechargeable traction pack",
+      "fingerprint": "0f254e97aa0b8cd0b46477ed3a9bde70996eb4c9d2cd2500e2870b647433820a",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)",
+        "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)",
+        "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"
+      ],
+      "foregrounds": [
+        {"code": "clic-e1323c8ace024f9b83ab436c05f62173","identity": ["battery capacity supply, Li-ion MIX, static, ecoinvent 3.12","electricity storage capacity","GLO","kilowatt hour"]
+        }
+      ],
+      "reason": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and electrolyte. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, Li-ion, NCA, rechargeable","battery, Li-ion, NCA, rechargeable","GLO","kilogram"],"inventory_sha256": "6bb614f0187730555f7861ff92ea691677ec161ad3ad2b893b1ba48f3c28519c","metadata_sha256": "76073c392a7659bf6afd943e0359ca679e7b078e0bd380bdf65bacef764b012d","reference_outputs": [[1.0,true]]
         }
