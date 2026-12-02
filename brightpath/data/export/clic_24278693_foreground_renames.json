@@ -3,6 +3,88 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for copper scrap, sorted, pressed",
+        "copper scrap, sorted, pressed",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": -0.2,
+      "archived_amount_sign": -1,
+      "corrected_amount": 0.2,
+      "restore_treatment_demand": true,
+      "basis": "Weber's published retirement inventory sends outgoing copper to electrolytic refining. Replace the archived negative scrap purchase with the same scrap mass as positive treatment demand. Use the Rest-of-World legacy refining identity to select the reviewed native refining service. The original study models avoided copper in a separate substitution scenario.",
+      "evidence": [
+        "https://zenodo.org/records/10589869 (Weber supplementary Tables S33 and S36)",
+        "https://zenodo.org/records/24278693 (published copper handoff and mass)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1396,
+          "consumer_publication": 3623,
+          "exchange_index": 4,
+          "supplier_identity": [
+            "treatment of copper scrap by electrolytic refining",
+            "copper, cathode",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "af3094a745d77168256103f4b698cb84",
+            "identity": [
+              "treatment of stack, for VRFB system",
+              "used stack, for VRFB system",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper scrap, sorted, pressed",
+        "copper scrap, sorted, pressed",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": -0.011,
+      "archived_amount_sign": -1,
+      "corrected_amount": 0.011,
+      "restore_treatment_demand": true,
+      "basis": "Weber's published retirement inventory sends outgoing copper to electrolytic refining. Replace the archived negative scrap purchase with the same scrap mass as positive treatment demand. Use the Rest-of-World legacy refining identity to select the reviewed native refining service. The original study models avoided copper in a separate substitution scenario.",
+      "evidence": [
+        "https://zenodo.org/records/10589869 (Weber supplementary Tables S33 and S36)",
+        "https://zenodo.org/records/24278693 (published copper handoff and mass)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1399,
+          "consumer_publication": 3626,
+          "exchange_index": 3,
+          "supplier_identity": [
+            "treatment of copper scrap by electrolytic refining",
+            "copper, cathode",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "22b9eb369395d044250d1bde9592b429",
+            "identity": [
+              "treatment of periphericals, for VRFB system",
+              "used periphericals, for VRFB system",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "Europe without Switzerland",
@@ -3918,35 +4000,6 @@
           "consumer_id": 4579,
           "consumer_publication": 6780,
           "exchange_index": 6
-        }
-      ]
-    },
-    {
-      "basis": "The archived outgoing copper exchange is linked to a positive-reference market supplying sorted scrap stock and freight. The original openLCA deposit sends separated copper to a European waste market. The updated ILCD deposit records an outgoing waste exchange, and the updated treatment tables specify electrolytic refining. Confirm the intended copper treatment and its quantity basis before approving a replacement.",
-      "evidence": [
-        "https://clic.psi.ch/datasets/treatment-of-stack-for-vrfb-system/versions/1.0.1/",
-        "https://clic.psi.ch/datasets/treatment-of-periphericals-for-vrfb-system/versions/1.0.1/",
-        "https://zenodo.org/records/4575234",
-        "https://zenodo.org/records/10589869",
-        "Weber et al., updated study supplement, section 3.2 and tables S33 and S36"
-      ],
-      "archived_identity": [
-        "market for copper scrap, sorted, pressed",
-        "copper scrap, sorted, pressed",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1396,
-          "consumer_publication": 3623,
-          "exchange_index": 4
-        },
-        {
-          "consumer_id": 1399,
-          "consumer_publication": 3626,
-          "exchange_index": 3
         }
       ]
     },

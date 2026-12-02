@@ -18157,7 +18157,166 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_weber_unspecified_solvent())
     reviews.update(_reviewed_weber_propane_equipment())
     reviews.update(_reviewed_highveld_discarded_slag())
+    reviews.update(_reviewed_highveld_secondary_slag())
+    reviews.update(_reviewed_weber_scrap_steel_disposal())
+    reviews.update(_reviewed_sodium_fluoride_reuse())
+    reviews.update(_reviewed_weber_copper_retirement())
     return reviews
+
+
+def _reviewed_weber_copper_retirement():
+    """Express historical secondary copper refinery operations per kilogram of scrap."""
+    # The BREF's example receives mixed copper-bearing feed and reports its cathode output.
+    cathode_per_kg_feed = 176_000 / (130_000 + 20_000 + 35_000 + 40_000 + 25_000)
+    native_primary_blister_per_kg_cathode = 0.114
+    reason = (
+        "Weber's stack and peripheral retirement inventories specify recycling through electrolytic refining "
+        "and charge treatment to the battery. The native German secondary refinery describes the same "
+        "historical collection, smelting and refinery system. The BREF's facility input-output table supplies "
+        "an average relationship between total copper-bearing feed and cathode output. Scale refinery operations "
+        "to a kilogram of scrap delivered to treatment and remove the native primary blister purchase. "
+        "The facility average covers several scrap grades and uses existing native co-product allocation. "
+        "Keep the archived scrap mass and the separate dismantling services. The treatment adds no "
+        "avoided-copper credit."
+    )
+    evidence = [
+        "https://zenodo.org/records/10589869 (Weber, supplementary Tables S33 and S36)",
+        "https://zenodo.org/records/24278693 (records 1396 and 1399, signed scrap masses)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_nfm_bref_1201.pdf#page=270"
+        " (European Commission example, Figure 3.11 and Table 3.8)",
+        "Exact UVEK 2025 German secondary copper inventory, 176,000 tonnes of cathode and native primary blister input.",
+    ]
+    return {
+        "bp-0aa6b648aa4ca863": {
+            "target": {"recipe_ref": "clic-weber-copper-scrap-electrorefining"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Treatment of copper scrap by secondary copper refining",
+                "reference product": "treatment of copper scrap",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native("Copper, secondary, at refinery", "RER", "kilogram"),
+                        "type": "technosphere",
+                        "amount": cathode_per_kg_feed,
+                    },
+                    {
+                        **_native("Copper, blister-copper, at primary smelter", "RER", "kilogram"),
+                        "type": "technosphere",
+                        "amount": -cathode_per_kg_feed * native_primary_blister_per_kg_cathode,
+                    },
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        },
+    }
+
+
+def _reviewed_sodium_fluoride_reuse():
+    """Represent the published sodium fluoride reuse credit on its archived basis."""
+    return {
+        "bp-1ab902a3504c50ab": {
+            "target": {"recipe_ref": "clic-dry-sodium-fluoride-from-soda-ash"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The archived sodium hexafluorophosphate inventory books a negative kilogram demand for "
+                "sodium fluoride production alongside a separate positive fresh purchase. Zhang's workbook "
+                "labels the matching amount as sodium fluoride returned to recycling. A published sodium "
+                "hexafluorophosphate process returns sodium fluoride-bearing solids as reagents. Preserve "
+                "the archived NaF-equivalent credit against the same reviewed fresh supply. This represents "
+                "the published accounting scenario, with commercial purity and recovery operations unverified."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (record 1331, signed production credit and separate fresh NaF)",
+                "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical, row 110)",
+                "https://patents.google.com/patent/CN117342585A/en (dry fluoride-bearing solids returned as reactants)",
+                "Reviewed sodium fluoride supply on a dry NaF mass basis.",
+            ],
+        },
+    }
+
+
+def _reviewed_weber_scrap_steel_disposal():
+    """Represent the two disposal routes for Weber's modeled scrap-steel waste."""
+    incinerated = 2310
+    landfilled = 10530
+    reason = (
+        "Weber Table S10 reports scrap steel under waste treatment for the pre-reduced magnetite inventory. "
+        "The migrated market specifies landfill and municipal incineration. Use native dry steel disposal "
+        "for both routes and divide the mass using the US EPA ferrous-metal disposal split, conditional "
+        "on disposal. The US municipal waste mix is a proxy for the original market and the Swiss facilities "
+        "supply the two receiving services with their own emissions and residue assumptions. The services "
+        "start at the treatment gate. The foreground specifies no separate scrap collection route."
+    )
+    evidence = [
+        "https://zenodo.org/records/10589869 (Weber, supplementary Table S10, scrap steel waste treatment)",
+        "https://zenodo.org/records/24278693 (record 1415, signed waste mass)",
+        "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/ferrous-metals-material-specific-data"
+        " (reported combustion and landfill masses in 2018)",
+        "Exact ecoinvent 3.12 market treatment functions and both native UVEK dry steel disposal services.",
+    ]
+    return {
+        "bp-18181f17b4327024": {
+            "target": {"recipe_ref": "clic-weber-dry-steel-disposal"},
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Treatment of dry scrap steel, landfill and municipal incineration",
+                "reference product": "waste steel",
+                "location": "GLO",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native(name, "CH", "kilogram"),
+                        "type": "technosphere",
+                        "amount": amount / (incinerated + landfilled),
+                    }
+                    for name, amount in (
+                        ("Disposal, steel, 0% water, to municipal incineration", incinerated),
+                        ("Disposal, steel, 0% water, to construction waste landfill", landfilled),
+                    )
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        },
+    }
+
+
+def _reviewed_highveld_secondary_slag():
+    """Use the documented disposal route for the separate steelmaking slag."""
+    return {
+        "bp-90d430e673cde906": {
+            "target": _native(
+                "Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill", "CH", "kilogram"
+            ),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "Weber Table S13 records an outgoing furnace slag separately from the vanadium-bearing product "
+                "and the iron scrap. The historical Highveld regulator report documents a dedicated steelmaking "
+                "slag disposal facility. Use native dry furnace-slag residual landfill as the disposal-stage "
+                "proxy. Keep the full signed waste mass and retain the separately recorded iron scrap. "
+                "The Swiss facility has different slag chemistry, leaching and engineering. Any additional "
+                "onsite metal recovery from this specific slag is unquantified."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/10589869 (Weber supplementary Table S13, distinct outgoing waste slag)",
+                "https://zenodo.org/records/24278693 (record 1417, negative secondary metallurgy slag)",
+                "https://cer.org.za/wp-content/uploads/2016/08/necer2016.pdf#page=65"
+                " (2015/16 national regulator report, Highveld BOF slag disposal facility)",
+                "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output.",
+            ],
+        },
+    }
 
 
 def _reviewed_highveld_discarded_slag():

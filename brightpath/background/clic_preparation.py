@@ -90,14 +90,24 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         )
         if "corrected_amount" in review:
             corrected = review["corrected_amount"]
+            archived = exchange["amount"]
             if (
                 replacement is None
                 or type(corrected) not in (int, float)
                 or not isfinite(corrected)
-                or exchange["amount"] * corrected <= 0
             ):
                 continue
-            scale_exchange(replacement, corrected / exchange["amount"])
+            if review.get("restore_treatment_demand") is True:
+                if (
+                    archived >= 0
+                    or corrected != -archived
+                    or target[3] != identity[3]
+                    or not target[0].startswith("treatment of ")
+                ):
+                    continue
+            elif archived * corrected <= 0:
+                continue
+            scale_exchange(replacement, corrected / archived)
             replacement["amount"] = corrected
         edits[position] = (replacement, review, link)
     return edits

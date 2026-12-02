@@ -21382,20 +21382,35 @@
       }
     },
     "bp-0aa6b648aa4ca863": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["Copper, primary, at refinery","Copper, primary, at refinery","GLO","kilogram"],"inventory_sha256": "4302ff288c1f634897a7d1858705d24c229afdf2e4984d138061557869904232","metadata_sha256": "2d7356e9356e1fea76a43de7fec75ca4b5f6861ef09a0672cffcf3112147598c","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 10},"identity": ["Copper, secondary, at refinery","Copper, secondary, at refinery","RER","kilogram"],"inventory_sha256": "469b5c7577c7fc24b943ac8659eb79fa8cce3a29facde0701890d6b6378c0ed3","metadata_sha256": "66ace4bc91077f9aa470eea812e658778d707b05eb97ce85a1e7c518474aa514","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1},"identity": ["Resource correction, CuMo, copper, positive","Resource correction, CuMo, copper, positive","GLO","kilogram"],"inventory_sha256": "ab8c6fe7a99dea6f55c8dc6eb189fc836d98f70c3ee53b73e4e1a1b66c47b06f","metadata_sha256": "381798c394fe35532daa11c90f8ab0fb580281e8be1cc83f2254a1841c4c9072","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 12},"identity": ["Copper, blister-copper, at primary smelter","Copper, blister-copper, at primary smelter","RER","kilogram"],"inventory_sha256": "79c74b4bd0b397e0f270580c7014c7b847449851c7caf26fb7dfa08e6af114ad","metadata_sha256": "7d0be2660012a940912809a30c42a7e916d3f9243e025fb97043c661365394d1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "bulk copper versus internal refining intermediary",
-      "fingerprint": "1fb9648dbadf65559f1fcc367602cc1b14049a5b1f07c333fa089cfb9f80aadc",
-      "reason": "The source supplies copper cathode through treatment of copper scrap by electrolytic refining. The UVEK flow is an allocated internal intermediary in the primary refining and anode-slime model. Its documentation restricts downstream use and its scope replaces the source metal route.",
+      "disposition": "keep",
+      "family": "copper scrap electrorefining service",
+      "fingerprint": "3129eedb6ea953c710e6fd9bcef5fe35db7307a2cf4314a73d18fda11af3a3b1",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/10589869 (Weber, supplementary Tables S33 and S36)",
+        "https://zenodo.org/records/24278693 (records 1396 and 1399, signed scrap masses)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_nfm_bref_1201.pdf#page=270 (European Commission example, Figure 3.11 and Table 3.8)",
+        "Exact UVEK 2025 German secondary copper inventory, 176,000 tonnes of cathode and native primary blister input."
+      ],
+      "foregrounds": [
+        {"code": "af3094a745d77168256103f4b698cb84","identity": ["treatment of stack, for VRFB system","used stack, for VRFB system","RER","kilogram"]
+        },
+        {"code": "clic-c101c1672c69486884d07e82cf27e77c","identity": ["treatment of stack, for VRFB system","used stack, for VRFB system","RER","kilogram"]
+        },
+        {"code": "22b9eb369395d044250d1bde9592b429","identity": ["treatment of periphericals, for VRFB system","used periphericals, for VRFB system","RER","kilogram"]
+        },
+        {"code": "clic-2bc178d5534d44bca6bff31487aa0c6b","identity": ["treatment of periphericals, for VRFB system","used periphericals, for VRFB system","RER","kilogram"]
+        }
+      ],
+      "reason": "Weber's stack and peripheral retirement inventories specify recycling through electrolytic refining and charge treatment to the battery. The native German secondary refinery describes the same historical collection, smelting and refinery system. The BREF's facility input-output table supplies an average relationship between total copper-bearing feed and cathode output. Scale refinery operations to a kilogram of scrap delivered to treatment and remove the native primary blister purchase. The facility average covers several scrap grades and uses existing native co-product allocation. Keep the archived scrap mass and the separate dismantling services. The treatment adds no avoided-copper credit.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 23},"identity": ["treatment of copper scrap by electrolytic refining","copper, cathode","RoW","kilogram"],"inventory_sha256": "647d305d746a0b6e1230905cbb23fed9de3b0717f1c330ce7ad274d6beaa7ac5","metadata_sha256": "255e4782203881009b42b8e80394581587b336a1dac422b18d91cda7093db8bd","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["xx Cathode, copper, primary copper production","xx Cathode, copper, primary copper production","GLO","kilogram"],"inventory_sha256": "27d828e3fb3091a8c2f3bbe10a7fb2597f2ac8b64c3bd1e133cab91dbcc24f25","metadata_sha256": "1fa4f63ab0f0beeee81ed30fb30a75a326a8e3d8c34d9d621b0d55676dc63604","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -51929,14 +51944,31 @@
       }
     },
     "bp-18181f17b4327024": {
-      "disposition": "reject",
-      "family": "waste treatment and delivery boundary",
-      "fingerprint": "032e7704e1a07f8b8d6f1d925575fdb48398375c5f3c8f0e07bac57f7fed34f9",
-      "reason": "The ecoinvent waste-steel market includes collection and delivery to landfill and municipal incineration. The mapped UVEK building-waste dataset adds deconstruction and models different disposal steps. The native bulk-iron sorting service includes collection and sorting for recycling. The SOEC stack foreground records a signed steel waste handoff and gives no separate sorting or recycling scenario. Gerloff lists the scrap-steel market and bulk-iron sorting as distinct services. A landfill-only or incineration-only link would also remove part of the market treatment service.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 5},"identity": ["Disposal, steel, 0% water, to municipal incineration","Disposal, steel, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "2d3aecb13d57646de328b2130115d3355785abc3249db23196d91c3abc6037b7","metadata_sha256": "b4acc96195dcc5e634c758d62962839cfbd95839189045fd9484ed868b05c035","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 18},"identity": ["Disposal, steel, 0% water, to construction waste landfill","Disposal, steel, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "415cf8e97b28d0887451c20f32e068d4585d9a0f32f705886929d063f95d97ae","metadata_sha256": "e41aa2df1e7ec8f51fb9e4ddf09191f6e6484a03cc9a21ab14c4afaec630143f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "dry scrap steel disposal",
+      "fingerprint": "a7b390d6264e298c16a5dfcf3e82b06d9b40f9bfe135cf4f6d5b57a69c26b101",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/10589869 (Weber, supplementary Table S10, scrap steel waste treatment)",
+        "https://zenodo.org/records/24278693 (record 1415, signed waste mass)",
+        "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/ferrous-metals-material-specific-data (reported combustion and landfill masses in 2018)",
+        "Exact ecoinvent 3.12 market treatment functions and both native UVEK dry steel disposal services."
+      ],
+      "foregrounds": [
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
+        },
+        {"code": "clic-7748df99536946ec8fe5bef887cb4d9e","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
+        }
+      ],
+      "reason": "Weber Table S10 reports scrap steel under waste treatment for the pre-reduced magnetite inventory. The migrated market specifies landfill and municipal incineration. Use native dry steel disposal for both routes and divide the mass using the US EPA ferrous-metal disposal split, conditional on disposal. The US municipal waste mix is a proxy for the original market and the Swiss facilities supply the two receiving services with their own emissions and residue assumptions. The services start at the treatment gate. The foreground specifies no separate scrap collection route.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste steel","waste steel","RoW","kilogram"],"inventory_sha256": "fb6c1fb84f4532c3c99ab7d2b7aef59f636086cc5b7d27eea0d73706369c2686","metadata_sha256": "fce75e007e46161ae8957ac00985ff2ceb3284fa9484c4347b1955cacc004694","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Disposal, steel, as building waste","Disposal, steel, as building waste","CH","kilogram"],"inventory_sha256": "8272f2818695a4ae19a3d05357a0da72cec65af3090e380a8e7c790206118b6a","metadata_sha256": "aa573cdaec101caafc135ece0360ada182fba76a42dac7d05d2e8778262ef9e7","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -58379,6 +58411,41 @@
         }
       }
     },
+    "bp-1ab902a3504c50ab": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Hydrogen fluoride, at plant","Hydrogen fluoride, at plant","GLO","kilogram"],"inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5","metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "sodium fluoride recycling credit",
+      "fingerprint": "29e72e722fe7ac9aa2b3f0aa86c68e1f895053b397d541949cd58476c9c39faf",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1331, signed production credit and separate fresh NaF)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical, row 110)",
+        "https://patents.google.com/patent/CN117342585A/en (dry fluoride-bearing solids returned as reactants)",
+        "Reviewed sodium fluoride supply on a dry NaF mass basis."
+      ],
+      "foregrounds": [
+        {"code": "758dd8748d67407588765f9b05389dc0","identity": ["sodium hexafluorophosphate production","sodium hexafluorophosphate","RER","kilogram"]
+        },
+        {"code": "clic-4415caada82540d9bfb5e0ccad840cbe","identity": ["sodium hexafluorophosphate production","sodium hexafluorophosphate","RER","kilogram"]
+        }
+      ],
+      "reason": "The archived sodium hexafluorophosphate inventory books a negative kilogram demand for sodium fluoride production alongside a separate positive fresh purchase. Zhang's workbook labels the matching amount as sodium fluoride returned to recycling. A published sodium hexafluorophosphate process returns sodium fluoride-bearing solids as reagents. Preserve the archived NaF-equivalent credit against the same reviewed fresh supply. This represents the published accounting scenario, with commercial purity and recovery operations unverified.",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 14},"identity": ["sodium fluoride production","sodium fluoride","GLO","kilogram"],"inventory_sha256": "9d7f03a94652414b5f93346e3378881bcf0ff9bfd8fcc6d409c21b31856900b4","metadata_sha256": "487b7e5628d41d869af6eefcc6822bbb4797d208835ef4cebd6fbb121aa9c4c4","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-1aba9d8804e95624": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -64517,15 +64584,22 @@
         "https://doi.org/10.1021/acs.est.8b02073 (Weber supporting Tables S11–S13)",
         "https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)",
         "https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150 (site waste slag dump)",
-        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output."
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output.",
+        "https://zenodo.org/records/10589869 (Weber supplementary Tables S11 and S13, identical slag mass and provider)",
+        "https://zenodo.org/records/24278693 (records 1407 and 1417, linked cast iron and paired slag quantities)",
+        "Native UVEK 2025 dry furnace-slag landfill, positive kilogram of disposal demand."
       ],
       "foregrounds": [
         {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         },
         {"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
+        },
+        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        },
+        {"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         }
       ],
-      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff.",
+      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff. Weber Table S13 brings the same titanium-bearing smelting slag into the vanadium-slag model that Table S11 records leaving the cast iron model. The archived foreground links directly to that cast iron process, and the two ordinary slag amounts are equal and opposite on the same output basis. Use the same native landfill boundary and reference sign on both legs so the downstream inventory reverses the upstream slag-treatment demand. Preserve the separate outgoing secondary metallurgy slag.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electric arc furnace slag","electric arc furnace slag","Europe without Switzerland","kilogram"],"inventory_sha256": "7aa0bcea5b4063bf673f691563c11094ff7833857864495a2f4e56bf3ed1775c","metadata_sha256": "d21657dd99502900c59c07fec9104e61024e0e707eee7d04ecceb165ee00c42b","reference_outputs": [[-1.0,true]]
         },
@@ -313533,18 +313607,27 @@
       }
     },
     "bp-90d430e673cde906": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electric arc furnace secondary metallurgy slag to market for electric arc furnace secondary metallurgy slag for recovery","electric arc furnace secondary metallurgy slag","RoW","kilogram"],"inventory_sha256": "dff316199adc31404adad81fb903045c76d406acdaecd20208f6b4d2f135120a","metadata_sha256": "6816016499886bcb2e15a3928b148a0e3a737f93d553e0d8e8971d9824cf4504","reference_outputs": [[-1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "steelmaking slag disposal",
+      "fingerprint": "81e30d142bdb4e39d05b81de938254d63580ff948bfc25ad45211e45c9e64b45",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/10589869 (Weber supplementary Table S13, distinct outgoing waste slag)",
+        "https://zenodo.org/records/24278693 (record 1417, negative secondary metallurgy slag)",
+        "https://cer.org.za/wp-content/uploads/2016/08/necer2016.pdf#page=65 (2015/16 national regulator report, Highveld BOF slag disposal facility)",
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output."
+      ],
+      "foregrounds": [
+        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         },
-        {"exchange_counts": {"production": 1},"identity": ["electric arc furnace secondary metallurgy slag, for recovery, Recycled Content cut-off","electric arc furnace secondary metallurgy slag, for recovery","GLO","kilogram"],"inventory_sha256": "3141cbc2dce67f22b4935041dfcbc35acdeef6d408e42204d166fda68a2b0769","metadata_sha256": "558ab64d5fd1d2ac55368b40f5e4d306d31b488a545e73e77ed65c144b45554f","reference_outputs": [[1.0,true]],"role": "source"
+        {"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
-      "fingerprint": "9a6d1af2350fa11748146652bbbe68f09b885623150f48894b5ac6abe97512bf",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "reason": "Weber Table S13 records an outgoing furnace slag separately from the vanadium-bearing product and the iron scrap. The historical Highveld regulator report documents a dedicated steelmaking slag disposal facility. Use native dry furnace-slag residual landfill as the disposal-stage proxy. Keep the full signed waste mass and retain the separately recorded iron scrap. The Swiss facility has different slag chemistry, leaching and engineering. Any additional onsite metal recovery from this specific slag is unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric arc furnace secondary metallurgy slag","electric arc furnace secondary metallurgy slag","RoW","kilogram"],"inventory_sha256": "128519777cbcfad96d39b3e64ba5900313faeb9e327b008d938d99d09a6e0d98","metadata_sha256": "13fc497fb150c16458c6d3e1f741dba43e6e45165c1aa35ba27ea2dac3042254","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 2},"identity": ["Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "4e36992395c0e7ffb35adbacb6f5dda43844cd6be0781966092640f590d0e42f","metadata_sha256": "66c6e9d97870416f00721f84a56e8beae50a5f1de26dbc3dea316e2e576777fa","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -374623,11 +374706,11 @@
       "family": "residue collection and treatment",
       "fingerprint": "036189bd2b3dbb741929ae200312267f4816eda5f4c52676c655d881d6291421",
       "native_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (record 1407, discarded smelting slag)","https://doi.org/10.1021/acs.est.8b02073 (cast iron process and slag)","https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)","https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150"
+        "evidence": ["https://zenodo.org/records/24278693 (record 1407, discarded smelting slag)","https://doi.org/10.1021/acs.est.8b02073 (cast iron process and slag)","https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)","https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150","https://zenodo.org/records/10589869 (Weber supplementary Tables S11 and S13, identical slag mass and provider)","https://zenodo.org/records/24278693 (records 1407 and 1417, linked cast iron and paired slag quantities)","Native UVEK 2025 dry furnace-slag landfill, positive kilogram of disposal demand."
         ],
-        "foregrounds": [{"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]},{"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]}
+        "foregrounds": [{"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]},{"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]},{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]},{"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
         ],
-        "reason": "The migrated Swiss share of the Highveld cast iron slag corresponds to the same dedicated slag dump. Use the native dry unalloyed furnace-slag landfill on the original discarded mass with the treatment sign. Swiss leaching and engineering serve as the proxy and the plant gate excludes market freight.",
+        "reason": "The migrated Swiss share of the Highveld cast iron slag corresponds to the same dedicated slag dump. Use the native dry unalloyed furnace-slag landfill on the original discarded mass with the treatment sign. Swiss leaching and engineering serve as the proxy and the plant gate excludes market freight. Weber Table S13 brings the same titanium-bearing smelting slag into the vanadium-slag model that Table S11 records leaving the cast iron model. The archived foreground links directly to that cast iron process, and the two ordinary slag amounts are equal and opposite on the same output basis. Use the same native landfill boundary and reference sign on both legs so the downstream inventory reverses the upstream slag-treatment demand. Preserve the separate outgoing secondary metallurgy slag.",
         "target_witness": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 2},"identity": ["Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","Disposal, slag, unalloyed electr. steel, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "4e36992395c0e7ffb35adbacb6f5dda43844cd6be0781966092640f590d0e42f","metadata_sha256": "66c6e9d97870416f00721f84a56e8beae50a5f1de26dbc3dea316e2e576777fa","reference_outputs": [[1.0,true]]
         }
       },
@@ -540145,15 +540228,22 @@
         "https://doi.org/10.1021/acs.est.8b02073 (Weber supporting Tables S11–S13)",
         "https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3 (Highveld smelting waste slag)",
         "https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150 (site waste slag dump)",
-        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output."
+        "Exact UVEK 2025 dry unalloyed furnace slag residual landfill, positive kilogram output.",
+        "https://zenodo.org/records/10589869 (Weber supplementary Tables S11 and S13, identical slag mass and provider)",
+        "https://zenodo.org/records/24278693 (records 1407 and 1417, linked cast iron and paired slag quantities)",
+        "Native UVEK 2025 dry furnace-slag landfill, positive kilogram of disposal demand."
       ],
       "foregrounds": [
         {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         },
         {"code": "clic-c20d154161c34225a455374257ac0f9e","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
+        },
+        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        },
+        {"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         }
       ],
-      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff.",
+      "reason": "The Highveld cast iron inventory sends electric-furnace slag out as waste. Site documentation places that smelting residue in a dedicated slag dump, with vanadium-bearing product slag separated downstream. Use native dry unalloyed furnace-slag landfill as the disposal proxy and carry the recorded mass as positive treatment demand. The native facility models Swiss leaching, landfill engineering and operation for its own mineral residue. It omits source-market distribution. The approval covers only the negative cast iron waste handoff. Weber Table S13 brings the same titanium-bearing smelting slag into the vanadium-slag model that Table S11 records leaving the cast iron model. The archived foreground links directly to that cast iron process, and the two ordinary slag amounts are equal and opposite on the same output basis. Use the same native landfill boundary and reference sign on both legs so the downstream inventory reverses the upstream slag-treatment demand. Preserve the separate outgoing secondary metallurgy slag.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric arc furnace slag","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "fa0d5e525f85cfcb3abf3ab5d62519b227f03173a197e28aaaa7257c5b81cf90","metadata_sha256": "2c3d3f9523caa59174732804b3439463b8130bae265a54a75a097869cfbe95c6","reference_outputs": [[-1.0,true]]
         },

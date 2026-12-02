@@ -854,6 +854,7 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                     "archived_amount_sign": archived_sign,
                     **({"archived_amount": review["archived_amount"]} if "archived_amount" in review else {}),
                     **({"corrected_amount": review["corrected_amount"]} if "corrected_amount" in review else {}),
+                    **({"restore_treatment_demand": True} if review.get("restore_treatment_demand") is True else {}),
                     "basis": review["basis"],
                     "evidence": review["evidence"],
                 }
@@ -975,7 +976,8 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 or exchange.get("code")
                 or exchange.get("database") != correction["archived_database"]
                 or original == target
-                or original[2] != target[2]
+                or (original[2] != target[2] and not correction.get("restore_treatment_demand"))
+                or (correction.get("restore_treatment_demand") and "corrected_amount" not in correction)
                 or (original[3] != target[3] and "corrected_amount" not in correction)
                 or ("corrected_amount" in correction and "runtime_owner" not in correction)
                 or original not in catalog

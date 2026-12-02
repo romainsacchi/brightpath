@@ -3476,15 +3476,19 @@ The Pingquan assessment gives a planned high-purity sodium fluoride line's
 reactant balance, saleable product yield, condensate and dust quantities.
 It also describes site-wide treatment and water recycling. An independent
 production inventory still needs the electricity and drying heat assigned
-to the sodium fluoride line. Separately, the CLIC workbook credits sodium
-fluoride sent to recycling. That credit needs evidence for the recovered
-grade and the production it displaces. A published sodium-nickel battery
+to the sodium fluoride line. The CLIC workbook credits sodium fluoride
+sent to recycling. BrightPath applies the recorded sodium fluoride credit
+against the same dry stock used for the fresh purchase. A published
+process returns fluoride-bearing solids to the reaction. The model follows
+the published credit and leaves recovery inputs and actual purity
+unquantified. A published sodium-nickel battery
 model estimates drying energy from the water evaporated. That estimate
 can check the order of magnitude of the heat demand. A high-purity
 sodium-salt process patent describes recycling hydrogen fluoride and
 preparing purified fresh sodium fluoride. It gives no evidence for the
 grade of the sodium fluoride credited in CLIC.
 `Sodium-nickel battery inventory, p. 347 <https://www.atlantis-press.com/article/125987285.pdf>`_,
+`Sodium hexafluorophosphate process with solids returned, CN117342585A <https://patents.google.com/patent/CN117342585A/en>`_,
 `High-purity sodium hexafluorophosphate, WO2024194893A1 <https://patents.google.com/patent/WO2024194893A1/en>`_,
 `Pingquan fluorides assessment, Figure 3-23 and Table 3-54 <https://www.pingquan.gov.cn/main/file/uploads/file/20150703/1435894144326_%E5%B9%B3%E6%B3%89%E9%95%BF%E5%9F%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B43.3%E4%B8%87%E5%90%A8%E9%AB%98%E7%BA%AF%E6%B0%9F%E7%9B%90%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf>`_.
 
@@ -10423,29 +10427,25 @@ handoff reuses the verified input-free stock and carries no avoided steel
 production. The conversions preserve each material's mass, separate
 foreground freight and dismantling energy. The peripheral equipment's
 separate cable stream uses native mechanical separation and insulation
-treatment. The electrolyte tank passes. The stack, peripheral equipment and
-both parent retirement inventories still depend on the copper scrap link.
+treatment. The electrolyte tank passes.
 The study assigns copper recycling burdens to the battery and lists
 electrolytic refining in its treatment tables. Its original openLCA
 cut-off stack sends copper to the European waste market. The updated
 ILCD deposit retains the outgoing waste exchange. Both deposits put
 the avoided-copper credit in a separate substitution scenario.
-The archived stack and peripheral equipment (1396 and 1399) link their
-outgoing copper to the global market for sorted, pressed scrap. In
-ecoinvent cut-off 3.9 and 3.12, that positive-reference market supplies
-cut-off scrap stock and freight. The archived negative amounts therefore
-credit that supply. The separate European waste market in those releases
-routes to municipal incineration. The native UVEK secondary copper
-dataset is measured per kilogram of cathode output. Its use as a
-treatment proxy would require evidence for the conversion from incoming
-scrap to cathode and the treatment being modelled. The audit records an
-open foreground supplier-intent finding for each archived exchange.
-Their two parent inventories (1404 and 3789) inherit the finding through
-their dependencies.
+The shared preparation restores a positive demand for electrolytic
+refining at the archived scrap mass in records 1396 and 1399. The helper
+scales the native German secondary refinery's cathode-based inventory to
+its average copper-bearing feed using the European Commission's plant
+balance. It removes the separate native primary blister purchase and
+retains the refinery's existing operations and allocation. It models
+treatment without an avoided-metal credit. The facility handles several
+scrap grades, so its burden per kilogram is a refinery-average proxy.
 `CLIC stack inventory <https://clic.psi.ch/datasets/treatment-of-stack-for-vrfb-system/versions/1.0.1/>`_,
 `CLIC peripheral equipment inventory <https://clic.psi.ch/datasets/treatment-of-periphericals-for-vrfb-system/versions/1.0.1/>`_,
 `Weber et al., original supplier links <https://zenodo.org/records/4575234>`_,
-`Weber et al., updated study supplement, tables S33, S34 and S36 <https://zenodo.org/records/10589869>`_.
+`Weber et al., updated study supplement, tables S33, S34 and S36 <https://zenodo.org/records/10589869>`_,
+`European Commission non-ferrous metals reference, Figure 3.11 and Table 3.8 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_nfm_bref_1201.pdf#page=270>`_.
 
 For the same vanadium flow battery, the pipe assembly uses
 tetrafluoroethylene film as a proxy for its PTFE lining. The native
@@ -16178,8 +16178,7 @@ African kiln coal for the common cast-iron and slag process. Its scoped
 approval uses native South African regional-storage supplies and preserves
 the total coal mass. The cast-iron inventory sends all three migrated
 shares of its dust market to native residual landfill for unalloyed
-electric arc furnace dust. Separate slag recovery and disposal still
-need their own review. The magnetite record uses native hazardous
+electric arc furnace dust. The magnetite record uses native hazardous
 incineration for its spent solvent and mineral oil at the recorded masses.
 The earlier review of the combined waste quantities remains open.
 `UNIDO, Highveld process and local coal <https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23>`_,
@@ -16188,12 +16187,24 @@ The earlier review of the combined waste quantities remains open.
 The Highveld cast-iron inventory sends its discarded smelting slag to
 the native dry furnace-slag residual landfill. Site documentation places
 the discarded slag in a dedicated dump. Both migrated shares retain their
-mass as positive disposal demand. The native landfill uses its own residue
-chemistry, leaching and operating assumptions. The shared market links in
-the separate vanadium slag inventory still need review of their different
-sign and treatment role.
+mass as positive disposal demand. The vanadium slag inventory brings in
+the same slag alongside the cast iron. Its opposite-signed exchange uses
+the same dry landfill and cancels the disposal already counted in the
+cast-iron input. The separate outgoing secondary metallurgy slag uses
+dry slag landfill as a proxy for the documented steelmaking-slag disposal
+facility. The Swiss facility has its own residue chemistry and leaching
+assumptions, and any further site metal reclamation remains unquantified.
 `Highveld process and waste slag <https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3>`_,
-`Historical Highveld site assessment <https://lifeaftercoal.org.za/wp-content/uploads/2017/11/FINAL-DoH-Part-2_gW-Report_16-Nov-2017.pdf#page=150>`_.
+`Weber et al., supporting Tables S11 and S13 <https://zenodo.org/records/10589869>`_,
+`South African regulator report on the Highveld steelmaking slag facility <https://cer.org.za/wp-content/uploads/2016/08/necer2016.pdf#page=65>`_.
+
+The pre-reduced magnetite inventory's scrap steel goes to native dry
+steel landfill and municipal incineration. The split uses the US EPA's
+relative ferrous-metal amounts for those two routes. The regional mix is
+a proxy for Weber's generic disposal market. The model keeps the waste
+mass, begins at the treatment gate and adds no avoided material credit.
+`Weber et al., supporting Table S10 <https://zenodo.org/records/10589869>`_,
+`US EPA ferrous metal disposal statistics <https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/ferrous-metals-material-specific-data>`_.
 
 The vanadium slag inventory's propane equipment input uses native
 delivered LPG and the building machine, lubrication and waste-oil
