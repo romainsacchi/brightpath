@@ -47,7 +47,7 @@
       "reviewed_chemical_markets_39_retained_delivery": 6,
       "reviewed_clic_public_cable_materials_and_manufacturing": 1,
       "reviewed_clic_reagent_identity": 1,
-      "reviewed_clic_supplier": 11,
+      "reviewed_clic_supplier": 13,
       "reviewed_complete_fossil_petrol_delivery_39": 1,
       "reviewed_complete_kerosene_delivery_39": 1,
       "reviewed_complete_packed_wool_market": 1,
@@ -137,7 +137,6 @@
       "reviewed_native_primary_aluminium_relabelling": 1,
       "reviewed_native_styrene_butadiene_dispersion": 1,
       "reviewed_natural_gas_heat_region_wrappers_39": 3,
-      "reviewed_nmc532_battery_312": 1,
       "reviewed_older_pet_whole_freight": 1,
       "reviewed_older_swiss_rail": 1,
       "reviewed_packaging_38_complete_service": 2,
@@ -219,7 +218,7 @@
       "reviewed_sewage_digestion_service": 2,
       "reviewed_sewage_sludge_market_alias": 2,
       "reviewed_sewer_throughput_service": 4,
-      "reviewed_ships_312_native_boundaries": 6,
+      "reviewed_ships_312_native_boundaries": 5,
       "reviewed_ships_38_native_market": 4,
       "reviewed_ships_39_market_boundaries": 2,
       "reviewed_slf_landfarming_service": 22,
@@ -130585,10 +130584,34 @@
           "unit": "kilogram"
         },
         {
-          "amount": 0.1879578025477707,
-          "location": "JP",
-          "name": "Anode paste, NCA",
-          "reference product": "Anode paste, NCA",
+          "amount": 0.17855991242038216,
+          "location": "CN",
+          "name": "Graphite, battery grade, at plant",
+          "reference product": "Graphite, battery grade, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.001879578025477707,
+          "location": "GLO",
+          "name": "Carbon black, at plant",
+          "reference product": "Carbon black, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.004698945063694268,
+          "location": "RER",
+          "name": "Carboxymethyl cellulose, powder, at plant",
+          "reference product": "Carboxymethyl cellulose, powder, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.0028193670382165603,
+          "location": "RER",
+          "name": "Synthetic rubber, at plant",
+          "reference product": "Synthetic rubber, at plant",
           "type": "technosphere",
           "unit": "kilogram"
         },
@@ -130691,8 +130714,228 @@
       ],
       "location": "RER",
       "name": "Battery, lithium-ion, NCA, 199 Wh/kg traction pack, delivered",
-      "rationale": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and electrolyte. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment.",
+      "rationale": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite, collectors, separator and electrolyte. Model the dry anode coating with graphite and five percent carbon and binders. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Build the dry anode coating from native materials and add the copper collector once. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment.",
       "reference product": "battery, Li-ion, NCA, rechargeable",
+      "unit": "kilogram"
+    },
+    "clic-delivered-nmc532-static-capacity-pack": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.08234046277008662,
+          "location": "GLO",
+          "name": "Nickel, 99.5%, at plant",
+          "reference product": "Nickel, 99.5%, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.044728450665845354,
+          "location": "RER",
+          "name": "Manganese, at regional storage",
+          "reference product": "Manganese, at regional storage",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.2167593703939805,
+          "location": "RER",
+          "name": "Sulphuric acid, liquid, at plant",
+          "reference product": "Sulphuric acid, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.03536077984383699,
+          "location": "RER",
+          "name": "Oxygen, liquid, at plant",
+          "reference product": "Oxygen, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.08710218562499998,
+          "location": "GLO",
+          "name": "Cobalt sulfate",
+          "reference product": "Cobalt sulfate",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.22148841487499996,
+          "location": "RER",
+          "name": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "reference product": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.014996309185400614,
+          "location": "RER",
+          "name": "Ammonia, liquid, at regional storehouse",
+          "reference product": "Ammonia, liquid, at regional storehouse",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.10033539749999998,
+          "location": "GLO",
+          "name": "Lithium carbonate, at plant",
+          "reference product": "Lithium carbonate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.12391968999999999,
+          "location": "CN",
+          "name": "Graphite, battery grade, at plant",
+          "reference product": "Graphite, battery grade, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.013963439999999999,
+          "location": "GLO",
+          "name": "Carbon black, at plant",
+          "reference product": "Carbon black, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.008495156,
+          "location": "US",
+          "name": "Polyvinylfluoride, at plant",
+          "reference product": "Polyvinylfluoride, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.005273228,
+          "location": "RER",
+          "name": "Carboxymethyl cellulose, powder, at plant",
+          "reference product": "Carboxymethyl cellulose, powder, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.07880933999999999,
+          "location": "GLO",
+          "name": "Negative current collector Cu",
+          "reference product": "Negative current collector Cu",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.035782263999999994,
+          "location": "GLO",
+          "name": "Positive current collector Al",
+          "reference product": "Positive current collector Al",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.031820115999999996,
+          "location": "RER",
+          "name": "Aluminium, production mix, wrought alloy, at plant",
+          "reference product": "Aluminium, production mix, wrought alloy, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.11359822,
+          "location": "GLO",
+          "name": "Electrolyte",
+          "reference product": "Electrolyte",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.039758136,
+          "location": "GLO",
+          "name": "Separator",
+          "reference product": "Separator",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.014158481399999999,
+          "location": "RER",
+          "name": "N-methyl-2-pyrrolidone, at plant",
+          "reference product": "N-methyl-2-pyrrolidone, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.8889714612499999,
+          "location": "RER",
+          "name": "Water, decarbonised, at plant",
+          "reference product": "Water, decarbonised, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 4.2852322759999995,
+          "location": "CN",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 19.997501022044997,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.28523291000000006,
+          "location": "GLO",
+          "name": "Battery BoP",
+          "reference product": "Battery BoP",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.9543627344,
+          "location": "RER",
+          "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 14.502358741,
+          "location": "OCE",
+          "name": "Transport, transoceanic container ship",
+          "reference product": "Transport, transoceanic container ship",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 0.059769348599999994,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "RER",
+      "name": "Battery, lithium-ion, NMC532, 146 Wh/kg traction pack, delivered",
+      "rationale": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.",
+      "reference product": "battery, Li-ion, NMC532, rechargeable",
       "unit": "kilogram"
     },
     "clic-delivered-nmc622-static-capacity-pack": {
@@ -130741,6 +130984,217 @@
       "name": "Battery, lithium-ion, NMC622, 174 Wh/kg traction pack, delivered",
       "rationale": "The static mix needs a complete NMC622 traction pack at 175.2 Wh/kg on a nominal capacity basis. Argonne's 2019 NMC622 graphite design gives 174 rated Wh/kg for the complete pack and 227 for the cell. Use their ratio for the cell mass share, with native NMC622 cell manufacturing and native pack housing, controls, cooling and assembly for the balance. The native cathode has an active material loading consistent with the benchmark cell. The UVEK inputs model manufacturing per kilogram and the benchmark provides the design performance. Keep the original capacity share, pack mass and separate spent-pack treatment. Reuse the already reviewed European delivery scenario and count embedded freight toward it.",
       "reference product": "battery, Li-ion, NMC622, rechargeable",
+      "unit": "kilogram"
+    },
+    "clic-delivered-nmc811-static-capacity-pack": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.12258574086169723,
+          "location": "GLO",
+          "name": "Nickel, 99.5%, at plant",
+          "reference product": "Nickel, 99.5%, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.014232660498756974,
+          "location": "RER",
+          "name": "Manganese, at regional storage",
+          "reference product": "Manganese, at regional storage",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.2292318968414338,
+          "location": "RER",
+          "name": "Sulphuric acid, liquid, at plant",
+          "reference product": "Sulphuric acid, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.03739547048260016,
+          "location": "RER",
+          "name": "Oxygen, liquid, at plant",
+          "reference product": "Oxygen, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.04031919657926346,
+          "location": "GLO",
+          "name": "Cobalt sulfate",
+          "reference product": "Cobalt sulfate",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.21359574378300286,
+          "location": "RER",
+          "name": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "reference product": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.014461920350386102,
+          "location": "RER",
+          "name": "Ammonia, liquid, at regional storehouse",
+          "reference product": "Ammonia, liquid, at regional storehouse",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.06221161597733712,
+          "location": "GLO",
+          "name": "Lithium hydroxide, at plant",
+          "reference product": "Lithium hydroxide, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.18190481586402266,
+          "location": "CN",
+          "name": "Graphite, battery grade, at plant",
+          "reference product": "Graphite, battery grade, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.01405116147308782,
+          "location": "GLO",
+          "name": "Carbon black, at plant",
+          "reference product": "Carbon black, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.017768101983002833,
+          "location": "US",
+          "name": "Polyvinylfluoride, at plant",
+          "reference product": "Polyvinylfluoride, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.056486232294617564,
+          "location": "GLO",
+          "name": "Negative current collector Cu",
+          "reference product": "Negative current collector Cu",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.03224164305949009,
+          "location": "GLO",
+          "name": "Positive current collector Al",
+          "reference product": "Positive current collector Al",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.07338141643059491,
+          "location": "GLO",
+          "name": "Electrolyte",
+          "reference product": "Electrolyte",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.006138583569405101,
+          "location": "GLO",
+          "name": "Separator",
+          "reference product": "Separator",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.001351614730878187,
+          "location": "RER",
+          "name": "Polyethylene, HDPE, granulate, at plant",
+          "reference product": "Polyethylene, HDPE, granulate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.0015768838526912183,
+          "location": "RER",
+          "name": "Polyethylene terephthalate, granulate, amorphous, at plant",
+          "reference product": "Polyethylene terephthalate, granulate, amorphous, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.012644637393767706,
+          "location": "RER",
+          "name": "N-methyl-2-pyrrolidone, at plant",
+          "reference product": "N-methyl-2-pyrrolidone, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.8057898535467424,
+          "location": "RER",
+          "name": "Water, decarbonised, at plant",
+          "reference product": "Water, decarbonised, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 4.574314787535411,
+          "location": "CN",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 20.25097757454126,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.3622067988668555,
+          "location": "GLO",
+          "name": "Battery BoP",
+          "reference product": "Battery BoP",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.9420469121813031,
+          "location": "RER",
+          "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 14.125186685552409,
+          "location": "OCE",
+          "name": "Transport, transoceanic container ship",
+          "reference product": "Transport, transoceanic container ship",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        }
+      ],
+      "location": "RER",
+      "name": "Battery, lithium-ion, NMC811, 198.8 Wh/kg traction pack, delivered",
+      "rationale": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.",
+      "reference product": "battery, Li-ion, NMC811, rechargeable",
       "unit": "kilogram"
     },
     "clic-delivered-packed-hydrated-lime-for-incineration": {
@@ -954923,13 +955377,13 @@
     {"confidence": 0.721989, "id": "bp-0e8b50be59d70db7", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, LFP, rechargeable, prismatic", "reference product": "battery, Li-ion, LFP, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.526885, "id": "bp-5148f65d8d339826", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, LiMn2O4, rechargeable", "reference product": "battery, Li-ion, LiMn2O4, rechargeable", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.696595, "id": "bp-77083557070c9f24", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, LiMn2O4, rechargeable, prismatic", "reference product": "battery, Li-ion, LiMn2O4, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
-    {"confidence": 1.0, "id": "bp-d77c499a4733bd9a", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)", "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)", "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)", "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)", "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)", "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)", "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)", "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)", "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"], "reason": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and electrolyte. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-delivered-nca-static-capacity-pack"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-48d968106d05e1e6", "source": {"location": "GLO", "name": "market for battery, Li-ion, NCA, rechargeable", "reference product": "battery, Li-ion, NCA, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "clic-delivered-nca-static-capacity-pack"}},
+    {"confidence": 1.0, "id": "bp-d77c499a4733bd9a", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)", "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)", "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)", "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)", "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)", "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)", "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)", "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)", "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"], "reason": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite, collectors, separator and electrolyte. Model the dry anode coating with graphite and five percent carbon and binders. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Build the dry anode coating from native materials and add the copper collector once. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-delivered-nca-static-capacity-pack"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-d5cc063dcb2c2705", "source": {"location": "GLO", "name": "market for battery, Li-ion, NCA, rechargeable", "reference product": "battery, Li-ion, NCA, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "clic-delivered-nca-static-capacity-pack"}},
     {"confidence": 0.744328, "id": "bp-ff066884b716f9ec", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, NCA, rechargeable, prismatic", "reference product": "battery, Li-ion, NCA, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.742314, "id": "bp-a767fd67cfa20893", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC111, rechargeable", "reference product": "battery, Li-ion, NMC111, rechargeable", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.942759, "id": "bp-b4591f9dfda21857", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
-    {"classification": "proxy", "confidence": 1.0, "conversion_factor": 1, "id": "bp-3f2bdc14588c01de", "mapping_method": "reviewed_nmc532_battery_312", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_nmc532_battery_312_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_nmc532_battery_312_review.json"], "reason": "Use the complete native NMC111 battery pack as an explicitly approximate background hardware proxy for the required source3.12cutoff NMC532 market. Both are complete prismatic rechargeable lithium-ion packs per positive1kg. Native2025/2026 have no inspected NMC532 complete pack; the NMC622 candidate is cell-only and cannot replace a complete pack. This is not a chemistry-equivalent match: nominal cathode Ni:Mn:Co changes from5:3:2 to1:1:1. No independent cathode, metal-demand, LCIA, capacity or lifetime equivalence is asserted. Native inventory retains NMC111 cells, module packaging, battery management, casing, cooling materials, assembly energy and infrastructure. Source Winjobi2020/Dai2019 NMC532 designs and CN/RoW manufacturing are replaced by the native global Dai2019/Crenna2021 design. Cathode metal ratios, material quantities, cell/pack fraction, manufacturing energy, allocation, internal uncertainty, supply geography and vintage differ; their score effect is unquantified. Do not rescale or blend native cells by metal fractions without a separately reviewed inventory. Retain both original market producer quantities separately and all four final-delivery quantities and statistics. Preserve signed caller kg quantities, formulas, supported uncertainty, foreground ownership and separate emissions. No physical exchange is omitted, no capacity/lifetime multiplier is invented and no extra cell, module packaging, BMS, cooling or plant is added to the complete pack. Preserve original final-market air, diesel-lorry, heavy-fuel-oil container and rail services through complete native freight per unchanged signed tonne-km. Native manufacturing/component freight stays internal. Geography, cargo allocation, fleet, traction, loading, vessel, fuel, emissions, age and uncertainty are screening differences; add no distance, payload or infrastructure multipliers. Approval is restricted to the exact independently inspected ecoinvent3.12cutoff source and existing UVEK2025-to2026 route. No permission for uninspected source releases, inverse routes or different system models is inferred. No native alias or IAM technology classifier is changed to treat NMC532 and NMC111 as equivalent.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}}], "reason": "Only the independently inspected source3.12cutoff profile is qualified.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-ab03e7021101baac", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC532, rechargeable", "reference product": "battery, Li-ion, NMC532, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "nmc532-312-native-pack-screening-market"}, "technosphere_information_loss": "Use the complete native NMC111 battery pack as an explicitly approximate background hardware proxy for the required source3.12cutoff NMC532 market. Both are complete prismatic rechargeable lithium-ion packs per positive1kg. Native2025/2026 have no inspected NMC532 complete pack; the NMC622 candidate is cell-only and cannot replace a complete pack. This is not a chemistry-equivalent match: nominal cathode Ni:Mn:Co changes from5:3:2 to1:1:1. No independent cathode, metal-demand, LCIA, capacity or lifetime equivalence is asserted. Native inventory retains NMC111 cells, module packaging, battery management, casing, cooling materials, assembly energy and infrastructure. Source Winjobi2020/Dai2019 NMC532 designs and CN/RoW manufacturing are replaced by the native global Dai2019/Crenna2021 design. Cathode metal ratios, material quantities, cell/pack fraction, manufacturing energy, allocation, internal uncertainty, supply geography and vintage differ; their score effect is unquantified. Do not rescale or blend native cells by metal fractions without a separately reviewed inventory. Retain both original market producer quantities separately and all four final-delivery quantities and statistics. Preserve signed caller kg quantities, formulas, supported uncertainty, foreground ownership and separate emissions. No physical exchange is omitted, no capacity/lifetime multiplier is invented and no extra cell, module packaging, BMS, cooling or plant is added to the complete pack. Preserve original final-market air, diesel-lorry, heavy-fuel-oil container and rail services through complete native freight per unchanged signed tonne-km. Native manufacturing/component freight stays internal. Geography, cargo allocation, fleet, traction, loading, vessel, fuel, emissions, age and uncertainty are screening differences; add no distance, payload or infrastructure multipliers. Approval is restricted to the exact independently inspected ecoinvent3.12cutoff source and existing UVEK2025-to2026 route. No permission for uninspected source releases, inverse routes or different system models is inferred. No native alias or IAM technology classifier is changed to treat NMC532 and NMC111 as equivalent."},
+    {"confidence": 1.0, "id": "bp-3f2bdc14588c01de", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)", "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)", "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)", "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)", "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)", "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)", "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)", "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)", "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)", "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)", "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)", "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)", "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"], "reason": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-delivered-nmc532-static-capacity-pack"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-a11983521be4ff43", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC532, rechargeable", "reference product": "battery, Li-ion, NMC532, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "clic-delivered-nmc532-static-capacity-pack"}},
     {"classification": "proxy", "confidence": 1.0, "conversion_factor": 1, "id": "bp-8c81d7f44cf4e235", "mapping_method": "reviewed_ships_312_native_boundaries", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_ships_312_remaining_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["UVEK 2025 NMC-622 cell, battery balance of plant, passenger car and freight inventories", "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf", "https://zenodo.org/records/7788737"], "reason": "The helper supplies a delivered kilogram of complete NMC622 passenger-car traction battery. The PSI vehicle model and native UVEK passenger cars use 60% cells and 40% balance of plant, including enclosure, controls, cooling and assembly. The delivered scenario uses PSI's China-to-Europe road and container route. It counts the matching top-level freight already present in both UVEK modules toward that route and adds the balance once. Upstream material freight remains included. The regional route and native manufacturing and utility models represent the reviewed European passenger-car uses.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-delivered-passenger-car-nmc622-battery"}, "technosphere_information_loss": null}], "reason": "Only the independently inspected source3.12cutoff profile is qualified.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-1ec0fc18966a81b4", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC622, rechargeable", "reference product": "battery, Li-ion, NMC622, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "ships-312-8c81d7f44cf4e235-native-market"}, "technosphere_information_loss": "Use a complete native NMC111 prismatic rechargeable Li-ion pack per signed kg as a background screening proxy for source NMC622. Both inspected native releases lack a complete NMC622 pack. Native NMC622 exists as a cell only and cannot replace a complete pack. Preserve both source producer entries separately and all four final deliveries. Do not add cells, BMS, cooling, module packaging, casing or infrastructure twice. The NMC622 cathode is not chemically equivalent to NMC111. NMC622 and NMC811 have different Ni:Mn:Co ratios from1:1:1; NCA uses nickel-cobalt-aluminium oxide rather than nickel-manganese-cobalt oxide. Source Winjobi/Dai pack designs and regional production are replaced by the complete native Dai/Crenna NMC111 design. Metal demand, cell fraction, manufacturing energy, allocation, geography, vintage, internal uncertainty and environmental scores differ; effects are unquantified. No cathode-metal correction, capacity, kWh/kg, lifetime or performance multiplier is inferred. Do not change IAM technology aliases to merge these chemistries. Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed. Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects."},
-    {"classification": "proxy", "confidence": 1.0, "conversion_factor": 1, "id": "bp-47a1834bbd65636b", "mapping_method": "reviewed_ships_312_native_boundaries", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_ships_312_remaining_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_ships_312_remaining_review.json"], "reason": "Use a complete native NMC111 prismatic rechargeable Li-ion pack per signed kg as a background screening proxy for source NMC811. Both inspected native releases lack a complete NMC811 pack. Native NMC622 exists as a cell only and cannot replace a complete pack. Preserve both source producer entries separately and all four final deliveries. Do not add cells, BMS, cooling, module packaging, casing or infrastructure twice. The NMC811 cathode is not chemically equivalent to NMC111. NMC622 and NMC811 have different Ni:Mn:Co ratios from1:1:1; NCA uses nickel-cobalt-aluminium oxide rather than nickel-manganese-cobalt oxide. Source Winjobi/Dai pack designs and regional production are replaced by the complete native Dai/Crenna NMC111 design. Metal demand, cell fraction, manufacturing energy, allocation, geography, vintage, internal uncertainty and environmental scores differ; effects are unquantified. No cathode-metal correction, capacity, kWh/kg, lifetime or performance multiplier is inferred. Do not change IAM technology aliases to merge these chemistries. Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed. Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}}], "reason": "Only the independently inspected source3.12cutoff profile is qualified.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-2bfdb15349e42ee4", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC811, rechargeable", "reference product": "battery, Li-ion, NMC811, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "ships-312-47a1834bbd65636b-native-market"}, "technosphere_information_loss": "Use a complete native NMC111 prismatic rechargeable Li-ion pack per signed kg as a background screening proxy for source NMC811. Both inspected native releases lack a complete NMC811 pack. Native NMC622 exists as a cell only and cannot replace a complete pack. Preserve both source producer entries separately and all four final deliveries. Do not add cells, BMS, cooling, module packaging, casing or infrastructure twice. The NMC811 cathode is not chemically equivalent to NMC111. NMC622 and NMC811 have different Ni:Mn:Co ratios from1:1:1; NCA uses nickel-cobalt-aluminium oxide rather than nickel-manganese-cobalt oxide. Source Winjobi/Dai pack designs and regional production are replaced by the complete native Dai/Crenna NMC111 design. Metal demand, cell fraction, manufacturing energy, allocation, geography, vintage, internal uncertainty and environmental scores differ; effects are unquantified. No cathode-metal correction, capacity, kWh/kg, lifetime or performance multiplier is inferred. Do not change IAM technology aliases to merge these chemistries. Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed. Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects."},
+    {"confidence": 1.0, "id": "bp-47a1834bbd65636b", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)", "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)", "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)", "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)", "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)", "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)", "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)", "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)", "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)", "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)", "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)", "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)", "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)", "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"], "reason": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-delivered-nmc811-static-capacity-pack"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-48721b3749ae1d09", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC811, rechargeable", "reference product": "battery, Li-ion, NMC811, rechargeable", "unit": "kilogram"}, "target": {"recipe_ref": "clic-delivered-nmc811-static-capacity-pack"}},
     {"confidence": 0.807986, "id": "bp-a310b0e1a45bb3e0", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, NMC811, rechargeable, prismatic", "reference product": "battery, Li-ion, NMC811, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.784377, "id": "bp-11e2cf83e35e7756", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Li-ion, rechargeable, prismatic", "reference product": "battery, Li-ion, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, Li-ion, NMC111, rechargeable, prismatic", "reference product": "Battery, Li-ion, NMC111, rechargeable, prismatic", "unit": "kilogram"}},
     {"confidence": 0.413709, "id": "bp-7a38e8a58e458e09", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, Na-NiCl, rechargeable", "reference product": "battery, Na-NiCl, rechargeable", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, NiMH, rechargeable, prismatic, at plant", "reference product": "Battery, NiMH, rechargeable, prismatic, at plant", "unit": "kilogram"}},
@@ -976357,18 +976811,6 @@
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact treatment of bottom ash, MSWI[F]-WWT, WW from PV cell production, slag compartment / CH / kg external exchange with a warning. All inspected direct service comments for PV cell production document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. This direct industrial residue treatment has active operation inputs and releases; preserve separately listed foreground treatment and emissions. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
     },
-    "r-2bfdb15349e42ee4": {
-      "evidence": [
-        "brightpath/data/export/uvek_ships_312_remaining_review.json"
-      ],
-      "limitations": [
-        "Use a complete native NMC111 prismatic rechargeable Li-ion pack per signed kg as a background screening proxy for source NMC811. Both inspected native releases lack a complete NMC811 pack. Native NMC622 exists as a cell only and cannot replace a complete pack. Preserve both source producer entries separately and all four final deliveries. Do not add cells, BMS, cooling, module packaging, casing or infrastructure twice.",
-        "The NMC811 cathode is not chemically equivalent to NMC111. NMC622 and NMC811 have different Ni:Mn:Co ratios from1:1:1; NCA uses nickel-cobalt-aluminium oxide rather than nickel-manganese-cobalt oxide. Source Winjobi/Dai pack designs and regional production are replaced by the complete native Dai/Crenna NMC111 design. Metal demand, cell fraction, manufacturing energy, allocation, geography, vintage, internal uncertainty and environmental scores differ; effects are unquantified. No cathode-metal correction, capacity, kWh/kg, lifetime or performance multiplier is inferred. Do not change IAM technology aliases to merge these chemistries.",
-        "Approve only the exact inspected ecoinvent3.12cutoff source through the existing native UVEK2025-to2026 route. Preserve signed caller amounts, formulas, supported uncertainty and separate emissions. No inverse, cross-system-model or uninspected source-release permission is inferred. No physical exchange is omitted and no LCIA equivalence is claimed.",
-        "Keep complete native supplier inventories and internal freight. Retain original final-market delivery entries separately through whole native modal freight per signed tonne-km, without distance, payload, loading or infrastructure multipliers. Geography, fleet, cargo allocation, traction, fuel, emissions, vintage and internal uncertainty are screening differences with unquantified score effects."
-      ],
-      "rationale": "Use a complete native NMC111 prismatic rechargeable Li-ion pack per signed kg as a background screening proxy for source NMC811. Both inspected native releases lack a complete NMC811 pack. Native NMC622 exists as a cell only and cannot replace a complete pack. Preserve both source producer entries separately and all four final deliveries. Do not add cells, BMS, cooling, module packaging, casing or infrastructure twice."
-    },
     "r-2c0d99d188bd5c03": {
       "evidence": [
         "https://doi.org/10.1007/s11367-020-01791-z",
@@ -977679,6 +978121,19 @@
       ],
       "rationale": "The helper supplies a delivered kilogram of semiconductor-grade cadmium. Both reviewed camera semiconductor proxies specify semiconductor-grade metallic cadmium by mass. The native refinery supplies the same material. The source market includes overseas container delivery; the destination of the refined metal is unreported. The European Product Environmental Footprint international supplier-to-factory road and sea scenario represents this delivery. The route is a screening assumption. The refinery vintage, regional legs and producer mix differ."
     },
+    "r-48721b3749ae1d09": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
+      ],
+      "rationale": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment."
+    },
     "r-489a03c235a6fd85": {
       "evidence": [
         "brightpath/data/export/uvek_wwt_residue_omission_review.json: exact inspected source/profile fingerprints. Source references are -1 kg; all direct service comments document 0% biogenic carbon, and markets supply 100% treatment of their own residue plus freight. The target catalogs and candidate inventories were inspected for the relevant industrial function and disposal boundary.",
@@ -977688,17 +978143,6 @@
         "The complete background-residue contribution and associated credits are omitted, not assigned zero impact or treated as scientifically equivalent. Preserve full caller-owned exchange details in the loss report, including sign, uncertainty and formula. Foreground suppliers, production and separate emissions remain intact. No moisture-based scaling, broad keyword omission or reverse reconstruction is inferred."
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact market for sewage sludge, 70% water, WWT, WW from black chrome coating / RoW / kg external exchange with a warning. All inspected direct service comments for black chrome coating document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. The market supplies 100% treatment of its own industrial residue plus freight; omit that market freight too. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
-    },
-    "r-48d968106d05e1e6": {
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)",
-        "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
-        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)",
-        "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)",
-        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)",
-        "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"
-      ],
-      "rationale": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and electrolyte. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment."
     },
     "r-49082ce33208f8b2": {
       "evidence": [
@@ -982090,6 +982534,19 @@
       ],
       "rationale": "Auto-approved on 2026-11-05 under the user's similar-incineration composition-proxy authorization: replace the industrial-machine manufacturing target for the exact RER/kg LDPE fraction from fresh-milk-carton production with the CH UVEK polyethylene incineration service and factor -1. The inspected source waste is 100% LDPE, not a whole composite carton. Preserve mass without heating-value or moisture scaling; disclose the composition, geography and consequential-credit differences."
     },
+    "r-a11983521be4ff43": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
+      ],
+      "rationale": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment."
+    },
     "r-a1957af75f1f8551": {
       "evidence": [
         "brightpath/data/export/uvek_processing_composition_review.json"
@@ -982503,19 +982960,6 @@
         "European EAA2013/2010 primary-metal data and native historical freight replace source regional production/logistics. Grade/assay,industry sample,vintage,fuel/traction,emissions,allocation and internal uncertainty differences remain explicit screening limitations. Native explicit electricity/fuel suppliers remain eligible for shared Premise transformations; this proxy does not establish identical regional future performance, LCI,LCIA or stochastic distributions. No source/caller omission,empty handoff,runtime Python change,alternative sector engine or validation bypass."
       ],
       "rationale": "For independently inspected3.9, retain delivered European primary-ingot mass and both freight services; preserve the separately approved earlier3.10 direct-stock binding. Use complete native tanker-barge per original signed tonne-km."
-    },
-    "r-ab03e7021101baac": {
-      "evidence": [
-        "brightpath/data/export/uvek_nmc532_battery_312_review.json"
-      ],
-      "limitations": [
-        "Use the complete native NMC111 battery pack as an explicitly approximate background hardware proxy for the required source3.12cutoff NMC532 market. Both are complete prismatic rechargeable lithium-ion packs per positive1kg. Native2025/2026 have no inspected NMC532 complete pack; the NMC622 candidate is cell-only and cannot replace a complete pack. This is not a chemistry-equivalent match: nominal cathode Ni:Mn:Co changes from5:3:2 to1:1:1. No independent cathode, metal-demand, LCIA, capacity or lifetime equivalence is asserted.",
-        "Native inventory retains NMC111 cells, module packaging, battery management, casing, cooling materials, assembly energy and infrastructure. Source Winjobi2020/Dai2019 NMC532 designs and CN/RoW manufacturing are replaced by the native global Dai2019/Crenna2021 design. Cathode metal ratios, material quantities, cell/pack fraction, manufacturing energy, allocation, internal uncertainty, supply geography and vintage differ; their score effect is unquantified. Do not rescale or blend native cells by metal fractions without a separately reviewed inventory.",
-        "Retain both original market producer quantities separately and all four final-delivery quantities and statistics. Preserve signed caller kg quantities, formulas, supported uncertainty, foreground ownership and separate emissions. No physical exchange is omitted, no capacity/lifetime multiplier is invented and no extra cell, module packaging, BMS, cooling or plant is added to the complete pack.",
-        "Preserve original final-market air, diesel-lorry, heavy-fuel-oil container and rail services through complete native freight per unchanged signed tonne-km. Native manufacturing/component freight stays internal. Geography, cargo allocation, fleet, traction, loading, vessel, fuel, emissions, age and uncertainty are screening differences; add no distance, payload or infrastructure multipliers.",
-        "Approval is restricted to the exact independently inspected ecoinvent3.12cutoff source and existing UVEK2025-to2026 route. No permission for uninspected source releases, inverse routes or different system models is inferred. No native alias or IAM technology classifier is changed to treat NMC532 and NMC111 as equivalent."
-      ],
-      "rationale": "Use the complete native NMC111 battery pack as an explicitly approximate background hardware proxy for the required source3.12cutoff NMC532 market. Both are complete prismatic rechargeable lithium-ion packs per positive1kg. Native2025/2026 have no inspected NMC532 complete pack; the NMC622 candidate is cell-only and cannot replace a complete pack. This is not a chemistry-equivalent match: nominal cathode Ni:Mn:Co changes from5:3:2 to1:1:1. No independent cathode, metal-demand, LCIA, capacity or lifetime equivalence is asserted."
     },
     "r-ab2ef3375965dc1a": {
       "evidence": [
@@ -984334,6 +984778,17 @@
         "Only independently inspected exact cut-off profiles qualify. Preserve signed caller quantities, supported uncertainty/formulas and separate caller emissions. Complete native historical inventories are explicitly warned functional screening proxies, with technology, grade/composition, allocation, delivery, geography, vintage, internal uncertainty and biosphere differences and unquantified score effects. No new source-input omission, recovery credit, inferred purity/moisture/density/LHV/yield/capacity multiplier, inverse or cross-system-model conversion is approved. Every previously reviewed selected profile, shared review and helper closure remains unchanged."
       ],
       "rationale": "Independently qualify 3.9 oxide-market/import delivery and six exact native grid/heat/disposal services, preserving earlier reviewed profiles."
+    },
+    "r-d5cc063dcb2c2705": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3640, 0.21 kWh NCA share and 5.03018 kg/kWh)",
+        "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public teardown, Table 1 and section 1.2)",
+        "https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf (Task 40, Table 1 and Figures 5–6, cell and pack mass shares)",
+        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"
+      ],
+      "rationale": "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share falls within the published range for aluminium and steel pack structures. Use the measured Panasonic cell mass breakdown and native NCA-80 cathode paste, graphite, collectors, separator and electrolyte. Model the dry anode coating with graphite and five percent carbon and binders. Use native steel for the can and terminations, and native battery housing, controls and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, pack construction and supplier-specific utilities are unspecified. Build the dry anode coating from native materials and add the copper collector once. Reuse the reviewed European delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, rated capacity share and separate spent-pack treatment."
     },
     "r-d5f0de18cc082733": {
       "limitations": [

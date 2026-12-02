@@ -6306,14 +6306,12 @@ to meet the archived capacity basis. Published aluminium and steel pack
 designs bracket that mass share. A Panasonic cell teardown gives the
 component masses, including 17.4 g of NCA active material per 47.1 g cell.
 Native UVEK supplies those materials, assembly energy and the remaining
-pack housing, controls and cooling. The model uses the reviewed European
+pack housing, controls and cooling. The helper models the anode coating
+and its copper collector separately to count the copper once.
+The model uses the reviewed European
 delivery route and counts the balance-of-plant freight once. It retains
 the archived NCA kilograms and 0.21 kWh capacity share. The cylindrical
 cell, terminal alloys and pack construction are representative assumptions.
-The UVEK 2025 EF v3.1 climate calculation gives 11.3 kg CO₂e per kilogram
-of delivered pack, or about 57 kg CO₂e per rated kWh. The isolated NCA
-exchange migrates with the exact archived amount. In the full mix replay,
-only NMC532 and NMC811 remain open for both ships and the mix itself.
 `Published CLIC archive, record 3640 <https://zenodo.org/records/24278693>`_,
 `PSI vehicle inventories, Table 19 <https://zenodo.org/records/7788737>`_,
 `Zülke et al., Table 1 and materials analysis <https://doi.org/10.1002/batt.202100046>`_,
@@ -6329,20 +6327,39 @@ approved cathode paste and 80:15:5 active material links and its open
 collector-foil waste and electrolyte links.
 `Crenna et al., Supplement 2, parameters rows 8–10 and 28–32 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_.
 
-Degen et al. publish complete cell designs near the mix's nominal cell
-bases for all three chemistries. The NMC532 high-power model gives
-193 Wh/kg. The NMC811 and NCA high-energy models give 292 and 282 Wh/kg
-respectively. Their supporting workbook separates physical bill of
-materials and factory utilities from background impact factors. The
-remaining checks concern the NMC532 and NMC811 cathode routes, complete
-pack assembly and delivery. UVEK 2025 has native NCA cell inputs and
-generic pack hardware. The stock catalog has no complete NMC532 or NMC811 cell.
-The NMC811 high-energy design also uses silicon monoxide in its graphite
-anode. The catalog has no exact silicon monoxide reference.
-The NCA design specifies a 90:7:3 nickel, cobalt and aluminium cathode.
-The native NCA cell uses an 80:15:5 cathode. Using that native cell for
-the published high-energy design would change the cobalt intensity.
-`Degen et al., Supporting Information S2, Cell parameters and chemistry sheets <https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx>`_.
+The other two helpers supply complete NMC532 and NMC811 packs at
+146 and 198.8 Wh/kg respectively. Each keeps the purchased kilograms and
+0.17 kWh rated capacity share in record 3640. The NMC532 helper uses
+Degen's high-power cell materials and factory utilities per rated kWh.
+The NMC811 helper uses Argonne's 70.6 kWh graphite-anode design and the
+native NMC622 cell manufacturing utilities as a proxy. The helpers use
+Argonne's chemistry-specific cathode precursor and calcination balances.
+UVEK materials represent the sulfate inputs, cell components and the
+remaining pack housing, cooling and controls by mass. The delivery
+scenario deducts finished freight already counted in the pack hardware.
+The medium-confidence choices allow for differences in sulfate sourcing,
+binders, electrolyte solvents and factory utilities. Supplier-specific
+wastewater and process losses remain unquantified. These three approvals
+apply to the published static mix and preserve its separate spent-pack
+treatment.
+`Published CLIC archive, record 3640 <https://zenodo.org/records/24278693>`_,
+`Degen et al., Supporting Information S2, Cell parameters and factory inputs <https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx>`_,
+`Argonne 2020, Tables 5–8 <https://greet.anl.gov/files/bom_lib_2020>`_,
+`Argonne 2018, Tables 5 and 7 <https://greet.anl.gov/files/update_bom_cm>`_.
+
+The targeted UVEK 2025 replay passes for the static mix (3640), the
+electric container ship (2689), the ammonia container ship (2690), and
+both additional foreground dependencies pulled in by those three records.
+The packaged UVEK 2025 EF v3.1 climate check yields 56, 70 and
+54 kg CO₂e per rated kWh for the delivered NCA, NMC532 and NMC811
+helpers respectively. This checks that each model can be calculated.
+
+.. code-block:: console
+
+   python scripts/audit_clic_uvek_2025.py /path/to/clic/archive \
+       --dry-runs --premise-workbooks /path/to/premise/workbooks \
+       --dataset-id 3640 --dataset-id 2689 --dataset-id 2690 \
+       --output /tmp/clic-static-pack-audit.json
 
 The same static mix uses a complete LFP pack at 116.8 Wh/kg. The native
 UVEK medium and large LFP passenger cars use the PSI design of about

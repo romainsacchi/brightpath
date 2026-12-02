@@ -18147,6 +18147,8 @@ def reviewed_clic_endpoints():
     reviews["bp-cbbb65bb6db46822"] = _reviewed_marine_induction_motor()
     reviews["bp-a756bfb30d94e11d"] = _reviewed_catalyst_magnetite()
     reviews["bp-d77c499a4733bd9a"] = _reviewed_static_nca_pack()
+    reviews["bp-3f2bdc14588c01de"] = _reviewed_static_nmc_pack("NMC532")
+    reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
     return reviews
 
 
@@ -18325,11 +18327,13 @@ def _reviewed_static_nca_pack():
         "The static capacity mix specifies a complete NCA pack at 198.8 Wh/kg. Represent its rated capacity "
         "with the measured 256 Wh/kg NCA-80 cylindrical cell and a 77.7 percent cell mass share. This share "
         "falls within the published range for aluminium and steel pack structures. Use the measured Panasonic "
-        "cell mass breakdown and native NCA-80 cathode paste, graphite paste, collectors, separator and "
-        "electrolyte. Use native steel for the can and terminations, and native battery housing, controls "
+        "cell mass breakdown and native NCA-80 cathode paste, graphite, collectors, separator and "
+        "electrolyte. Model the dry anode coating with graphite and five percent carbon and binders. "
+        "Use native steel for the can and terminations, and native battery housing, controls "
         "and cooling for the noncell mass. Reuse native NCA assembly energy per kilogram of cells. The "
         "form factor and high-energy cell design are proxies. Exact terminal alloys, graphite grade, "
-        "pack construction and supplier-specific utilities are unspecified. Reuse the reviewed European "
+        "pack construction and supplier-specific utilities are unspecified. Build the dry anode coating "
+        "from native materials and add the copper collector once. Reuse the reviewed European "
         "delivery route, counting balance-of-plant freight once. Keep the archived pack kilograms, "
         "rated capacity share and separate spent-pack treatment."
     )
@@ -18359,6 +18363,7 @@ def _reviewed_static_nca_pack():
         "factor": 1,
         "reason": reason,
         "evidence": evidence,
+        "replace_recipe": True,
         "recipe": {
             "name": "Battery, lithium-ion, NCA, 199 Wh/kg traction pack, delivered",
             "reference product": reference_product,
@@ -18369,7 +18374,10 @@ def _reviewed_static_nca_pack():
                 for name, location, unit, amount in (
                     ("Cathode paste, NCA", "JP", "kilogram", cathode_paste_g * scale_cell),
                     ("Cathode current collector, NCA", "JP", "kilogram", (20 - cathode_paste_g) * scale_cell),
-                    ("Anode paste, NCA", "JP", "kilogram", 11.4 * scale_cell),
+                    ("Graphite, battery grade, at plant", "CN", "kilogram", 11.4 * 0.95 * scale_cell),
+                    ("Carbon black, at plant", "GLO", "kilogram", 11.4 * 0.01 * scale_cell),
+                    ("Carboxymethyl cellulose, powder, at plant", "RER", "kilogram", 11.4 * 0.025 * scale_cell),
+                    ("Synthetic rubber, at plant", "RER", "kilogram", 11.4 * 0.015 * scale_cell),
                     ("Anode current collector, NCA", "JP", "kilogram", (14.4 - 11.4) * scale_cell),
                     ("Electrolyte, NCA", "JP", "kilogram", 4.3 * scale_cell),
                     ("Separator, NCA", "JP", "kilogram", 1.5 * scale_cell),
@@ -18389,6 +18397,166 @@ def _reviewed_static_nca_pack():
                     ("Transport, transoceanic container ship", "OCE", "ton kilometer", 15.9 - 4.9 * hardware_share),
                 )
             ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_static_nmc_pack(chemistry):
+    """Model complete rated packs using public cell and cathode inventories."""
+    if chemistry == "NMC532":
+        capacity_wh_per_kg = 146
+        # Degen, cell parameters column F and CAM Characteristics D22, kg per rated kWh.
+        oxide, graphite, carbon, cathode_binder, anode_binder = 1.80375, 0.848765, 0.09564, 0.058186, 0.036118
+        copper, aluminium, aluminium_case = 0.53979, 0.245084, 0.217946
+        electrolyte, separator, polyethylene, pet = 0.77807, 0.272316, 0, 0
+        nmp, cell_electricity, cell_heat = 1.939518 * 0.05, 16.724656, 16.266904 * 3.6
+        precursor, nickel_salt, cobalt_salt, manganese_salt = 0.945, 0.868, 0.350, 0.494
+        lithium = ("Lithium carbonate, at plant", 0.381)
+        calcination_kwh, calcination_co2 = 7, 0.22696  # GREET 2020 Table 5, CO2 per US short ton.
+        cell_source = "Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case."
+    elif chemistry == "NMC811":
+        capacity_wh_per_kg = 198.8
+        # Winjobi et al., Table 8, mass of one 70.6 kWh cell set, before the enclosure and controls.
+        oxide, graphite, carbon, cathode_binder = (value / 70.6 for value in (89.81, 64.60, 4.99, 6.31))
+        copper, aluminium, electrolyte, separator, polyethylene, pet = (
+            value / 70.6 for value in (20.06, 11.45, 3.96 + 11.05 + 11.05, 2.18, 0.48, 0.56)
+        )
+        aluminium_case = 0  # Argonne reports one combined aluminium amount for the cells.
+        anode_binder, nmp = 0, oxide * 0.05  # Recovered solvent, based on the published coated-slurry scenario.
+        precursor, nickel_salt, cobalt_salt, manganese_salt = 0.949, 1.340, 0.168, 0.163
+        lithium = ("Lithium hydroxide, at plant", 0.246)
+        calcination_kwh, calcination_co2 = 8, 0
+        cell_source = "Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses."
+    else:
+        raise ValueError(f"No public cell inventory for {chemistry}.")
+
+    reference_product = f"battery, Li-ion, {chemistry}, rechargeable"
+    kwh_per_kg = capacity_wh_per_kg / 1_000
+    cell_mass = fsum(
+        (
+            oxide,
+            graphite,
+            carbon,
+            cathode_binder,
+            anode_binder,
+            copper,
+            aluminium,
+            aluminium_case,
+            electrolyte,
+            separator,
+            polyethylene,
+            pet,
+        )
+    )
+    if chemistry == "NMC811":
+        cell_electricity, cell_heat = 4 * cell_mass, 14.4 * cell_mass  # Native NMC622 assembly benchmark.
+    hardware_share = 1 - cell_mass * kwh_per_kg
+    precursor_kg = precursor * oxide
+    # Anhydrous sulfate basis. One mole of metal takes one acid and half an oxygen molecule.
+    nickel_kmol = precursor_kg * nickel_salt / 154.75
+    manganese_kmol = precursor_kg * manganese_salt / 151.00
+    dissolved_metal_kmol = nickel_kmol + manganese_kmol
+    technosphere = (
+        ("Nickel, 99.5%, at plant", "GLO", "kilogram", nickel_kmol * 58.693 / 0.995),
+        ("Manganese, at regional storage", "RER", "kilogram", manganese_kmol * 54.938),
+        ("Sulphuric acid, liquid, at plant", "RER", "kilogram", dissolved_metal_kmol * 98.079),
+        ("Oxygen, liquid, at plant", "RER", "kilogram", dissolved_metal_kmol * 16),
+        ("Cobalt sulfate", "GLO", "kilogram", precursor_kg * cobalt_salt),
+        ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", 0.890 * precursor_kg),
+        ("Ammonia, liquid, at regional storehouse", "RER", "kilogram", 0.124 * 17.031 / 35.046 * precursor_kg),
+        (lithium[0], "GLO", "kilogram", lithium[1] * oxide),
+        ("Graphite, battery grade, at plant", "CN", "kilogram", graphite),
+        ("Carbon black, at plant", "GLO", "kilogram", carbon),
+        ("Polyvinylfluoride, at plant", "US", "kilogram", cathode_binder),
+        ("Carboxymethyl cellulose, powder, at plant", "RER", "kilogram", anode_binder),
+        ("Negative current collector Cu", "GLO", "kilogram", copper),
+        ("Positive current collector Al", "GLO", "kilogram", aluminium),
+        ("Aluminium, production mix, wrought alloy, at plant", "RER", "kilogram", aluminium_case),
+        ("Electrolyte", "GLO", "kilogram", electrolyte),
+        ("Separator", "GLO", "kilogram", separator),
+        ("Polyethylene, HDPE, granulate, at plant", "RER", "kilogram", polyethylene),
+        ("Polyethylene terephthalate, granulate, amorphous, at plant", "RER", "kilogram", pet),
+        ("N-methyl-2-pyrrolidone, at plant", "RER", "kilogram", nmp),
+        ("Water, decarbonised, at plant", "RER", "kilogram", 0.7 * precursor_kg + cell_mass),
+        ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", cell_electricity + oxide * calcination_kwh),
+        (
+            "Natural gas, burned in industrial furnace 1MWth",
+            "CH",
+            "megajoule",
+            cell_heat + precursor_kg * (44.91 + 0.8 * (nickel_salt + manganese_salt)),
+        ),
+    )
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount * kwh_per_kg}
+        for name, location, unit, amount in technosphere
+        if amount > 0
+    ]
+    inputs.extend(
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Battery BoP", "GLO", "kilogram", hardware_share),
+            (
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                "RER",
+                "ton kilometer",
+                1 - 0.16 * hardware_share,
+            ),
+            ("Transport, transoceanic container ship", "OCE", "ton kilometer", 15.9 - 4.9 * hardware_share),
+        )
+    )
+    if calcination_co2:
+        inputs.append(
+            {
+                "name": "Carbon dioxide, fossil",
+                "categories": ["air"],
+                "unit": "kilogram",
+                "type": "biosphere",
+                "amount": calcination_co2 * oxide * kwh_per_kg,
+            }
+        )
+    reason = (
+        f"The static mix buys a complete {chemistry} pack at {capacity_wh_per_kg} Wh/kg rated. {cell_source} "
+        "Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. "
+        "Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined "
+        "metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. "
+        "Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator "
+        "construction use native proxies. Supplier-specific wastewater and losses are unquantified. "
+        "Add native enclosure, cooling and controls "
+        "for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the "
+        "archived pack mass, capacity share and separate spent-pack treatment."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx"
+        " (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf"
+        " (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        VEHICLE_INVENTORY_STUDY + " (PSI vehicle report, section I.C.10, delivery scenario)",
+    ]
+    return {
+        "new_source": {
+            "name": f"market for {reference_product}",
+            "reference product": reference_product,
+            "location": "GLO",
+            "unit": "kilogram",
+        },
+        "target": {"recipe_ref": f"clic-delivered-{chemistry.lower()}-static-capacity-pack"},
+        "replace_in_place": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": f"Battery, lithium-ion, {chemistry}, {capacity_wh_per_kg:g} Wh/kg traction pack, delivered",
+            "reference product": reference_product,
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": inputs,
             "rationale": reason,
             "evidence": evidence,
         },
