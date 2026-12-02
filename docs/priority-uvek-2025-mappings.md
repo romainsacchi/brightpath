@@ -7,7 +7,7 @@ only to its listed foregrounds and exchange conditions.
 | Exchange and location | Decision or evidence still needed |
 | --- | --- |
 | Market for titanium, GLO | Open. UVEK 2025 has titanium compounds, but no elemental titanium supplier. A helper needs an independently documented metal production route through the grade and form required by each use. |
-| Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | Open. The primary alumina candidate does not preserve the recycling coproduct and cut-off boundary. Verify the oxide grade and a secondary supply or recovery route. |
+| Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | All four CLIC uses pass after restoring the cast-alloy output identified by the original workbook. The audit retains the original kilograms and maps the metal to native European secondary aluminium. A true purchase of the oxide coproduct still needs a mapping. |
 | Market for SOx retained in hard coal flue gas desulfurisation, RER | Existing scoped approval for CLIC 43–45. The helper combines native retention and gypsum disposal. |
 | Treatment of inert waste in sanitary landfill, RER | Existing scoped approvals. The biomass IGCC and wood gasification uses still need a model for their mixed ash, char or spent sorbent. |
 | Market for ceramic tile, GLO | Verified for the solar receiver in CLIC 1839, where the study specifies basic refractory. Other approved tile uses retain their own targets. |
@@ -22,7 +22,7 @@ only to its listed foregrounds and exchange conditions.
 | Market for waste steel, CH | Verified for CLIC 1840. The installed non-reinforcing steel and cast iron match the recorded waste mass. Native Swiss dry-steel landfill represents the predominant disposal route. It starts at waste receipt and uses its own leaching model. |
 | Market for waste copper, CH | Verified for the published disposal scenario in CLIC 1840. The installed copper matches the recorded waste mass. Native Swiss copper incineration uses its own ash management. The original treatment hands recovered copper to cut-off stock. The foreground requests only treatment. |
 | Market for mixed plastic waste, DE | Verified for the polysulfone coating loss in CLIC 3711 using the existing generic Swiss mixed-plastic incineration proxy. The published coating balance separates polysulfone from zirconia, retained mesh and spent solvent. Existing pipe and equipment scopes retain their own treatments. |
-| Sodium production by molten salt electrolysis, RER | Open. The requested output is elemental sodium. A helper needs a public metal production inventory with utilities and residue treatment on a saleable kilogram basis. |
+| Sodium production by molten salt electrolysis, RER | Verified for CLIC 329 and 1952 using a five-input helper for technical-grade sodium. Published Downs-cell data set the rates for salt, electricity, bath makeup, electrodes and conditioned solids. The Nafion record retains its documented sodium proxy for potassium amide. |
 
 Some existing recipes are specific to the older 3.9 pilot. The nitrate,
 concrete and fly ash extraction recipes retain ecoinvent inventory coefficients
@@ -30,6 +30,8 @@ or treatment shares. They do not provide an independent data basis for new
 helpers on the 3.12 cut-off to UVEK 2025 route.
 
 Sources include [CLIC archive 24278693](https://zenodo.org/records/24278693),
+[the source CARMA workbook](https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx),
+[Nippon Soda's Downs-cell operating data](https://doi.org/10.2473/shigentosozai1953.97.1122_879),
 [Gasa et al., solar plant construction and retirement](https://doi.org/10.1016/j.est.2022.105219),
 [SQM's description of mined solar salts](https://sqm.com/en/producto/sales-termo-solares/),
 [SQM caliche study and limits on public inventory data](https://doi.org/10.1007/s11367-023-02200-x),

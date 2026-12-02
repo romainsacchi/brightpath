@@ -90956,6 +90956,43 @@
         }
       }
     },
+    "bp-2a1ae0fa7f1d5caa": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Sodium chloride, powder, at plant","Sodium chloride, powder, at plant","RER","kilogram"],"inventory_sha256": "61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9","metadata_sha256": "15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 13},"identity": ["Anode, for metal electrolysis","Anode, for metal electrolysis","RER","kilogram"],"inventory_sha256": "2555057628b003cbb0c3b24ea5cd4f5b35454571e91f88c515c98e92892e7899","metadata_sha256": "887c2b53ca0b2270febef20b1148c4b93116aee018e454e363779e480775fcff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 2},"identity": ["Disposal, salt tailings potash mining, 0% water, to residual material landfill","Disposal, salt tailings potash mining, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "63862be2cd70ec7875fb96aac7907413d6065e47d5f075f8267ee3cb523d6f68","metadata_sha256": "101143ff1a4160e504c08d2e66a19d8ba4fd4287502dfd5c432334b3fb5b9964","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "technical-grade sodium from molten salt electrolysis",
+      "fingerprint": "6f3310ee1ab7b6cebca73c84ca1f9c34ed3b74693bb65acc2b3c843e8baff07c",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (trimethyl aluminium and Nafion, records 329 and 1952)",
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_879 (Nippon Soda, Table 1 and Figure 3)",
+        "https://stacks.cdc.gov/view/cdc/206934/cdc_206934_DS1.pdf#page=175 (Battelle, printed pages 157–158, industrial bath makeup, electrode and energy allocation)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT (US EPA, sodium metal section, conditioned cell waste and refining residue recycling)",
+        "https://www.usitc.gov/publications/701_731/pub3973.pdf#page=35 (French and US Downs process comparison)",
+        "Exact UVEK 2025 dry sodium chloride, calcium chloride, carbon anode, European electricity and salt landfill"
+      ],
+      "foregrounds": [
+        {"code": "trimethyl_1","identity": ["trimethyl aluminum 99% pure production","trimethyl aluminum 99% pure","GLO","kilogram"]
+        },
+        {"code": "343afc19578245ff2ab5a349c7292e89","identity": ["polymer electrolyte membrane (nafion) production","polymer electrolyte membrane (Nafion)","RER","kilogram"]
+        }
+      ],
+      "reason": "The trimethyl aluminium inventory uses elemental sodium as a reducing agent. The Nafion inventory explicitly uses that same sodium process as a proxy for potassium amide. Preserve those published demands. Model technical-grade sodium from the independently documented Downs process. Native dry salt already includes salt preparation. Use industrial bath makeup and a baked carbon anode as a proxy for the graphite electrode. Use native European electricity and Swiss salt-rich landfill for the conditioned cell residue. Apply the reported joint-process energy allocation to the inputs with no avoided chlorine credit. The model ends at the sodium plant gate, excludes chlorine finishing and lacks separate quantities for equipment, product finishing utilities, cooling water and direct releases.",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["sodium production, sodium chloride electrolysis, molten salt cell","sodium","RER","kilogram"],"inventory_sha256": "213d7b819d659a802310cc9c53baffea3aecc4dcf79c8bffcdc4f680649c27b3","metadata_sha256": "bd0b5e4b73ca6ab88fa1941bb00e6beab3b06f3e16d278e338429f3ec9c1edd2","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-2a1c96fccf0c8298": {
       "disposition": "reject",
       "family": "wet roadside residual softwood",

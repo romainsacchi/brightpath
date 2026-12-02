@@ -7589,6 +7589,25 @@ Keep the published kilograms per kilowatt-hour and convert the waste
 sign once. This establishes the two inherited supplier links.
 `Published CLIC archive, record 2251 <https://zenodo.org/records/24278693>`_.
 
+The trimethyl aluminium inventory (329) uses elemental sodium as a
+reducing agent. The Nafion inventory (1952) uses the same supplier as
+its documented potassium amide proxy. A shared helper models one
+kilogram of technical-grade sodium from molten salt electrolysis,
+using Nippon Soda's dry salt and electricity rates and published
+industrial estimates for bath makeup, electrode use and conditioned
+cell residue. Native UVEK supplies the five inputs. The helper uses
+the historical joint-process energy allocation for sodium and chlorine,
+with no avoided chlorine credit. Native salt supply covers salt
+preparation. The proxy ends at the sodium plant gate and lacks separate
+equipment, cooling water, finishing utilities and direct release data.
+It uses a baked carbon anode for the graphite electrode and salt
+tailings disposal for the conditioned solid residue. Both published
+inventories pass migration to UVEK 2025.
+`Nippon Soda, Table 1 and Figure 3 <https://doi.org/10.2473/shigentosozai1953.97.1122_879>`_,
+`Battelle industrial energy study, printed pages 157–158 <https://stacks.cdc.gov/view/cdc/206934/cdc_206934_DS1.pdf#page=175>`_,
+`US EPA solid-waste assessment, sodium metal section <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`_,
+`Published CLIC archive, records 329 and 1952 <https://zenodo.org/records/24278693>`_.
+
 The SHIFT6m and Fairphone component inventories and three RAWCLIC metal
 inventories reuse the reviewed pig iron at its plant gate. The conversion
 preserves the purchased kilograms, retaining repeated purchases and

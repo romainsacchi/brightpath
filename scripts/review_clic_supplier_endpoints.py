@@ -18092,6 +18092,57 @@ def reviewed_clic_endpoints():
         ),
         "evidence": solar_metal_evidence,
     }
+    sodium_reason = (
+        "The trimethyl aluminium inventory uses elemental sodium as a reducing agent. The Nafion inventory "
+        "explicitly uses that same sodium process as a proxy for potassium amide. Preserve those published "
+        "demands. Model technical-grade sodium from the independently documented Downs process. Native dry salt "
+        "already includes salt preparation. Use industrial bath makeup and a baked carbon anode as a proxy for "
+        "the graphite electrode. Use native European electricity and Swiss salt-rich landfill for the conditioned "
+        "cell residue. Apply the reported joint-process energy allocation to the inputs with no avoided chlorine "
+        "credit. The model ends at the sodium plant gate, excludes chlorine finishing and lacks separate "
+        "quantities for equipment, product finishing utilities, cooling water and direct releases."
+    )
+    sodium_evidence = [
+        "https://zenodo.org/records/24278693 (trimethyl aluminium and Nafion, records 329 and 1952)",
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_879 (Nippon Soda, Table 1 and Figure 3)",
+        "https://stacks.cdc.gov/view/cdc/206934/cdc_206934_DS1.pdf#page=175 "
+        "(Battelle, printed pages 157–158, industrial bath makeup, electrode and energy allocation)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT "
+        "(US EPA, sodium metal section, conditioned cell waste and refining residue recycling)",
+        "https://www.usitc.gov/publications/701_731/pub3973.pdf#page=35 (French and US Downs process comparison)",
+        "Exact UVEK 2025 dry sodium chloride, calcium chloride, carbon anode, European electricity and salt landfill",
+    ]
+    sodium_energy_share = 92.041 / 119.041
+    reviews["bp-2a1ae0fa7f1d5caa"] = {
+        "target": {"recipe_ref": "clic-technical-grade-sodium-downs"},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": sodium_reason,
+        "evidence": sodium_evidence,
+        "recipe": {
+            "name": "Sodium, technical grade, from molten salt electrolysis, at plant",
+            "reference product": "sodium",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount * sodium_energy_share}
+                for name, location, unit, amount in (
+                    ("Sodium chloride, powder, at plant", "RER", "kilogram", 2.65),
+                    ("Calcium chloride, CaCl2, at plant", "RER", "kilogram", 30 / 2000),
+                    ("Anode, for metal electrolysis", "RER", "kilogram", 8.5 / 2000),
+                    ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", 10.6),
+                    (
+                        "Disposal, salt tailings potash mining, 0% water, to residual material landfill",
+                        "CH",
+                        "kilogram",
+                        0.010,
+                    ),
+                )
+            ],
+            "rationale": sodium_reason,
+            "evidence": sodium_evidence,
+        },
+    }
     return reviews
 
 
