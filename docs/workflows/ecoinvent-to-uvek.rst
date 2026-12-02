@@ -2658,6 +2658,17 @@ differ from the source market.
 `RAWCLIC lead workbook, PR4 row 24 and PR5 row 12 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Published CLIC archive, records 4627, 4629 and 5029 <https://zenodo.org/records/24278693>`_.
 
+The same Chinese refined lead and zinc inventories use the existing
+global inorganic chemicals basket and global charcoal production.
+Both purchases come from their shared mining and concentration stage.
+Keep the positive kilograms, allocations and separate fuel and
+chemical exchanges. The UVEK suppliers use their own production
+assumptions and end at the plant gate. The two inventories still need
+a conveyor transport service and evidence for the receiving routes
+of the mixed solid waste and hazardous waste.
+`RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Jia et al., lead–zinc life cycle inventory <https://doi.org/10.1016/j.jclepro.2022.135218>`_.
+
 The grade-430 enclosure steel (3655) uses native 68%-chromium high-carbon
 ferrochromium, metallurgical-grade silicon, 97% fluorspar and packed basic
 refractory. The ferrochromium reference is a kilogram of alloy. The
