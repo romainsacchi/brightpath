@@ -7570,6 +7570,14 @@ excludes demolition and carries no credit for steel made from the scrap.
 `FOEN construction-waste inventory, Table 1 and Figures 40 and 45 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_,
 `Published CLIC archive, records 1839 and 1840 <https://zenodo.org/records/24278693>`_.
 
+The small modular reactor adaptation (2251) retains the native Swiss
+pressure water reactor's coated glass, lubricating oil and spent oil
+quantities under the same scaling. Restore the native coated glass
+purchase and the Swiss hazardous waste incineration for mineral oil.
+Keep the published kilograms per kilowatt-hour and convert the waste
+sign once. This establishes the two inherited supplier links.
+`Published CLIC archive, record 2251 <https://zenodo.org/records/24278693>`_.
+
 The SHIFT6m and Fairphone component inventories and three RAWCLIC metal
 inventories reuse the reviewed pig iron at its plant gate. The conversion
 preserves the purchased kilograms, retaining repeated purchases and
