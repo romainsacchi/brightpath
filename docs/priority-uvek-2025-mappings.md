@@ -4,16 +4,21 @@ These are the 17 requested supplier identities at the ecoinvent 3.12 cut-off
 hub. The status describes the relevant CLIC uses. A scoped approval applies
 only to its listed foregrounds and exchange conditions.
 
+Thirteen identities have reviewed mappings for their observed CLIC uses.
+The aluminium oxide case is resolved in CLIC by correcting the foreground
+supplier to cast alloy. Three identities remain open across 29 active
+exchanges.
+
 | Exchange and location | Decision or evidence still needed |
 | --- | --- |
-| Market for titanium, GLO | Open. UVEK 2025 has titanium compounds, but no elemental titanium supplier. A helper needs an independently documented metal production route through the grade and form required by each use. |
-| Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | All four CLIC uses pass after restoring the cast-alloy output identified by the original workbook. The audit retains the original kilograms and maps the metal to native European secondary aluminium. A true purchase of the oxide coproduct still needs a mapping. |
+| Market for titanium, GLO | Open across 27 active exchanges in 24 inventories. Native UVEK has 95% rutile feedstock and no elemental titanium supplier. Public operating data cover parts of the conversion to sponge and ingot. The model still needs a consistent mineral-to-metal balance that separates plant fuels and direct releases from upstream energy and includes residue treatment. |
+| Treatment of new aluminium scrap at refiner, aluminium oxide coproduct, RER | All four CLIC uses pass after restoring the cast-alloy output identified by the original workbook. The audit retains the original kilograms and maps the metal to native European secondary aluminium. A true purchase of the coproduct still needs a model for the recovered oxide grade and its share of the refinery burdens. |
 | Market for SOx retained in hard coal flue gas desulfurisation, RER | Existing scoped approval for CLIC 43–45. The helper combines native retention and gypsum disposal. |
 | Treatment of inert waste in sanitary landfill, RER | Verified for the biomass IGCC and wood gasification uses. The native Swiss treatment carries forward the source model's generic cement-based inert disposal. Its plant and leachate assumptions differ and provide no measured residue or carbon fate. |
 | Market for ceramic tile, GLO | Verified for the solar receiver in CLIC 1839, where the study specifies basic refractory. Other approved tile uses retain their own targets. |
 | Market for coated flat glass, RER | Verified for CLIC 1839, 2098, 2101 and 2251. The two thermochemical records retain their recorded material model with the same European Interpane coating lineage. This includes CLIC 2098's proxy for heliostat glass. The mapping gives no assurance of a particular reflector specification or optical performance. |
 | Market for fresh solar nitrate salts, GLO | Open. The study identifies a 60:40 sodium nitrate and potassium nitrate blend. The companion plant analysis models both salts from mining and treats synthetic supply as a sensitivity case. The exact UVEK catalog has potassium nitrate on nutrient reference bases and no sodium nitrate supply. The Chilean public filings have operating data for individual production stages, but the joint mine and finishing inputs still need reconciliation to the delivered blend. |
-| Market for used solar nitrate salts, GLO | Open. The 3.12 market has a positive product reference. It pools recovered outputs from four storage construction inventories and feeds the fresh salt market through a reuse link. The negative CLIC retirement exchange supplies used salt to that market. Preserve this product direction and verify a recovery model and its allocation. |
+| Market for used solar nitrate salts, GLO | Open. The 3.12 market has a positive product reference. It pools recovered outputs from four storage construction inventories and feeds the fresh salt market through a reuse link. The negative CLIC retirement exchange supplies used salt to that market. Solar Two documents recovery for fertilizer. A thermal-storage reuse model still needs a documented usable yield and the burdens allocated to the recovered salt. |
 | Market for inert waste, RER | Verified for CLIC 1840 after reconciling the recorded waste to the installed refractory and insulation. |
 | Market for waste reinforcement steel, CH | Verified for CLIC 1840. The recorded waste matches the seven construction reinforcement purchases. The native Swiss scenario applies crushing and mixed rubble treatment for separation before recycling, without deconstruction or a recovered steel credit. |
 | Market for unreinforced waste concrete, CH | Verified for CLIC 1840. The existing Swiss helper uses native crushing, mixed rubble treatment and landfill after deconstruction. FOEN's routing distinguishes direct landfill from sorting rejects. |
@@ -42,3 +47,44 @@ Sources include [CLIC archive 24278693](https://zenodo.org/records/24278693),
 the packaged UVEK 2025 catalog, and read-only checks of the local 3.9 and 3.12
 cut-off supplier routes. See the [conversion workflow](workflows/ecoinvent-to-uvek.rst)
 for the reviewed mapping methods and boundaries.
+
+## Verification
+
+Replaying the 75 priority records and their dependency chains screened 250
+published inventories. Of these, 202 pass individually and 152 pass with
+all their dependencies. Compared with the same records in the archive
+audit before this priority batch, the two biomass IGCC inventories (1
+and 2) and the Nafion inventory (1952) newly pass with all dependencies.
+The solar plant construction (1839) still needs fresh salt. Its retirement
+(1840) still needs used salt and has a separate aluminium waste issue.
+
+The audit reads the extracted archive directory containing its manifest
+and inventory ZIP. To replay the same records and their dependencies,
+run the following command from the BrightPath checkout.
+
+```sh
+python - /path/to/extracted-clic-archive <<'PY'
+import subprocess
+import sys
+
+records = """
+1 2 40 41 42 43 44 45 46 50 72 74 76 77 329 1129 1415 1837 1838 1839 1840
+1952 2037 2040 2057 2058 2063 2065 2071 2079 2098 2101 2156 2157 2158 2202
+2203 2244 2245 2251 2983 2984 3646 3688 3710 3711 3974 3976 3978 3980 3982
+3984 3986 3988 4005 4063 4064 4242 4264 4265 4268 4273 4274 4275 4287 4288
+4291 4292 4293 4296 4297 4309 4310 4319 4320
+"""
+subprocess.run(
+    [sys.executable, "-m", "scripts.audit_clic_uvek_2025", sys.argv[1], "--dry-runs",
+     "--output", "priority-uvek-2025-audit.json",
+     *(arg for record in records.split() for arg in ("--dataset-id", record))],
+    check=True,
+)
+PY
+```
+
+Additional evidence for unresolved cases includes the [Argonne titanium
+inventory, Table 19](https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47),
+the [Argonne 2025 update on natural-rutile feedstock](https://greet.es.anl.gov/publication-ti_update_2025),
+the [Solar Two recovered salt report](https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63),
+and the [EU reference on aluminium salt slag and recovered oxides](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=544).
