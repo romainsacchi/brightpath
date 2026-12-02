@@ -2669,6 +2669,24 @@ of the mixed solid waste and hazardous waste.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Jia et al., lead–zinc life cycle inventory <https://doi.org/10.1016/j.jclepro.2022.135218>`_.
 
+Both lead and zinc inventories request positive tonne-kilometres of
+conveyor transport, alongside separate lorry freight and mining
+electricity. The exact UVEK catalog has conveyor equipment per metre
+and Chinese medium-voltage electricity per kilowatt-hour. The equipment
+reference covers materials and end of life. It gives no operating
+energy or lifetime transport output.
+
+The public copper-ore study reports roughly 0.26–0.33 kWh per
+tonne-kilometre across its full-route cases at the two specified loads
+for a three-kilometre uphill route. This range provides an engineering
+comparison. The lead and zinc workbooks give no lift, operating load or
+lifetime throughput. A helper still needs a representative duty and
+lifetime throughput on the same basis, plus confirmation that the
+separate foreground electricity excludes conveyor operation.
+`RAWCLIC lead workbook, PR5 rows 15–17 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Suchorab-Matuszewska et al., underground copper ore conveyor study, Tables 1–3 <https://www.mdpi.com/1996-1073/18/18/4872>`_,
+`Conveyor equipment inventory, Part XVIII, Tables 2.12–2.13 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_.
+
 The grade-430 enclosure steel (3655) uses native 68%-chromium high-carbon
 ferrochromium, metallurgical-grade silicon, 97% fluorspar and packed basic
 refractory. The ferrochromium reference is a kilogram of alloy. The
