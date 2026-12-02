@@ -107,6 +107,12 @@ separate. The native glider and maintenance models use their own waste
 routes. The dismantling helper uses the native plant's lifetime throughput
 to represent the archived mass-based workload.
 
+Two retained Premise capacity records require a sodium–nickel chloride
+battery. The experimental checkout links
+those exact records to a commercial pack material balance and a separate
+collection, dismantling and cell-remelting model. The proprietary
+electrolyte, plant losses and recycling utilities remain uncertain.
+
 Ten further mappings reuse the reviewed nickel sulfate, dimethyl
 carbonate, caustic soda, diesel, nylon 6, pesticide, packaging and
 wastewater supplies for specific CLIC inventories that entered the route

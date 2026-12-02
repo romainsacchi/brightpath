@@ -18152,6 +18152,7 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_premise_cathode_and_electrolyte())
     reviews["bp-05e536a8f677ffd7"] = _reviewed_premise_mdea_capture()
     reviews.update(_reviewed_premise_waste_and_biomethane())
+    reviews.update(_reviewed_premise_workbook_endpoints())
     reviews.update(_reviewed_premise_cast_iron_waste())
     reviews.update(_reviewed_premise_methyl_chloride())
     reviews.update(_reviewed_weber_unspecified_solvent())
@@ -18663,6 +18664,139 @@ def _reviewed_premise_cast_iron_waste():
         ],
     }
     return decisions
+
+
+def _reviewed_premise_workbook_endpoints():
+    """Match exact fuel, heat and material uses in the retained Premise workbooks."""
+    workbook = "Premise premise-CLIC-UVEK 3227bdbd, retained workbook"
+    decisions = {
+        "bp-e575db86887e6563": (
+            "Heat, natural gas, at boiler condensing modulating 15kW",
+            "CH",
+            "megajoule",
+            1,
+            "Use useful heat from the native 15 kW natural-gas condensing boiler in the retained residential "
+            "boiler template. It falls within the source capacity class. Keep the workbook heat per reference "
+            "megajoule. Geography, fuel supply, boiler duty and efficiency follow the native model.",
+        ),
+        "bp-c47f7f644521097c": (
+            "Ethanol, 99.7% in H2O, from biomass, at service station",
+            "CH",
+            "kilogram",
+            1 / 0.997,
+            "Use native Swiss vehicle-grade bioethanol at the pump. The motorcycle inventory states its "
+            "reference in kilograms of pure ethanol in a 99.7% solution. Divide by 0.997 for the "
+            "native solution mass. Keep the workbook fuel energy and foreground emissions. "
+            "Blend origin and supply logistics follow the native dataset.",
+        ),
+        "bp-4ac0ce6a2d542cce": (
+            "Heavy fuel oil, at refinery",
+            "RER",
+            "kilogram",
+            1,
+            "The container-ship worksheet uses general refinery heavy fuel oil to represent the purchased "
+            "fuel and explicitly accounts for very low sulfur in its combustion SOx. Use the native European "
+            "refinery supply per kilogram and keep the workbook combustion. The native refinery model does "
+            "not certify the VLSFO sulfur grade or refining severity.",
+        ),
+        "bp-fd39f01d6675e169": (
+            "Methanol, from biomass, at regional storage",
+            "CH",
+            "kilogram",
+            1,
+            "The retained ship needs one kilogram of biomass methanol fuel per recorded kilogram. Use the "
+            "native biomass methanol supply at regional storage. The worksheet has no separate methanol "
+            "distribution link. The native inventory includes finished-product transport and storage and "
+            "uses a different biomass supply.",
+        ),
+        "bp-23f293b98c9d5570": (
+            "Iron ore, 65% Fe, at beneficiation",
+            "GLO",
+            "kilogram",
+            1,
+            "The retained SIDERWIN-based ultrafine grinding worksheet requires a beneficiated hematite "
+            "feed at roughly 66% iron. Use native beneficiated 65% iron ore as the feed by mass. Preserve "
+            "the recorded grinding electricity, equipment and heat. Ore source and particle sizes vary.",
+        ),
+    }
+    reviewed = {
+        rule_id: {
+            "target": _native(name, location, unit),
+            "factor": factor,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": [workbook, "Exact local ecoinvent 3.12 and UVEK 2025 production references"],
+        }
+        for rule_id, (name, location, unit, factor, reason) in decisions.items()
+    }
+    slag_reason = (
+        "The retained Harpprecht electric arc furnace records release recovered secondary-metallurgy "
+        "slag as a signed, separate cut-off stock. Keep that mass and sign at the handoff. The reviewed "
+        "source market passes recovered material through without treatment. Further recovery, transport "
+        "and any subsequent use fall after the cut-off point."
+    )
+    slag_evidence = [
+        workbook,
+        "https://doi.org/10.1039/D5EE01356A (Harpprecht et al., iron and steel scenarios)",
+        "Exact ecoinvent 3.12 review of the secondary-metallurgy slag recovery market",
+    ]
+    reviewed["bp-042db40199e12b57"] = {
+        "target": {"recipe_ref": "premise-eaf-secondary-slag-recovery-handoff"},
+        "factor": 1,
+        "reason": slag_reason,
+        "evidence": slag_evidence,
+        "recipe": {
+            "name": "Recovered electric arc furnace secondary metallurgy slag, at cut-off",
+            "reference product": "electric arc furnace secondary metallurgy slag, for recovery",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [],
+            "zero_burden": True,
+            "zero_burden_reason": "Recovered stock at the cut-off handoff carries no treatment or furnace burden.",
+            "rationale": slag_reason,
+            "evidence": slag_evidence,
+        },
+    }
+    for rule_id, recipe_id, factor, reason in (
+        (
+            "bp-454fe7a83cbaa613",
+            "additional-cutoff-waste-market-a6ab96b57f3286d92f3e",
+            -1,
+            "Keep the basic oxygen furnace slag treatment and collection freight on the recorded waste "
+            "basis. The recovery share leaves at the cut-off handoff. Native landfill and freight retain "
+            "their own process and fleet details.",
+        ),
+        (
+            "bp-5c1032ed559374f7",
+            "additional-cutoff-waste-market-e59b24dbf0214cdeae02",
+            -1,
+            "Keep the blast furnace dust treatment, collection freight and separate recovery share on "
+            "the recorded waste basis. Native residual landfill and freight use their own engineering "
+            "and fleet assumptions.",
+        ),
+        (
+            "bp-e91e1e6e4a37df11",
+            "whole-freight-market-composition-32e6c57fd2bd36674edd",
+            1,
+            "Use the reviewed delivered blast furnace slag stock. Keep the cut-off feed and the delivery "
+            "workload. The native truck service uses a different fleet and operating conditions.",
+        ),
+        (
+            "bp-160c0c4fe97c7249",
+            "regional-freight-market-composition-f19690a9c0cd5c8b0740",
+            1,
+            "Use the reviewed US blast furnace slag stock with its delivery basis. Native European "
+            "freight represents the reported US tonne-kilometres using a different vehicle fleet.",
+        ),
+    ):
+        reviewed[rule_id] = {
+            "target": {"recipe_ref": recipe_id},
+            "factor": factor,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": [workbook, "Existing exact-profile UVEK supplier and recipe review"],
+        }
+    return reviewed
 
 
 def _reviewed_premise_waste_and_biomethane():

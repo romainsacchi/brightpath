@@ -24,6 +24,29 @@ CASTING_ASSESSMENT = (
 WASTEWATER = _native("Treatment, sewage, to wastewater treatment, class 3", "CH", "cubic meter")
 RARE_EARTH = _native("Neodymium oxide, at plant", "CN", "kilogram")
 
+WORKBOOK_SODIUM_BATTERIES = (
+    (
+        "b1e3b7026beb4577a6987a6807ce92e23d8b42be5a97b7446f567a1b681f8e6a",
+        (
+            "market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl",
+            "electricity storage capacity",
+            "GLO",
+            "kilowatt hour",
+        ),
+        None,
+    ),
+    (
+        "1ed0fc61a23f27c0277307f937fb152fee7ebda127f9aa2d63db90bd191400e0",
+        (
+            "market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl, stationary",
+            "electricity storage capacity",
+            "GLO",
+            "kilowatt hour",
+        ),
+        None,
+    ),
+)
+
 # Premise preserves each source activity code during the UVEK supplier review.
 CASES = {
     "bp-abc1d07ff55a5bbe": (
@@ -270,6 +293,92 @@ def _provisional_scooter_endpoints():
     }
 
 
+def _provisional_sodium_nickel_battery():
+    """Represent a commercial sodium–nickel chloride pack and its recycling workload."""
+    study = "https://www.atlantis-press.com/article/125987285.pdf"
+    workbook = "Premise premise-CLIC-UVEK 3227bdbd, lci-battery-capacity.xlsx, sodium–nickel chloride capacity records"
+    pack_mass = 443.08
+    cell_mass = 344.21
+    ferronickel = 12.04 + 0.28 + 3.08
+    refined_nickel = 128.76 - 0.25 * ferronickel
+    salt = cell_mass - (refined_nickel + ferronickel + 49.84 + 11.20 + 7 + 0.39)
+    assembly_power = (56.20 * 2.861 + 49.84 * 2.0 + 42.96 * 0.106) / pack_mass
+    melt_heat = 70 * 2.4 * 3.6 / pack_mass
+    production_id = "premise-provisional-sodium-nickel-chloride-battery"
+    production_reason = (
+        "Use the published commercial tubular sodium–nickel chloride pack balance. Represent chloride "
+        "salts as industrial sodium chloride, beta-alumina as native alumina, and insulation as bulk silica. "
+        "Account for the published nickel content, structural metals and control hardware once. Use the "
+        "published rolling, sintering and salt-melt energy. Proprietary salts and additives, atomisation "
+        "and plant-level assembly losses and utilities remain unquantified."
+    )
+    production_evidence = [workbook, f"{study} (Nikolic et al., sections 3.2.1 and Table 2)"]
+    production_inputs = tuple(
+        (supplier, amount / pack_mass)
+        for supplier, amount in (
+            (_native("Nickel, 99.5%, at plant", "GLO", "kilogram"), refined_nickel),
+            (_native("Ferronickel, 25% Ni, at plant", "GLO", "kilogram"), ferronickel),
+            (_native("Aluminium oxide, at plant", "RER", "kilogram"), 49.84),
+            (_native("Steel, electric, chromium steel 18/8, at plant", "RER", "kilogram"), 38.91 + 11.20),
+            (_native("Aluminium, production mix, wrought alloy, at plant", "RER", "kilogram"), 7),
+            (_native("Silica sand, at plant", "DE", "kilogram"), 42.96 + 3.88 + 0.39),
+            (_native("Battery BoP", "GLO", "kilogram"), 13.11),
+            (_native("Synthetic rubber, at plant", "RER", "kilogram"), 0.01),
+            (_native("Sodium chloride, powder, at plant", "RER", "kilogram"), salt),
+        )
+    ) + (
+        (_native("Electricity, medium voltage, at grid", "CH", "kilowatt hour"), assembly_power),
+        (_native("Natural gas, burned in industrial furnace 1MWth", "CH", "megajoule"), melt_heat),
+    )
+    retirement_id = "premise-provisional-sodium-nickel-chloride-battery-recovery"
+    retirement_reason = (
+        "Represent retired sodium–nickel chloride packs with separate collection, dismantling and "
+        "electric remelting of their cells for recovery. Apply a screening haul of 100 km and "
+        "0.5 kWh of electricity per kilogram of cell material. Treat the small separated plastic "
+        "fraction. Use the cut-off convention without displacement credits. Recovery emissions, "
+        "downstream mineral residue handling and supplier-specific transport remain unquantified."
+    )
+    retirement_evidence = [workbook, f"{study} (Nikolic et al., sections 3.2.3 and Figure 6)"]
+    retirement_inputs = (
+        (_native("Transport, freight, lorry, 16t-32t gross weight, fleet average", "RER", "ton kilometer"), 0.1),
+        (_native("Manual treatment plant, WEEE scrap", "GLO", "unit"), 1 / (2_500 * 1_000 * 25)),
+        (_native("Electricity, medium voltage, at grid", "RER", "kilowatt hour"), 0.5 * cell_mass / pack_mass),
+        (
+            _native("Disposal, plastics, mixture, 15.3% water, to municipal incineration", "CH", "kilogram"),
+            0.53 / pack_mass,
+        ),
+    )
+    return (
+        {
+            "target": {"recipe_ref": production_id},
+            "factor": 1,
+            "reason": production_reason,
+            "evidence": production_evidence,
+            "recipe": _recipe(
+                "Sodium–nickel chloride battery manufacturing, provisional",
+                "battery, Na-NiCl, rechargeable",
+                "CH",
+                production_inputs,
+                production_reason,
+                production_evidence,
+            ),
+        },
+        {
+            "target": {"recipe_ref": retirement_id},
+            "reason": retirement_reason,
+            "evidence": retirement_evidence,
+            "recipe": _recipe(
+                "Treatment of used sodium–nickel chloride battery, provisional",
+                "used sodium–nickel chloride battery",
+                "RER",
+                retirement_inputs,
+                retirement_reason,
+                retirement_evidence,
+            ),
+        },
+    )
+
+
 def _provisional_stationary_lead_acid():
     """Use stationary UPS materials with native assembly utilities as a proxy."""
     reason = (
@@ -459,15 +568,20 @@ def write_experimental_resources(checkout, *, include_38=False):
             "balance does not identify the liquid phase, acid recovery or pretreatment."
         }
     }
+    production, retirement = _provisional_sodium_nickel_battery()
+    cases.update({key: WORKBOOK_SODIUM_BATTERIES for key in ("bp-7a38e8a58e458e09", "bp-11eb77f35655db2a")})
+    endpoints["bp-7a38e8a58e458e09"] = production
+    retained["bp-11eb77f35655db2a"] = retirement
     if include_38:
         for key, (owners, endpoint) in older_fallbacks().items():
             cases[key] = owners
             if endpoint.get("retain_reviewed"):
                 retained[key] = endpoint
-                if "recipe" in endpoint:
-                    resource["recipes"][endpoint["target"]["recipe_ref"]] = endpoint["recipe"]
             else:
                 endpoints[key] = endpoint
+    for endpoint in retained.values():
+        if "recipe" in endpoint:
+            resource["recipes"][endpoint["target"]["recipe_ref"]] = endpoint["recipe"]
     for endpoint in endpoints.values():
         endpoint["clear_shared_loss"] = True
     apply_clic_supplier_endpoints(resource, endpoints)
@@ -516,7 +630,7 @@ def write_experimental_resources(checkout, *, include_38=False):
             ),
             "foregrounds": foregrounds,
             "foreground_scope_evidence": [
-                *(f"{ARCHIVE} (record {record_id})" for _, _, record_id in owner_rows),
+                *(f"{ARCHIVE} (record {record_id})" for _, _, record_id in owner_rows if record_id is not None),
                 *endpoint["evidence"],
             ],
             "reason": endpoint["reason"],
