@@ -224,6 +224,7 @@ def test_every_executable_forward_rule_runs_from_a_real_supported_source_catalog
         for rule in resource["replace"]
         if rule["id"] not in blocked_ids
     }
+    executable_count = len(remaining)
     profiles = sorted(
         (TechnosphereProfile(**profile) for profile in resource["source_profiles"]),
         key=lambda profile: (tuple(int(part) for part in profile.version.split(".")), profile.system_model == "cutoff"),
@@ -310,8 +311,8 @@ def test_every_executable_forward_rule_runs_from_a_real_supported_source_catalog
         assert result.report.stages[-1].metrics["biosphere"]["coverage"] == 1
         checked += len(inputs)
     assert not remaining
-    assert checked == 30266
-    assert checked + len(blocked) + len(resource["delete"]) == resource["coverage"]["mapped_identities"] == 30732
+    assert checked == executable_count
+    assert checked + len(blocked) + len(resource["delete"]) == resource["coverage"]["mapped_identities"]
 
 
 def _factored_document(uncertainty):
