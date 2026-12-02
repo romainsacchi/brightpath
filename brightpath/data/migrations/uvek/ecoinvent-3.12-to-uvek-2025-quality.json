@@ -24829,14 +24829,45 @@
       }
     },
     "bp-0c1026538ffb2de1": {
-      "disposition": "reject",
-      "family": "different physical output",
-      "fingerprint": "4fe48399a6b073c12b57544ae27178b9708ce919d4de0d319a4130d68923a433",
-      "reason": "The ecoinvent reference is oxalic acid. The UVEK inventory represents acrylic acid at the factory gate. The target does not supply the source product or service.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ES, at grid","Electricity, medium voltage, production ES, at grid","ES","kilowatt hour"],"inventory_sha256": "83d0f4fe93c2128250e7e5687549c963294a9b5528368e9ed40ca3d2b80f9679","metadata_sha256": "47f9a74889e8f2206afcb3b71e3594acab0d3e6f1fdf106d3ad27f60f65aece1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 19},"identity": ["Hydrogen peroxide, 50% in H2O, at plant","Hydrogen peroxide, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "cf4acb1876a9a4a251d57749a68c58fc6d06c67d0dbe9aaea9047ceb8c6a156d","metadata_sha256": "1919a979b397fc96b86be5f04ad1c689ce058b94f6ba59912d42326068573627","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256": "3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","ES","kilogram"],"inventory_sha256": "6e12f5e1a2aebc2c8ffc904d6995fe86f8cdbc67a5444d9ff25b4b424c788d53","metadata_sha256": "2e783defdea72f56033718580e139a392277274da9ecb23c51ea6696e1f3eb19","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 16},"identity": ["xx Sugar, from sugar beet, at sugar refinery","xx Sugar, from sugar beet, at sugar refinery","CH","kilogram"],"inventory_sha256": "cdcfc7f1fc03800aadd3f7ab7ffe01bcf7104ac1e6cb3ce7dba7964bf41a62f1","metadata_sha256": "4ede407683b15e34e385c37e310740204a4d7fca1095be7b07b3efb09d328128","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "b3bdc4e4d5cca71f5e3802c5a7401cd0467e2ea73fffaaa77a1452dd141326cb",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)",
+        "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)",
+        "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)",
+        "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"
+      ],
+      "foregrounds": [
+        {"code": "rawclic-reviewed-0541","identity": ["separated rare earth oxides (rare earth oxide) mix production, solvent extraction","rare earth oxides, separated mixture","MY","kilogram"]
+        }
+      ],
+      "reason": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for oxalic acid","oxalic acid","GLO","kilogram"],"inventory_sha256": "631b46b5101bb31ccce96744412a123bf56c2e5ea7da1195ee8ea36786a3d658","metadata_sha256": "51ae1c3cd77c4bef75456e4134445c592b0ded4a3ff65a95299d578bc06eaea6","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["Acrylic acid, at plant","Acrylic acid, at plant","RER","kilogram"],"inventory_sha256": "5cb7f711cee1cbd6fa4642038a691d22280936cfa279429681444053fa76872f","metadata_sha256": "4e05a5f1c4e45154dfcf2ca892a2c4dda561bd02a75bf274b43eb4d0218415f0","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -92779,14 +92810,42 @@
       }
     },
     "bp-2aa95f1013b806b9": {
-      "disposition": "reject",
-      "family": "different hardware size or duty",
-      "fingerprint": "809330be7ed8a4c280e5c0d050b024d6010724adc3670e5768ef8152a4ea72e1",
-      "reason": "The source supplies a stationary valve-regulated lead-acid battery. The UVEK entry models a lorry starter battery with a different duty and construction. The two hardware uses cannot be recovered from a kilogram conversion.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 13},"identity": ["Antimony, at refinery","Antimony, at refinery","CN","kilogram"],"inventory_sha256": "2c10f909a89cdf713b48d9c96670210089963efdd7e1eefabea7b3694960088a","metadata_sha256": "d4601a33c983a2d45c42fa09f48c263b3c78164d53562791b5e5ff2323c4fd7e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, production ENTSO-E, at grid","Electricity, low voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "3b53818bc8772aa756dad305e15c20eefc665b686af9f4b4fb252323ca62d415","metadata_sha256": "9903a613f4dab590276d2d1d38f71306c28cf3923a1939b5bde15ae21edd0fa3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 20},"identity": ["Glass fibre, at plant","Glass fibre, at plant","RER","kilogram"],"inventory_sha256": "d2c87b46ee71f2dff942938e1b6100b300f1c5104d1f355a5be802b1e3e546ea","metadata_sha256": "ebf3d11c99ba774851e56d90bca4950010d5f096130a76fb3b3fbb1c58dd7e76","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Heat, at cogen 1MWe lean burn, allocation heat","Heat, at cogen 1MWe lean burn, allocation heat","RER","megajoule"],"inventory_sha256": "01bb36f4e9434c7e3c6aebbb4f70ad29f51ef75553e686066221ee4d7fd05ce2","metadata_sha256": "42e3b4dc9b9509a78d6353fd4c6a83e81f02a82f62bb032f069b0ba021a52c6b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 15},"identity": ["Lead, primary, at plant","Lead, primary, at plant","GLO","kilogram"],"inventory_sha256": "97635bd2f9fd02a48cd189026a271ff381786dc9be9005a011a344f0d3d17af5","metadata_sha256": "2c8b7f2c5d817bf6e748a22ed6dd5115c92c12afe37737af542a9fc980174a8b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 12},"identity": ["Lead, secondary, at plant","Lead, secondary, at plant","RER","kilogram"],"inventory_sha256": "56927c1364e9e673d72d31444a6d9e4891eadaf900097f47f7730560a433a3e1","metadata_sha256": "c350ba1260994bd409a886453b8140eb1bde11886f37a4fbc53e88c8759d4c96","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, deionised, at plant","Water, deionised, at plant","CH","kilogram"],"inventory_sha256": "bd7bbc1dab9ed071b021b11d8f27fdf5f8ce3dcc69ce2923c6d4844ac9142191","metadata_sha256": "f7243056c2b914cac1744fc5c6d8218047608c12caf8d3880df34f936467d944","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "7f5691bf5676134fad558f919e0f12d09e30936cc84a9056fc27119672a49c15",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1442, stationary battery mass and separate scrap handoff)",
+        "https://doi.org/10.1016/j.rser.2014.10.072 (valve-regulated stationary battery)",
+        "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf#page=106 (Table 45, stationary UPS battery bill of materials)",
+        "UVEK 2025 Lead acid battery, for lorry, native assembly electricity and heat only"
+      ],
+      "foregrounds": [
+        {"code": "9e2afd2e4994ad62c66640524d19608c","identity": ["market for battery capacity, lead acid, rechargeable, stationary","electricity storage capacity","GLO","kilowatt hour"]
+        }
+      ],
+      "reason": "This stationary storage inventory specifies a valve-regulated lead-acid battery and records its manufacturing mass and the same mass of separate scrap. Use the UPS Product Environmental Footprint rules' bill of materials per kilogram for the stationary battery. Represent the glass mat with the native glass fibre and model antimony with primary supply. Use only native inventory electricity and heat from the native lead-acid battery to represent assembly and formation. Keep the CLIC battery mass, storage capacity and scrap demand. Final delivery, direct lead releases, glass mat conversion and stationary plant utilities remain unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, lead acid, rechargeable, stationary","battery, lead acid, rechargeable, stationary","GLO","kilogram"],"inventory_sha256": "985af0e1b999118e9239af60d216c04542ddaaf665ddcae6c7e39f7b04849909","metadata_sha256": "6db2bcc75c96061ee7f2ba973efd3787f1464cde710f24967bfc0eef82af6090","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 17},"identity": ["Lead acid battery, for lorry","Lead acid battery, for lorry","RER","kilogram"],"inventory_sha256": "6b2732f713a812ef5c94075e8177411864c8fa040e36dcde3faf149175a0f481","metadata_sha256": "58d42669035696138f86e84cbf4c0ba0537c5a0595c832a4bd11f2bb7bf06b9d","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -272025,14 +272084,45 @@
       }
     },
     "bp-7c7f45b80cac8321": {
-      "disposition": "reject",
-      "family": "different physical output",
-      "fingerprint": "682878d1cb5eac8b9ac5de117654af03caea56c5e0d5a7ca4709d4a65c676f9a",
-      "reason": "The ecoinvent reference is oxalic acid. The UVEK inventory represents acrylic acid at the factory gate. The target does not supply the source product or service.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ES, at grid","Electricity, medium voltage, production ES, at grid","ES","kilowatt hour"],"inventory_sha256": "83d0f4fe93c2128250e7e5687549c963294a9b5528368e9ed40ca3d2b80f9679","metadata_sha256": "47f9a74889e8f2206afcb3b71e3594acab0d3e6f1fdf106d3ad27f60f65aece1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 19},"identity": ["Hydrogen peroxide, 50% in H2O, at plant","Hydrogen peroxide, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "cf4acb1876a9a4a251d57749a68c58fc6d06c67d0dbe9aaea9047ceb8c6a156d","metadata_sha256": "1919a979b397fc96b86be5f04ad1c689ce058b94f6ba59912d42326068573627","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256": "3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","ES","kilogram"],"inventory_sha256": "6e12f5e1a2aebc2c8ffc904d6995fe86f8cdbc67a5444d9ff25b4b424c788d53","metadata_sha256": "2e783defdea72f56033718580e139a392277274da9ecb23c51ea6696e1f3eb19","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 16},"identity": ["xx Sugar, from sugar beet, at sugar refinery","xx Sugar, from sugar beet, at sugar refinery","CH","kilogram"],"inventory_sha256": "cdcfc7f1fc03800aadd3f7ab7ffe01bcf7104ac1e6cb3ce7dba7964bf41a62f1","metadata_sha256": "4ede407683b15e34e385c37e310740204a4d7fca1095be7b07b3efb09d328128","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "8de7f51d9b638f65d9fa642fee2264b63a23d04bc2196c1eaa0d2acfd0567997",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)",
+        "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)",
+        "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)",
+        "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"
+      ],
+      "foregrounds": [
+        {"code": "rawclic-reviewed-0564","identity": ["separated rare earth oxides (rare earth oxide) mix production, through solvent extraction and calcination in china (ion-adsorption clay)","rare earth oxides, separated mixture","CN","kilogram"]
+        }
+      ],
+      "reason": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 11},"identity": ["oxalic acid production","oxalic acid","CN","kilogram"],"inventory_sha256": "78315c017ddfdc09440bf0c734e35eb8f51d0921f750e95e4b3c65348ff72f58","metadata_sha256": "6f3013a4cc9b51eaf4e878503b3b38dc3a711e7f894721092690f3c3ba9022e7","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["Acrylic acid, at plant","Acrylic acid, at plant","RER","kilogram"],"inventory_sha256": "5cb7f711cee1cbd6fa4642038a691d22280936cfa279429681444053fa76872f","metadata_sha256": "4e05a5f1c4e45154dfcf2ca892a2c4dda561bd02a75bf274b43eb4d0218415f0","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -465975,14 +466065,25 @@
       }
     },
     "bp-d7244bff43b030c4": {
-      "disposition": "reject",
-      "family": "sludge treatment stage",
-      "fingerprint": "b594faf83764218211eb6a95dd67083c99566c6fa6be520c392ae2ea2d020ba1",
-      "reason": "The original input is dried sewage sludge. The native candidate treats raw sewage sludge. The dry-solids basis and processing already performed are different.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "a779ac2775b6101e9ef87ae09e1c7fb6e846ba5a51eae9e6c52f875ed0ea0573",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 4888, separate disposal of already-dried sludge)",
+        "https://unfccc.int/sites/default/files/resource/NID-CHE-2025.pdf#page=132 (Table 3-65, measured net calorific value and cement-kiln emission factors for dried sewage sludge)",
+        "https://www.mdpi.com/2071-1050/12/6/2500 (section 4.1.1, 50 km lorry delivery in a Chinese assessment)"
+      ],
+      "foregrounds": [
+        {"code": "rawclic-reviewed-0564","identity": ["separated rare earth oxides (rare earth oxide) mix production, through solvent extraction and calcination in china (ion-adsorption clay)","rare earth oxides, separated mixture","CN","kilogram"]
+        }
+      ],
+      "reason": "This rare-earth separation foreground sends dried sludge for treatment separately from wastewater, solvent and other solid wastes. Represent transport of already-dried sludge and its thermal recovery in a clinker kiln. Use the Swiss national inventory's dried-sludge fuel and emission factors for biogenic carbon dioxide and nitrous oxide. Use the 50 km cement-kiln haul from a published Chinese sludge assessment and a native lorry. Include no upstream drying or avoided clinker or fuel credit. This is a treatment-stage proxy. The source region, sludge composition, kiln feed and specific trace pollutant releases are unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for sewage sludge, dried","sewage sludge, dried","RoW","kilogram"],"inventory_sha256": "3bc408db3478d15fd71eab408a0413788a1d134073cc70797a5bca2efc0ecafc","metadata_sha256": "0ae80fd4315e76bdc2fbaee66fb0f0255eb03ed87d5f2dfef07363a88a36bd2a","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 87,"production": 1,"technosphere": 20},"identity": ["Disposal, raw sewage sludge, to municipal incineration","Disposal, raw sewage sludge, to municipal incineration","CH","kilogram"],"inventory_sha256": "05601d6fc1e55dd4ce88ac2536c0a94a8d6b92d5a03d927fb04de8d5fbf5c3f5","metadata_sha256": "e08fe812ec4ef6110cb033d496a4aaeedb8ca07296e383e44ca1a407c9ec683b","reference_outputs": [[1.0,true]]
         }
       }
     },

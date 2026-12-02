@@ -141017,6 +141017,142 @@
       "reference product": "propane, burned in building machine",
       "unit": "megajoule"
     },
+    "clic-rare-earth-dried-sludge": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 4888, separate disposal of already-dried sludge)",
+        "https://unfccc.int/sites/default/files/resource/NID-CHE-2025.pdf#page=132 (Table 3-65, measured net calorific value and cement-kiln emission factors for dried sewage sludge)",
+        "https://www.mdpi.com/2071-1050/12/6/2500 (section 4.1.1, 50 km lorry delivery in a Chinese assessment)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.05,
+          "location": "RER",
+          "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 0.8883000000000001,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, non-fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.76e-05,
+          "categories": [
+            "air"
+          ],
+          "name": "Dinitrogen monoxide",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "GLO",
+      "name": "Treatment of dried sewage sludge in a cement kiln",
+      "rationale": "This rare-earth separation foreground sends dried sludge for treatment separately from wastewater, solvent and other solid wastes. Represent transport of already-dried sludge and its thermal recovery in a clinker kiln. Use the Swiss national inventory's dried-sludge fuel and emission factors for biogenic carbon dioxide and nitrous oxide. Use the 50 km cement-kiln haul from a published Chinese sludge assessment and a native lorry. Include no upstream drying or avoided clinker or fuel credit. This is a treatment-stage proxy. The source region, sludge composition, kiln feed and specific trace pollutant releases are unquantified.",
+      "reference product": "dried sewage sludge treatment",
+      "unit": "kilogram"
+    },
+    "clic-rare-earth-oxalic-acid": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)",
+        "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)",
+        "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)",
+        "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.2000075846144934,
+          "location": "RER",
+          "name": "Nitric acid, 50% in H2O, at plant",
+          "reference product": "Nitric acid, 50% in H2O, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.7538551180303928,
+          "location": "CH",
+          "name": "xx Sugar, from sugar beet, at sugar refinery",
+          "reference product": "xx Sugar, from sugar beet, at sugar refinery",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.6505348734272426,
+          "location": "RER",
+          "name": "Oxygen, liquid, at plant",
+          "reference product": "Oxygen, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.05877773915201439,
+          "location": "RER",
+          "name": "Sulphuric acid, liquid, at plant",
+          "reference product": "Sulphuric acid, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.021684495780908086,
+          "location": "RER",
+          "name": "Hydrogen peroxide, 50% in H2O, at plant",
+          "reference product": "Hydrogen peroxide, 50% in H2O, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.9668734001134311,
+          "location": "ES",
+          "name": "Electricity, medium voltage, production ES, at grid",
+          "reference product": "Electricity, medium voltage, production ES, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.4506293334987769,
+          "location": "CH",
+          "name": "Heat, natural gas, at industrial furnace 1MW",
+          "reference product": "Heat, natural gas, at industrial furnace 1MW",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 1.0959599279386016,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 7.653351452085207,
+          "location": "ES",
+          "name": "Tap water, water balance according to MoeK 2013, at user",
+          "reference product": "Tap water, water balance according to MoeK 2013, at user",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.54523716934751,
+          "location": "RER",
+          "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        }
+      ],
+      "location": "ES",
+      "name": "Oxalic acid, sugar oxidation, active equivalent",
+      "rationale": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market.",
+      "reference product": "oxalic acid",
+      "unit": "kilogram"
+    },
     "clic-re460-locomotive-manufacture-and-disposal": {
       "evidence": [
         "https://resolver.tudelft.nl/uuid:d49e6406-5644-4203-af01-5d896155f528 (Klimt, 2024, locomotive modelling)",
@@ -141973,6 +142109,93 @@
       "rationale": "The two Sichuan bastnaesite activities buy medium-voltage electricity from the State Grid Southwest China Branch. Use 2023 generation by technology and measured interprovincial transfers to estimate the consumption mix for Sichuan, Chongqing and Tibet. Electricity from local generation and imports is pooled within each province; the delivered mix is weighted by provincial electricity use after exports. Use existing UVEK generation models, with the same technology proxies as in the UVEK Chinese mix, and apply UVEK's Chinese high- and medium-voltage distribution losses and overheads once. Retain the original positive kilowatt-hours. Annual pooling abstracts from dispatch, dedicated export flows and seasonal variation. The native Finnish reservoir and European run-of-river references approximate Chinese hydropower; reservoir water use and emissions are uncertain. The workbook does not specify an electricity reference year.",
       "reference product": "electricity, medium voltage",
       "unit": "kilowatt hour"
+    },
+    "clic-stationary-lead-acid-battery": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1442, stationary battery mass and separate scrap handoff)",
+        "https://doi.org/10.1016/j.rser.2014.10.072 (valve-regulated stationary battery)",
+        "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf#page=106 (Table 45, stationary UPS battery bill of materials)",
+        "UVEK 2025 Lead acid battery, for lorry, native assembly electricity and heat only"
+      ],
+      "inputs": [
+        {
+          "amount": 0.12,
+          "location": "GLO",
+          "name": "Lead, primary, at plant",
+          "reference product": "Lead, primary, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.48,
+          "location": "RER",
+          "name": "Lead, secondary, at plant",
+          "reference product": "Lead, secondary, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.1,
+          "location": "RER",
+          "name": "Polypropylene, granulate, at plant",
+          "reference product": "Polypropylene, granulate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.1,
+          "location": "RER",
+          "name": "Sulphuric acid, liquid, at plant",
+          "reference product": "Sulphuric acid, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.162,
+          "location": "CH",
+          "name": "Water, deionised, at plant",
+          "reference product": "Water, deionised, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.02,
+          "location": "RER",
+          "name": "Glass fibre, at plant",
+          "reference product": "Glass fibre, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.018,
+          "location": "CN",
+          "name": "Antimony, at refinery",
+          "reference product": "Antimony, at refinery",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.33,
+          "location": "ENTSO-E",
+          "name": "Electricity, low voltage, production ENTSO-E, at grid",
+          "reference product": "Electricity, low voltage, production ENTSO-E, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 1.67,
+          "location": "RER",
+          "name": "Heat, at cogen 1MWe lean burn, allocation heat",
+          "reference product": "Heat, at cogen 1MWe lean burn, allocation heat",
+          "type": "technosphere",
+          "unit": "megajoule"
+        }
+      ],
+      "location": "RER",
+      "name": "Stationary valve-regulated lead-acid battery",
+      "rationale": "This stationary storage inventory specifies a valve-regulated lead-acid battery and records its manufacturing mass and the same mass of separate scrap. Use the UPS Product Environmental Footprint rules' bill of materials per kilogram for the stationary battery. Represent the glass mat with the native glass fibre and model antimony with primary supply. Use only native inventory electricity and heat from the native lead-acid battery to represent assembly and formation. Keep the CLIC battery mass, storage capacity and scrap demand. Final delivery, direct lead releases, glass mat conversion and stationary plant utilities remain unquantified.",
+      "reference product": "battery, lead acid, rechargeable, stationary",
+      "unit": "kilogram"
     },
     "clic-sulfuric-acid-delivery-liaoning-borates": {
       "evidence": [
@@ -957060,7 +957283,7 @@
     {"classification": "proxy", "confidence": 0.8, "conversion_factor": 1, "id": "bp-aebd2c144de03181", "mapping_method": "reviewed_battery_nacl_310", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_battery_nacl_310_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_battery_nacl_310_review.json"], "reason": "Retain the complete inspected source-3.10 Na-NiCl high-temperature rechargeable battery assembly and delivered market per kg. Replace the incorrect Battery BoP and LiFePO4 candidates: supporting equipment or a different cell chemistry cannot represent a complete Na-NiCl battery.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.10"}}], "reason": "Only the exact inspected source-3.10 cut-off identity qualifies.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-79158c598e388084", "source": {"location": "GLO", "name": "market for battery, NaCl", "reference product": "battery, NaCl", "unit": "kilogram"}, "target": {"recipe_ref": "battery-310-sodium-nickel-chloride-market"}, "technosphere_information_loss": "Retain the complete inspected source-3.10 Na-NiCl high-temperature rechargeable battery assembly and delivered market per kg. Replace the incorrect Battery BoP and LiFePO4 candidates: supporting equipment or a different cell chemistry cannot represent a complete Na-NiCl battery. Preserve all thirteen manufacturing positions and five market positions, their quantities, formulas and supported uncertainty. The source represents a sealed battery with cells and supporting components together; do not add separate cells, Battery BoP, a second metal-working step or extra battery assembly. Retain the documented source nominal energy density 116 Wh/kg only as source evidence, not a conversion factor. These recipes output one kg. Preserve the existing Premise capacity wrapper and its mass-basis logic; introduce no lifetime, capacity, temperature, yield, stoichiometric or efficiency multiplier, and add no operating/standby heat to manufacturing. Use complete native aluminium oxide, control electronics, helium, generic metal-working service, pig iron, HDPE granulate, silicone product, powdered NaCl, stainless steel 18/8, low-alloyed steel, copper and nickel metal. Source market portfolios/delivery and native grade, feedstock, allocation, vintage and internal uncertainty differ. Source class-1 nickel uses native 99.5% nickel as an explicit purity proxy, without a contained-metal multiplier. Native Swiss low-voltage electricity replaces the inspected NEU source mix at the Swiss producer. Native European metal/stock supply, European rail and road freight, Swiss 3.5t light commercial transport and transoceanic container shipping replace source regional portfolios. Preserve each freight quantity and add no payload or distance conversion. The native material and service inventories are complete input-process proxies; score and material-grade equivalence are not established. Source manufacturing quantities are retained, not fitted to native impacts or renormalized. No foreground input or biosphere omission is introduced; the source immediate producer has no separately listed biosphere exchanges. Documented BAFU biosphere exclusions remain. Only the exact inspected ecoinvent 3.10 cut-off manufacturer and market identities qualify. No uninspected release, cross-system-model route, new zero-burden authority, recovery credit or Python source/test change is authorized."},
     {"confidence": 0.569459, "id": "bp-8cf502e77494b01a", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, NiMH, rechargeable", "reference product": "battery, NiMH, rechargeable", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, NiMH, rechargeable, prismatic, at plant", "reference product": "Battery, NiMH, rechargeable, prismatic, at plant", "unit": "kilogram"}},
     {"confidence": 0.749668, "id": "bp-404366d04034f77d", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for battery, NiMH, rechargeable, prismatic", "reference product": "battery, NiMH, rechargeable, prismatic", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Battery, NiMH, rechargeable, prismatic, at plant", "reference product": "Battery, NiMH, rechargeable, prismatic, at plant", "unit": "kilogram"}},
-    {"confidence": 0.4, "id": "bp-2aa95f1013b806b9", "mapping_method": "followup_review", "review_ref": "r-20bbf315e17b8d59", "source": {"location": "GLO", "name": "market for battery, lead acid, rechargeable, stationary", "reference product": "battery, lead acid, rechargeable, stationary", "unit": "kilogram"}, "target": {"location": "RER", "name": "Lead acid battery, for lorry", "reference product": "Lead acid battery, for lorry", "unit": "kilogram"}},
+    {"confidence": 0.4, "id": "bp-2aa95f1013b806b9", "mapping_method": "followup_review", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 1442, stationary battery mass and separate scrap handoff)", "https://doi.org/10.1016/j.rser.2014.10.072 (valve-regulated stationary battery)", "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf#page=106 (Table 45, stationary UPS battery bill of materials)", "UVEK 2025 Lead acid battery, for lorry, native assembly electricity and heat only"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 1442, stationary battery mass and separate scrap handoff)", "https://doi.org/10.1016/j.rser.2014.10.072 (valve-regulated stationary battery)", "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf#page=106 (Table 45, stationary UPS battery bill of materials)", "UVEK 2025 Lead acid battery, for lorry, native assembly electricity and heat only"], "reason": "This stationary storage inventory specifies a valve-regulated lead-acid battery and records its manufacturing mass and the same mass of separate scrap. Use the UPS Product Environmental Footprint rules' bill of materials per kilogram for the stationary battery. Represent the glass mat with the native glass fibre and model antimony with primary supply. Use only native inventory electricity and heat from the native lead-acid battery to represent assembly and formation. Keep the CLIC battery mass, storage capacity and scrap demand. Final delivery, direct lead releases, glass mat conversion and stationary plant utilities remain unquantified.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-stationary-lead-acid-battery"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-57302f6b75bc279e", "source": {"location": "GLO", "name": "market for battery, lead acid, rechargeable, stationary", "reference product": "battery, lead acid, rechargeable, stationary", "unit": "kilogram"}, "target": {"location": "RER", "name": "Lead acid battery, for lorry", "reference product": "Lead acid battery, for lorry", "unit": "kilogram"}},
     {"confidence": 0.415112, "id": "bp-650696be31de942c", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "market for bauxite", "reference product": "bauxite", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Bauxite, at mine", "reference product": "Bauxite, at mine", "unit": "kilogram"}},
     {"confidence": 0.495112, "id": "bp-3fc040e9a8a27f5c", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for bauxite", "reference product": "bauxite", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Bauxite, at mine", "reference product": "Bauxite, at mine", "unit": "kilogram"}},
     {"confidence": 0.415112, "id": "bp-b563f1829b248840", "mapping_method": "heuristic_similarity", "source": {"location": "IAI Area, Asia, without China and GCC", "name": "market for bauxite", "reference product": "bauxite", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Bauxite, at mine", "reference product": "Bauxite, at mine", "unit": "kilogram"}},
@@ -961399,7 +961622,7 @@
     {"confidence": 0.451346, "id": "bp-78077a3ce7f42eda", "mapping_method": "heuristic_similarity", "source": {"location": "RER", "name": "market for orthophthalic acid based unsaturated polyester resin", "reference product": "orthophthalic acid based unsaturated polyester resin", "unit": "kilogram"}, "target": {"location": "RER", "name": "Polyester resin, unsaturated, at plant", "reference product": "Polyester resin, unsaturated, at plant", "unit": "kilogram"}},
     {"confidence": 0.371346, "id": "bp-058fce81a2e9672d", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for orthophthalic acid based unsaturated polyester resin", "reference product": "orthophthalic acid based unsaturated polyester resin", "unit": "kilogram"}, "target": {"location": "RER", "name": "Polyester resin, unsaturated, at plant", "reference product": "Polyester resin, unsaturated, at plant", "unit": "kilogram"}},
     {"confidence": 0.9, "id": "bp-6c1e18e99b2142a4", "mapping_method": "product_checked", "review_ref": "r-3b7bd2b7a95302cc", "source": {"location": "GLO", "name": "market for outside air intake, stainless steel, DN 370", "reference product": "outside air intake, stainless steel, DN 370", "unit": "unit"}, "target": {"location": "RER", "name": "Outside air intake, stainless steel, DN 370, at plant", "reference product": "Outside air intake, stainless steel, DN 370, at plant", "unit": "unit"}},
-    {"confidence": 0.223846, "id": "bp-0c1026538ffb2de1", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for oxalic acid", "reference product": "oxalic acid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acrylic acid, at plant", "reference product": "Acrylic acid, at plant", "unit": "kilogram"}},
+    {"confidence": 0.223846, "id": "bp-0c1026538ffb2de1", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)", "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)", "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)", "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)", "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)", "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)", "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)", "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)", "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"], "reason": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-rare-earth-oxalic-acid"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-e53085cab2e8e418", "source": {"location": "GLO", "name": "market for oxalic acid", "reference product": "oxalic acid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acrylic acid, at plant", "reference product": "Acrylic acid, at plant", "unit": "kilogram"}},
     {"confidence": 0.488939, "id": "bp-1bc04423b8a72d57", "mapping_method": "heuristic_similarity", "source": {"location": "Asia without China", "name": "market for oxygen, liquid", "reference product": "oxygen, liquid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Oxygen, liquid, at plant", "reference product": "Oxygen, liquid, at plant", "unit": "kilogram"}},
     {"confidence": 0.488939, "id": "bp-a9dfd768a446681a", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "market for oxygen, liquid", "reference product": "oxygen, liquid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Oxygen, liquid, at plant", "reference product": "Oxygen, liquid, at plant", "unit": "kilogram"}},
     {"confidence": 0.488939, "id": "bp-0f47b6c80b3b4206", "mapping_method": "heuristic_similarity", "source": {"location": "RAF", "name": "market for oxygen, liquid", "reference product": "oxygen, liquid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Oxygen, liquid, at plant", "reference product": "Oxygen, liquid, at plant", "unit": "kilogram"}},
@@ -963040,7 +963263,7 @@
     {"confidence": 0.30521, "conversion_factor": -1, "id": "bp-54d900989eb2b060", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_reference_flow_sign_review.json#ecoinvent-3.x-to-uvek-2025-technosphere/bp-54d900989eb2b060"], "reason": "Ecoinvent's negative waste reference and UVEK's positive treatment-service reference require opposite exchange signs.", "source_sign": -1, "status": "verified", "target_sign": 1}, "source": {"location": "CH", "name": "market for sewage sludge, 97% water, WWT[U], WW from lorry production", "reference product": "sewage sludge, 97% water, WWT[U], WW from lorry production", "unit": "kilogram"}, "target": {"location": "CH", "name": "Disposal, sludge from pulp and paper production, 25% water, to sanitary landfill", "reference product": "Disposal, sludge from pulp and paper production, 25% water, to sanitary landfill", "unit": "kilogram"}},
     {"confidence": 0.22521, "conversion_factor": -1, "id": "bp-5a239b5b732f050b", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_reference_flow_sign_review.json#ecoinvent-3.x-to-uvek-2025-technosphere/bp-5a239b5b732f050b"], "reason": "Ecoinvent's negative waste reference and UVEK's positive treatment-service reference require opposite exchange signs.", "source_sign": -1, "status": "verified", "target_sign": 1}, "source": {"location": "RoW", "name": "market for sewage sludge, 97% water, WWT[U], WW from lorry production", "reference product": "sewage sludge, 97% water, WWT[U], WW from lorry production", "unit": "kilogram"}, "target": {"location": "CH", "name": "Disposal, sludge from pulp and paper production, 25% water, to sanitary landfill", "reference product": "Disposal, sludge from pulp and paper production, 25% water, to sanitary landfill", "unit": "kilogram"}},
     {"confidence": 0.291847, "conversion_factor": -1, "id": "bp-11c71d11d67b89c3", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_reference_flow_sign_review.json#ecoinvent-3.x-to-uvek-2025-technosphere/bp-11c71d11d67b89c3"], "reason": "Ecoinvent's negative waste reference and UVEK's positive treatment-service reference require opposite exchange signs.", "source_sign": -1, "status": "verified", "target_sign": 1}, "source": {"location": "CH", "name": "market for sewage sludge, dried", "reference product": "sewage sludge, dried", "unit": "kilogram"}, "target": {"location": "CH", "name": "Disposal, raw sewage sludge, to municipal incineration", "reference product": "Disposal, raw sewage sludge, to municipal incineration", "unit": "kilogram"}},
-    {"confidence": 0.211847, "conversion_factor": -1, "id": "bp-d7244bff43b030c4", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_reference_flow_sign_review.json#ecoinvent-3.x-to-uvek-2025-technosphere/bp-d7244bff43b030c4"], "reason": "Ecoinvent's negative waste reference and UVEK's positive treatment-service reference require opposite exchange signs.", "source_sign": -1, "status": "verified", "target_sign": 1}, "source": {"location": "RoW", "name": "market for sewage sludge, dried", "reference product": "sewage sludge, dried", "unit": "kilogram"}, "target": {"location": "CH", "name": "Disposal, raw sewage sludge, to municipal incineration", "reference product": "Disposal, raw sewage sludge, to municipal incineration", "unit": "kilogram"}},
+    {"confidence": 0.211847, "conversion_factor": -1, "id": "bp-d7244bff43b030c4", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (record 4888, separate disposal of already-dried sludge)", "https://unfccc.int/sites/default/files/resource/NID-CHE-2025.pdf#page=132 (Table 3-65, measured net calorific value and cement-kiln emission factors for dried sewage sludge)", "https://www.mdpi.com/2071-1050/12/6/2500 (section 4.1.1, 50 km lorry delivery in a Chinese assessment)"], "profiles": [{"conversion_factor": -1, "review": {"evidence": ["https://zenodo.org/records/24278693 (record 4888, separate disposal of already-dried sludge)", "https://unfccc.int/sites/default/files/resource/NID-CHE-2025.pdf#page=132 (Table 3-65, measured net calorific value and cement-kiln emission factors for dried sewage sludge)", "https://www.mdpi.com/2071-1050/12/6/2500 (section 4.1.1, 50 km lorry delivery in a Chinese assessment)"], "reason": "This rare-earth separation foreground sends dried sludge for treatment separately from wastewater, solvent and other solid wastes. Represent transport of already-dried sludge and its thermal recovery in a clinker kiln. Use the Swiss national inventory's dried-sludge fuel and emission factors for biogenic carbon dioxide and nitrous oxide. Use the 50 km cement-kiln haul from a published Chinese sludge assessment and a native lorry. Include no upstream drying or avoided clinker or fuel credit. This is a treatment-stage proxy. The source region, sludge composition, kiln feed and specific trace pollutant releases are unquantified.", "source_sign": -1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-rare-earth-dried-sludge"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-3e7a9f09cf254719", "source": {"location": "RoW", "name": "market for sewage sludge, dried", "reference product": "sewage sludge, dried", "unit": "kilogram"}, "target": {"location": "CH", "name": "Disposal, raw sewage sludge, to municipal incineration", "reference product": "Disposal, raw sewage sludge, to municipal incineration", "unit": "kilogram"}},
     {"confidence": 0.266604, "id": "bp-302c59b4646a44de", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_sewer_grid_review.json"], "reason": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently.", "source_sign": 1, "status": "verified", "target_sign": 1}, "review_ref": "r-828bf97ed9bf0a13", "source": {"location": "GLO", "name": "market for sewer grid, 1.1E10l/year, 242 km", "reference product": "sewer grid, 1.1E10l/year, 242 km", "unit": "kilometer"}, "target": {"location": "CH", "name": "Sewer grid, class 2", "reference product": "Sewer grid, class 2", "unit": "kilometer"}, "technosphere_information_loss": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently."},
     {"confidence": 0.29023, "id": "bp-49428ddf6ac0ba91", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_sewer_grid_review.json"], "reason": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently.", "source_sign": 1, "status": "verified", "target_sign": 1}, "review_ref": "r-828bf97ed9bf0a13", "source": {"location": "GLO", "name": "market for sewer grid, 1.6E8l/year, 6 km", "reference product": "sewer grid, 1.6E8l/year, 6 km", "unit": "kilometer"}, "target": {"location": "CH", "name": "Sewer grid, class 5", "reference product": "Sewer grid, class 5", "unit": "kilometer"}, "technosphere_information_loss": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently."},
     {"confidence": 0.263232, "id": "bp-b7c861de46cf35e8", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_sewer_grid_review.json"], "reason": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently.", "source_sign": 1, "status": "verified", "target_sign": 1}, "review_ref": "r-828bf97ed9bf0a13", "source": {"location": "GLO", "name": "market for sewer grid, 1E9l/year, 30 km", "reference product": "sewer grid, 1E9l/year, 30 km", "unit": "kilometer"}, "target": {"location": "CH", "name": "Sewer grid, class 4", "reference product": "Sewer grid, class 4", "unit": "kilometer"}, "technosphere_information_loss": "Reviewed cut-off sewer-infrastructure proxy: match the documented wastewater-plant capacity class, person equivalents, network length and 100-year lifetime including renovation after 70 years. Both source and target supply one kilometre of physical sewer infrastructure with positive reference production. Preserve incoming length and sign with factor +1; do not scale by the total network length or by the annual wastewater throughput. Source title lengths can be rounded; the inspected descriptions establish the matching classes. This is construction infrastructure, not wastewater treatment. UVEK's Swiss construction, materials, energy, end-of-life, water and emission inventories replace those in ecoinvent. Source markets and RoW construction use the CH proxy; geographic supply mixes are not reconstructed. Technology, vintage, background and LCIA equivalence are not established. Preserve caller uncertainty, formulas, foreground suppliers and separate emissions. No extra infrastructure or sewage-treatment demand is added, and no volumetric conversion or omission is approved. Cross-system-model conversion remains unsupported; reverse correspondences are inspected independently."},
@@ -967223,7 +967446,7 @@
     {"confidence": 0.371346, "id": "bp-d76dfb585871329d", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "orthophthalic acid based unsaturated polyester resin production", "reference product": "orthophthalic acid based unsaturated polyester resin", "unit": "kilogram"}, "target": {"location": "RER", "name": "Polyester resin, unsaturated, at plant", "reference product": "Polyester resin, unsaturated, at plant", "unit": "kilogram"}},
     {"confidence": 0.788654, "id": "bp-5b94940d9e515ee3", "mapping_method": "heuristic_similarity", "source": {"location": "RER", "name": "outside air intake production, stainless steel, DN 370", "reference product": "outside air intake, stainless steel, DN 370", "unit": "unit"}, "target": {"location": "RER", "name": "Outside air intake, stainless steel, DN 370, at plant", "reference product": "Outside air intake, stainless steel, DN 370, at plant", "unit": "unit"}},
     {"confidence": 0.9, "id": "bp-99abac5c49990509", "mapping_method": "product_checked", "review_ref": "r-3b7bd2b7a95302cc", "source": {"location": "RoW", "name": "outside air intake production, stainless steel, DN 370", "reference product": "outside air intake, stainless steel, DN 370", "unit": "unit"}, "target": {"location": "RER", "name": "Outside air intake, stainless steel, DN 370, at plant", "reference product": "Outside air intake, stainless steel, DN 370, at plant", "unit": "unit"}},
-    {"confidence": 0.223846, "id": "bp-7c7f45b80cac8321", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "oxalic acid production", "reference product": "oxalic acid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acrylic acid, at plant", "reference product": "Acrylic acid, at plant", "unit": "kilogram"}},
+    {"confidence": 0.223846, "id": "bp-7c7f45b80cac8321", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)", "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)", "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)", "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)", "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)", "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)", "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)", "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)", "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"], "reason": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-rare-earth-oxalic-acid"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-e53085cab2e8e418", "source": {"location": "CN", "name": "oxalic acid production", "reference product": "oxalic acid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acrylic acid, at plant", "reference product": "Acrylic acid, at plant", "unit": "kilogram"}},
     {"confidence": 0.223846, "id": "bp-4269c287cc7efdbb", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "oxalic acid production", "reference product": "oxalic acid", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acrylic acid, at plant", "reference product": "Acrylic acid, at plant", "unit": "kilogram"}},
     {"confidence": 0.251158, "id": "bp-dc79ada20a102518", "mapping_method": "heuristic_similarity", "source": {"location": "RER", "name": "oxidation of butane", "reference product": "acetic acid, without water, in 98% solution state", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acetic acid, 98% in H2O, at plant", "reference product": "Acetic acid, 98% in H2O, at plant", "unit": "kilogram"}},
     {"confidence": 0.171158, "id": "bp-8f3d6f2119ff328f", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "oxidation of butane", "reference product": "acetic acid, without water, in 98% solution state", "unit": "kilogram"}, "target": {"location": "RER", "name": "Acetic acid, 98% in H2O, at plant", "reference product": "Acetic acid, 98% in H2O, at plant", "unit": "kilogram"}},
@@ -978004,14 +978227,6 @@
       ],
       "rationale": "Only the exact independently inspected ecoinvent 3.9 cut-off profile is reviewed. Source and complete native product references are positive one matching kg, metre or equipment unit as applicable. Factor +1 preserves signed caller quantities, supported uncertainty, formulas, foreground ownership and separate emissions; other versions, patches, system models and reverse routes gain no approval. Use each complete native production inventory once; it replaces the source upstream production model, including its internal uncertainty/formulas. Technology, allocation, regional supply, upstream energy, vintage, native biosphere exclusions and modelling correlations differ. Score differences remain unquantified; no LCI, LCIA or stochastic equivalence is established. Market wrappers retain every original producer entry/share and finished-product freight quantity, with supported exchange uncertainty, separately and without renormalization. Complete native product replaces each original producer. Internal producer distributions are not reconstructed. Whole native freight includes operation and relevant infrastructure; final delivery is distinct from raw-material freight inside native production. No second vehicle, port, infrastructure, product loss, payload, yield, purity, lifetime or efficiency multiplier is added. Packed hydrated lime is Ca(OH)2, not quicklime/CaO or loose lime. The exact source market has one positive kg of the inspected Swiss packed producer and three final freight entries. Use complete packed native lime once, with its existing loose-lime input, packing and heat. Do not add packing again or convert by CaO/Ca(OH)2 molar mass. Native CH is retained for source CH; regional delivery fleets and upstream releases differ."
     },
-    "r-20bbf315e17b8d59": {
-      "limitations": [
-        "Identity-level comparison only; inventory composition and LCIA equivalence are not verified.",
-        "Lead-acid battery chemistry replaces lithium-ion chemistry; a lorry starter battery is not equivalent to stationary storage, so the proxy stays low-confidence.",
-        "Screening flags: geographic_proxy"
-      ],
-      "rationale": "Lead-acid battery chemistry replaces lithium-ion chemistry; a lorry starter battery is not equivalent to stationary storage, so the proxy stays low-confidence."
-    },
     "r-20c04486fa5543ce": {
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR4_REO_AU-MY_MtWeld_Monazite, row 18)",
@@ -979550,6 +979765,14 @@
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact treatment of sewage sludge, 70% water, WWT, WW from wafer fabrication, municipal incineration FAE / CH / kg external exchange with a warning. All inspected direct service comments for wafer fabrication document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. This direct industrial residue treatment has active operation inputs and releases; preserve separately listed foreground treatment and emissions. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
     },
+    "r-3e7a9f09cf254719": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 4888, separate disposal of already-dried sludge)",
+        "https://unfccc.int/sites/default/files/resource/NID-CHE-2025.pdf#page=132 (Table 3-65, measured net calorific value and cement-kiln emission factors for dried sewage sludge)",
+        "https://www.mdpi.com/2071-1050/12/6/2500 (section 4.1.1, 50 km lorry delivery in a Chinese assessment)"
+      ],
+      "rationale": "This rare-earth separation foreground sends dried sludge for treatment separately from wastewater, solvent and other solid wastes. Represent transport of already-dried sludge and its thermal recovery in a clinker kiln. Use the Swiss national inventory's dried-sludge fuel and emission factors for biogenic carbon dioxide and nitrous oxide. Use the 50 km cement-kiln haul from a published Chinese sludge assessment and a native lorry. Include no upstream drying or avoided clinker or fuel credit. This is a treatment-stage proxy. The source region, sludge composition, kiln feed and specific trace pollutant releases are unquantified."
+    },
     "r-3ee8ce472425374f": {
       "evidence": [
         "brightpath/data/export/uvek_separator_grids_39_review.json"
@@ -980681,6 +980904,15 @@
         "The complete background-residue contribution and associated credits are omitted, not assigned zero impact or treated as scientifically equivalent. Preserve full caller-owned exchange details in the loss report, including sign, uncertainty and formula. Foreground suppliers, production and separate emissions remain intact. No moisture-based scaling, broad keyword omission or reverse reconstruction is inferred."
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact market for sewage sludge, 75% water, WWT, WW from LCD production / GLO / kg external exchange with a warning. All inspected direct service comments for LCD production document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. The market supplies 100% treatment of its own industrial residue plus freight; omit that market freight too. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
+    },
+    "r-57302f6b75bc279e": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1442, stationary battery mass and separate scrap handoff)",
+        "https://doi.org/10.1016/j.rser.2014.10.072 (valve-regulated stationary battery)",
+        "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf#page=106 (Table 45, stationary UPS battery bill of materials)",
+        "UVEK 2025 Lead acid battery, for lorry, native assembly electricity and heat only"
+      ],
+      "rationale": "This stationary storage inventory specifies a valve-regulated lead-acid battery and records its manufacturing mass and the same mass of separate scrap. Use the UPS Product Environmental Footprint rules' bill of materials per kilogram for the stationary battery. Represent the glass mat with the native glass fibre and model antimony with primary supply. Use only native inventory electricity and heat from the native lead-acid battery to represent assembly and formation. Keep the CLIC battery mass, storage capacity and scrap demand. Final delivery, direct lead releases, glass mat conversion and stationary plant utilities remain unquantified."
     },
     "r-57679fe766f85fc8": {
       "evidence": [
@@ -987420,6 +987652,16 @@
         "The complete background contribution and its credits are omitted, not assigned zero impact or treated as scientifically equivalent. Preserve full caller-owned exchange details in the loss report, including sign, uncertainty and formula. Foreground suppliers, production and separately listed emissions remain intact. No broad keyword omission, moisture scaling or reverse reconstruction is inferred."
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact treatment of bottom ash, MSWI-WWT-SLF, waste polyethylene terephthalate, slag compartment / GLO / kg external exchange with a warning. The inspected direct treatment comments explicitly document 0% biogenic carbon in these boiler-condensate, mineral-oil-storage, heat-carrier and wastewater/landfill-treatment residue chains. No dedicated complete UVEK counterpart for this residue and fate route was established. Manufacturing, fertilizer production, other-industry sludge, generic material supply and standalone landfill components do not establish the same treatment boundary. The direct residue service has active treatment inputs and emissions; separately listed foreground treatment and emissions remain intact. Exclude treatment burdens, metal/leachate releases, downstream handling and associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
+    },
+    "r-e53085cab2e8e418": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (records 4865 and 4888, oxalic acid for solvent extraction and precipitation)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (rare earth oxide inventories)",
+        "https://sergiarfelis.com/wp-content/uploads/2024/10/Oxalic-acid-production.pdf#page=7 (public plant survey, Tables 1 and 2 and shared production allocation)",
+        "https://oxaquim.com/pdf-productos/superextra-specifications-EN.pdf#page=1 (producer's commercial oxalic acid dihydrate assay)",
+        "https://www.osti.gov/pages/servlets/purl/1808739#page=5 (commercial oxalic acid dihydrate as the precipitation reagent)"
+      ],
+      "rationale": "These rare earth oxide producers use oxalic acid as a precipitation reagent. Use the measured Spanish sugar-oxidation production route and represent supply per kg of active oxalic acid. The measured commercial product is represented at the plant's specified 99.9 percent dihydrate grade. Convert its anhydrous content inside the helper and preserve the active-kg demands. Allocate 91 percent of shared inputs to oxalic acid as in the published economic allocation. Use UVEK nitric acid on its active basis and add a latent-heat allowance for removal of excess carrier water as a lower bound on concentration demand. Major reagents, grid power, kiln fuel, water and reagent freight use public plant data. Other auxiliaries, packaging, process releases, effluent and final product delivery are unquantified. The European sugar route is a supply proxy for the original propylene route and global market."
     },
     "r-e53ee303a900eaf5": {
       "evidence": [
