@@ -508,6 +508,9 @@ def apply_uvek_import_recipes(
                     )
                 exchange.update(dict(zip(FIELDS, identity(dependency), strict=True)))
                 exchange["type"] = "technosphere"
+            if exchange["type"] == "technosphere":
+                # Keep shared helpers identical when only one migration path rewrites this alias.
+                exchange["product"] = exchange["reference product"]
             dataset["exchanges"].append(exchange)
         return dataset
 

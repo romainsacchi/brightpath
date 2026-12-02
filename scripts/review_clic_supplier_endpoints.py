@@ -18153,6 +18153,8 @@ def reviewed_clic_endpoints():
     reviews["bp-05e536a8f677ffd7"] = _reviewed_premise_mdea_capture()
     reviews.update(_reviewed_premise_waste_and_biomethane())
     reviews.update(_reviewed_premise_workbook_endpoints())
+    reviews.update(_reviewed_image_tiam_endpoints())
+    reviews.update(_reviewed_tiam_geothermal_endpoints())
     reviews.update(_reviewed_premise_cast_iron_waste())
     reviews.update(_reviewed_premise_methyl_chloride())
     reviews.update(_reviewed_weber_unspecified_solvent())
@@ -18664,6 +18666,204 @@ def _reviewed_premise_cast_iron_waste():
         ],
     }
     return decisions
+
+
+def _reviewed_image_tiam_endpoints():
+    """Reconstruct only the materials specified by the selected CLIC inventories."""
+    pelamis = "https://doi.org/10.1007/s11367-018-1504-2"
+    chemical_utilities = "https://research.fs.usda.gov/download/treesearch/64106.pdf#page=84"
+    archive = "https://zenodo.org/records/24278693"
+
+    def input_exchange(name, location, unit, amount):
+        return {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+
+    chemical_services = [
+        input_exchange("Electricity, medium voltage, at grid", "RER", "kilowatt hour", 0.333),
+        input_exchange("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 2),
+        input_exchange("Tap water, at user", "RER", "kilogram", 24),
+        input_exchange("Transport, freight, lorry, fleet average", "RER", "ton kilometer", 0.5),
+    ]
+    mxda_molar_mass = 136.20
+    # Recover unreacted xylene. The patent reports selectivity and hydrogenation yield separately.
+    mxda_yield = 0.68 * 0.96
+    dmp_molar_mass = 265.40
+    reviews = {}
+    entries = (
+        (
+            "bp-55a841faae9fa9c8",
+            "clic-cellulase-fermentation-preparation",
+            "Cellulase preparation, at biorefinery",
+            "cellulase preparation",
+            "US",
+            [
+                input_exchange("Maize starch, at plant", "DE", "kilogram", 0.206 * 162.14 / 180.16 / 0.86),
+                input_exchange("Ammonia, liquid, at regional storehouse", "RER", "kilogram", 0.008),
+                input_exchange("Sulphur dioxide, liquid, at plant", "RER", "kilogram", 0.001),
+                input_exchange("Tap water, at user", "RER", "kilogram", 0.825),
+                input_exchange("Electricity, medium voltage, at grid", "US", "kilowatt hour", 0.271),
+                {
+                    "name": "Carbon dioxide, non-fossil",
+                    "categories": ["air"],
+                    "type": "biosphere",
+                    "unit": "kilogram",
+                    "amount": 0.165,
+                },
+            ],
+            "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published "
+            "on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based "
+            "electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed "
+            "on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity "
+            "are unresolved. US electricity represents the installation and the available native European "
+            "material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; "
+            "the archive does not establish dry active-protein equivalence.",
+            [
+                archive + " (records 1453 and 1489, archived cellulase intent)",
+                "https://zenodo.org/records/4491825 (Morales et al., supplementary Table S.6)",
+                "https://doi.org/10.1016/j.biteb.2020.100549 (liquid-preparation reference basis)",
+                "Exact UVEK 2025 maize starch inventory, 14% water",
+            ],
+        ),
+        (
+            "bp-4a404acf0533fc8b",
+            "clic-pelamis-xylylenediamine",
+            "m-Xylylenediamine, delivered to curing-agent plant",
+            "m-xylylenediamine",
+            "RER",
+            [
+                input_exchange("Xylene, at plant", "RER", "kilogram", 106.17 / mxda_molar_mass / mxda_yield),
+                input_exchange(
+                    "Ammonia, liquid, at regional storehouse",
+                    "RER",
+                    "kilogram",
+                    2 * 17.03 / mxda_molar_mass / mxda_yield,
+                ),
+                input_exchange(
+                    "Hydrogen production, steam methane reforming of natural gas, 25 bar",
+                    "CH",
+                    "kilogram",
+                    4 * 2.016 / mxda_molar_mass / 0.96,
+                ),
+                *chemical_services,
+            ],
+            "The Pelamis curing-agent bill specifies m-xylylenediamine, represented in the archive by "
+            "meta-phenylene diamine. Its version migration reaches the resorcinol rule. Replace only that "
+            "foreground use with the documented xylene-to-diamine material balance. Use native mixed xylene "
+            "as the feed proxy, recover unreacted xylene in the balance, and use the published selectivity "
+            "and hydrogenation yield. Apply generic chemical utilities and 500 km European road delivery. "
+            "Xylene separation, ammonia and solvent recovery, catalyst, and plant emissions are uncertain.",
+            [
+                pelamis + " (corrected supplementary Table S1.6)",
+                "https://patents.google.com/patent/US7528284B2/en (Example 1)",
+                chemical_utilities,
+            ],
+        ),
+        (
+            "bp-e0d99723a54a3a56",
+            "clic-pelamis-dmp30",
+            "DMP-30 curing accelerator, delivered to curing-agent plant",
+            "2,4,6-tris(dimethylaminomethyl)phenol",
+            "RER",
+            [
+                input_exchange("Phenol, at plant", "RER", "kilogram", 94.11 / dmp_molar_mass / 0.95),
+                input_exchange("Dimethylamine, at plant", "RER", "kilogram", 3 * 45.08 / dmp_molar_mass / 0.95),
+                input_exchange(
+                    "Formaldehyde, production mix, at plant", "RER", "kilogram", 3 * 30.03 / dmp_molar_mass / 0.95
+                ),
+                *chemical_services,
+            ],
+            "The Pelamis curing-agent bill specifies DMP-30, represented in the archive by o-aminophenol. "
+            "Keep the reported DMP-30 mass using the published phenol, dimethylamine and formaldehyde "
+            "route, with an assumed 95% yield. Apply generic chemical utilities and 500 km European "
+            "road delivery. Commercial formulation, purification releases and delivery distance remain uncertain.",
+            [
+                pelamis + " (corrected supplementary Table S1.6)",
+                "https://patents.google.com/patent/US4107239A/en",
+                chemical_utilities,
+            ],
+        ),
+    )
+    for rule_id, recipe_id, name, product, location, inputs, reason, evidence in entries:
+        reviews[rule_id] = {
+            "target": {"recipe_ref": recipe_id},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": name,
+                "reference product": product,
+                "location": location,
+                "unit": "kilogram",
+                "inputs": inputs,
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    return reviews
+
+
+def _reviewed_tiam_geothermal_endpoints():
+    """Qualify native supplies for the retained geothermal workbook uses."""
+    workbook = "Premise premise-CLIC-UVEK, retained lci-geothermal.xlsx"
+    records = (
+        (
+            ("bp-733eb97224a9112c", "bp-4222fd0d4242fc23"),
+            _native("Benzene, at plant", "RER", "kilogram"),
+            "Keep the recorded benzene mass used in the geothermal heat inventory. The native European "
+            "plant supplies the same chemical and includes inbound supplies. Its factory-gate boundary "
+            "excludes finished-product delivery, whose route is unspecified in the retained workbook.",
+        ),
+        (
+            ("bp-42634b9d047c55a5",),
+            _native("Electricity, high voltage, at grid", "RAF", "kilowatt hour"),
+            "Use the regional African high-voltage grid for deep-well stimulation. The retained scenario "
+            "identifies no country within Africa. Keep the kWh demand; the native regional grid covers a "
+            "narrower country sample with a different hydro and fossil mix.",
+        ),
+        (
+            ("bp-aa17a8203063bba2",),
+            _native("Electricity, medium voltage, at grid", "JP", "kilowatt hour"),
+            "Use the Japanese medium-voltage grid for well-drilling equipment. Preserve delivered kWh "
+            "and the separate diesel service. Native transformation represents a different mix of direct "
+            "generation and upstream voltage conversion and uses its own network losses.",
+        ),
+        (
+            ("bp-7af40df577c2d6ab",),
+            _native("Cellulose fibres (injected), at regional storage", "CH", "kilogram"),
+            "The geothermal workbook uses this material as a fibre input to drilling fluid. The native "
+            "stock supplies uninstalled cellulose fibre by kilogram. Keep its mass and the separately "
+            "modelled drilling work. The biomass source, fibre specification and delivery differ.",
+        ),
+    )
+    reviews = {
+        rule_id: {
+            "target": target,
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": [workbook, "Exact UVEK 2025 supplier inventory"],
+        }
+        for rule_ids, target, reason in records
+        for rule_id in rule_ids
+    }
+    reviews["bp-0e06c5c52d7be464"] = {
+        "target": {"recipe_ref": "geothermal-36-drilling-waste"},
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The retained geothermal workbook purchases the same reviewed drilling-waste treatment. "
+            "The original 3.6 composition is retained through the 3.12 hub for these precise uses. "
+            "The exact hub market retains the negative waste reference and both treatment options, "
+            "with different freight. Keep the workbook's mass and sign-convert once to the existing "
+            "UVEK treatment service."
+        ),
+        "evidence": [
+            workbook,
+            "brightpath/data/export/uvek_geothermal_36_market_recipe_review.json",
+            "Exact ecoinvent 3.12 drilling-waste market reference sign and treatment routes",
+        ],
+    }
+    return reviews
 
 
 def _reviewed_premise_workbook_endpoints():

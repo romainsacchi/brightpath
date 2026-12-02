@@ -15,6 +15,11 @@ def test_market_replay_is_atomic_idempotent_and_keeps_existing_wastewater_profil
     evidence = json.loads((DATA_DIR.parent.parent / REVIEW_PATH).read_text())
     resource = deepcopy(load_uvek_technosphere_resource())
     wastewater = next(r for r in evidence["records"] if "wastewater" in r["recipe_id"])
+    # Replay the historical review before later hub-profile approvals.
+    parents = {rule["id"]: rule for rule in resource["replace"]}
+    for row in evidence["records"]:
+        profiles = parents[row["rule_id"]]["reference_flow_sign_review"]["profiles"]
+        profiles[:] = [profile for profile in profiles if profile["source_profile"]["version"] != "3.12"]
     old = deepcopy(resource)
     for row in evidence["records"]:
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
