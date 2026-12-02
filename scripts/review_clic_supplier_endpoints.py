@@ -17984,6 +17984,46 @@ def reviewed_clic_endpoints():
         ],
     }
     reviews["bp-4335e9c5e2d93a7f"] = reviews["bp-b47c8547ff19ec86"]
+    glass_retirement_evidence = [
+        "https://zenodo.org/records/24278693 (records 1839 and 1840, matched coated flat glass and waste glass)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, solar field coated flat glass)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf "
+        "(Table 1 and Figure 45, Swiss coated and uncoated flat glass treatment)",
+        "Exact UVEK 2025 Disposal, flat glass, as building waste reference and downstream service demands",
+    ]
+    glass_retirement_reason = (
+        "The solar plant retirement records the full installed coated flat glass mass as a separate waste stream. "
+        "Use the native Swiss flat glass treatment scenario for one kilogram of already removed glass. "
+        "Keep the native sorting, type B and E landfill, and municipal incineration services, with their freight "
+        "and sequential treatment demands. Exclude the native deconstruction operation. "
+        "This replaces the archived mixed treatment market with a Swiss coated flat glass scenario, with "
+        "different route shares and ash handling. It establishes neither actual heliostat recycler acceptance "
+        "nor a recovered product credit. Convert the recorded negative waste exchange once to positive demand."
+    )
+    reviews["bp-954bd1c433edd37a"] = {
+        "target": {"recipe_ref": "clic-coated-flat-glass-treatment-after-removal"},
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": glass_retirement_reason,
+        "evidence": glass_retirement_evidence,
+        "recipe": {
+            "name": "Treatment, coated flat glass, after removal",
+            "reference product": "treatment of coated flat glass after removal",
+            "location": "CH",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, "CH", "kilogram"), "type": "technosphere", "amount": amount}
+                for name, amount in (
+                    ("Disposal, construction waste, to final disposal type B", 0.6625),
+                    ("Disposal, flat glass as construction waste, to final disposal type E", 0.105),
+                    ("Disposal, flat glass as construction waste, to municipal waste incineration", 0.055),
+                    ("Mixed construction and demolition waste to sorting", 0.75 + 0.1975),
+                )
+            ],
+            "rationale": glass_retirement_reason,
+            "evidence": glass_retirement_evidence,
+        },
+    }
     return reviews
 
 

@@ -7550,7 +7550,17 @@ refractory, stone wool and glass fibre. Use the native landfill for
 mixed mineral construction waste. Both links book positive treatment
 demand on the archived mass. The native services start at waste receipt
 and use their own moisture, emissions and energy recovery assumptions.
+
+The retired glass mass equals the purchased solar field coated flat
+glass. The helper uses the downstream services of the native Swiss flat
+glass disposal model after removal. It retains sorting, type B and E
+landfill and municipal incineration, with the freight and sequential
+treatments included in those services. The Swiss model covers coated
+flat glass and uses a different route mix and ash treatment from the
+archived market. The model gives no assurance of a particular heliostat
+recycler accepting the glass.
 `Gasa et al., Table 2 and the decommissioning boundary <https://doi.org/10.1016/j.est.2022.105219>`_,
+`FOEN construction-waste inventory, Table 1 and Figure 45 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_,
 `Published CLIC archive, records 1839 and 1840 <https://zenodo.org/records/24278693>`_.
 
 The SHIFT6m and Fairphone component inventories and three RAWCLIC metal

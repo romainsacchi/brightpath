@@ -321914,6 +321914,37 @@
         }
       }
     },
+    "bp-954bd1c433edd37a": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, construction waste, to final disposal type B","Disposal, construction waste, to final disposal type B","CH","kilogram"],"inventory_sha256": "db981069c9d0fff965d653fad74ab16a3e125df57144e5d76bdea84ec027f9e1","metadata_sha256": "3ec65674008391b852792737602be00d51d99956000439a33b4eec0a78832f90","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Disposal, flat glass as construction waste, to final disposal type E","Disposal, flat glass as construction waste, to final disposal type E","CH","kilogram"],"inventory_sha256": "e0fa447e087827b30aa3f367d35cb390cb2f0485bd223486ea473bfc1775c7e6","metadata_sha256": "dd72d38605b0ed71770d610874602e8b00d2b288bb48fc3065a45bec6659b0a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, flat glass as construction waste, to municipal waste incineration","Disposal, flat glass as construction waste, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "c85e32923d66d3dd28c5e1b2b6f41e4c663b176ff9a3b9fe1ec08886aa572567","metadata_sha256": "5cc872677ff265937b1ceb7eab7bcca654801b42579ea039a7a4c243bcdb0524","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Mixed construction and demolition waste to sorting","Mixed construction and demolition waste to sorting","CH","kilogram"],"inventory_sha256": "bbab0351525c772415b85bcfc57590067059cd49ba2a891bd1bd214de1087697","metadata_sha256": "965925295faf413f2ee6e5e3adfe3559751642e122097243ef26a3bc327964ea","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "coated solar field glass retirement after removal",
+      "fingerprint": "f0f9e58ea0ade9b7733c560ee87e252ce2c252d5d76b2895a337728e9ddbba22",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (records 1839 and 1840, matched coated flat glass and waste glass)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, solar field coated flat glass)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Table 1 and Figure 45, Swiss coated and uncoated flat glass treatment)",
+        "Exact UVEK 2025 Disposal, flat glass, as building waste reference and downstream service demands"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "The solar plant retirement records the full installed coated flat glass mass as a separate waste stream. Use the native Swiss flat glass treatment scenario for one kilogram of already removed glass. Keep the native sorting, type B and E landfill, and municipal incineration services, with their freight and sequential treatment demands. Exclude the native deconstruction operation. This replaces the archived mixed treatment market with a Swiss coated flat glass scenario, with different route shares and ash handling. It establishes neither actual heliostat recycler acceptance nor a recovered product credit. Convert the recorded negative waste exchange once to positive demand.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","CH","kilogram"],"inventory_sha256": "35d09b412b7cca902ffa8bba8a10530cc3e1208ae16361c3c7ba44cadab897bf","metadata_sha256": "8a851041c5101c84033881be61c4cac9e1907a8a82a8f1a698c1482b118108e2","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-9556f35f2b5679a7": {
       "disposition": "reject",
       "family": "forest-road wood products",
