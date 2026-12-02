@@ -3,6 +3,46 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for acetoacetic acid",
+        "acetoacetic acid",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.1,
+      "archived_amount_sign": 1,
+      "basis": "Zhang labels the organometallic binder reagent acetic acid and links an inconsistent acetoacetic acid dataset. The related organometallic PVDF inventory names the same reagent and purchase amount. Restore the active acetic acid supplier in the archived source release and preserve the mass.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang, inventory_chemical row 52)",
+        "https://clic.psi.ch/datasets/polyvinylidene-fluoride-production-organometallic-polymerisation/versions/1.0.0/ (related recipe, acetic acid reagent)",
+        "https://doi.org/10.1021/acssuschemeng.1c05350 (Hu et al., organometallic PVDF)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1316,
+          "consumer_publication": 4441,
+          "exchange_index": 3,
+          "supplier_identity": [
+            "market for acetic acid, without water, in 98% solution state",
+            "acetic acid, without water, in 98% solution state",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ei_3.9.1_cutoff",
+          "runtime_owner": {
+            "code": "c078864363df14158335dd4ea6f9aec2",
+            "identity": [
+              "binder production, PVDF, for SIB battery",
+              "binder, PVDF",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ferrochromium, high-carbon, 55% Cr",
         "ferrochromium, high-carbon, 55% Cr",
         "GLO",

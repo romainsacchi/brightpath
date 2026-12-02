@@ -3488,6 +3488,37 @@ grade of the sodium fluoride credited in CLIC.
 `High-purity sodium hexafluorophosphate, WO2024194893A1 <https://patents.google.com/patent/WO2024194893A1/en>`_,
 `Pingquan fluorides assessment, Figure 3-23 and Table 3-54 <https://www.pingquan.gov.cn/main/file/uploads/file/20150703/1435894144326_%E5%B9%B3%E6%B3%89%E9%95%BF%E5%9F%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B43.3%E4%B8%87%E5%90%A8%E9%AB%98%E7%BA%AF%E6%B0%9F%E7%9B%90%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf>`_.
 
+The fresh sodium fluoride purchase in record 1331 uses the EPA's
+documented soda-ash and hydrogen-fluoride route. Its helper models
+dry salt, boiler heat, filtration electricity, and carbon dioxide
+from the carbonate reaction. The plant recycles process liquor and
+scrubber water. The recorded purchase and the separate recycled
+fluoride credit retain their amounts. The recovered grade and the
+scope of the credit still need evidence.
+`U.S. EPA sodium fluoride plant 20301, Figure 38 and Table 19 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT>`_,
+`Zhang et al., inventory workbook, rows 98 and 110 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
+
+The NMMT cell uses the native polyethylene-supported separator by
+kilogram. Its coating and manufacturing process approximate the
+published polyethylene/polypropylene membrane. The nickel carbonate
+recipe uses a focused helper for nickel sulfate from refined nickel
+and sulfuric acid. It supplies the dry-equivalent mass used in the
+aqueous recipe. The PVDF binder uses native mixed butene and the
+reviewed European merchant hydrogen supply. The workbook names
+acetic acid for a reagent linked as acetoacetic acid. The same scoped
+correction applies in Premise and the audit, with the original mass.
+`Zhang et al., section 2.2.2 and Table 1 <https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf>`_,
+`Zhang et al., binder workbook rows 45–57 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`Argonne GREET nickel sulfate model, section 2.1 <https://downloads.regulations.gov/NHTSA-2022-0075-0024/attachment_7.pdf>`_.
+
+The sodium-ion electrolyte's dimethyl carbonate uses a public commercial
+oxidative-carbonylation balance for purified solvent. The helper includes
+native feedstock and utilities, incoming freight, and treatment of the
+reported liquid wastes and purge. It uses externally supplied carbon
+monoxide and records the separated carbon dioxide as a release. Catalyst
+makeup and net cooling water remain unquantified.
+`Garcia-Herrero et al., Table 3 and oxidative-carbonylation process <https://doi.org/10.1021/acssuschemeng.5b01515>`_.
+
 The BAT4EVER lithium cobalt oxide inventory uses native lithium carbonate
 and Swiss deionised water. Its cobalt metal purchase is the workbook's
 explicit proxy for cobalt oxide. The conversion uses native cobalt metal
@@ -16127,6 +16158,19 @@ Table S12 allocates the production burden between the steel and
 vanadium slag. The conversion preserves that allocation.
 `Weber et al., supporting Tables S11–S13 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `Published CLIC archive, records 1407 and 1417 <https://zenodo.org/records/24278693>`_.
+
+The vanadium slag inventory's legacy coal market splits across several
+regions during version migration. Site records describe local South
+African kiln coal for the common cast-iron and slag process. Its scoped
+approval uses native South African regional-storage supplies and preserves
+the total coal mass. The cast-iron inventory sends all three migrated
+shares of its dust market to native residual landfill for unalloyed
+electric arc furnace dust. Separate slag recovery and disposal still
+need their own review. The magnetite record uses native hazardous
+incineration for its spent solvent and mineral oil at the recorded masses.
+The earlier review of the combined waste quantities remains open.
+`UNIDO, Highveld process and local coal <https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23>`_,
+`Published CLIC archive, records 1407, 1415 and 1417 <https://zenodo.org/records/24278693>`_.
 
 Weber's pre-reduced magnetite inventory (1415) buys conventional tap
 water separately from process water. The native South African tap-water

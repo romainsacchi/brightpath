@@ -41655,7 +41655,9 @@
         "UVEK 2025 Single-Si wafer, photovoltaics, at plant, CN",
         "https://zenodo.org/records/24278693 (record 1325, NMVP product formula and acid supplies)",
         "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors, organometallic PVDF, rows 39–50)",
-        "https://zenodo.org/records/24278693 (record 3821, active acetic acid purchase)"
+        "https://zenodo.org/records/24278693 (record 3821, active acetic acid purchase)",
+        "https://zenodo.org/records/24278693 (records 1316)",
+        "https://clic.psi.ch/datasets/polyvinylidene-fluoride-production-organometallic-polymerisation/versions/1.0.0/"
       ],
       "foregrounds": [
         {"code": "1f0011adea8e5bf38b140e70dc47febc","identity": ["lithium acetate synthesis, baseline supply scenario","lithium acetate","GLO","kilogram"]
@@ -41679,9 +41681,11 @@
         {"code": "b8df2b3900d96bee949de10df714ac35","identity": ["NMVP production, Na4MnV(PO4)3","NMVP","RER","kilogram"]
         },
         {"code": "c074980cd8bb5916835fe2df8a532cb2","identity": ["polyvinylidene fluoride production, organometallic polymerisation","polyvinylidene fluoride","Europe without Switzerland","kilogram"]
+        },
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
         }
       ],
-      "reason": "The reviewed BAT4EVER acetate syntheses count active acetic acid from the molecular mass of the reagent. The original workbook names the water-free basis in the 98% commercial solution. The archived ecoinvent 3.12 market link keeps that basis and the native European carbonylation inventory also counts active kilograms. Preserve the recorded mass and separate inputs. The native supply uses European plant-gate production in place of the global mix and finished acid distribution. The distribution difference is material for marine and terrestrial eutrophication and land use in the supplier screen. The acetate scenario variants record the same acid input. The Chinese wafer fabrication inventory specifies acetic acid on the active basis. The native counterpart uses the European active-mass supplier. The native mix and final distribution boundary differ. Preserve the active reagent mass and the separately recorded water. The NMVP precursor explicitly purchases active acetic acid supplied in 98% solution as an organic reagent. Keep the active acid mass and separately recorded solvents, reagents and utilities. The organometallic PVDF route buys active acetic acid supplied in 98% solution. The archived quantity matches the original purchase and stays on the active kilogram basis. Reuse the existing European plant-gate supply. Preserve the separate borohydride, water and manufacturing exchanges. The native supplier uses its own production inputs and ends before finished acid delivery.",
+      "reason": "The reviewed BAT4EVER acetate syntheses count active acetic acid from the molecular mass of the reagent. The original workbook names the water-free basis in the 98% commercial solution. The archived ecoinvent 3.12 market link keeps that basis and the native European carbonylation inventory also counts active kilograms. Preserve the recorded mass and separate inputs. The native supply uses European plant-gate production in place of the global mix and finished acid distribution. The distribution difference is material for marine and terrestrial eutrophication and land use in the supplier screen. The acetate scenario variants record the same acid input. The Chinese wafer fabrication inventory specifies acetic acid on the active basis. The native counterpart uses the European active-mass supplier. The native mix and final distribution boundary differ. Preserve the active reagent mass and the separately recorded water. The NMVP precursor explicitly purchases active acetic acid supplied in 98% solution as an organic reagent. Keep the active acid mass and separately recorded solvents, reagents and utilities. The organometallic PVDF route buys active acetic acid supplied in 98% solution. The archived quantity matches the original purchase and stays on the active kilogram basis. Reuse the existing European plant-gate supply. Preserve the separate borohydride, water and manufacturing exchanges. The native supplier uses its own production inputs and ends before finished acid delivery. The Zhang organometallic binder explicitly names acetic acid. The reviewed correction restores the active-acid basis of the related organometallic PVDF route at the original mass. Use the same native active-acid stock.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 51},"identity": ["market for acetic acid","acetic acid","GLO","kilogram"],"inventory_sha256": "344a5eb29961d8b334ad0686fcb76793c57bbab9662b48c3191d847ff7285bb5","metadata_sha256": "1ca555d2d0dfd531ecbba4535ea02807d46d16935b0b0b1e5b3746a621d6ff43","reference_outputs": [[1.0,true]]
         },
@@ -72902,7 +72906,9 @@
         "https://doi.org/10.1016/j.apenergy.2022.120097",
         "https://zenodo.org/records/8250228 (GENESIS_complete_medium-term_GT-bat_Base.xlsx, CHARGING STATION, relevant component and treatment sheets)",
         "https://zenodo.org/records/8250228 (GENESIS_complete_long-term_PEMFC-bat_Base.xlsx, charging station, relevant component and treatment sheets)",
-        "https://zenodo.org/records/24278693 (records 4277 and 4306)"
+        "https://zenodo.org/records/24278693 (records 4277 and 4306)",
+        "https://zenodo.org/records/24278693 (records 1415)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "45c3d146a3f2fbc9f14aa8e2362483ea","identity": ["compressor assembly for transmission hydrogen pipeline","compressor, for hydrogen transmission","RER","unit"]
@@ -72912,9 +72918,11 @@
         {"code": "222e1ebf817d07b31831580b5f3deaeb","identity": ["charging station production, for regional aircraft, 2040 technology","charging station, for regional aircraft, 2040 technology","GLO","unit"]
         },
         {"code": "51ff087c9da2c44e53a4ffec3a69dcab","identity": ["charging station production, for regional aircraft, 2050 technology","charging station, for regional aircraft, 2050 technology","GLO","unit"]
+        },
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         }
       ],
-      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix. The native transmission-compressor assembly sends the same discarded lubricant mass to this treatment gate and keeps its fresh lubricant purchase separate. The two GENESIS charging stations send used mineral oil from machining inverter and converter casings to waste treatment. The four workbook contributions reproduce each archived waste mass. Use the same positive plant-gate hazardous incineration demand as the related GENESIS casing models. The UVEK service uses its own moisture and treatment assumptions and ends before collection.",
+      "reason": "The Sacchi and Bauer residential CHP heat and electricity inventories send spent lubricating oil to the Swiss hazardous-waste incinerator for used mineral oil. Both exact native CHP counterparts link to that UVEK service. The oil purchase and retirement masses match in each archive record, and the retired mass matches the native incineration demand within rounding. Map the generic waste market exchange to the documented treatment once per kilogram. The source has a negative waste reference. The target has a positive treatment reference. Preserve the archived mass and the separate lubricating oil input. The documented incineration fate replaces the regional waste-market mix. The native transmission-compressor assembly sends the same discarded lubricant mass to this treatment gate and keeps its fresh lubricant purchase separate. The two GENESIS charging stations send used mineral oil from machining inverter and converter casings to waste treatment. The four workbook contributions reproduce each archived waste mass. Use the same positive plant-gate hazardous incineration demand as the related GENESIS casing models. The UVEK service uses its own moisture and treatment assumptions and ends before collection. The pre-reduced magnetite record separately routes used mineral oil, distinct from spent solvent. Apply the reviewed mineral oil hazardous incineration by kilogram. The native moisture and collection boundary are proxies. Preserve the archived amounts and the separate oil and solvent quantity review.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste mineral oil","waste mineral oil","Europe without Switzerland","kilogram"],"inventory_sha256": "aa615e91b4e35bd4f65420b17a2290cc229530010d671c71b080692b030a309f","metadata_sha256": "8042aa28fc6a14f3deda20ab817eb390edd32869761a057647247737d8fe6326","reference_outputs": [[-1.0,true]]
         },
@@ -88703,6 +88711,15 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
+      "native_alternative": {
+        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+        ],
+        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+        ],
+        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+        }
+      },
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","KR","kilogram"],"inventory_sha256": "fafa71e09b0aa300b56abef1f505c64be786e6bba89cfaf5c0aef6bd3d784b91","metadata_sha256": "ce9dfcd9baa9ebef6c8af0cf4e9d2614f48cb29f6718d60a7a6d70d4c46bcbf0","reference_outputs": [[1.0,true]]
@@ -104462,6 +104479,46 @@
         }
       }
     },
+    "bp-30a490e8e65d619a": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Methanol, at plant","Methanol, at plant","GLO","kilogram"],"inventory_sha256": "abe81b43ad12e655ea216f697faed83dcf81dc35d61ab610917619041a0b5e1b","metadata_sha256": "4e7d05a1cdd1615d0a08a1bd1dea950c6389f24de03069c53b88c49f800f5f87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["Carbon monoxide, CO, at plant","Carbon monoxide, CO, at plant","RER","kilogram"],"inventory_sha256": "09ced437640c1ce1b9fbc0e542e0d6d176c12f994e6af0e1b1335c2321f9ae72","metadata_sha256": "9b0c708b060fcf7e20e583f50ba2b8b07a9390d36fe580c01841bebab3037c4f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "eb31f2055ce890549c0bfd903d7e892d5878a4fa17aa510dd47712e3d9420222",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1333, positive dimethyl carbonate solvent purchase)",
+        "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (section 2.2.2, electrolyte solvent formulation)",
+        "https://doi.org/10.1021/acssuschemeng.5b01515 (Garcia-Herrero et al., commercial process and Table 3)"
+      ],
+      "foregrounds": [
+        {"code": "9d8ad0506f05bcdc73cb92cbad6a878b","identity": ["electrolyte production, SIB","electrolyte, SIB","RER","kilogram"]
+        }
+      ],
+      "reason": "The sodium-ion electrolyte uses dimethyl carbonate as a weighed solvent. Use the published commercial oxidative carbonylation balance for high-purity solvent, with native methanol, carbon monoxide, oxygen, acid, steam and electricity. Include the documented incoming haul, wastewater and organic purge. The native purchased carbon monoxide replaces the integrated feedstock source. Represent separated carbon dioxide as a release in this open-loop model. The model ends at the factory gate. Cooling-water circulation, site catalyst makeup and final delivery follow the study's limited treatment.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for dimethyl carbonate","dimethyl carbonate","GLO","kilogram"],"inventory_sha256": "4161ee8972202f6c6ccef49ef84dcb486988297765604134e94e0f860023b99f","metadata_sha256": "446f7ade2544c1ee48306134be951caf17397dfd03294fb907a73f590c88ef88","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-30a5592f5614f394": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -114204,6 +114261,38 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for dinitroaniline-compound","dinitroaniline-compound","GLO","kilogram"],"inventory_sha256": "f46142a5b64401980bcc1c5d45b7e9d996d29cac54052011b2cc9146ee6ada68","metadata_sha256": "34ed370d9dd5232a51ee2eff3a25deb8541343b927fef48d60ee332c9fcbf527","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 16},"identity": ["Dinitroaniline-compounds, at regional storehouse","Dinitroaniline-compounds, at regional storehouse","CH","kilogram"],"inventory_sha256": "a2a8e0ed07af88e395769b451504746e55f8d371f587ad2f9b84d1cee125bc0f","metadata_sha256": "89158e7d2aa6c119c786667f4ccd7228a3ea8a3368261b9a23a6ca1bbd6a5d8b","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-34ea0996de218042": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Hydrogen fluoride, at plant","Hydrogen fluoride, at plant","GLO","kilogram"],"inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5","metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "26815ac3287afe3b2ef221a67f8d637c06f128e4fbb1cc2d17b2179be2a573a6",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1331, separate purchased and credited sodium fluoride)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang, rows 98–113)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT (Figure 38 and Table 19, plant 20301)"
+      ],
+      "foregrounds": [
+        {"code": "758dd8748d67407588765f9b05389dc0","identity": ["sodium hexafluorophosphate production","sodium hexafluorophosphate","RER","kilogram"]
+        }
+      ],
+      "reason": "The sodium hexafluorophosphate inventory buys fresh sodium fluoride by kilogram. Use the audited soda ash and hydrogen fluoride route with mother liquor and scrubber water recycled. Use the reported boiler water as the steam basis for drying and a small electricity allowance for filtration and solids handling. Carbonate neutralisation releases the stoichiometric carbon dioxide. Preserve the fresh salt purchase and separately review the credited sodium fluoride from recycling. The model covers dry salt at the plant gate with industrial grade and finished freight as approximations.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium fluoride","sodium fluoride","GLO","kilogram"],"inventory_sha256": "6c5d4a557ffe3ce0b4444b3ee289dcec87a69170cd74541e47d86d8dfbb729c1","metadata_sha256": "c9b0d762d1d14922249631f8ec8b9a97b9748d611c2602a1792bb790ddfcfda1","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -131990,10 +132079,20 @@
       }
     },
     "bp-3d0b38b71aa2dee8": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "c39416aeefbad0374f8d38996e89526cdac5b41cab074836afc357b61399e7ff",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "1d4fea3cf81c85b51ec45debf04039de23677f950c25085a23ee668dd27bd5e5",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1316, original European mixed-butene purchase)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang PVDF inventory)",
+        "Exact ecoinvent 3.12 market identities and native European PlasticsEurope mixed-butene inventory."
+      ],
+      "foregrounds": [
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
+        }
+      ],
+      "reason": "The Zhang PVDF binder recipe buys mixed butene by kilogram from one historical European market. The version migration divides that supply into Russian and other European shares. Use the native European mixed C4 olefins for this unspecified blend and preserve each migrated mass. The plant models an older European production portfolio, including a geographic proxy for the Russian share. Finished delivery and the source production split are outside this factory-gate correspondence.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for butene, mixed","butene, mixed","RU","kilogram"],"inventory_sha256": "6b2159830d956eb6e057f25d16ffd8927abb9e35b1da54fbe940a677004c073b","metadata_sha256": "c04156ca0f42d51efa718c4409066782d2c273a310f10cab2174bb7428c91583","reference_outputs": [[1.0,true]]
         },
@@ -145264,68 +145363,25 @@
       }
     },
     "bp-434f170fb4106a3a": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","AU","kilowatt hour"],"inventory_sha256": "3647900c64ecb633de07e9d4c8b688983fcf070a73aea89fd58afd8000598ffc","metadata_sha256": "248cf6b4798fe80d1913b11c83b0ac995d24411f025ad1d1aa0683cd9465c933","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","NZ","kilowatt hour"],"inventory_sha256": "1f25156f414b1c288ec48f01b1b77210905e3a80a2528737df9ddfba9c33a387","metadata_sha256": "9f08ab29c19d87f89672c7c10536a1cc51c82b69097c6207ccf28540a0bb4a83","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","RU","kilowatt hour"],"inventory_sha256": "8aaeb471d5f6615f898a0a64d29e9eb7175538f06b73535b69f17df37efad4de","metadata_sha256": "53850b67ca4e8fb44bba432c91ed215377fa5a9753a2a547fba1f141e613848b","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sand","sand","BR","kilogram"],"inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa","metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sand","sand","IN","kilogram"],"inventory_sha256": "452f3bd6e713bf5fc01805bf73ae59751e8dd6a00c5b02040cca877d8da5265c","metadata_sha256": "d1cf74307a754f9a2dbcb20d13065f66069af5b50d5929a6d73e9a624fa65f38","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for sand","sand","RoW","kilogram"],"inventory_sha256": "39f3d95bd772dc15c8b65daecf7b3ce222b1f252eb82c3097c8682d691065a2f","metadata_sha256": "1ec15b67fc8bcd35d0500818e73160f5b21b762f3faae4531e9237ee0c7afeba","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for tap water","tap water","BR","kilogram"],"inventory_sha256": "9ea9f4803021226b0c7d76b96012e63deb5bf4de827a3a3b203cf0be76d9b43b","metadata_sha256": "2c64f023ddceb1dea1f50548309acf36935d5b80aec6c0c0aa65034a8caf33e5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["market for tap water","tap water","CA-QC","kilogram"],"inventory_sha256": "ea70aa08928bcd1bcd920c7b06f4603d5b1d6c0c5f06f2578776791b7130b5e9","metadata_sha256": "2c0c58d5ba4b9ac4673d623599f0036dc4433f96b9873455804270fc3a7a6d81","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for tap water","tap water","CO","kilogram"],"inventory_sha256": "44f59aad493bbd1b8a8e70cfcff43f305a8b2f7b1a03b9b004fdb817876d14cb","metadata_sha256": "6e5ddcb5d77c8fee5eb9d27cc5859332ff1e85821da177637ea6443489e81219","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["market for tap water","tap water","Europe without Switzerland","kilogram"],"inventory_sha256": "3984fc77ced826bbdb6b1a3a67eb149b2b12bed7956d0d87c7b19ada447ac50c","metadata_sha256": "7a8a1d80ca1f5c4fdc0cac563c904f3cd22c2042bc704d4dede82e12658baf58","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for tap water","tap water","IN","kilogram"],"inventory_sha256": "4e4e13dd67a8ed0579de963b961399ac1bcf57ffd0558bcf31fbe5c5be7e4854","metadata_sha256": "af863f9faf8d1422f3c9e583fa2e26bf53e62cc5100c2910e76984b1bc6b698f","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","PE","kilogram"],"inventory_sha256": "a79bfe1b44144570eee7b7b6c42e52b0ddd43cdbd4dc93e43031c13cd00fbbb5","metadata_sha256": "807c3c9780dfd646de7ef782be29b6d5eb00fa6c9b520a072bafed4a8ff23748","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","ZA","kilogram"],"inventory_sha256": "f72288ed3e2ae5276327d8c662643bcc12d84cf9a68cd30ed60662cf8b53914c","metadata_sha256": "7f514e4a8706bcda1b6b3aaeeea48f9760184c890413e6356833e563b93bba44","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["market group for electricity, low voltage","electricity, low voltage","Europe without Switzerland","kilowatt hour"],"inventory_sha256": "bd501200ab0f07c60cc9fe879c7780b72c61c41dab17a278a199996b34383bb1","metadata_sha256": "93787a9f7c4a6fe73aed463fe053ad846dc35f71357e5cc8de54772134d51b9a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAF","kilowatt hour"],"inventory_sha256": "3e6bd0791ce76a9f81b901049623dd6c5af2433dedaff107c9eb738bd28c8296","metadata_sha256": "cda1617b3989853642ead11b496600344b8310540baf3ea8dc3a4465ff98b897","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, low voltage","electricity, low voltage","RLA","kilowatt hour"],"inventory_sha256": "46e5c68be6be6a978173a1619b8420509a66a55e3e1ece71b6cbedd9a37a0304","metadata_sha256": "acf797815cba28c5188016ea9feeeacd6d87820322762a94f6c790e00dc1bff3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, low voltage","electricity, low voltage","RNA","kilowatt hour"],"inventory_sha256": "106f1c2a286520d1668ea1bbf994a6585e0988d2f1454c4b397240efc28e52d6","metadata_sha256": "37656d5e05fe50f7b22a3b4c79d3b82890360cec21dc7b861c7968f29c1d5df0","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 77,"production": 1,"technosphere": 68},"identity": ["treatment of electric arc furnace dust, residual material landfill","electric arc furnace dust","RoW","kilogram"],"inventory_sha256": "20bfdf304d415db3e723bf8a03b7928f753695aa2afb5f0792398364925a7407","metadata_sha256": "57047ec9df9584d3868a9ee9126beab961c46cb92e7623551347dcb835697507","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","AU","kilowatt hour"],"inventory_sha256": "36a6ff25475a6eee214ef61f13ee806b0998febb5892287a8d6372ba14dcab55","metadata_sha256": "b709dcb47f811d972208916dd73d46dbf1a3d5ae39e8b264b90e260ae3319852","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","NZ","kilowatt hour"],"inventory_sha256": "b987bebfc761705c2a26092153b48f93cc83db4887d5172d5503f64f5583603f","metadata_sha256": "4d1a54b512da9d587ba4a12e3a867daf7ad2dc36606a01f5de3d3144443ec923","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "57eb8c3f68a71b6094045869480e0601df3f64750d0fb8c77dbdd50c17f2ac7e","metadata_sha256": "255b8189ef925187f8827c117fb5ff5bd0f128d3221206df2114ff9df552bfb0","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAS","kilowatt hour"],"inventory_sha256": "79a61b591b40b2455760642ffb9ca3f33bd94524e1cf79cc189aa650b21eb45b","metadata_sha256": "9beb90200498fec2354e6adc2bf9268b1d41a9a4de6068b79a8e569f234dc2fe","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RLA","kilowatt hour"],"inventory_sha256": "6f87b1a576c5ceef7b1d472791a2c8f7238e7af50036dad5409225da4cf845db","metadata_sha256": "8bc8dfee5d08d379820245b6df3cb34ef9aa1b0f05f6074b3916143011e53543","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RNA","kilowatt hour"],"inventory_sha256": "05070d4e0de9a5508a4863d1ec5f0f5e0f2752a3b9e787d8d8ddc610ec4e2dca","metadata_sha256": "0dbe2c7edb61ee3f924eae4e7bd2a4d2127cd2f2983ac76cafb50f5c19c623f9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RU","kilowatt hour"],"inventory_sha256": "aa31032538863f29e65bfd96ec2f5bf4f85006afac26ae31c0d234d80e3cc8ed","metadata_sha256": "69c951e96f2d2847204a41af1a23121dfa12a0797a25d99245e46a8744864788","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","CH","kilogram"],"inventory_sha256": "e82e54cf92490c82a2cb0618b651b268abe22657daf0ca724799b6040e6cc011","metadata_sha256": "2df6257a30aae3002588c798b2fb2382dd30e1da0bf8a670a2127c56fff98dae","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "wet waste treatment",
+      "fingerprint": "f41eaa50936911fec35f494eb6919eec1c38f128a74c41678f7466586d2cba75",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1407, negative electric arc furnace dust)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., cast iron foreground)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (residual-material landfill)",
+        "Exact ecoinvent 3.12 landfill branches and UVEK 2025 waste-specific landfill."
+      ],
+      "foregrounds": [
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         }
       ],
-      "disposition": "pending",
-      "family": "residual landfill regional water and electricity",
-      "fingerprint": "4e51e15e3ed796dcb1ddca2486ea57040b42c04da082d117bf2e46b660a5bcd4",
-      "reason": "One nested landfill recipe uses electricity and water suppliers whose original bindings have changed. These include the Australian grid link and several regional tap-water links. The complete regional utility substitutions need fresh evidence before retaining the helper.",
+      "reason": "The vanadium-bearing cast iron inventory sends electric arc furnace dust to disposal by kilogram. Both migrated markets send their waste to residual-material landfill. Use native disposal of unalloyed electric arc furnace dust at the landfill gate. Preserve the recorded waste mass and convert it to positive treatment demand. Moisture, leachate and landfill operations follow the native proxy. Market collection and freight are outside the plant-gate treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for electric arc furnace dust","electric arc furnace dust","Europe without Switzerland","kilogram"],"inventory_sha256": "9d254b0c755caa0c39cafafc4b7e355713fae92fc0f84233316819351405eae6","metadata_sha256": "a78c37a6b744aa8ad68a5594a194d93e474aa142d8f092b6cad726429f2d2666","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -156815,6 +156871,28 @@
         }
       }
     },
+    "bp-487660780788dc2f": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "cb7cbd560eae9ebde432dd3e56c5cdfe29379357506584d40863d639337f1df8",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1334, one positive separator purchase)",
+        "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (section 2.2.2 and Table 1, PE/PP cell separator)",
+        "Native Chinese separator membrane inventory, polyethylene support and coating materials."
+      ],
+      "foregrounds": [
+        {"code": "3fdbfa35aafb707f610879a578d8ecb4","identity": ["battery cell production, SIB, with NMMT cathode and fossil-HC anode","battery cell","RER","kilogram"]
+        }
+      ],
+      "reason": "Zhang et al. specify a PE/PP separator membrane for the NMMT sodium-ion cell, on the same functional basis as a lithium-ion separator. Use the native Chinese polyethylene-supported separator by kilogram. Its coating, film manufacture and plant boundary are a proxy for the stated membrane. Preserve the recorded mass and separate cell assembly. The market also includes other manufacturers and delivery.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for battery separator","battery separator","GLO","kilogram"],"inventory_sha256": "0198c93b4130e282e8f4fa8a1f91bf05c0baf42ab09804c9c4e4552984b86686","metadata_sha256": "06623673bebd260de9fc27430d692120213270c67c54e066dd9f961894551201","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Separator, lithium-ion battery, at plant","Separator, lithium-ion battery, at plant","CN","kilogram"],"inventory_sha256": "a18c9b1e59854cc2cdb1e01e30a81e373453f0dc4c3be74e97265f2da1709e27","metadata_sha256": "f026dfc8b71a2fbbc221bbedbaa3eabcd3acd62cb2e17459862e6e49ed7d9e21","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-4878aeeff5d06d20": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CA","cubic meter"],"inventory_sha256": "4e510eadf98e5ec3951e3963bd51111bd896b3ab35e4e58c78224411f2e1b76c","metadata_sha256": "3c9d7e2802f307e3cf761172c1a04c1aa405d468f1d4d1dd17c4910451d8ed83","reference_outputs": [[1.0,true]],"role": "source"
@@ -157121,68 +157199,25 @@
       }
     },
     "bp-48a25254b225ab37": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","AU","kilowatt hour"],"inventory_sha256": "3647900c64ecb633de07e9d4c8b688983fcf070a73aea89fd58afd8000598ffc","metadata_sha256": "248cf6b4798fe80d1913b11c83b0ac995d24411f025ad1d1aa0683cd9465c933","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","NZ","kilowatt hour"],"inventory_sha256": "1f25156f414b1c288ec48f01b1b77210905e3a80a2528737df9ddfba9c33a387","metadata_sha256": "9f08ab29c19d87f89672c7c10536a1cc51c82b69097c6207ccf28540a0bb4a83","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","RU","kilowatt hour"],"inventory_sha256": "8aaeb471d5f6615f898a0a64d29e9eb7175538f06b73535b69f17df37efad4de","metadata_sha256": "53850b67ca4e8fb44bba432c91ed215377fa5a9753a2a547fba1f141e613848b","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sand","sand","BR","kilogram"],"inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa","metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sand","sand","IN","kilogram"],"inventory_sha256": "452f3bd6e713bf5fc01805bf73ae59751e8dd6a00c5b02040cca877d8da5265c","metadata_sha256": "d1cf74307a754f9a2dbcb20d13065f66069af5b50d5929a6d73e9a624fa65f38","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for sand","sand","RoW","kilogram"],"inventory_sha256": "39f3d95bd772dc15c8b65daecf7b3ce222b1f252eb82c3097c8682d691065a2f","metadata_sha256": "1ec15b67fc8bcd35d0500818e73160f5b21b762f3faae4531e9237ee0c7afeba","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for tap water","tap water","BR","kilogram"],"inventory_sha256": "9ea9f4803021226b0c7d76b96012e63deb5bf4de827a3a3b203cf0be76d9b43b","metadata_sha256": "2c64f023ddceb1dea1f50548309acf36935d5b80aec6c0c0aa65034a8caf33e5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["market for tap water","tap water","CA-QC","kilogram"],"inventory_sha256": "ea70aa08928bcd1bcd920c7b06f4603d5b1d6c0c5f06f2578776791b7130b5e9","metadata_sha256": "2c0c58d5ba4b9ac4673d623599f0036dc4433f96b9873455804270fc3a7a6d81","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for tap water","tap water","CO","kilogram"],"inventory_sha256": "44f59aad493bbd1b8a8e70cfcff43f305a8b2f7b1a03b9b004fdb817876d14cb","metadata_sha256": "6e5ddcb5d77c8fee5eb9d27cc5859332ff1e85821da177637ea6443489e81219","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["market for tap water","tap water","Europe without Switzerland","kilogram"],"inventory_sha256": "3984fc77ced826bbdb6b1a3a67eb149b2b12bed7956d0d87c7b19ada447ac50c","metadata_sha256": "7a8a1d80ca1f5c4fdc0cac563c904f3cd22c2042bc704d4dede82e12658baf58","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for tap water","tap water","IN","kilogram"],"inventory_sha256": "4e4e13dd67a8ed0579de963b961399ac1bcf57ffd0558bcf31fbe5c5be7e4854","metadata_sha256": "af863f9faf8d1422f3c9e583fa2e26bf53e62cc5100c2910e76984b1bc6b698f","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","PE","kilogram"],"inventory_sha256": "a79bfe1b44144570eee7b7b6c42e52b0ddd43cdbd4dc93e43031c13cd00fbbb5","metadata_sha256": "807c3c9780dfd646de7ef782be29b6d5eb00fa6c9b520a072bafed4a8ff23748","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","ZA","kilogram"],"inventory_sha256": "f72288ed3e2ae5276327d8c662643bcc12d84cf9a68cd30ed60662cf8b53914c","metadata_sha256": "7f514e4a8706bcda1b6b3aaeeea48f9760184c890413e6356833e563b93bba44","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["market group for electricity, low voltage","electricity, low voltage","Europe without Switzerland","kilowatt hour"],"inventory_sha256": "bd501200ab0f07c60cc9fe879c7780b72c61c41dab17a278a199996b34383bb1","metadata_sha256": "93787a9f7c4a6fe73aed463fe053ad846dc35f71357e5cc8de54772134d51b9a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAF","kilowatt hour"],"inventory_sha256": "3e6bd0791ce76a9f81b901049623dd6c5af2433dedaff107c9eb738bd28c8296","metadata_sha256": "cda1617b3989853642ead11b496600344b8310540baf3ea8dc3a4465ff98b897","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, low voltage","electricity, low voltage","RLA","kilowatt hour"],"inventory_sha256": "46e5c68be6be6a978173a1619b8420509a66a55e3e1ece71b6cbedd9a37a0304","metadata_sha256": "acf797815cba28c5188016ea9feeeacd6d87820322762a94f6c790e00dc1bff3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, low voltage","electricity, low voltage","RNA","kilowatt hour"],"inventory_sha256": "106f1c2a286520d1668ea1bbf994a6585e0988d2f1454c4b397240efc28e52d6","metadata_sha256": "37656d5e05fe50f7b22a3b4c79d3b82890360cec21dc7b861c7968f29c1d5df0","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 77,"production": 1,"technosphere": 68},"identity": ["treatment of electric arc furnace dust, residual material landfill","electric arc furnace dust","RoW","kilogram"],"inventory_sha256": "20bfdf304d415db3e723bf8a03b7928f753695aa2afb5f0792398364925a7407","metadata_sha256": "57047ec9df9584d3868a9ee9126beab961c46cb92e7623551347dcb835697507","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","AU","kilowatt hour"],"inventory_sha256": "36a6ff25475a6eee214ef61f13ee806b0998febb5892287a8d6372ba14dcab55","metadata_sha256": "b709dcb47f811d972208916dd73d46dbf1a3d5ae39e8b264b90e260ae3319852","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","NZ","kilowatt hour"],"inventory_sha256": "b987bebfc761705c2a26092153b48f93cc83db4887d5172d5503f64f5583603f","metadata_sha256": "4d1a54b512da9d587ba4a12e3a867daf7ad2dc36606a01f5de3d3144443ec923","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "57eb8c3f68a71b6094045869480e0601df3f64750d0fb8c77dbdd50c17f2ac7e","metadata_sha256": "255b8189ef925187f8827c117fb5ff5bd0f128d3221206df2114ff9df552bfb0","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAS","kilowatt hour"],"inventory_sha256": "79a61b591b40b2455760642ffb9ca3f33bd94524e1cf79cc189aa650b21eb45b","metadata_sha256": "9beb90200498fec2354e6adc2bf9268b1d41a9a4de6068b79a8e569f234dc2fe","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RLA","kilowatt hour"],"inventory_sha256": "6f87b1a576c5ceef7b1d472791a2c8f7238e7af50036dad5409225da4cf845db","metadata_sha256": "8bc8dfee5d08d379820245b6df3cb34ef9aa1b0f05f6074b3916143011e53543","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RNA","kilowatt hour"],"inventory_sha256": "05070d4e0de9a5508a4863d1ec5f0f5e0f2752a3b9e787d8d8ddc610ec4e2dca","metadata_sha256": "0dbe2c7edb61ee3f924eae4e7bd2a4d2127cd2f2983ac76cafb50f5c19c623f9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RU","kilowatt hour"],"inventory_sha256": "aa31032538863f29e65bfd96ec2f5bf4f85006afac26ae31c0d234d80e3cc8ed","metadata_sha256": "69c951e96f2d2847204a41af1a23121dfa12a0797a25d99245e46a8744864788","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","CH","kilogram"],"inventory_sha256": "e82e54cf92490c82a2cb0618b651b268abe22657daf0ca724799b6040e6cc011","metadata_sha256": "2df6257a30aae3002588c798b2fb2382dd30e1da0bf8a670a2127c56fff98dae","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "wet waste treatment",
+      "fingerprint": "c8338ce54547a3884292cdb6d4b24fcb100c229080c12507807d033d0a6674b5",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1407, negative electric arc furnace dust)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., cast iron foreground)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (residual-material landfill)",
+        "Exact ecoinvent 3.12 landfill branches and UVEK 2025 waste-specific landfill."
+      ],
+      "foregrounds": [
+        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
         }
       ],
-      "disposition": "pending",
-      "family": "residual landfill regional water and electricity",
-      "fingerprint": "dfb3232c7af49522b8bcf0acbeb38cda5bd776178145250b87cc77f3d868e600",
-      "reason": "One nested landfill recipe uses electricity and water suppliers whose original bindings have changed. These include the Australian grid link and several regional tap-water links. The complete regional utility substitutions need fresh evidence before retaining the helper.",
+      "reason": "The vanadium-bearing cast iron inventory sends electric arc furnace dust to disposal by kilogram. Both migrated markets send their waste to residual-material landfill. Use native disposal of unalloyed electric arc furnace dust at the landfill gate. Preserve the recorded waste mass and convert it to positive treatment demand. Moisture, leachate and landfill operations follow the native proxy. Market collection and freight are outside the plant-gate treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for electric arc furnace dust","electric arc furnace dust","RoW","kilogram"],"inventory_sha256": "286fcdc06f28f7bf060d1ea49d8d893c615c6eca1c636e4f4c81dcf33fa511c6","metadata_sha256": "f89b8e178b6f06969e8f570a1a03af79d2864f94b780d388790b10abb28eff36","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -190644,6 +190679,15 @@
       "disposition": "keep",
       "family": "residue collection and treatment",
       "fingerprint": "c6ae3c7b15a4c3b3261b63a37f615db7de6ff2f6743d145e608549f4c6c4ba27",
+      "native_alternative": {
+        "evidence": ["https://zenodo.org/records/24278693 (record 1407, dust from the cast-iron operation)","https://doi.org/10.1021/acs.est.8b02073 (cast iron process and dust)","Exact ecoinvent 3.12 Swiss dust landfill branch and UVEK 2025 waste-specific landfill."
+        ],
+        "foregrounds": [{"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]}
+        ],
+        "reason": "The Swiss market share of the reviewed cast-iron dust follows the same residual-landfill treatment as the other migrated shares. Use native unalloyed electric arc furnace dust landfill at the archived wet-mass basis. Keep the archived kilogram demand with the treatment sign and use the native moisture and leachate model. The native gate-to-disposal service omits the source market freight.",
+        "target_witness": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]]
+        }
+      },
       "reason": "The exact market retains the reviewed residue treatment and freight. All nested operating, landfill and release dependencies are included. The native transport and landfill components retain their reviewed geographic and technology choices. The Swiss quarry supplies the same small sand input used in landfill construction. Its supply model replaces the source market’s road and rail delivery for that input.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for electric arc furnace dust","electric arc furnace dust","CH","kilogram"],"inventory_sha256": "db0d4c81385f30591fc2cb0df6e1dc8bddf2319b4abd5c231e8c827230c1b261","metadata_sha256": "0b138d6ca47a8688a7bbb29bd347d4f8871d92d9607e0e82428ae691ce9e1273","reference_outputs": [[-1.0,true]]
@@ -193529,10 +193573,20 @@
       }
     },
     "bp-59ed7868746e906d": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "413a77aa64e5c52af558fc61b6c46b1a306dd448641600e62ea9e22b05e29d91",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "b7b57f0069bf56e3ac60b1c339c0394eced166528ae4252a64a34f36892f4311",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1316, original European mixed-butene purchase)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang PVDF inventory)",
+        "Exact ecoinvent 3.12 market identities and native European PlasticsEurope mixed-butene inventory."
+      ],
+      "foregrounds": [
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
+        }
+      ],
+      "reason": "The Zhang PVDF binder recipe buys mixed butene by kilogram from one historical European market. The version migration divides that supply into Russian and other European shares. Use the native European mixed C4 olefins for this unspecified blend and preserve each migrated mass. The plant models an older European production portfolio, including a geographic proxy for the Russian share. Finished delivery and the source production split are outside this factory-gate correspondence.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for butene, mixed","butene, mixed","RER w/o RU","kilogram"],"inventory_sha256": "ebf6445fc80f8cefc2611c40a15c00cd4c58d9bde53bcadb31b8abe3c84fa3d7","metadata_sha256": "e72989acdf9fca2e94c187c918a1749d48cee3ebfacf33fe97dc1e4df972c051","reference_outputs": [[1.0,true]]
         },
@@ -204838,6 +204892,15 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
+      "native_alternative": {
+        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+        ],
+        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+        ],
+        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+        }
+      },
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 96},"identity": ["market for hard coal","hard coal","RoW","kilogram"],"inventory_sha256": "bc9e76808b007f3d2d80d7dfd9cedd00f56d8cfea87172b2f0b90b36a3a26a88","metadata_sha256": "709966577b7883d047c93317374db2a163f24a24cb05c29a7caecf140ab1a79a","reference_outputs": [[1.0,true]]
@@ -239492,7 +239555,9 @@
         "https://zenodo.org/records/24278693 (3908 3.Anode materials!A83, 3909 3.Anode materials!A106, 3910 3.Anode materials!A130, 3911 3.Anode materials!A155, 3927 6.Electrolyte!A74, 3929 6.Electrolyte!A133, 3931 6.Electrolyte!A183)",
         "https://zenodo.org/records/12724733 (BAT4EVER 3820 0.Precursors!A27, 3824 0.Precursors!A123, 3825 0.Precursors!A145, 3826 0.Precursors!A170, 3827 0.Precursors!A195, 3828 0.Precursors!A219, 3829 0.Precursors!A242, 3830 0.Precursors!A265, 3831 0.Precursors!A287, 3832 0.Precursors!A308, 3836 0.Precursors!A398, 3837 0.Precursors!A423, 3838 0.Precursors!A448, 3842 0.Precursors!A529, 3843 0.Precursors!A554, 3844 0.Precursors!A579, 3912 3.Anode materials!A176, 3913 3.Anode materials!A199, 3914 3.Anode materials!A226, 3925 6.Electrolyte!A28, 3926 6.Electrolyte!A51)",
         "https://zenodo.org/records/8250228 (assembly, patterned DCB, cleaning, board and shared waste worksheets)",
-        "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf (Tables 15–16, 38, 40, 48 and 50 distinguish concentrated cleaning liquids from solid solder waste)"
+        "https://cpmdatabase.cpm.chalmers.se/DataReferences/LCI%20model%20report%20inverter%20unit%20v1.01_Final.pdf (Tables 15–16, 38, 40, 48 and 50 distinguish concentrated cleaning liquids from solid solder waste)",
+        "https://zenodo.org/records/24278693 (records 1415)",
+        "https://doi.org/10.1021/acs.est.8b02073"
       ],
       "foregrounds": [
         {"code": "16e2247e39f454fdb00c0eef492b41d3","identity": ["electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case","electrolyte, lithium hexafluorophosphate, carbonate solvent mixture","Europe without Switzerland","kilogram"]
@@ -239562,13 +239627,15 @@
         {"code": "222e1ebf817d07b31831580b5f3deaeb","identity": ["charging station production, for regional aircraft, 2040 technology","charging station, for regional aircraft, 2040 technology","GLO","unit"]
         },
         {"code": "51ff087c9da2c44e53a4ffec3a69dcab","identity": ["charging station production, for regional aircraft, 2050 technology","charging station, for regional aircraft, 2050 technology","GLO","unit"]
+        },
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
         }
       ],
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/12724733 (4.Anode pastes, row 67)","https://doi.org/10.1007/s11367-021-01976-0 (corrected supplement, Tables S2-3 and S7-3)"],"foregrounds": [{"code": "415399fb4c65517e99d1bfc785268c9d","identity": ["graphite anode slurry mixing","anode slurry, graphite","Europe without Switzerland","kilogram"]}],"reason": "The source recipe identifies hazardous binder residue sent to incineration. The archived spent-solvent service records the same residue mass within rounding and the mixture uses water as its carrier. Use the native generic hazardous incineration service per kilogram, preserving mass and converting the sign once. Its moisture, process emissions and energy recovery are model assumptions. The receiving facility and actual waste moisture remain unspecified.","target_witness": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed BAT4EVER synthesis and carbonate-electrolyte rows send spent solvent mixture for treatment. Both branches of the exact 3.12 cut-off European waste market use hazardous waste incineration on the wet mixture basis. The Swiss UVEK service treats the same waste class and includes flue-gas cleaning, stabilisation and disposal of residues. Convert negative kilograms of waste to positive kilograms of treatment. Use the native incinerator's energy and residue accounting. The native scope begins at the incinerator and does not include the source market's road and rail collection. The archived rows specify no collection route. The additional reviewed BAT4EVER syntheses and laboratory ionic liquid use the named wet spent-solvent waste row as either a generic chemical process-waste proxy or a waste stream from recorded solvent use. Retain those recorded proxies, quantities and separate hazardous waste. Use the same native Swiss hazardous incineration service for the mixture, without changing the water content of the recorded demand. The native composition is a general mixture and its emissions and energy accounting differ. The whole cathode slurry and graphite slurry rows require separate decisions. The reviewed GENESIS electronics and charging stations group spent cleaning and etching liquids under a  worksheet called Solder paste waste. At least 97% of the recorded waste mass comes from patterned DCB,  etching preparation and substrate or baseplate cleaning. The remaining board-cleaning masses reproduce  the glycol-ether inputs to those boards. The underlying inverter model reports the much smaller solid  solder residue separately. Preserve the published negative kilograms and their spent-solvent treatment  scenario. The native Swiss incinerator uses its own representative mixture, energy and residue model  and starts at the incinerator. Keep the separate wastewater and fresh solder inputs.",
+      "reason": "The reviewed BAT4EVER synthesis and carbonate-electrolyte rows send spent solvent mixture for treatment. Both branches of the exact 3.12 cut-off European waste market use hazardous waste incineration on the wet mixture basis. The Swiss UVEK service treats the same waste class and includes flue-gas cleaning, stabilisation and disposal of residues. Convert negative kilograms of waste to positive kilograms of treatment. Use the native incinerator's energy and residue accounting. The native scope begins at the incinerator and does not include the source market's road and rail collection. The archived rows specify no collection route. The additional reviewed BAT4EVER syntheses and laboratory ionic liquid use the named wet spent-solvent waste row as either a generic chemical process-waste proxy or a waste stream from recorded solvent use. Retain those recorded proxies, quantities and separate hazardous waste. Use the same native Swiss hazardous incineration service for the mixture, without changing the water content of the recorded demand. The native composition is a general mixture and its emissions and energy accounting differ. The whole cathode slurry and graphite slurry rows require separate decisions. The reviewed GENESIS electronics and charging stations group spent cleaning and etching liquids under a  worksheet called Solder paste waste. At least 97% of the recorded waste mass comes from patterned DCB,  etching preparation and substrate or baseplate cleaning. The remaining board-cleaning masses reproduce  the glycol-ether inputs to those boards. The underlying inverter model reports the much smaller solid  solder residue separately. Preserve the published negative kilograms and their spent-solvent treatment  scenario. The native Swiss incinerator uses its own representative mixture, energy and residue model  and starts at the incinerator. Keep the separate wastewater and fresh solder inputs. The pre-reduced magnetite record sends its European spent solvent mixture to hazardous waste treatment. Reuse the reviewed native solvent incineration at the registered waste kilograms. The native mixture, energy recovery and gate boundary differ. The combined archived waste quantity is a separate foreground review.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for spent solvent mixture","spent solvent mixture","Europe without Switzerland","kilogram"],"inventory_sha256": "b269170989dea01a8c654ab3a38bcb46f8674a825f91ca4026c0d6f36702fdc2","metadata_sha256": "0aa8c9c05eab032500440471307f05d0920505f5821f80a77b2659d2d1724ce6","reference_outputs": [[-1.0,true]]
         },
@@ -307123,7 +307190,9 @@
         "https://pubs.rsc.org/en/content/articlelanding/2024/eb/d4eb00027g (organic flow battery inventories)",
         "https://patents.google.com/patent/CN115010650A/en (gaseous hydrogen reagent in piperidinol synthesis)",
         "https://zenodo.org/records/24278693 (records 2833, 2834)",
-        "https://doi.org/10.1021/es500191g"
+        "https://doi.org/10.1021/es500191g",
+        "https://zenodo.org/records/24278693 (records 1316)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang, inventory_chemical rows 45–57)"
       ],
       "foregrounds": [
         {"code": "51530d42ba4f6188010bdebeed664975","identity": ["methanol synthesis, market-average hydrogen, CO2 from DAC","methanol, unpurified","RER","kilogram"]
@@ -307167,6 +307236,8 @@
         {"code": "88031f77cf4ea8b41666c84a7acf8c3c","identity": ["syngas, RWGS, production, for fischer tropsch process, market-average hydrogen","Syngas, RWGS, Production, for Fischer Tropsch process, market-average hydrogen","RER","kilogram"]
         },
         {"code": "0614af51f84b11271b6584790b5d4e54","identity": ["carbon monoxide, from RWGS, for fischer tropsch process, market-average hydrogen","Carbon monoxide, from RWGS","RER","kilogram"]
+        },
+        {"code": "c078864363df14158335dd4ea6f9aec2","identity": ["binder production, PVDF, for SIB battery","binder, PVDF","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -307175,7 +307246,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (published records 2246 and 2247)","https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/ (reference-flow revision and normalization)","https://doi.org/10.1177/0957650912440549 (source publication)","Exact UVEK 2025 counterpart, Uranium, enriched 4.75%, at URENCO enrichment plant (RER), named material and waste exchanges"],"foregrounds": [{"code": "bf53ba184e572c2f093bbb704db52055","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]},{"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]}],"reason": "Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. Restore the archived liquid-hydrogen purchase at its original mass.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrogen, liquid, at plant","Hydrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "383fb837ce46f39747db5820cd49368fe1b2c3e2961231448a8d8f46252bccc3","metadata_sha256": "7ef635f24bd868b66092afcf4e13eb8b0695896bd50c2edb9af7ac8eacdc5a62","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed methanol-based fuel inventories purchase generic merchant hydrogen as a reagent. The historical liquid label was replaced by the 200-bar gaseous merchant product in ecoinvent 3.10. The helper uses native 25-bar natural-gas steam reforming, public 20-to-200-bar compression electricity as a proxy for the native inlet pressure, and a published 200-bar regional trailer scenario. The road model represents both trips per net payload, using the native lorry at its reference load. The helper uses a single regional road scenario for the European market, which also includes rail. It represents delivery before unloading or customer-side conditioning, with no separate compressor or trailer fabrication inventory. Preserve the original hydrogen mass and any separately modelled process energy. Two published rare-earth recipes name the same European hydrogen supply as their proxy for oxide pre-reduction. The terbium recipe uses the documented legacy 3.9 label. The normal ecoinvent migration resolves it to the same gaseous merchant product. Both recipes explicitly exclude separate liquefaction. The existing model covers the European supply proxy used in those recipes and preserves the recorded hydrogen mass and foreground reduction process. The supplier model does not infer a plant location. The two CLIC magnet recipes buy the same European gaseous merchant product for hydrogen decrepitation. The 200-bar delivery pressure describes the merchant supply. The foreground separately models the decrepitation energy and hydrogen release on sintering. This approval preserves both exchanges and the purchased mass without adding process energy or assuming a particular supplier or plant site. The European tungsten carbide case buys gaseous merchant hydrogen for oxygen removal. Use the existing 200-bar European delivery helper for this archived supply link. The delivery pressure refers to the supplier, and the original reduction process and hydrogen quantity are preserved. The helper uses its established steam-reforming, compression and road delivery assumptions. The catalyst model uses hydrogen to reduce nickel oxide. The historic liquid label is a supply proxy. Hydrogen is consumed as gas and the migrated European supplier is merchant compressed hydrogen. Reuse the existing delivered gas helper, with its European reforming, compression and road transport. The helper represents merchant supply and adds no process-side heating or dilution. Preserve the reagent mass. The four reviewed chemical inventories buy the same generic European hydrogen by mass. The ammonia inventory uses merchant feedstock. The two piperidine inventories use gaseous hydrogen as a reactant. The methyl viologen foreground preserves the inherited generic European purchase. The archive gives no independent cryogenic delivery specification for these uses. The ecoinvent migration identifies the European 200-bar merchant gas as the successor to the older liquid-labelled market. Reuse the existing European delivered supply, including its reforming, compression and road scenario. Retain the positive hydrogen mass and all separate process inputs. The CO and syngas variants explicitly use market-average hydrogen as the positive RWGS reactant by kilogram. The same migration replaces their inherited liquid-labelled market with the European gaseous merchant input used in the reviewed methanol fuel routes. Reuse the existing delivery model and preserve the separate reactor and fuel synthesis.",
+      "reason": "The reviewed methanol-based fuel inventories purchase generic merchant hydrogen as a reagent. The historical liquid label was replaced by the 200-bar gaseous merchant product in ecoinvent 3.10. The helper uses native 25-bar natural-gas steam reforming, public 20-to-200-bar compression electricity as a proxy for the native inlet pressure, and a published 200-bar regional trailer scenario. The road model represents both trips per net payload, using the native lorry at its reference load. The helper uses a single regional road scenario for the European market, which also includes rail. It represents delivery before unloading or customer-side conditioning, with no separate compressor or trailer fabrication inventory. Preserve the original hydrogen mass and any separately modelled process energy. Two published rare-earth recipes name the same European hydrogen supply as their proxy for oxide pre-reduction. The terbium recipe uses the documented legacy 3.9 label. The normal ecoinvent migration resolves it to the same gaseous merchant product. Both recipes explicitly exclude separate liquefaction. The existing model covers the European supply proxy used in those recipes and preserves the recorded hydrogen mass and foreground reduction process. The supplier model does not infer a plant location. The two CLIC magnet recipes buy the same European gaseous merchant product for hydrogen decrepitation. The 200-bar delivery pressure describes the merchant supply. The foreground separately models the decrepitation energy and hydrogen release on sintering. This approval preserves both exchanges and the purchased mass without adding process energy or assuming a particular supplier or plant site. The European tungsten carbide case buys gaseous merchant hydrogen for oxygen removal. Use the existing 200-bar European delivery helper for this archived supply link. The delivery pressure refers to the supplier, and the original reduction process and hydrogen quantity are preserved. The helper uses its established steam-reforming, compression and road delivery assumptions. The catalyst model uses hydrogen to reduce nickel oxide. The historic liquid label is a supply proxy. Hydrogen is consumed as gas and the migrated European supplier is merchant compressed hydrogen. Reuse the existing delivered gas helper, with its European reforming, compression and road transport. The helper represents merchant supply and adds no process-side heating or dilution. Preserve the reagent mass. The four reviewed chemical inventories buy the same generic European hydrogen by mass. The ammonia inventory uses merchant feedstock. The two piperidine inventories use gaseous hydrogen as a reactant. The methyl viologen foreground preserves the inherited generic European purchase. The archive gives no independent cryogenic delivery specification for these uses. The ecoinvent migration identifies the European 200-bar merchant gas as the successor to the older liquid-labelled market. Reuse the existing European delivered supply, including its reforming, compression and road scenario. Retain the positive hydrogen mass and all separate process inputs. The CO and syngas variants explicitly use market-average hydrogen as the positive RWGS reactant by kilogram. The same migration replaces their inherited liquid-labelled market with the European gaseous merchant input used in the reviewed methanol fuel routes. Reuse the existing delivery model and preserve the separate reactor and fuel synthesis. The Zhang binder consumes a weighed hydrogen input and reports an unreacted gaseous hydrogen output. The version migration resolves the historical liquid-labelled reference to the European merchant gas. Reuse the reviewed delivered gaseous hydrogen proxy at the recorded mass. The underlying workbook reports gaseous hydrogen separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for hydrogen, gaseous, medium pressure, merchant","hydrogen, gaseous, medium pressure, merchant","RER","kilogram"],"inventory_sha256": "2b6aed2a65cf9fd4acfb89981bf8e1ad8bba6e234c83e21e398519f99bf97dbe","metadata_sha256": "a7b59913d7d28e3530f3437dbaf878a1ac6f96b7bc92017982451e8ddf9ab1a4","reference_outputs": [[1.0,true]]
         }
@@ -408881,6 +408952,28 @@
         }
       }
     },
+    "bp-bce58f1fed0f56b1": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "wet waste treatment",
+      "fingerprint": "9dfc6b441ab234a894634ae106e44c249cd1e587e3c1461afa66990a623d2c2b",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1415, negative Swiss spent-solvent exchange)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., supplementary Table S10)",
+        "Exact ecoinvent 3.12 Swiss spent-solvent treatment routes and UVEK 2025 hazardous incineration."
+      ],
+      "foregrounds": [
+        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
+        }
+      ],
+      "reason": "The pre-reduced magnetite inventory sends a separately recorded mass of spent solvent mixture to treatment. The Swiss market routes the same waste class to hazardous incineration. Use native Swiss incineration and retain the archived signed mass as positive treatment demand. Composition, heat recovery and transport coverage vary. The underlying inventory's combined waste quantity remains a separate question.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for spent solvent mixture","spent solvent mixture","CH","kilogram"],"inventory_sha256": "16c7a4ad4ca7deb56a7f190a3111920cb9142229acc190ed55d62f8eda855fdf","metadata_sha256": "05f5de78fb9b3d0d2189a3c69836959fd9f8258a9c0b56cfc945d5dcf7059017","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-bceb5d8ebacd2702": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 8},"identity": ["ethyl acrylate production, ethanol esterification with acrylic acid","ethyl acrylate","RER","kilogram"],"inventory_sha256": "d1c98490bec7b247326899137975b457f047a2dcd343c5273fbb38fd5785c6ab","metadata_sha256": "50a51268f8c1d2c9c1406e7c26010c42531bd59f70b5ad746df9a9f3ccff78b1","reference_outputs": [[1.0,true]],"role": "source"
@@ -418968,180 +419061,29 @@
       }
     },
     "bp-c18af03acca016b9": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 237},"identity": ["cobalt production","nickel sulfate","GLO","kilogram"],"inventory_sha256": "034a829b4bc17abd15081dd705eaa6e15be4146eb8b55782e078b5e94f840581","metadata_sha256": "4a5f13f6db3b517efcbc5d42e1dfcdb2e590d0fbe2d3268b4f0749e6cc6b64ef","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 12},"identity": ["nickel sulfate production","nickel sulfate","GLO","kilogram"],"inventory_sha256": "0e511c12736e2ab84ca3e238d2603183bf3eec20f31733b3451a00382fe01f35","metadata_sha256": "ac9c560d5b3c7f7315001419c4cc983b72c1705780978cc3789b7ad5bae22da6","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Aluminium sulphate, powder, at plant","Aluminium sulphate, powder, at plant","RER","kilogram"],"inventory_sha256": "fd12138e1b6845f3c3aeee267823bd98477721fd0309c36bf799e89b6fd04290","metadata_sha256": "348d9327395f3fc6ba7b6a2c20c804b9fc34a6693a7e92ee261b413f8f35b482","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","CH","kilogram"],"inventory_sha256": "fe9701ac984b524d76456eb20cfaec7988e60d7da657e54489722ddfaa1d0645","metadata_sha256": "d2942a2a4d9d4668e0609bbccd422b0aeb0d0dfe5739479ea4c20e0f500aa19d","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals inorganic, at plant","Chemicals inorganic, at plant","GLO","kilogram"],"inventory_sha256": "41fc1997b287260e46ef25fcc7a99946879c88dcdba2a5b86232bc430290c0c0","metadata_sha256": "44ff515992b033456c41d0835db3695e8d2f87dbf9a9a2c15d920df0fdd1823d","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Chromium oxide, flakes, at plant","Chromium oxide, flakes, at plant","RER","kilogram"],"inventory_sha256": "615e73a2a54eaa8e1467b582c9ab4518bbf8d29e561819c8196ce71bf7975987","metadata_sha256": "9b4017772bfbd36515fe7035a441730fc52c583de612097cd070459b45f80c5d","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 18},"identity": ["Cobalt, at plant","Cobalt, at plant","GLO","kilogram"],"inventory_sha256": "ec2d310e64b4ec143f974d815232dd6afca05a9f3bfa0153601878184a67a814","metadata_sha256": "739e440252eee96e23e7716c471e64069848ae1261d267c530331c8621c26143","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 2},"identity": ["Disposal, cement, hydrated, 0% water, to residual material landfill","Disposal, cement, hydrated, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "006f46a2a712fc9300a21cc7baedc5b5825789de963e043dfb090d623a8e3c8b","metadata_sha256": "6adac033006c64e181bb000564a5f41bda8ea58debbec11bcfe221e356a87d8b","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 118,"production": 1,"technosphere": 20},"identity": ["Disposal, paper, 11.2% water, to municipal incineration","Disposal, paper, 11.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "5d488244c7d6abafbb25d473749f326461e31daa6ddd7e5f3acd227adf9250d6","metadata_sha256": "f3fe698190d5f0a4d7ef56fbeb0818e6df6e9f08c2b49b51f224ea9a08700e1c","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1},"identity": ["Electricity from waste, at municipal waste incineration plant","Electricity from waste, at municipal waste incineration plant","CH","kilowatt hour"],"inventory_sha256": "fe671b048e2594be3b3412d200ca4dd35db1ed76c381e30fa355540abe52e395","metadata_sha256": "46a97c2617e5f35cc9653ea11332b3c6e2a08861da922d2ee1935efc5dcc4dd5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1},"identity": ["Heat from waste, at municipal waste incineration plant","Heat from waste, at municipal waste incineration plant","CH","megajoule"],"inventory_sha256": "b4f5819615fb9638afcbf4ff47346f4d853f4bfe024d6ec13ea9c4d979e6071c","metadata_sha256": "5a68f126e6e36a74cadac046db13d997ed62473a7112c26718a82f73205c9e55","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, at cogen 1MWth, natural gas, allocation exergy","Heat, at cogen 1MWth, natural gas, allocation exergy","CH","megajoule"],"inventory_sha256": "0678b9d00cb52177594455cac2ebff5283afac8af27a52cbbe611e077aa64886","metadata_sha256": "0db188f41343e79798cd01be05b3b2dca71a6517286aa8afed9d1b26275a4da0","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, at cogen 300kWth, natural gas, allocation exergy","Heat, at cogen 300kWth, natural gas, allocation exergy","CH","megajoule"],"inventory_sha256": "27a4e658175d043fed21e91902e56ac3e0f9c9986ccc64511520ef744a4a456b","metadata_sha256": "72c79a2ebfc6f4b77507f3444ef2333dd9607c284eeedcdad54cda57ccb62980","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","AT","megajoule"],"inventory_sha256": "4622295af8064d57afa219160e0d152750d9bc6b1f60e1d1bcf07d4438bab3f4","metadata_sha256": "ee7daafec19068834fe8cb124865ee49a24eb9a347d2e381dfd73298eddd5cd5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","BE","megajoule"],"inventory_sha256": "750abf96ff38f4a7471e28ae559f7f4386a9c8c8d9b1c07708b8c903cbf43238","metadata_sha256": "ffd396d7c69f5b23c7a9d047865144b2422023877b76bd7b130aa628fc8c2927","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","BG","megajoule"],"inventory_sha256": "c5b74c3bc6d9ddf52bad55361527c90addc1187fdc54afba45005db7d6f51a83","metadata_sha256": "35e1ca3fc49d77dc9200134258a28c91e815afc9d09c86b9898c31d12eb27c2e","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","CZ","megajoule"],"inventory_sha256": "4368839837c05a2f0305ab84f5e0d941e09e168e2b23ec563e4afdc33a08ca96","metadata_sha256": "e0813e318aa3012bb4e9b748baba4773c515be980d63f7b1f8ff99f76d830d29","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","DE","megajoule"],"inventory_sha256": "6cae4d7156df3a64080baa240302aef7b17ccb33a60799b05599bb43cb8b36b7","metadata_sha256": "84e84b82681388f0aa4cd6ee7fa2d3b5348ac628fb80d9e1b337604437961095","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","DK","megajoule"],"inventory_sha256": "0880a1a88f648df10e8eab5fbcf4d015ca70d4e522a790c284dec38c44289ca2","metadata_sha256": "b47128698dce359608a74f3efcab9c1faafc097a079184c7a9b7513905620292","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","EE","megajoule"],"inventory_sha256": "c3f4500b0dffbf4d14cc8eb5e2d043670e2142353b52bb67958664ff08f184ae","metadata_sha256": "2c52cf74ca73b617bfc6734bcbe35885d3786ea893ce81e7eb7b49f3a9ee9841","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","ENTSO-E","megajoule"],"inventory_sha256": "26ea5a5f1cba7e30a4c747a626b98d6da6467169865f3e0eac10f90f09f3d40c","metadata_sha256": "d8aec7a70513ed9ffa5d5ffcc1c5b2e5e4934185c4a255e1887089cf78108bfc","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","ES","megajoule"],"inventory_sha256": "28d1b2ddd68c30f487889c3569f319a6472b685b924eb7e4c3f9fcfa6de861c1","metadata_sha256": "878b7b7747f3d51cf2af7f0571c5085edf48988f8932ecefe1a0a4619e16df4e","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","FI","megajoule"],"inventory_sha256": "36a80147a1411d170ac928a50f55f4fbcf451b78efb52f47ae83a9126928e60e","metadata_sha256": "ed169440760feefde84a3594ddad9f5883c222300c02d7e33a5cd3d43af85562","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","FR","megajoule"],"inventory_sha256": "991f8d9bdfb8c92dde8ac79b989654fca3df73bb84fca8c44717cab70e4df148","metadata_sha256": "a72b1430d0f793021b6b64edb61520a66b053edf15fdee0285cc375a088ba314","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","GB","megajoule"],"inventory_sha256": "8f277bd54ab253e47037b79e2b5e98ceaf7e211cf34506b9b9e2a34e75b4d122","metadata_sha256": "0718b2a85a9af711240bf22d4477fb71d537036157cc9ca53efbd6e23c512bef","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","GR","megajoule"],"inventory_sha256": "1fb4da3a6e3fee3d96c0c8e16d80a9906a8d886163caa5dad58c743277a98d8b","metadata_sha256": "c74580965a0299e1a95328df9001925cc1f64c98f1a913a2c809aff6fbfc35f9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","HR","megajoule"],"inventory_sha256": "80eb5847caea2d399ab5d86b4910b9cef42619834a01ed87ddbd6e2440a62f74","metadata_sha256": "967dca5fcf30a51d426609595cc2eb0f2605aab4a62f7ea34de34988c8241213","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","HU","megajoule"],"inventory_sha256": "4d0036fea61ab5ed671f35d19231e08f3706b7d95bc3490e71015d39446c0788","metadata_sha256": "febbcdc7e23672b3fa1b581cb870964c6379f0e4c672ed641dfecd482f1543b1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","IE","megajoule"],"inventory_sha256": "aec22779d53c3c9962ce8d101cfa7db7150167b69bb345068d4479699f359231","metadata_sha256": "5ab1b0c471c5032e3e525c87b989aaee4a556667370f2a972bc5230e85e963e1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","IT","megajoule"],"inventory_sha256": "be66dd487713929a0448e3bd49967db2a8c222bc1832e3d69c4eb0b0752f9c22","metadata_sha256": "805650ebc3cb82c4ec032bdfe0a94bf2473e49b03d8d3ab0da2e6a1c64639a5e","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","KR","megajoule"],"inventory_sha256": "180d56420b6490a7ceddba3d5fd695c47070bfc7e36a3c2b7ea1a87c7b430e94","metadata_sha256": "3161271fea6efb7bfb40d3e67ebf667262dac25d11a93fb56dd03604f7327f75","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","LT","megajoule"],"inventory_sha256": "f79b3770114508dd22badf8fcb049400524c76f1eed1895012527a0f8b37d2ac","metadata_sha256": "86a9fb766b4407dbd419320778057980210a14e1f986712d233713074a9c30a5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","LU","megajoule"],"inventory_sha256": "5f6cf5a7e4d1098eca05eff7c15aaa6a90cb2d9bee257bd76b7faaaeb42f324c","metadata_sha256": "bb96e51a06c941d04724096be0d97605a0c62cb041656acf4fda3866850131dc","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","LV","megajoule"],"inventory_sha256": "e716eaf348ca88e5dcd25b6fdb2d895631991d1fb3f6a87d9ae0a5e3bc882d2c","metadata_sha256": "550c1c1f603bed30debf4599c928c6477c0cb16e0ccbe2f248e4c6fe24a6bb05","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","NL","megajoule"],"inventory_sha256": "7861a216cd5a028ff5e76b998c810cf512751db977b6e3d4d17facfe3d464eec","metadata_sha256": "6b5bacb79d9dbb3c8d6c71fa7381b3664735a96b588ab444a22c54011c0b0510","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","PL","megajoule"],"inventory_sha256": "30bf93ecc3e64094625d014624b6ceb1d9f36222884c1253f2dc52c51e92b53f","metadata_sha256": "c2e1a2a6eb88b85a38a8291f57b6fb8cc79753a8e416eeec8d04e1c26f8fa920","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","PT","megajoule"],"inventory_sha256": "a69d38133973c94f8ce7fc43cfd53785097df6f254dac94a08769e32dc47e629","metadata_sha256": "b9d3fc3a1871429f788c7212ecce497fe59836ef4680fd1619da0a993e1f05ed","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","RO","megajoule"],"inventory_sha256": "500022edab67c4f90cb8a9681b9ea72a58fb146342f8ede18ace2b8898a0d316","metadata_sha256": "9d5ae95ec481c6019f053354b8413d7d4d56a8daca6634958f9fcb514fd96226","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","RU","megajoule"],"inventory_sha256": "d361a031c08ac79950f74e9e7d929a2e562488e91ce302eec80321ac591c1a7f","metadata_sha256": "8e1e0219a10837df79392b74541f6e45e600392570fe2f5809d3345789a56d83","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","SE","megajoule"],"inventory_sha256": "0a3b89ad0ada48bbae48baeeb0e258f059243aafe5a8bdc72753eec4e8ee4488","metadata_sha256": "29d7ba867a6884581b45038050ced6a8b3ab3ea9e3793f1ea4c4f9ea7d0769dc","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","SI","megajoule"],"inventory_sha256": "95a3e5f77788ba743042ff5f4fd2b0a584be7ebbec7bdce3fec5f2514970b4ec","metadata_sha256": "dd8abb99fb69347268bb0ed01e2a2af1f1815ee677ac11ec16e365f70ece61db","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","SK","megajoule"],"inventory_sha256": "0d80ef4e9759478ba50573530a6879c3954b4875aceb8178b60f800e1d804517","metadata_sha256": "85cebacee1a274a5225314747d3c0ab82d37e15d836c03300904f2433fe12540","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at CHP power plant","Heat, natural gas, at CHP power plant","TW","megajoule"],"inventory_sha256": "cc0719724ddde7078f6de0ef28e8f8ab08bf52e954035c4ced7f67580358dd41","metadata_sha256": "45822cd974a85a178f2588ee7edcd4854930f66c36865c4a54cf9340ee5f32e8","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at boiler condensing modulating >100kW","Heat, natural gas, at boiler condensing modulating >100kW","RER","megajoule"],"inventory_sha256": "747100ecd942c786a395c23fed17e00e98a4d6d47ff2422b35666d9a0a9b1539","metadata_sha256": "5327f6ed68ec67a806e12f3f1916e53d81f30594486840cb3b85110da0a91f78","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 9},"identity": ["Iron (III) chloride, 40% in H2O, at plant","Iron (III) chloride, 40% in H2O, at plant","CH","kilogram"],"inventory_sha256": "459568405c7dbb882ed351048b780e795bc5515d5592173c0a55d55cabb7f069","metadata_sha256": "1fbc038cd8c4c4ebeb2270b3a576dee6e35308eb373f912d33e3ea926d993a45","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["Iron sulphate, at plant","Iron sulphate, at plant","RER","kilogram"],"inventory_sha256": "08338bff6682e12d23c5db2abb21190d3e95a853fb554c5c9465b1279478a25b","metadata_sha256": "75edb7c1e61ef46c0ab8dd08fb528d81cdb9f0c5d4b79474de83388d793742a8","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 11},"identity": ["Municipal waste incineration plant","Municipal waste incineration plant","CH","unit"],"inventory_sha256": "b8e6cb97cbedd371a9951e9f39bded41a02d6ab33b6251c219cb33016a7fbf5f","metadata_sha256": "186172b6c4359cc03d083127bae5e45205a00399881d66b5b68493bfee12f59e","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Nitrogen, liquid, at plant","Nitrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "81040a2f4b26a7c17ae5aa043d745afada9b2cef1e3c0f907923e89e0a5a8914","metadata_sha256": "ffa0ab3c4ba098b36feee2fc6ea82cb1bfd20ef3950eb734312dbb01bd10e082","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Process-specific burdens, municipal waste incineration","Process-specific burdens, municipal waste incineration","CH","kilogram"],"inventory_sha256": "349a9694ad88eb1699c0b9bfdb77c230371a666ac66b850d53df27ba0eccbb77","metadata_sha256": "91796eb733f5f26dde134947e89ad61084743e5dac9e270b8145e941bd1bb208","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Quicklime, milled, packed, at plant","Quicklime, milled, packed, at plant","CH","kilogram"],"inventory_sha256": "f6f5054626ccd619421acf41e02d1ca2c8eb8da919c9248fbeee44fa373e367d","metadata_sha256": "95bc7b1e5dafe33bcb4f7a259d85fb6e13edf323ea902691709af88556398a13","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 18},"identity": ["Slag compartment","Slag compartment","CH","unit"],"inventory_sha256": "8752f7e96d1b90a45e6d929223072ca2bbcf51d9127539ded15544641c5f2417","metadata_sha256": "ae69bcb7d94a75ad359688b2a2e20ab9eefd8f1b1aa2742d9ff2624851ed34c8","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Slurry spreading, by vacuum tanker","Slurry spreading, by vacuum tanker","CH","cubic meter"],"inventory_sha256": "cfec3b09c67bd1f5c8c409eae959bc1ac79c552f299fd8b5ebd4d908393564c2","metadata_sha256": "dc58f4c46005669b6eef8cba4a94ea057e89ff12b4e9170b2d3c75ebe85bf785","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","CH","kilogram"],"inventory_sha256": "e82e54cf92490c82a2cb0618b651b268abe22657daf0ca724799b6040e6cc011","metadata_sha256": "2df6257a30aae3002588c798b2fb2382dd30e1da0bf8a670a2127c56fff98dae","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 3","Wastewater treatment plant, class 3","CH","unit"],"inventory_sha256": "fd273cd0f91bd0524a7fbc0e4e1faa1988ddcc04da5947a8b0fc1f03efcdc024","metadata_sha256": "04981f64904c11123a8a535cbb725a4cf48b46371b32964eaea9bc72283e8efb","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["xx Heat, natural gas, at boiler modulating >100kW","xx Heat, natural gas, at boiler modulating >100kW","RER","megajoule"],"inventory_sha256": "eedc17d375fb0d062d531474b7514f72a38d49d8923ded107d223b262dbd66a9","metadata_sha256": "564207e21816d0bf4a141fb311eabeb68526a4cec0b841ce30b1f20fc2612947","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["xxx Heat, natural gas, at industrial furnace low-NOx >100kW","xxx Heat, natural gas, at industrial furnace low-NOx >100kW","RER","megajoule"],"inventory_sha256": "2aba1b1a6cbd4ea5fe40646edb5c1f5e8102ae353cb3f34c35b4ea006bf3d2b0","metadata_sha256": "79deb506c0f87768b9c6ac4a20812537881a40e54c149b417323e5c562a2e9bc","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "nickel sulfate helper relies on a scaled cobalt plant burden",
-      "fingerprint": "2d5edac7494746592a55c26fedf905fa171f7554387915a0dab38074e9f4153a",
-      "reason": "Over 91% of the market is nickel sulfate allocated from cobalt production. The legacy recipe represents that entire branch as a multiple of a native cobalt-metal inventory whose documentation excludes further-treatment emissions and tailings. The old allocation ratio does not establish that those omitted stages are covered. The other branch expands an older sulfate process across hundreds of dependencies.",
+      "disposition": "keep",
+      "family": "sodium-ion battery material purchase",
+      "fingerprint": "bb99b4ef1f48dbe6ce98feee395cb829eb56cb374e6989879f3ced6fe15708b7",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1332, nickel sulfate use and dry salt basis)",
+        "https://doi.org/10.1039/C6EE00640J (Peters et al., carbonate precursor)",
+        "https://downloads.regulations.gov/NHTSA-2022-0075-0024/attachment_7.pdf (GREET, section 2.1)",
+        "https://patents.google.com/patent/US20240228321A1/en (oxygen-assisted acid dissolution of refined nickel)"
+      ],
+      "foregrounds": [
+        {"code": "8561a2eecd6e4f8a9bfd165b2a7332e0","identity": ["nickel carbonate production","nickel carbonate, anhydrous, at plant","RER","kilogram"]
+        }
+      ],
+      "reason": "The nickel carbonate recipe consumes a positive mass of nickel sulfate. Its nickel balance matches the dry NiSO4 equivalent and the reagent is used in aqueous precipitation. Represent one kilogram of dry-equivalent sulfate with oxygen-assisted acid dissolution of refined nickel. The nickel grade uses the closest native refined stock and the 2019 GREET dissolution model assumes exothermic reaction heat. The helper ends at the soluble sulfate stage. Preserve the carbonate recipe's separate water and reaction inputs. This is a refined-metal route with supplier-specific purification, utility demand, commodity mix and freight unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for nickel sulfate","nickel sulfate","GLO","kilogram"],"inventory_sha256": "514c457e35b54aa72003ced790d9b4ff8b62c9fc6019d8dd95b4672748f5bab6","metadata_sha256": "56ab6df435a2a7adc08bcf4d05978f321a95fe1ee6f39a776df7364828cad548","reference_outputs": [[1.0,true]]
         }
@@ -515742,6 +515684,15 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
+      "native_alternative": {
+        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+        ],
+        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+        ],
+        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+        }
+      },
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","JP","kilogram"],"inventory_sha256": "52e783fc099be8270e748afe5faa37e9640200347ff86b03e5d4738d7c25ca74","metadata_sha256": "c542cfa7ce50f8eed8591320d05ace238cbda613732ddeafb329a32abc366a68","reference_outputs": [[1.0,true]]

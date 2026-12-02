@@ -1225,8 +1225,8 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
 
 @pytest.mark.parametrize(
     "consumer_id, version",
-    [(4065, "3.12"), (74, "3.6")],
-    ids=["shift-battery", "carma-aluminium"],
+    [(4065, "3.12"), (74, "3.6"), (1316, "3.9")],
+    ids=["shift-battery", "carma-aluminium", "pvdf-acetic-acid"],
 )
 def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(consumer_id, version):
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
@@ -1284,8 +1284,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         for link in review["links"]
         if "runtime_owner" in link
     ]
-    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 2060}
-    assert len(reviews) == 8
+    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 1316, 2060}
+    assert len(reviews) == 9
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -1295,6 +1295,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             "amount": review["archived_amount"],
             "comment": "Supplier note",
         }
+        if link["archived_database"] is not None:
+            exchange["database"] = link["archived_database"]
         dataset = {
             **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
             "code": owner["code"],

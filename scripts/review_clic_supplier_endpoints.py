@@ -18151,7 +18151,219 @@ def reviewed_clic_endpoints():
     reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
     reviews.update(_reviewed_premise_material_purchases())
     reviews["bp-6e92a90be37a3d27"] = _reviewed_spent_zeolite_landfill()
+    reviews.update(_reviewed_premise_battery_suppliers())
+    reviews.update(_reviewed_premise_cast_iron_waste())
     return reviews
+
+
+def _reviewed_premise_cast_iron_waste():
+    """Keep the identified waste treatment functions and the archived mass basis."""
+    dust_reason = (
+        "The vanadium-bearing cast iron inventory sends electric arc furnace dust to disposal by kilogram. "
+        "Both migrated markets send their waste to residual-material landfill. Use native disposal of "
+        "unalloyed electric arc furnace dust at the landfill gate. Preserve the recorded waste mass and "
+        "convert it to positive treatment demand. Moisture, leachate and landfill operations follow "
+        "the native proxy. Market collection and freight are outside the plant-gate treatment."
+    )
+    dust_evidence = [
+        "https://zenodo.org/records/24278693 (record 1407, negative electric arc furnace dust)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., cast iron foreground)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (residual-material landfill)",
+        "Exact ecoinvent 3.12 landfill branches and UVEK 2025 waste-specific landfill.",
+    ]
+    decisions = {
+        rule_id: {
+            "target": _native(
+                "Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill", "CH", "kilogram"
+            ),
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": dust_reason,
+            "evidence": dust_evidence,
+        }
+        for rule_id in ("bp-434f170fb4106a3a", "bp-48a25254b225ab37")
+    }
+    decisions["bp-bce58f1fed0f56b1"] = {
+        "target": _native("Disposal, solvents mixture, 16.5% water, to hazardous waste incineration", "CH", "kilogram"),
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The pre-reduced magnetite inventory sends a separately recorded mass of spent solvent mixture "
+            "to treatment. The Swiss market routes the same waste class to hazardous incineration. Use "
+            "native Swiss incineration and retain the archived signed mass as positive treatment demand. "
+            "Composition, heat recovery and transport coverage vary. The underlying inventory's combined "
+            "waste quantity remains a separate question."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (record 1415, negative Swiss spent-solvent exchange)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., supplementary Table S10)",
+            "Exact ecoinvent 3.12 Swiss spent-solvent treatment routes and UVEK 2025 hazardous incineration.",
+        ],
+    }
+    return decisions
+
+
+def _reviewed_premise_battery_suppliers():
+    """Represent the published sodium-ion battery's named manufacturing inputs."""
+    sodium_ion = "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf"
+    archive = "https://zenodo.org/records/24278693"
+    separator_reason = (
+        "Zhang et al. specify a PE/PP separator membrane for the NMMT sodium-ion cell, on the same functional "
+        "basis as a lithium-ion separator. Use the native Chinese polyethylene-supported separator by kilogram. "
+        "Its coating, film manufacture and plant boundary are a proxy for the stated membrane. Preserve the "
+        "recorded mass and separate cell assembly. The market also includes other manufacturers and delivery."
+    )
+    butene_reason = (
+        "The Zhang PVDF binder recipe buys mixed butene by kilogram from one historical European market. "
+        "The version migration divides that supply into Russian and other European shares. Use the native "
+        "European mixed C4 olefins for this unspecified blend and preserve each migrated mass. The plant "
+        "models an older European production portfolio, including a geographic proxy for the Russian share. "
+        "Finished delivery and the source production split are outside this factory-gate correspondence."
+    )
+    decisions = {
+        "bp-487660780788dc2f": {
+            "target": _native("Separator, lithium-ion battery, at plant", "CN", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": separator_reason,
+            "evidence": [
+                f"{archive} (record 1334, one positive separator purchase)",
+                f"{sodium_ion} (section 2.2.2 and Table 1, PE/PP cell separator)",
+                "Native Chinese separator membrane inventory, polyethylene support and coating materials.",
+            ],
+        },
+    }
+    for rule_id in ("bp-59ed7868746e906d", "bp-3d0b38b71aa2dee8"):
+        decisions[rule_id] = {
+            "target": _native("Butene, mixed, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": butene_reason,
+            "evidence": [
+                f"{archive} (record 1316, original European mixed-butene purchase)",
+                "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang PVDF inventory)",
+                "Exact ecoinvent 3.12 market identities and native European PlasticsEurope mixed-butene inventory.",
+            ],
+        }
+
+    nickel_reason = (
+        "The nickel carbonate recipe consumes a positive mass of nickel sulfate. Its nickel balance matches "
+        "the dry NiSO4 equivalent and the reagent is used in aqueous precipitation. Represent one kilogram "
+        "of dry-equivalent sulfate with oxygen-assisted acid dissolution of refined nickel. The nickel "
+        "grade uses the closest native refined stock and the 2019 GREET dissolution model assumes "
+        "exothermic reaction heat. The helper ends at the soluble sulfate stage. Preserve the carbonate "
+        "recipe's separate water and reaction inputs. This is a refined-metal route with supplier-specific "
+        "purification, utility demand, commodity mix and freight unquantified."
+    )
+    nickel_evidence = [
+        f"{archive} (record 1332, nickel sulfate use and dry salt basis)",
+        "https://doi.org/10.1039/C6EE00640J (Peters et al., carbonate precursor)",
+        "https://downloads.regulations.gov/NHTSA-2022-0075-0024/attachment_7.pdf (GREET, section 2.1)",
+        "https://patents.google.com/patent/US20240228321A1/en (oxygen-assisted acid dissolution of refined nickel)",
+    ]
+    fluoride_reason = (
+        "The sodium hexafluorophosphate inventory buys fresh sodium fluoride by kilogram. Use the audited "
+        "soda ash and hydrogen fluoride route with mother liquor and scrubber water recycled. Use the "
+        "reported boiler water as the steam basis for drying and a small electricity allowance for filtration "
+        "and solids handling. Carbonate neutralisation releases the stoichiometric carbon dioxide. Preserve "
+        "the fresh salt purchase and separately review the credited sodium fluoride from recycling. The model "
+        "covers dry salt at the plant gate with industrial grade and finished freight as approximations."
+    )
+    fluoride_evidence = [
+        f"{archive} (record 1331, separate purchased and credited sodium fluoride)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang, rows 98–113)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT (Figure 38 and Table 19, plant 20301)",
+    ]
+    dmc_reason = (
+        "The sodium-ion electrolyte uses dimethyl carbonate as a weighed solvent. Use the published commercial "
+        "oxidative carbonylation balance for high-purity solvent, with native methanol, carbon monoxide, oxygen, "
+        "acid, steam and electricity. Include the documented incoming haul, wastewater and organic purge. "
+        "The native purchased carbon monoxide replaces the integrated feedstock source. Represent separated "
+        "carbon dioxide as a release in this open-loop model. The model ends at the factory gate. Cooling-water "
+        "circulation, site catalyst makeup and final delivery follow the study's limited treatment."
+    )
+    dmc_evidence = [
+        f"{archive} (record 1333, positive dimethyl carbonate solvent purchase)",
+        f"{sodium_ion} (section 2.2.2, electrolyte solvent formulation)",
+        "https://doi.org/10.1021/acssuschemeng.5b01515 (Garcia-Herrero et al., commercial process and Table 3)",
+    ]
+    chemicals = (
+        (
+            "bp-c18af03acca016b9",
+            "clic-nickel-sulfate-dry-equivalent",
+            "nickel sulfate",
+            "Nickel sulfate from refined nickel, dry equivalent, at plant",
+            nickel_reason,
+            nickel_evidence,
+            (
+                ("Nickel, 99.5%, at plant", "GLO", "kilogram", 58.693 / (154.75 * 0.995)),
+                ("Sulphuric acid, liquid, at plant", "RER", "kilogram", 98.079 / 154.75),
+                ("Oxygen, liquid, at plant", "RER", "kilogram", 16 / 154.75),
+            ),
+            (),
+        ),
+        (
+            "bp-34ea0996de218042",
+            "clic-dry-sodium-fluoride-from-soda-ash",
+            "sodium fluoride",
+            "Sodium fluoride, dry, from soda ash, at plant",
+            fluoride_reason,
+            fluoride_evidence,
+            (
+                ("Soda, powder, at plant", "RER", "kilogram", 105.99 / (2 * 41.988)),
+                ("Hydrogen fluoride, at plant", "GLO", "kilogram", 20.006 / 41.988),
+                ("Water, decarbonised, at plant", "RER", "kilogram", 2.3),
+                ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 2.3 * 2.65),
+                ("Electricity, medium voltage, at grid", "RER", "kilowatt hour", 0.1),
+            ),
+            (("Carbon dioxide, fossil", "kilogram", 44.01 / (2 * 41.988)),),
+        ),
+        (
+            "bp-30a490e8e65d619a",
+            "clic-dimethyl-carbonate-oxidative-carbonylation",
+            "dimethyl carbonate",
+            "Dimethyl carbonate, oxidative carbonylation, at plant",
+            dmc_reason,
+            dmc_evidence,
+            (
+                ("Methanol, at plant", "GLO", "kilogram", 0.77),
+                ("Carbon monoxide, CO, at plant", "RER", "kilogram", 0.52),
+                ("Oxygen, liquid, at plant", "RER", "kilogram", 0.30),
+                ("Hydrochloric acid, 30% in H2O, at plant", "RER", "kilogram", 0.02),
+                ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 21.5),
+                ("Electricity, medium voltage, at grid", "RER", "kilowatt hour", 1.16 / 3.6),
+                ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "RER", "ton kilometer", 1.61 * 0.1),
+                ("Treatment, sewage, to wastewater treatment, class 3", "CH", "cubic meter", 0.249 / 1_000),
+                ("Disposal, solvents mixture, 16.5% water, to hazardous waste incineration", "CH", "kilogram", 0.056),
+            ),
+            (("Carbon dioxide, fossil", "kilogram", 0.301),),
+        ),
+    )
+    for rule_id, recipe_id, product, name, reason, evidence, inputs, emissions in chemicals:
+        decisions[rule_id] = {
+            "target": {"recipe_ref": recipe_id},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": name,
+                "reference product": product,
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(flow, location, unit), "type": "technosphere", "amount": amount}
+                    for flow, location, unit, amount in inputs
+                ]
+                + [
+                    {"name": flow, "categories": ["air"], "unit": unit, "type": "biosphere", "amount": amount}
+                    for flow, unit, amount in emissions
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    return decisions
 
 
 def _reviewed_spent_zeolite_landfill():
