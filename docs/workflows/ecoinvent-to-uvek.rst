@@ -2647,6 +2647,17 @@ direction of treatment still needs confirmation.
 `RAWCLIC metal workbooks, refining row 105 and concentrate row 27 <https://zenodo.org/records/15075067>`_,
 `Published CLIC archive, records 4425, 4563, 4627 and 5026 <https://zenodo.org/records/24278693>`_.
 
+The Guangdong lead concentrate inventory (4627) and the Chinese refined
+lead and zinc inventories (4629 and 5029) use an unspecified organic
+chemical input in mining and concentration. The two refining inventories
+trace their inputs to the same source row and apply their own coproduct
+allocations. Use the existing UVEK plant-gate organic chemical basket
+and keep the recorded kilograms in each inventory. The basket represents
+the generic category as published. Its composition and delivery boundary
+differ from the source market.
+`RAWCLIC lead workbook, PR4 row 24 and PR5 row 12 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Published CLIC archive, records 4627, 4629 and 5029 <https://zenodo.org/records/24278693>`_.
+
 The grade-430 enclosure steel (3655) uses native 68%-chromium high-carbon
 ferrochromium, metallurgical-grade silicon, 97% fluorspar and packed basic
 refractory. The ferrochromium reference is a kilogram of alloy. The
