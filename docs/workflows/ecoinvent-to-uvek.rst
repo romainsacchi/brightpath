@@ -10548,12 +10548,29 @@ Redstar publishes a separate environmental assessment notice for its
 6,000-tonne-per-year high-purity line at Zhenning. Its 2023 annual report
 records environmental acceptance, and the group reports that the line
 reached full production. The assessment attachment was unavailable at the
-time of review. The exchange filing identifies multilayer ceramic capacitors
-and other electronics as markets for the high-purity product. Redstar's
-patent supports the high-purity process and its
-principal material streams, while the plant-specific energy, material and
-output balances still need verification before a helper can be approved.
+time of the initial review. The exchange filing identifies multilayer
+ceramic capacitors and other electronics as markets for the high-purity
+product. The subsequently retrieved assessment specifies a product assay
+of at least 99.6% barium carbonate and a median powder particle size of
+1–2 µm before granulation. The product also has specified limits for iron,
+chloride, strontium and moisture.
+
+Per kilogram of finished granules, the proposed line uses 1.05 kg of
+ordinary barium carbonate, 0.080 kg of ammonium bicarbonate, 0.00424 kg
+of nitric acid on an active basis and 0.90 kWh of electricity. It budgets
+9 kg of steam per kilogram of product at the design operating schedule.
+The plant's common steam supply combines recovery from the rotary furnaces
+and sulfur unit with coal boiler output. Process water is recirculated.
+The balance records about 0.91 kg of water entering the finishing process
+per kilogram, alongside 8.72 kg of gross circulating purified water use.
+The filing predicts ammonia and particulates from finishing and identifies
+separate safe disposal of barium-bearing filter residue. Lower-grade
+carbonate returns to the ordinary-product workshop. This closes the
+design basis for finishing. A complete supply helper still needs a
+throughput-normalized balance for the ordinary feed, the burden of shared
+steam, and consistent allocation of ordinary carbonate and sulfur.
 `Redstar environmental assessment notice <https://www.hxfz.com.cn/news_1/8201816.html>`_,
+`2022 assessment, Tables 2.2-2, 2.2-4, 2.2-8 and 2.2-10 through 2.2-13 <https://omo-oss-file110.thefastfile.com/portal-saas/pg2024121617352441424/cms/file/f1bf2c59-bba2-4cb9-98a9-91d23e349e26.pdf#page=42>`_,
 `Redstar 2023 annual report <https://static.cninfo.com.cn/finalpage/2024-04-26/1219823138.PDF>`_,
 `Redstar operating update <https://www.redstarchem.com.cn/news/247.html>`_,
 `Redstar exchange filing, product markets <https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-04-18/600367_20230418_T237.pdf>`_,
