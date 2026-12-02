@@ -116,7 +116,17 @@
             "RER",
             "kilogram"
           ],
-          "archived_database": null
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "1d0085ac9686ad9a222b7276612668c8",
+            "identity": [
+              "construction, BIGCC power plant 450MW",
+              "Construction, BIGCC power plant 450MW",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.6"
+          }
         }
       ]
     },
@@ -146,7 +156,17 @@
             "RER",
             "kilogram"
           ],
-          "archived_database": null
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "841501f003a3e4455b10e930499b79bd",
+            "identity": [
+              "electricity production, at hard coal-fired IGCC power plant",
+              "electricity, high voltage",
+              "RER",
+              "kilowatt hour"
+            ],
+            "source_version": "3.6"
+          }
         }
       ]
     },
@@ -176,7 +196,17 @@
             "RER",
             "kilogram"
           ],
-          "archived_database": null
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "2607d61f65e94d1032d338706060f4bf",
+            "identity": [
+              "electricity production, at hard coal-fired IGCC power plant, pre, pipeline 200km, storage 1000m",
+              "electricity, high voltage",
+              "RER",
+              "kilowatt hour"
+            ],
+            "source_version": "3.6"
+          }
         }
       ]
     },
@@ -206,7 +236,17 @@
             "RER",
             "kilogram"
           ],
-          "archived_database": null
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "c202faf643dc72c1480bf84f2e7627a3",
+            "identity": [
+              "construction, hard coal IGCC power plant 450MW",
+              "construction, hard coal IGCC power plant 450MW",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.6"
+          }
         }
       ]
     },
@@ -6314,6 +6354,72 @@
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2274; Parameters B3, B4 and B12)",
         "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
         "https://doi.org/10.1007/s10529-012-1057-6 (Dunn et al., Table 1, cellulase dose)"
+      ]
+    }
+  ],
+  "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for SOx retained, in hard coal flue gas desulfurisation",
+        "SOx retained, in hard coal flue gas desulfurisation",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 0,
+      "basis": "The no-capture IGCC workbook records zero additional stack sulfur dioxide removed. The separate direct sulfur dioxide emission is retained.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 42, published zero exchange)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (CARMA hard-coal IGCC without capture)"
+      ],
+      "links": [
+        {
+          "consumer_id": 42,
+          "consumer_publication": 4193,
+          "exchange_index": 63,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "841501f003a3e4455b10e930499b79bd",
+            "identity": [
+              "electricity production, at hard coal-fired IGCC power plant",
+              "electricity, high voltage",
+              "RER",
+              "kilowatt hour"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for waste plastic, mixture",
+        "waste plastic, mixture",
+        "DE",
+        "kilogram"
+      ],
+      "archived_amount": 0,
+      "basis": "The published retirement correction sets mixed plastic to zero because the separately routed industrial-electronics plastic already includes the 32 kg control housing.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 2060, published zero exchange)",
+        "https://doi.org/10.1016/j.est.2021.102759 (electrolyzer retirement, section 2.1.9 and Table 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 2060,
+          "consumer_publication": 4858,
+          "exchange_index": 12,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "4062a211253b9c11783f77ca5c5c01cb",
+            "identity": [
+              "treatment of electrolyzer balance of plant, 1MWe, PEM",
+              "used electrolyzer balance of plant, 1MWe, PEM",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.9"
+          }
+        }
       ]
     }
   ]

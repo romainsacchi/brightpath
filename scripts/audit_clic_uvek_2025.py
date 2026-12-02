@@ -18,6 +18,7 @@ from pathlib import Path
 from brightpath import DATA_DIR, BackgroundContext, BiosphereProfile, FormatProfile, InventoryContext
 from brightpath.background import PackageCatalogProvider, execute_background_migration
 from brightpath.background.catalogs import CatalogNotFoundError
+from brightpath.background.clic_preparation import CLIC_FOREGROUND_REVIEWS, inactive_zero_demand, reviewed_exchange_edits
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
 from brightpath.background.uvek_quality import (
     OUTSIDE_FOREGROUND_SCOPE,
@@ -56,21 +57,6 @@ FOREGROUND = {
 }
 TECH_TYPES = {"technosphere", "substitution"}
 INACTIVE_EXCHANGE = "inactive_zero_demand"
-ZERO_DEMAND_FIELDS = {
-    *FIELDS,
-    "allocation",
-    "amount",
-    "categories",
-    "comment",
-    "database",
-    "input",
-    "loc",
-    "normalization",
-    "product",
-    "simapro name",
-    "type",
-    "uncertainty type",
-}
 FOREGROUND_MATCHES = {
     "foreground",
     "foreground_by_code",
@@ -85,7 +71,7 @@ FOREGROUND_MATCHES = {
 BACKGROUND_DATABASE_PREFIXES = ("ecoinvent", "bafu", "uvek", "biosphere")
 VEHICLE_ALIASES = DATA_DIR / "export" / "clic_24278693_vehicle_aliases.json"
 PREMISE_LINKS = DATA_DIR / "export" / "clic_24278693_premise_hydrogen.json"
-FOREGROUND_RENAMES = DATA_DIR / "export" / "clic_24278693_foreground_renames.json"
+FOREGROUND_RENAMES = CLIC_FOREGROUND_REVIEWS
 INFORMATION_LOSS = "migration.technosphere_information_loss"
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
@@ -123,21 +109,6 @@ def migration_snapshot(row):
     if snapshot.get("code") or not row.get("activity_code"):
         return snapshot
     return {**snapshot, "code": row["activity_code"]}
-
-
-def inactive_zero_demand(exchange):
-    """Identify fixed zero archive entries with only descriptive or bookkeeping metadata."""
-    amount = exchange.get("amount")
-    location_parameter = exchange.get("loc", 0)
-    return (
-        exchange["type"] in TECH_TYPES
-        and type(amount) in (int, float)
-        and amount == 0
-        and type(location_parameter) in (int, float)
-        and location_parameter == 0
-        and exchange.get("uncertainty type", 0) in (0, 1)
-        and exchange.keys() <= ZERO_DEMAND_FIELDS
-    )
 
 
 def read_archive(folder):
@@ -972,13 +943,25 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
 
 def apply_reviewed_background_suppliers(latest, proof, provider):
     """Restore an evidenced background supplier in a copy of the pinned archive."""
+    for review in proof.get("inactive_background_supplier_reviews", ()):
+        for link in review["links"]:
+            row = latest[link["consumer_id"]]
+            edits = reviewed_exchange_edits(migration_snapshot(row), source_context(row).technosphere, proof=proof)
+            edit = edits.get(link["exchange_index"])
+            if row["id"] != link["consumer_publication"] or edit is None or edit[0] is not None:
+                raise ValueError(
+                    f"Invalid inactive supplier review for CLIC publication {row['id']}, "
+                    f"exchange {link['exchange_index']}."
+                )
     reviewed = verified_foreground_supplier_intent_findings(latest, proof, key="background_supplier_corrections")
     revised = dict(latest)
     for rid, corrections in reviewed.items():
         row = latest[rid]
         snapshot = row["inventory_snapshot"]
         exchanges = list(snapshot["exchanges"])
-        catalog = provider.load_technosphere(source_context(row).technosphere).identities
+        source = source_context(row).technosphere
+        catalog = provider.load_technosphere(source).identities
+        runtime_edits = reviewed_exchange_edits(migration_snapshot(row), source, proof=proof)
         positions = set()
         for correction in corrections:
             position = correction["exchange_index"]
@@ -995,12 +978,17 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 or original[2:] != target[2:]
                 or original not in catalog
                 or target not in catalog
+                or ("runtime_owner" in correction and position not in runtime_edits)
             ):
                 raise ValueError(
                     f"Invalid background supplier correction for CLIC publication {row['id']}, exchange {position}."
                 )
             positions.add(position)
-            exchanges[position] = {**exchange, **dict(zip(FIELDS, target, strict=True)), "product": target[1]}
+            exchanges[position] = (
+                runtime_edits[position][0]
+                if "runtime_owner" in correction
+                else {**exchange, **dict(zip(FIELDS, target, strict=True)), "product": target[1]}
+            )
         revised[rid] = {
             **row,
             "inventory_snapshot": {**snapshot, "exchanges": exchanges},

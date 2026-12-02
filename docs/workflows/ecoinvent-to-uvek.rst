@@ -18663,8 +18663,9 @@ kilograms. These five inventories still have other supply gaps.
 The biomass and hard-coal construction inventories and both hard-coal
 electricity variants pair purchases of secondary aluminium made from new
 and old scrap. The workbook's UVEK labels identify the two metal products.
-In the audit copy, BrightPath restores the metallic cast-alloy output of
-the named new-scrap refiner where the published exchange selects its
+Premise and the standalone audit use the same BrightPath decision to
+restore the metallic cast-alloy output of the named new-scrap refiner in
+records 40, 42, 45 and 74, where the published exchange selects its
 aluminium oxide co-product. It reuses the native European refinery for
 each scrap grade. Both kilogram amounts and separate primary aluminium
 purchases stay in the inventory. The native refineries use their own
@@ -18676,7 +18677,17 @@ demand close the SO2 balance for this additional ten percent reduction.
 Reuse the approved wet scrubber with gypsum treatment on the positive
 mass of SO2 removed. The workbook records the initial sulfur in the
 syngas as hydrogen sulfide and retains the separate stack emissions.
+The corresponding IGCC case without capture (42) has a fixed zero
+scrubber demand. BrightPath skips this exact exchange in Premise and
+preserves the separate sulfur dioxide emission.
 `CARMA inventory workbook, secondary aluminium and residual sulfur dioxide in the construction and generation sections <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
+
+The PEM balance-of-plant retirement (2060) has a fixed zero German
+mixed-plastic exchange. The archived correction assigns the 32 kg of
+control housing to the separate industrial-electronics plastic route.
+Premise skips the exact zero exchange. The existing mixed-plastic
+approvals continue to apply to their reviewed positive treatment demands.
+`CLIC PEM retirement, version 1.0.1 <https://clic.psi.ch/datasets/treatment-of-electrolyzer-balance-of-plant-1mwe-pem/versions/1.0.1/>`_.
 
 Four Volkart hard-coal and lignite gasification inventories (42, 45, 46 and
 50) reuse three existing UVEK supplies for operating chemicals. The CARMA

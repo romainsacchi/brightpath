@@ -1247,6 +1247,7 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
     if link["archived_database"] is not None:
         demand["database"] = link["archived_database"]
     position = link["exchange_index"]
+    owner = link.get("runtime_owner", {})
     row = {
         "id": link["consumer_publication"],
         "background_family": "ecoinvent",
@@ -1254,7 +1255,11 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
         "background_system_model": "cutoff",
         "biosphere_family": "ecoinvent",
         "biosphere_version": version,
-        "inventory_snapshot": {"exchanges": [{}] * position + [demand]},
+        "inventory_snapshot": {
+            **dict(zip(audit.FIELDS, owner.get("identity", ()))),
+            "code": owner.get("code"),
+            "exchanges": [{}] * position + [demand],
+        },
     }
     rid = link["consumer_id"]
     catalog = {archived, target}
@@ -1266,6 +1271,52 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
     catalog.remove(target)
     with pytest.raises(ValueError, match="Invalid background supplier correction"):
         audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
+
+
+def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviews = [
+        (review, link)
+        for key in ("background_supplier_corrections", "inactive_background_supplier_reviews")
+        for review in proof[key]
+        for link in review["links"]
+        if "runtime_owner" in link
+    ]
+    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 2060}
+    assert len(reviews) == 6
+    for review, link in reviews:
+        owner = link["runtime_owner"]
+        source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+        exchange = {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": review["archived_amount"],
+            "comment": "Supplier note",
+        }
+        dataset = {
+            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+            "code": owner["code"],
+            "exchanges": [exchange],
+        }
+        other = {**dataset, "code": "another-dataset"}
+        changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}]}
+        ambiguous = {**dataset, "exchanges": [exchange, exchange.copy()]}
+        assert not prepare_clic_foregrounds([other, changed, ambiguous], source)
+        if not exchange["amount"]:
+            formula_exchange = {**dataset, "exchanges": [{**exchange, "formula": "mass"}]}
+            assert not prepare_clic_foregrounds([formula_exchange], source)
+        (change,) = prepare_clic_foregrounds([dataset], source)
+        assert change.details["consumer_publication"] == link["consumer_publication"]
+        if "supplier_identity" in link:
+            (replacement,) = dataset["exchanges"]
+            assert [replacement[field] for field in audit.FIELDS] == link["supplier_identity"]
+            assert replacement["amount"] == exchange["amount"]
+            assert replacement["comment"] == exchange["comment"]
+        else:
+            assert dataset["exchanges"] == []
+        assert not prepare_clic_foregrounds([dataset], source)
 
 
 @pytest.mark.parametrize("finding", [audit.FOREGROUND_QUANTITY_REVIEW, audit.FOREGROUND_SUPPLIER_INTENT_REVIEW])

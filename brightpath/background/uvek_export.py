@@ -8,6 +8,7 @@ from copy import deepcopy
 from functools import lru_cache
 
 from brightpath import DATA_DIR, __version__
+from brightpath.background.clic_preparation import CLIC_FOREGROUND_REVIEWS
 from brightpath.background.omissions import _apply_technosphere_deletions
 from brightpath.core.policies import PolicyAction
 from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, StageReport
@@ -45,6 +46,7 @@ def migration_resource_fingerprint() -> str:
         + manifest
         + catalogs
         + openlca_references
+        + CLIC_FOREGROUND_REVIEWS.read_bytes()
         + SCHEMA_PATH.read_bytes()
     ).hexdigest()
 

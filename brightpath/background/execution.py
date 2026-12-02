@@ -14,6 +14,7 @@ from brightpath.background.catalogs import (
     CatalogProvider,
     TechnosphereIdentity,
 )
+from brightpath.background.clic_preparation import prepare_clic_foregrounds
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
     MigrationAxis,
@@ -130,8 +131,17 @@ def _execute_background_migration(
         stages.append(planner(source, target, policy).report)
         return _result(document, source, target, policy, stages, committed=False)
 
+    route = () if authored_resources else forward_uvek_contexts(source, target)
+    source_data = document.data if route or policy.validate_source or exact_uvek_source else None
+    reviewed_changes = prepare_clic_foregrounds(source_data, source.technosphere) if route else ()
+    if reviewed_changes:
+        stages.append(
+            StageReport(
+                StageKind.BACKGROUND_MIGRATION, label="Reviewed CLIC exchange preparation", changes=reviewed_changes
+            )
+        )
+
     if policy.validate_source or exact_uvek_source:
-        source_data = document.data
         if exact_uvek_source:
             # Substitution exchanges can select the same supplier rules as technosphere exchanges.
             for dataset in source_data:
@@ -169,9 +179,8 @@ def _execute_background_migration(
     if not plan.executable:
         return _result(document, source, target, policy, stages, committed=False)
 
-    route = () if authored_resources else forward_uvek_contexts(source, target)
     if route:
-        candidate = document
+        candidate = document.replace(data=source_data) if reviewed_changes else document
         for destination in route[1:]:
             segment = _execute_background_migration(
                 candidate,
