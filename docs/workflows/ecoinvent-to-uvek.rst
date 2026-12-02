@@ -3519,6 +3519,14 @@ monoxide and records the separated carbon dioxide as a release. Catalyst
 makeup and net cooling water remain unquantified.
 `Garcia-Herrero et al., Table 3 and oxidative-carbonylation process <https://doi.org/10.1021/acssuschemeng.5b01515>`_.
 
+The lithium-sulfur battery's trimethylchlorosilane inventory uses native
+Western European methyl chloride (CH3Cl) at the plant gate for its two
+historic market shares. The conversion keeps both recorded masses and the
+separate foreground leakage. The native supplier represents Western European
+production and ends before market distribution.
+`CLIC trimethylchlorosilane inventory <https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/>`_,
+`European Commission description of the industrial synthesis <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=234>`_.
+
 The BAT4EVER lithium cobalt oxide inventory uses native lithium carbonate
 and Swiss deionised water. Its cobalt metal purchase is the workbook's
 explicit proxy for cobalt oxide. The conversion uses native cobalt metal

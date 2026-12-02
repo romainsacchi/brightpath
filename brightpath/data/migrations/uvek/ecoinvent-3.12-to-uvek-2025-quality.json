@@ -242984,14 +242984,27 @@
       }
     },
     "bp-6fd5919e0822eac8": {
-      "disposition": "reject",
-      "family": "carbonate or chloride replaced by methyl iodide",
-      "fingerprint": "8782d01cbf780f5dde9c4e9c7952a8f4e2fabc1a412e35c9d48690d4d7cfbaab",
-      "reason": "The source is ethyl methyl carbonate or methyl chloride. The target supplies a distinct iodinated compound.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "methyl chloride reagent",
+      "fingerprint": "461be9cd9a349b7c604a29101aca1523c993543caa873101b68f49e46dc30394",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1159, the European and Rest-of-World reagent purchases)",
+        "https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/ (foreground description)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=234 (industrial methylchlorosilane synthesis from methyl chloride)",
+        "Exact UVEK 2025 Western European methyl chloride inventory, CAS 74-87-3 and positive kilogram output."
+      ],
+      "foregrounds": [
+        {"code": "a2f48bfd70e336ce313c1e15e8918370","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]
+        },
+        {"code": "clic-833e3793b76443b1a57a95ff42241b56","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]
+        }
+      ],
+      "reason": "The LiS battery foreground uses methyl chloride as a reagent to make methylchlorosilanes. Native Western European methyl chloride supplies the same CH3Cl, CAS 74-87-3, by kilogram. Use that plant-gate supply for both market shares and retain each recorded mass and the separate foreground leakage. The native plant represents Western European production for both shares and excludes market distribution.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for methyl chloride","methyl chloride","RoW","kilogram"],"inventory_sha256": "25fb142c63a34c13f6b3112dc681f47528209853180fde3bf283425fcbfb380f","metadata_sha256": "81e44d3107175fe177e1f4bbc961d1c0a6904ee3c22b7ea757c41f6737aa5712","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Methyl iodide","Methyl iodide","RER","kilogram"],"inventory_sha256": "fb91dd19794d2e5e9adec07734fbbbcec409a2fd02d8b463be2d5dfda467c528","metadata_sha256": "1b3448f76ad093d7dc66042821028e6eb8f54d335df1aa891d874eaf931bfcfa","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 8},"identity": ["Methylchloride, at plant","Methylchloride, at plant","WEU","kilogram"],"inventory_sha256": "c27ca0172675379acf76f353d1c57ee8dcb723aa1676bde2e641c28ea69e4f3e","metadata_sha256": "851d3b8e3e1f32b00ca27b3f1172b11b563ef67aa68c2aa7530e7481d1771e66","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -328261,14 +328274,27 @@
       }
     },
     "bp-98149d0b09d8c1c4": {
-      "disposition": "reject",
-      "family": "carbonate or chloride replaced by methyl iodide",
-      "fingerprint": "8f02f8a16da5c840f3977033dc876496182fac2863b506ea88ff345c05549b62",
-      "reason": "The source is ethyl methyl carbonate or methyl chloride. The target supplies a distinct iodinated compound.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "methyl chloride reagent",
+      "fingerprint": "003dcca4bc017b73d79a62f8b70310abf220789d777ad6229de6d13c72951942",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1159, the European and Rest-of-World reagent purchases)",
+        "https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/ (foreground description)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=234 (industrial methylchlorosilane synthesis from methyl chloride)",
+        "Exact UVEK 2025 Western European methyl chloride inventory, CAS 74-87-3 and positive kilogram output."
+      ],
+      "foregrounds": [
+        {"code": "a2f48bfd70e336ce313c1e15e8918370","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]
+        },
+        {"code": "clic-833e3793b76443b1a57a95ff42241b56","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]
+        }
+      ],
+      "reason": "The LiS battery foreground uses methyl chloride as a reagent to make methylchlorosilanes. Native Western European methyl chloride supplies the same CH3Cl, CAS 74-87-3, by kilogram. Use that plant-gate supply for both market shares and retain each recorded mass and the separate foreground leakage. The native plant represents Western European production for both shares and excludes market distribution.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methyl chloride","methyl chloride","RER","kilogram"],"inventory_sha256": "a763d14df975b781ef63a4b61dfa5e95642ab1e5484ee90d1a7abb09b8100b78","metadata_sha256": "5191e71d1c37c775f562085bb6f3315bd465f7fbd8a1043030aea1ef74cd5b37","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Methyl iodide","Methyl iodide","RER","kilogram"],"inventory_sha256": "fb91dd19794d2e5e9adec07734fbbbcec409a2fd02d8b463be2d5dfda467c528","metadata_sha256": "1b3448f76ad093d7dc66042821028e6eb8f54d335df1aa891d874eaf931bfcfa","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 8},"identity": ["Methylchloride, at plant","Methylchloride, at plant","WEU","kilogram"],"inventory_sha256": "c27ca0172675379acf76f353d1c57ee8dcb723aa1676bde2e641c28ea69e4f3e","metadata_sha256": "851d3b8e3e1f32b00ca27b3f1172b11b563ef67aa68c2aa7530e7481d1771e66","reference_outputs": [[1.0,true]]
         }
       }
     },

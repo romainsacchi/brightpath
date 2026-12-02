@@ -18153,7 +18153,36 @@ def reviewed_clic_endpoints():
     reviews["bp-6e92a90be37a3d27"] = _reviewed_spent_zeolite_landfill()
     reviews.update(_reviewed_premise_battery_suppliers())
     reviews.update(_reviewed_premise_cast_iron_waste())
+    reviews.update(_reviewed_premise_methyl_chloride())
     return reviews
+
+
+def _reviewed_premise_methyl_chloride():
+    """Match the chlorosilane reagent to native chloromethane by mass."""
+    reason = (
+        "The LiS battery foreground uses methyl chloride as a reagent to make methylchlorosilanes. "
+        "Native Western European methyl chloride supplies the same CH3Cl, CAS 74-87-3, by kilogram. "
+        "Use that plant-gate supply for both market shares and retain each recorded mass and the "
+        "separate foreground leakage. The native plant represents Western European production for "
+        "both shares and excludes market distribution."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 1159, the European and Rest-of-World reagent purchases)",
+        "https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/ (foreground description)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=234"
+        " (industrial methylchlorosilane synthesis from methyl chloride)",
+        "Exact UVEK 2025 Western European methyl chloride inventory, CAS 74-87-3 and positive kilogram output.",
+    ]
+    return {
+        rule_id: {
+            "target": _native("Methylchloride, at plant", "WEU", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+        }
+        for rule_id in ("bp-6fd5919e0822eac8", "bp-98149d0b09d8c1c4")
+    }
 
 
 def _reviewed_premise_cast_iron_waste():
