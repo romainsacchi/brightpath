@@ -15,6 +15,7 @@ FOILS = (
 SULFATES = (
     ("0d99268527c69a5be285db833ded7b6f", "NMC111 hydroxide", 1218),
     ("5a4cc0809eb041f32d14ea69eca5fd08", "NMC811 hydroxide", 1228),
+    ("4537e18c918a2b1900ac12d4881c9ea8", "NMC955 hydroxide", 1295),
 )
 BACKFILL_OWNER = (
     "cc64a55064944ea3ee02d0b7e14d3c38",

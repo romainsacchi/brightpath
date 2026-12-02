@@ -69,7 +69,7 @@ Experimental CLIC supplier fallbacks
 ------------------------------------
 
 For an exploratory Premise run, generate a separate BrightPath checkout
-with six low-confidence fallbacks scoped to the exact CLIC records in
+with low-confidence fallbacks scoped to the exact CLIC records in
 archive 24278693. The standard package retains the medium-confidence
 threshold. The experimental checkout has its own migration resource
 fingerprint and reports each fallback as
@@ -90,6 +90,23 @@ purification energy. The waste chemistry, rare-earth extraction and
 allocation, casting waste destinations, acid purge, and tailings
 leaching remain major uncertainties for interpreting results.
 
+The same checkout adds four scoped fallbacks for records authored against
+ecoinvent 3.12. The FKM gasket and NMC955 cathode use a shared vinylidene
+fluoride model, with a separate polymerisation step for the cathode binder.
+The capacitor uses a barite-based barium carbonate model. The NMC955
+hydroxide uses native cobalt sulfate, whose cobalt feed and process differ
+from the original supply. These fallbacks retain the recorded purchases.
+The fluorochemical effluent, barium process losses, and cobalt supply chain
+are uncertain.
+
+The experimental checkout also includes a stationary lead-acid battery
+recipe for the CLIC capacity inventory. It combines published stationary
+UPS materials with native assembly utilities. Three scoped scooter
+links keep the glider, lifetime servicing and dismantling workloads
+separate. The native glider and maintenance models use their own waste
+routes. The dismantling helper uses the native plant's lifetime throughput
+to represent the archived mass-based workload.
+
 Ten further mappings reuse the reviewed nickel sulfate, dimethyl
 carbonate, caustic soda, diesel, nylon 6, pesticide, packaging and
 wastewater supplies for specific CLIC inventories that entered the route
@@ -100,7 +117,8 @@ hydrogen wastewater rows both represent capture-related water.
 
 Add ``--include-38`` to the experimental checkout command to enable
 the remaining scoped 3.8 fallbacks. They cover the two foil pretreatment
-wastes, the manganese sulfate used for hydroxide precipitation,
+wastes, the manganese sulfate used for hydroxide precipitation
+in NMC111, NMC811 and NMC955,
 polyacrylamide and wastewater for tailings flotation, fibre and cement
 for backfilling, the vinylene carbonate additive, and oil-palm compost,
 fertilisers and irrigation. The two foil inventories name a spent
@@ -223,7 +241,7 @@ handoff is outside the exchange.
 `Published CLIC auxiliary-battery inventory <https://clic.psi.ch/datasets/auxiliary-battery-production-and-attributed-treatment-passenger-car-historical-burden-proxy/>`_,
 `Notter et al., supplementary Table S2 <https://doi.org/10.1021/es903729a>`_.
 
-The stationary lead-acid capacity inventory (1442) still needs a
+For a medium-confidence link, the stationary lead-acid capacity inventory (1442) still needs a
 manufacturing supplier for a valve-regulated absorbed-glass-mat battery.
 Jasper et al. publish composition and site utilities for the stationary
 Hoppecke OGi Bloc. Hoppecke specifies a vented liquid-electrolyte design,

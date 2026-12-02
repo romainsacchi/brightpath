@@ -66,15 +66,65 @@ CASES = {
         ),
         1824,
     ),
+    "bp-73b5b823540eb127": (
+        "9896afa77453c6fc97b177e7cb0e65e6",
+        ("gasket production, FKM, for VRFB system", "gasket, FKM", "RER", "kilogram"),
+        1388,
+    ),
+    "bp-3e11dbba3332ecb2": (
+        "c1de89169b332e52f6ea7ab2c55ee723",
+        ("cathode, NMC955, for Li-ion battery", "cathode, NMC955, for Li-ion battery", "GLO", "kilogram"),
+        1293,
+    ),
+    "bp-effadcf67d6cad91": (
+        "clic-ae9ca1428d8440eab3cc5b27155f7d51",
+        ("barium titanate production, for capacitors", "barium titanate, for capacitors", "GLO", "kilogram"),
+        3660,
+    ),
+    "bp-4535df8ba0d2a220": (
+        "4537e18c918a2b1900ac12d4881c9ea8",
+        ("NMC955 hydroxide", "NMC955 hydroxide", "GLO", "kilogram"),
+        1295,
+    ),
+    "bp-2aa95f1013b806b9": (
+        "9e2afd2e4994ad62c66640524d19608c",
+        (
+            "market for battery capacity, lead acid, rechargeable, stationary",
+            "electricity storage capacity",
+            "GLO",
+            "kilowatt hour",
+        ),
+        1442,
+    ),
+    "bp-10799085709611fb": (
+        "19b8495a074e0d84094ddacb36ba99cc",
+        ("motorbike, battery electric, 11-35kW", "Motorbike, battery electric, 11-35kW", "CH", "unit"),
+        3088,
+    ),
+    "bp-de7bbb22092c2263": (
+        "19b8495a074e0d84094ddacb36ba99cc",
+        ("motorbike, battery electric, 11-35kW", "Motorbike, battery electric, 11-35kW", "CH", "unit"),
+        3088,
+    ),
+    "bp-e235ec08e7729377": (
+        "61c88b7cbbbf3525a52f2acb16013504",
+        (
+            "transport, motorbike, battery electric, 11-35kW",
+            "transport, Motorbike, battery electric, 11-35kW",
+            "CH",
+            "kilometer",
+        ),
+        3089,
+    ),
 }
 
 
-def _recipe(name, product, location, inputs, reason, evidence):
+def _recipe(name, product, location, inputs, reason, evidence, *, unit="kilogram"):
     return {
         "name": name,
         "reference product": product,
         "location": location,
-        "unit": "kilogram",
+        "unit": unit,
         "inputs": [{**supplier, "type": "technosphere", "amount": amount} for supplier, amount in inputs],
         "rationale": reason,
         "evidence": evidence,
@@ -122,6 +172,9 @@ def provisional_endpoints():
         (_native("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule"), 2.0),
     )
     return {
+        **_provisional_312_endpoints(),
+        **_provisional_scooter_endpoints(),
+        "bp-2aa95f1013b806b9": _provisional_stationary_lead_acid(),
         "bp-607f324065d6487f": {"target": RARE_EARTH, "factor": 1, "reason": rare_reason, "evidence": rare_evidence},
         "bp-082cc2361b7e427d": {"target": RARE_EARTH, "factor": 1, "reason": rare_reason, "evidence": rare_evidence},
         "bp-9dba49829fbe9454": {
@@ -160,6 +213,230 @@ def provisional_endpoints():
                 "release factors can materially change metal toxicity results for this cobalt chain."
             ),
             "evidence": [ARCHIVE, "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf"],
+        },
+    }
+
+
+def _provisional_scooter_endpoints():
+    """Keep the scooter manufacture, lifetime servicing and dismantling roles separate."""
+    dismantling_id = "clic-provisional-scooter-dismantling-facility"
+    dismantling_reason = (
+        "The archived glider and powertrain dismantling rows use their discarded masses as the number "
+        "of declared units. Use one kilogram of the native manual treatment plant's lifetime throughput "
+        "per declared unit. Compute it from 2,500 tonnes per year and a 25-year plant lifetime. Keep "
+        "each recorded amount and the separate treatment of components. The helper covers plant "
+        "infrastructure only. Labour, operating power and downstream disposal stay outside this exchange."
+    )
+    dismantling_evidence = [
+        f"{ARCHIVE} (CLIC record 3088, glider and powertrain mass-based dismantling)",
+        "UVEK 2025 Manual treatment plant, WEEE scrap, plant lifetime and throughput",
+    ]
+    return {
+        "bp-10799085709611fb": {
+            "target": _native("Glider, for electric scooter", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Use the same electric-scooter glider by kilogram, including the native end-of-life "
+                "boundary. Retain the separately reported dismantling workload. Native treatment "
+                "assumes incineration for the plastics and differs from the archived waste routes."
+            ),
+            "evidence": [f"{ARCHIVE} (CLIC record 3088)", "Exact UVEK 2025 electric scooter glider inventory"],
+        },
+        "bp-de7bbb22092c2263": {
+            "target": {"recipe_ref": dismantling_id},
+            "factor": 1,
+            "reason": dismantling_reason,
+            "evidence": dismantling_evidence,
+            "recipe": _recipe(
+                "Manual dismantling of electric scooter, facility only",
+                "manual dismantling of electric scooter",
+                "GLO",
+                ((_native("Manual treatment plant, WEEE scrap", "GLO", "unit"), 1 / (2_500 * 1_000 * 25)),),
+                dismantling_reason,
+                dismantling_evidence,
+                unit="unit",
+            ),
+        },
+        "bp-e235ec08e7729377": {
+            "target": _native("Maintenance, electric scooter, without battery", "CH", "unit"),
+            "factor": 1,
+            "reason": (
+                "Use native lifetime servicing excluding the battery. The foreground specifies "
+                "maintenance per vehicle-kilometre and the target retains the same replacement materials. "
+                "The treatment route for replaced rubber remains a modelling difference."
+            ),
+            "evidence": [f"{ARCHIVE} (CLIC record 3089)", "Exact UVEK 2025 electric scooter maintenance inventory"],
+        },
+    }
+
+
+def _provisional_stationary_lead_acid():
+    """Use stationary UPS materials with native assembly utilities as a proxy."""
+    reason = (
+        "Use the UPS Product Environmental Footprint rules' bill of materials for stationary lead-acid "
+        "battery hardware. Use native primary and secondary lead, native glass fibre as an AGM separator "
+        "proxy, and only the electricity and heat from the native lead-acid battery manufacturing inventory "
+        "to estimate assembly and formation. Preserve the recorded battery mass per kWh and the separate "
+        "scrap handoff. The plant utilities, alloying supply, separator conversion, process lead releases "
+        "and finished delivery remain uncertain."
+    )
+    evidence = [
+        f"{ARCHIVE} (CLIC record 1442, stationary battery mass and separate scrap handoff)",
+        "https://www.sazp.sk/dokument/f/ups-plynule-dodavky-energie.pdf (UPS rules, Tables 24 and 45)",
+        "UVEK 2026 Lead acid battery, for lorry, electricity and heat exchanges",
+    ]
+    inputs = (
+        (_native("Lead, primary, at plant", "GLO", "kilogram"), 0.12),
+        (_native("Lead, secondary, at plant", "RER", "kilogram"), 0.48),
+        (_native("Polypropylene, granulate, at plant", "RER", "kilogram"), 0.10),
+        (_native("Sulphuric acid, liquid, at plant", "RER", "kilogram"), 0.10),
+        (_native("Water, deionised, at plant", "CH", "kilogram"), 0.162),
+        (_native("Glass fibre, at plant", "RER", "kilogram"), 0.020),
+        (_native("Antimony, at refinery", "CN", "kilogram"), 0.018),
+        (_native("Electricity, low voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour"), 1.33),
+        (_native("Heat, at cogen 1MWe lean burn, allocation heat", "RER", "megajoule"), 1.67),
+    )
+    return {
+        "target": {"recipe_ref": "clic-provisional-stationary-lead-acid-battery"},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": _recipe(
+            "Stationary lead-acid battery manufacturing, provisional",
+            "battery, lead acid, rechargeable, stationary",
+            "RER",
+            inputs,
+            reason,
+            evidence,
+        ),
+    }
+
+
+def _provisional_312_endpoints():
+    """Build scoped material supply models for the remaining 3.12 uses."""
+    fluoropolymer = "https://www.rsc.org/suppdata/d5/se/d5se00717h/d5se00717h1.pdf#page=5"
+    vinylidene_reason = (
+        "Model vinylidene fluoride from HFC-152a via chlorination and dehydrochlorination. Use the "
+        "ideal net feed and caustic balance for neutralising both hydrogen chloride streams. Use the "
+        "EPA reaction heat and the published screening electricity and deionised water inputs. "
+        "No coproduct credit is assigned. The model omits unquantified catalyst turnover, purge and "
+        "halogenated releases. Generic sewage treatment represents the saline effluent workload only."
+    )
+    vinylidene_evidence = [
+        ARCHIVE,
+        "https://patents.google.com/patent/US2722558A/en (precursor chlorination and VDF production)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91016B1I.TXT (process 23 and reaction heat)",
+        f"{fluoropolymer} (Table S8, screening electricity, water and wastewater)",
+    ]
+    vinylidene_id = "clic-provisional-vinylidene-fluoride"
+    vinylidene_inputs = (
+        (_native("1,1-difluoroethane, HFC-152a, at plant", "US", "kilogram"), 66.05 / 64.03),
+        (_native("Chlorine, liquid, production mix, at plant", "RER", "kilogram"), 70.90 / 64.03),
+        (_native("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram"), 80 / 64.03 / 0.50),
+        (_native("Water, deionised, water balance according to MoeK 2013, at plant", "US", "kilogram"), 4.278),
+        (_native("Natural gas, burned in industrial furnace 1MWth", "CH", "megajoule"), 83.68 / 64.03),
+        (_native("Electricity, medium voltage, at grid", "US", "kilowatt hour"), 1.230),
+        (WASTEWATER, 0.008941),
+    )
+    pvdf_reason = (
+        "Use the published polymerisation balance for one kilogram of polyvinylidene fluoride and the "
+        "scoped vinylidene fluoride monomer helper. Represent the small peroxide initiator by the generic "
+        "organic chemical supply and wax by paraffin. The industrial grade, monomer recovery, catalyst "
+        "burden, unmeasured releases and freight are approximations or unquantified."
+    )
+    pvdf_evidence = [ARCHIVE, f"{fluoropolymer} (Table S7, PVDF polymerisation balance)", *vinylidene_evidence[1:]]
+    pvdf_id = "clic-provisional-polyvinylidene-fluoride"
+    pvdf_recipe = _recipe(
+        "Polyvinylidene fluoride polymer, provisional",
+        "polyvinylidene fluoride",
+        "GLO",
+        (
+            (_native("Chemicals organic, at plant", "GLO", "kilogram"), 0.0084),
+            (_native("Water, deionised, at plant", "CH", "kilogram"), 3.0458),
+            (_native("Paraffin, at plant", "RER", "kilogram"), 0.0017),
+            (_native("Electricity, medium voltage, at grid", "GLO", "kilowatt hour"), 12.3691),
+            (WASTEWATER, 0.0031211),
+        ),
+        pvdf_reason,
+        pvdf_evidence,
+    )
+    pvdf_recipe["inputs"].insert(0, {"recipe": vinylidene_id, "amount": 1.0652})
+    barium_reason = (
+        "Represent barium carbonate by thermal reduction of barite followed by soda ash precipitation. "
+        "Use theoretical fresh feed per kilogram of dry carbonate and assume 90% fixed carbon in the coke. "
+        "The screening process heat represents kiln and drying demand. Account for stoichiometric fossil "
+        "carbon dioxide from the reductant. Ore losses, sulfide liquor handling and actual kiln energy "
+        "remain unquantified. No coproduct credit is assigned."
+    )
+    barium_evidence = [
+        ARCHIVE,
+        "https://archive.epa.gov/epawaste/hazard/web/pdf/barium.pdf (section 3.1, barite and coke reduction)",
+        "https://hpvchemicals.oecd.org/UI/handler.axd?id=7618b672-b87f-4cb7-b7ed-1e3a268d16e0 (soda ash precipitation)",
+    ]
+    barium_id = "clic-provisional-barium-carbonate"
+    barium_recipe = _recipe(
+        "Barium carbonate from barite, provisional",
+        "barium carbonate",
+        "GLO",
+        (
+            (_native("Barite, at plant", "RER", "kilogram"), 233.39 / 197.34),
+            (_native("Petroleum coke, at refinery", "RER", "kilogram"), 24.02 / 197.34 / 0.90),
+            (
+                _native("Sodium carbonate from ammonium chloride production, at plant", "GLO", "kilogram"),
+                105.99 / 197.34,
+            ),
+            (_native("Natural gas, burned in industrial furnace 1MWth", "CH", "megajoule"), 4.0),
+        ),
+        barium_reason,
+        barium_evidence,
+    )
+    barium_recipe["inputs"].append(
+        {
+            "name": "Carbon dioxide, fossil",
+            "categories": ["air"],
+            "type": "biosphere",
+            "unit": "kilogram",
+            "amount": 88.02 / 197.34,
+        }
+    )
+    return {
+        "bp-73b5b823540eb127": {
+            "target": {"recipe_ref": vinylidene_id},
+            "factor": 1,
+            "reason": vinylidene_reason,
+            "evidence": vinylidene_evidence,
+            "recipe": _recipe(
+                "Vinylidene fluoride from HFC-152a, provisional",
+                "vinylidene fluoride",
+                "US",
+                vinylidene_inputs,
+                vinylidene_reason,
+                vinylidene_evidence,
+            ),
+        },
+        "bp-3e11dbba3332ecb2": {
+            "target": {"recipe_ref": pvdf_id},
+            "factor": 1,
+            "reason": pvdf_reason,
+            "evidence": pvdf_evidence,
+            "recipe": pvdf_recipe,
+        },
+        "bp-effadcf67d6cad91": {
+            "target": {"recipe_ref": barium_id},
+            "factor": 1,
+            "reason": barium_reason,
+            "evidence": barium_evidence,
+            "recipe": barium_recipe,
+        },
+        "bp-4535df8ba0d2a220": {
+            "target": _native("Cobalt sulfate", "GLO", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Use native cobalt sulfate per kilogram of dry salt for the specified hydroxide synthesis. "
+                "Keep the CLIC sulfate dose and precipitation stage. The native inventory uses elemental "
+                "cobalt feed and different process inputs and credits from the Chinese hydroxide refining route."
+            ),
+            "evidence": [ARCHIVE, "Exact UVEK 2025 cobalt sulfate reference and inventory"],
         },
     }
 
