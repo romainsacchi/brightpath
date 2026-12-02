@@ -11635,6 +11635,7 @@
       }
     },
     "bp-05e536a8f677ffd7": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["methyldiethanolamine production, from ethoxylation of methylamine","methyldiethanolamine","RER","kilogram"],"inventory_sha256": "8ff7cc0dbd2f82fca051aacb0ca9c502b80d876fd2b7892720b749f21937322d","metadata_sha256": "c433d0ce08a72a5daec21ee843db6f716c06aa5ce6f1710b5ad8adb90674aec8","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -11649,10 +11650,19 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "methyldiethanolamine recovery and process release model needs verification",
-      "fingerprint": "4aba12a9309acc9db6e194167db3be803d5ab3c542f54a0bd2de411ef7752f3d",
-      "reason": "The helper matches the major reactant quantities and finished-product freight. It derives the process from a native proxy with different water accounting and direct releases. Verify the wastewater boundary and the source methyldiethanolamine release that the proxy does not separately carry.",
+      "fingerprint": "e94b624b5043b12e4c088b6e8b44c51add870a2d91ba1e05481e612891ce3ab7",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1797, solvent supply assumption)",
+        "https://doi.org/10.1039/D0SE00222D (Antonini et al., MDEA capture system)",
+        "brightpath/data/export/uvek_mdea_312_review.json (delivered MDEA reconstruction and limits)"
+      ],
+      "foregrounds": [
+        {"code": "dcdda7957df1fd1e6b8b59a62f4a2ed4","identity": ["carbon dioxide, captured and stored, from a hydrogen production plant using steam methane reforming of biomethane","carbon dioxide, captured","RER","kilogram"]
+        }
+      ],
+      "reason": "The biomethane capture inventory uses the MDEA exchange as a carry-over solvent supply burden and models the capture facility's water and heat separately. Reuse the existing delivered MDEA reconstruction by kilogram. Retain the original exchange amount and the separate capture utilities and wastewater. The solvent recipe uses a native model for manufacturing releases and water. It leaves actual solvent make-up, formulation, degradation and factory effluent unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methyldiethanolamine","methyldiethanolamine","RER","kilogram"],"inventory_sha256": "d1af838d18e0064e1e78254e4266166e890a08df84422b3d549677f25be8883b","metadata_sha256": "1ded4c1ae39c09c4304f2d4b28d5b28fd632cc8c61bf4647b73967eed574ea15","reference_outputs": [[1.0,true]]
         }
@@ -25119,8 +25129,8 @@
       ],
       "disposition": "keep",
       "family": "biomethane boiler by capacity class",
-      "fingerprint": "59574e62a8970acbe939bc2e7bfef61558f9c6ceacc0094737f5d385fad70a91",
-      "reason": "Both supply heat from a small condensing, modulating biomethane boiler. The native 50 kW unit falls within the source class and uses a different local biomethane supply model. The native background supply represents a different geography.",
+      "fingerprint": "8b0c25123604867c9b89f2a7f4e2f406de23edca10269d9864adde00029fb407",
+      "reason": "Both supply heat from a small condensing, modulating biomethane boiler. The native 50 kW unit falls within the source class and uses a different local biomethane supply model. The native background supply represents a different geography. Reuse the native 50 kW condensing and modulating biomethane boiler for useful heat. The unit fits within the source capacity class and preserves the heat demand in MJ. Both supply useful heat at the boiler. Fuel origin, efficiency, part load, infrastructure and combustion releases follow the native Swiss model.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 3},"identity": ["heat production, biomethane, at boiler condensing modulating <100kW","heat, central or small-scale, biomethane","Europe without Switzerland","megajoule"],"inventory_sha256": "819c3a1f65ad495d79db0039abea5100b7d58b0055c5749b5ecc5d3cce41495e","metadata_sha256": "21b47629de73bf26a32de042e48f8c0c2c16261dc3d37c0eefa4c47dc04dafe1","reference_outputs": [[1.0,true]]
         },
@@ -43546,7 +43556,8 @@
         "https://zenodo.org/records/24278693 (published record 355)",
         "https://zenodo.org/records/24278693 (published record 356)",
         "https://zenodo.org/records/24278693 (published record 357)",
-        "https://doi.org/10.1039/D2SE00096B"
+        "https://doi.org/10.1039/D2SE00096B",
+        "https://zenodo.org/records/24278693 (record 1797)"
       ],
       "foregrounds": [
         {"code": "02a786f5081746ecdd00101f080bd33b","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
@@ -43740,6 +43751,8 @@
         {"code": "f937e0b287a2e93e7c9c939b01334848","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
         },
         {"code": "ff8e2cecb396be3706f4eec0f7f64ddb","identity": ["diesel production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
+        },
+        {"code": "dcdda7957df1fd1e6b8b59a62f4a2ed4","identity": ["carbon dioxide, captured and stored, from a hydrogen production plant using steam methane reforming of biomethane","carbon dioxide, captured","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -43748,7 +43761,7 @@
         {"evidence": ["https://doi.org/10.1016/j.resconrec.2022.106567","https://open.uct.ac.za/server/api/core/bitstreams/80bfc837-7adf-4c4f-bdce-b2cc4dc82595/content (Tables 17, 19 and 21 and Appendix E)","https://zenodo.org/records/24278693 (records 2733–2734)"],"foregrounds": [{"code": "b6ed4202ea8aed6b9d35d26018abd6cd","identity": ["carbon disulfide production","carbon disulfide","GLO","kilogram"]}],"reason": "Restore the original study's Swiss condensate-treatment proxy for the recorded process effluent. Keep the liquid volume as positive treatment demand. The receiving plant represents the modeled service with its own wastewater composition.","target_witness": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 27},"identity": ["Treatment, condensate from light oil boiler, to wastewater treatment, class 2","Treatment, condensate from light oil boiler, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "12ff2da5e9a36cfc47fd86c73512918584e9c3c617c0329add522bbc00368bd7","metadata_sha256": "b78d9b86cfb15901c545738eeb739ba219553791eddd39dfe8dadd759260a8b1","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed wood-gasification and methanol inventories use generic wastewater treatment at a plant with nominal capacity of one million cubic metres per year. The native Swiss class 4 represents a comparable scale using Doka's municipal wastewater per person equivalent. Remove the separately identified deterministic UVEK sewer-grid infrastructure input to represent the treatment-plant boundary. The native utilities, sludge pathways and modelled releases remain a proxy for the generic service in the foreground. Convert negative wastewater to a positive treatment demand per cubic metre. The reviewed fuel-at-station models treat used water and oily rainwater separately. The station distribution study labels the first stream used water. The archived supply is a generic wastewater plant service, with the older release explicitly identifying its nominal plant capacity. Keep the ordinary wastewater volume and reuse class 4 plant treatment. Keep the separate oily runoff, sludge, waste and distribution inputs. The published perovskite ultrapure-water, in-house treatment and cooling-water activities list municipal wastewater treatment for their outgoing liquid, with negative cubic metres as service demand. Use the existing class 4 municipal treatment recipe at the plant boundary. It uses Swiss treatment, sludge and release assumptions. Keep the separate in-house treatment and each discharged volume. The recipe represents the treatment service without a separate collection-network assumption.",
+      "reason": "The reviewed wood-gasification and methanol inventories use generic wastewater treatment at a plant with nominal capacity of one million cubic metres per year. The native Swiss class 4 represents a comparable scale using Doka's municipal wastewater per person equivalent. Remove the separately identified deterministic UVEK sewer-grid infrastructure input to represent the treatment-plant boundary. The native utilities, sludge pathways and modelled releases remain a proxy for the generic service in the foreground. Convert negative wastewater to a positive treatment demand per cubic metre. The reviewed fuel-at-station models treat used water and oily rainwater separately. The station distribution study labels the first stream used water. The archived supply is a generic wastewater plant service, with the older release explicitly identifying its nominal plant capacity. Keep the ordinary wastewater volume and reuse class 4 plant treatment. Keep the separate oily runoff, sludge, waste and distribution inputs. The published perovskite ultrapure-water, in-house treatment and cooling-water activities list municipal wastewater treatment for their outgoing liquid, with negative cubic metres as service demand. Use the existing class 4 municipal treatment recipe at the plant boundary. It uses Swiss treatment, sludge and release assumptions. Keep the separate in-house treatment and each discharged volume. The recipe represents the treatment service without a separate collection-network assumption. The biomethane reforming capture record separates the MDEA purchase from cooling or condensation water. Its wastewater volume equals the labelled tap-water input at 1,000 kilograms per cubic metre. Reuse the existing plant-only average treatment for the reported hydraulic load. Retain the separate solvent purchase, electricity and reboiler heat. Wastewater composition is unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 82,"production": 1,"technosphere": 35},"identity": ["treatment of wastewater, average, wastewater treatment","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "1eed62ada265d5158ccf455fe4b0df69490beaf24bb51cac3f1d5e8ee78c44d7","metadata_sha256": "d49a3598b4a40d92652b754a261e2bdb9b60a3d4e3b002e1d16a45ba391a4531","reference_outputs": [[-1.0,true]]
         }
@@ -53999,7 +54012,8 @@
         "https://zenodo.org/records/24278693 (record 3648, dry EW1100 engineering reference and documented workup)",
         "https://doi.org/10.5281/zenodo.10589869 (Weber et al., supporting information Section 1.2.1 and Table S2)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 24 and ecoinvent datasets sheet)",
-        "https://zenodo.org/records/24278693 (record 3988)"
+        "https://zenodo.org/records/24278693 (record 3988)",
+        "https://zenodo.org/records/24278693 (record 1388)"
       ],
       "foregrounds": [
         {"code": "6db8668a721dcc8372de7b3c2481c809","identity": ["SF6 MV circuit breaker production","SF6 MV circuit breaker","RER","unit"]
@@ -54023,9 +54037,11 @@
         {"code": "clic-662e7369e92f406494f16a3e8001d9bc","identity": ["perfluorosulfonic acid membrane production, ew1100, engineering reference","PFSA membrane, EW1100, dry acid form, engineering reference","GLO","kilogram"]
         },
         {"code": "141843e593045833ab52a07839ab6815","identity": ["battery pack component production, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry","battery pack components, excluding cells, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity","GLO","kilowatt hour"]
+        },
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
         }
       ],
-      "reason": "Table S1.8 uses bulk tetrafluoroethylene as the inventory proxy for PTFE in the Pelamis circuit breaker. The native TFE inventory uses the same fluorinated precursor route and the historical European PTFE estimation model. The model documents an aggregate estimate based on fluorochemical production and provides no separate polymerisation or component-forming operation. Preserve the archived proxy and mass. The native plant link uses its own emission estimates and omits market delivery. The six reviewed SHIFT6m through-hole tantalum capacitor models use the original tetrafluoroethylene inventory as a PTFE proxy. UVEK uses the same historical proxy in its own capacitor model. Keep the original positive demand and preserve the application as modelled. Both GENESIS 2050 biofibre recipes explicitly select the generic tetrafluoroethylene supply by mass. The European fluorochemical inventory represents that historical proxy at its plant gate. Keep both archived quantities and separate composite manufacture. The original worksheets give no dedicated fluoropolymer grade or forming specification. The EW1100 foreground requests tetrafluoroethylene as a bulk chemical and models membrane formation separately. Use the reviewed native fluorochemical plant on the same mass basis. The native estimate uses its own process inputs and emissions at the plant gate. Keep the archived chemical dose and separate membrane processing, water and waste treatment. The Glans Tesla Model Y AWD pack explicitly uses tetrafluoroethylene as the modelling proxy for its fluorine-rubber row. Reuse the existing native tetrafluoroethylene by kilogram and keep the separately recorded metalworking proxy. The native plant represents a historical fluorochemical model with its own emissions and a plant-gate boundary. The physical FKM formulation and processing are unspecified. Against the pack's recorded metal inputs, the model change exceeded 10% in: ionising radiation: human health, ozone depletion.",
+      "reason": "Table S1.8 uses bulk tetrafluoroethylene as the inventory proxy for PTFE in the Pelamis circuit breaker. The native TFE inventory uses the same fluorinated precursor route and the historical European PTFE estimation model. The model documents an aggregate estimate based on fluorochemical production and provides no separate polymerisation or component-forming operation. Preserve the archived proxy and mass. The native plant link uses its own emission estimates and omits market delivery. The six reviewed SHIFT6m through-hole tantalum capacitor models use the original tetrafluoroethylene inventory as a PTFE proxy. UVEK uses the same historical proxy in its own capacitor model. Keep the original positive demand and preserve the application as modelled. Both GENESIS 2050 biofibre recipes explicitly select the generic tetrafluoroethylene supply by mass. The European fluorochemical inventory represents that historical proxy at its plant gate. Keep both archived quantities and separate composite manufacture. The original worksheets give no dedicated fluoropolymer grade or forming specification. The EW1100 foreground requests tetrafluoroethylene as a bulk chemical and models membrane formation separately. Use the reviewed native fluorochemical plant on the same mass basis. The native estimate uses its own process inputs and emissions at the plant gate. Keep the archived chemical dose and separate membrane processing, water and waste treatment. The Glans Tesla Model Y AWD pack explicitly uses tetrafluoroethylene as the modelling proxy for its fluorine-rubber row. Reuse the existing native tetrafluoroethylene by kilogram and keep the separately recorded metalworking proxy. The native plant represents a historical fluorochemical model with its own emissions and a plant-gate boundary. The physical FKM formulation and processing are unspecified. Against the pack's recorded metal inputs, the model change exceeded 10% in: ionising radiation: human health, ozone depletion. The gasket recipe explicitly weighs tetrafluoroethylene as a monomer feed in two stages. Use the same native tetrafluoroethylene plant supply for both purchases. Keep each positive mass, the separately provided vinylidene fluoride, and the foreground polymerisation, curing and waste. The target has its own historical manufacturing inventory and plant-gate delivery boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for tetrafluoroethylene","tetrafluoroethylene","GLO","kilogram"],"inventory_sha256": "b677812ddf76b4c4d40e23b57ddefabb377dc34a713bed463ce98b830d52e4f4","metadata_sha256": "fa8e63a6cdcab7dad7bc15631e2de17df550ede86ce08b8985279fc11cc9a942","reference_outputs": [[1.0,true]]
         },
@@ -130165,7 +130181,8 @@
         "https://zenodo.org/records/24278693 (record 3785)",
         "https://doi.org/10.1021/acssuschemeng.3c00141.s001 (Tables S3–S6, cooling water and wastewater rows)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (NMC811, rows 210 and 217–222)",
-        "https://zenodo.org/records/24278693 (cobalt sulfate refining cases 1825 and 1826)"
+        "https://zenodo.org/records/24278693 (cobalt sulfate refining cases 1825 and 1826)",
+        "https://zenodo.org/records/24278693 (record 1388)"
       ],
       "foregrounds": [
         {"code": "clic-2b1585015ee6405985eae9df6dd95c09","identity": ["holmium production, calcium reduction","holmium","GLO","kilogram"]
@@ -130201,6 +130218,8 @@
         {"code": "3ccf7d2244ac76b3d9fae079659fd833","identity": ["cobalt sulfate production, from copper mining, mass allocation","cobalt sulfate","CN","kilogram"]
         },
         {"code": "c7211634415396cabc5a64cf6ea656f2","identity": ["cobalt sulfate production, from copper mining, economic allocation","cobalt sulfate","CN","kilogram"]
+        },
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -130237,7 +130256,7 @@
         {"evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al., Figure 2)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25)"],"exchange_match": {"amount": -0.000460992907801418,"comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Zn_LCIs_BW_Final_v2.xlsx / PR1_Zn_CN_Jiangxi_Hydro / row 24."},"foregrounds": [{"code": "rawclic-reviewed-0699","identity": ["mining and concentration of zinc concentrate in jiangxi, china","zinc concentrate","CN-JX","kilogram"]}],"reason": "Qi et al. identify this exact signed wastewater volume as domestic sewage from the mine. The existing Swiss class 3 sewage treatment inventory supplies the corresponding treatment per cubic metre, with Swiss collection, capacity and sludge assumptions. Convert the sign once and preserve the volume. The separate mining-process wastewater stays outside this review.","target_witness": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The five reviewed rare-earth processes count deionised process water plus reaction water less water consumed by lime hydration. Their balances assign captured fluoride to solid waste and the remaining excess hydrogen fluoride to air. The issued water volume follows that balance. Use the native Swiss class 3 volume-based treatment service for this modelled water. It includes collection and treatment infrastructure and utilities under its own assumptions. The reviewed battery assembly and anode-paste inventories track the entire recorded deionised water input as a matching wastewater volume. The same native service represents collection and treatment of that nominal water volume. The link replaces the generic wastewater composition, untreated share and sewer mix. Invert the waste sign once and preserve the volume, solid residues and air releases. Actual discharge composition, residual dissolved contaminants and the receiving facility remain unspecified. The historical combustion equipment books its full tap-water mass as a nominal wastewater volume, using 1000 kilograms per cubic metre. Use the same volume-based class 3 sewer and treatment service for this utility proxy. Keep the separate used oil, glycol and residue disposal. The archived inventory does not specify the manufacturing effluent chemistry or receiving plant. Four Wickerts electrolyte intermediate inventories send the full modelled cooling-water volume to wastewater treatment and account for organic residues separately. The Swiss class 3 sewer and treatment service represents that cooling-water load by cubic metre. Keep the published water withdrawal, separate spent-solvent treatment and wastewater volume, and convert its sign once. The service uses Swiss sewer, plant and sludge assumptions. The study does not specify a receiving plant or cooling-water contaminants. The two cobalt sulfate refining allocations return the full modelled cooling-water volume to average wastewater treatment. Reuse the existing Swiss class 3 service for that volume. Keep separate reaction water and hazardous residue. The original model assumes cooling use and gives no actual effluent assay.",
+      "reason": "The five reviewed rare-earth processes count deionised process water plus reaction water less water consumed by lime hydration. Their balances assign captured fluoride to solid waste and the remaining excess hydrogen fluoride to air. The issued water volume follows that balance. Use the native Swiss class 3 volume-based treatment service for this modelled water. It includes collection and treatment infrastructure and utilities under its own assumptions. The reviewed battery assembly and anode-paste inventories track the entire recorded deionised water input as a matching wastewater volume. The same native service represents collection and treatment of that nominal water volume. The link replaces the generic wastewater composition, untreated share and sewer mix. Invert the waste sign once and preserve the volume, solid residues and air releases. Actual discharge composition, residual dissolved contaminants and the receiving facility remain unspecified. The historical combustion equipment books its full tap-water mass as a nominal wastewater volume, using 1000 kilograms per cubic metre. Use the same volume-based class 3 sewer and treatment service for this utility proxy. Keep the separate used oil, glycol and residue disposal. The archived inventory does not specify the manufacturing effluent chemistry or receiving plant. Four Wickerts electrolyte intermediate inventories send the full modelled cooling-water volume to wastewater treatment and account for organic residues separately. The Swiss class 3 sewer and treatment service represents that cooling-water load by cubic metre. Keep the published water withdrawal, separate spent-solvent treatment and wastewater volume, and convert its sign once. The service uses Swiss sewer, plant and sludge assumptions. The study does not specify a receiving plant or cooling-water contaminants. The two cobalt sulfate refining allocations return the full modelled cooling-water volume to average wastewater treatment. Reuse the existing Swiss class 3 service for that volume. Keep separate reaction water and hazardous residue. The original model assumes cooling use and gives no actual effluent assay. The gasket inventory sends the full nominal deionised-water volume to average wastewater treatment and reports hazardous residues separately. Reuse the existing volume-based collection and treatment proxy for that reported water balance. The inventory does not quantify residual dissolved contaminants.",
       "recipe_alternative": [
         {"evidence": ["https://link.springer.com/article/10.1007/s11367-018-01578-3 (Figure 1, coal and wastewater treatment)","https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR1_Pb_CN_Jiangxi, rows 39–52 and water releases)","https://zenodo.org/records/24278693 (record 4619)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=28 (Table 8)"],"fingerprint": "8d2113c6501793c874b7ebea4777f18077209beaeca7bf2f822e4a1769c1c5ff","foregrounds": [{"code": "rawclic-reviewed-0295","identity": ["lead production and refining, pyrometallurgical","lead, refined","CN","kilogram"]}],"reason": "The Jiangxi lead plant treats the combined smelting and refining wastewater and recirculates part of the water. The published model reports direct water emissions separately and uses a generic background treatment volume. Reuse the plant-gate pig iron effluent treatment for metallurgical wastewater containing several of the same metals. It uses Swiss treatment and retains the native effluent and sludge assumptions. Keep the recorded volume and convert the physical waste sign once. Keep site water intake, existing reuse assumptions, and direct water releases separate. The EF 3.1 screen found a 10–25% decrease in freshwater ecotoxicity when substituting only the treatment model, including the study's direct releases in the comparison. All other screened indicators changed by less than 5%.","recipe_id": "clic-pig-iron-effluent-treatment-excluding-sewer-grid"
         },
@@ -142947,18 +142966,57 @@
       }
     },
     "bp-422f8890cdad1255": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 50},"identity": ["NMC811 oxide production, for Li-ion battery","NMC811 oxide","RoW","kilogram"],"inventory_sha256": "f76d22264454825675cd2c4eb6cc5a0909ea9b2cd0d9304caa86da67f6049f2d","metadata_sha256": "6446fae4bb06e857b9e6877cf32c6f1a683e31daf9bb19ef41914e717bdc9c88","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Manganese, at regional storage","Manganese, at regional storage","RER","kilogram"],"inventory_sha256": "d70bba1c08e452d686599dac8c871a84582dd4174ea8ef30eacc94caa0c671a7","metadata_sha256": "c43727f4e41e8127afd144f3e51e12387a8a5a34421869187a47b057d23fb1e3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cobalt sulfate","Cobalt sulfate","GLO","kilogram"],"inventory_sha256": "993dbba7352e5926102de771a39f2cbb0f13226478201d901009cd8ef93c2be9","metadata_sha256": "485491eda767f618204d2d6045dc4ae92d26d810b550fadf40659581ee58b49a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Lithium hydroxide, at plant","Lithium hydroxide, at plant","GLO","kilogram"],"inventory_sha256": "774ba8adc9f0de4b61d8afc29bee4a2b585f1308577cc8d269b566d04145ea83","metadata_sha256": "ac25fc344b5a2d2d84e39ec8242bff7a657a04f14466fa740698fa469e369cf7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "different battery chemistry",
-      "fingerprint": "d93e161e6bf9c1441e44e69dd973263be6124bbecc121551813102a825d81271",
-      "reason": "The inspected ecoinvent reference is NMC811 oxide. The UVEK reference is Positive active material, NMC-622. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "fingerprint": "e3fb3f2ac77f8b2229e7ae43ae1730def4ebb0c39f8a6d98b245d9ab2680d2ed",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC records 3737 and 3738, NMC811 oxide by kilogram)",
+        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=187 (Tables B.26 and B.27)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., industrial cathode inventory)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)"
+      ],
+      "foregrounds": [
+        {"code": "clic-48edf0afd18a44b880447a058e0f27b4","identity": ["battery cell production, all-solid-state battery, oxidic","battery cell, ASSB, oxidic","GLO","kilogram"]
+        },
+        {"code": "clic-519cd6934cde41d591e80c28ff9dffba","identity": ["battery cell production, all-solid-state battery, sulfidic","battery cell, ASSB, sulfidic","GLO","kilogram"]
+        }
+      ],
+      "reason": "The oxidic and sulfidic solid-state cells require NMC811 active powder. Use the published 80:10:10 mixed-hydroxide recipe and lithium hydroxide calcination. Reuse dry-equivalent nickel sulfate and represent dry manganese sulfate by oxygen-assisted dissolution of native manganese. Use the native cobalt sulfate model. Convert the dry caustic demand to 50% solution and use the published precipitation heat and calcination electricity. Preserve the purchased oxide mass. The model ends at the plant gate and gives no sodium sulfate credit. Purges, treatment and finished-product market transport remain unresolved.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for NMC811 oxide","NMC811 oxide","RoW","kilogram"],"inventory_sha256": "e89701a5e506b183b98ae7b48052559bd637b9d0c3ff287df21f44fe2eea8d8f","metadata_sha256": "cd82c96dca5b5c3a279742229c6922737e972b135354c4dbf06db98fc78116e0","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Positive active material, NMC-622","Positive active material, NMC-622","GLO","kilogram"],"inventory_sha256": "824368767cc647fd4e5771da3d36c9c067f5eb90f2fd25dbbeee4619b65a1505","metadata_sha256": "ece538a7216987f8dc570fa77d636bdc79dc4a41b701b260ef53fe5d38e34435","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -236154,6 +236212,7 @@
       }
     },
     "bp-6d218293ccf08998": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for dimethyl carbonate","dimethyl carbonate","GLO","kilogram"],"inventory_sha256": "4161ee8972202f6c6ccef49ef84dcb486988297765604134e94e0f860023b99f","metadata_sha256": "446f7ade2544c1ee48306134be951caf17397dfd03294fb907a73f590c88ef88","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -236164,16 +236223,41 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["Ethylene carbonate, at plant","Ethylene carbonate, at plant","CN","kilogram"],"inventory_sha256": "5fdad1c9a7cb0d35b220ca7908fef242ded4b0a3f00d33cc1ca18ca6769e14be","metadata_sha256": "899481aae3385024b421485afb275fff399f4b9aa2a2c654346ad268624bca19","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["Lithium hexafluorophosphate, at plant","Lithium hexafluorophosphate, at plant","CN","kilogram"],"inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140","metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Methanol, at plant","Methanol, at plant","GLO","kilogram"],"inventory_sha256": "abe81b43ad12e655ea216f697faed83dcf81dc35d61ab610917619041a0b5e1b","metadata_sha256": "4e7d05a1cdd1615d0a08a1bd1dea950c6389f24de03069c53b88c49f800f5f87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["Carbon monoxide, CO, at plant","Carbon monoxide, CO, at plant","RER","kilogram"],"inventory_sha256": "09ced437640c1ce1b9fbc0e542e0d6d176c12f994e6af0e1b1335c2321f9ae72","metadata_sha256": "9b0c708b060fcf7e20e583f50ba2b8b07a9390d36fe580c01841bebab3037c4f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "different lithium-ion electrolyte solvent blend",
-      "fingerprint": "46ef85bcda4ff2dfb053b1e3a47825de61bf4e2e8c39be56fb965e30fabcc7e2",
-      "reason": "The source liquid electrolyte contains both dimethyl and ethylene carbonate plus a vinyl carbonate additive. The native liquid electrolyte replaces the solvent blend with ethylene carbonate alone. The salt alone does not define the electrolyte formulation.",
+      "fingerprint": "db7e9b19b11b1acf07fc74c17d3ad01888cb467bb27ec2b4bf7e1d5e17a69c25",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1292, retained electrolyte mass and source)",
+        "https://doi.org/10.3390/batteries5020048 (Dai et al., section 2, solvent blend and salt concentration)",
+        "UVEK 2025 Electrolyte dataset, 12% salt by mass"
+      ],
+      "foregrounds": [
+        {"code": "db72d30ea15d9fdd9276ddaf0ca42f35","identity": ["battery cell production, Li-ion, NMC955","battery cell, Li-ion, NMC955","GLO","kilogram"]
+        }
+      ],
+      "reason": "The NMC955 cell uses Dai et al.'s liquid electrolyte as a formulation proxy. Represent its 1:1 ethylene carbonate and dimethyl carbonate solvent blend by mass, keeping the 12% lithium hexafluorophosphate mass share used by the native electrolyte as a proxy for 1 M concentration. Use the existing dimethyl carbonate production helper. Preserve the archived electrolyte mass. Blend density, mixing utilities and trace additives are unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["electrolyte production, for Li-ion battery","electrolyte, for Li-ion battery","GLO","kilogram"],"inventory_sha256": "caac1b5cf91e1e61c6157be94facd97787203bcc98a7a757e74d82b46edd7e91","metadata_sha256": "2d8924a835a54a335093a3ad7e734ac279e7a4081adda5a79d3013120146a62e","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Electrolyte","Electrolyte","GLO","kilogram"],"inventory_sha256": "1ab9b3c12ce001210e8b125ecafe41f6d87b5f951cd432e0695047d5a96d7080","metadata_sha256": "af6ac28e662f59402dce0ad8c86c83e47cf3e685983bca13bc4014adcc26bb65","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -300959,20 +301043,70 @@
       }
     },
     "bp-8b019b267d41ab62": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cathode, NMC532, for Li-ion battery","cathode, NMC532, for Li-ion battery","CN","kilogram"],"inventory_sha256": "91febdf957d8a133fd8d06d025910f7c3ef5df902f072d6111c257a718613df3","metadata_sha256": "f1a2d712942fc263cf1e9f80aa2abdf60a1cb92441a59574afcc53b901b5c590","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Cathode, NMC-622","Cathode, NMC-622","GLO","kilogram"],"inventory_sha256": "f1e18292ec2585de24c728f8fc691a079ea3555740456d8464600fd4ff1fce3d","metadata_sha256": "863401eba719b2ec94b78007208f9b5ac897040d6eb63083d300ac0ad1bcfafa","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Manganese, at regional storage","Manganese, at regional storage","RER","kilogram"],"inventory_sha256": "d70bba1c08e452d686599dac8c871a84582dd4174ea8ef30eacc94caa0c671a7","metadata_sha256": "c43727f4e41e8127afd144f3e51e12387a8a5a34421869187a47b057d23fb1e3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cobalt sulfate","Cobalt sulfate","GLO","kilogram"],"inventory_sha256": "993dbba7352e5926102de771a39f2cbb0f13226478201d901009cd8ef93c2be9","metadata_sha256": "485491eda767f618204d2d6045dc4ae92d26d810b550fadf40659581ee58b49a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Lithium carbonate, at plant","Lithium carbonate, at plant","GLO","kilogram"],"inventory_sha256": "f6fa5c2051c57b7e042a932373943372a444a70cd8c4775ae36f77a6de35d906","metadata_sha256": "2c1ce824b8280032c7c31b964f7cc9a46acc17fc364a8f47b57296e99fa7f2f9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 10},"identity": ["Graphite, battery grade, at plant","Graphite, battery grade, at plant","CN","kilogram"],"inventory_sha256": "995750604393d4952051e995cd631d28bf7173c7ff726111327ce2ebe13b1294","metadata_sha256": "9090d21c6d23a64d9740ef07240cf70cf83a6254cf9fb8e2e6bfab2eadf46b6e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Carbon black, at plant","Carbon black, at plant","GLO","kilogram"],"inventory_sha256": "daaa769228fd69f533492071959fec935d2e6dde79455c50b0c64f1dec2b0198","metadata_sha256": "5e63149fdc1ca27190ee4269f18975a12a1dcff7bb47621d62dbc02a09529246","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Polyvinylfluoride, at plant","Polyvinylfluoride, at plant","US","kilogram"],"inventory_sha256": "96b9e42dbac40c76ac4ee98c33c4a0352ad7499f7c44b143829d4aef0d49ee27","metadata_sha256": "63b8302d42fa4207021a9c98eeea6fe20d98b2612b29390e510ea7c555b82b77","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Carboxymethyl cellulose, powder, at plant","Carboxymethyl cellulose, powder, at plant","RER","kilogram"],"inventory_sha256": "795988aae0db86646c378c66c98281e3792a76a68d37d4f47b378aae2a87995a","metadata_sha256": "a764674b814d5df9e7ada17e23aea8c6c4572c8ded8dd879734272f4db6786ef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Negative current collector Cu","Negative current collector Cu","GLO","kilogram"],"inventory_sha256": "2e6f787b6f739e2c0051ad1853f5ce7bc7e9b16eac731a7c1b22c5f5e6a2f0b6","metadata_sha256": "7c6899806124f0edf701774cb37dc72b4dbaabe33e741ea3b24bef60fc29c90a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Positive current collector Al","Positive current collector Al","GLO","kilogram"],"inventory_sha256": "b00688cd2f6274d3eb9262b2a986d10428914d4dba64734345fa7205c4a44cb6","metadata_sha256": "af6291c5edf0d503dfb8b21de41b02f3609ee3cc02b3f0afbe85f616dd11c6f0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Aluminium, production mix, wrought alloy, at plant","Aluminium, production mix, wrought alloy, at plant","RER","kilogram"],"inventory_sha256": "a49772b4ef467c0cd38b5dad369137cb16f1669b2a3c2aa7b10b3c00c596fc4a","metadata_sha256": "36ffc88d8b434b698c3462679d0341a82682c3eb263ffbffb1149b4e40b532ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Electrolyte","Electrolyte","GLO","kilogram"],"inventory_sha256": "1ab9b3c12ce001210e8b125ecafe41f6d87b5f951cd432e0695047d5a96d7080","metadata_sha256": "af6ac28e662f59402dce0ad8c86c83e47cf3e685983bca13bc4014adcc26bb65","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Separator","Separator","GLO","kilogram"],"inventory_sha256": "325d9411871a7f36b69f8d853874e2e15dac2b1664ec213b170de0220a2a41ad","metadata_sha256": "ab0c44dda511b609c2741613c7124bcc5f996f1bc862a58f97b9e0358c9c63bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["N-methyl-2-pyrrolidone, at plant","N-methyl-2-pyrrolidone, at plant","RER","kilogram"],"inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7","metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "45c482f8508f20efbcee462db6153750248c0137e636503485bda2084af1260c",
-      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NMC532. The UVEK reference is Battery cell, NMC-622. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "disposition": "keep",
+      "family": "NMC532 cell manufacture",
+      "fingerprint": "cbae1def86d83246294faa81a05ac85c371aa03f4e477ce97085eede5c58c1e4",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)"
+      ],
+      "foregrounds": [
+        {"code": "af885111eafb0c26c2d3eb4c159f8009","identity": ["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","GLO","kilogram"]
+        }
+      ],
+      "reason": "Record 1267 requests a kilogram of complete NMC532 cells at a Chinese factory. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. Normalise the finished cell material balance by kilograms of cells, including their cases. The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain approximations or unquantified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","CN","kilogram"],"inventory_sha256": "78db5b24345b1595c4401292ce17e67ee6a61984db6fb710a343f36852114667","metadata_sha256": "f99ce42f278025b7ac561c45188d63297b2f23b04ee0ace6c667824ebf6a2062","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["Battery cell, NMC-622","Battery cell, NMC-622","GLO","kilogram"],"inventory_sha256": "8eb270f47f69cd91851f3fc147dc38f0c4ef4c4417082c5c6a584f74678f2c5c","metadata_sha256": "c4aa90876e0e2285245b083d582092f79b5faa88c533dbeab9858892153a4984","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -390569,6 +390703,7 @@
       }
     },
     "bp-b4864c53040ba884": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["lithium iron phosphate production, hydrothermal process","lithium iron phosphate","RoW","kilogram"],"inventory_sha256": "09d49bd4f6750b64d84c20e312ee4ce620ae4949a81664ebcae7250d8658130d","metadata_sha256": "60d2755979901ed36b5c5be7d5e054006b5317cb49da56893a21a7416bcf000b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -390611,10 +390746,18 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "lithium iron phosphate market loses solid-state route and delivery",
-      "fingerprint": "d1082ceda40afdf3deff558a2ae60d743882174272dc88eec01c569c5fe72e7b",
-      "reason": "The source mixes hydrothermal and solid-state production and adds finished cathode-material transport. The native model supplies only hydrothermal material at the plant.",
+      "fingerprint": "a80bf63ece0fbb8abf6701de70f493b2e6a2d3fb9a2c6428d4f1e9e03c0cd9a6",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 3736, polymer solid-state cell)",
+        "Exact UVEK 2025 Japanese lithium iron phosphate reference"
+      ],
+      "foregrounds": [
+        {"code": "clic-f2e97d0b3df0442e961ec3bc0df2c67d","identity": ["battery cell production, all-solid-state battery, polymer","battery cell, ASSB, polymer","GLO","kilogram"]
+        }
+      ],
+      "reason": "The polymer solid-state battery buys lithium iron phosphate by kilogram as its cathode active material and models electrode manufacture separately. Use native Japanese hydrothermal lithium iron phosphate and preserve the recorded active-material mass. The native dataset has its own energy, process and geography and ends at the plant gate. The original market also includes solid-state synthesis and finished-material freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for lithium iron phosphate","lithium iron phosphate","RoW","kilogram"],"inventory_sha256": "a1b740dc9b17da27115368dc49b9c1fbeadd58c58e8044f0ff32ee26b8477091","metadata_sha256": "b1aa8fc9d80dcd05f5304c8246d55921fb3ce357aadf3544db25a62f058539d5","reference_outputs": [[1.0,true]]
         },
@@ -413728,15 +413871,18 @@
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR4_REO_AU-MY_MtWeld_Monazite, row 99)",
         "https://www.parlimen.gov.my/ipms/eps/2024-03-26/DR.13.2024%20-%20DR13.2024.pdf (Lynas Gebeng flowsheet, page 39)",
         "https://zenodo.org/records/24278693 (record 1326, MgO/HCl and lime precipitation, 95% product retention)",
-        "https://doi.org/10.1016/j.resconrec.2023.107362 (European sodium-ion battery modelling context)"
+        "https://doi.org/10.1016/j.resconrec.2023.107362 (European sodium-ion battery modelling context)",
+        "https://zenodo.org/records/24278693 (record 1388)"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0539","identity": ["rare earth sulfate production","rare earth sulfate","MY","kilogram"]
         },
         {"code": "7c0810ec0eea541cb547aacf43172a0b","identity": ["magnesium hydroxide production","magnesium hydroxide","RER","kilogram"]
+        },
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
         }
       ],
-      "reason": "For the Malaysian rare-earth sulfate inventory, the worksheet buys loose hydrated lime by mass and the Gebeng process documents hydrated lime as a reagent. Use the native Swiss loose hydrated lime production-gate supply for that purchase. Keep the recorded mass and the independently recorded freight demand. The target uses its own hydration, fuel and electricity model. It omits the original generic finished-lime delivery and does not assign the separate freight row to any particular cargo. The European engineering model precipitates magnesium hydroxide with hydrated lime. The archived dry loose-lime dose agrees with the published model's reaction and product-retention basis. Use the existing Swiss loose hydrated lime by kilogram. Keep the separate transport. Lime raw materials and hydration follow the native assumptions.",
+      "reason": "For the Malaysian rare-earth sulfate inventory, the worksheet buys loose hydrated lime by mass and the Gebeng process documents hydrated lime as a reagent. Use the native Swiss loose hydrated lime production-gate supply for that purchase. Keep the recorded mass and the independently recorded freight demand. The target uses its own hydration, fuel and electricity model. It omits the original generic finished-lime delivery and does not assign the separate freight row to any particular cargo. The European engineering model precipitates magnesium hydroxide with hydrated lime. The archived dry loose-lime dose agrees with the published model's reaction and product-retention basis. Use the existing Swiss loose hydrated lime by kilogram. Keep the separate transport. Lime raw materials and hydration follow the native assumptions. The gasket compounds the FKM with six parts of loose hydrated lime per 139 parts of finished compound. Reuse the existing native loose hydrated lime by mass and preserve the separate magnesium oxide and freight. The native target uses its own manufacture and plant-gate supply.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for hydrated lime, loose","hydrated lime, loose","RoW","kilogram"],"inventory_sha256": "f136da4930731d3197f22e08963c6a0b5127e7437009c56cf7edae49dfaa8d93","metadata_sha256": "ec4ca77e654c0552bdf63027609eaeab900154cafb7c2ef45fca74f2ad1b29ad","reference_outputs": [[1.0,true]]
         },
@@ -415270,7 +415416,8 @@
         "https://github.com/premise-community-scenarios/ammonia-prospective-scenarios (lci-ammonia.xlsx, rows 313)",
         "https://zenodo.org/records/8074042 (Table S4, source catalyst recipes)",
         "https://zenodo.org/records/24278693 (records 1124)",
-        "https://patents.google.com/patent/US4598062A/en (magnesium oxide as a high-temperature shift additive)"
+        "https://patents.google.com/patent/US4598062A/en (magnesium oxide as a high-temperature shift additive)",
+        "https://zenodo.org/records/24278693 (record 1388)"
       ],
       "foregrounds": [
         {"code": "241e3cf001f638757d4c5958c71ca78f","identity": ["hydrogen production, auto-thermal reforming, from biomethane, with CCS","hydrogen, gaseous, low pressure","RER","kilogram"]
@@ -415304,9 +415451,11 @@
         {"code": "7c0810ec0eea541cb547aacf43172a0b","identity": ["magnesium hydroxide production","magnesium hydroxide","RER","kilogram"]
         },
         {"code": "99133e7c444f742b8eab940d5f90350b","identity": ["catalyst production for ammonia synthesis from steam methane reforming","catalysts for ammonia from steam methane reforming","GLO","kilogram"]
+        },
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
         }
       ],
-      "reason": "Eight reformer inventories use the same magnesium oxide and dose as the documented native reformer model. The two DRC cobalt hydroxide inventories use magnesium oxide for precipitation and report separate freight. The native plant's magnesite inputs and iron mining and lime calcination assumptions identify the legacy caustic-magnesia model. Use it as a European factory-gate supply, retaining the reported kilograms and separate foreground freight. The native model uses historical estimates for mining and calcination and has no separate sulfidic mining waste-treatment input. It provides no assurance of a particular commercial assay or reactivity. Four RAWCLIC and BAT4EVER aqueous zinc and cobalt refining inventories purchase magnesium oxide by positive kilogram. Use the existing native caustic magnesia by mass and keep the separate reagents, freight and aqueous refining. UVEK models its own mining and calcination and ends at the plant gate. The foregrounds specify no supplier-specific assay or reactivity. The engineering recipe dissolves magnesium oxide in hydrochloric acid before precipitation. The archived dry oxide dose agrees with the reaction and product-retention basis. Use the reviewed European bulk magnesia at plant by kilogram, with its own ore, calcination and energy assumptions. The archive gives a generic technical material with no narrower assay or supplier. The magnesium oxide purchase is the specified small additive to the high-temperature shift catalyst. Use the existing European MgO plant for the same mass. The recipe specifies no special assay or activity. The native dataset uses its own magnesite mining and calcination assumptions and ends at the plant gate.",
+      "reason": "Eight reformer inventories use the same magnesium oxide and dose as the documented native reformer model. The two DRC cobalt hydroxide inventories use magnesium oxide for precipitation and report separate freight. The native plant's magnesite inputs and iron mining and lime calcination assumptions identify the legacy caustic-magnesia model. Use it as a European factory-gate supply, retaining the reported kilograms and separate foreground freight. The native model uses historical estimates for mining and calcination and has no separate sulfidic mining waste-treatment input. It provides no assurance of a particular commercial assay or reactivity. Four RAWCLIC and BAT4EVER aqueous zinc and cobalt refining inventories purchase magnesium oxide by positive kilogram. Use the existing native caustic magnesia by mass and keep the separate reagents, freight and aqueous refining. UVEK models its own mining and calcination and ends at the plant gate. The foregrounds specify no supplier-specific assay or reactivity. The engineering recipe dissolves magnesium oxide in hydrochloric acid before precipitation. The archived dry oxide dose agrees with the reaction and product-retention basis. Use the reviewed European bulk magnesia at plant by kilogram, with its own ore, calcination and energy assumptions. The archive gives a generic technical material with no narrower assay or supplier. The magnesium oxide purchase is the specified small additive to the high-temperature shift catalyst. Use the existing European MgO plant for the same mass. The recipe specifies no special assay or activity. The native dataset uses its own magnesite mining and calcination assumptions and ends at the plant gate. The gasket compounds the FKM with three parts of magnesium oxide per 139 parts of finished compound. Reuse the existing native magnesium oxide by mass and preserve the separate hydrated lime and freight. The target provides no validation of a supplier-specific assay or reactivity.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for magnesium oxide","magnesium oxide","GLO","kilogram"],"inventory_sha256": "ffc3abc55d20b3cd3054b317d2935e52f04ca5b68743f07f621fc9697499ac0b","metadata_sha256": "b1bb0fe1c639b58e2a1f6f48dd6f3269bcf1e47bc15df2d5de3f03ab87ed1d9e","reference_outputs": [[1.0,true]]
         },
@@ -419289,7 +419438,8 @@
         "https://downloads.regulations.gov/NHTSA-2022-0075-0024/attachment_7.pdf (GREET, section 2.1)",
         "https://patents.google.com/patent/US20240228321A1/en (oxygen-assisted acid dissolution of refined nickel)",
         "https://zenodo.org/records/24278693 (records 1218, 1228)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx"
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx",
+        "https://zenodo.org/records/24278693 (record 1295)"
       ],
       "foregrounds": [
         {"code": "8561a2eecd6e4f8a9bfd165b2a7332e0","identity": ["nickel carbonate production","nickel carbonate, anhydrous, at plant","RER","kilogram"]
@@ -419297,9 +419447,11 @@
         {"code": "0d99268527c69a5be285db833ded7b6f","identity": ["NMC111 hydroxide","NMC111 hydroxide","GLO","kilogram"]
         },
         {"code": "5a4cc0809eb041f32d14ea69eca5fd08","identity": ["NMC811 hydroxide","NMC811 hydroxide","GLO","kilogram"]
+        },
+        {"code": "4537e18c918a2b1900ac12d4881c9ea8","identity": ["NMC955 hydroxide","NMC955 hydroxide","GLO","kilogram"]
         }
       ],
-      "reason": "The nickel carbonate recipe consumes a positive mass of nickel sulfate. Its nickel balance matches the dry NiSO4 equivalent and the reagent is used in aqueous precipitation. Represent one kilogram of dry-equivalent sulfate with oxygen-assisted acid dissolution of refined nickel. The nickel grade uses the closest native refined stock and the 2019 GREET dissolution model assumes exothermic reaction heat. The helper ends at the soluble sulfate stage. Preserve the carbonate recipe's separate water and reaction inputs. This is a refined-metal route with supplier-specific purification, utility demand, commodity mix and freight unquantified. The documented nickel inputs reconcile on a dry nickel-sulfate equivalent basis to the NMC111 and NMC811 metal ratios. Both recipes dissolve the salts for hydroxide precipitation. Reuse dry-equivalent nickel sulfate including dissolution, and keep water, heat and all salts separately.",
+      "reason": "The nickel carbonate recipe consumes a positive mass of nickel sulfate. Its nickel balance matches the dry NiSO4 equivalent and the reagent is used in aqueous precipitation. Represent one kilogram of dry-equivalent sulfate with oxygen-assisted acid dissolution of refined nickel. The nickel grade uses the closest native refined stock and the 2019 GREET dissolution model assumes exothermic reaction heat. The helper ends at the soluble sulfate stage. Preserve the carbonate recipe's separate water and reaction inputs. This is a refined-metal route with supplier-specific purification, utility demand, commodity mix and freight unquantified. The documented nickel inputs reconcile on a dry nickel-sulfate equivalent basis to the NMC111 and NMC811 metal ratios. Both recipes dissolve the salts for hydroxide precipitation. Reuse dry-equivalent nickel sulfate including dissolution, and keep water, heat and all salts separately. The NMC955 hydroxide record explicitly defines its nickel sulfate on a pure anhydrous basis from the 90:5:5 metal balance. Reuse the dry-equivalent nickel sulfate helper and preserve the separate water, steam and other metal sulfate inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for nickel sulfate","nickel sulfate","GLO","kilogram"],"inventory_sha256": "514c457e35b54aa72003ced790d9b4ff8b62c9fc6019d8dd95b4672748f5bab6","metadata_sha256": "56ab6df435a2a7adc08bcf4d05978f321a95fe1ee6f39a776df7364828cad548","reference_outputs": [[1.0,true]]
         }
@@ -434120,6 +434272,7 @@
       }
     },
     "bp-c86dc86fdb185fd5": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for dimethyl ether","dimethyl ether","CN","kilogram"],"inventory_sha256": "d1e10e2b76cdb909813bda1eeac6c8424a87ccb765ff47435044c0b7c77d3d87","metadata_sha256": "8f43624bf41036c648a92f675f0589b54b8b62ae05e0adf88b26453497f2c0c4","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -434151,23 +434304,22 @@
       "disposition": "keep",
       "family": "global LiS electrolyte solvent with a European-based UVEK global model",
       "fingerprint": "4490c7ecda7ecf108416b84a72290c14216ad1c98d2070f9097ec2205f732e9b",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (published CLIC record 1173 and its LiS electrolyte-mixing inventory)",
+        "Exact UVEK 2025 activity metadata for xx Ethylene glycol dimethyl ether, at plant (RER, kilogram), including CAS/formula and the activity comment describing the global model based on European production.",
+        "Exact ecoinvent 3.12 cut-off and UVEK 2025 source/target witness fingerprints already recorded for this rule."
+      ],
+      "foregrounds": [
+        {"code": "eaa90fdcd85306170cd24fb119e15b58","identity": ["electrolyte mixing and feeding, for LiS battery","electrolyte","GLO","kilogram"]
+        }
+      ],
       "reason": "Scoped medium-confidence proxy for the published LiS electrolyte-mixing foreground only. The source and UVEK target supply the same compound, ethylene glycol dimethyl ether (CAS 110-71-4; C4H10O2), as a kilogram of product at plant. The CLIC inventory uses it as a positive technosphere solvent input per kilogram of electrolyte. The UVEK activity comment describes a global model based on European production, although its catalog location is RER; this supports using it for this global foreground as a documented geographic proxy. Preserve the foreground amount and sign without a conversion factor. The source RoW and UVEK European supply basis differ, and feedstock sourcing, energy, emissions, infrastructure and freight effects are not quantified. Do not extend this approval to other foregrounds, geographies, functions or battery chemistries.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 24},"identity": ["ethylene glycol dimethyl ether production","ethylene glycol dimethyl ether","RoW","kilogram"],"inventory_sha256": "365f9f29fb948a0ee6c1e636eb55be339562c6b1dd30d3da8ba2224949669a8d","metadata_sha256": "72c8291c328d68b736d26fe2a30d5d4b0bbe343e0532f36273319d423ad0a7b5","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["xx Ethylene glycol dimethyl ether, at plant","xx Ethylene glycol dimethyl ether, at plant","RER","kilogram"],"inventory_sha256": "f9ceab9f8dadbb95fee3271d91fdd2b023f05302806bdc510627a52df93e5c11","metadata_sha256": "cde05b2aa822596926ea38b0ffa7b55e18538f6e8b38d545aecadcd67cfba54f","reference_outputs": [[1.0,true]]
         }
-      },
-      "confidence": "medium",
-      "foregrounds": [
-        {"code": "eaa90fdcd85306170cd24fb119e15b58","identity": ["electrolyte mixing and feeding, for LiS battery","electrolyte","GLO","kilogram"]
-        }
-      ],
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (published CLIC record 1173 and its LiS electrolyte-mixing inventory)",
-        "Exact UVEK 2025 activity metadata for xx Ethylene glycol dimethyl ether, at plant (RER, kilogram), including CAS/formula and the activity comment describing the global model based on European production.",
-        "Exact ecoinvent 3.12 cut-off and UVEK 2025 source/target witness fingerprints already recorded for this rule."
-      ]
+      }
     },
     "bp-c86e95558be3df55": {
       "disposition": "reject",
@@ -442528,7 +442680,8 @@
         "https://publicationslist.org/data/arthur.haarman/ref-2/2015_Arthur%20Haarman%20-%20The%20Anthropogenic%20Antimony%20Cycle.pdf (Figure 5.1, row 15, original supplier and quantity basis)",
         "https://zenodo.org/records/15075067/files/Sb_LCIs_BW_Final_v1.xlsx (PR1_Sb_CN row 17, corresponding published RAWCLIC input; CLIC archive 24278693 record 4385)",
         "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR4_Pb_CN_Guangdong row 24 and PR5_Pb_CN_Smelting row 12, original positive generic organic inputs)",
-        "https://zenodo.org/records/24278693 (records 4627, 4629 and 5029; the Chinese refined lead and zinc exchanges trace to the same generic mining input on row 12 of their respective workbook sheets, scaled by the published allocations)"
+        "https://zenodo.org/records/24278693 (records 4627, 4629 and 5029; the Chinese refined lead and zinc exchanges trace to the same generic mining input on row 12 of their respective workbook sheets, scaled by the published allocations)",
+        "https://zenodo.org/records/24278693 (record 1388)"
       ],
       "foregrounds": [
         {"code": "0d4cc54eb5701486d108650bf2e55e01","identity": ["crude oil, at production offshore","crude oil, at production offshore","AZ","kilogram"]
@@ -442712,6 +442865,8 @@
         {"code": "rawclic-reviewed-0305","identity": ["recovery of lead from zinc ore mining and zinc production, in china","lead, refined","CN","kilogram"]
         },
         {"code": "rawclic-reviewed-0705","identity": ["zinc production, through smelting from zinc ore mining, in china","zinc, refined","CN","kilogram"]
+        },
+        {"code": "9896afa77453c6fc97b177e7cb0e65e6","identity": ["gasket production, FKM, for VRFB system","gasket, FKM","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -442722,7 +442877,7 @@
         {"evidence": ["https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)","https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)","https://zenodo.org/records/24278693 (record 4537, publication 6738)"],"exchange_match": {"amount": 0.1548091861652447,"comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR9_Au_CO_Alluvial / row 17.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR9_Au_CO_Alluvial / row 17."},"foregrounds": [{"code": "rawclic-reviewed-0213","identity": ["mining, concentration, production and refining of gold, alluvial","gold, refined","CO","kilogram"]}],"reason": "Cano-Londoño et al. identify this mass as a separately purchased flotation agent. Their model groups undisclosed reagents into organic and inorganic chemicals. Reuse the native generic organic mixture by positive kilogram for this archived purchase. The plant-gate mix has its own formulation and omits finished-product delivery. The approval follows this exchange.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The original study names this plant-gate average-chemical proxy for the reviewed wells and country-level oil and gas production inventories. Restore that supplier and retain the original kilogram quantities and separate freight. The later basic-precursor market samples a different set of chemicals. The deep-borehole foreground records this generic organic auxiliary separately from the inorganic blend and the identified lubricating oil. The perovskite contact formation inventory records an unspecified organic chemical, separate from the identified adhesive and other constituents. Keep the generic mass-based organic feed proxy with the native basket of commodity organics. The basket and its distribution differ. The base and capture versions of the Volkart wood power plant reproduce Bauer et al.'s generic organic chemical dose. The published row names the native plant-gate proxy. Keep the original purchase in kilograms, separate chlorine and oil purchases and recorded freight. The native basket represents generic organic chemicals. The EPR study's three variants use the same Chemicals organic, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Weber Table S15 applies a generic organic chemicals proxy to the additive portion of the glass-fibre tank recipe. It identifies no specific additive, assay or solvent and carries polyester resin and PVC on separate lines. Retain the positive kilogram mass with the existing general organic chemicals production basket. The basket composition and delivery boundary differ and the foreground's recorded formulation and freight are retained. Marx et al. use a generic organic chemical as the proxy for other extraction reagents. Keep its recorded mass with the native generic commodity basket, which has its own composition and plant-gate boundary. The distinct hexane and phosphate proxy quantities remain separate. Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. The Colombian open-pit gold workbook uses a generic organic chemical by mass for the unnamed flotation agent. Cano-Londoño et al. list it separately from the xanthate collector, with the same relative dose as the other matched inputs. Reuse the native organic chemical basket as the foreground's bulk proxy. The European-style plant-gate basket has its own composition and omits final delivery. Keep the published demand and the separate collector, carbon adsorption and elution inputs. The Gansu leaching and electrowinning replication records an unspecified extractant separately from naphtha and sodium dodecyl sulfate. The archived positive mass matches the extractant dose. Use the reviewed native generic organic chemical production mix for this unspecified purchase, preserving its mass and the separate surfactant and diluent. The Cu workbook separately lists this same generic organic-chemical category in the Zambian heap-leach, Chinese scrap-recycling and Chilean hydrometallurgical inventories. It does not identify a reagent formulation or concentration. Accept the UVEK generic organic basket as a category-level supply proxy per positive kilogram, not as a chemically exact reagent; preserve each recorded mass and separate inputs. The basket composition and plant-gate boundary differ. For CLIC record 4474, the same workbook records the same generic chemical category as a positive kilogram input in the Zambian copper-cathode hydrometallurgical heap-agitation-leaching inventory. Its exact formulation remains unknown; accept the existing UVEK generic basket only as a category-level supply proxy, not as a specific reagent match. Retain the recorded mass without conversion. This medium-confidence scope extension applies to this sibling use and does not transfer to unrelated generic-chemical uses or change its separate inputs. For records 4425, 4563 and 5026, the three metal-inventory workbooks use the same generic organic-chemical category in the same PR2 Yangtze hydro-concentration row, with positive kilograms per kilogram of zinc concentrate. The exact reagent remains unidentified. Accept the UVEK generic basket as a category-level supply proxy for these three linked contexts, not as an exact chemical match. This extension does not cover other processes or change their recorded input masses. The Iranian copper hydrometallurgy inventory in CLIC record 4496 records the same generic global organic chemical purchase as the reviewed Chilean hydrometallurgy inventory. The original workbook and archived exchange agree on the positive mass in kilograms per kilogram of cathode and leave the reagent unspecified. Preserve the reported mass with the native generic plant-gate basket and keep the separately named acid and fuels. The supplier remains global, with the native basket composition and delivery boundary. The Chinese stibnite concentrate inventory (CLIC 4385) restores the exact generic organics supplier named by Haarman in Figure 5.1. The archived positive kilograms agree with that row on the original 70% stibnite concentrate reference basis. Preserve the recorded mass and the separately purchased inorganic chemicals and sodium cyanide. The Guangdong lead concentrate inventory records a positive kilogram purchase in the same generic global organic chemical category as the reviewed zinc concentration route. The Chinese refined lead and zinc inventories carry a generic organic chemical input from their shared mining and concentration stage. The archived pedigrees agree on the common pre-allocation row and preserve each route’s contribution per kilogram of refined metal. Reuse the native generic plant-gate basket for these three documented uses. Preserve each recorded kilogram amount and the original allocation. The reagent is unspecified and delivery and basket composition differ.",
+      "reason": "The original study names this plant-gate average-chemical proxy for the reviewed wells and country-level oil and gas production inventories. Restore that supplier and retain the original kilogram quantities and separate freight. The later basic-precursor market samples a different set of chemicals. The deep-borehole foreground records this generic organic auxiliary separately from the inorganic blend and the identified lubricating oil. The perovskite contact formation inventory records an unspecified organic chemical, separate from the identified adhesive and other constituents. Keep the generic mass-based organic feed proxy with the native basket of commodity organics. The basket and its distribution differ. The base and capture versions of the Volkart wood power plant reproduce Bauer et al.'s generic organic chemical dose. The published row names the native plant-gate proxy. Keep the original purchase in kilograms, separate chlorine and oil purchases and recorded freight. The native basket represents generic organic chemicals. The EPR study's three variants use the same Chemicals organic, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Weber Table S15 applies a generic organic chemicals proxy to the additive portion of the glass-fibre tank recipe. It identifies no specific additive, assay or solvent and carries polyester resin and PVC on separate lines. Retain the positive kilogram mass with the existing general organic chemicals production basket. The basket composition and delivery boundary differ and the foreground's recorded formulation and freight are retained. Marx et al. use a generic organic chemical as the proxy for other extraction reagents. Keep its recorded mass with the native generic commodity basket, which has its own composition and plant-gate boundary. The distinct hexane and phosphate proxy quantities remain separate. Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. The Colombian open-pit gold workbook uses a generic organic chemical by mass for the unnamed flotation agent. Cano-Londoño et al. list it separately from the xanthate collector, with the same relative dose as the other matched inputs. Reuse the native organic chemical basket as the foreground's bulk proxy. The European-style plant-gate basket has its own composition and omits final delivery. Keep the published demand and the separate collector, carbon adsorption and elution inputs. The Gansu leaching and electrowinning replication records an unspecified extractant separately from naphtha and sodium dodecyl sulfate. The archived positive mass matches the extractant dose. Use the reviewed native generic organic chemical production mix for this unspecified purchase, preserving its mass and the separate surfactant and diluent. The Cu workbook separately lists this same generic organic-chemical category in the Zambian heap-leach, Chinese scrap-recycling and Chilean hydrometallurgical inventories. It does not identify a reagent formulation or concentration. Accept the UVEK generic organic basket as a category-level supply proxy per positive kilogram, not as a chemically exact reagent; preserve each recorded mass and separate inputs. The basket composition and plant-gate boundary differ. For CLIC record 4474, the same workbook records the same generic chemical category as a positive kilogram input in the Zambian copper-cathode hydrometallurgical heap-agitation-leaching inventory. Its exact formulation remains unknown; accept the existing UVEK generic basket only as a category-level supply proxy, not as a specific reagent match. Retain the recorded mass without conversion. This medium-confidence scope extension applies to this sibling use and does not transfer to unrelated generic-chemical uses or change its separate inputs. For records 4425, 4563 and 5026, the three metal-inventory workbooks use the same generic organic-chemical category in the same PR2 Yangtze hydro-concentration row, with positive kilograms per kilogram of zinc concentrate. The exact reagent remains unidentified. Accept the UVEK generic basket as a category-level supply proxy for these three linked contexts, not as an exact chemical match. This extension does not cover other processes or change their recorded input masses. The Iranian copper hydrometallurgy inventory in CLIC record 4496 records the same generic global organic chemical purchase as the reviewed Chilean hydrometallurgy inventory. The original workbook and archived exchange agree on the positive mass in kilograms per kilogram of cathode and leave the reagent unspecified. Preserve the reported mass with the native generic plant-gate basket and keep the separately named acid and fuels. The supplier remains global, with the native basket composition and delivery boundary. The Chinese stibnite concentrate inventory (CLIC 4385) restores the exact generic organics supplier named by Haarman in Figure 5.1. The archived positive kilograms agree with that row on the original 70% stibnite concentrate reference basis. Preserve the recorded mass and the separately purchased inorganic chemicals and sodium cyanide. The Guangdong lead concentrate inventory records a positive kilogram purchase in the same generic global organic chemical category as the reviewed zinc concentration route. The Chinese refined lead and zinc inventories carry a generic organic chemical input from their shared mining and concentration stage. The archived pedigrees agree on the common pre-allocation row and preserve each route’s contribution per kilogram of refined metal. Reuse the native generic plant-gate basket for these three documented uses. Preserve each recorded kilogram amount and the original allocation. The reagent is unspecified and delivery and basket composition differ. The gasket recipe explicitly uses an unspecified organic chemical as the incorporated cure allowance. Reuse the existing basic organic chemical basket for that recorded mass. A compound-specific curing agent or cure chemistry is unverified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for chemical, organic, basic precursors and materials","chemical, organic, basic precursors and materials","GLO","kilogram"],"inventory_sha256": "52ce26714af737acf18220c9a2c46c61b0eb291760d6001cd37edbf3a0d367c9","metadata_sha256": "33a1fbdb9f866c60dc7137f57ad428d60e94fe85f704fe5759a3406a4f9d9e05","reference_outputs": [[1.0,true]]
         },
@@ -516565,7 +516720,7 @@
       ],
       "disposition": "keep",
       "family": "hazardous waste treatment mix and separate collection preserved",
-      "fingerprint": "1b1891d4458f3b7abce0eec604376100d3b979223ad30482d7a87d1d974f0d27",
+      "fingerprint": "5f24ea3f237399b5c6b305c39bf47ffc1155255a5d84d27cfe2aa7f8d44b51fc",
       "native_alternative": [
         {"evidence": ["https://clic.psi.ch/datasets/capacitor-production-class-2-0402/versions/1.0.0/","https://clic.psi.ch/datasets/capacitor-production-c0g-0805/versions/1.0.0/","Exact UVEK 2025 hazardous waste incineration treatment process"],"foregrounds": [{"code": "clic-6bf849cc730f4b2b9fcd80736fb79325","identity": ["capacitor production, c0g, 0402","capacitor, C0G, 0402","GLO","kilogram"]},{"code": "clic-088ef8d381d4485fb4725545832295ee","identity": ["capacitor production, c0g, 0603","capacitor, C0G, 0603","GLO","kilogram"]},{"code": "clic-1f2eb0f245fc4ec2b61bd5473665a5af","identity": ["capacitor production, c0g, 0805","capacitor, C0G, 0805","GLO","kilogram"]},{"code": "clic-f11897617fd3420c8180d35453d2a40a","identity": ["capacitor production, class 2, 0402","capacitor, class 2, 0402","GLO","kilogram"]},{"code": "clic-ccf9843bb7a64b7e850427e518adca39","identity": ["capacitor production, class 2, 0603","capacitor, class 2, 0603","GLO","kilogram"]},{"code": "clic-d944bc2f1b224a9d992d55a266392518","identity": ["capacitor production, class 2, 0805","capacitor, class 2, 0805","GLO","kilogram"]},{"code": "clic-41d4ed1714f243ca8f3ed3fca29c7734","identity": ["capacitor production, class 2, 1206","capacitor, class 2, 1206","GLO","kilogram"]},{"code": "clic-9e7c66fca55c4e4582176be302a9b2a7","identity": ["capacitor production, flexible, class 2, 0805","capacitor, flexible, class 2, 0805","GLO","kilogram"]}],"reason": "The capacitor engineering inventories assign their mixed manufacturing losses to hazardous waste incineration. Use the same native high-temperature treatment represented inside the original market mapping. The archived negative waste quantity becomes positive treatment demand at the plant gate. Waste properties, moisture and collection remain scenario assumptions. This approval covers the recorded treatment proxy for these inventories and makes no claim about real-world waste classification.","target_witness": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]]}
         },
@@ -516596,7 +516751,7 @@
         {"evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (NMC811, rows 210 and 217–222)","https://zenodo.org/records/24278693 (cobalt sulfate refining cases 1825 and 1826)"],"foregrounds": [{"code": "3ccf7d2244ac76b3d9fae079659fd833","identity": ["cobalt sulfate production, from copper mining, mass allocation","cobalt sulfate","CN","kilogram"]},{"code": "c7211634415396cabc5a64cf6ea656f2","identity": ["cobalt sulfate production, from copper mining, economic allocation","cobalt sulfate","CN","kilogram"]}],"reason": "The Crenna inventory explicitly assigns its calculated residual process mass to generic hazardous incineration. Use the existing Swiss plant-gate service on the full reported mass, preserving the separate cooling-water treatment and reaction-water release. The native plant assumes 25% water and uses its own energy and ash treatment. The actual composition and delivery are unspecified.","target_witness": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper keeps the two equal treatment shares and all collection tonne-kilometres by mode. Both source treatments have the same signed waste and otherwise identical exchanges, so the same native 25 percent water treatment serves both. The native freight inside the incinerator covers auxiliary materials and residues. UVEK uses European and Swiss vehicle and traction models for collection, including European diesel and electric traction in place of a small steam share on source rail legs.",
+      "reason": "The helper keeps the two equal treatment shares and all collection tonne-kilometres by mode. Both source treatments have the same signed waste and otherwise identical exchanges, so the same native 25 percent water treatment serves both. The native freight inside the incinerator covers auxiliary materials and residues. UVEK uses European and Swiss vehicle and traction models for collection, including European diesel and electric traction in place of a small steam share on source rail legs. Use the reviewed hazardous waste market recipe with both treatment shares and all collection freight. It represents the two source variants with native 25% water hazardous waste incineration. Convert the negative waste amount to positive treatment demand once. Native treatment, geography, traction, releases and recovery accounting differ. The archived FKM gasket reports its hazardous scrap separately from wastewater.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for hazardous waste, for incineration","hazardous waste, for incineration","RoW","kilogram"],"inventory_sha256": "cc65c59b27c62f4b798c952c393330a4f49045824d854a3b5a554e34456fc913","metadata_sha256": "52af8eed7a09e6b4af1da39e43493a367b28a45a20dd3c07bd75283dd615a35c","reference_outputs": [[-1.0,true]]
         }

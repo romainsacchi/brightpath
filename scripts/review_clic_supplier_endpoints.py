@@ -18145,9 +18145,13 @@ def reviewed_clic_endpoints():
     reviews["bp-d77c499a4733bd9a"] = _reviewed_static_nca_pack()
     reviews["bp-3f2bdc14588c01de"] = _reviewed_static_nmc_pack("NMC532")
     reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
+    reviews["bp-8b019b267d41ab62"] = _reviewed_static_nmc_pack("NMC532", factory_cell=True)
     reviews.update(_reviewed_premise_material_purchases())
     reviews["bp-6e92a90be37a3d27"] = _reviewed_spent_zeolite_landfill()
     reviews.update(_reviewed_premise_battery_suppliers())
+    reviews.update(_reviewed_premise_cathode_and_electrolyte())
+    reviews["bp-05e536a8f677ffd7"] = _reviewed_premise_mdea_capture()
+    reviews.update(_reviewed_premise_waste_and_biomethane())
     reviews.update(_reviewed_premise_cast_iron_waste())
     reviews.update(_reviewed_premise_methyl_chloride())
     reviews.update(_reviewed_weber_unspecified_solvent())
@@ -18659,6 +18663,178 @@ def _reviewed_premise_cast_iron_waste():
         ],
     }
     return decisions
+
+
+def _reviewed_premise_waste_and_biomethane():
+    """Attach reviewed modelling differences to the exact 3.12 supplier decision."""
+    return {
+        "bp-ef673f7bc19f4581": {
+            "target": {"recipe_ref": "train-312-hazardous-waste-market"},
+            "factor": -1,
+            "clear_shared_loss": True,
+            "reason": (
+                "Use the reviewed hazardous waste market recipe with both treatment shares and all "
+                "collection freight. It represents the two source variants with native 25% water "
+                "hazardous waste incineration. Convert the negative waste amount to positive treatment "
+                "demand once. Native treatment, geography, traction, releases and recovery accounting "
+                "differ. The archived FKM gasket reports its hazardous scrap separately from wastewater."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 1388, separately modelled hazardous scrap)",
+                "brightpath/data/export/uvek_hydrogen_train_three_markets_312_review.json#bp-ef673f7bc19f4581",
+            ],
+        },
+        "bp-0c3c05a7a1c1e60a": {
+            "target": _native("Heat, biomethane, at boiler condensing modulating 50kW", "CH", "megajoule"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "Reuse the native 50 kW condensing and modulating biomethane boiler for useful heat. "
+                "The unit fits within the source capacity class and preserves the heat demand in MJ. "
+                "Both supply useful heat at the boiler. Fuel origin, efficiency, part load, infrastructure "
+                "and combustion releases follow the native Swiss model."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC record 1797, capture reboiler heat)",
+                "Exact UVEK 2025 50 kW biomethane heat supply and existing 3.12 supplier review",
+            ],
+        },
+    }
+
+
+def _reviewed_premise_mdea_capture():
+    """Reuse the existing MDEA reconstruction for the documented solvent burden."""
+    return {
+        "target": {"recipe_ref": "mdea-312-rer-delivered-market"},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The biomethane capture inventory uses the MDEA exchange as a carry-over solvent supply burden "
+            "and models the capture facility's water and heat separately. Reuse the existing delivered "
+            "MDEA reconstruction by kilogram. Retain the original exchange amount and the separate capture "
+            "utilities and wastewater. The solvent recipe uses a native model for manufacturing releases "
+            "and water. It leaves actual solvent make-up, formulation, degradation and factory effluent unspecified."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC record 1797, solvent supply assumption)",
+            "https://doi.org/10.1039/D0SE00222D (Antonini et al., MDEA capture system)",
+            "brightpath/data/export/uvek_mdea_312_review.json (delivered MDEA reconstruction and limits)",
+        ],
+    }
+
+
+def _reviewed_premise_cathode_and_electrolyte():
+    """Match the specified LFP material and reconstruct the published liquid electrolyte."""
+    archive = "https://zenodo.org/records/24278693"
+    electrolyte_reason = (
+        "The NMC955 cell uses Dai et al.'s liquid electrolyte as a formulation proxy. Represent its "
+        "1:1 ethylene carbonate and dimethyl carbonate solvent blend by mass, keeping the 12% lithium "
+        "hexafluorophosphate mass share used by the native electrolyte as a proxy for 1 M concentration. "
+        "Use the existing dimethyl carbonate production helper. Preserve the archived electrolyte mass. "
+        "Blend density, mixing utilities and trace additives are unquantified."
+    )
+    electrolyte_evidence = [
+        f"{archive} (CLIC record 1292, retained electrolyte mass and source)",
+        "https://doi.org/10.3390/batteries5020048 (Dai et al., section 2, solvent blend and salt concentration)",
+        "UVEK 2025 Electrolyte dataset, 12% salt by mass",
+    ]
+    nmc811_reason = (
+        "The oxidic and sulfidic solid-state cells require NMC811 active powder. Use the published "
+        "80:10:10 mixed-hydroxide recipe and lithium hydroxide calcination. Reuse dry-equivalent nickel "
+        "sulfate and represent dry manganese sulfate by oxygen-assisted dissolution of native manganese. "
+        "Use the native cobalt sulfate model. Convert the dry caustic demand to 50% solution and use the "
+        "published precipitation heat and calcination electricity. Preserve the purchased oxide mass. "
+        "The model ends at the plant gate and gives no sodium sulfate credit. Purges, treatment and "
+        "finished-product market transport remain unresolved."
+    )
+    nmc811_evidence = [
+        f"{archive} (CLIC records 3737 and 3738, NMC811 oxide by kilogram)",
+        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=187 (Tables B.26 and B.27)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., industrial cathode inventory)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+    ]
+    precursor_mass = 0.95
+    manganese_sulfate_kmol = precursor_mass * 0.16 / 151.00
+    nmc811_inputs = (
+        ("Manganese, at regional storage", "RER", "kilogram", manganese_sulfate_kmol * 54.938),
+        ("Sulphuric acid, liquid, at plant", "RER", "kilogram", manganese_sulfate_kmol * 98.079),
+        ("Oxygen, liquid, at plant", "RER", "kilogram", manganese_sulfate_kmol * 16),
+        ("Cobalt sulfate", "GLO", "kilogram", precursor_mass * 0.17),
+        ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", precursor_mass * 0.88 / 0.50),
+        ("Ammonia, liquid, at regional storehouse", "RER", "kilogram", precursor_mass * 0.00605),
+        ("Lithium hydroxide, at plant", "GLO", "kilogram", 0.25),
+        ("Water, decarbonised, at plant", "RER", "kilogram", precursor_mass * 0.638),
+        ("Natural gas, burned in industrial furnace 1MWth", "CH", "megajoule", precursor_mass * 40.74),
+        ("Chemical plant, organics", "RER", "unit", precursor_mass * 7.41e-10 + 7.4e-10),
+        ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", 6.87),
+    )
+    return {
+        "bp-422f8890cdad1255": {
+            "target": {"recipe_ref": "clic-nmc811-oxide-at-plant"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": nmc811_reason,
+            "evidence": nmc811_evidence,
+            "recipe": {
+                "name": "NMC811 oxide, from sulfate precursor, at plant",
+                "reference product": "NMC811 oxide",
+                "location": "CN",
+                "unit": "kilogram",
+                "inputs": [
+                    {"recipe": "clic-nickel-sulfate-dry-equivalent", "amount": precursor_mass * 1.34},
+                    *(
+                        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                        for name, location, unit, amount in nmc811_inputs
+                    ),
+                ],
+                "rationale": nmc811_reason,
+                "evidence": nmc811_evidence,
+            },
+        },
+        "bp-b4864c53040ba884": {
+            "target": _native("Lithium iron phosphate [LiFePO4]", "JP", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The polymer solid-state battery buys lithium iron phosphate by kilogram as its cathode "
+                "active material and models electrode manufacture separately. Use native Japanese "
+                "hydrothermal lithium iron phosphate and preserve the recorded active-material mass. "
+                "The native dataset has its own energy, process and geography and ends at the plant gate. "
+                "The original market also includes solid-state synthesis and finished-material freight."
+            ),
+            "evidence": [
+                f"{archive} (CLIC record 3736, polymer solid-state cell)",
+                "Exact UVEK 2025 Japanese lithium iron phosphate reference",
+            ],
+        },
+        "bp-6d218293ccf08998": {
+            "target": {"recipe_ref": "clic-nmc955-liquid-electrolyte"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": electrolyte_reason,
+            "evidence": electrolyte_evidence,
+            "recipe": {
+                "name": "Electrolyte, LiPF6 in ethylene and dimethyl carbonate, at plant",
+                "reference product": "electrolyte, for Li-ion battery",
+                "location": "GLO",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native("Ethylene carbonate, at plant", "CN", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 0.44,
+                    },
+                    {"recipe": "clic-dimethyl-carbonate-oxidative-carbonylation", "amount": 0.44},
+                    {
+                        **_native("Lithium hexafluorophosphate, at plant", "CN", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 0.12,
+                    },
+                ],
+                "rationale": electrolyte_reason,
+                "evidence": electrolyte_evidence,
+            },
+        },
+    }
 
 
 def _reviewed_premise_battery_suppliers():
@@ -19193,28 +19369,45 @@ def _reviewed_static_nca_pack():
     }
 
 
-def _reviewed_static_nmc_pack(chemistry):
-    """Model complete rated packs using public cell and cathode inventories."""
+def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
+    """Model a factory cell or delivered pack using public cell and cathode inventories."""
     if chemistry == "NMC532":
         capacity_wh_per_kg = 146
         # Degen, cell parameters column F and CAM Characteristics D22, kg per rated kWh.
-        oxide, graphite, carbon, cathode_binder, anode_binder = 1.80375, 0.848765, 0.09564, 0.058186, 0.036118
+        oxide, graphite, carbon, cathode_binder, anode_binder = (
+            1.80375,
+            0.848765,
+            0.09564,
+            0.058186,
+            0.036118,
+        )
         copper, aluminium, aluminium_case = 0.53979, 0.245084, 0.217946
         electrolyte, separator, polyethylene, pet = 0.77807, 0.272316, 0, 0
         nmp, cell_electricity, cell_heat = 1.939518 * 0.05, 16.724656, 16.266904 * 3.6
         precursor, nickel_salt, cobalt_salt, manganese_salt = 0.945, 0.868, 0.350, 0.494
         lithium = ("Lithium carbonate, at plant", 0.381)
-        calcination_kwh, calcination_co2 = 7, 0.22696  # GREET 2020 Table 5, CO2 per US short ton.
+        calcination_kwh, calcination_co2 = (
+            7,
+            0.22696,
+        )  # GREET 2020 Table 5, CO2 per US short ton.
         cell_source = "Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case."
     elif chemistry == "NMC811":
         capacity_wh_per_kg = 198.8
         # Winjobi et al., Table 8, mass of one 70.6 kWh cell set, before the enclosure and controls.
-        oxide, graphite, carbon, cathode_binder = (value / 70.6 for value in (89.81, 64.60, 4.99, 6.31))
-        copper, aluminium, electrolyte, separator, polyethylene, pet = (
-            value / 70.6 for value in (20.06, 11.45, 3.96 + 11.05 + 11.05, 2.18, 0.48, 0.56)
+        oxide, graphite, carbon, cathode_binder = (
+            value / 70.6 for value in (89.81, 64.60, 4.99, 6.31)
         )
-        aluminium_case = 0  # Argonne reports one combined aluminium amount for the cells.
-        anode_binder, nmp = 0, oxide * 0.05  # Recovered solvent, based on the published coated-slurry scenario.
+        copper, aluminium, electrolyte, separator, polyethylene, pet = (
+            value / 70.6
+            for value in (20.06, 11.45, 3.96 + 11.05 + 11.05, 2.18, 0.48, 0.56)
+        )
+        aluminium_case = (
+            0  # Argonne reports one combined aluminium amount for the cells.
+        )
+        anode_binder, nmp = (
+            0,
+            oxide * 0.05,
+        )  # Recovered solvent, based on the published coated-slurry scenario.
         precursor, nickel_salt, cobalt_salt, manganese_salt = 0.949, 1.340, 0.168, 0.163
         lithium = ("Lithium hydroxide, at plant", 0.246)
         calcination_kwh, calcination_co2 = 8, 0
@@ -19223,7 +19416,6 @@ def _reviewed_static_nmc_pack(chemistry):
         raise ValueError(f"No public cell inventory for {chemistry}.")
 
     reference_product = f"battery, Li-ion, {chemistry}, rechargeable"
-    kwh_per_kg = capacity_wh_per_kg / 1_000
     cell_mass = fsum(
         (
             oxide,
@@ -19241,7 +19433,11 @@ def _reviewed_static_nmc_pack(chemistry):
         )
     )
     if chemistry == "NMC811":
-        cell_electricity, cell_heat = 4 * cell_mass, 14.4 * cell_mass  # Native NMC622 assembly benchmark.
+        cell_electricity, cell_heat = (
+            4 * cell_mass,
+            14.4 * cell_mass,
+        )  # Native NMC622 assembly benchmark.
+    kwh_per_kg = 1 / cell_mass if factory_cell else capacity_wh_per_kg / 1_000
     hardware_share = 1 - cell_mass * kwh_per_kg
     precursor_kg = precursor * oxide
     # Anhydrous sulfate basis. One mole of metal takes one acid and half an oxygen molecule.
@@ -19251,11 +19447,26 @@ def _reviewed_static_nmc_pack(chemistry):
     technosphere = (
         ("Nickel, 99.5%, at plant", "GLO", "kilogram", nickel_kmol * 58.693 / 0.995),
         ("Manganese, at regional storage", "RER", "kilogram", manganese_kmol * 54.938),
-        ("Sulphuric acid, liquid, at plant", "RER", "kilogram", dissolved_metal_kmol * 98.079),
+        (
+            "Sulphuric acid, liquid, at plant",
+            "RER",
+            "kilogram",
+            dissolved_metal_kmol * 98.079,
+        ),
         ("Oxygen, liquid, at plant", "RER", "kilogram", dissolved_metal_kmol * 16),
         ("Cobalt sulfate", "GLO", "kilogram", precursor_kg * cobalt_salt),
-        ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", 0.890 * precursor_kg),
-        ("Ammonia, liquid, at regional storehouse", "RER", "kilogram", 0.124 * 17.031 / 35.046 * precursor_kg),
+        (
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "RER",
+            "kilogram",
+            0.890 * precursor_kg,
+        ),
+        (
+            "Ammonia, liquid, at regional storehouse",
+            "RER",
+            "kilogram",
+            0.124 * 17.031 / 35.046 * precursor_kg,
+        ),
         (lithium[0], "GLO", "kilogram", lithium[1] * oxide),
         ("Graphite, battery grade, at plant", "CN", "kilogram", graphite),
         ("Carbon black, at plant", "GLO", "kilogram", carbon),
@@ -19263,14 +19474,34 @@ def _reviewed_static_nmc_pack(chemistry):
         ("Carboxymethyl cellulose, powder, at plant", "RER", "kilogram", anode_binder),
         ("Negative current collector Cu", "GLO", "kilogram", copper),
         ("Positive current collector Al", "GLO", "kilogram", aluminium),
-        ("Aluminium, production mix, wrought alloy, at plant", "RER", "kilogram", aluminium_case),
+        (
+            "Aluminium, production mix, wrought alloy, at plant",
+            "RER",
+            "kilogram",
+            aluminium_case,
+        ),
         ("Electrolyte", "GLO", "kilogram", electrolyte),
         ("Separator", "GLO", "kilogram", separator),
         ("Polyethylene, HDPE, granulate, at plant", "RER", "kilogram", polyethylene),
-        ("Polyethylene terephthalate, granulate, amorphous, at plant", "RER", "kilogram", pet),
+        (
+            "Polyethylene terephthalate, granulate, amorphous, at plant",
+            "RER",
+            "kilogram",
+            pet,
+        ),
         ("N-methyl-2-pyrrolidone, at plant", "RER", "kilogram", nmp),
-        ("Water, decarbonised, at plant", "RER", "kilogram", 0.7 * precursor_kg + cell_mass),
-        ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", cell_electricity + oxide * calcination_kwh),
+        (
+            "Water, decarbonised, at plant",
+            "RER",
+            "kilogram",
+            0.7 * precursor_kg + cell_mass,
+        ),
+        (
+            "Electricity, medium voltage, at grid",
+            "CN",
+            "kilowatt hour",
+            cell_electricity + oxide * calcination_kwh,
+        ),
         (
             "Natural gas, burned in industrial furnace 1MWth",
             "CH",
@@ -19279,23 +19510,33 @@ def _reviewed_static_nmc_pack(chemistry):
         ),
     )
     inputs = [
-        {**_native(name, location, unit), "type": "technosphere", "amount": amount * kwh_per_kg}
+        {
+            **_native(name, location, unit),
+            "type": "technosphere",
+            "amount": amount * kwh_per_kg,
+        }
         for name, location, unit, amount in technosphere
         if amount > 0
     ]
-    inputs.extend(
-        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
-        for name, location, unit, amount in (
-            ("Battery BoP", "GLO", "kilogram", hardware_share),
-            (
-                "Transport, freight, lorry, 16t-32t gross weight, fleet average",
-                "RER",
-                "ton kilometer",
-                1 - 0.16 * hardware_share,
-            ),
-            ("Transport, transoceanic container ship", "OCE", "ton kilometer", 15.9 - 4.9 * hardware_share),
+    if not factory_cell:
+        inputs.extend(
+            {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+            for name, location, unit, amount in (
+                ("Battery BoP", "GLO", "kilogram", hardware_share),
+                (
+                    "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                    "RER",
+                    "ton kilometer",
+                    1 - 0.16 * hardware_share,
+                ),
+                (
+                    "Transport, transoceanic container ship",
+                    "OCE",
+                    "ton kilometer",
+                    15.9 - 4.9 * hardware_share,
+                ),
+            )
         )
-    )
     if calcination_co2:
         inputs.append(
             {
@@ -19327,24 +19568,48 @@ def _reviewed_static_nmc_pack(chemistry):
         " (metal dissolution to battery nickel sulfate solution)",
         "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
         "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
-        VEHICLE_INVENTORY_STUDY + " (PSI vehicle report, section I.C.10, delivery scenario)",
+        VEHICLE_INVENTORY_STUDY
+        + " (PSI vehicle report, section I.C.10, delivery scenario)",
     ]
+    recipe_name = f"Battery, lithium-ion, {chemistry}, {capacity_wh_per_kg:g} Wh/kg traction pack, delivered"
+    recipe_id = f"clic-delivered-{chemistry.lower()}-static-capacity-pack"
+    market_location = "GLO"
+    market_name = f"market for {reference_product}"
+    recipe_location = "RER"
+    if factory_cell:
+        reference_product = f"battery cell, Li-ion, {chemistry}"
+        market_name = f"battery cell production, Li-ion, {chemistry}"
+        market_location = recipe_location = "CN"
+        recipe_id = f"clic-{chemistry.lower()}-cell-at-chinese-factory"
+        recipe_name = f"Battery cell, lithium-ion, {chemistry}, at factory"
+        reason = (
+            f"Record 1267 requests a kilogram of complete {chemistry} cells at a Chinese factory. {cell_source} "
+            "Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. "
+            "Normalise the finished cell material balance by kilograms of cells, including their cases. "
+            "The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. "
+            "The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain "
+            "approximations or unquantified."
+        )
+        evidence = [
+            "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
+            *evidence[1:-1],
+        ]
     return {
         "new_source": {
-            "name": f"market for {reference_product}",
+            "name": market_name,
             "reference product": reference_product,
-            "location": "GLO",
+            "location": market_location,
             "unit": "kilogram",
         },
-        "target": {"recipe_ref": f"clic-delivered-{chemistry.lower()}-static-capacity-pack"},
+        "target": {"recipe_ref": recipe_id},
         "replace_in_place": True,
         "factor": 1,
         "reason": reason,
         "evidence": evidence,
         "recipe": {
-            "name": f"Battery, lithium-ion, {chemistry}, {capacity_wh_per_kg:g} Wh/kg traction pack, delivered",
+            "name": recipe_name,
             "reference product": reference_product,
-            "location": "RER",
+            "location": recipe_location,
             "unit": "kilogram",
             "inputs": inputs,
             "rationale": reason,
