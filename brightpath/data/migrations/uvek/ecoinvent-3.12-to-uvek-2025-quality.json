@@ -43705,7 +43705,9 @@
         "https://zenodo.org/records/24278693 (published record 356)",
         "https://zenodo.org/records/24278693 (published record 357)",
         "https://doi.org/10.1039/D2SE00096B",
-        "https://zenodo.org/records/24278693 (record 1797)"
+        "https://zenodo.org/records/24278693 (record 1797)",
+        "https://zenodo.org/records/24278693 (CLIC record 2732)",
+        "https://doi.org/10.1016/j.resconrec.2022.106567"
       ],
       "foregrounds": [
         {"code": "02a786f5081746ecdd00101f080bd33b","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
@@ -43901,6 +43903,8 @@
         {"code": "ff8e2cecb396be3706f4eec0f7f64ddb","identity": ["diesel production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
         },
         {"code": "dcdda7957df1fd1e6b8b59a62f4a2ed4","identity": ["carbon dioxide, captured and stored, from a hydrogen production plant using steam methane reforming of biomethane","carbon dioxide, captured","RER","kilogram"]
+        },
+        {"code": "67780eb3b201f2ca4f73e17d005d5fcf","identity": ["treatment of sulfidic tailings, flocculation-flotation process","sulfidic tailings, generic","GLO","kilogram"]
         }
       ],
       "native_alternative": [
@@ -43909,7 +43913,7 @@
         {"evidence": ["https://doi.org/10.1016/j.resconrec.2022.106567","https://open.uct.ac.za/server/api/core/bitstreams/80bfc837-7adf-4c4f-bdce-b2cc4dc82595/content (Tables 17, 19 and 21 and Appendix E)","https://zenodo.org/records/24278693 (records 2733–2734)"],"foregrounds": [{"code": "b6ed4202ea8aed6b9d35d26018abd6cd","identity": ["carbon disulfide production","carbon disulfide","GLO","kilogram"]}],"reason": "Restore the original study's Swiss condensate-treatment proxy for the recorded process effluent. Keep the liquid volume as positive treatment demand. The receiving plant represents the modeled service with its own wastewater composition.","target_witness": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 27},"identity": ["Treatment, condensate from light oil boiler, to wastewater treatment, class 2","Treatment, condensate from light oil boiler, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "12ff2da5e9a36cfc47fd86c73512918584e9c3c617c0329add522bbc00368bd7","metadata_sha256": "b78d9b86cfb15901c545738eeb739ba219553791eddd39dfe8dadd759260a8b1","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed wood-gasification and methanol inventories use generic wastewater treatment at a plant with nominal capacity of one million cubic metres per year. The native Swiss class 4 represents a comparable scale using Doka's municipal wastewater per person equivalent. Remove the separately identified deterministic UVEK sewer-grid infrastructure input to represent the treatment-plant boundary. The native utilities, sludge pathways and modelled releases remain a proxy for the generic service in the foreground. Convert negative wastewater to a positive treatment demand per cubic metre. The reviewed fuel-at-station models treat used water and oily rainwater separately. The station distribution study labels the first stream used water. The archived supply is a generic wastewater plant service, with the older release explicitly identifying its nominal plant capacity. Keep the ordinary wastewater volume and reuse class 4 plant treatment. Keep the separate oily runoff, sludge, waste and distribution inputs. The published perovskite ultrapure-water, in-house treatment and cooling-water activities list municipal wastewater treatment for their outgoing liquid, with negative cubic metres as service demand. Use the existing class 4 municipal treatment recipe at the plant boundary. It uses Swiss treatment, sludge and release assumptions. Keep the separate in-house treatment and each discharged volume. The recipe represents the treatment service without a separate collection-network assumption. The biomethane reforming capture record separates the MDEA purchase from cooling or condensation water. Its wastewater volume equals the labelled tap-water input at 1,000 kilograms per cubic metre. Reuse the existing plant-only average treatment for the reported hydraulic load. Retain the separate solvent purchase, electricity and reboiler heat. Wastewater composition is unspecified.",
+      "reason": "The reviewed wood-gasification and methanol inventories use generic wastewater treatment at a plant with nominal capacity of one million cubic metres per year. The native Swiss class 4 represents a comparable scale using Doka's municipal wastewater per person equivalent. Remove the separately identified deterministic UVEK sewer-grid infrastructure input to represent the treatment-plant boundary. The native utilities, sludge pathways and modelled releases remain a proxy for the generic service in the foreground. Convert negative wastewater to a positive treatment demand per cubic metre. The reviewed fuel-at-station models treat used water and oily rainwater separately. The station distribution study labels the first stream used water. The archived supply is a generic wastewater plant service, with the older release explicitly identifying its nominal plant capacity. Keep the ordinary wastewater volume and reuse class 4 plant treatment. Keep the separate oily runoff, sludge, waste and distribution inputs. The published perovskite ultrapure-water, in-house treatment and cooling-water activities list municipal wastewater treatment for their outgoing liquid, with negative cubic metres as service demand. Use the existing class 4 municipal treatment recipe at the plant boundary. It uses Swiss treatment, sludge and release assumptions. Keep the separate in-house treatment and each discharged volume. The recipe represents the treatment service without a separate collection-network assumption. The biomethane reforming capture record separates the MDEA purchase from cooling or condensation water. Its wastewater volume equals the labelled tap-water input at 1,000 kilograms per cubic metre. Reuse the existing plant-only average treatment for the reported hydraulic load. Retain the separate solvent purchase, electricity and reboiler heat. Wastewater composition is unspecified. The archived flotation treatment specifies generic average wastewater treatment at plant by hydraulic volume. Use the existing class 4 plant-only service in the exact application, keep the recorded volume, and preserve the separate flocculant, xanthate and electricity inputs. Actual residual reagents, metals and pretreatment remain unspecified. This is the recorded average-service model for the laboratory-derived foreground.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 82,"production": 1,"technosphere": 35},"identity": ["treatment of wastewater, average, wastewater treatment","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "1eed62ada265d5158ccf455fe4b0df69490beaf24bb51cac3f1d5e8ee78c44d7","metadata_sha256": "d49a3598b4a40d92652b754a261e2bdb9b60a3d4e3b002e1d16a45ba391a4531","reference_outputs": [[-1.0,true]]
         }
@@ -50589,20 +50593,23 @@
       }
     },
     "bp-17a0829ff4fde55d": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 32,"production": 1,"technosphere": 25},"identity": ["clinker production","clinker","US","kilogram"],"inventory_sha256": "ebdd076b38195f03518e6b4c0bb304c90031bca6fe85381fb7b993c71f19d66a","metadata_sha256": "4ae5564ed056829474924e208a0d01e26ced698cdf846393821f3ba24c205ae9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 22},"identity": ["Clinker, at plant","Clinker, at plant","CH","kilogram"],"inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e","metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "c90837f71f84832c4d7308b121e76aebdd6d7160cb0690b563f8a3fc0a5a8568",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.1016/j.scitotenv.2023.162038",
+        "https://zenodo.org/records/24278693 (CLIC record 2731, separate Portland and high-slag binders)",
+        "Exact UVEK 2025 CEM III, B cement, GGBFS with burdens, at plant reference and documented grade"
+      ],
+      "foregrounds": [
+        {"code": "cc64a55064944ea3ee02d0b7e14d3c38","identity": ["treatment of sulfidic tailings, generic, backfilling","sulfidic tailings, generic","GLO","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "clinker fraction in cement",
-      "fingerprint": "e842b8aa009512436efb280df047f3afde68d41005d46fbd88b13809e9201405",
-      "reason": "The ecoinvent cement uses about 0.142 kg of clinker per kilogram. The UVEK cement uses about 0.904 kg. The candidate changes the binder formulation and kiln burden for this grade.",
+      "reason": "The archived backfill formulation explicitly purchases a high-slag cement in the 70 to 100 percent blast-furnace slag class. Reuse the UVEK CEM III/B cement with 73 percent slag and its assigned production burdens as the matching high-slag binder. Keep the recorded kilograms and separate Portland cement input. The US source mix, grind, precise clinker fraction, and slag allocation can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["cement production, type S","cement, type S","US","kilogram"],"inventory_sha256": "fe8500b3afef64ac86e1b75fc6deaef7b77b91ef69f28c7e31c933fb86ee19a7","metadata_sha256": "464aeda6d6a9dcab1292537236177b892e687af3657c471bfc66b46250ba3fdc","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 9},"identity": ["CEM I cement, at plant","CEM I cement, at plant","CH","kilogram"],"inventory_sha256": "a6dc041bd062f685ec4b5bc9c5bfec1f0030278cd4b35a549ec22ae65df37fb7","metadata_sha256": "bc764a42a5d0abb1e348d3165c77943bc7fa7be7b037fd6a39dd57ca8fae1310","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["CEM III, B cement, GGBFS with burdens, at plant","CEM III, B cement, GGBFS with burdens, at plant","CH","kilogram"],"inventory_sha256": "a1ec7da06b19b421b0b823ef63a0136c07faced71e66f7577f5cc8aa46285767","metadata_sha256": "6a799b47b02dec2f8b6e0bb23f531f2f8dfda8f60c90893469032768151ceba6","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -83662,6 +83669,27 @@
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 18},"identity": ["treatment of sewage sludge, 70% water, WWT-SLF, waste gypsum, municipal incineration FAE","sewage sludge, 70% water, WWT-SLF, waste gypsum","CH","kilogram"],"inventory_sha256": "317ffe4bff31e38df2d02545f16ac405f25435ea9d97885e879b16df7c3bee8b","metadata_sha256": "8d1d97a02b62905df4c978fc039a04d854332d965f48d4d92dde77837806ff3e","reference_outputs": [[-1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 87,"production": 1,"technosphere": 20},"identity": ["Disposal, raw sewage sludge, to municipal incineration","Disposal, raw sewage sludge, to municipal incineration","CH","kilogram"],"inventory_sha256": "05601d6fc1e55dd4ce88ac2536c0a94a8d6b92d5a03d927fb04de8d5fbf5c3f5","metadata_sha256": "e08fe812ec4ef6110cb033d496a4aaeedb8ca07296e383e44ca1a407c9ec683b","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-2636fda034da7300": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "7c9dc9e66aa49ab2d85b42a6a3b65944aac2f62abcfb1ae08db64e3a7e7b559a",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.1016/j.scitotenv.2023.162038",
+        "https://zenodo.org/records/24278693 (CLIC record 2731, separate Portland and high-slag binders)",
+        "Exact UVEK 2025 CEM I cement, at plant reference and documented grade"
+      ],
+      "foregrounds": [
+        {"code": "cc64a55064944ea3ee02d0b7e14d3c38","identity": ["treatment of sulfidic tailings, generic, backfilling","sulfidic tailings, generic","GLO","kilogram"]
+        }
+      ],
+      "reason": "The mine backfill inventory separately doses ordinary Portland cement and high-slag binder. Supply the recorded Portland cement mass with the native CEM I grade at plant. The market's sourcing and freight are unspecified, and native clinker production and geography differ.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for cement, Portland","cement, Portland","Europe without Switzerland","kilogram"],"inventory_sha256": "8793f9a50e90a8309611a5f0c2abef9360bb10b2a1efca8a0e39f22675123234","metadata_sha256": "a2e5411058e15b80184555e52b1cb53cf885ebbdd1cebaec536a8b1c8ed974af","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 9},"identity": ["CEM I cement, at plant","CEM I cement, at plant","CH","kilogram"],"inventory_sha256": "a6dc041bd062f685ec4b5bc9c5bfec1f0030278cd4b35a549ec22ae65df37fb7","metadata_sha256": "bc764a42a5d0abb1e348d3165c77943bc7fa7be7b037fd6a39dd57ca8fae1310","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -342544,6 +342572,49 @@
         }
       }
     },
+    "bp-9dba49829fbe9454": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production CZ, at grid","Electricity, medium voltage, production CZ, at grid","CZ","kilowatt hour"],"inventory_sha256": "51c0d0d57936cdb19af3401bf1f37978068f186b087472964a23a74ca1a37c2d","metadata_sha256": "d054bb5d087ad5cefab1c11b95b9417da9e5e8f7de6fe5d388b0a3f095c6109a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 15},"identity": ["Kaolin, at plant","Kaolin, at plant","RER","kilogram"],"inventory_sha256": "b417eb0123536465e069b8ca164c6acd1fa64b154ef516c06cf93706b3c2f6a0","metadata_sha256": "7c260ee10f3c4e27bfb2324d1a1e4f51540265513e1eae5eaecd61c93cfb6d91","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 7},"identity": ["Zircon, 50% zirconium, at plant","Zircon, 50% zirconium, at plant","AU","kilogram"],"inventory_sha256": "c1039ee42b0be8cf1226928ced7879ad4076274acf650c646e28ce012a320d84","metadata_sha256": "b90c5a3b4df9551f94fa32fcc7c4cce3cf6353b15627846a0a15a2580608de47","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Paraffin, at plant","Paraffin, at plant","RER","kilogram"],"inventory_sha256": "507d30d82baafa3f687e361e65f1578e9e0b5758e6fefdfd77ef321cae445e79","metadata_sha256": "09990d817cc0868b0fc1f5724468070e5ea30abfbfc1084a4d0fad00ef7185c4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","CH","kilogram"],"inventory_sha256": "e82e54cf92490c82a2cb0618b651b268abe22657daf0ca724799b6040e6cc011","metadata_sha256": "2df6257a30aae3002588c798b2fb2382dd30e1da0bf8a670a2127c56fff98dae","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "8c14af78743ffb90bcd67362a8c7bf41bf6957842df0db8d8428508c17ad72b1",
+      "foreground_scope_evidence": [
+        "https://portal.cenia.cz/eiasea/download/RUlBX1pMSzgwNV9vem5hbWVuaURPQ18xMTMzNzc1MjgzODE0Mzk4OTg0LnBkZg/ZLK805_oznameni.pdf#page=10",
+        "https://portal.cenia.cz/eiasea/download/RUlBX1pMSzgwNV9vem5hbWVuaURPQ18xMTMzNzc1MjgzODE0Mzk4OTg0LnBkZg/ZLK805_oznameni.pdf#page=18",
+        "https://repository.up.ac.za/server/api/core/bitstreams/f938190e-be6b-4cb1-a262-dd80fe3f54b0/content",
+        "https://zenodo.org/records/24278693 (record 1140, separate fabrication and alloy)",
+        "https://doi.org/10.1016/j.jclepro.2020.121339"
+      ],
+      "foregrounds": [
+        {"code": "fe948acb16f3b3d5c408d124905496c5","identity": ["pack packaging, for Li-O2 battery","pack packaging","RER","kilogram"]
+        }
+      ],
+      "reason": "CLIC record 1140 requests the lost-wax forming step for the exact same mass as its separate primary aluminium purchase and records casting infrastructure separately. Use the complete per-kg operating energy and the main consumables of the Alucast Tupesy phase III design, normalized to 200 tonnes of finished castings per year. Use 36 MJ per normal cubic metre for the reported natural gas. Refractory kaolin, silica and paraffin proxy the reported calcined clay, fused silica and pattern wax. The silica includes 25% of the wet colloidal binder, using the published reference product specification. Report technological water and separately collected wastewater only. Assume the native industrial wastewater treatment (including its sewer infrastructure) and construction-waste landfill for the reported shell waste. Keep the caller's metal, plant and transport exchanges. Plant operating energy includes other minor factory uses. Upstream ceramic calcination and binder processing, salt slag, auxiliary metal, local waste contractor and other minor wastes are outside this screening inventory. The treatment and factory mix are representative.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for casting, aluminium, lost-wax","casting, aluminium, lost-wax","GLO","kilogram"],"inventory_sha256": "d851d00edc62c0bcac334098c8e2ecece06be8f7ab0857262e1baa2bc8343bc3","metadata_sha256": "f12ecdf9611a7a1e0e6eab4ed6973d741076f8b78aecf69583d9fce300f32302","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-9dbb1b8f421c19b3": {
       "disposition": "reject",
       "family": "sludge moisture basis",
@@ -410881,14 +410952,41 @@
       }
     },
     "bp-bd607c2b482c81a5": {
-      "disposition": "reject",
-      "family": "distinct chemical products",
-      "fingerprint": "9a9b25fd5de98830f125f15b253f835fa8602db8dc1373f5d684e99ea84f5c19",
-      "reason": "The source reference is methylsulfonic acid. The UVEK inventory supplies Formic acid from methyl formate, at plant. Their documented chemical identities differ, so matching the mass unit does not preserve the supplied substance.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Sulphur trioxide, at plant","Sulphur trioxide, at plant","RER","kilogram"],"inventory_sha256": "5a2bdccd2a0fb60d4bcf76ba648d1298b7a5a8199dfb667e16751e300bcfd8c3","metadata_sha256": "7755a0fda02edef8a4a755a541e9f54a301c0f3032d5ba5672cf87fb31d20cea","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 13},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","DE","megajoule"],"inventory_sha256": "e9f52f43c7dac069474b3e952f8bdbfbc2881377e9e8a46d896bed75c89dd705","metadata_sha256": "c4d210bedfae1d460e8e81e8771e579e2466c77d3e79d0478c9daeaae2ddb038","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 19},"identity": ["Hydrogen peroxide, 50% in H2O, at plant","Hydrogen peroxide, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "cf4acb1876a9a4a251d57749a68c58fc6d06c67d0dbe9aaea9047ceb8c6a156d","metadata_sha256": "1919a979b397fc96b86be5f04ad1c689ce058b94f6ba59912d42326068573627","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, deionised, at plant","Water, deionised, at plant","CH","kilogram"],"inventory_sha256": "bd7bbc1dab9ed071b021b11d8f27fdf5f8ce3dcc69ce2923c6d4844ac9142191","metadata_sha256": "f7243056c2b914cac1744fc5c6d8218047608c12caf8d3880df34f936467d944","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production DE, at grid","Electricity, medium voltage, production DE, at grid","DE","kilowatt hour"],"inventory_sha256": "ac88d06bb593bb25d7bc42702a8375aaa929e1d09bc8c758485d05a319988fd1","metadata_sha256": "c5f3f831dd3e9b1c3a7f0dd8aef59a33cfe9e98e5cd88a8e4f5e2de229ddb4cf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Limestone, milled, loose, at plant","Limestone, milled, loose, at plant","CH","kilogram"],"inventory_sha256": "12b10e56d3f26c30052e037e6fd97857d5383e0748b2e89ae518912e33b1e31e","metadata_sha256": "e52ee82e48f0f313b636422f736f3a102b724872643f95e9bcef51f6fa6fcfe6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 18},"identity": ["Disposal, gypsum, 19.4% water, to construction waste landfill","Disposal, gypsum, 19.4% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "801bb3d3e8b79d4b0323fad887be4caea60ab0884ec7d376f1679367d3fdbc81","metadata_sha256": "e9b775ecf97a69c39974378b7f0f26eccbebd3cbf2a5070994ebd9828c0eafb6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "1a781f90ffae3b40186178d8f060614828a3f72e94156588861e59043e59d98c",
+      "foreground_scope_evidence": [
+        "https://patents.google.com/patent/EP3956302B1/en (example 1, process flow and feed quantities)",
+        "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75752&Mask=4&Units=SI (MSA vaporisation enthalpy)",
+        "https://doi.org/10.1016/j.jclepro.2018.07.284 (direct industrial methane conversion route)",
+        "https://doi.org/10.1021/acssuschemeng.3c00141",
+        "https://zenodo.org/records/24278693 (record 1156, MSA input and separate downstream operations)"
+      ],
+      "foregrounds": [
+        {"code": "aa01a1b9c4910720cb689189ec3de76d","identity": ["trifluoromethanesulphonyl fluoride (CF3SO2F) production, for LiS battery","trifluoromethanesulphonyl fluoride (CF3SO2F)","GLO","kilogram"]
+        }
+      ],
+      "reason": "The archived fluorination model requires methanesulfonic acid as the active precursor by kilogram. Use the exact chemical from the public direct methane-sulfonation process. Approximate net MSA as 3024 kg/h times the 75% MSA fraction less 213 kg/h recycled MSA in patent example 1. Keep fresh methane, sulphur trioxide, active peroxide and added water on that basis. Charge fossil gas feed at 50 MJ/kg methane. Estimate compression electricity from isothermal work for gas at 298 K between one and 100 bar divided by 70% efficiency. Estimate reboiler heat from two vaporization equivalents at 73.9 kJ/mol plus sensible feed heating at 2 kJ/kg K over 120 K. Use reported methane in the separated gas as a no-credit flare and estimate limestone neutralisation and gypsum disposal from remaining sulphuric acid after reported acid recycling. This treats the purge as sulphuric acid and represents its disposal by the gypsum service. This is a representative engineering estimate of the documented process. Actual plant utilities, residual acid recovery, auxiliary cooling, equipment, fugitive emissions and delivery are unspecified. Preserve the foreground acid quantity and separate solvent, electricity, plant and fluorination exchanges.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for methylsulfonic acid","methylsulfonic acid","GLO","kilogram"],"inventory_sha256": "fdcbb645528205dd07510765a9039f3edc7d02e7e81349acca91df01866567ae","metadata_sha256": "68478373ea80a5090eaea5a450cdca9e6be6d7d816c8792ec75735622fcd51ef","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 8},"identity": ["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256": "8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256": "e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -466815,14 +466913,20 @@
       }
     },
     "bp-d79552cf92e20874": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 90,"production": 1},"identity": ["treatment of sulfidic tailings, from copper mine operation, tailings impoundment","sulfidic tailings, from copper mine operation","ZM","kilogram"],"inventory_sha256": "3e1e54c6d0aed46aefbf15cc143a2362eeeb2a4d5a7b48650e4c4bf075fa8cb9","metadata_sha256": "fb45b86b592d524946c17aaaacd5660dcb652a2349a6ed768c686b948aa63380","reference_outputs": [[-1.0,true]],"role": "source"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "cf3eeb42284d35dbb24fdd7f2f297ef955ad783c96db1817e9678556e34df79b",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.1007/s11367-022-02084-3 (section 2.5 and Table S5)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (Sections 2.3, 2.4 and 3)",
+        "https://zenodo.org/records/24278693 (CLIC record 1824, separate oxidic and sulfidic fractions)",
+        "Exact UVEK 2025 global off-site sulfidic tailings reference and documented inventory flows"
+      ],
+      "foregrounds": [
+        {"code": "8679530e2ba74c38ab4fdeeb10d6cdb7","identity": ["cobalt hydroxide, via hydrometallurigcal ore procesing, economic allocation","cobalt hydroxide","CD","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "sulfidic tailings market leachate",
-      "fingerprint": "318b4ae7441324d989d781f3f6206151798031515630fba558b0ca3683b82116",
-      "reason": "The source market passes the whole waste quantity through to one verified tailings impoundment. Replacing that treatment with the generic UVEK off-site entry would change the groundwater release profile. At least two relevant metals in corresponding groundwater compartments differ by a factor of ten or more per kilogram of waste.",
+      "reason": "The published Tenke Fungurume cobalt-hydroxide model assumes half of the separated waste mass is sulfidic and uses Zambia as its treatment proxy. The UVEK global off-site sulfidic-tailings process provides the matching disposal service by kilogram as received and includes the same material treatment mechanisms: dump-site land use and near- and long-term leaching of copper, cobalt, arsenic, zinc and other metals to groundwater. Apply a sign-only conversion from the negative waste reference to positive native treatment demand. Keep the separate oxidic half, allocation, and all caller quantities. The UVEK background represents generic tailings; copper-specific composition, regional hydrology and leaching parameters differ. Toxicity estimates can be sensitive to these assumptions and this link does not establish a site-specific or equivalent toxicity inventory.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","ZM","kilogram"],"inventory_sha256": "c37ae0a8dc56ba610d069e7b9dc4cde40dc5d5f461fd0268ddc05c8fc55d630b","metadata_sha256": "21b88e4a8c25386c3d07b7d92384208ad015aa1001564f2f7c42f9c4be53cca7","reference_outputs": [[-1.0,true]]
         },
