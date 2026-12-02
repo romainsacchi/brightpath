@@ -7589,6 +7589,17 @@ Keep the published kilograms per kilowatt-hour and convert the waste
 sign once. This establishes the two inherited supplier links.
 `Published CLIC archive, record 2251 <https://zenodo.org/records/24278693>`_.
 
+The pre-reduced magnetite inventory (1415) sends its recorded Swiss
+waste oil share to that same treatment. The Swiss market routes it
+to hazardous-waste incineration in the archived and migrated versions.
+The native service starts at waste receipt and uses its own moisture,
+emissions and energy recovery assumptions. The conversion keeps the
+archived mass and the separate European exchange. The published
+foreground source reports the two quantities as one total, so the
+historical regional split remains unverified.
+`Weber et al., supporting information Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Published CLIC archive, record 1415 <https://zenodo.org/records/24278693>`_.
+
 The trimethyl aluminium inventory (329) uses elemental sodium as a
 reducing agent. The Nafion inventory (1952) uses the same supplier as
 its documented potassium amide proxy. A shared helper models one
