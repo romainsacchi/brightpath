@@ -18161,7 +18161,116 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_weber_scrap_steel_disposal())
     reviews.update(_reviewed_sodium_fluoride_reuse())
     reviews.update(_reviewed_weber_copper_retirement())
+    reviews.update(_reviewed_mapochs_mine_buildings())
+    reviews.update(_reviewed_nmmt_manganese_dioxide())
     return reviews
+
+
+def _reviewed_nmmt_manganese_dioxide():
+    """Make the NMMT reagent from native sesquioxide through acid disproportionation."""
+    manganese_dioxide_molar_mass = 86.936
+    oxide = 157.874 / manganese_dioxide_molar_mass
+    acid = 1.5 * 98.079 / manganese_dioxide_molar_mass
+    slurry_water = 4
+    shared_manganese_fraction = 0.5
+    warm_slurry_mj = (oxide + acid + slurry_water) * 4.18 * (90 - 20) / 1000
+    reason = (
+        "The NMMT recipe buys manganese dioxide as a solid cathode precursor. Make the same oxide by "
+        "acid disproportionation of native manganese sesquioxide. The published process forms one mole "
+        "of manganese dioxide and one mole of dissolved manganese sulfate per mole of oxide feed. "
+        "Allocate shared reaction inputs equally by contained manganese. The sulfate leaves as a separate "
+        "acidic liquor with its rinse water. Carry the oxide finishing energy with the dry dioxide. "
+        "Slurry and wash water, stirring, drying and heat losses use engineering estimates. The recipe "
+        "represents the chemical route at the gate with representative native energy and no market freight."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (record 1320, solid manganese dioxide purchase)",
+        "https://patents.google.com/patent/JPH02145435A/en (high-density chemical MnO2, acid dose and reaction example)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20201021/patents/EP3725746NWA1/document.pdf#page=6"
+        " (paragraphs 0035–0036, disproportionation and operating conditions)",
+        "Exact UVEK 2025 Chinese manganese sesquioxide, native acid, water and utility supplies.",
+    ]
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Manganese oxide (Mn2O3), at plant", "CN", "kilogram", oxide * shared_manganese_fraction),
+            ("Sulphuric acid, liquid, at plant", "RER", "kilogram", acid * shared_manganese_fraction),
+            (
+                "Water, deionised, water balance according to MoeK 2013, at plant",
+                "CN",
+                "kilogram",
+                slurry_water * shared_manganese_fraction + 1,
+            ),
+            (
+                "Heat, natural gas, at industrial furnace 1MW",
+                "CH",
+                "megajoule",
+                1.2 * warm_slurry_mj * shared_manganese_fraction + 1.3,
+            ),
+            ("Electricity, medium voltage, production CN, at grid", "CN", "kilowatt hour", 0.1),
+        )
+    ]
+    return {
+        "bp-12872d805d95ab97": {
+            "target": {"recipe_ref": "clic-nmmt-chemical-manganese-dioxide"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Manganese dioxide, acid disproportionation",
+                "reference product": "manganese dioxide",
+                "location": "CN",
+                "unit": "kilogram",
+                "inputs": inputs,
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        },
+    }
+
+
+def _reviewed_mapochs_mine_buildings():
+    """Represent the stationary buildings of the Mapochs open-cast mine."""
+    reason = (
+        "Weber Table S9 records the open-cast mine infrastructure as one facility and models heavy "
+        "machinery, conveyor and site land separately. Reuse the building hall and multistorey building "
+        "from the native generic surface mine as a proxy for those stationary structures. Its design "
+        "covers 20 million tonnes of lifetime ore, comparable in scale to the 2013 Mapochs open-cast "
+        "reserve estimate. Keep the archived facility fraction and the separately modelled equipment, "
+        "land and recultivation. The building sizes, materials and service life are generic assumptions."
+    )
+    evidence = [
+        "https://zenodo.org/records/10589869 (Weber supplementary Table S9, separate mine and equipment entries)",
+        "https://zenodo.org/records/24278693 (record 1416, open-cast mine facility demand)",
+        "https://www.evrazhighveld.co.za/Other_Finance_Docs/MinReserves.pdf#page=8 (Mapochs 2013, Table 3)",
+        "UVEK 2025 Non-ferrous metal mine, surface. Building hall and office quantities per facility.",
+    ]
+    return {
+        "bp-ef2d0f2c82b1e1b1": {
+            "target": {"recipe_ref": "clic-mapochs-surface-mine-buildings"},
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Surface mine, stationary buildings",
+                "reference product": "mine infrastructure, open cast, ilmenite from hard-rock ore",
+                "location": "GLO",
+                "unit": "unit",
+                "inputs": [
+                    {**_native("Building, hall", "CH", "square meter"), "type": "technosphere", "amount": 15_000},
+                    {
+                        **_native("Building, multi-storey", "RER", "cubic meter"),
+                        "type": "technosphere",
+                        "amount": 275_000,
+                    },
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        },
+    }
 
 
 def _reviewed_weber_copper_retirement():

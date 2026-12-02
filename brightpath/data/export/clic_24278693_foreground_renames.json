@@ -3,6 +3,47 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount": -0.4056311,
+      "archived_amount_sign": -1,
+      "corrected_amount": -0.0005888098417767457,
+      "basis": "Zhang's workbook records kilograms of waste to average wastewater treatment per batch producing 0.83 kg of hard carbon. Divide by the batch output to get the amount per declared kilogram of hard carbon. Use approximate water density to convert the resulting wastewater mass to a treatment volume. Preserve the recorded service and other foreground exchanges.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 1318, declared 1 kg of hard carbon)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical rows 27 and 33)",
+        "https://www.doka.ch/13_IV_WastewaterTreatment.pdf (average wastewater treatment service)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1318,
+          "consumer_publication": 1318,
+          "exchange_index": 12,
+          "supplier_identity": [
+            "market for wastewater, average",
+            "wastewater, average",
+            "Europe without Switzerland",
+            "cubic meter"
+          ],
+          "archived_database": "ei_3.9.1_cutoff",
+          "runtime_owner": {
+            "code": "8001ccf62b27d2e1d524e57d815a4fc4",
+            "identity": [
+              "hard carbon, from pitch, for SIB battery",
+              "hard carbon, from pitch",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for copper scrap, sorted, pressed",
         "copper scrap, sorted, pressed",
         "GLO",
@@ -3943,28 +3984,6 @@
           "consumer_id": 4636,
           "consumer_publication": 6837,
           "exchange_index": 4
-        }
-      ]
-    },
-    {
-      "basis": "The hard-carbon workbook records the wastewater amount in kilograms and produces 0.83 kg of hard carbon. The archived inventory declares one kilogram of hard carbon, retains the listed pitch and benzaldehyde inputs, and records the wastewater in cubic metres with a magnitude equal to the workbook wastewater amount multiplied by 0.83. Confirm the output normalization, wastewater quantity basis and treatment route before approving the wastewater link.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 1318)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical rows 15–17, 27 and 33)",
-        "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (section 2.2.2, petroleum pitch precursor)"
-      ],
-      "archived_identity": [
-        "market for wastewater, average",
-        "wastewater, average",
-        "Europe without Switzerland",
-        "cubic meter"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1318,
-          "consumer_publication": 1318,
-          "exchange_index": 12
         }
       ]
     },

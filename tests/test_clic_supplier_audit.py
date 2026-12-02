@@ -1225,8 +1225,22 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
 
 @pytest.mark.parametrize(
     "consumer_id, version, corrected",
-    [(4065, "3.12", False), (74, "3.6", False), (1316, "3.9", False), (1316, "3.9", True), (1396, "3.9", True)],
-    ids=["shift-battery", "carma-aluminium", "pvdf-acetic-acid", "pvdf-waste-treatment", "vrfb-copper-treatment"],
+    [
+        (4065, "3.12", False),
+        (74, "3.6", False),
+        (1316, "3.9", False),
+        (1316, "3.9", True),
+        (1396, "3.9", True),
+        (1318, "3.9", True),
+    ],
+    ids=[
+        "shift-battery",
+        "carma-aluminium",
+        "pvdf-acetic-acid",
+        "pvdf-waste-treatment",
+        "vrfb-copper-treatment",
+        "hard-carbon-wastewater",
+    ],
 )
 def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(
     consumer_id, version, corrected
@@ -1292,8 +1306,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         for link in review["links"]
         if "runtime_owner" in link
     ]
-    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 1316, 1396, 1399, 2060}
-    assert len(reviews) == 12
+    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 1316, 1318, 1396, 1399, 2060}
+    assert len(reviews) == 13
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")

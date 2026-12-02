@@ -880,6 +880,15 @@ needs their upstream production links. The A1 chain also needs
 dysprosium oxide and titanium metal.
 `Published CLIC archive, magnet records 3687 and 3688 <https://zenodo.org/records/24278693>`_.
 
+The Fuyuan permit in Meizhou reports separate terbium and holmium oxide
+outputs from a shared ion-adsorption rare-earth separation line. It lists
+the main reagents and the extraction and precipitation wastewater streams.
+Its nominal feed is 5,000 tonnes per year at about 92% oxide content,
+whereas the listed individual oxide outputs total about 4,798 tonnes
+per year. The feed and product basis needs reconciliation before these
+annual totals can support material and utility allocation to both oxides.
+`Meizhou Fuyuan permit, Tables 3.2-2 and 3.2-3 and section 3.3 <https://www.meizhou.gov.cn/attachment/0/154/154073/2483418.pdf>`_.
+
 The Indonesian mixed nickel and cobalt hydroxide inventory (3876)
 uses the native European sulfuric acid plant and packed Swiss hydrated
 lime plant. Both keep the workbook's purchased kilograms and its
@@ -2988,7 +2997,10 @@ reported design basis, the purchased shell minerals and binder silica
 total about 347–349 tonnes per year, while the listed used mould and core
 waste is 260 tonnes. A helper still needs the destinations of the remaining
 solids, the wax split and recovery inputs, and verified supplies for the
-shell ingredients. The archived pack buys aluminium and casting-plant
+shell ingredients. The permit also has the wax-bearing process water
+collected for off-site treatment because the mixture impairs the on-site
+sewage plant. It leaves the contractor's treatment process unspecified.
+The archived pack buys aluminium and casting-plant
 infrastructure separately. Wang et al. specify shape casting in Table S15
 and list the facility separately. The table gives no casting method. The
 CLIC foreground specifies lost-wax processing and counts the same kilograms
@@ -3145,16 +3157,29 @@ UVEK 2025 with all identified dependencies.
 
 The hard-carbon inventory uses native European benzaldehyde produced
 from benzal chloride. The plant-gate mapping preserves the reagent mass.
-The petroleum pitch still needs a supply. The source workbook records
-0.83 kg of hard-carbon output and gives the wastewater in kilograms.
-The archived inventory declares one kilogram of hard carbon, keeps
-the original pitch and reagent amounts, and records wastewater in
-cubic metres with a magnitude equal to the workbook value multiplied
-by 0.83. The intended output normalization, wastewater quantity and
-treatment route remain open.
+The petroleum pitch still needs a supply. The source workbook gives
+the wastewater in kilograms per 0.83 kg of hard-carbon output and
+explicitly selects average wastewater treatment. The shared preparation
+divides the wastewater mass by the batch output, then converts the
+normalized mass to the service's volume using approximate water density.
+The correction preserves the treatment choice and other exchange amounts.
+The native Swiss class 3 plant uses its own influent and sludge model.
+The actual waste composition, pretreatment and basis of the other batch
+inputs remain unspecified.
 `Zhang et al., petroleum pitch precursor in section 2.2.2 <https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf>`_,
 `Zhang et al., inventory_chemical rows 15–17, 27 and 33 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `CLIC archive, record 1318 <https://zenodo.org/records/24278693>`_.
+
+The layered-oxide NMMT recipe uses manganese dioxide as a solid
+precursor. A focused helper supplies the dioxide from native manganese
+sesquioxide via acid disproportionation. The model allocates shared
+inputs by contained manganese between the dioxide and sulfate liquor,
+and assigns oxide finishing to the dry dioxide. Water use, utilities
+and drying are engineering estimates. The supplier preserves the
+positive recorded dioxide mass. The separate BAT4EVER manganese acetate
+recipe retains its reviewed contained-manganese mapping.
+`CLIC archive, record 1320 <https://zenodo.org/records/24278693>`_,
+`High-density chemical manganese dioxide, JPH02145435A <https://patents.google.com/patent/JPH02145435A/en>`_.
 
 The coated spherical graphite inventory (4557) buys high-softening-point
 oil pitch before carbonisation. Engels et al. specify 50 kg of pitch
@@ -16205,6 +16230,16 @@ a proxy for Weber's generic disposal market. The model keeps the waste
 mass, begins at the treatment gate and adds no avoided material credit.
 `Weber et al., supporting Table S10 <https://zenodo.org/records/10589869>`_,
 `US EPA ferrous metal disposal statistics <https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/ferrous-metals-material-specific-data>`_.
+
+The Mapochs magnetite inventory uses the stationary building inputs
+from the native surface-mine model. The original inventory separately
+accounts for heavy machinery, conveyor, land and rehabilitation. The
+helper therefore includes the hall and multistorey building only. The
+native facility has a lifetime ore throughput of the same order as the
+published open-cast reserve. Its building sizes and materials are
+generic, and the archived infrastructure fraction is preserved.
+`Weber et al., supporting Table S9 <https://zenodo.org/records/10589869>`_,
+`Mapochs resource and reserve statement, Table 3 <https://www.evrazhighveld.co.za/Other_Finance_Docs/MinReserves.pdf#page=8>`_.
 
 The vanadium slag inventory's propane equipment input uses native
 delivered LPG and the building machine, lubrication and waste-oil

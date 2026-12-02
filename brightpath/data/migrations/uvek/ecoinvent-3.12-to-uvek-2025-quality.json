@@ -39090,31 +39090,47 @@
     },
     "bp-12872d805d95ab97": {
       "confidence": "medium",
-      "disposition": "keep",
-      "family": "BAT4EVER manganese acetate reagent supply",
-      "fingerprint": "f68c74c6879df9186182408186384d7287ddf799041d22b029c2c9f6c5b668e0",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors, rows 150–164)",
-        "https://pubchem.ncbi.nlm.nih.gov/compound/73965 (manganese hydroxide)",
-        "https://pubchem.ncbi.nlm.nih.gov/compound/10154174 (manganese sesquioxide)",
-        "Exact UVEK 2025 Chinese manganese sesquioxide plant inventory"
-      ],
-      "foregrounds": [
-        {"code": "1ce9bc8fb371588da38fd1e9c265b485","identity": ["manganese acetate synthesis, baseline supply scenario","manganese acetate","Europe without Switzerland","kilogram"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["Manganese oxide (Mn2O3), at plant","Manganese oxide (Mn2O3), at plant","CN","kilogram"],"inventory_sha256": "779ba28cabe9a2cd44bcbda915ab360b6340bb1f6733a0f6cb0f3c41506c4609","metadata_sha256": "cc100df548ec2b54c7258e1525d3ca2ca47aae6ad030fb4820ebdb6eb282318a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["Water, deionised, water balance according to MoeK 2013, at plant","Water, deionised, water balance according to MoeK 2013, at plant","CN","kilogram"],"inventory_sha256": "02268aa55fd69b3e07a1b9e3e3a6f4368997c468efd9369adad4c359fb51888f","metadata_sha256": "49107ad0e3f9d4d49ba57d8dcb8e1af7f7c9b456e83ddac60062a8d225af78bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production CN, at grid","Electricity, medium voltage, production CN, at grid","CN","kilowatt hour"],"inventory_sha256": "86c267381670cbfe975b5e41490b1912c3f2c81bb289b09ea7b3dd1cbaa74e7b","metadata_sha256": "b5503f21f7871fc581af6dd960d68f4d69112ddbfc52b73402a0ad96abb7f3c2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "mass_basis": {
+      "disposition": "keep",
+      "family": "NMMT cathode manganese dioxide",
+      "fingerprint": "a8f822f52544cd375a5c9a50fb3f133e21af92d83fd8821f179249565d2f95bc",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1320, solid manganese dioxide purchase)",
+        "https://patents.google.com/patent/JPH02145435A/en (high-density chemical MnO2, acid dose and reaction example)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20201021/patents/EP3725746NWA1/document.pdf#page=6 (paragraphs 0035–0036, disproportionation and operating conditions)",
+        "Exact UVEK 2025 Chinese manganese sesquioxide, native acid, water and utility supplies."
+      ],
+      "foregrounds": [
+        {"code": "0de688a13c44f789b07ca5fdec130e4a","identity": ["NMMT active material production, for SIB battery","NMMT active material","RER","kilogram"]
+        },
+        {"code": "clic-62474c262c42443bae8180a367d17df0","identity": ["NMMT active material production, for SIB battery","NMMT active material","RER","kilogram"]
+        }
+      ],
+      "native_alternative": {
         "evidence": ["https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors, rows 150–164)","https://pubchem.ncbi.nlm.nih.gov/compound/73965 (manganese hydroxide)","https://pubchem.ncbi.nlm.nih.gov/compound/10154174 (manganese sesquioxide)","Exact UVEK 2025 Chinese manganese sesquioxide plant inventory"
         ],
-        "quantity": "contained manganese represented by the archived reagent proxy",
-        "source_mass_fraction": 0.6176070509145279,
-        "target_mass_fraction": 0.6959727377528916
+        "foregrounds": [{"code": "1ce9bc8fb371588da38fd1e9c265b485","identity": ["manganese acetate synthesis, baseline supply scenario","manganese acetate","Europe without Switzerland","kilogram"]}
+        ],
+        "mass_basis": {"evidence": ["https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors, rows 150–164)","https://pubchem.ncbi.nlm.nih.gov/compound/73965 (manganese hydroxide)","https://pubchem.ncbi.nlm.nih.gov/compound/10154174 (manganese sesquioxide)","Exact UVEK 2025 Chinese manganese sesquioxide plant inventory"],"quantity": "contained manganese represented by the archived reagent proxy","source_mass_fraction": 0.6176070509145279,"target_mass_fraction": 0.6959727377528916
+        },
+        "reason": "The BAT4EVER acetate workbook models manganese hydroxide as the reacting reagent and uses a manganese dioxide inventory proxy. Its formula and molar mass confirm the hydroxide dose basis. Use native manganese sesquioxide as the background production proxy for the same contained manganese. The sesquioxide has a different oxidation state and Chinese production assumptions. The foreground still models the hydroxide reaction and keeps the recorded acid, water and utilities. The native supplier ends at the factory gate. This scope covers the workbook's proxy use.",
+        "target_witness": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["Manganese oxide (Mn2O3), at plant","Manganese oxide (Mn2O3), at plant","CN","kilogram"],"inventory_sha256": "779ba28cabe9a2cd44bcbda915ab360b6340bb1f6733a0f6cb0f3c41506c4609","metadata_sha256": "cc100df548ec2b54c7258e1525d3ca2ca47aae6ad030fb4820ebdb6eb282318a","reference_outputs": [[1.0,true]]
+        }
       },
-      "reason": "The BAT4EVER acetate workbook models manganese hydroxide as the reacting reagent and uses a manganese dioxide inventory proxy. Its formula and molar mass confirm the hydroxide dose basis. Use native manganese sesquioxide as the background production proxy for the same contained manganese. The sesquioxide has a different oxidation state and Chinese production assumptions. The foreground still models the hydroxide reaction and keeps the recorded acid, water and utilities. The native supplier ends at the factory gate. This scope covers the workbook's proxy use.",
+      "reason": "The NMMT recipe buys manganese dioxide as a solid cathode precursor. Make the same oxide by acid disproportionation of native manganese sesquioxide. The published process forms one mole of manganese dioxide and one mole of dissolved manganese sulfate per mole of oxide feed. Allocate shared reaction inputs equally by contained manganese. The sulfate leaves as a separate acidic liquor with its rinse water. Carry the oxide finishing energy with the dry dioxide. Slurry and wash water, stirring, drying and heat losses use engineering estimates. The recipe represents the chemical route at the gate with representative native energy and no market freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for manganese dioxide","manganese dioxide","GLO","kilogram"],"inventory_sha256": "899cc0a79091280b16c038782ed2d6347c8f639b6263379de6ea9b2af080dbb4","metadata_sha256": "476e31cea902f086a7320b130a8560929a02ef78e766a5e7449e37c60f9f3895","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["Manganese oxide (Mn2O3), at plant","Manganese oxide (Mn2O3), at plant","CN","kilogram"],"inventory_sha256": "779ba28cabe9a2cd44bcbda915ab360b6340bb1f6733a0f6cb0f3c41506c4609","metadata_sha256": "cc100df548ec2b54c7258e1525d3ca2ca47aae6ad030fb4820ebdb6eb282318a","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -372831,7 +372847,9 @@
         "https://zenodo.org/records/24278693 (records 1159, 1346 and 4604)",
         "https://doi.org/10.1021/acssuschemeng.3c00141 (supporting section S3.1.3 and co-production proxy)",
         "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=8 (section S2.1 and TEMPO synthesis)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR8_CrudeSteel_DE, rows 11, 13, 18–20 and 24–30)"
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR8_CrudeSteel_DE, rows 11, 13, 18–20 and 24–30)",
+        "https://zenodo.org/records/24278693 (records 1318)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang inventory_chemical, rows 27 and 33)"
       ],
       "foregrounds": [
         {"code": "4adf7eb6e31d4ad7406cd7d37fc797ca","identity": ["nickel plating","nickel plating","RER","square meter"]
@@ -372893,6 +372911,10 @@
         {"code": "e4708565c35985ea38c7000d8c16daef","identity": ["TEMPO-4-sulfate potassium production, for RFB","TEMPO-4-sulfate potassium, electroactive material, RFB","RER","kilogram"]
         },
         {"code": "rawclic-reviewed-0280","identity": ["refining of steel","steel","DE","kilogram"]
+        },
+        {"code": "8001ccf62b27d2e1d524e57d815a4fc4","identity": ["hard carbon, from pitch, for SIB battery","hard carbon, from pitch","RER","kilogram"]
+        },
+        {"code": "clic-8ceba98617f146b8b70b2a1c2c1d7d98","identity": ["hard carbon, from pitch, for SIB battery","hard carbon, from pitch","RER","kilogram"]
         }
       ],
       "native_alternative": [
@@ -372907,7 +372929,7 @@
         {"evidence": ["https://doi.org/10.1007/s11367-021-01976-0 (Tables S5-10, S5-11 and S7-20)","https://doi.org/10.1007/s11367-024-02355-1","https://zenodo.org/records/24278693 (records 3738)"],"foregrounds": [{"code": "clic-519cd6934cde41d591e80c28ff9dffba","identity": ["battery cell production, all-solid-state battery, sulfidic","battery cell, ASSB, sulfidic","GLO","kilogram"]}],"reason": "The solid-state cell uses the published Chordia nickel-plating recipe, with matching deionised water and average wastewater volumes scaled to coated area. Reuse the generic Swiss class 3 treatment as for the previously reviewed nickel-plating rinse. Keep the separate nickel releases and the other Quebec plant treatment exchange. The native model has its own sewage and sludge assumptions.","target_witness": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The cobalt and tungsten foregrounds carry out industrial neutralisation, metal precipitation and sludge handling before sending the remaining liquid to an average wastewater market. The nickel-plating and surface-cleaning foregrounds pair their rinse water with a generic average wastewater demand. Plating records nickel releases and residue separately. The Swiss class 3 inventory supplies the requested average treatment per cubic metre, including sewer infrastructure, plant operation and sludge management. Its influent, receiving emissions and sludge assumptions differ from the regional market. Keep each wastewater volume and all foreground residues, releases and recorded pretreatment. The two battery links represent the modelled generic service. Actual effluent chemistry, onsite pretreatment and sewer discharge suitability remain unverified. The two CLIC hot-dip pipe coatings explicitly send process water to average wastewater treatment as a volume-based proxy. Apply the native class 3 average treatment with its water chemistry, sewer, electricity and sludge assumptions. Preserve the volume, the separately modelled dry metal and oxide residue, and the own-process emissions. No site-specific water chemistry or permission to discharge is implied. The seven BAT4EVER core-shell powder foregrounds specify average treatment for a recorded rinse volume. Use the Swiss class 3 sewage model as the generic collection and treatment service. It uses Swiss influent, sewer, treatment and sludge assumptions in place of the regional treatment mix and its untreated releases. Preserve the archived wastewater volume. The workbook defines a separate specialised treatment for another NMC811 foreground. Actual effluent composition and any pretreatment remain unspecified. The seven GENESIS airframes specify a European average wastewater treatment volume for manufacture. Use the existing volume-based Swiss class 3 collection and treatment service. Keep each recorded volume and convert the signed waste convention once. The target uses its own sewer, treatment and sludge assumptions. The source's nominal treatment volumes are separate from the tap-water purchases. Actual discharge chemistry, water balance and pretreatment are unspecified. The disodium disulphite foreground records three small volumes sent for average wastewater treatment and models cooling-water exchanges separately. The existing Swiss class 3 collection and treatment service represents the generic wastewater workload per cubic metre. Preserve all three treatment volumes and convert the waste sign once. The UVEK service uses its own influent, sewer and sludge models. The published foreground gives no plant-specific effluent composition or receiving treatment. The substitution changes less than 0.1 percent of the background purchase result in each screened EF 3.1 category. The four GENESIS power-electronics assemblies and two charging stations group their documented component-cleaning and manufacturing wastewater. The shared workbooks reproduce each archived volume. The native class 3 average treatment covers this modelled volume and uses its own sewer, influent and sludge assumptions. Keep the separate freshwater purchases and the published wastewater quantities. The silane, TEMPO-4-sulfate and German steel models explicitly send positive volumes of used water to a generic average treatment service. The silane process models direct water releases separately. The TEMPO recipe neutralises the reaction mix and sends spent solvent and hazardous residues to separate treatment. The steel model lists refinery sludge and direct metal releases separately. Reuse Swiss class 3 collection and treatment at the modelled volume, with one sign change. The mapping represents conventional treatment and leaves site-specific effluent composition, pretreatment and pollutant removal unspecified.",
+      "reason": "The cobalt and tungsten foregrounds carry out industrial neutralisation, metal precipitation and sludge handling before sending the remaining liquid to an average wastewater market. The nickel-plating and surface-cleaning foregrounds pair their rinse water with a generic average wastewater demand. Plating records nickel releases and residue separately. The Swiss class 3 inventory supplies the requested average treatment per cubic metre, including sewer infrastructure, plant operation and sludge management. Its influent, receiving emissions and sludge assumptions differ from the regional market. Keep each wastewater volume and all foreground residues, releases and recorded pretreatment. The two battery links represent the modelled generic service. Actual effluent chemistry, onsite pretreatment and sewer discharge suitability remain unverified. The two CLIC hot-dip pipe coatings explicitly send process water to average wastewater treatment as a volume-based proxy. Apply the native class 3 average treatment with its water chemistry, sewer, electricity and sludge assumptions. Preserve the volume, the separately modelled dry metal and oxide residue, and the own-process emissions. No site-specific water chemistry or permission to discharge is implied. The seven BAT4EVER core-shell powder foregrounds specify average treatment for a recorded rinse volume. Use the Swiss class 3 sewage model as the generic collection and treatment service. It uses Swiss influent, sewer, treatment and sludge assumptions in place of the regional treatment mix and its untreated releases. Preserve the archived wastewater volume. The workbook defines a separate specialised treatment for another NMC811 foreground. Actual effluent composition and any pretreatment remain unspecified. The seven GENESIS airframes specify a European average wastewater treatment volume for manufacture. Use the existing volume-based Swiss class 3 collection and treatment service. Keep each recorded volume and convert the signed waste convention once. The target uses its own sewer, treatment and sludge assumptions. The source's nominal treatment volumes are separate from the tap-water purchases. Actual discharge chemistry, water balance and pretreatment are unspecified. The disodium disulphite foreground records three small volumes sent for average wastewater treatment and models cooling-water exchanges separately. The existing Swiss class 3 collection and treatment service represents the generic wastewater workload per cubic metre. Preserve all three treatment volumes and convert the waste sign once. The UVEK service uses its own influent, sewer and sludge models. The published foreground gives no plant-specific effluent composition or receiving treatment. The substitution changes less than 0.1 percent of the background purchase result in each screened EF 3.1 category. The four GENESIS power-electronics assemblies and two charging stations group their documented component-cleaning and manufacturing wastewater. The shared workbooks reproduce each archived volume. The native class 3 average treatment covers this modelled volume and uses its own sewer, influent and sludge assumptions. Keep the separate freshwater purchases and the published wastewater quantities. The silane, TEMPO-4-sulfate and German steel models explicitly send positive volumes of used water to a generic average treatment service. The silane process models direct water releases separately. The TEMPO recipe neutralises the reaction mix and sends spent solvent and hazardous residues to separate treatment. The steel model lists refinery sludge and direct metal releases separately. Reuse Swiss class 3 collection and treatment at the modelled volume, with one sign change. The mapping represents conventional treatment and leaves site-specific effluent composition, pretreatment and pollutant removal unspecified. The hard-carbon workbook explicitly calls for average wastewater treatment. Use the Swiss class 3 model for that service on the corrected cubic metre basis. The Swiss plant has its own influent composition, sludge and discharge assumptions. Wastewater density uses a dilute-water approximation and any actual industrial pretreatment is unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "981c4bc3e0cc7d13be4fe2caebaea7aca442db25fdb2286602c23affe29da270","metadata_sha256": "1c8bf211735260d2764b89cf538781eabfc7ad428744e74d37982724e515068c","reference_outputs": [[-1.0,true]]
         },
@@ -516120,6 +516142,35 @@
         "source": {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 2},"identity": ["treatment of municipal solid waste, unsanitary landfill, very wet infiltration class (1000mm)","municipal solid waste","GLO","kilogram"],"inventory_sha256": "1f1716010c74d177233ed614c7e2d5e7c0202b9c8f05e522ea5e470fedad43a5","metadata_sha256": "7f98610e543fd240d0acb94d9b15810277895d35edb191bff4996dd527d51b9f","reference_outputs": [[-1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 153,"production": 1,"technosphere": 33},"identity": ["Disposal, municipal solid waste, 22.9% water, to sanitary landfill","Disposal, municipal solid waste, 22.9% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "ad98718bddc3a863aedefcb5986040dde7d84aeb6922f878425bc0dab27718c8","metadata_sha256": "6d36d1a622abcd71db9d381a959e357f5c3ae456e5427e27a166ff3d71c1466a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-ef2d0f2c82b1e1b1": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Building, hall","Building, hall","CH","square meter"],"inventory_sha256": "01732855aa89412bc30b74b1d235adee510625523013de3fe9d72fce4cce6126","metadata_sha256": "20789e8b69a0a8452d197e869dd8b9486e380ad97dce6331a8191355c0a83ada","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 24},"identity": ["Building, multi-storey","Building, multi-storey","RER","cubic meter"],"inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548","metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "surface mine buildings",
+      "fingerprint": "42898354b29be3450bf07f60fadcf3921c0cf1161c870a72e045cff3092bc73a",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/10589869 (Weber supplementary Table S9, separate mine and equipment entries)",
+        "https://zenodo.org/records/24278693 (record 1416, open-cast mine facility demand)",
+        "https://www.evrazhighveld.co.za/Other_Finance_Docs/MinReserves.pdf#page=8 (Mapochs 2013, Table 3)",
+        "UVEK 2025 Non-ferrous metal mine, surface. Building hall and office quantities per facility."
+      ],
+      "foregrounds": [
+        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
+        },
+        {"code": "clic-8081c347549f4b7594736e559692bbe3","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
+        }
+      ],
+      "reason": "Weber Table S9 records the open-cast mine infrastructure as one facility and models heavy machinery, conveyor and site land separately. Reuse the building hall and multistorey building from the native generic surface mine as a proxy for those stationary structures. Its design covers 20 million tonnes of lifetime ore, comparable in scale to the 2013 Mapochs open-cast reserve estimate. Keep the archived facility fraction and the separately modelled equipment, land and recultivation. The building sizes, materials and service life are generic assumptions.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for mine infrastructure, open cast, ilmenite from hard-rock ore","mine infrastructure, open cast, ilmenite from hard-rock ore","GLO","unit"],"inventory_sha256": "fd971e970e462c2993d040247cec728faf1cc004dde4d3f2974dd9e8755918c2","metadata_sha256": "2092626f8f1fef9c32c4f227bb95d3b47e96def20a9c801c0c497cfccb4500e6","reference_outputs": [[1.0,true]]
         }
       }
     },

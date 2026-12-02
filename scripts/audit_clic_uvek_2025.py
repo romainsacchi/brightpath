@@ -975,7 +975,7 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 or exchange.get("input")
                 or exchange.get("code")
                 or exchange.get("database") != correction["archived_database"]
-                or original == target
+                or (original == target and correction.get("corrected_amount", exchange["amount"]) == exchange["amount"])
                 or (original[2] != target[2] and not correction.get("restore_treatment_demand"))
                 or (correction.get("restore_treatment_demand") and "corrected_amount" not in correction)
                 or (original[3] != target[3] and "corrected_amount" not in correction)
