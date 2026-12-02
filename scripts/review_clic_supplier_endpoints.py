@@ -6198,16 +6198,18 @@ def reviewed_clic_endpoints():
             "target": {"recipe_ref": "clic-unreinforced-concrete-treatment-after-removal"},
             "factor": -1,
             "clear_shared_loss": True,
+            "replace_recipe": True,
             "reason": (
-                "The three electrolyser balance-of-plant inventories send already removed foundation concrete to "
-                "treatment and record reinforcement separately. Use the UVEK disposal mix's crushing, rubble sorting "
-                "and type B landfill services with shares normalized to one kilogram of incoming concrete. The "
-                "helper includes waste transport embedded in those services and starts after deconstruction. The "
-                "Swiss mix uses its own route shares, collection distances and waste treatment infrastructure."
+                "The reviewed electrolyser and solar plant retirements send already removed concrete to treatment "
+                "and record reinforcement separately. Use the native Swiss crushing, mixed rubble treatment and "
+                "type B landfill services. The landfill demand includes residues from both processing routes. "
+                "Keep the recorded waste mass and use the Swiss route shares and built-in collection distances."
             ),
             "evidence": [
                 "https://zenodo.org/records/24278693 (records 2059, 2060, 2064, 2065, 2070 and 2071)",
                 "Exact UVEK 2025 Disposal, concrete, as building waste treatment branches and their reference units",
+                "https://zenodo.org/records/24278693 (solar plant decommissioning record 1840, concrete and steel recorded separately)",
+                "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Figure 41)",
             ],
             "recipe": {
                 "name": "Treatment, unreinforced concrete, after removal",
@@ -6215,7 +6217,7 @@ def reviewed_clic_endpoints():
                 "location": "CH",
                 "unit": "kilogram",
                 "inputs": [
-                    {**_native(name, "CH", "kilogram"), "type": "technosphere", "amount": fraction / 1.028}
+                    {**_native(name, "CH", "kilogram"), "type": "technosphere", "amount": fraction}
                     for name, fraction in (
                         ("Concrete rubble to concrete crusher", 0.56),
                         ("Mixed rubble to mixed rubble treatment", 0.14),
@@ -6223,10 +6225,14 @@ def reviewed_clic_endpoints():
                     )
                 ],
                 "rationale": (
-                    "Treat one kilogram of discarded concrete using the native Swiss crushing, sorting and landfill mix. "
-                    "Normalize the treatment shares from the UVEK building-disposal inventory and start with removed concrete."
+                    "Treat one kilogram of discarded concrete using the Swiss crushing, sorting and landfill mix after "
+                    "deconstruction. Landfill receives 30 percent directly and the 4 percent rejects from the 70 percent "
+                    "sent to processing. Transport is included in each native service."
                 ),
-                "evidence": ["Exact UVEK 2025 Disposal, concrete, as building waste inventory"],
+                "evidence": [
+                    "Exact UVEK 2025 Disposal, concrete, as building waste inventory",
+                    "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Figure 41)",
+                ],
             },
         },
         "bp-ccc007a13f79d195": {
@@ -17977,6 +17983,7 @@ def reviewed_clic_endpoints():
             "Exact ecoinvent 3.12 and UVEK 2025 positive reference kilograms for generic silicone",
         ],
     }
+    reviews["bp-4335e9c5e2d93a7f"] = reviews["bp-b47c8547ff19ec86"]
     return reviews
 
 

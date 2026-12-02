@@ -2614,14 +2614,17 @@ specification or finished-material delivery.
 `DECHEMA, Gerloff-based stack inventory, Table 32 <https://dechema.de/Themen/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%25C3%25BCgbarkeit%2Bund%2BRohstoffbedarf%2Bf%25C3%25BCr%2BNet%2BZero%2BAviation-p-20468560/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf>`_,
 `Bareiß et al., Table 2 <https://mediatum.ub.tum.de/doc/1537972/1537972.pdf>`_.
 
-The PEM, alkaline and SOEC balance-of-plant retirements record already
-removed foundation concrete by mass and route the reinforcing steel
-separately. One shared helper uses the Swiss concrete disposal mix's
-crushing, sorting and type B landfill services. It leaves out the
-deconstruction activity and normalizes the three native treatment shares
-to one kilogram. The treatment branches retain their own freight and
-operating assumptions. The Swiss route shares differ from the archived
-European market.
+The PEM, alkaline and SOEC balance-of-plant retirements and the
+concentrating solar plant retirement (1840) record removed concrete by
+mass and route the reinforcing steel separately. One shared helper uses
+the Swiss native treatment services after deconstruction. Per kilogram
+of incoming concrete, 0.56 kg goes to crushing and 0.14 kg to mixed
+rubble treatment. The landfill receives 0.30 kg directly plus the
+four percent rejects from both processing routes, for 0.328 kg in total.
+The three service demands therefore count sequential treatment for
+the rejects. Their Swiss transport, sorting and treatment assumptions
+replace those of the archived market.
+`FOEN construction-waste inventory, Figure 41 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_.
 
 The same retirements use native collection and municipal incineration
 for polyethylene and polypropylene from their tanks and other equipment.

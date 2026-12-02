@@ -144877,6 +144877,35 @@
         }
       }
     },
+    "bp-4335e9c5e2d93a7f": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Concrete rubble to concrete crusher","Concrete rubble to concrete crusher","CH","kilogram"],"inventory_sha256": "2a5024728acc63dbc941ef9aa6c517a04e25af10442a550530a59292ca86ae5e","metadata_sha256": "524d7eb9ba1a656c808afd990974117e61d84db635517abcefad798181e6d5b5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Mixed rubble to mixed rubble treatment","Mixed rubble to mixed rubble treatment","CH","kilogram"],"inventory_sha256": "d73f31bb4e5cc345f2bf52e63892366e8c0dc6588e26e8d5dc28f51bd96ed050","metadata_sha256": "343183900b95c72249e27ec07348a4f05062551210c4be4b7c78738c4e5ba935","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, construction waste, to final disposal type B","Disposal, construction waste, to final disposal type B","CH","kilogram"],"inventory_sha256": "db981069c9d0fff965d653fad74ab16a3e125df57144e5d76bdea84ec027f9e1","metadata_sha256": "3ec65674008391b852792737602be00d51d99956000439a33b4eec0a78832f90","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "solar plant concrete retirement after removal",
+      "fingerprint": "2e169bc4b35db6e25278d08ba10e7143e5ec6e3edca445405e0497fa22344b7c",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (records 2059, 2060, 2064, 2065, 2070 and 2071)",
+        "Exact UVEK 2025 Disposal, concrete, as building waste treatment branches and their reference units",
+        "https://zenodo.org/records/24278693 (solar plant decommissioning record 1840, concrete and steel recorded separately)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Figure 41)"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "The reviewed electrolyser and solar plant retirements send already removed concrete to treatment and record reinforcement separately. Use the native Swiss crushing, mixed rubble treatment and type B landfill services. The landfill demand includes residues from both processing routes. Keep the recorded waste mass and use the Swiss route shares and built-in collection distances.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste concrete, not reinforced","waste concrete, not reinforced","CH","kilogram"],"inventory_sha256": "5f5caaf71ad1169f03fab1a3aeb2a0495a054fa7fb9d22f2906128766b455b38","metadata_sha256": "08ab5ea431814086f9a17e5dd3e52c908f4aa19cfa882a481e11d47d200ecc22","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-4337e0f30aa3ea25": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","GLO","unit"],"inventory_sha256": "e8769a6a42d0e7e8cf5badaa6d164093652d8d217273b0d154cc30fef405a4df","metadata_sha256": "e2d261d517897a53426c9aa006a9d1666dc81ddfb00286afc56fdd0e0390b015","reference_outputs": [[1.0,true]],"role": "source"
@@ -389668,10 +389697,12 @@
       ],
       "disposition": "keep",
       "family": "electrolyser equipment retirement",
-      "fingerprint": "025b83c6463b7d147e60d8d566af0fb4f0fd5e7744f9dfba67eac0b846ebf4a7",
+      "fingerprint": "7b1df84877b6fc7e332ffcd25ea5b67339c2ed9b93e8849572da132e4e682feb",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (records 2059, 2060, 2064, 2065, 2070 and 2071)",
-        "Exact UVEK 2025 Disposal, concrete, as building waste treatment branches and their reference units"
+        "Exact UVEK 2025 Disposal, concrete, as building waste treatment branches and their reference units",
+        "https://zenodo.org/records/24278693 (solar plant decommissioning record 1840, concrete and steel recorded separately)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Figure 41)"
       ],
       "foregrounds": [
         {"code": "4062a211253b9c11783f77ca5c5c01cb","identity": ["treatment of electrolyzer balance of plant, 1MWe, PEM","used electrolyzer balance of plant, 1MWe, PEM","RER","unit"]
@@ -389681,7 +389712,7 @@
         {"code": "047eeb1032140132b041bb7fdd8a9760","identity": ["treatment of electrolyzer balance of plant, 1MWe, SOEC","used electrolyzer balance of plant, 1MWe, SOEC","RER","unit"]
         }
       ],
-      "reason": "The three electrolyser balance-of-plant inventories send already removed foundation concrete to treatment and record reinforcement separately. Use the UVEK disposal mix's crushing, rubble sorting and type B landfill services with shares normalized to one kilogram of incoming concrete. The helper includes waste transport embedded in those services and starts after deconstruction. The Swiss mix uses its own route shares, collection distances and waste treatment infrastructure.",
+      "reason": "The reviewed electrolyser and solar plant retirements send already removed concrete to treatment and record reinforcement separately. Use the native Swiss crushing, mixed rubble treatment and type B landfill services. The landfill demand includes residues from both processing routes. Keep the recorded waste mass and use the Swiss route shares and built-in collection distances.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste concrete, not reinforced","waste concrete, not reinforced","Europe without Switzerland","kilogram"],"inventory_sha256": "9b8271b6a973a778c198e2dfd46dc31e407881491b60af9b5a2e2738a98fef9c","metadata_sha256": "c249242b8b411104e4f9b2a54406bef787aee7aa4e159f3793856685fb428f57","reference_outputs": [[-1.0,true]]
         }

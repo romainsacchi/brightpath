@@ -16,7 +16,7 @@ only to its listed foregrounds and exchange conditions.
 | Market for used solar nitrate salts, GLO | Open. Resolve the disposition of the retired salt, including the basis and destination for any recovery. Fresh salt supply is a separate function. |
 | Market for inert waste, RER | Verified for CLIC 1840 after reconciling the recorded waste to the installed refractory and insulation. |
 | Market for waste reinforcement steel, CH | Open. The market includes sorting, recycling and final disposal. Preserve the applicable routes and the mass basis. |
-| Market for unreinforced waste concrete, CH | Open. The market includes sorting, recycling and final disposal. The native concrete demolition, aggregate recycling and landfill references need compatible boundaries and independently supported routing. |
+| Market for unreinforced waste concrete, CH | Verified for CLIC 1840. The existing Swiss helper uses native crushing, mixed rubble treatment and landfill after deconstruction. FOEN's routing distinguishes direct landfill from sorting rejects. |
 | Market for waste glass, CH | Open. The market includes incineration with fly ash extraction and unmanaged routes. Identify a defensible route for the retired coated glass or an independently sourced representative mix. |
 | Market for waste mineral oil, CH | Verified for CLIC 1840 and previously for the reviewed CHP use. CLIC 1415 apportions an inherited waste estimate between Swiss and other European markets, and its source table aggregates the records. Confirm that split. CLIC 2251 still needs a source and treatment check. |
 | Market for waste steel, CH | Open. Both landfill and fly ash extraction incineration are active routes. The native building-waste candidate adds a deconstruction service. |
@@ -32,6 +32,7 @@ helpers on the 3.12 cut-off to UVEK 2025 route.
 Sources include [CLIC archive 24278693](https://zenodo.org/records/24278693),
 [Gasa et al., solar plant construction and retirement](https://doi.org/10.1016/j.est.2022.105219),
 [SQM's description of mined solar salts](https://sqm.com/en/producto/sales-termo-solares/),
+[FOEN's Swiss construction-waste inventory, Figure 41](https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf),
 the packaged UVEK 2025 catalog, and read-only checks of the local 3.9 and 3.12
 cut-off supplier routes. See the [conversion workflow](workflows/ecoinvent-to-uvek.rst)
 for the reviewed mapping methods and boundaries.
