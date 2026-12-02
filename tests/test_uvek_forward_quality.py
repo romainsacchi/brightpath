@@ -4251,6 +4251,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-342b0acc67aa560e", 2, "Phosphate rock, as P2O5, beneficiated, dry, at plant", 1),
         ("bp-498d9c2e6fa6b060", 2, "Potassium chloride, as K2O, at regional storehouse", 1),
         ("bp-15948a5ae97a4177", 2, "Polyester fibre, resin and fibre forming", 1),
+        ("bp-656e502f8a1766b9", 2, "Polyacrylamide flocculant, anionic dry powder", 1),
         ("bp-ae632332ea38e930", 2, "xx Compost, at plant", 1),
         ("bp-afd07e4d1223d368", 2, "Irrigation, sprinkler", 1),
         ("bp-ec3106bc66684767", 2, "Petrol, fossil, at regional storage", 80),
@@ -7076,6 +7077,48 @@ def test_clic_delivered_aluminium_uses_native_ingot_and_public_freight(rule_id, 
     assert (truck["unit"], truck["amount"]) == ("ton kilometer", pytest.approx(road_tkm))
     (ship,) = (row for row in native if row["name"] == "Transport, transoceanic freight ship")
     assert (ship["unit"], ship["amount"]) == ("ton kilometer", pytest.approx(sea_tkm))
+
+
+def test_current_collector_wastes_share_one_neutralisation_recipe():
+    rule_ids = ("bp-6e3f61d03dd09ea6", "bp-bce58f1fed0f56b1", "bp-58981d0406fe685b")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    recipe_id = "clic-collector-foil-pretreatment-neutralisation"
+    approval = next(
+        item for item in uvek_quality.reviewed_recipe_alternatives(decisions[rule_ids[0]])
+        if item["recipe_id"] == recipe_id
+    )
+    assert len(approval["foregrounds"]) == 2
+    fields = ("name", "reference product", "location", "unit")
+    amounts = (0.15072396, 0.00353123, 0.38574481)
+    datasets = []
+    for owner in approval["foregrounds"]:
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    *(
+                        {**rule(rule_id)["source"], "type": "technosphere", "amount": -amount}
+                        for rule_id, amount in zip(rule_ids, amounts, strict=True)
+                    ),
+                ],
+            }
+        )
+    document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    *parents, helper = result.value.data
+    assert len(parents) == len(datasets)
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for parent in parents:
+        assert [row["amount"] for row in parent["exchanges"][1:]] == list(amounts)
+        assert {row["input"][1] for row in parent["exchanges"][1:]} == {helper["code"]}
+    (sulfate,) = (row for row in helper["exchanges"] if row["type"] == "biosphere")
+    assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
 def test_shift_primary_aluminium_uses_chinese_power_only_in_reviewed_scope():
