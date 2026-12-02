@@ -440221,14 +440221,50 @@
       }
     },
     "bp-cbbb65bb6db46822": {
-      "disposition": "reject",
-      "family": "different battery, electronic or electrode product",
-      "fingerprint": "e6febce37d6dbcf38faa2d3eb4f1c220f2b1a37ae7c25dfbfd0436957aa4ae38",
-      "reason": "The ecoinvent reference supplies marine electric motor. The inspected UVEK inventory supplies Electric bicycle production, without battery and motor. The references represent different materials, equipment, components or services per unit.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 26},"identity": ["Steel, converter, unalloyed, at plant","Steel, converter, unalloyed, at plant","RER","kilogram"],"inventory_sha256": "404fd3328cd7426223258d65f7f9413f81c80bc602836cdcb89900af42b68890","metadata_sha256": "ee39157ce606ff575300abca97fc2fa0c79af0917c80e81003fa5e05df0095fd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 24},"identity": ["Sheet rolling, steel","Sheet rolling, steel","RER","kilogram"],"inventory_sha256": "2c66daff9aed2e1b59ace0ab2c877e3a82da1aadee0c1ca734a032032d266954","metadata_sha256": "79ab2e53b044bd0b4aa821da2c1678682136853f92072c2542738c43fdaf57a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["Copper, at regional storage","Copper, at regional storage","RER","kilogram"],"inventory_sha256": "eafb13c7e3440f34635bd611daf28d6b8bb28e6eb6fde633439fd2c99d4ccd51","metadata_sha256": "b8dc2538619b2e8d6c2bb4bd0e702b5a18813cade31335ecd5bdfd6729ce3806","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 15},"identity": ["Wire drawing, copper","Wire drawing, copper","RER","kilogram"],"inventory_sha256": "3ce2266fef87010e361e43a8edcbf2ef78791a825aaeb53e46ffc16d9068fe77","metadata_sha256": "20734104c48b03c0f1661069b1ac888d3b343bbb9c5398f64a288db667b66f9f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Brass, at plant","Brass, at plant","CH","kilogram"],"inventory_sha256": "7365ba4947a53fa15dce57dc04fa3a5b6afda0c85de6da70f97f774b631e5059","metadata_sha256": "3a572407505d33c57bb4c5486c779a6efff7945f6b93e008181e5499e1b8c9ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Epoxy resin insulator (SiO2), at plant","Epoxy resin insulator (SiO2), at plant","RER","kilogram"],"inventory_sha256": "6bb3f89e59a8823be152ed2fc6c71d60551d81c2fee39ad1c1a95edb070fd510","metadata_sha256": "b9d24639f24c452e23c5f108265f3bbc0be6d489d115d2e5643c4fb4519b8111","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","SE","kilowatt hour"],"inventory_sha256": "deafd2445b3240bdb5ca136de29ee295c5dbc0fbc7476ac80a72864ba8e186bd","metadata_sha256": "3c4d0aa6d7b08c7451977e5acb5f1f74ebdc06f0e487df8de759a7ec6291dcc3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at heat plant {SE} - SE","Heat, natural gas, at heat plant {SE} - SE","SE","megajoule"],"inventory_sha256": "ac29bdc128c29ff7ff8177062750599c6453e1e1198504db7f66e99aa1b7bce7","metadata_sha256": "d2694736d9f64a43380c0d37167740d1549b3c26884cab2ec60c442fd7a1195f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["Recycling steel and iron","Recycling steel and iron","RER","kilogram"],"inventory_sha256": "564b39cc2e5da40ded3af8419b6b42d6d0a918f013a3982701365f2bf1a11eed","metadata_sha256": "4eb75565c356a42ad29e1ff29c7e0f1bae1ccc27ac377544ab8f9da324a24d87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 20},"identity": ["Disposal, plastic, industr. electronics, 15.3% water, to municipal incineration","Disposal, plastic, industr. electronics, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "d981bafe0ef989d3e6f6d5d34aa3794caa27f674d14079a80171c4684e407577","metadata_sha256": "2af3a5da179ebf4e7061afda26332bdde52cc697b9ad9edd67192b3a6116b86f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 20},"identity": ["Disposal, copper in car shredder residue, 0% water, to municipal incineration","Disposal, copper in car shredder residue, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "88c1ee5fe844fe489316fb3b99ee10e2ef50dd2d570368407bc328aa30a9f638","metadata_sha256": "49e5240a7aa505c8a8305ef879e4a8cf45e1231a59f316edf799644058d291e9","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "large marine propulsion motor",
+      "fingerprint": "4b954f2102fcc4772e0548230ab0fd3d79da76e4737ea5d134c5df1e32034730",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)",
+        "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)",
+        "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4 (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)",
+        "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors (industrial motor capability at the ship's power scale)"
+      ],
+      "foregrounds": [
+        {"code": "clic-250d57c47f2648158374fd2ab13cbe2b","identity": ["electric drive and buffer battery assembly, container ship","electric drive and buffer battery, container ship","RER","unit"]
+        }
+      ],
+      "reason": "CLIC 3790 requests generic marine electric motor hardware by a 1,000 kg reference unit. Use the manufacturer-supplied 16 MW induction motor composition as a mass-based proxy, with the published machining and punching losses, factory testing and impregnation electricity, and retirement sorting. Apply the shaft machining rate to the low-alloy steel mass as a proxy for shaft stock. Represent electrical laminations with cold-rolled low-alloy sheet and the insulation with a mineral-filled resin. The study's sorted metal transfers at the cut-off and its unrecovered copper and insulation go to incineration. Use Swedish electricity and proxy heat for sorting. Retain the foreground's motor mass, power, operation, separate drivetrain equipment and retirement timing. The model uses a stationary motor composition with no separate marine housing or certification requirements, and covers manufacture and retirement without operation, repair, delivery or avoided metal credits.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for marine electric motor","marine electric motor","GLO","unit"],"inventory_sha256": "32f72cb808757e974da57e32d27852bb4eced53773c69a654648ca64ac733e6d","metadata_sha256": "c2cb7ab9e6f0455e1e4e65cd7a475c18ff84b670717a847886cdb2440dc3f748","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 24},"identity": ["Electric bicycle production, without battery and motor","Electric bicycle production, without battery and motor","RER","unit"],"inventory_sha256": "adcc7d63cb3db9b1575fa9c53cbebba18a4b755c48a8b042735849ca658976f0","metadata_sha256": "14e8b8207933328c1e3cf27a397be36e98557dc7d1fe8655ceb88f19a78a1132","reference_outputs": [[1.0,true]]
         }
       }
     },

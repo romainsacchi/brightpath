@@ -16682,6 +16682,28 @@ workbook options matters for a comparable result. Three of the six newly
 complete shipping chains use the reviewed Premise workbook links or
 supplier corrections.
 
+The marine electric motor is now resolved for the electric drivetrain
+assembly (3790). The helper supplies one tonne of motor hardware, matching
+the archived quantity basis, and includes manufacturing and retirement.
+It uses the public material composition of a 16 MW induction motor, the
+study's measured factory electricity and its machining and retirement
+estimates. Native cold-rolled low-alloy steel and mineral-filled resin
+represent the electrical laminations and insulation. Sorted metal crosses
+the recycling cut-off. The residual copper and insulation use native
+incineration. The ship model retains its own power, operation and
+replacement assumptions. The composition is a stationary motor proxy.
+
+The targeted dry run checked 19 inventories in 41 seconds. All 19 pass,
+including the two newly complete chains for the drivetrain (3790) and the
+hydrogen-powered container ship (2688). The local UVEK 2025 EF v3.1 climate
+calculation gives about 3.14 tonnes CO₂e per tonne of motor hardware, including
+the modelled retirement. A published ABB motor declaration gives a
+manufacturing benchmark of about 4.9 tonnes CO₂e per tonne for a different,
+smaller thruster-capable motor. Only the archived drivetrain use is approved.
+`Jerome et al., Table 1 and sections 3.1–3.4 <https://doi.org/10.1016/j.resconrec.2023.107038>`_,
+`Jerome et al., manufacturing and retirement supplement <https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx>`_,
+`ABB environmental declaration for the HXR 500 AC machine <https://unece.org/sites/default/files/datastore/fileadmin/DAM/cefact/CD1/pdf/EDP_ABB.pdf>`_.
+
 To include the original bus component inventories, place
 ``buses_bw_ei_38.xlsx`` and ``passenger_cars_bw_ei_371.xlsx`` in one directory
 and add ``--vehicle-workbooks path/to/workbook-directory``. The audit checks

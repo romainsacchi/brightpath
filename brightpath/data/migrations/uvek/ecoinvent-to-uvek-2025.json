@@ -4,15 +4,15 @@
     "dispositions": {
       "omitted": 257,
       "proxy": 304,
-      "recipe": 1115,
-      "unclassified": 29054,
+      "recipe": 1116,
+      "unclassified": 29053,
       "unresolved": 2
     },
     "mapped_identities": 30730,
     "mapping_methods": {
       "curated_legacy": 249,
       "followup_review": 163,
-      "heuristic_similarity": 26309,
+      "heuristic_similarity": 26308,
       "named_native_teos_proxy": 1,
       "pairwise_review": 2202,
       "product_checked": 35,
@@ -47,7 +47,7 @@
       "reviewed_chemical_markets_39_retained_delivery": 6,
       "reviewed_clic_public_cable_materials_and_manufacturing": 1,
       "reviewed_clic_reagent_identity": 1,
-      "reviewed_clic_supplier": 8,
+      "reviewed_clic_supplier": 9,
       "reviewed_complete_fossil_petrol_delivery_39": 1,
       "reviewed_complete_kerosene_delivery_39": 1,
       "reviewed_complete_packed_wool_market": 1,
@@ -250,7 +250,7 @@
       "reviewed_waste_concrete_inert_reconstruction": 2,
       "uvek_inventory_review": 62
     },
-    "mean_confidence": 0.44542,
+    "mean_confidence": 0.445446,
     "omitted_identities": 257,
     "source_identities": 30732,
     "target_identities": 11747,
@@ -135524,6 +135524,118 @@
       "rationale": "The reviewed bus and lorry exchanges represent kilograms of heavy-vehicle tyre abrasion. The exact source and native UVEK profiles have the same pollutant quantities on this basis. Keep the native amounts and uncertainty and model chromium as chromium(III) in the original air, soil and groundwater compartments. The published composition evidence reports total chromium. The trivalent form follows the source inventory convention.",
       "reference product": "heavy-vehicle tyre wear emissions treatment",
       "unit": "kilogram"
+    },
+    "clic-marine-induction-motor-with-retirement": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)",
+        "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)",
+        "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4 (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)",
+        "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors (industrial motor capability at the ship's power scale)"
+      ],
+      "inputs": [
+        {
+          "amount": 354.46685878962535,
+          "location": "RER",
+          "name": "Steel, converter, unalloyed, at plant",
+          "reference product": "Steel, converter, unalloyed, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 818.2478386167146,
+          "location": "RER",
+          "name": "Steel, low-alloyed, at plant",
+          "reference product": "Steel, low-alloyed, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 686.9769452449568,
+          "location": "RER",
+          "name": "Sheet rolling, steel",
+          "reference product": "Sheet rolling, steel",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 77.80979827089337,
+          "location": "RER",
+          "name": "Copper, at regional storage",
+          "reference product": "Copper, at regional storage",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 77.80979827089337,
+          "location": "RER",
+          "name": "Wire drawing, copper",
+          "reference product": "Wire drawing, copper",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 25.936599423631122,
+          "location": "CH",
+          "name": "Brass, at plant",
+          "reference product": "Brass, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 11.527377521613833,
+          "location": "RER",
+          "name": "Epoxy resin insulator (SiO2), at plant",
+          "reference product": "Epoxy resin insulator (SiO2), at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 623.9596541786743,
+          "location": "SE",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 18.999999999999996,
+          "location": "SE",
+          "name": "Heat, natural gas, at heat plant {SE} - SE",
+          "reference product": "Heat, natural gas, at heat plant {SE} - SE",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 1174.21325648415,
+          "location": "RER",
+          "name": "Recycling steel and iron",
+          "reference product": "Recycling steel and iron",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 2.0414482033554604,
+          "location": "CH",
+          "name": "Disposal, plastic, industr. electronics, 15.3% water, to municipal incineration",
+          "reference product": "Disposal, plastic, industr. electronics, 15.3% water, to municipal incineration",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.1123919308357344,
+          "location": "CH",
+          "name": "Disposal, copper in car shredder residue, 0% water, to municipal incineration",
+          "reference product": "Disposal, copper in car shredder residue, 0% water, to municipal incineration",
+          "type": "technosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "SE",
+      "name": "Large induction motor hardware with retirement, one tonne",
+      "rationale": "CLIC 3790 requests generic marine electric motor hardware by a 1,000 kg reference unit. Use the manufacturer-supplied 16 MW induction motor composition as a mass-based proxy, with the published machining and punching losses, factory testing and impregnation electricity, and retirement sorting. Apply the shaft machining rate to the low-alloy steel mass as a proxy for shaft stock. Represent electrical laminations with cold-rolled low-alloy sheet and the insulation with a mineral-filled resin. The study's sorted metal transfers at the cut-off and its unrecovered copper and insulation go to incineration. Use Swedish electricity and proxy heat for sorting. Retain the foreground's motor mass, power, operation, separate drivetrain equipment and retirement timing. The model uses a stationary motor composition with no separate marine housing or certification requirements, and covers manufacture and retirement without operation, repair, delivery or avoided metal credits.",
+      "reference product": "marine electric motor",
+      "unit": "unit"
     },
     "clic-mechanically-recycled-hdpe-pellets": {
       "evidence": [
@@ -958124,7 +958236,7 @@
     {"confidence": 0.2455, "id": "bp-4bc4457078ce7f49", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for manure, liquid, cattle", "reference product": "manure, liquid, cattle", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Mercury, liquid, at plant", "reference product": "Mercury, liquid, at plant", "unit": "kilogram"}},
     {"confidence": 0.248242, "id": "bp-45a5bbbdb865e450", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for manure, liquid, swine", "reference product": "manure, liquid, swine", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Mercury, liquid, at plant", "reference product": "Mercury, liquid, at plant", "unit": "kilogram"}},
     {"confidence": 0.194143, "id": "bp-abd2f1d7919cc7c5", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for manure, solid, cattle", "reference product": "manure, solid, cattle", "unit": "kilogram"}, "target": {"location": "CH", "name": "Solid manure loading and spreading, by hydraulic loader and spreader", "reference product": "Solid manure loading and spreading, by hydraulic loader and spreader", "unit": "kilogram"}},
-    {"confidence": 0.231875, "id": "bp-cbbb65bb6db46822", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for marine electric motor", "reference product": "marine electric motor", "unit": "unit"}, "target": {"location": "RER", "name": "Electric bicycle production, without battery and motor", "reference product": "Electric bicycle production, without battery and motor", "unit": "unit"}},
+    {"confidence": 1.0, "id": "bp-cbbb65bb6db46822", "mapping_method": "reviewed_clic_supplier", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)", "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)", "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4 (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)", "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)", "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors (industrial motor capability at the ship's power scale)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)", "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)", "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4 (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)", "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)", "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors (industrial motor capability at the ship's power scale)"], "reason": "CLIC 3790 requests generic marine electric motor hardware by a 1,000 kg reference unit. Use the manufacturer-supplied 16 MW induction motor composition as a mass-based proxy, with the published machining and punching losses, factory testing and impregnation electricity, and retirement sorting. Apply the shaft machining rate to the low-alloy steel mass as a proxy for shaft stock. Represent electrical laminations with cold-rolled low-alloy sheet and the insulation with a mineral-filled resin. The study's sorted metal transfers at the cut-off and its unrecovered copper and insulation go to incineration. Use Swedish electricity and proxy heat for sorting. Retain the foreground's motor mass, power, operation, separate drivetrain equipment and retirement timing. The model uses a stationary motor composition with no separate marine housing or certification requirements, and covers manufacture and retirement without operation, repair, delivery or avoided metal credits.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-marine-induction-motor-with-retirement"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-07e2d84945ffb64f", "source": {"location": "GLO", "name": "market for marine electric motor", "reference product": "marine electric motor", "unit": "unit"}, "target": {"recipe_ref": "clic-marine-induction-motor-with-retirement"}},
     {"confidence": 0.156449, "id": "bp-38c40c3e14c99b87", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for marine engine", "reference product": "marine engine", "unit": "unit"}, "target": {"location": "CH", "name": "Transport, helicopter, single-engine, LTO cycle", "reference product": "Transport, helicopter, single-engine, LTO cycle", "unit": "unit"}},
     {"confidence": 0.152883, "id": "bp-a7adedb9e94c33f3", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for marine fish", "reference product": "fish, marine", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Bauxite, at mine", "reference product": "Bauxite, at mine", "unit": "kilogram"}},
     {"confidence": 0.136216, "id": "bp-71b6fde8563b1518", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for marine fish", "reference product": "marine fish", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Arsine, at plant", "reference product": "Arsine, at plant", "unit": "kilogram"}},
@@ -974133,6 +974245,16 @@
         "UVEK 2025 German and Swedish dry-mass chips from sustainable forests"
       ],
       "rationale": "The wood-gasification inventories require a kilogram dry basis of chips from German and Swedish softwood and hardwood forests. Use 2019 Eurostat fuelwood removals under bark in each country and species group, converted to dry mass with FAO/IPCC basic wood densities. Spruce and beech represent the German groups, and pine and birch represent the Swedish groups. These are public proxies for the allocation, and the four native inventories represent primary chipped forest wood at the forest road. The original supplier mix and delivery after the forest road differ. Preserve the dry biomass demand and foreground carbon accounting."
+    },
+    "r-07e2d84945ffb64f": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)",
+        "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)",
+        "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4 (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)",
+        "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors (industrial motor capability at the ship's power scale)"
+      ],
+      "rationale": "CLIC 3790 requests generic marine electric motor hardware by a 1,000 kg reference unit. Use the manufacturer-supplied 16 MW induction motor composition as a mass-based proxy, with the published machining and punching losses, factory testing and impregnation electricity, and retirement sorting. Apply the shaft machining rate to the low-alloy steel mass as a proxy for shaft stock. Represent electrical laminations with cold-rolled low-alloy sheet and the insulation with a mineral-filled resin. The study's sorted metal transfers at the cut-off and its unrecovered copper and insulation go to incineration. Use Swedish electricity and proxy heat for sorting. Retain the foreground's motor mass, power, operation, separate drivetrain equipment and retirement timing. The model uses a stationary motor composition with no separate marine housing or certification requirements, and covers manufacture and retirement without operation, repair, delivery or avoided metal credits."
     },
     "r-084cf3953fbe4b75": {
       "evidence": [

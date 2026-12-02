@@ -18143,7 +18143,83 @@ def reviewed_clic_endpoints():
             "evidence": sodium_evidence,
         },
     }
+    reviews["bp-cbbb65bb6db46822"] = _reviewed_marine_induction_motor()
     return reviews
+
+
+def _reviewed_marine_induction_motor():
+    """Supply one tonne of large induction motor hardware and its retirement treatment."""
+    reason = (
+        "CLIC 3790 requests generic marine electric motor hardware by a 1,000 kg reference unit. Use the "
+        "manufacturer-supplied 16 MW induction motor composition as a mass-based proxy, with the published "
+        "machining and punching losses, factory testing and impregnation electricity, and retirement sorting. "
+        "Apply the shaft machining rate to the low-alloy steel mass as a proxy for shaft stock. Represent "
+        "electrical laminations with cold-rolled low-alloy sheet and the insulation with a mineral-filled resin. "
+        "The study's sorted metal transfers at the cut-off and its unrecovered copper and insulation go to "
+        "incineration. Use Swedish electricity and proxy heat for sorting. Retain the foreground's motor mass, "
+        "power, operation, separate drivetrain equipment and retirement timing. The model uses a stationary "
+        "motor composition with no separate marine housing or certification requirements, and covers manufacture "
+        "and retirement without operation, repair, delivery or avoided metal credits."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 3790, motor quantity and declared 1,000 kg reference)",
+        "https://doi.org/10.1016/j.apenergy.2026.127666 (Wei et al., ship drivetrain mass model)",
+        "https://research.chalmers.se/publication/535860/file/535860_Fulltext.pdf#page=4"
+        " (Jerome et al., Table 1, manufacturer composition for the 16 MW induction motor)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492300174X-mmc1.docx"
+        " (Tables S.2–S.4, S.6 and S.8 and Figure S.3, manufacturing and retirement)",
+        "https://www.abb.com/gb/en/areas/motion/motors-generators/mv-hv-motors/induction-motors/modular-induction-motors"
+        " (industrial motor capability at the ship's power scale)",
+    ]
+    tonnes_per_motor = 34.7
+    rolled_sheet = 14.3 * 1.667
+    shaft_steel = 4.1 * 1.111
+    steel_recycling_tonnes = 12.3 + shaft_steel + rolled_sheet + 3.6 * 0.01 + 0.4 * 0.04
+    electricity = 16_000 + 3_600 + 4_100 * 0.108 + 14_300 * 0.013 + 34_700 * 0.041
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount / tonnes_per_motor}
+        for name, location, unit, amount in (
+            ("Steel, converter, unalloyed, at plant", "RER", "kilogram", 12_300),
+            ("Steel, low-alloyed, at plant", "RER", "kilogram", (shaft_steel + rolled_sheet) * 1_000),
+            ("Sheet rolling, steel", "RER", "kilogram", rolled_sheet * 1_000),
+            ("Copper, at regional storage", "RER", "kilogram", 2_700),
+            ("Wire drawing, copper", "RER", "kilogram", 2_700),
+            ("Brass, at plant", "CH", "kilogram", 900),
+            ("Epoxy resin insulator (SiO2), at plant", "RER", "kilogram", 400),
+            ("Electricity, medium voltage, at grid", "SE", "kilowatt hour", electricity),
+            ("Heat, natural gas, at heat plant {SE} - SE", "SE", "megajoule", 34_700 * 0.019),
+            ("Recycling steel and iron", "RER", "kilogram", steel_recycling_tonnes * 1_000),
+            (
+                "Disposal, plastic, industr. electronics, 15.3% water, to municipal incineration",
+                "CH",
+                "kilogram",
+                400 * 0.15 / 0.847,
+            ),
+            ("Disposal, copper in car shredder residue, 0% water, to municipal incineration", "CH", "kilogram", 108),
+        )
+    ]
+    return {
+        "new_source": {
+            "name": "market for marine electric motor",
+            "reference product": "marine electric motor",
+            "location": "GLO",
+            "unit": "unit",
+        },
+        "target": {"recipe_ref": "clic-marine-induction-motor-with-retirement"},
+        "replace_in_place": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Large induction motor hardware with retirement, one tonne",
+            "reference product": "marine electric motor",
+            "location": "SE",
+            "unit": "unit",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
 
 
 def reviewed_priority_materials():
