@@ -90,6 +90,33 @@ purification energy. The waste chemistry, rare-earth extraction and
 allocation, casting waste destinations, acid purge, and tailings
 leaching remain major uncertainties for interpreting results.
 
+Ten further mappings reuse the reviewed nickel sulfate, dimethyl
+carbonate, caustic soda, diesel, nylon 6, pesticide, packaging and
+wastewater supplies for specific CLIC inventories that entered the route
+from ecoinvent 3.8. The original purchase and treatment amounts remain
+in the foregrounds. The United States and rest-of-world caustic soda
+branches represent one Indonesian refinery purchase. The two coal
+hydrogen wastewater rows both represent capture-related water.
+
+Add ``--include-38`` to the experimental checkout command to enable
+the remaining scoped 3.8 fallbacks. They cover the two foil pretreatment
+wastes, the manganese sulfate used for hydroxide precipitation,
+polyacrylamide and wastewater for tailings flotation, fibre and cement
+for backfilling, the vinylene carbonate additive, and oil-palm compost,
+fertilisers and irrigation. The two foil inventories name a spent
+solvent market for spent acid and caustic. Their fallback approximates
+the aqueous treatment workload from the recorded mass. Actual dilution,
+neutralisation, salt removal and metal releases remain unspecified.
+`Crenna et al., NMC111 and NMC811 foil and electrolyte inventories <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
+`Adrianto et al., sulfidic tailings scenarios <https://doi.org/10.1016/j.scitotenv.2023.162038>`_,
+`North Sumatra oil-palm fertiliser field study <https://doi.org/10.1111/gcbb.12618>`_.
+
+In REMIND SSP2-NPi 2050, the all-sector preparation clears the group
+that started from ecoinvent 3.8 with these fallbacks enabled. Premise
+prepares 217 inventories, including generated helpers, through
+UVEK 2026 for that group. The next stop is a separate group that
+started from ecoinvent 3.12.
+
 A direct link requires the same supplied function and a compatible inventory
 boundary. Check where each dataset starts and ends, which stages it includes,
 and which burdens it assigns to the reference output. Equivalent services can

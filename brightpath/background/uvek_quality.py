@@ -87,6 +87,14 @@ def load_uvek_quality_review():
                     or not decision["provisional_reason"].strip()
                 )
             )
+            or (
+                "provisional_recipe" in decision
+                and (
+                    not experimental
+                    or not _valid_recipe_alternative_entry(decision["provisional_recipe"])
+                    or decision["provisional_recipe"]["foregrounds"] != decision.get("provisional_foregrounds")
+                )
+            )
             or ("foregrounds" in decision and (disposition != "keep" or not _valid_foreground_scope(foregrounds)))
             or ("native_alternative" in decision and not _valid_native_alternative(decision))
             or ("recipe_alternative" in decision and not _valid_recipe_alternative(decision))
@@ -455,6 +463,11 @@ def supplier_review(
             return "keep", rule_id, recipe_alternative["reason"]
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
+                provisional_recipe = decision.get("provisional_recipe")
+                if provisional_recipe and not _check_recipe_alternative(
+                    resource, operation, rule, source, target, decision, provisional_recipe
+                ):
+                    return "stale", rule_id, "The provisional recipe changed since its scope was recorded."
                 return PROVISIONAL, rule_id, decision["provisional_reason"]
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, "This supplier approval is limited to its reviewed foregrounds."
     if disposition == "keep" and decision["confidence"] == "low":
@@ -513,7 +526,12 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     )
                 elif outcome[0] in ("keep", PROVISIONAL):
                     rule = candidates[0][1]
-                    if recipe_alternate:
+                    provisional_recipe = decision.get("provisional_recipe") if outcome[0] == PROVISIONAL else None
+                    if provisional_recipe:
+                        selected = {**rule, "target": {"recipe_ref": provisional_recipe["recipe_id"]}}
+                        selected.pop("technosphere_information_loss", None)
+                        evidence = provisional_recipe["evidence"]
+                    elif recipe_alternate:
                         selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):

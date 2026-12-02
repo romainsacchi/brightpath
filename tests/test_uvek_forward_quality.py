@@ -88,6 +88,59 @@ def test_provisional_wastewater_approval_warns_and_cannot_leak_to_other_owners(m
     assert blocked.details["disposition"] == "outside_foreground_scope"
 
 
+def test_provisional_foil_recipe_is_bound_to_the_exact_recipe_and_owner(monkeypatch):
+    from scripts.clic_38_provisional import fallbacks
+
+    rule_id = "bp-6e3f61d03dd09ea6"
+    scopes, fallback = fallbacks()[rule_id]
+    code, identity, _ = scopes[0]
+    supplier = {**rule(rule_id)["source"], "type": "technosphere", "amount": -1}
+    owner = dict(zip(("name", "reference product", "location", "unit"), identity, strict=True))
+    owner.update(code=code, exchanges=[supplier])
+    resource = load_uvek_technosphere_resource()
+    recipe_id = fallback["target"]["recipe_ref"]
+    resource = {**resource, "recipes": {**resource["recipes"], recipe_id: fallback["recipe"]}}
+    (candidate,) = uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE)[uvek_quality._identity(supplier)]
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    foregrounds = [{"code": code, "identity": list(identity)}]
+    decisions = {
+        rule_id: {
+            **decision,
+            "provisional_foregrounds": foregrounds,
+            "provisional_reason": fallback["reason"],
+            "provisional_recipe": {
+                "recipe_id": recipe_id,
+                "foregrounds": foregrounds,
+                "reason": fallback["reason"],
+                "evidence": fallback["evidence"],
+                "fingerprint": compatibility_rule_fingerprint(
+                    resource,
+                    "replace",
+                    {**candidate[1], "target": fallback["target"]},
+                    UVEK_IMPORT_SOURCE,
+                    UVEK_IMPORT_TARGET,
+                ),
+            },
+        }
+    }
+    monkeypatch.setattr(
+        uvek_quality, "load_uvek_quality_review", lambda: {"experimental": True, "decisions": decisions}
+    )
+    report, _, recipes = uvek_quality.audit_uvek_supplier_quality(
+        [owner], resource, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, ()
+    )
+    assert not report.has_errors
+    assert report.issues[0].details["confidence"] == "low"
+    assert recipes[0, 0][0]["target"] == fallback["target"]
+    resource["recipes"][recipe_id] = {**fallback["recipe"], "name": "Changed recipe"}
+    report, _, recipes = uvek_quality.audit_uvek_supplier_quality(
+        [owner], resource, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, ()
+    )
+    assert report.has_errors
+    assert report.issues[0].details["disposition"] == "stale"
+    assert not recipes
+
+
 @pytest.mark.parametrize(
     "rule_id, amount, supplier",
     [

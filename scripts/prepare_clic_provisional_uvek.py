@@ -1,4 +1,4 @@
-"""Prepare a separate BrightPath checkout with six opt-in CLIC supplier proxies."""
+"""Prepare a separate BrightPath checkout with opt-in CLIC supplier proxies."""
 
 import argparse
 import hashlib
@@ -12,6 +12,7 @@ from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.migrations.schema import intern_review
 from scripts.archive_uvek_unreferenced_reviews import refresh_forward_coverage
+from scripts.clic_38_provisional import fallbacks as older_fallbacks
 from scripts.review_clic_supplier_endpoints import _native, apply_clic_supplier_endpoints
 
 ARCHIVE = "https://zenodo.org/records/24278693"
@@ -163,7 +164,7 @@ def provisional_endpoints():
     }
 
 
-def write_experimental_resources(checkout):
+def write_experimental_resources(checkout, *, include_38=False):
     """Write a separately fingerprinted, scoped set of experimental resources."""
     root = checkout / "brightpath/data/migrations"
     crosswalk = root / "uvek/ecoinvent-to-uvek-2025.json"
@@ -174,6 +175,22 @@ def write_experimental_resources(checkout):
     review = json.loads(quality.read_bytes())
     review["experimental"] = True
     endpoints = provisional_endpoints()
+    cases = {key: [owner] for key, owner in CASES.items()}
+    retained = {
+        "bp-abc1d07ff55a5bbe": {
+            "reason": "Provisionally model the archived volume as average wastewater. The underlying mass "
+            "balance does not identify the liquid phase, acid recovery or pretreatment."
+        }
+    }
+    if include_38:
+        for key, (owners, endpoint) in older_fallbacks().items():
+            cases[key] = owners
+            if endpoint.get("retain_reviewed"):
+                retained[key] = endpoint
+                if "recipe" in endpoint:
+                    resource["recipes"][endpoint["target"]["recipe_ref"]] = endpoint["recipe"]
+            else:
+                endpoints[key] = endpoint
     for endpoint in endpoints.values():
         endpoint["clear_shared_loss"] = True
     apply_clic_supplier_endpoints(resource, endpoints)
@@ -189,16 +206,25 @@ def write_experimental_resources(checkout):
     refresh_forward_coverage(resource)
     selected = select_profile_sign_rules(resource, UVEK_IMPORT_SOURCE)
     rules = {rule["id"]: rule for rule in selected["replace"]}
-    for rule_id, (code, identity, record_id) in CASES.items():
+    for rule_id, owner_rows in cases.items():
         rule = rules[rule_id]
-        owner = {"code": code, "identity": list(identity)}
-        if rule_id not in endpoints:
-            wastewater = review["decisions"][rule_id]
-            wastewater["provisional_foregrounds"] = [owner]
-            wastewater["provisional_reason"] = (
-                "Provisionally model the archived volume as average wastewater. The underlying mass "
-                "balance does not identify the liquid phase, acid recovery or pretreatment."
-            )
+        foregrounds = [{"code": code, "identity": list(identity)} for code, identity, _ in owner_rows]
+        if rule_id in retained:
+            endpoint = retained[rule_id]
+            decision = review["decisions"][rule_id]
+            decision["provisional_foregrounds"] = foregrounds
+            decision["provisional_reason"] = endpoint["reason"]
+            if "recipe" in endpoint:
+                alternate_rule = {**rule, "target": endpoint["target"]}
+                decision["provisional_recipe"] = {
+                    "recipe_id": endpoint["target"]["recipe_ref"],
+                    "fingerprint": compatibility_rule_fingerprint(
+                        resource, "replace", alternate_rule, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+                    ),
+                    "foregrounds": foregrounds,
+                    "reason": endpoint["reason"],
+                    "evidence": endpoint["evidence"],
+                }
             continue
         endpoint = endpoints[rule_id]
         fields = ("name", "reference product", "location", "unit")
@@ -211,8 +237,11 @@ def write_experimental_resources(checkout):
             "fingerprint": compatibility_rule_fingerprint(
                 resource, "replace", rule, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
             ),
-            "foregrounds": [owner],
-            "foreground_scope_evidence": [f"{ARCHIVE} (record {record_id})", *endpoint["evidence"]],
+            "foregrounds": foregrounds,
+            "foreground_scope_evidence": [
+                *(f"{ARCHIVE} (record {record_id})" for _, _, record_id in owner_rows),
+                *endpoint["evidence"],
+            ],
             "reason": endpoint["reason"],
             "witnesses": witnesses,
         }
@@ -230,6 +259,7 @@ def write_experimental_resources(checkout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="New directory outside the BrightPath working tree.")
+    parser.add_argument("--include-38", action="store_true", help="Include the ecoinvent 3.8 cohort fallbacks.")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1]
     destination = args.destination.resolve()
@@ -241,8 +271,8 @@ def main():
             archive.extractall(destination, filter="data")
         if process.wait():
             raise RuntimeError("Could not extract the committed BrightPath checkout.")
-    write_experimental_resources(destination)
-    print(f"Prepared six low-confidence CLIC supplier fallbacks in {destination}.")
+    write_experimental_resources(destination, include_38=args.include_38)
+    print(f"Prepared low-confidence CLIC supplier fallbacks in {destination}.")
 
 
 if __name__ == "__main__":
