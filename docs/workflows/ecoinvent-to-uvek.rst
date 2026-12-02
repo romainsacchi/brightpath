@@ -889,6 +889,18 @@ per year. The feed and product basis needs reconciliation before these
 annual totals can support material and utility allocation to both oxides.
 `Meizhou Fuyuan permit, Tables 3.2-2 and 3.2-3 and section 3.3 <https://www.meizhou.gov.cn/attachment/0/154/154073/2483418.pdf>`_.
 
+The Jianghua assessment in Hunan gives a second plant basis for
+both oxides. It reports 5,435 tonnes of concentrate per year at at
+least 92% rare-earth oxide content, separate terbium and holmium
+outputs, annual reagent and energy inputs, and recovered ammonium
+chloride. That concentrate quantity is consistent with a nominal
+5,000 tonnes of rare-earth oxide feed. The exact UVEK 2025 catalogue
+has no direct matches for the plant's specified ion-adsorption
+concentrate or extraction reagents P507 and N235. A helper would
+still need evidence for those upstream supplies and a justified
+allocation across the products.
+`Jianghua rare-earth separation assessment, section 3 on plant design and materials <https://sthjt.hunan.gov.cn/xxgk/xzgs/jsxm/hpgs/jsslgk/202305/29340902/files/17a867b4e4a64c93a4d500ebf1cf9fb9.pdf#page=54>`_.
+
 The Indonesian mixed nickel and cobalt hydroxide inventory (3876)
 uses the native European sulfuric acid plant and packed Swiss hydrated
 lime plant. Both keep the workbook's purchased kilograms and its
@@ -3000,6 +3012,11 @@ solids, the wax split and recovery inputs, and verified supplies for the
 shell ingredients. The permit also has the wax-bearing process water
 collected for off-site treatment because the mixture impairs the on-site
 sewage plant. It leaves the contractor's treatment process unspecified.
+The US EPA found settling and, at one plant, flocculation and filtration
+for aluminium investment-casting wastewater. The plants studied used
+these steps for streams from mould preparation, hydroblast cleaning and
+dust collection. That evidence does not establish the off-site route for
+Alucast's wax-bearing water.
 The archived pack buys aluminium and casting-plant
 infrastructure separately. Wang et al. specify shape casting in Table S15
 and list the facility separately. The table gives no casting method. The
@@ -3008,6 +3025,7 @@ for the metal and the forming service.
 `Alucast Tupesy phase III, sections B.I.2, B.I.6 and B.II–III <https://portal.cenia.cz/eiasea/download/RUlBX1pMSzgwNV9vem5hbWVuaURPQ18xMTMzNzc1MjgzODE0Mzk4OTg0LnBkZg/ZLK805_oznameni.pdf>`_,
 `Alucast Tupesy phase II, manufacturer safety sheets in the appendix <https://portal.cenia.cz/eiasea/download/RUlBX1pMSzU1OF9vem5hbWVuaURPQ18xLnBkZg/ZLK558_oznameni.pdf>`_,
 `Ransom and Randolph, Customcote technical data sheet <https://www.ransom-randolph.com/customcote>`_,
+`US EPA, Metal Molding and Casting development document, section V, aluminium investment casting <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=40000V09.TXT>`_,
 `Wang et al., supporting information, Table S15 <https://doi.org/10.1016/j.jclepro.2020.121339>`_.
 
 The Li–O2 thermal pad (1155) retains the European glass fibre and German
@@ -3157,9 +3175,14 @@ UVEK 2025 with all identified dependencies.
 
 The hard-carbon inventory uses native European benzaldehyde produced
 from benzal chloride. The plant-gate mapping preserves the reagent mass.
-The petroleum pitch still needs a supply. The source workbook gives
-the wastewater in kilograms per 0.83 kg of hard-carbon output and
-explicitly selects average wastewater treatment. The shared preparation
+The European pitch market used in this inventory supplies petroleum
+bitumen from refining. Native European refinery bitumen serves the same
+hard-carbon precursor function at medium confidence. The mapping
+preserves the precursor mass and the separate freight and processing
+exchanges. The exact precursor grade is unspecified.
+The source workbook gives the wastewater in kilograms per 0.83 kg
+of hard-carbon output and explicitly selects average wastewater
+treatment. The shared preparation
 divides the wastewater mass by the batch output, then converts the
 normalized mass to the service's volume using approximate water density.
 The correction preserves the treatment choice and other exchange amounts.
@@ -3167,6 +3190,7 @@ The native Swiss class 3 plant uses its own influent and sludge model.
 The actual waste composition, pretreatment and basis of the other batch
 inputs remain unspecified.
 `Zhang et al., petroleum pitch precursor in section 2.2.2 <https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf>`_,
+`Wang et al., petroleum asphalt as a hard-carbon precursor <https://doi.org/10.1016/j.electacta.2024.143812>`_,
 `Zhang et al., inventory_chemical rows 15–17, 27 and 33 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `CLIC archive, record 1318 <https://zenodo.org/records/24278693>`_.
 
@@ -3478,9 +3502,15 @@ ultrapure water plant. The salt inventory uses the native Chinese
 phosphorus pentachloride supply specified in the earlier lithium-salt
 recipe. These links preserve the recorded input masses. The R-132b
 workbook's waste mass equals its combined acid and process-water inputs.
-The audit asks for confirmation of the waste composition, any pretreatment
-and the basis for recording that mass as an average wastewater volume.
+A stoichiometric check shows the reported mass could include reaction
+hydrogen chloride, excess hydrogen fluoride and residual solvent.
+The US EPA documents acid recovery and residual treatment as separate
+steps for related fluorocarbon processes. UVEK's semiconductor effluent
+datasets model wastewater at the receiving municipal plant. The record
+still needs confirmation of which streams were combined, any
+pretreatment and the basis for recording that mass as a wastewater volume.
 `Zhang et al., R-132b inputs and waste, workbook rows 34–44 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`US EPA, related fluorocarbon production and waste management <https://www.epa.gov/sites/production/files/2020-11/documents/perchloroethylene-trichloroethylene.pdf#page=69>`_,
 `Li et al., Chinese phosphorus pentachloride in Table S13 <https://doi.org/10.1021/es4037786>`_.
 
 The sodium hexafluorophosphate inventory uses the same packed lime and
@@ -10172,10 +10202,16 @@ its exact sewer-grid input. It keeps the plant, releases and sludge
 treatment. The plant uses Swiss average wastewater as a proxy for the
 original Quebec reference. The conversion preserves both separate
 wastewater volumes and the foreground nickel releases.
-The sodium-ion nickel-carbonate model (1332)
-explicitly says its original inventory assumed no further wastewater
-treatment. The archive's treatment row needs confirmation of intent
-before it can share the plating or rinse-water decisions.
+The published sodium-ion nickel-carbonate model (1332) adds average
+wastewater treatment to the underlying inventory and adjusts its
+direct carbonate and nickel releases to represent industrial discharge
+standards. The treatment volume agrees with the recorded deionized water
+input at approximate water density. Reuse native Swiss class 3 treatment
+for this explicit average-treatment scenario at medium confidence.
+The mapping preserves the recorded volume and separate direct releases.
+The native plant models average influent and sludge. The actual
+high-salinity treatment train is unspecified.
+`CLIC nickel carbonate, changes from the original inventory <https://clic.psi.ch/datasets/nickel-carbonate-production/versions/1.0.0/>`_,
 `Published CLIC archive, records 1332, 3711 and 3738 <https://zenodo.org/records/24278693>`_,
 `Chordia et al., Tables S5-10, S5-11 and S7-20 <https://doi.org/10.1007/s11367-021-01976-0>`_,
 `Doka, wastewater system boundary and sewer grid <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.

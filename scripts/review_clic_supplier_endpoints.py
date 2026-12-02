@@ -388,10 +388,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     ("bp-3c10f9aaee8ffe42", 1159): "The archived wastewater splits do not reconcile with cooling water.",
     ("bp-3c10f9aaee8ffe42", 1165): "This is a lithium nitrate synthesis stream, with no matching cooling-water flow.",
-    ("bp-abc1d07ff55a5bbe", 1332): (
-        "The archive includes a treatment row but explicitly says the original inventory assumed no further "
-        "wastewater treatment. Confirm whether the row represents a deliberate treatment scenario."
-    ),
     ("bp-3c10f9aaee8ffe42", 2005): "Flotation effluent has no documented residual composition or receiving treatment.",
     ("bp-1a7bdb91f5c42bbc", 4392): (
         "The RAWCLIC beryllium resource row and stored tailings mass need a reconciled basis. "
@@ -18163,7 +18159,34 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_weber_copper_retirement())
     reviews.update(_reviewed_mapochs_mine_buildings())
     reviews.update(_reviewed_nmmt_manganese_dioxide())
+    reviews.update(_reviewed_hard_carbon_petroleum_bitumen())
     return reviews
+
+
+def _reviewed_hard_carbon_petroleum_bitumen():
+    """Match the petroleum refinery residue used in the hard-carbon study."""
+    return {
+        "bp-d700fe3d29d48083": {
+            "target": _native("Bitumen, at refinery", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The migrated European pitch market specifies petroleum bitumen and obtains it from a petroleum "
+                "refinery. The hard-carbon workbook uses it as the carbon precursor before functionalization "
+                "and carbonization. Production studies demonstrate the same precursor role for petroleum "
+                "asphalt. Use the native European refinery bitumen per kilogram and preserve the separate "
+                "foreground processing and freight. The native inventory uses its own refinery allocation "
+                "and ends at the gate. Neither inventory specifies a carbon-residue or softening-point grade."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (record 1318, petroleum pitch input)",
+                "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (Zhang et al., section 2.2.2)",
+                "https://doi.org/10.1016/j.electacta.2024.143812 (petroleum asphalt as a sodium-ion hard-carbon precursor)",
+                "https://eurobitume.eu/wp-content/uploads/2025/03/EB-LCA-4.0-2025.pdf (petroleum asphalt refinery boundary)",
+                "Exact ecoinvent 3.12 regional market and petroleum refinery producer, checked against UVEK 2025.",
+            ],
+        },
+    }
 
 
 def _reviewed_nmmt_manganese_dioxide():
