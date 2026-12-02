@@ -45513,6 +45513,31 @@
         }
       }
     },
+    "bp-15948a5ae97a4177": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["Fleece production, polyethylene terephthalate","Fleece production, polyethylene terephthalate","RER","kilogram"],"inventory_sha256": "0e562587ef9b4878395f6d7889609b90c3ad6a1c729a30eaead3edbc7b0acf4f","metadata_sha256": "a071f5c341d8fe42554a701f4d4b81a77c89315e19c0f446464cd355bb19af6a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 16},"identity": ["Polyethylene terephthalate, granulate, amorphous, at plant","Polyethylene terephthalate, granulate, amorphous, at plant","RER","kilogram"],"inventory_sha256": "4a007e156f9b8e43c5fb77eae1d98074bc6a6da48345fa08a4e12435f9a7f276","metadata_sha256": "ac22569a2ebb9ab1e3a7009b5a69321a6d114caba7f706f022f1913f3917481d","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "55dad0a0f3011edfaa34e5fba99a6cdda6781403292ae97a4a0fe368fe695834",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 2731, purchased polyester fibre)",
+        "https://doi.org/10.1016/j.scitotenv.2023.162038",
+        "UVEK 2025 PET fleece conversion, UUID 4c359a32-7693-3e32-a710-c61c9acaef79, yarn-based operating estimate without materials"
+      ],
+      "foregrounds": [
+        {"code": "cc64a55064944ea3ee02d0b7e14d3c38","identity": ["treatment of sulfidic tailings, generic, backfilling","sulfidic tailings, generic","GLO","kilogram"]
+        }
+      ],
+      "reason": "The backfilling recipe specifies purchased polyester fibre by mass. Model PET resin plus the native polyester fibre conversion service. Its UVEK documentation bases the conversion energy on polyester yarn production and explicitly excludes feedstock, so the PET feedstock is counted once. Keep the archived fibre kilograms and separate cement, energy and transport inputs. Finishing, precise reinforcement grade, production losses and delivery to the mine are unspecified.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fibre, polyester","fibre, polyester","GLO","kilogram"],"inventory_sha256": "ec24d3637e373ed1ef2db62f2ea8e6fb59da971e5c40b94a4f1ff561565c7e7b","metadata_sha256": "6fa4de5d0b1f5043fb4e1e8961db53641e1b1079d205fc3fafa29d43cfd56f76","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-1598fb94d8aa8d7b": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butadiene","TH","kilogram"],"inventory_sha256": "e64c287db2b53c530cee184048ca30673a05c286c6f262149f5ff5bcb891f375","metadata_sha256": "494975ad4ded55a9606eb35d015c4a2b5e85cbd9cff274aade584b9a88b4f17e","reference_outputs": [[1.0,true]],"role": "source"
@@ -112769,24 +112794,23 @@
       }
     },
     "bp-342b0acc67aa560e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Ammonium nitrate phosphate, as P2O5, at regional storehouse","Ammonium nitrate phosphate, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "2d37adf58274c225c1c34c2cf949e7b598c40016f1a6a9c2051fa419e378e134","metadata_sha256": "babf6cc8957a4aca2a2aa8aeb2bef0b6c09ed7fa4cb5ebaecf447674828d720f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Diammonium phosphate, as P2O5, at regional storehouse","Diammonium phosphate, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "c7f1714d7c08618750696145b20b615a992a681ffaa4a1efaee35c9055a4ff9f","metadata_sha256": "3978adb8fd2d1f156c932b2fdb5707fdc588da4736c73a8a7027facbf1e1a70b","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Single superphosphate, as P2O5, at regional storehouse","Single superphosphate, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "17f50dffd27c0826226fd6f3ebb2b71bcefd6e3d9522d2d4fc860826c4fde8ef","metadata_sha256": "10db097fd0ae08b9074031847f92742f85e3f738be1115bbe61f1b2a93574ff7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Triple superphosphate, as P2O5, at regional storehouse","Triple superphosphate, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "5d103da4c4199625a87d76847416eb6dffe919b3956161451b17c47bc355e12d","metadata_sha256": "c4be3ccc9a42edc62a6f2178593cd3d49168ec0f03d06b79978d530dd24c8f27","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "471df6ea91adf5ca5df12680a2b73f10f77bb51c309cca18f7240dd38808176a",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1599, separate nutrient references and field emissions)",
+        "https://doi.org/10.1111/gcbb.12618 (section 2.1, mature plantation fertilizer carriers in North Sumatra)",
+        "https://doi.org/10.1007/s10705-023-10289-7 (fertilizer carriers in seven mature oil palm trials in Sumatra)"
+      ],
+      "foregrounds": [
+        {"code": "bf8663827716cb01263382b5eab52f97","identity": ["farming and supply of fresh fruit bunches (FFBs) for palm oil","Fresh Fruit Bunches (FFBs) production","ID","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "fertiliser reference balance",
-      "fingerprint": "c73ace37579c283d296510833e2f5b2d4d816a29162721be357d67e076c4c298",
-      "reason": "The source provides one kilogram of agricultural phosphorus fertiliser on a P2O5 basis. The native target purchases 1.223 kilograms of likewise labelled P2O5 inputs for its one-kilogram reference. There is no documented correction for the extra amount, so a factor of one is insufficient evidence to approve the candidate.",
+      "reason": "The oil-palm inventory purchases inorganic phosphorus as kg P2O5. Direct application of rock phosphate is documented in mature Indonesian oil palm. Preserve its P2O5 dose, the separate field emissions, and the other fertilizers. Moroccan beneficiation represents the plant-gate supply and its reactivity and actual route to the farm are unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic phosphorus fertiliser, as P2O5","inorganic phosphorus fertiliser, as P2O5","ID","kilogram"],"inventory_sha256": "e114ee0c59359f396dde9ebb9c6888d4ad9db19d708de7ceb2335e6491b5b0e0","metadata_sha256": "a700df431f15bd01eab9fb3721c1714e339a941e81e968df740c7bf8ba29aa1a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 14},"identity": ["Phosphate rock, as P2O5, beneficiated, dry, at plant","Phosphate rock, as P2O5, beneficiated, dry, at plant","MA","kilogram"],"inventory_sha256": "3e4fbd1c37cdc690429d3804a845b0de529cb7e8aa9b303938974099d1a3b105","metadata_sha256": "308df7c420c27841ea097f1ef6b0bd5dac2d91f36e5cdffe0748229c7f9d75a5","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -159771,14 +159795,23 @@
       }
     },
     "bp-498d9c2e6fa6b060": {
-      "disposition": "pending",
-      "family": "potassium fertiliser nutrient mix",
-      "fingerprint": "768826054556eaaf971a97231b1a9a3430d25e97e319bff5c468ab87e7bc7f88",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "24401ffba5f271717afeea301d9a8845d1fcd2a20cfc314de4971abcf11aff80",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1599, separate nutrient references and field emissions)",
+        "https://doi.org/10.1111/gcbb.12618 (section 2.1, mature plantation fertilizer carriers in North Sumatra)",
+        "https://doi.org/10.1007/s10705-023-10289-7 (fertilizer carriers in seven mature oil palm trials in Sumatra)"
+      ],
+      "foregrounds": [
+        {"code": "bf8663827716cb01263382b5eab52f97","identity": ["farming and supply of fresh fruit bunches (FFBs) for palm oil","Fresh Fruit Bunches (FFBs) production","ID","kilogram"]
+        }
+      ],
+      "reason": "The oil-palm inventory purchases potassium on the K2O nutrient basis. Muriate of potash is documented in mature Indonesian oil palm and the native potassium chloride uses the same K2O equivalent. Preserve its original dose and field emissions. European manufacture and distribution represent generic upstream supply.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","ID","kilogram"],"inventory_sha256": "6e0426e9cb8ac82e19d13d173dfcb4ad2177264b45478e8b3f3ab1904433901d","metadata_sha256": "3e57349f76d7520370f514ea1d2676e049ea9d571ac86f1765164b9fc01e58c2","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 10},"identity": ["Potassium chloride, as K2O, at regional storehouse","Potassium chloride, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d","metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -373129,34 +373162,23 @@
       }
     },
     "bp-ab4e383b592be518": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["nutrient supply from NPK (15-15-15) fertiliser","inorganic nitrogen fertiliser, as N","RoW","kilogram"],"inventory_sha256": "e6883711ead2e64ac5e926728b71f78abbd5212be9af6c829c096a739229e827","metadata_sha256": "361bfb1fb2e124e0dff6a332e198737013a0cd992fa9b011751f5a5d2a9da2d5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["nutrient supply from ammonium sulfate","inorganic nitrogen fertiliser, as N","RoW","kilogram"],"inventory_sha256": "82931fdee1e7abbc7cccbd75d1d0b699ad14e576c7fa65aa67739e10a2bacf67","metadata_sha256": "ad886568c5f3f353d456e5a95d2fc59377a730301be8d55a91078a0cf68b65a9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["nutrient supply from monoammonium phosphate","inorganic nitrogen fertiliser, as N","RoW","kilogram"],"inventory_sha256": "ac9b18cbe8fbe04fad6a09c18a820a491984627a6c982dc701d77ea57f0c2809","metadata_sha256": "b0b27f477a5c6d333b0e5d134074a2757f71e31f8c27fd7568a01511014895ac","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["nutrient supply from urea","inorganic nitrogen fertiliser, as N","RoW","kilogram"],"inventory_sha256": "500d5ddba3cdb79539a3d1fbd3dcb8df07bcc5a201f8d9f188c03b4c47e4914a","metadata_sha256": "b0a9fb20df35dc8a84fab5e9c613717caf37d52069fa8f959e4d389449d8713a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Ammonium nitrate phosphate, as N, at regional storehouse","Ammonium nitrate phosphate, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "6068f0a3409aa41ef4111c9cd2b39e2d423c24646be17515072dc9f729f24055","metadata_sha256": "67ef4760bb8c486f01ef209cbb966256363ffdb57a210955d58ae3eafd032eb3","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Ammonium sulphate, as N, at regional storehouse","Ammonium sulphate, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "7640734dc2a69abd5c627b84b2d05418b1579aed13ebb832bb724c2ffb376cd4","metadata_sha256": "12b33b27114adf4ce76a320929aadbff4e0ebd8c2c6b7fc584615f445802046f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["Diammonium phosphate, as N, at regional storehouse","Diammonium phosphate, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "c72e845b794c56758410bad30d6d0b316bcaa233d6f01756de2803f9b8557773","metadata_sha256": "3026320554ca4f421adba1366cfc5a5da65f824c01b5c3b00ce249b42eddd800","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Urea, as N, at regional storehouse","Urea, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8c9fb5d496053e8f3da2c39cec5aef5d1d1997d7fd44a38184a71a99caca3007","metadata_sha256": "88b4048461682b66db1447aa2b105abe870d4c7f65df383274d0c285040f6cd2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["xx Monoammonium phosphate, as N, at regional storehouse","xx Monoammonium phosphate, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "b58d6e5dbd598f40e93de21b899fc759eaa06ebb9b5f9dc51a9af6a254cec1a1","metadata_sha256": "01048097f2f1926f8995f2643a7c7ca3571467d7a42e98b5590bb8889b0f2934","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "fingerprint": "ad57c73ee8d1836355f08606cdfcbe4d2a77e8a1818a01ec0d0ab1d5cbe36e6d",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (record 1599, separate nutrient references and field emissions)",
+        "https://doi.org/10.1111/gcbb.12618 (section 2.1, mature plantation fertilizer carriers in North Sumatra)",
+        "https://doi.org/10.1007/s10705-023-10289-7 (fertilizer carriers in seven mature oil palm trials in Sumatra)"
+      ],
+      "foregrounds": [
+        {"code": "bf8663827716cb01263382b5eab52f97","identity": ["farming and supply of fresh fruit bunches (FFBs) for palm oil","Fresh Fruit Bunches (FFBs) production","ID","kilogram"]
         }
       ],
-      "disposition": "reject",
-      "family": "national nutrient market blend",
-      "fingerprint": "cdfedcf022bb88da201dc72b01c8fcbc93d3aa9bff8b8c36d7a15155102ee1f4",
-      "reason": "Both references use the same nutrient mass basis. Their linked fertiliser carriers differ. At least a third of the normalized nutrient share would move between formulations, changing the production and delivery mix serving this market.",
+      "reason": "The oil-palm inventory purchases a generic amount of nitrogen by kg N. Urea is a documented nitrogen carrier in mature Indonesian oil palm. Retain the original N dose and the separately published field emissions. This is a representative carrier and European manufacturing and distribution, with the proportion of other fertilizer grades unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic nitrogen fertiliser, as N","inorganic nitrogen fertiliser, as N","ID","kilogram"],"inventory_sha256": "d10798c0c954edd89655d0a6a3fb19f85661a4430d2aba361ad2b3884a12aea2","metadata_sha256": "1d7873274adefb6db53bbfced9b461ea6be3fbe31de7348857088df480577bfc","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Urea, as N, at regional storehouse","Urea, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8c9fb5d496053e8f3da2c39cec5aef5d1d1997d7fd44a38184a71a99caca3007","metadata_sha256": "88b4048461682b66db1447aa2b105abe870d4c7f65df383274d0c285040f6cd2","reference_outputs": [[1.0,true]]
         }
       }
     },
