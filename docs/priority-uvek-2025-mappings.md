@@ -63,14 +63,19 @@ size of the climate result. [SQM Table 6](https://www.sqmsenlinea.com/uploads/do
 [Nippon Steel plate declaration](https://ecoleaf-label.jp/en/epd/download/1640#page=2).
 
 Replaying the 75 priority records and their dependency chains screened 250
-published inventories. Of these, 218 pass individually and 167 pass with
-all their dependencies, up from 202 and 152 before the final three mappings.
-The audit accepted all 27 titanium exchanges and both solar salt exchanges.
-Solar plant construction (1839) passes. The used-salt exchange also passes
-an isolated dry run on the archived 1840 retirement record, retaining its
-signed mass. A subsequent review reused the native Swiss dry-aluminium
-incineration service for the last open retirement exchange. The complete
-retirement record and its electricity and heat users (1837–1838) now pass.
+published inventories. Of these, 219 pass individually and 170 pass with
+all their dependencies. The audit found no open supplier issues for the
+27 scoped titanium purchases or the two solar salt exchanges. Fifteen
+inventories completed the dry run using the titanium helper. Other titanium
+users still have unrelated links to resolve.
+
+A four-record replay verified construction (1839), retirement (1840),
+electricity (1837) and heat (1838) with their complete dependencies against
+UVEK 2025. The native Swiss dry-aluminium incineration service covers the
+remaining cast-aluminium waste in the retirement record. The fresh-salt
+helper supplies production at the plant gate. The used-salt handover
+retains the original signed mass and leaves collection and processing to
+the next user, with no avoided-product credit.
 
 The audit reads the extracted archive directory containing its manifest
 and inventory ZIP. To replay the same records and their dependencies,
