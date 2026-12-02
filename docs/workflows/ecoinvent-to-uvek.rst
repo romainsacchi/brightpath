@@ -15654,14 +15654,19 @@ The original workbooks give the insulation mass and leave the perlite
 grade and additives unspecified. Both purchases retain the separate
 tank manufacturing exchanges.
 
-Liquid epoxy paint for the vacuum pumps is the remaining supplier gap
-in both tank inventories. The native powder is measured dry, and the
-existing lorry cabin proxy uses a liquid alkyd formulation. A suitable
-epoxy supply needs a representative binder, carrier and solids content
-on the purchased kilogram basis. The engineering workbooks describe
-the paint as a non-qualified estimate.
+Both vacuum pumps use a medium-confidence helper for purchased liquid
+epoxy paint. The engineering workbooks describe the paint as an
+engineering estimate. The helper uses native ingredients in a
+representative formulation within the published composition ranges
+for an industrial epoxy coating. Its factory uses measured European
+coating-site energy and fugitive solvent rates. The model ends at the
+factory gate and excludes packaging, freight and coating application.
+The two purchases each retain 2 kg of liquid paint. Both storage
+inventories pass the UVEK 2025 dependency audit.
 `GENESIS tank engineering workbooks, Use and Manufacturing sheets <https://doi.org/10.5281/zenodo.8155003>`_,
 `GENESIS assembled tank workbooks, H2_storage rows 13–45 <https://doi.org/10.5281/zenodo.8250228>`_,
+`Jotun Epoxy HR, declared formulation and solids content <https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=0fe538b8-f989-4c24-bd48-f6272687b91b>`_,
+`Knez et al., measured factory utilities and solvent losses, Table 4 <https://doi.org/10.3390/su18189266>`_,
 `Zheng et al., carbon fibre and epoxy prepreg in cryogenic tanks <https://doi.org/10.5772/intechopen.73127>`_,
 `NASA, expanded perlite for cryogenic vacuum insulation, section 2 <https://ntrs.nasa.gov/citations/20240000073>`_.
 

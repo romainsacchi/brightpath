@@ -133853,6 +133853,119 @@
       "reference product": "chlorine, liquid",
       "unit": "kilogram"
     },
+    "clic-liquid-epoxy-coating-for-vacuum-pumps": {
+      "evidence": [
+        "https://doi.org/10.5281/zenodo.8155003 (original vacuum-pump material estimate)",
+        "https://zenodo.org/records/24278693 (CLIC 4302 and 4315, positive paint purchases)",
+        "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=0fe538b8-f989-4c24-bd48-f6272687b91b (Jotun Epoxy HR, EPD NEPD-4438-3713-EN, wet composition ranges, density and solids)",
+        "https://www.jotun.com/ww-en/products-and-services/products/epoxy-hr (UK ingredient data sheets A and B)",
+        "https://doi.org/10.3390/su18189266 (Table 4, coating plant utilities, VOC and production output)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.19,
+          "location": "RER",
+          "name": "Epoxy resin, liquid, at plant",
+          "reference product": "Epoxy resin, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.05,
+          "location": "RER",
+          "name": "Ethylenediamine, at plant",
+          "reference product": "Ethylenediamine, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.185,
+          "location": "RER",
+          "name": "Barite, at plant",
+          "reference product": "Barite, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.18,
+          "location": "DE",
+          "name": "Silica sand, at plant",
+          "reference product": "Silica sand, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.16,
+          "location": "RER",
+          "name": "Titanium dioxide, production mix, at plant",
+          "reference product": "Titanium dioxide, production mix, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.10618125370018602,
+          "location": "RER",
+          "name": "Xylene, at plant",
+          "reference product": "Xylene, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.045,
+          "location": "RER",
+          "name": "1-butanol, propylene hydroformylation, at plant",
+          "reference product": "1-butanol, propylene hydroformylation, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.045,
+          "location": "RER",
+          "name": "White spirit, at plant",
+          "reference product": "White spirit, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.04,
+          "location": "GLO",
+          "name": "Chemicals organic, at plant",
+          "reference product": "Chemicals organic, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.5425068953229648,
+          "location": "GB",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.8606440498202867,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.0011812537001860265,
+          "categories": [
+            "air"
+          ],
+          "name": "NMVOC, non-methane volatile organic compounds",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "GB",
+      "name": "Liquid industrial epoxy coating, wet, at plant",
+      "rationale": "The two GENESIS tank systems purchase liquid epoxy coating by mass for their steel vacuum pumps. Use a one-kilogram wet industrial epoxy formulation within the published mixed-product ranges. The solvent fraction is consistent with the declared density and volume solids. Use native liquid epoxy as a binder proxy, ethylenediamine for the amine hardener and milled silica for the talc fraction. Allocate the measured European coating plant electricity, gas and fugitive solvent to each kilogram of output. Treat the lost solvent separately from the finished coating. This estimated formulation ends at the factory gate before packaging, delivery and application. Preserve the recorded paint and pump steel masses.",
+      "reference product": "electrostatic paint",
+      "unit": "kilogram"
+    },
     "clic-liquid-sodium-ethyl-xanthate-za": {
       "evidence": [
         "https://zenodo.org/records/24278693 (records 2733, 2734 and 3654)",

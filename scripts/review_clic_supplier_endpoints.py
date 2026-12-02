@@ -18727,6 +18727,73 @@ def reviewed_chinese_primary_aluminium_ingot():
     }
 
 
+def _reviewed_liquid_industrial_epoxy_coating():
+    """Model a kilogram of wet protective coating for vacuum pump manufacture."""
+    reason = (
+        "The two GENESIS tank systems purchase liquid epoxy coating by mass for their steel vacuum pumps. "
+        "Use a one-kilogram wet industrial epoxy formulation within the published mixed-product ranges. "
+        "The solvent fraction is consistent with the declared density and volume solids. Use native liquid "
+        "epoxy as a binder proxy, ethylenediamine for the amine hardener and milled silica for the talc fraction. "
+        "Allocate the measured European coating plant electricity, gas and fugitive solvent to each kilogram of "
+        "output. Treat the lost solvent separately from the finished coating. This estimated formulation ends at "
+        "the factory gate before packaging, delivery and application. Preserve the recorded paint and pump steel masses."
+    )
+    evidence = [
+        "https://doi.org/10.5281/zenodo.8155003 (original vacuum-pump material estimate)",
+        "https://zenodo.org/records/24278693 (CLIC 4302 and 4315, positive paint purchases)",
+        "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=0fe538b8-f989-4c24-bd48-f6272687b91b"
+        " (Jotun Epoxy HR, EPD NEPD-4438-3713-EN, wet composition ranges, density and solids)",
+        "https://www.jotun.com/ww-en/products-and-services/products/epoxy-hr (UK ingredient data sheets A and B)",
+        "https://doi.org/10.3390/su18189266 (Table 4, coating plant utilities, VOC and production output)",
+    ]
+    factory_output_kg = 35_640_100
+    fugitive_solvent = 42_100 / factory_output_kg
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Epoxy resin, liquid, at plant", "RER", "kilogram", 0.19),
+            ("Ethylenediamine, at plant", "RER", "kilogram", 0.05),
+            ("Barite, at plant", "RER", "kilogram", 0.185),
+            ("Silica sand, at plant", "DE", "kilogram", 0.18),
+            ("Titanium dioxide, production mix, at plant", "RER", "kilogram", 0.16),
+            ("Xylene, at plant", "RER", "kilogram", 0.105 + fugitive_solvent),
+            ("1-butanol, propylene hydroformylation, at plant", "RER", "kilogram", 0.045),
+            ("White spirit, at plant", "RER", "kilogram", 0.045),
+            ("Chemicals organic, at plant", "GLO", "kilogram", 0.04),
+            ("Electricity, medium voltage, at grid", "GB", "kilowatt hour", 19_335_000 / factory_output_kg),
+            (
+                "Natural gas, burned in industrial furnace 1MWth",
+                "CH",
+                "megajoule",
+                8_520_400 * 3.6 / factory_output_kg,
+            ),
+        )
+    ]
+    inputs.append(
+        {
+            "name": "NMVOC, non-methane volatile organic compounds",
+            "type": "biosphere",
+            "categories": ["air"],
+            "unit": "kilogram",
+            "amount": fugitive_solvent,
+        }
+    )
+    return {
+        "recipe_id": "clic-liquid-epoxy-coating-for-vacuum-pumps",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Liquid industrial epoxy coating, wet, at plant",
+            "reference product": "electrostatic paint",
+            "location": "GB",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -19026,6 +19093,7 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        "bp-3f469d7044efc437": _reviewed_liquid_industrial_epoxy_coating(),
         "bp-03942baa1554f280": {
             "recipe_id": "clic-genesis-airframe-carbon-epoxy-prepreg",
             "reason": airframe_prepreg_reason,
