@@ -7543,6 +7543,17 @@ The solar field also retains the study's coated flat glass proxy using
 the European plant-gate supplier. This glass model represents the
 recorded material and gives no assurance of finished heliostat performance.
 
+The thermochemical solar tower and hydrogen plant assembly (2098 and
+2101) also retain their published coated flat glass material proxy.
+The archived and migrated markets source the same European Interpane
+sputter-coating lineage as the native UVEK plant. The conversion
+preserves each mass and uses native production, coating and transport
+assumptions up to the plant gate. This retains the tower's proxy for
+heliostat glass. The link does not establish a silvered reflector
+or verify optical performance.
+`Sadeghi and Ghandehariun, solar tower subsystem <https://doi.org/10.1016/j.ijhydene.2023.01.234>`_,
+`Published CLIC archive, records 2098 and 2101 <https://zenodo.org/records/24278693>`_.
+
 In the companion decommissioning inventory (1840), waste mineral oil
 matches the installed lubricating oil mass. Reuse the Swiss used mineral
 oil incineration service. Inert waste matches the combined installed
@@ -18582,13 +18593,18 @@ adaptation's emission factor per dry kilogram. In the supplier comparison,
 eight of 16 EF 3.1 categories change by more than 25%, including land use.
 
 The same inventories combine bed sand, ash and unburned char in a single
-landfill exchange. The native generic inert service represents the waste
-as cement, and the native wood-ash landfill models pure ash. Neither
-composition represents the combined gasifier residue. The landfill link
-remains open pending a representative treatment route and evidence on the
-mixed residue's carbon and leaching behaviour.
+landfill exchange. The archived and migrated source use a cement-based
+generic inert composition. The native Swiss inert service retains that
+proxy and the original mass as positive treatment demand. It applies
+its own landfill, moisture and leachate inventory. This gives no
+measured gasifier residue composition, char emissions or carbon storage.
+The wood gasification inventory (72) uses the same generic inert
+landfill for olivine and spent lime-carbon sorbent. Its wood ash
+and waste gypsum treatment remain separate.
 `CLIC biomass IGCC, energy basis and solid waste <https://clic.psi.ch/datasets/electricity-production-at-biomass-fired-igcc-power-plant/>`_,
 `Briones-Hidrovo et al., Portuguese forest residue gasification <https://doi.org/10.1016/j.jclepro.2020.125680>`_,
+`Briones-Hidrovo et al., gasification waste routed to sanitary landfill <https://doi.org/10.1016/j.enconman.2022.116014>`_,
+`Wood gasification inventory, Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82>`_,
 `IEA Bioenergy Task 33, analysis and classification of gasification residues <https://task33.ieabioenergy.com/wp-content/uploads/sites/33/2022/07/Annex-2-analytics.pdf>`_.
 
 The German steel refining inventory (4604) also reuses the native
