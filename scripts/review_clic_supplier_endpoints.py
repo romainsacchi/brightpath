@@ -18024,6 +18024,41 @@ def reviewed_clic_endpoints():
             "evidence": glass_retirement_evidence,
         },
     }
+    reinforcing_steel_reason = (
+        "The solar plant retirement records a separate reinforcement steel mass, reconciled to the installed "
+        "reinforcement across the construction groups. Use the two downstream Swiss services in the native "
+        "reinforcing steel disposal model to represent collection and separation for recovery. Apply the "
+        "native 80 percent concrete crushing and 20 percent mixed rubble treatment per kilogram of steel. "
+        "These are service demand proxies per kilogram of the allocated waste material. Keep the separately "
+        "recorded concrete stream. The helper excludes deconstruction, ends at the recycling cut-off and "
+        "uses a different treatment mix from the source market without adding a recovered steel credit."
+    )
+    reinforcing_steel_evidence = [
+        "https://zenodo.org/records/24278693 (solar plant construction and retirement, records 1839 and 1840)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, nine-hour plant, seven reinforcing steel entries)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf "
+        "(Figure 40, Swiss reinforcement steel routing)",
+        "Exact UVEK 2025 Disposal, reinforcing steel, as building waste and its native downstream services",
+    ]
+    reviews["bp-6ac3c055dea65676"] = {
+        "target": {"recipe_ref": "clic-reinforcing-steel-treatment-after-removal"},
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": reinforcing_steel_reason,
+        "evidence": reinforcing_steel_evidence,
+        "recipe": {
+            "name": "Treatment, reinforcing steel, after removal",
+            "reference product": "treatment of reinforcing steel after removal",
+            "location": "CH",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native("Concrete rubble to concrete crusher", "CH", "kilogram"), "type": "technosphere", "amount": 0.8},
+                {**_native("Mixed rubble to mixed rubble treatment", "CH", "kilogram"), "type": "technosphere", "amount": 0.2},
+            ],
+            "rationale": reinforcing_steel_reason,
+            "evidence": reinforcing_steel_evidence,
+        },
+    }
     return reviews
 
 

@@ -7559,8 +7559,15 @@ treatments included in those services. The Swiss model covers coated
 flat glass and uses a different route mix and ash treatment from the
 archived market. The model gives no assurance of a particular heliostat
 recycler accepting the glass.
+
+The retired reinforcement steel matches the seven construction
+reinforcement purchases. Use the native Swiss reinforcement separation
+scenario after removal. It assigns crushing and mixed rubble treatment
+per kilogram of discarded reinforcement and ends at the recycling
+cut-off. The concrete remains a separate waste stream. The helper
+excludes demolition and carries no credit for steel made from the scrap.
 `Gasa et al., Table 2 and the decommissioning boundary <https://doi.org/10.1016/j.est.2022.105219>`_,
-`FOEN construction-waste inventory, Table 1 and Figure 45 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_,
+`FOEN construction-waste inventory, Table 1 and Figures 40 and 45 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_,
 `Published CLIC archive, records 1839 and 1840 <https://zenodo.org/records/24278693>`_.
 
 The SHIFT6m and Fairphone component inventories and three RAWCLIC metal

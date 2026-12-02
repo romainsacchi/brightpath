@@ -230569,6 +230569,33 @@
         }
       }
     },
+    "bp-6ac3c055dea65676": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Concrete rubble to concrete crusher","Concrete rubble to concrete crusher","CH","kilogram"],"inventory_sha256": "2a5024728acc63dbc941ef9aa6c517a04e25af10442a550530a59292ca86ae5e","metadata_sha256": "524d7eb9ba1a656c808afd990974117e61d84db635517abcefad798181e6d5b5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Mixed rubble to mixed rubble treatment","Mixed rubble to mixed rubble treatment","CH","kilogram"],"inventory_sha256": "d73f31bb4e5cc345f2bf52e63892366e8c0dc6588e26e8d5dc28f51bd96ed050","metadata_sha256": "343183900b95c72249e27ec07348a4f05062551210c4be4b7c78738c4e5ba935","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "solar plant material retirement after removal",
+      "fingerprint": "a5e051c7471a6bed31d8e96aa1d4ab76434db025014815979b80f5e62cad3336",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (solar plant construction and retirement, records 1839 and 1840)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, nine-hour plant, seven reinforcing steel entries)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf (Figure 40, Swiss reinforcement steel routing)",
+        "Exact UVEK 2025 Disposal, reinforcing steel, as building waste and its native downstream services"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "The solar plant retirement records a separate reinforcement steel mass, reconciled to the installed reinforcement across the construction groups. Use the two downstream Swiss services in the native reinforcing steel disposal model to represent collection and separation for recovery. Apply the native 80 percent concrete crushing and 20 percent mixed rubble treatment per kilogram of steel. These are service demand proxies per kilogram of the allocated waste material. Keep the separately recorded concrete stream. The helper excludes deconstruction, ends at the recycling cut-off and uses a different treatment mix from the source market without adding a recovered steel credit.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste reinforcement steel","waste reinforcement steel","CH","kilogram"],"inventory_sha256": "5c440adc4469327dc03595865fddbee04a937cca08dd6d8b59b6088a4d58b921","metadata_sha256": "89ef6ba29d24f506c12da2c903b463a1ceaa0cc4239f4dc7438cba6a51786cd0","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-6ac6d9e46e4add00": {
       "confidence": "medium",
       "dependency_witnesses": [
