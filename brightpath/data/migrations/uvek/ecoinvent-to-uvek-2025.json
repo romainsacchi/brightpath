@@ -136021,6 +136021,90 @@
       "reference product": "mine pit water management",
       "unit": "cubic meter"
     },
+    "clic-mountain-pass-separation-brine-pond": {
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (separation, rows 78–85)",
+        "https://acs.figshare.com/articles/6127844 (Marx et al., Table S12)",
+        "https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf (findings 15d, 17d, 30 and Table 3)",
+        "https://www.sec.gov/Archives/edgar/data/1489137/000148913714000058/mcp331201410q.htm (2014 first-quarter evaporation and off-site disposal)",
+        "https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm (2010 engineering study, 30-year plan)",
+        "https://www.naue.com/global-en/products/geosynthetic-barriers/bentofix (bentonite and PP liner layers)"
+      ],
+      "inputs": [
+        {
+          "amount": 0.06714818328431837,
+          "location": "RER",
+          "name": "Polyethylene, HDPE, granulate, at plant",
+          "reference product": "Polyethylene, HDPE, granulate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.009202162982639218,
+          "location": "RER",
+          "name": "Polypropylene, granulate, at plant",
+          "reference product": "Polypropylene, granulate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.07635034626695758,
+          "location": "RER",
+          "name": "Extrusion, plastic film",
+          "reference product": "Extrusion, plastic film",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.14416722006134775,
+          "location": "DE",
+          "name": "Bentonite, at mine",
+          "reference product": "Bentonite, at mine",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.09991666666666667,
+          "location": "US",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 30,
+          "location": "CH",
+          "name": "Disposal, sludge, NaCl electrolysis, 0% water, to residual material landfill",
+          "reference product": "Disposal, sludge, NaCl electrolysis, 0% water, to residual material landfill",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.97,
+          "categories": [
+            "air"
+          ],
+          "name": "Water",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        },
+        {
+          "amount": 0.4601081491319609,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Occupation, dump site",
+          "type": "biosphere",
+          "unit": "square meter-year"
+        }
+      ],
+      "location": "US",
+      "name": "Separation brine management, lined evaporation pond, Mountain Pass",
+      "rationale": "CLIC 4804 retains separate chlorine and caustic supplies. Use the documented Mountain Pass disposal route for pretreated separation liquor instead of adding the original study's planned chlor-alkali recycling loop. Model one cubic metre of received liquor in a lined pond at the permitted net evaporation rate, with the stated double HDPE and clay liner. Estimate pumping with a 22-metre head and 60 percent efficiency. Spread the liner over a 30-year operating scenario. Use the permit's historical average dissolved-solids concentration and the native non-mercury brine-sludge landfill as a mineral residue proxy for closure in an approved containment unit. Retain the original wastewater volume and separate reagents, steam, electricity and cracking paste. There is no recovered-salt or water credit. The replacement represents the historical disposal scenario. Actual recycling and off-site disposal shares, residue speciation, radionuclide fate and site-specific long-term releases are unquantified.",
+      "reference product": "separation brine management",
+      "unit": "cubic meter"
+    },
     "clic-municipal-wastewater-treatment-class-4-plant-gate": {
       "evidence": [
         "https://doi.org/10.1039/D0SE01637C",

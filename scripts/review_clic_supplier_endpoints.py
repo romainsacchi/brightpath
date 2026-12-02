@@ -18892,6 +18892,84 @@ def _reviewed_mountain_pass_mine_water():
     }
 
 
+def _reviewed_mountain_pass_separation_brine():
+    """Represent historical lined-pond disposal for the treated separation stream."""
+    reason = (
+        "CLIC 4804 retains separate chlorine and caustic supplies. Use the documented Mountain Pass disposal "
+        "route for pretreated separation liquor instead of adding the original study's planned chlor-alkali "
+        "recycling loop. Model one cubic metre of received liquor in a lined pond at the permitted net "
+        "evaporation rate, with the stated double HDPE and clay liner. Estimate pumping with a 22-metre head "
+        "and 60 percent efficiency. Spread the liner over a 30-year operating scenario. Use the permit's "
+        "historical average dissolved-solids concentration and the native non-mercury brine-sludge landfill as a "
+        "mineral residue proxy for closure in an approved containment unit. Retain the original wastewater volume and "
+        "separate reagents, steam, electricity and cracking paste. There is no recovered-salt or water credit. "
+        "The replacement represents the historical disposal scenario. Actual recycling and off-site disposal "
+        "shares, residue speciation, radionuclide fate and site-specific long-term releases are unquantified."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (separation, rows 78–85)",
+        "https://acs.figshare.com/articles/6127844 (Marx et al., Table S12)",
+        "https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf"
+        " (findings 15d, 17d, 30 and Table 3)",
+        "https://www.sec.gov/Archives/edgar/data/1489137/000148913714000058/mcp331201410q.htm"
+        " (2014 first-quarter evaporation and off-site disposal)",
+        "https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm"
+        " (2010 engineering study, 30-year plan)",
+        "https://www.naue.com/global-en/products/geosynthetic-barriers/bentofix (bentonite and PP liner layers)",
+    ]
+    residue_kg = 30
+    evaporated_m3 = (1_000 - residue_kg) / 1_000
+    occupation = evaporated_m3 / (83 * 0.0254)
+    liner_area = occupation / 30
+    liner_polyethylene = (80 + 60) * 0.0000254 * 950 + 1  # Include 1 kg/m² for the drainage geonet.
+    pumping_kwh = 1_000 * 9.81 * 22 / (0.6 * 3_600_000)
+    return {
+        "recipe_id": "clic-mountain-pass-separation-brine-pond",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Separation brine management, lined evaporation pond, Mountain Pass",
+            "reference product": "separation brine management",
+            "location": "US",
+            "unit": "cubic meter",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Polyethylene, HDPE, granulate, at plant", "RER", "kilogram", liner_area * liner_polyethylene),
+                    ("Polypropylene, granulate, at plant", "RER", "kilogram", liner_area * 2 * 0.3),
+                    ("Extrusion, plastic film", "RER", "kilogram", liner_area * (liner_polyethylene + 2 * 0.3)),
+                    ("Bentonite, at mine", "DE", "kilogram", liner_area * 2 * 4.7),
+                    ("Electricity, medium voltage, at grid", "US", "kilowatt hour", pumping_kwh),
+                    (
+                        "Disposal, sludge, NaCl electrolysis, 0% water, to residual material landfill",
+                        "CH",
+                        "kilogram",
+                        residue_kg,
+                    ),
+                )
+            ]
+            + [
+                {
+                    "name": "Water",
+                    "categories": ["air"],
+                    "unit": "cubic meter",
+                    "type": "biosphere",
+                    "amount": evaporated_m3,
+                },
+                {
+                    "name": "Occupation, dump site",
+                    "categories": ["natural resource", "land"],
+                    "unit": "square meter-year",
+                    "type": "biosphere",
+                    "amount": occupation,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -19192,6 +19270,7 @@ def reviewed_clic_recipe_alternatives():
     ]
     return {
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
+        ("bp-35c7a09fc71ff9db", 4804): _reviewed_mountain_pass_separation_brine(),
         "bp-3f469d7044efc437": _reviewed_liquid_industrial_epoxy_coating(),
         "bp-03942baa1554f280": {
             "recipe_id": "clic-genesis-airframe-carbon-epoxy-prepreg",

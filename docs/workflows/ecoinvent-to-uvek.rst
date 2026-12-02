@@ -9823,7 +9823,8 @@ and leaves the dissolved material onsite. It gives no freshwater credit and
 does not quantify later runoff, infiltration or resuspension.
 The targeted nine-record replay passed eight inventories individually and
 three with their dependencies. The mining inventory (4801) is the newly
-complete chain. The separation wastewater link still blocks six chains.
+complete chain from the mine-water decision. At that point the separation
+wastewater link still blocked six chains.
 `Lai et al., rare earth workbook, PR2_REO_US_Mt.Pass_Bastnaesite, row 15 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 162 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `Marx et al., supporting information, Tables S6–S7 and reference 26 <https://doi.org/10.1021/acssuschemeng.7b04165.s001>`_,
@@ -9857,13 +9858,40 @@ technology identified in the engineering study underlying the chlorine
 mass calculation. The 3.10 cut-off market splits into two regional
 suppliers in 3.12. Both links keep the same gas mass and use the native
 European plant, which has its own energy, brine and coproduct accounting.
-The separation wastewater remains open. Marx et al. send its brine to
-salt recovery and reagent recycling. A model for that separate service
-needs its own treatment inputs and residues and must account for the
-chlorine and caustic supply already listed in the foreground.
+Marx et al. send the separation brine to salt recovery and reagent
+recycling. The foreground buys chlorine and caustic separately. For the
+brine link, the conversion uses the documented historical disposal route
+for pretreated separation wastewater. The California permit records
+about 30 kg of dissolved solids per cubic metre and directs this stream
+to lined evaporation ponds. The operator's 2014 filings document pond
+disposal and off-site removal of excess wastewater while the recycling
+plant was being commissioned. The chosen scenario uses the on-site ponds.
 `Marx et al., Tables S12 and S20 <https://acs.figshare.com/articles/6127844>`_,
 `SRK engineering study, Table 8.2 and section 9.4 <https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm>`_,
 `RAWCLIC rare earth workbook, Mountain Pass rows 78 and 85 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
+
+The medium-confidence helper uses the permit's net evaporation rate and
+double liner dimensions. It models 0.97 m³ of evaporated water and about
+0.46 m²·years of pond area per cubic metre of brine. The liner inputs
+assume 30 years of operation at that evaporation rate. Pumping uses an
+estimated 22 m head and 60% efficiency. The preliminary closure plan
+consolidated pond residues in an approved contained unit. The helper uses
+native non-mercury brine-sludge landfill as the mineral residue proxy.
+Actual operating shares, radionuclide fate and site-specific long-term
+releases remain unquantified. The original brine volume, reagent
+purchases, energy and cracking-paste disposal all remain in the model.
+This disposal scenario gives no recovered reagent or water credit.
+The local UVEK 2025 EF v3.1 climate calculation gives 9.28 kg CO₂e per
+cubic metre of brine, of which 9.03 kg comes from the residue proxy.
+That is 0.41 kg CO₂e per kilogram of the separation inventory's oxide
+output on the archived volume basis. The calculation checks the modelled
+climate contribution. The site's residue composition remains uncertain.
+`Lahontan permit R6V-2005-0011, findings 15d, 17d, 30 and Table 3 <https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf>`_,
+`Molycorp first-quarter 2014 operating report, pp. 35–36 <https://www.sec.gov/Archives/edgar/data/1489137/000148913714000058/mcp331201410q.htm>`_.
+
+All nine inventories passed a UVEK 2025 dry run with their dependencies.
+The separation link completed 4804, 4805, 4808, 4810, 4818 and 4820.
+The replay took 32 seconds.
 
 The archived chlorine and caustic purchases are close to the mass ratio
 of their paired chlor-alkali outputs. The current Mountain Pass operation
@@ -9887,7 +9915,7 @@ production. The rating and the permitted throughput bound equipment size
 and leave operating electricity and steam per cubic metre unknown. A
 model still needs those measurements and the mass and fate of the treatment
 residues. The historical inventory also needs consistent accounting for
-its existing reagent purchases if the treatment route changes.
+its existing reagent purchases if the recycling route is modelled.
 `Mountain Pass 2025 technical report, Table 10-17 and section 14.5 <https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm>`_,
 `Mojave Desert Air Quality Management District, crystallizer permit B014219, conditions 3 and 5 <https://records.mdaqmd.ca.gov/permit/download/B014219>`_,
 `RAWCLIC rare earth workbook, Mountain Pass rows 78–85 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
@@ -11164,7 +11192,7 @@ their packaged coefficients match the authored values across Python
 versions. Exact provenance checks had rejected both recipes because
 the sums differed at floating-point precision. The replay verified
 the five SHIFT6m chains and two Mountain Pass chains (4802 and 4803).
-The other seven Mountain Pass chains in the replay still depend on
+At that point seven Mountain Pass chains in the replay still depended on
 reviewed routing and treatment for the mining or separation wastewater.
 In total, 14 of the 16 records passed individually and nine passed
 with their dependencies. The targeted replay took 31 seconds.
