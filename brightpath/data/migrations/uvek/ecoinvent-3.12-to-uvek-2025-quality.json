@@ -406653,20 +406653,24 @@
       }
     },
     "bp-bbe2018871b46ec4": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 9},"identity": ["treatment of waste copper, municipal incineration FAE","waste copper","CH","kilogram"],"inventory_sha256": "2df4bdf8704b0320e607e2aeaa59694b9c52403c413ce78b90ab6a2c3723c1ff","metadata_sha256": "b2f88ad6a4f5ae39ef54eae34f860b91f14f1d39030d70bbde095fa1f222636f","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "solar plant material retirement after removal",
+      "fingerprint": "2b24d0584a7ee76f8b62d703f4eaaef5345008e2a7a8539ee38be67101bf2069",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (solar plant construction and retirement, records 1839 and 1840)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, nine-hour plant, non-reinforcing steel and copper)",
+        "Exact ecoinvent 3.9 and 3.12 cut-off treatment routes and native UVEK 2025 Swiss dry-metal services"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
         }
       ],
-      "disposition": "reject",
-      "family": "building demolition versus waste treatment",
-      "fingerprint": "e9c7bbc4241f5f72747f94564468fc4fd13b2670b40bcb699f10d2ddcc31dc0f",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "reason": "The archived solar plant disposal scenario sends the full installed copper mass to the Swiss scrap market, which routes it to municipal incineration with fly-ash extraction in both source releases. Use the copper-specific native Swiss incineration and residue handling service for that scenario. The linked treatment starts at waste receipt and uses native ash management. The original treatment hands recovered copper to cut-off stock. This foreground requests a treatment service and has no recovered copper output or credit. Keep the recorded mass as positive treatment demand. The link represents the published disposal scenario. Actual treatment of isolated copper can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste copper","waste copper","CH","kilogram"],"inventory_sha256": "99c7947c2ad0db91287b135eead8033ec8d945a0c761b4c3d5a6cbe1ff7a49d8","metadata_sha256": "d06e74f5f40044489f7a8deeb5cead132f9583cd369fa54f7b573bd290159b89","reference_outputs": [[-1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Disposal, concrete, as building waste","Disposal, concrete, as building waste","CH","kilogram"],"inventory_sha256": "8a8111b7899bc75bc1444e0413e69ee7f10f4db15ef75866a82db4384e32328d","metadata_sha256": "197c28fc6e958105e782dc712870b3cbd754b6006bfb10944cfb5912b5364006","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 5},"identity": ["Disposal, copper, 0% water, to municipal incineration","Disposal, copper, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "fc5174618c5a3acf5b54ab04c43f63f4bcfea29944dd74d8e8ba2915f1c0ed74","metadata_sha256": "f91b1723e82a0184068c563a3c2b26fabae1f80ed3726f6492e45189897ca1f4","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -485486,14 +485490,24 @@
       }
     },
     "bp-e13cda86901e7d49": {
-      "disposition": "reject",
-      "family": "waste treatment and delivery boundary",
-      "fingerprint": "3400ccdd528a2493bb589c22fbc5f97e982d34d9618b6abe01f66204743a8066",
-      "reason": "The ecoinvent waste-steel market collects waste already generated, includes delivery, and sends it to a treatment mix. The UVEK building-waste dataset charges deconstruction and models different disposal steps. Substituting it would introduce a building-stage burden and remove the original delivery and treatment mix.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "solar plant material retirement after removal",
+      "fingerprint": "d30fb0e26038725c9fff64c5af57f37bb884cf2e21f3b89f099da494d9ddcfa5",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (solar plant construction and retirement, records 1839 and 1840)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, nine-hour plant, non-reinforcing steel and copper)",
+        "Exact ecoinvent 3.9 and 3.12 cut-off treatment routes and native UVEK 2025 Swiss dry-metal services"
+      ],
+      "foregrounds": [
+        {"code": "clic-96d08f7773175683b76fb8dfeae7b1db","identity": ["treatment of concentrating solar power plant, 110 MW","concentrating power plant, 110 MW","CH","unit"]
+        }
+      ],
+      "reason": "The solar plant retirement accounts for all installed non-reinforcing steel and cast iron. Use native Swiss dry-steel landfill for the predominant disposal route of the migrated waste market. The native service starts at waste receipt and uses its own generic steel composition, landfill operation and leaching. The source also includes collection and fly-ash extraction incineration. Preserve the retired metal mass as positive treatment demand and keep reinforcing steel separate.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste steel","waste steel","CH","kilogram"],"inventory_sha256": "7ef78854c222fee66da0c18ca99b12668b21b6cd29e46770345a140b66c9e179","metadata_sha256": "d65a54958dbabc0ec64e452a0e4d9a71882dc822c199e5baf6f4e376b6386d30","reference_outputs": [[-1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Disposal, steel, as building waste","Disposal, steel, as building waste","CH","kilogram"],"inventory_sha256": "8272f2818695a4ae19a3d05357a0da72cec65af3090e380a8e7c790206118b6a","metadata_sha256": "aa573cdaec101caafc135ece0360ada182fba76a42dac7d05d2e8778262ef9e7","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 18},"identity": ["Disposal, steel, 0% water, to construction waste landfill","Disposal, steel, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "415cf8e97b28d0887451c20f32e068d4585d9a0f32f705886929d063f95d97ae","metadata_sha256": "e41aa2df1e7ec8f51fb9e4ddf09191f6e6484a03cc9a21ab14c4afaec630143f","reference_outputs": [[1.0,true]]
         }
       }
     },

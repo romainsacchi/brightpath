@@ -7566,6 +7566,17 @@ scenario after removal. It assigns crushing and mixed rubble treatment
 per kilogram of discarded reinforcement and ends at the recycling
 cut-off. The concrete remains a separate waste stream. The helper
 excludes demolition and carries no credit for steel made from the scrap.
+
+The remaining steel and cast iron match the separately weighed scrap
+steel. The installed copper matches the separate copper waste. Use the
+native Swiss dry-steel landfill for the predominant steel route and
+the copper-specific incineration service for the archived copper
+disposal scenario. Both services begin at waste receipt. The original
+steel market also includes incineration. Native copper incineration
+uses its own ash treatment, while the original treatment passes
+recovered copper to cut-off stock. The converted foreground retains
+both treatment demands on their original mass basis and adds no
+demolition or recovered metal credit.
 `Gasa et al., Table 2 and the decommissioning boundary <https://doi.org/10.1016/j.est.2022.105219>`_,
 `FOEN construction-waste inventory, Table 1 and Figures 40 and 45 <https://www.bafu.admin.ch/dam/en/sd-web/AZteNSLIvKfD/harmonisierte-oekobilanzen-der-entsorgung-von-baustoffen.pdf>`_,
 `Published CLIC archive, records 1839 and 1840 <https://zenodo.org/records/24278693>`_.

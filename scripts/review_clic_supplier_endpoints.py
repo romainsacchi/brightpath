@@ -18059,6 +18059,39 @@ def reviewed_clic_endpoints():
             "evidence": reinforcing_steel_evidence,
         },
     }
+    solar_metal_evidence = [
+        "https://zenodo.org/records/24278693 (solar plant construction and retirement, records 1839 and 1840)",
+        "https://doi.org/10.1016/j.est.2022.105219 (Table 2, nine-hour plant, non-reinforcing steel and copper)",
+        "Exact ecoinvent 3.9 and 3.12 cut-off treatment routes and native UVEK 2025 Swiss dry-metal services",
+    ]
+    reviews["bp-e13cda86901e7d49"] = {
+        "target": _native("Disposal, steel, 0% water, to construction waste landfill", "CH", "kilogram"),
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The solar plant retirement accounts for all installed non-reinforcing steel and cast iron. "
+            "Use native Swiss dry-steel landfill for the predominant disposal route of the migrated waste market. "
+            "The native service starts at waste receipt and uses its own generic steel composition, landfill "
+            "operation and leaching. The source also includes collection and fly-ash extraction incineration. "
+            "Preserve the retired metal mass as positive treatment demand and keep reinforcing steel separate."
+        ),
+        "evidence": solar_metal_evidence,
+    }
+    reviews["bp-bbe2018871b46ec4"] = {
+        "target": _native("Disposal, copper, 0% water, to municipal incineration", "CH", "kilogram"),
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": (
+            "The archived solar plant disposal scenario sends the full installed copper mass to the Swiss scrap "
+            "market, which routes it to municipal incineration with fly-ash extraction in both source releases. "
+            "Use the copper-specific native Swiss incineration and residue handling service for that scenario. "
+            "The linked treatment starts at waste receipt and uses native ash management. The original treatment "
+            "hands recovered copper to cut-off stock. This foreground requests a treatment service and has no "
+            "recovered copper output or credit. Keep the recorded mass as positive treatment demand. "
+            "The link represents the published disposal scenario. Actual treatment of isolated copper can differ."
+        ),
+        "evidence": solar_metal_evidence,
+    }
     return reviews
 
 
