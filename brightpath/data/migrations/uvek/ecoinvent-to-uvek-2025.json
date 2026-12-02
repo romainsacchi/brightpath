@@ -987873,6 +987873,11 @@
     {
       "family": "ecoinvent",
       "system_model": "cutoff",
+      "version": "3.5"
+    },
+    {
+      "family": "ecoinvent",
+      "system_model": "cutoff",
       "version": "3.6"
     },
     {

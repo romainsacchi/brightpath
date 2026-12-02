@@ -551,6 +551,9 @@ def _build_historical_review_resources(
         },
         target={"family": "uvek", "version": UVEK_VERSION, "system_model": UVEK_SYSTEM_MODEL},
     )
+    # The 3.5 entry uses the packaged 3.5 → 3.6 migration to reach the hub.
+    # Exact 3.5 catalog identities are supplied through the local catalog provider.
+    technosphere["source_profiles"].insert(0, {"family": "ecoinvent", "version": "3.5", "system_model": "cutoff"})
     method_counts: Counter[str] = Counter()
     confidence_total = 0.0
     for source in sorted(technosphere_sources, key=_technosphere_key):

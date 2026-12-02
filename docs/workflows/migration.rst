@@ -274,6 +274,9 @@ No resources are advertised for:
 The forward route covers the packaged ecoinvent 3.6–3.12 cut-off catalogs,
 including 3.9.1 and 3.10.1, and UVEK 2025/2026. The cross-family substitution
 is approximate and subject to exact source and target catalog validation.
+For ecoinvent 3.5 cut-off, supply exact local 3.5 technosphere and biosphere
+catalogs through ``BRIGHTPATH_REFERENCE_DIR``. The route uses the packaged
+3.5→3.6 migration and the subsequent releases to reach the 3.12 hub.
 
 Reviewed UVEK-to-ecoinvent cut-off exports use independently authored directional
 rules and optional foreground recipes. See :doc:`uvek-export`. Both UVEK

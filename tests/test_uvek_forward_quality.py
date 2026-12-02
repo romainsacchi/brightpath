@@ -7966,6 +7966,8 @@ def test_legacy_omission_cannot_discard_an_environmental_contribution():
         ("bp-e0d99723a54a3a56", "curing agent", 0.02, "2,4,6-tris(dimethylaminomethyl)phenol"),
         ("bp-89484aa3a547e45c", "wave energy converter", 5625, "Transport, transoceanic freight ship"),
         ("bp-89484aa3a547e45c", "wave energy converter", 257171610, "Transport, transoceanic freight ship"),
+        ("bp-6486e8e7fd39dc3e", "co-firing wood and coal power plant, 50-50", 2, "Hard coal mix, at regional storage"),
+        ("bp-7431264e8037a627", "co-firing wood and coal power plant, 80-20", 3, "Water, decarbonised, at plant"),
     ],
 )
 def test_image_and_tiam_approved_purchases_preserve_quantity(rule_id, owner_name, amount, product):

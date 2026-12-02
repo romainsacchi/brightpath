@@ -29,6 +29,27 @@ def issue_codes(plan):
     return {issue.code for issue in plan.report.issues}
 
 
+def test_35_reaches_uvek_2026_through_312_hub_and_uvek_2025():
+    source = background("3.5")
+    target = background("2026", "3.10", family="uvek", biosphere_family="ecoinvent")
+    plan = plan_background_migration(source, target, policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN))
+
+    assert plan.executable
+    assert plan.source.technosphere == source.technosphere
+    assert [(step.source_version, step.target_version) for step in plan.technosphere_steps] == [
+        ("3.5", "3.6"),
+        ("3.6", "3.7"),
+        ("3.7", "3.8"),
+        ("3.8", "3.9"),
+        ("3.9", "3.10"),
+        ("3.10", "3.11"),
+        ("3.11", "3.12"),
+        ("3.12", "2025"),
+        ("2025", "2026"),
+    ]
+    assert (plan.biosphere_steps[0].source_version, plan.biosphere_steps[0].target_version) == ("3.5", "3.6")
+
+
 def test_exact_patch_versions_are_preserved_while_resource_series_are_resolved():
     source = background("3.10.1", "3.10.1")
     target = background("3.11", "3.11")

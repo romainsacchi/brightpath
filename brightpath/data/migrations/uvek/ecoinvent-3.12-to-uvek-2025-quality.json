@@ -69104,7 +69104,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -69118,9 +69119,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -89864,7 +89869,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -89886,9 +89892,13 @@
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","FR","kilogram"],"inventory_sha256": "487037ebf0ee97f55a26f73d18418e6ccc97316455a4eaf2c4cb0d66b0b835e2","metadata_sha256": "992ae20e796583a9649ef56cb7ff4dff115c0b112486104922ba8a6d6fdb43f8","reference_outputs": [[1.0,true]]
         },
@@ -96272,7 +96282,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -96292,9 +96303,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","CN","kilogram"],"inventory_sha256": "d6853b3fff5eda283a5407dd39691cb4e3538e09e613442fdc00226075263491","metadata_sha256": "dd345fcd71597f185cb2812672151f1fc22d4a5f002515b6cd5f99ad2e338265","reference_outputs": [[1.0,true]]
         },
@@ -130742,7 +130757,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -130756,9 +130772,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -160021,7 +160041,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -160035,9 +160056,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -182108,7 +182133,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -182122,9 +182148,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -216389,7 +216419,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -216403,9 +216434,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -228843,7 +228878,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -228865,9 +228901,13 @@
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","ES","kilogram"],"inventory_sha256": "6c3764dc3cda7b9c28a276410792f9c7b6fa1f9e0032c88f5f9ab88ebcd2a46d","metadata_sha256": "c11a3be00b1c7ad521993ebd319dafaded2de340ac23ee4c11184ef496524a7e","reference_outputs": [[1.0,true]]
         },
@@ -251387,7 +251427,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -251407,9 +251448,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","RU","kilogram"],"inventory_sha256": "f6ba9266fa08d107f6c91c7e6753377dc6b999e260ddaacb0016fb7d93e26c82","metadata_sha256": "e51fabbb433b6ca27bf227bfdaec0558923a768bf862d3b387ac1c518d9a732d","reference_outputs": [[1.0,true]]
         },
@@ -253344,7 +253389,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -253364,9 +253410,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","BR","kilogram"],"inventory_sha256": "d0b32ac2b6c8a5e69ac110ee81771964cf0c78060309b38969991ab055163879","metadata_sha256": "dbc7bda02bade6c2a7658baaa7c6d07f622350388636622756181f815531a8ed","reference_outputs": [[1.0,true]]
         },
@@ -253627,7 +253677,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -253641,9 +253692,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -281952,7 +282007,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -281966,9 +282022,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -337010,7 +337070,8 @@
         "https://zenodo.org/records/24278693 (generation records 1614, 2092, 2949 and 2950)",
         "Exact ecoinvent 3.12 cut-off decarbonised water markets and producers checked read-only",
         "Exact UVEK 2025 European decarbonised water at plant, treatment and residual handling",
-        "Published CLIC archive 24278693, reviewed positive purchases in records 43, 44, 47, 48, 49, 52, 53, 55, 56, 1362, 1604, 2045, 2156, 2157, 2158, 2202, 2203, 2244, 2245, 2246, 2247, 2251"
+        "Published CLIC archive 24278693, reviewed positive purchases in records 43, 44, 47, 48, 49, 52, 53, 55, 56, 1362, 1604, 2045, 2156, 2157, 2158, 2202, 2203, 2244, 2245, 2246, 2247, 2251",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "a53822cd3694969294d38070e8f9d718","identity": ["photovoltaic laminate, micro-Si, at plant","photovoltaic laminate, micro-Si, at plant","CN","square meter"]
@@ -337068,9 +337129,13 @@
         {"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]
         },
         {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The original polyvinylbutyral inventory explicitly buys factory-gate decarbonised water and models treatment of the used water separately. Restore the native European treatment of water by kilogram. It includes lime, other treatment chemicals and handling of the resulting solids. The market uses a different electricity and residual-mass model. Keep the foreground's separate wastewater treatment after the water is used. The micro-Si models use the same native decarbonised water separately from deionised water. The reviewed biomethane and synthetic-natural-gas generation inventories buy industrial decarbonised water by kilogram. Each source market forwards one treatment-plant output. The native European plant carries out the same lime treatment and includes the handling of associated residues. It uses its own treatment inputs, freight and waste management assumptions. Keep the recorded water mass and the separate plant auxiliaries and capture services. The reviewed CLIC power generation, fuel fabrication, algae cultivation and chemical inventories buy Swiss-labelled decarbonised water by mass. Use the native European supply with industrial carbonate removal and handling of treatment residues. Preserve the Swiss market quantities and keep any separate water procurements or wastewater discharges. The input power, freight and residues follow the native model.",
+      "reason": "The original polyvinylbutyral inventory explicitly buys factory-gate decarbonised water and models treatment of the used water separately. Restore the native European treatment of water by kilogram. It includes lime, other treatment chemicals and handling of the resulting solids. The market uses a different electricity and residual-mass model. Keep the foreground's separate wastewater treatment after the water is used. The micro-Si models use the same native decarbonised water separately from deionised water. The reviewed biomethane and synthetic-natural-gas generation inventories buy industrial decarbonised water by kilogram. Each source market forwards one treatment-plant output. The native European plant carries out the same lime treatment and includes the handling of associated residues. It uses its own treatment inputs, freight and waste management assumptions. Keep the recorded water mass and the separate plant auxiliaries and capture services. The reviewed CLIC power generation, fuel fabrication, algae cultivation and chemical inventories buy Swiss-labelled decarbonised water by mass. Use the native European supply with industrial carbonate removal and handling of treatment residues. Preserve the Swiss market quantities and keep any separate water procurements or wastewater discharges. The input power, freight and residues follow the native model. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","CH","kilogram"],"inventory_sha256": "c91d23d911dd017d75b56ee27c5374f28f82bc531577124b524cf09f51ec3a24","metadata_sha256": "b42c3ee8eefeef74ec9f691c6b496092ff9898b72358c351e9290bbb2d5168c1","reference_outputs": [[1.0,true]]
         },
@@ -356034,7 +356099,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -356048,9 +356114,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -359664,7 +359734,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -359684,9 +359755,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","IN","kilogram"],"inventory_sha256": "028afe3b31a8c6b55d62365ffb2d13e52f2fb62f2e8f6eb6a1993de5902f97aa","metadata_sha256": "7b86eb41211a7c95eb199d103e2a6ffbe95d37849bf0b09004a0f4eb5875e84c","reference_outputs": [[1.0,true]]
         },
@@ -388332,7 +388407,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -388354,9 +388430,13 @@
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","DE","kilogram"],"inventory_sha256": "b019cbd098040358922806d53c0b8e8ab48b7b6ecc23c6b2c4fb1016d64eb0ff","metadata_sha256": "74d3ffdf82441d5b8bf8864ddfbbc9670cfa1eb99b348cce15672b37ced9e867","reference_outputs": [[1.0,true]]
         },
@@ -413160,7 +413240,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -413180,9 +413261,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","CA","kilogram"],"inventory_sha256": "0b193e4424b15f48a74ff3326e8cfaf2039f0a84a8935d9604102d92398534a8","metadata_sha256": "2df47d8d0d5107cae8411ee95d3766a286c40922c0212290e1dcbef83fddfb3e","reference_outputs": [[1.0,true]]
         },
@@ -425354,7 +425439,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -425376,9 +425462,13 @@
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","GB","kilogram"],"inventory_sha256": "fab6d2f8e801bb415150941bfb9ec77eb2298d4ce7ce4f084ae4312493c3f080","metadata_sha256": "b524e9fce2cab248626160f909f416a2d808779975903dd0d403adcbb8ebf74b","reference_outputs": [[1.0,true]]
         },
@@ -429235,7 +429325,8 @@
         "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
         "https://zenodo.org/records/24278693 (records 1316, 3821 and 3822)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical row 50)",
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors rows 47 and 78)"
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors rows 47 and 78)",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "a6324a7590b080ae174248cadb8bdbd1","identity": ["electricity production, at biomethane-fired combined cycle power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -429265,9 +429356,13 @@
         {"code": "c074980cd8bb5916835fe2df8a532cb2","identity": ["polyvinylidene fluoride production, organometallic polymerisation","polyvinylidene fluoride","Europe without Switzerland","kilogram"]
         },
         {"code": "ae76be8e81a05d15882c743338194025","identity": ["polyvinylidene fluoride production, gas-phase polymerisation","polyvinylidene fluoride","Europe without Switzerland","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The reviewed biomethane combined-cycle inventory buys decarbonised industrial water by mass. The source market passes through one decarbonised water producer at the plant. The native European model provides the same treated water by kilogram, uses lime, acid and iron chloride, and includes handling of the resulting residues. Its electricity, geography, transport and residue model differ. Keep the foreground water mass, boiler auxiliaries and emissions as recorded. The published LTO cell utility model uses the generic decarbonised-water purchase for its reviewed cell-only manufacturing water demand. The native European supplier provides the same selected treated-water proxy at the plant gate and includes lime treatment and residue handling. Preserve the archived kilograms and retain separate energy, cell materials and any reported waste. Actual plant water grade and treatment are unspecified. The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The three reviewed European PVDF syntheses explicitly purchase decarbonised process water separately from any ultrapure water and wastewater. Use the native European lime-treated water at the plant gate for those recorded positive kilograms. Keep the archived quantities and the distinct ultrapure or used-water exchanges.",
+      "reason": "The reviewed biomethane combined-cycle inventory buys decarbonised industrial water by mass. The source market passes through one decarbonised water producer at the plant. The native European model provides the same treated water by kilogram, uses lime, acid and iron chloride, and includes handling of the resulting residues. Its electricity, geography, transport and residue model differ. Keep the foreground water mass, boiler auxiliaries and emissions as recorded. The published LTO cell utility model uses the generic decarbonised-water purchase for its reviewed cell-only manufacturing water demand. The native European supplier provides the same selected treated-water proxy at the plant gate and includes lime treatment and residue handling. Preserve the archived kilograms and retain separate energy, cell materials and any reported waste. Actual plant water grade and treatment are unspecified. The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The three reviewed European PVDF syntheses explicitly purchase decarbonised process water separately from any ultrapure water and wastewater. Use the native European lime-treated water at the plant gate for those recorded positive kilograms. Keep the archived quantities and the distinct ultrapure or used-water exchanges. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","RoW","kilogram"],"inventory_sha256": "0d30fb28adfb05afc8441edf31f3453c77572abcbe34a867a69510a89c525e9c","metadata_sha256": "897a1f3e1b75828e1f68d8ef9be9b868394d8923e523e46abce7c7eaff094027","reference_outputs": [[1.0,true]]
         },
@@ -490198,7 +490293,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -490212,9 +490308,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -521998,7 +522098,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -522018,9 +522119,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","ZA","kilogram"],"inventory_sha256": "53ab612538195c46ccd97d6d7ab0ed86aa0758faf6ce879c7c18e6ac3cc23409","metadata_sha256": "8334506b5fa6e63040dfe0d85cb53739d4a310db29965b7d8d8d48c140086691","reference_outputs": [[1.0,true]]
         },
@@ -529923,7 +530028,8 @@
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., power plant variants)",
         "Exact UVEK 2025 UCTE coal storage and national supply inventories",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF worksheet, pig iron production, top gas recycling-blast furnace",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-steel.xlsx, TGR-BF-BOF+CCS worksheet, pig iron production, blast furnace, with top gas recycling, with carbon capture and storage",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "841501f003a3e4455b10e930499b79bd","identity": ["electricity production, at hard coal-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
@@ -529937,9 +530043,13 @@
         {"code": "f63ee7070e83786298f5defeb27657f7c1878a4472b2c9057790fd35d0989c3d","identity": ["pig iron production, top gas recycling-blast furnace","pig iron","GLO","kilogram"]
         },
         {"code": "d2052e762267809c94cd4b97cac3a23a43d44880aa4c4d3646c5b9fafa783da5","identity": ["pig iron production, blast furnace, with top gas recycling, with carbon capture and storage","pig iron","GLO","kilogram"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows.",
+      "reason": "The four Volkart power plant inventories use the same unburned European coal purchase. The two IGCC variants name the UCTE regional storage mix. The other variants select the same archived coal market and energy-to-mass convention. Restore the named supply per kilogram across the release-migration branches. Preserve the combined purchase and separate foreground freight, combustion and waste treatment. UVEK uses its own sourcing, delivery and storage model. The Harpprecht top-gas recycling blast-furnace inventories buy unburned European hard coal by kilogram. The migrated markets are branches of that purchase. Use the reviewed European hard-coal stock and keep the separate coke, heat, emissions and waste flows. The two retained CARMA co-firing records retain the hard-coal component as a separate regional purchase alongside a separate wood input. The same hard-coal market rule is already reviewed for the CARMA hard-coal generation records. Keep the recorded kilograms with the existing UVEK hard-coal storage proxy. Its blend, supplier geography and delivery differ from the historical market.",
       "recipe_alternative": {
         "evidence": ["https://zenodo.org/records/24278693 (record 4600)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 103)","https://doi.org/10.3390/su8080719 (section 3 and Figure 2)","https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.IT..27011210.1.QUANTITY_IN_100KG?startPeriod=2008&endPeriod=2015&format=SDMX-CSV (2010–2014 net national import masses for coking coal, CN 27011210)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (Table 3.6, export rail and full and empty voyages to southern Europe)","https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/OpenFile/BCGS_OF1988-23.pdf (Canadian export rail distances, Table 3)","https://minedocs.com/24/Elkview_TR_12312022.pdf (section 5.1, Elkview rail to Roberts Bank)","https://pancanal.com/wp-content/uploads/2022/03/2012-Table11.pdf (West Coast of Canada to Europe coal traffic)","https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf (Vancouver, Panama, Colón and Taranto port distances)","https://port.taranto.it/index.php/it/il-porto/11-il-porto/30-terminals (steelworks unloading terminal)","Exact UVEK 2025 mine and freight reference inventories"
         ],
@@ -542401,7 +542511,8 @@
         "https://zenodo.org/records/24278693 (records 43, 44, 47–49, 52–53, 55–56 and 1362)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (Volkart et al., European electricity and CCS system scope)",
         "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf (Appendix A.2)",
-        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only"
+        "Exact UVEK 2025 native supplier and each ecoinvent 3.12 cut-off market and treating production activity, verified read-only",
+        "Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc"
       ],
       "foregrounds": [
         {"code": "2892615c68bc178288c74d75f1ae181d","identity": ["electricity production, at hard coal-fired power plant, oxy, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
@@ -542421,9 +542532,13 @@
         {"code": "93894611ebc96ea40a411c4e66a6d4eb","identity": ["electricity production, at wood burning power plant","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "da4fe6d097d521d30270fe4f66bcd6f3","identity": ["electricity production, at wood burning power plant, post, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]
+        },
+        {"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]
         }
       ],
-      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment.",
+      "reason": "The nine Volkart European generating stations buy one industrial decarbonised-water product. The archive splits that demand across regional markets as part of version alignment. The methyl-viologen proxy uses the same treatment product from European market branches. Each exact hub market passes through carbonate-removal treatment for surface water. Use the same native European supplier already approved for the Swiss branches. It supplies water after industrial carbonate removal by kilogram and includes treatment of its own residues. Keep each recorded mass, other grades of water, foreground wastewater and capture process services. Electricity, sludge accounting, wastewater boundaries and withdrawals follow the native model. Water-stress comparisons specific to source regions are outside the scope of this European supply proxy. The source models direct electricity and a different mass of residue for its water treatment. The two retained CARMA co-firing records use the same decarbonised-water utilities as the CARMA hard-coal and biomass power inventory family. Keep each modelled kilogram and its existing UVEK decarbonised-water treatment basis. The native plant and water source differ from regional markets.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","US","kilogram"],"inventory_sha256": "7b29056145f58e21ebaafa5bf42cf4b37516287f22b165634c77e428251ca9f8","metadata_sha256": "222a20c5d5f3e6b28f4b300fbf2ce4b4f84c9ab658a276e8585dc7bc22c0d55e","reference_outputs": [[1.0,true]]
         },
