@@ -3028,6 +3028,17 @@ for the metal and the forming service.
 `US EPA, Metal Molding and Casting development document, section V, aluminium investment casting <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=40000V09.TXT>`_,
 `Wang et al., supporting information, Table S15 <https://doi.org/10.1016/j.jclepro.2020.121339>`_.
 
+The 2026 Alucast assessment reports current production capacity of
+200 tonnes per year and a proposed increase to 400 tonnes. It gives
+separate quantities for spent shell and core material, used wax,
+industrial rinses and other wastes. It confirms that about 1,200 cubic
+metres of current process water from pattern production, dewaxing and
+blasting go to a contractor. The destination process is unspecified.
+The proposed plant also uses some 3D-printed patterns. Its combined
+material totals and site-wide electricity increase do not isolate
+the lost-wax workload or reconcile the ceramic balance.
+`Alucast Tupesy 2026 capacity assessment, sections B.I.6, B.II and B.III <https://portal.cenia.cz/eiasea/download/RUlBX1pMSzEwNDZfb3puYW1lbmlET0NfMTQ2NzAwNzQyNjQ5MzIzMjQ0MzMucGRm/ZLK1046_oznameni.pdf>`_.
+
 The Li–O2 thermal pad (1155) retains the European glass fibre and German
 electronic-grade silicon specified in the original recipe. The two
 supplier links preserve the recorded masses and keep ABS, moulding and
@@ -3501,7 +3512,10 @@ R-132b also uses native Western European trichloroethylene and the native
 ultrapure water plant. The salt inventory uses the native Chinese
 phosphorus pentachloride supply specified in the earlier lithium-salt
 recipe. These links preserve the recorded input masses. The R-132b
-workbook's waste mass equals its combined acid and process-water inputs.
+workbook calculates the waste by subtracting product mass from all
+reactants and process water. It leaves the waste-treatment and notes
+cells blank. The residual equals the acid and water inputs because the
+workbook uses the same mass for trichloroethylene feed and product.
 A stoichiometric check shows the reported mass could include reaction
 hydrogen chloride, excess hydrogen fluoride and residual solvent.
 The US EPA documents acid recovery and residual treatment as separate
@@ -3511,6 +3525,7 @@ still needs confirmation of which streams were combined, any
 pretreatment and the basis for recording that mass as a wastewater volume.
 `Zhang et al., R-132b inputs and waste, workbook rows 34–44 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `US EPA, related fluorocarbon production and waste management <https://www.epa.gov/sites/production/files/2020-11/documents/perchloroethylene-trichloroethylene.pdf#page=69>`_,
+`Norphlet Chemicals, separate acid and reactant streams in a related process <https://patents.google.com/patent/US7405333B1/en>`_,
 `Li et al., Chinese phosphorus pentachloride in Table S13 <https://doi.org/10.1021/es4037786>`_.
 
 The sodium hexafluorophosphate inventory uses the same packed lime and
@@ -3915,6 +3930,16 @@ markets from those measured per kilogram of contained metal. Its
 and economic allocation behind the individual oxide inventories.
 The production inventories still contain upstream gaps, including
 treatment services and oxalic acid in the Fujian separation chain.
+The targeted UVEK 2025 replay accepts each oxide market and its
+calcium-reduction consumer individually. Both dependency chains stop at
+the Fujian separation inventory (4888), which requires Chinese oxalic
+acid production and a route for industrial sludge recorded as dried
+sewage sludge. The terbium chain also needs the global oxalic acid
+market in the separate solvent-extraction inventory (4865). Premise's
+current archive preparation still treats the two oxide purchases as
+background links. To use the reviewed published markets in Premise,
+the archive resolver needs to load those suppliers and their verified
+dependencies before the background conversion.
 `Published CLIC archive, records 3694, 3695, 4762 and 4772 <https://zenodo.org/records/24278693>`_,
 `RAWCLIC rare-earth workbook, RE_Market_GLO and AllocationDetails <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
 
@@ -4059,6 +4084,12 @@ ethylene glycol in 2024 from shared coal-based intermediate production.
 Product output confirms scale. An inventory would still need product-specific
 finishing inputs, shared precursor burdens, and waste and emissions on the
 same year and plant basis. Both Fujian supplier links remain open.
+Wang et al. provide a separate propylene oxidation inventory with
+reagent strengths and an explicit product reference. Its stack
+releases and wastewater quantities are attributed to ecoinvent.
+The steam input is reported by volume with no steam condition stated.
+An independently sourced helper for this route still needs process
+emissions, wastewater treatment and the steam energy basis.
 `National Standards Administration, GB/T 1626-2008, industrial oxalic acid <https://std.samr.gov.cn/gb/search/gbDetailed?id=ETjRkeMPuvc%3D&mode=p>`_,
 `Fengyuan prospectus, pp. 105–114, 144–145 and 230–231 <https://static.cninfo.com.cn/finalpage/2016-06-20/1202374794.PDF>`_,
 `Xiwang Sugar, measured 2016 glucose inventory, tables 3.4–3.5 <https://31495134.s21i.faiusr.com/61/ABUIABA9GAAgq4-kvgYoxI6hgQQ.pdf>`_,
@@ -4067,6 +4098,7 @@ same year and plant basis. Both Fujian supplier links remain open.
 `Fengyuan 2021 annual report, environmental disclosures <https://static.cninfo.com.cn/finalpage/2022-04-28/1213305195.PDF>`_,
 `Hualu Hengsheng acceptance report, sections 3.3–3.4, Tables 9-1 and 9-2 <https://www.hl-hengsheng.com/GSGG/2025-04-16/17489463-ccce-4160-a7ee-383ee2200199.pdf>`_,
 `Tongliao Jinmei 2024 production, operator's stock exchange filing <https://static.cninfo.com.cn/finalpage/2025-06-13/1223860451.PDF>`_.
+`Wang et al., oxalic acid background model, Table S10 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652620325117-mmc1.pdf#page=13>`_.
 
 The clay-leaching workbook buys dry ammonium sulfate. The native
 regional stock supplies the same salt by kilograms of nitrogen.
@@ -6887,9 +6919,16 @@ mobility. The regulator's 2026 Chambishi report describes an accidental
 discharge to surface water. A routine disposal model still needs zinc
 and arsenic release loads per kilogram of comparable wet tailings, with
 the receiving water compartment and time horizon of each load.
+Pre-incident monitoring in the same regulator report gives discharge
+downstream of the New Dam wetland. It gives a stream-wide flow from
+multiple sources. The Chambishi-North field study independently
+measures arsenic and zinc in groundwater. It gives concentrations at
+the sampled impoundment without the seepage flow needed to turn them
+into release loads per kilogram.
 `von der Heyden and New, Werner's Dam, Table 2 and section 4.4 <https://sadc-gla.org/sadcreports/ZAM21Zambia%20copperbeltgwpollution.pdf>`_,
 `Makangila et al., covered and exposed tailings tests <https://doi.org/10.1007/s10661-026-15932-8>`_,
 `Zambia Environmental Management Agency, Chambishi incident report <https://www.zema.org.zm/wp-content/uploads/2026/01/ESIIA-Report-for-the-Tailings-Dam-failure-at-Sino-Metals_Rev-2_05.01.26.pdf>`_.
+`Kříbek et al., Chambishi-North sampling and Table 4 <https://doi.org/10.1007/s00244-010-9604-4>`_.
 
 The same two cobalt inventories use native Swiss medium-voltage
 hydroelectricity for the documented mine power supply. The archive uses a
@@ -8176,6 +8215,15 @@ impact comparison provides a check on a future inventory. It cannot
 replace the direct-route material and utility data or specify the
 purge treatment for the selected plant design.
 `Kappenthuler et al., comparative assessment <https://doi.org/10.1016/j.jclepro.2018.07.284>`_.
+
+The separate process design in EP3634597B1 gives purified acid
+specifications, quantified streams through the flash separators and
+a distillation reflux ratio. The methane recovered in the first flash
+may be recycled or used as fuel. The example leaves the net methane
+purchase, recovery energy and fate of the sulfuric-acid bottoms
+undetermined. Those choices are needed before using the example as a
+cradle-to-gate supplier.
+`EP3634597B1, purified methanesulfonic acid, examples 1 and 2 <https://patents.google.com/patent/EP3634597B1/en>`_.
 
 The Pluronic P123 inventory (1166) records the same mass and treatment
 route for organic process waste as its published inventory table.

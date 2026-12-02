@@ -3745,7 +3745,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The sodium-ion workbook records R-132b process waste by mass and gives no composition or treatment destination. The waste mass equals the sum of the modelled hydrogen fluoride and process-water inputs. The archive records a volume of average wastewater. Confirm the composition, any chemical pretreatment and the basis for converting the waste mass to the archived wastewater volume.",
+      "basis": "The sodium-ion workbook calculates R-132b waste as total reactant and process-water mass minus product mass. The treatment and notes cells for that row are blank. The equal modelled trichloroethylene and product masses make the residual numerically equal to the hydrogen fluoride plus process water, without establishing its composition or phase. The archive assigns the residual to average wastewater by volume. Related industrial fluorination separates gaseous hydrogen chloride and recovers excess reactants. Confirm the actual aqueous stream, any pretreatment and the mass-to-volume basis before reusing average treatment.",
       "links": [
         {
           "consumer_id": 1330,
@@ -3755,7 +3755,8 @@
       ],
       "evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 1330, publication 4449)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical, rows 34–44)"
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical, AC44 mass-balance formula and blank treatment and note cells)",
+        "https://patents.google.com/patent/US7405333B1/en (separate hydrogen chloride and reactant streams in a related TCE fluorination process)"
       ]
     },
     {
