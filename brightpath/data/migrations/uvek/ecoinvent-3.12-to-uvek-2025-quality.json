@@ -186857,7 +186857,8 @@
       "fingerprint": "cc82c64d5023311715941b6feac39d5335f00cfdac6b2649cc4a4e91f86e4521",
       "foreground_scope_evidence": [
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, diesel, burned in single deck coach or urban bus",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, diesel, burned in heavy-duty vehicle"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, diesel, burned in heavy-duty vehicle",
+        "Premise lci-final-energy.xlsx node 2480, sha256 6ed3ca6072699534bd2f54a0a82ae61e56b45201bf298bced691db759be81499"
       ],
       "foregrounds": [
         {"code": "clic-f72e1c4570d65742804712e01a399cb3","identity": ["municipal waste incineration, at incineration plant, with semi-dry air pollution control, with flue gas condensation, with electricity and heat recovery","municipal solid waste","RER","kilogram"]
@@ -187241,9 +187242,11 @@
         {"code": "d37f10d87a5a247cb2ce698438e116952c2447e3341a03da0880d3e592278864","identity": ["diesel, burned in single deck coach or urban bus","heat","RER","megajoule"]
         },
         {"code": "4dd5e6867856b68afea01c605c75bd1c8b3b589fbe8808235e0029ff4f442b7f","identity": ["diesel, burned in heavy-duty vehicle","heat","RER","megajoule"]
+        },
+        {"code": "1a618e76145c42c20398e65229109280bc32b35f1c1d4e89e3747c9c095e79be","identity": ["diesel, burned in passenger car","heat","RER","megajoule"]
         }
       ],
-      "reason": "Both activities deliver fossil road diesel by kilogram and include depot and retail distribution. The Swiss and EU road-fuel grades have the same sulfur limit. The native Swiss stock includes Swiss and other European refinery supply. Its crude mix, refinery allocation and distribution differ from the source European market. Keep the foreground fuel demand and its separate fossil tailpipe emissions. The 66 reviewed Northern European waste-incineration foregrounds also use a positive kilogram input of the same delivered diesel. The native supply replaces the fuel supply only. The foreground's reported air emissions stay in place. Separate end-use and railway fuel markets remain outside the scope. The retained coach and heavy-duty vehicle inventories buy fossil road diesel separately from lifetime wear and air emissions. Use the approved low-sulfur native stock by kilogram.",
+      "reason": "Both activities deliver fossil road diesel by kilogram and include depot and retail distribution. The Swiss and EU road-fuel grades have the same sulfur limit. The native Swiss stock includes Swiss and other European refinery supply. Its crude mix, refinery allocation and distribution differ from the source European market. Keep the foreground fuel demand and its separate fossil tailpipe emissions. The 66 reviewed Northern European waste-incineration foregrounds also use a positive kilogram input of the same delivered diesel. The native supply replaces the fuel supply only. The foreground's reported air emissions stay in place. Separate end-use and railway fuel markets remain outside the scope. The retained coach and heavy-duty vehicle inventories buy fossil road diesel separately from lifetime wear and air emissions. Use the approved low-sulfur native stock by kilogram. The passenger-car end-use inventory uses the same delivered low-sulfur road fuel as the coach and heavy-duty cases. Preserve the recorded fuel mass and tailpipe emissions per megajoule.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","Europe without Switzerland","kilogram"],"inventory_sha256": "217aa774f4d1c2322d2860ad0cb6280a76f932eb884893df68450d3cf0ffbfbb","metadata_sha256": "93493fe0ea51e719bc9c2b9cc6b143a63bbb3975ac19d780b6d6c7ca1570fefc","reference_outputs": [[1.0,true]]
         },
@@ -239166,7 +239169,8 @@
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, hydrogen, used in a fuel cell in a passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, burned in passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, synthetic, burned in passenger car",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car",
+        "Premise lci-final-energy.xlsx node 2480, sha256 6ed3ca6072699534bd2f54a0a82ae61e56b45201bf298bced691db759be81499"
       ],
       "foregrounds": [
         {"code": "16e8b1fa7ca9014d716abede951f31dc","identity": ["transport, passenger bus, battery electric - battery-equipped trolleybus, LTO battery, 13m single deck urban bus","transport, passenger bus","RER","person kilometer"]
@@ -239866,9 +239870,11 @@
         {"code": "0520f1e2d86c24d522acdd39cd9d75fe5f51a4c44f12b2e002e30ba9c3595eb6","identity": ["compressed gas, synthetic, burned in passenger car","heat","RER","megajoule"]
         },
         {"code": "5513b297233562470f618fcc8e168e2ddebc4e0228614d28bf5d4a38ce398c65","identity": ["biomethane, burned in passenger car","heat","RER","megajoule"]
+        },
+        {"code": "1a618e76145c42c20398e65229109280bc32b35f1c1d4e89e3747c9c095e79be","identity": ["diesel, burned in passenger car","heat","RER","megajoule"]
         }
       ],
-      "reason": "The foreground buys R134a by kilogram for European passenger cars or buses and models its air releases separately. The source market buys virgin refrigerant and a reclaimed cut-off co-product. The recovered product carries no processing exchanges. Represent the virgin portion with native European R134a, apply the European Commission's one-percent reclaimed share of 2019 European supply, and transport the full supplied kilogram using the European supplier-to-factory scenario. The share is an all-use European estimate with incomplete 2019 reporting. Production mixes and freight differ from the global market. Fifty-two European lorry freight inventories use the same refrigerant for cabin cooling. The published vehicle model specifies the truck refill and leakage separately, and the two archived exchange amounts retain that basis. Reuse the existing European delivered R134a recipe for the positive purchases and retain the direct releases. The European reclaimed share and delivery are the existing all-use procurement assumptions. The industrial heat pumps and the electric tram buy replacement R134a refrigerant separately from their direct refrigerant releases. Reuse the European delivered refrigerant recipe, which uses all-use reclaimed supply statistics. European refrigerant and distribution represent the generic market. Keep the recorded kilograms, the separate equipment or vehicle supply and the direct refrigerant releases. This scope covers refrigerant used in the cooling or heat-pump circuit. The retained vehicle inventories buy R134a for their air-conditioning model and record refrigerant emissions separately. Reuse the approved same-chemical supply by kilogram and preserve emissions.",
+      "reason": "The foreground buys R134a by kilogram for European passenger cars or buses and models its air releases separately. The source market buys virgin refrigerant and a reclaimed cut-off co-product. The recovered product carries no processing exchanges. Represent the virgin portion with native European R134a, apply the European Commission's one-percent reclaimed share of 2019 European supply, and transport the full supplied kilogram using the European supplier-to-factory scenario. The share is an all-use European estimate with incomplete 2019 reporting. Production mixes and freight differ from the global market. Fifty-two European lorry freight inventories use the same refrigerant for cabin cooling. The published vehicle model specifies the truck refill and leakage separately, and the two archived exchange amounts retain that basis. Reuse the existing European delivered R134a recipe for the positive purchases and retain the direct releases. The European reclaimed share and delivery are the existing all-use procurement assumptions. The industrial heat pumps and the electric tram buy replacement R134a refrigerant separately from their direct refrigerant releases. Reuse the European delivered refrigerant recipe, which uses all-use reclaimed supply statistics. European refrigerant and distribution represent the generic market. Keep the recorded kilograms, the separate equipment or vehicle supply and the direct refrigerant releases. This scope covers refrigerant used in the cooling or heat-pump circuit. The retained vehicle inventories buy R134a for their air-conditioning model and record refrigerant emissions separately. Reuse the approved same-chemical supply by kilogram and preserve emissions. The passenger-car end-use inventory purchases R134a by mass and reports a separate positive tetrafluoroethane emission. Use the approved delivered refrigerant and retain both values per megajoule.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for tetrafluoroethane, R134a","tetrafluoroethane, R134a","GLO","kilogram"],"inventory_sha256": "d90242187ee13a42f4907beb81a0d735e94e875c81f73b2cc17d83cf87cf504f","metadata_sha256": "0204fc2626af908f3ab529680fb58b1ff4a9bcf27702c0c990cb60a3be4153e9","reference_outputs": [[1.0,true]]
         }
@@ -372481,7 +372487,8 @@
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, hydrogen, used in a fuel cell in a passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, burned in passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, synthetic, burned in passenger car",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car",
+        "Premise lci-final-energy.xlsx node 2480, sha256 6ed3ca6072699534bd2f54a0a82ae61e56b45201bf298bced691db759be81499"
       ],
       "foregrounds": [
         {"code": "55de5042e33c01694ad578b0abaa1ea0","identity": ["perovskite wafer cleaning","perovskite wafer, cleaned","DE","square meter"]
@@ -372625,9 +372632,11 @@
         {"code": "0520f1e2d86c24d522acdd39cd9d75fe5f51a4c44f12b2e002e30ba9c3595eb6","identity": ["compressed gas, synthetic, burned in passenger car","heat","RER","megajoule"]
         },
         {"code": "5513b297233562470f618fcc8e168e2ddebc4e0228614d28bf5d4a38ce398c65","identity": ["biomethane, burned in passenger car","heat","RER","megajoule"]
+        },
+        {"code": "1a618e76145c42c20398e65229109280bc32b35f1c1d4e89e3747c9c095e79be","identity": ["diesel, burned in passenger car","heat","RER","megajoule"]
         }
       ],
-      "reason": "The reviewed CLIC passenger cars, perovskite wafer cleaning and electrolyzer balance-of-plant retirements send a separately recorded electronics-plastic waste fraction to treatment. The native Swiss inventory incinerates this waste class on an as-received mass basis. The source markets also represent delivery. Use the public Swiss scenario for carrying separated electronics plastics 50 km to incineration, 80% by 28-tonne lorry and 20% by rail. Keep the signed waste quantity and separate material and waste routes. The incinerator, moisture, freight mix and residues use Swiss assumptions. The actual waste composition, plant and route are unspecified. The retained passenger-car variants allocate an explicit electronics-plastics waste demand to the energy basis of the foreground. Use the existing separately collected electronics-plastics treatment per kilogram. Keep its signed demand, the remaining materials and the energy allocation.",
+      "reason": "The reviewed CLIC passenger cars, perovskite wafer cleaning and electrolyzer balance-of-plant retirements send a separately recorded electronics-plastic waste fraction to treatment. The native Swiss inventory incinerates this waste class on an as-received mass basis. The source markets also represent delivery. Use the public Swiss scenario for carrying separated electronics plastics 50 km to incineration, 80% by 28-tonne lorry and 20% by rail. Keep the signed waste quantity and separate material and waste routes. The incinerator, moisture, freight mix and residues use Swiss assumptions. The actual waste composition, plant and route are unspecified. The retained passenger-car variants allocate an explicit electronics-plastics waste demand to the energy basis of the foreground. Use the existing separately collected electronics-plastics treatment per kilogram. Keep its signed demand, the remaining materials and the energy allocation. The passenger-car end-use inventory books the same separated electronics-plastic waste under a negative reference per megajoule as other reviewed vehicles. Keep its quantity and the separate treatment of other wastes.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste plastic, industrial electronics","waste plastic, industrial electronics","CH","kilogram"],"inventory_sha256": "732439e9804c21181da6648527f0851a735e9bf9daae660b59d722fd1dff6155","metadata_sha256": "5ea10d8eb7a75f54ad69975d962286ec62b31182bbeaec7b3fe774eca69c3c18","reference_outputs": [[-1.0,true]]
         }
@@ -494245,7 +494254,8 @@
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, hydrogen, used in a fuel cell in a passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, burned in passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, synthetic, burned in passenger car",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car",
+        "Premise lci-final-energy.xlsx node 2480, sha256 6ed3ca6072699534bd2f54a0a82ae61e56b45201bf298bced691db759be81499"
       ],
       "foregrounds": [
         {"code": "3b34843128f52181bded923587c1a7a6","identity": ["transport, bicycle, battery electric, cargo bike","transport, Bicycle, battery electric, cargo bike","CH","kilometer"]
@@ -494475,9 +494485,11 @@
         {"code": "0520f1e2d86c24d522acdd39cd9d75fe5f51a4c44f12b2e002e30ba9c3595eb6","identity": ["compressed gas, synthetic, burned in passenger car","heat","RER","megajoule"]
         },
         {"code": "5513b297233562470f618fcc8e168e2ddebc4e0228614d28bf5d4a38ce398c65","identity": ["biomethane, burned in passenger car","heat","RER","megajoule"]
+        },
+        {"code": "1a618e76145c42c20398e65229109280bc32b35f1c1d4e89e3747c9c095e79be","identity": ["diesel, burned in passenger car","heat","RER","megajoule"]
         }
       ],
-      "reason": "The reviewed passenger-car and two-wheeler inventories use the European passenger-car brake-wear profile for the composition of primary airborne brake wear. Reuse the approved public EMEP/EEA profile on the same mass basis. Preserve the caller's travel and brake-wear amounts and separate road and tyre wear. Convert negative wear mass to positive treatment demand. The retained passenger cars and motorcycles book a separate brake abrasion mass using the passenger-car profile. Reuse the reviewed primary brake emissions on the same signed mass basis.",
+      "reason": "The reviewed passenger-car and two-wheeler inventories use the European passenger-car brake-wear profile for the composition of primary airborne brake wear. Reuse the approved public EMEP/EEA profile on the same mass basis. Preserve the caller's travel and brake-wear amounts and separate road and tyre wear. Convert negative wear mass to positive treatment demand. The retained passenger cars and motorcycles book a separate brake abrasion mass using the passenger-car profile. Reuse the reviewed primary brake emissions on the same signed mass basis. The passenger-car end-use inventory has a separate signed passenger-car brake abrasion exchange per megajoule. Reuse the reviewed particle composition and retain its abrasion mass and the other wear routes.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1},"identity": ["treatment of brake wear emissions, passenger car","brake wear emissions, passenger car","RER","kilogram"],"inventory_sha256": "44a8cee0bafcde38939568bc6ac7a96ed58ecdae960030ae6d02af80bd3888fd","metadata_sha256": "383cfe13d7179ab302f3852dc4bdab4d98ac514ef758d77933e56adcd5b6126d","reference_outputs": [[-1.0,true]]
         }
@@ -516503,7 +516515,8 @@
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, hydrogen, used in a fuel cell in a passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, burned in passenger car",
         "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, compressed gas, synthetic, burned in passenger car",
-        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car"
+        "Premise premise-CLIC-UVEK 3227bdbd, lci-final-energy.xlsx, Inventories worksheet, biomethane, burned in passenger car",
+        "Premise lci-final-energy.xlsx node 2480, sha256 6ed3ca6072699534bd2f54a0a82ae61e56b45201bf298bced691db759be81499"
       ],
       "foregrounds": [
         {"code": "3b34843128f52181bded923587c1a7a6","identity": ["transport, bicycle, battery electric, cargo bike","transport, Bicycle, battery electric, cargo bike","CH","kilometer"]
@@ -516733,9 +516746,11 @@
         {"code": "0520f1e2d86c24d522acdd39cd9d75fe5f51a4c44f12b2e002e30ba9c3595eb6","identity": ["compressed gas, synthetic, burned in passenger car","heat","RER","megajoule"]
         },
         {"code": "5513b297233562470f618fcc8e168e2ddebc4e0228614d28bf5d4a38ce398c65","identity": ["biomethane, burned in passenger car","heat","RER","megajoule"]
+        },
+        {"code": "1a618e76145c42c20398e65229109280bc32b35f1c1d4e89e3747c9c095e79be","identity": ["diesel, burned in passenger car","heat","RER","megajoule"]
         }
       ],
-      "reason": "The reviewed passenger-car and two-wheeler inventories use the European passenger-car tyre-wear profile for particle composition. Reuse the approved UVEK-based profile with chromium(III) in the original compartments. Preserve each foreground's own wear mass per vehicle-kilometre and convert negative wear mass to positive demand for treatment. The retained passenger cars and motorcycles book a separate tyre abrasion mass under the same passenger-car profile. Reuse the reviewed particle composition and keep the foreground wear mass.",
+      "reason": "The reviewed passenger-car and two-wheeler inventories use the European passenger-car tyre-wear profile for particle composition. Reuse the approved UVEK-based profile with chromium(III) in the original compartments. Preserve each foreground's own wear mass per vehicle-kilometre and convert negative wear mass to positive demand for treatment. The retained passenger cars and motorcycles book a separate tyre abrasion mass under the same passenger-car profile. Reuse the reviewed particle composition and keep the foreground wear mass. The passenger-car end-use inventory has a separate signed passenger-car tyre abrasion exchange per megajoule. Reuse the reviewed particle composition and retain its abrasion mass and the other wear routes.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 99,"production": 1},"identity": ["treatment of tyre wear emissions, passenger car","tyre wear emissions, passenger car","RER","kilogram"],"inventory_sha256": "4e7d71ddc23299625e7f66c0e297fdeb242f670e621e4ee64d3088cfa36667b0","metadata_sha256": "8249af22c3220c435657171debe0ac2b6c5171c3fa3e945e5805b510c1ab6493","reference_outputs": [[-1.0,true]]
         }
