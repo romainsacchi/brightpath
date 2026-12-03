@@ -467066,11 +467066,13 @@
       "foreground_scope_evidence": [
         "https://doi.org/10.1007/s11367-022-02084-3 (section 2.5 and Table S5)",
         "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (Sections 2.3, 2.4 and 3)",
-        "https://zenodo.org/records/24278693 (CLIC record 1824, separate oxidic and sulfidic fractions)",
+        "https://zenodo.org/records/24278693 (CLIC records 1823 and 1824, same sulfidic and non-sulfidic fractions and treatment services across allocation variants)",
         "Exact UVEK 2025 global off-site sulfidic tailings reference and documented inventory flows"
       ],
       "foregrounds": [
         {"code": "8679530e2ba74c38ab4fdeeb10d6cdb7","identity": ["cobalt hydroxide, via hydrometallurigcal ore procesing, economic allocation","cobalt hydroxide","CD","kilogram"]
+        },
+        {"code": "f2b97b82959876532f4f6d16efc9a4c1","identity": ["cobalt hydroxide, via hydrometallurigcal ore procesing, mass allocation","cobalt hydroxide","CD","kilogram"]
         }
       ],
       "reason": "The published Tenke Fungurume cobalt-hydroxide model assumes half of the separated waste mass is sulfidic and uses Zambia as its treatment proxy. The UVEK global off-site sulfidic-tailings process provides the matching disposal service by kilogram as received and includes the same material treatment mechanisms: dump-site land use and near- and long-term leaching of copper, cobalt, arsenic, zinc and other metals to groundwater. Apply a sign-only conversion from the negative waste reference to positive native treatment demand. Keep the separate oxidic half, allocation, and all caller quantities. The UVEK background represents generic tailings; copper-specific composition, regional hydrology and leaching parameters differ. Toxicity estimates can be sensitive to these assumptions and this link does not establish a site-specific or equivalent toxicity inventory.",

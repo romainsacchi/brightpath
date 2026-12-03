@@ -4244,7 +4244,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-565489cccf0b67ff", 2, "Diesel, fossil, at regional storage", 192),
         ("bp-9dba49829fbe9454", 2, "Aluminium investment casting, Alucast operating inventory", 1),
         ("bp-bd607c2b482c81a5", 2, "Methanesulfonic acid, direct methane sulfonation", 1),
-        ("bp-d79552cf92e20874", -2, "Disposal, sulfidic tailings, off-site", 1),
+        ("bp-d79552cf92e20874", -2, "Disposal, sulfidic tailings, off-site", 2),
         ("bp-2636fda034da7300", 2, "CEM I cement, at plant", 1),
         ("bp-17a0829ff4fde55d", 2, "CEM III, B cement, GGBFS with burdens, at plant", 1),
         ("bp-ab4e383b592be518", 2, "Urea, as N, at regional storehouse", 1),
@@ -4561,6 +4561,7 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
     scope = decision["foregrounds"]
     assert len(scope) == foregrounds
     latest_reviewed = {
+        "bp-d79552cf92e20874",
         "bp-a50439c1a11df652",
         "bp-995a85c7009a9601",
         "bp-1824e49db175bc6e",
