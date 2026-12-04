@@ -4501,6 +4501,28 @@
         "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf (section 4.2 and market renaming table)",
         "https://publications.anl.gov/anlpubs/2022/12/178670.pdf (section 6.4, P204 reaction description)"
       ]
+    },
+    {
+      "basis": "The published NMC811 module links to a positive NMC811 cell purchase, while the inherited exchange comment says LFP cell. Jasper et al. model the NMC811 variant with the same peripheral equipment as the physically dismantled LFP system. The scenario and linked product both specify NMC811. Preserve the archived kilograms, and verify the cell design and energy-density assumption before approving an alternative NMC811 supply.",
+      "archived_identity": [
+        "market for battery cell, Li-ion, NMC811",
+        "battery cell, Li-ion, NMC811",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.63,
+      "links": [
+        {
+          "consumer_id": 2024,
+          "consumer_publication": 2024,
+          "exchange_index": 2
+        }
+      ],
+      "evidence": [
+        "https://clic.psi.ch/datasets/cell-module-production-nmc811-for-home-storage-system/ (published cell exchange and comment)",
+        "https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., NMC811 and LFP counterfactuals with shared peripheral equipment)"
+      ]
     }
   ],
   "renames": [
