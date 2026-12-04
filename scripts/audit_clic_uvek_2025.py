@@ -81,6 +81,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Scooter dismantling: 3cc1d98, the native manual treatment facility and published scooter inventory.
 # Fluoropolymers: 41c223a, public manufacturing assessments and native supplies.
 # Dry cargo container: published material inventory and native steel, fabrication, and coating services.
+# Stationary batteries and tailings: d918242, 309abaf and 510e9ba, public designs and native inputs.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",
@@ -94,6 +95,9 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-vinylidene-fluoride-monomer": "37c177f31027cefc7dbcd339e384681372c879071120606cdc18b77191d2d6f8",
     "clic-polyvinylidene-fluoride-binder": "fc9f5615de60116b42d34bf8a55f15da358d9531d76a7278bb8723a91a2465e2",
     "clic-steel-dry-intermodal-container-40ft": "f38e47d164970fbd8dd45499cb9ffda7714e610d90fcae42ce6bf124f3e6c887",
+    "clic-stationary-lead-acid-battery": "85583521188e5d7f8bd1f774b7c1059ebe73298bfa85de5bffb4f67f3348dfa7",
+    "clic-backfill-polyester-fibre": "6b8bfb6708e841cbde25fe5071cde79eec4347e13af4b87b22afadf9a14f00f0",
+    "clic-tailings-polyacrylamide-powder": "4d018de86ad250cfc9e1c95f0195303711f448c3d772f381ea6f2e6963211e89",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"

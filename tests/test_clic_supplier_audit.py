@@ -1473,6 +1473,9 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-vinylidene-fluoride-monomer",
         "clic-polyvinylidene-fluoride-binder",
         "clic-steel-dry-intermodal-container-40ft",
+        "clic-stationary-lead-acid-battery",
+        "clic-backfill-polyester-fibre",
+        "clic-tailings-polyacrylamide-powder",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]
