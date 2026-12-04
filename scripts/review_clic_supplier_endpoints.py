@@ -20751,6 +20751,69 @@ def _reviewed_taycan_thermal_paste():
     }
 
 
+def _reviewed_sodium_sulfide_purchases():
+    """Supply active sodium sulfide to reviewed mineral-processing purchasers."""
+    reason = (
+        "The reviewed workbooks purchase sodium sulfide for mineral beneficiation or refining. Retain each "
+        "positive quantity on the active sodium sulfide basis of the original market. Represent virgin "
+        "production using the UNIDO industrial material and fuel inventory for commercial flakes, normalized "
+        "to the midpoint active content of 61 percent. Use native sodium sulfate, Chinese mine coal and "
+        "industrial heating oil. Estimate direct reaction carbon dioxide on the stoichiometric carbon basis. "
+        "Treatment of process water and solid residues, trace releases, local energy, actual salt grade and "
+        "delivered freight remain uncertain. Industrial monitoring documents water recirculation and residual "
+        "air emissions, but does not give a water or emission balance for the UNIDO facility. The model "
+        "represents one primary production route at the plant gate. The global source market also includes "
+        "coproduct supply. This approval applies to the six verified purchases and adds no substitution credit."
+    )
+    evidence = [
+        "https://downloads.unido.org/ot/46/88/4688141/00001-10000_03657.pdf#page=64 "
+        "(industrial quantities and active content for commercial sodium sulfide flakes)",
+        "https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202007/"
+        "P020200708620520291685.pdf "
+        "(pp. 16–19, separate Chinese facility with water recirculation and air monitoring)",
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 0.Ni row 298)",
+        "https://zenodo.org/records/15075067 (Co, Ni, RE and W workbooks, published sodium sulfide purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 3882, 4447, 4721, 4722, 4781 and 4986)",
+        "Exact ecoinvent 3.12 sodium sulfide market and exact UVEK 2025 sodium sulfate, coal and heat suppliers",
+    ]
+    active_fraction = 0.61
+    return {
+        "recipe_id": "clic-sodium-sulfide-primary-production",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Sodium sulfide, primary production, at plant",
+            "reference product": "sodium sulfide, active content",
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount / active_fraction}
+                for name, location, unit, amount in (
+                    ("Sodium sulphate, from natural sources, at plant", "RER", "kilogram", 1.35 * 0.965),
+                    ("Hard coal, at mine", "CN", "kilogram", 0.4),
+                    (
+                        "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+                        "RER",
+                        "megajoule",
+                        0.315 * 41.868,
+                    ),
+                )
+            ]
+            + [
+                {
+                    "name": "Carbon dioxide, fossil",
+                    "categories": ["air"],
+                    "unit": "kilogram",
+                    "type": "biosphere",
+                    "amount": 2 * 44.009 / 78.046,
+                }
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def _reviewed_south_china_lead_slag():
     """Preserve dry slag disposal and collection for the South China lead inventory."""
     reason = (
@@ -21285,6 +21348,7 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        ("bp-6d6bd5e2524913cf", 3882): _reviewed_sodium_sulfide_purchases(),
         ("bp-ac5bc38712aa35c5", 4623): _reviewed_south_china_lead_slag(),
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),

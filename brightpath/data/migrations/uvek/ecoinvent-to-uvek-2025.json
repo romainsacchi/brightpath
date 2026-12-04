@@ -142658,6 +142658,56 @@
       "reference product": "used sodium–nickel chloride battery",
       "unit": "kilogram"
     },
+    "clic-sodium-sulfide-primary-production": {
+      "evidence": [
+        "https://downloads.unido.org/ot/46/88/4688141/00001-10000_03657.pdf#page=64 (industrial quantities and active content for commercial sodium sulfide flakes)",
+        "https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202007/P020200708620520291685.pdf (pp. 16–19, separate Chinese facility with water recirculation and air monitoring)",
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 0.Ni row 298)",
+        "https://zenodo.org/records/15075067 (Co, Ni, RE and W workbooks, published sodium sulfide purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 3882, 4447, 4721, 4722, 4781 and 4986)",
+        "Exact ecoinvent 3.12 sodium sulfide market and exact UVEK 2025 sodium sulfate, coal and heat suppliers"
+      ],
+      "inputs": [
+        {
+          "amount": 2.1356557377049183,
+          "location": "RER",
+          "name": "Sodium sulphate, from natural sources, at plant",
+          "reference product": "Sodium sulphate, from natural sources, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.6557377049180328,
+          "location": "CN",
+          "name": "Hard coal, at mine",
+          "reference product": "Hard coal, at mine",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 21.620360655737706,
+          "location": "RER",
+          "name": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+          "reference product": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 1.1277708018348154,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "GLO",
+      "name": "Sodium sulfide, primary production, at plant",
+      "rationale": "The reviewed workbooks purchase sodium sulfide for mineral beneficiation or refining. Retain each positive quantity on the active sodium sulfide basis of the original market. Represent virgin production using the UNIDO industrial material and fuel inventory for commercial flakes, normalized to the midpoint active content of 61 percent. Use native sodium sulfate, Chinese mine coal and industrial heating oil. Estimate direct reaction carbon dioxide on the stoichiometric carbon basis. Treatment of process water and solid residues, trace releases, local energy, actual salt grade and delivered freight remain uncertain. Industrial monitoring documents water recirculation and residual air emissions, but does not give a water or emission balance for the UNIDO facility. The model represents one primary production route at the plant gate. The global source market also includes coproduct supply. This approval applies to the six verified purchases and adds no substitution credit.",
+      "reference product": "sodium sulfide, active content",
+      "unit": "kilogram"
+    },
     "clic-south-american-aluminium-medium-voltage": {
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report, Table 2, SAM; South America product sheet, row 48)",

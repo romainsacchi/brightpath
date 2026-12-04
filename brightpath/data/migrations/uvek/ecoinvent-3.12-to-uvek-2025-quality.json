@@ -240600,6 +240600,14 @@
     },
     "bp-6d6bd5e2524913cf": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["Sodium sulphate, from natural sources, at plant","Sodium sulphate, from natural sources, at plant","RER","kilogram"],"inventory_sha256": "607369a06ecca5869091c31b3413fd0d311806f442bd6316faa14176257915f0","metadata_sha256": "b5a8ebd29edf32a14ada308581f06b4ab5c80c8badc40f5e331563ffa1fabcf8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 10},"identity": ["Hard coal, at mine","Hard coal, at mine","CN","kilogram"],"inventory_sha256": "e72970668efc0f8c2c95791318066f377616e6df227d97074410ab98e34314ef","metadata_sha256": "0d301ba49c888b97a258a6f1d941275b4cd67c5cb743608b443fd5768384b756","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 5},"identity": ["Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","RER","megajoule"],"inventory_sha256": "b59f0c3f100887abcbd8116fe79eb1b8dd186e2879cf6125b5d649e76b765c02","metadata_sha256": "407d6713b7a4f28661d6acc044bf6a695ed4bb1ee1c95cf324d6c2b62cd140a6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "Rönnskär sodium sulfite purchase",
       "fingerprint": "b27d20044ae0c99545fdc5ebd1ca95c2b44370d778127a165e95502ee8c3af46",
@@ -240624,6 +240632,75 @@
         }
       ],
       "reason": "The original Rönnskär inventory lists Na2SO3 and selects the global sodium sulfite market. The six RAWCLIC allocations retain the positive mass of that row but label the supplier sodium sulfide. Restore dry sodium sulfite on the recorded kilogram basis for the six reviewed owners. UVEK supplies the dry salt at a European plant gate with its own production and freight assumptions. Keep the separately modelled green liquor. The recovered sodium sulfide credit in strontium carbonate production is outside this approval.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://downloads.unido.org/ot/46/88/4688141/00001-10000_03657.pdf#page=64 (industrial quantities and active content for commercial sodium sulfide flakes)",
+          "https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202007/P020200708620520291685.pdf (pp. 16–19, separate Chinese facility with water recirculation and air monitoring)",
+          "https://zenodo.org/records/12724732 (BAT4EVER workbook, 0.Ni row 298)",
+          "https://zenodo.org/records/15075067 (Co, Ni, RE and W workbooks, published sodium sulfide purchases)",
+          "https://zenodo.org/records/24278693 (CLIC 3882, 4447, 4721, 4722, 4781 and 4986)",
+          "Exact ecoinvent 3.12 sodium sulfide market and exact UVEK 2025 sodium sulfate, coal and heat suppliers"
+        ],
+        "fingerprint": "aa7d42825fc6531b32be63135b40695b1f8d4ded6cdadcc4a8e29b96a2994e7f",
+        "foregrounds": [
+          {
+            "code": "c098e59117495aaaa1ec0bd3fb82829a",
+            "identity": [
+              "nickel ore beneficiation, supply sensitivity, low case",
+              "nickel concentrate and prepared ore",
+              "CA",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "rawclic-reviewed-0457",
+            "identity": [
+              "separated rare earth oxide mix (100%) production",
+              "rare earth oxides, separated mixture, 100% grade",
+              "CN-SWG",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "rawclic-reviewed-0662",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CA",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The reviewed workbooks purchase sodium sulfide for mineral beneficiation or refining. Retain each positive quantity on the active sodium sulfide basis of the original market. Represent virgin production using the UNIDO industrial material and fuel inventory for commercial flakes, normalized to the midpoint active content of 61 percent. Use native sodium sulfate, Chinese mine coal and industrial heating oil. Estimate direct reaction carbon dioxide on the stoichiometric carbon basis. Treatment of process water and solid residues, trace releases, local energy, actual salt grade and delivered freight remain uncertain. Industrial monitoring documents water recirculation and residual air emissions, but does not give a water or emission balance for the UNIDO facility. The model represents one primary production route at the plant gate. The global source market also includes coproduct supply. This approval applies to the six verified purchases and adds no substitution credit.",
+        "recipe_id": "clic-sodium-sulfide-primary-production"
+      },
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sodium sulfide","sodium sulfide","GLO","kilogram"],"inventory_sha256": "0667714a6b33d796d48df3d2d961030658ee66e700525dff9f4caf376d2f8488","metadata_sha256": "13ebb88674001c47b3de710520e548159957138bac1af8441c3243bba20eb229","reference_outputs": [[1.0,true]]
         },
