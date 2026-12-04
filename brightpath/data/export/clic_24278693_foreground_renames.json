@@ -662,6 +662,42 @@
     },
     {
       "use_published_producer": true,
+      "premise_runtime": true,
+      "basis": "The BAT4EVER NMC811 oxide synthesis buys positive cobalt sulfate kilograms for battery cathode production. The workbook states the oxide formula and the three metal sulfate masses support a dry-equivalent salt basis. Reuse the published Chinese battery-precursor refinery from Congolese cobalt hydroxide. Keep the economic allocation used upstream, the producer’s documented freight and the archived cobalt sulfate dose. The original rest-of-world market uses its own mix, allocation and delivery. The published producer gives a documented supply route for this case rather than the exact original market.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 1.Cathode materials rows 71 and 85–87)",
+        "https://zenodo.org/records/24278693 (CLIC 3888 and existing supplier 1826)",
+        "https://link.springer.com/article/10.1007/s11367-022-02084-3#Sec7 (battery-grade cobalt sulfate from cobalt hydroxide)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3888,
+          "consumer_publication": 6089,
+          "exchange_index": 3,
+          "archived_identity": [
+            "market for cobalt sulfate",
+            "cobalt sulfate",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 0.175,
+          "supplier_id": 1826,
+          "supplier_publication": 1826,
+          "supplier_key": [
+            "cobalt",
+            "c7211634415396cabc5a64cf6ea656f2"
+          ],
+          "supplier_identity": [
+            "cobalt sulfate production, from copper mining, economic allocation",
+            "cobalt sulfate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "use_published_producer": true,
       "basis": "Both solid-state cells buy NMC811 cathode active powder by kilogram. Crenna et al.'s published oxide produces the same active material. The exact source market purchases its regional version and adds generic delivery. Read-only comparison confirms matching scales for electricity, the hydroxide precursor and factory capacity. The freight contribution stayed below five percent in the screened EF 3.1 indicators. Use the public global oxide production inventory and its own modelled freight as a proxy for these purchases. Keep the recorded powder kilograms and each foreground's coating, binder, current collector and electrolyte. Follow the published oxide's precursor and cobalt links.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (NMC811, active oxide rows 190–201)",

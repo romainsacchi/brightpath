@@ -150,6 +150,24 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The displaced mix or a justified alternative and the recovered product specification remain open. "
         "The positive Rönnskär sodium sulfite approval does not represent this credit."
     ),
+    ("bp-27f59d66734b82d8", 3825): (
+        "The BAT4EVER sodium acetate workbook (0.Precursors rows 128 and 139) specifies sodium carbonate "
+        "neutralisation and uses the sodium carbonate molar mass. The archived exchange names sodium "
+        "percarbonate. Correct the foreground reagent before selecting a supplier for it."
+    ),
+    ("bp-965b022fca65c63a", 3825): (
+        "The BAT4EVER workbook (0.Precursors row 140) uses the carbonic acid molar mass and explicitly calls "
+        "the negative formic acid input a proxy for carbonic acid. Carbonate neutralisation forms carbon "
+        "dioxide and water. Resolve the direct release and its inventory treatment instead of crediting "
+        "avoided formic acid manufacture."
+    ),
+    ("bp-c18af03acca016b9", 3890): (
+        "In BAT4EVER 1.Cathode materials rows 85, 98 and 148, the NMC811 process buys 1.54 kg of nickel "
+        "sulfate and sends 1.5 kg of residues to treatment per kilogram of oxide. The linked treatment then "
+        "credits about 2.19 kg of nickel sulfate per kilogram of oxide, exceeding the purchase before counting "
+        "nickel in the product. Verify the residue composition and scaling and the displaced supply before "
+        "approving the credit."
+    ),
     **dict.fromkeys(
         (
             ("bp-e5c0f91e3ad85dad", 4326),
