@@ -30127,10 +30127,14 @@
       }
     },
     "bp-0eadbc5da608ebfd": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "IN", "kilogram"], "inventory_sha256": "a3e60471d377ecdb882a83a957b2e90c187fb6fa50b966f6d230e14a01bf3dca", "metadata_sha256": "193cc1bb0d8cf1fd333a9684b8e954d8dea4265d24f433a5a3980d8651007cb0", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "c8979136f57a5bb80f69ece2d9f4e89b1346e848a1cd70fae6e0c7a3430b3b41",
-      "reason": "Both references supply polyethylene, high density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The IN process and the European UVEK inventory supply primary high-density polyethylene granulate at the factory gate by mass. Both cover low-pressure polymerisation of ethylene to HDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 19},"identity": ["polyethylene production, high density, granulate","polyethylene, high density, granulate","IN","kilogram"],"inventory_sha256": "1cc8fd14fab3fde4a987e11b4ba2c7d4a170b3ac7746a9b81eed93f8088abb71","metadata_sha256": "ef3eeaf2a8c5ff26436333dc04dae6f68e3fe1a9d515654dbd097e428cc3d0d3","reference_outputs": [[1.0,true]]
         },
@@ -59953,10 +59957,14 @@
       }
     },
     "bp-1b0f60bf3f22a7bc": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for ethylene", "ethylene", "US", "kilogram"], "inventory_sha256": "2b57862a56f688af5517a71de20ed6bf99bc023d100c9631b915e2c70415c1d6", "metadata_sha256": "4e085453d8682170a41c061cc34fd84d82dc3c6a60fd485730c304b20cd7d56f", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "52119c5df70fb25af1641887b814346ee622088b7b12539b61c731053c95285d",
-      "reason": "Both references supply polyethylene, high density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The US process and the European UVEK inventory supply primary high-density polyethylene granulate at the factory gate by mass. Both cover low-pressure polymerisation of ethylene to HDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 19},"identity": ["polyethylene production, high density, granulate","polyethylene, high density, granulate","US","kilogram"],"inventory_sha256": "c0fa2fd6cf0a61fd3ac7cc0133884027ef9b5de13faa2b70b8fa93e0a17eb0b3","metadata_sha256": "f4631b3d310a8fe5e8784a9d4143c84dd7104d79810e4f7e7d97faa74054bf54","reference_outputs": [[1.0,true]]
         },
@@ -98546,10 +98554,16 @@
       }
     },
     "bp-2d97b69ccc20d0f0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for ethylene glycol", "ethylene glycol", "RoW", "kilogram"], "inventory_sha256": "ef7d02da91131f33c210b2885306058526b5303876f041a2ba6e25df59552613", "metadata_sha256": "fa165a7a1bb0ccaece721be183384ccf3aa3fcf3bcd753d72296b651b2faeb7f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for polyethylene terephthalate, granulate, amorphous", "polyethylene terephthalate, granulate, amorphous", "GLO", "kilogram"], "inventory_sha256": "b9c7a55723ac13ba4391e448052b40199514bf6605fc87ab1f011ffb8cce56a8", "metadata_sha256": "489cdfd8e60288a457d14af692e705fc7287cf18edca3e84b9645e0b094bdea3", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for purified terephthalic acid", "purified terephthalic acid", "GLO", "kilogram"], "inventory_sha256": "0eb023d6aaf70c4c32b1cd35e18f6beeaf4a3305b41b9f8fc9db1f5ffb5488ee", "metadata_sha256": "412e6d00f1d42185539d6aec6fe8692fa79d47c229575b158caca8c2fa0502ba", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "968879f3b07fdd36acfcc2ca676c5a37a6fb13832b5a20e656c0a962e753721f",
-      "reason": "Both references supply polyethylene terephthalate, granulate, bottle grade from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The CA-QC process and the European UVEK inventory supply primary bottle-grade PET granulate at the factory gate by mass. Both cover PET polymerisation and the additional processing needed for bottle resin. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 13},"identity": ["polyethylene terephthalate production, granulate, bottle grade","polyethylene terephthalate, granulate, bottle grade","CA-QC","kilogram"],"inventory_sha256": "d509dd96b414338431eb5c9d0b9cee92bb68057a864ddcef020ab21c65285af2","metadata_sha256": "dfb922bb80a42a1684d6fad0a3a92f433a4c43aa60f4437e06233a7ada5b27e8","reference_outputs": [[1.0,true]]
         },
@@ -106554,10 +106568,14 @@
       }
     },
     "bp-3113a6f642765fa0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "JP", "kilogram"], "inventory_sha256": "7a6007dac00e32e23eeea728e3dc1a94c96503c2a94b0da605d8dd6e8a6e85de", "metadata_sha256": "c46d7a9621590c6245678638c18b14a2f4bd1681e445dc3098e7f14d3b96e9bf", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "7d27271ee7ccd4e0bf755919dac30c257ee3977cbaa8fef4c5f31c1f76e8fb2e",
-      "reason": "Both references supply polyethylene, high density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The JP process and the European UVEK inventory supply primary high-density polyethylene granulate at the factory gate by mass. Both cover low-pressure polymerisation of ethylene to HDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 19},"identity": ["polyethylene production, high density, granulate","polyethylene, high density, granulate","JP","kilogram"],"inventory_sha256": "4efddeb811184fcb143df91063f422b8be7f725b7ebf27e5d5476c31a00f5c02","metadata_sha256": "58442a288d5c497f9b030ca073fbba949a98de7ea390bd41ee51dacf7f93caa9","reference_outputs": [[1.0,true]]
         },
@@ -150135,10 +150153,14 @@
       }
     },
     "bp-448fb062f59d7876": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "AU", "kilogram"], "inventory_sha256": "b35d291157a57fd427330799c6dabfe324b82682f98afaf9415e3dac5e55305b", "metadata_sha256": "47a4d06632a114252b47b8623694f60419e8b1eb20fa95cb96def8bfb146e384", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "86a1b9a0f66be565e3197162a752b8f21a2391c05b3f3786746261b97dfc97ce",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 24},"identity": ["polypropylene production, granulate","polypropylene, granulate","RoW","kilogram"],"inventory_sha256": "8d6df1aa682506039ca4cc1b7e67238e0fd56e501fd82a3708e8c2ebd233b095","metadata_sha256": "6d74be83041d220da9206d821c3348d7991a0178bbe4026ee698ec6cebc6cc62","reference_outputs": [[1.0,true]]
         },
@@ -157319,10 +157341,15 @@
       }
     },
     "bp-48182053d8087198": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for ethylene glycol", "ethylene glycol", "RoW", "kilogram"], "inventory_sha256": "ef7d02da91131f33c210b2885306058526b5303876f041a2ba6e25df59552613", "metadata_sha256": "fa165a7a1bb0ccaece721be183384ccf3aa3fcf3bcd753d72296b651b2faeb7f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for purified terephthalic acid", "purified terephthalic acid", "GLO", "kilogram"], "inventory_sha256": "0eb023d6aaf70c4c32b1cd35e18f6beeaf4a3305b41b9f8fc9db1f5ffb5488ee", "metadata_sha256": "412e6d00f1d42185539d6aec6fe8692fa79d47c229575b158caca8c2fa0502ba", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "09217a6d09348b1e801e828c6297e6d5b17374ff080e7197da23d7a3820230b3",
-      "reason": "Both references supply polyethylene terephthalate, granulate, bottle grade from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary bottle-grade PET granulate at the factory gate by mass. Both cover PET polymerisation and the additional processing needed for bottle resin. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 69},"identity": ["polyethylene terephthalate production, granulate, bottle grade","polyethylene terephthalate, granulate, bottle grade","RoW","kilogram"],"inventory_sha256": "bc69045986d285a01bb23607ad838a4b34725e290356d37b0fac1b75e7821e74","metadata_sha256": "b810dede6c318c388ee115edc73ad479ab42f1e5d615e9aa1bc485b17e4adfb6","reference_outputs": [[1.0,true]]
         },
@@ -185223,10 +185250,21 @@
       }
     },
     "bp-54fb1939365f600c": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for polybutadiene", "polybutadiene", "JP", "kilogram"], "inventory_sha256": "317dc5fa8e66be485beeec6f1a4220e9c03d1b0e59dc548bad6f71203580d049", "metadata_sha256": "7b705834b65c7b0d241acdd84a3525b71ddc0c5ee0eb8d2a803db5012853e002", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["market for polybutadiene", "polybutadiene", "RoW", "kilogram"], "inventory_sha256": "289c60d284fb03183188e30d834f66a44a38deaa7f8bc944361c1117b7e684cd", "metadata_sha256": "40b1d3ba7b0b14a3b7f173607b43d4ce8a38f53349fd4bf12d1d79e1a89c7910", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for polybutadiene", "polybutadiene", "US", "kilogram"], "inventory_sha256": "7eefa33972d76a6f8b483f20231f87ec03afb3448598deaf40f726ad9999d2a2", "metadata_sha256": "6964b025b27284da6bf09f50aa7ff05b21d55682302c25cbf9e236aef71335ad", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "CN", "kilogram"], "inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426", "metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "JP", "kilogram"], "inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f", "metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "KR", "kilogram"], "inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c", "metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["market for styrene", "styrene", "RoW", "kilogram"], "inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6", "metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "US", "kilogram"], "inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3", "metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "8bc775af8b8d7008be81b0a2bc682c8b0d70a2937949e3913036339c3f77a580",
-      "reason": "Both references supply polystyrene, high impact from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary high-impact polystyrene at the factory gate by mass. Both cover the rubber-modified high-impact grade. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 26},"identity": ["polystyrene production, high impact","polystyrene, high impact","RoW","kilogram"],"inventory_sha256": "54bac27399ee717f82cff0ccb14acd6f09957a250817680b13f523cc91367c8c","metadata_sha256": "292ebe1388d235fcb9be16c16b68ac9a8d113b460d255cc90adc4c7fb40709f5","reference_outputs": [[1.0,true]]
         },
@@ -192924,10 +192962,17 @@
       }
     },
     "bp-588c12df0b079473": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for ethylene glycol", "ethylene glycol", "RoW", "kilogram"], "inventory_sha256": "ef7d02da91131f33c210b2885306058526b5303876f041a2ba6e25df59552613", "metadata_sha256": "fa165a7a1bb0ccaece721be183384ccf3aa3fcf3bcd753d72296b651b2faeb7f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for purified terephthalic acid", "purified terephthalic acid", "GLO", "kilogram"], "inventory_sha256": "0eb023d6aaf70c4c32b1cd35e18f6beeaf4a3305b41b9f8fc9db1f5ffb5488ee", "metadata_sha256": "412e6d00f1d42185539d6aec6fe8692fa79d47c229575b158caca8c2fa0502ba", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 341, "production": 1, "technosphere": 8}, "identity": ["Ethylene glycol, at plant", "Ethylene glycol, at plant", "RER", "kilogram"], "inventory_sha256": "1e5b6f631b97d37afdd034de2b0c44cb456df87527737eed64b948791c7a7239", "metadata_sha256": "a6a6402a32fe83763b1d93fde73347705c0e3a3060d4a3eb401551f3db6d249e", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 358, "production": 1, "technosphere": 16}, "identity": ["Purified terephthalic acid, at plant", "Purified terephthalic acid, at plant", "RER", "kilogram"], "inventory_sha256": "008a9250c08661e15dfb141e25f03b1ae313e409069ee3307a0db691a918f2e6", "metadata_sha256": "abdebd47bfacdc3ffdff2c18dbdacf449462e7b018eb4bd1d8a11760c0d2f6d1", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "5fc322687865b9027c454b8fd8f687b93dfe2c3262aa25b6189aaa849f4f4fcc",
-      "reason": "Both references supply polyethylene terephthalate, granulate, amorphous from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The CA-QC process and the European UVEK inventory supply primary amorphous PET granulate at the factory gate by mass. Both represent the amorphous grade using ethylene glycol and purified terephthalic acid. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 12},"identity": ["polyethylene terephthalate production, granulate, amorphous","polyethylene terephthalate, granulate, amorphous","CA-QC","kilogram"],"inventory_sha256": "a7e60a0f666c0a61edbb76ac6de1cda368905b9b39f164735e12fee3ade9e515","metadata_sha256": "5665813c03311124d6a0b515c9ef0f8dad2c2abd772a680e404aa44b44db9324","reference_outputs": [[1.0,true]]
         },
@@ -268906,10 +268951,25 @@
       }
     },
     "bp-7a575770a4b0eba4": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "AE", "kilogram"], "inventory_sha256": "e2ae7654eee6a9a82be9496eaa31ada03995e47e00f70ae3b9bd766ab3e6daf0", "metadata_sha256": "c7c9fc446b8c99bcab006b19b985b04387d5b0d208fa1b388497bd8e4bbdae64", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "IL", "kilogram"], "inventory_sha256": "9b4540ea029fe0c5ef4ee133f3df9ff0c48a29ff750dd5bdc43de2975405ef95", "metadata_sha256": "638d350ae3beb670d2cc552f9fbca8bc643501b79bc352c15cb3b58bf9aa9695", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "IN", "kilogram"], "inventory_sha256": "6f5dff57aab631437aefc5d93225a315dbd3aeccdaf05c692d7bf5fa6a2879b7", "metadata_sha256": "51a6633d6cf35a6f5f0a8c2126e9d826bf1ac1c26ea0bfae89ff954f748562f9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "JP", "kilogram"], "inventory_sha256": "5913ce072ecdbf0e34389ebc2180514e070c65182f51546a369711ec62b2a0d6", "metadata_sha256": "6cb098a92d15808931c6ad984aa069b799fc32224a24901117db64837863ed7b", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "KR", "kilogram"], "inventory_sha256": "9b514c1afd895c0170b7dde41aba147e6eddee2e675d4380b703201e65826d82", "metadata_sha256": "275a40e795a982bce754aff61ec3cdcaacdbcaa1844663d70cb8c427d9312635", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "MY", "kilogram"], "inventory_sha256": "9e3553e8209601bc6ea7eafaa9bebf1c1f07b081c900925475caf911bca0032f", "metadata_sha256": "d043942a4b6a78c0a4bcf0d40229ec6116ec518ddde1d2739ea19fa80c276744", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "QA", "kilogram"], "inventory_sha256": "34ea52a2f9e439994329898259bf8bda58b33e6625fcecb76d5d86951964d1e1", "metadata_sha256": "35226cf28da2154e9f4c6b86423b9b028867b2bd7063add95585f24f84f7d8db", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "SA", "kilogram"], "inventory_sha256": "7a9bb69f4829992aa77fe414d2a2a0df9ae1435145ae013e3e792dec6e670793", "metadata_sha256": "df59041a39ad7bfc4cc89474408c39524fa1ef609460db111a8fe0fcf21db661", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "SG", "kilogram"], "inventory_sha256": "844a0cd817321c15675df4002c767058a24f5099e6d3af13e051c8e4f7cfca46", "metadata_sha256": "070f384f07f206f690f0f8a799f2f72a1fe8736cc21c59d019e4e78969c71295", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "TH", "kilogram"], "inventory_sha256": "8796dc6b85fcd4f6e8e9a90c86b62755777364d091ef90e5321a5d44e5c8d753", "metadata_sha256": "f695b917757167757f66904386b4b54bc6288445c3232eca77a28089646592aa", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "TR", "kilogram"], "inventory_sha256": "b371c3bca77df2d801b1bd166c54c1d816509e56e76e5788284589c24860bd86", "metadata_sha256": "3314b8661f9f2a104f51175d4e33afdfd08af60cd788459f53f4d60b7f83cdde", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "TW", "kilogram"], "inventory_sha256": "3940fba1d73d51c28e01538dd03910fa6e43ad0eff64ee032e48c99024907826", "metadata_sha256": "bbf4f7bfe34477edb58dcd97f5888781e0d209cd1c868265c66b2c90990835fe", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "1651c29e3fd03aaa5b10847f351c076fb4abeb221b3596a7e8d9f68879b23682",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The Asia without China process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 96},"identity": ["polypropylene production, granulate","polypropylene, granulate","Asia without China","kilogram"],"inventory_sha256": "83be9802ad90ced76b6f01f78db863733b6f007fab3bed6761346997e3c254ca","metadata_sha256": "6db7bb925cc44c46bc27de671b95addf96f67d4c79d4d177ad9c157b6b50c0e9","reference_outputs": [[1.0,true]]
         },
@@ -293864,10 +293924,14 @@
       }
     },
     "bp-8616ccd1a6adf920": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for ethylene", "ethylene", "US", "kilogram"], "inventory_sha256": "2b57862a56f688af5517a71de20ed6bf99bc023d100c9631b915e2c70415c1d6", "metadata_sha256": "4e085453d8682170a41c061cc34fd84d82dc3c6a60fd485730c304b20cd7d56f", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "7e3dfca169538506436506ccb38c83ec07b4721dcfe42eaf46f3e1eb992a0dfe",
-      "reason": "Both references supply polyethylene, low density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The US process and the European UVEK inventory supply primary low-density polyethylene granulate at the factory gate by mass. Both cover high-pressure polymerisation of ethylene to LDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 16},"identity": ["polyethylene production, low density, granulate","polyethylene, low density, granulate","US","kilogram"],"inventory_sha256": "fd46ef54e62fdbb53c6252f1a00fa9e39814e69a226b79705f9f78cba0cc68e6","metadata_sha256": "a85b8ef5fc1fb5cd34686bba997082f11492880bc7160fa5cf47a9a92ae05aa0","reference_outputs": [[1.0,true]]
         },
@@ -297120,10 +297184,14 @@
       }
     },
     "bp-87a7139e51fb406d": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "IN", "kilogram"], "inventory_sha256": "a3e60471d377ecdb882a83a957b2e90c187fb6fa50b966f6d230e14a01bf3dca", "metadata_sha256": "193cc1bb0d8cf1fd333a9684b8e954d8dea4265d24f433a5a3980d8651007cb0", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "06f8e1b5ce1e7c02defed32634333e33ac383782472b2f3f6a41d79fe8a4ea81",
-      "reason": "Both references supply polyethylene, low density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The IN process and the European UVEK inventory supply primary low-density polyethylene granulate at the factory gate by mass. Both cover high-pressure polymerisation of ethylene to LDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 16},"identity": ["polyethylene production, low density, granulate","polyethylene, low density, granulate","IN","kilogram"],"inventory_sha256": "75c7412ee52f62329101cc63e763a9acd7bda9dadc48d0a3d8b94101974a2827","metadata_sha256": "27938ae2dcb914559ef1ea3c0c7eb41e4db5331e9b97b121f2059f5cb3bb36bd","reference_outputs": [[1.0,true]]
         },
@@ -304913,10 +304981,15 @@
       }
     },
     "bp-8b72216eb49d5b4d": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "AR", "kilogram"], "inventory_sha256": "b16d36da6d12529b7287218dfc2e03217e7bf3801ef49b2f374d9ef97cf837a6", "metadata_sha256": "94d1b4b703ca9c1b1e425bd62fe71c1898ee916d8b2fcc0be01033e9f902b2be", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "VE", "kilogram"], "inventory_sha256": "b563df6ae3d435f7d34a606265d39e0edec373749a6805367e4b1e508e809137", "metadata_sha256": "0e2b7156807cbc729eeb75ae0f3281152e75281875298a16397cebecbb94137a", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "75feb702612bed60a90dbea64ba981e0897619cb59abf9b600616dde95257be8",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RLA process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 29},"identity": ["polypropylene production, granulate","polypropylene, granulate","RLA","kilogram"],"inventory_sha256": "7b2969397b9e0812ce238401968e1b785e8cb7c2d2045c110fbdd77091b5202f","metadata_sha256": "ef79d6d217b3d8d304aa821506a8449914543930d3e190b59b346d51af2a1091","reference_outputs": [[1.0,true]]
         },
@@ -337475,10 +337548,15 @@
       }
     },
     "bp-9ac015ebe8dfc5e3": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for propylene", "propylene", "CA", "kilogram"], "inventory_sha256": "030e4c49eefd369248fcef693ef4f98c3035de099c3f4c1dca038d871fa174b4", "metadata_sha256": "906294161cd5b8625fe69d75c6b0dc06f173c08104ab41788993c7e54dd12cf4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for propylene", "propylene", "US", "kilogram"], "inventory_sha256": "ab2f8e3c64c1b792c7d7b01c72598bdfabe91b8a72e8e313b778a65f204e5a35", "metadata_sha256": "ee441b9668ddba026a5a4094da80184f579d5446b298eb2243d49d324f364551", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "54c0bf31bbfafce17d016e1353888c79f8bdac8fdfae70d6fd948932e6db464e",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RNA process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 20},"identity": ["polypropylene production, granulate","polypropylene, granulate","RNA","kilogram"],"inventory_sha256": "bb991aaa19aa6d536744246994b6c9d47c14abc89ac274c0c06937df7d4665a9","metadata_sha256": "e7674d84b7b8e39d2ac43bfc52bc0c6a0e38fe9938ee43b32c68b43900fb3418","reference_outputs": [[1.0,true]]
         },
@@ -341104,10 +341182,14 @@
       }
     },
     "bp-9c402e9299facdbe": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for propylene", "propylene", "CN", "kilogram"], "inventory_sha256": "cdb0113fca5be28c6487d1dde2a2e18052f6301a69deac146741f575ec16432e", "metadata_sha256": "92d161a2e5a0fb0b02c9ed1b2c9d335849105668baef4d53eb14d5400b769eb8", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "3f824050722d13e96b628fa2ce945b607556c7532f22b7f0339e62b57ade6874",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The CN process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 17},"identity": ["polypropylene production, granulate","polypropylene, granulate","CN","kilogram"],"inventory_sha256": "2e1b5d5c51b5a68fe31396973186c8d051c35c2373a75a03b3d275f0b01ceab4","metadata_sha256": "88e5f3c72a7f9830fda67299d4e9dd1ee8696a663b5c062b74eec2c43a84c2bc","reference_outputs": [[1.0,true]]
         },
@@ -449164,10 +449246,14 @@
       }
     },
     "bp-cdc3835f8a9bb426": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "KR", "kilogram"], "inventory_sha256": "0963f8ba1f638b125fad7ff8a5385dbcb945784186d7e88621acec8fad57fd8a", "metadata_sha256": "cffa9a025ce292ef52e024bbb44b09f70c6c3c557d69336b1aeb44251f1de819", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "515249a2d5c3584303aea3b5c565a110a07a62881032acf36c5c74570eff59cd",
-      "reason": "Both references supply polyethylene, high density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The KR process and the European UVEK inventory supply primary high-density polyethylene granulate at the factory gate by mass. Both cover low-pressure polymerisation of ethylene to HDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 19},"identity": ["polyethylene production, high density, granulate","polyethylene, high density, granulate","KR","kilogram"],"inventory_sha256": "1b108067ff76a650fd65b60b90b0518a0791c0d775ce8208f6d9c03fd939f4f1","metadata_sha256": "fa92a63929c2068437ddd8ac6fa16f44c7cb3e360cd699c23d09dea4e3f883e6","reference_outputs": [[1.0,true]]
         },
@@ -449889,10 +449975,17 @@
       }
     },
     "bp-ce2407d0d5a06fca": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for ethylene glycol", "ethylene glycol", "RoW", "kilogram"], "inventory_sha256": "ef7d02da91131f33c210b2885306058526b5303876f041a2ba6e25df59552613", "metadata_sha256": "fa165a7a1bb0ccaece721be183384ccf3aa3fcf3bcd753d72296b651b2faeb7f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for purified terephthalic acid", "purified terephthalic acid", "GLO", "kilogram"], "inventory_sha256": "0eb023d6aaf70c4c32b1cd35e18f6beeaf4a3305b41b9f8fc9db1f5ffb5488ee", "metadata_sha256": "412e6d00f1d42185539d6aec6fe8692fa79d47c229575b158caca8c2fa0502ba", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 341, "production": 1, "technosphere": 8}, "identity": ["Ethylene glycol, at plant", "Ethylene glycol, at plant", "RER", "kilogram"], "inventory_sha256": "1e5b6f631b97d37afdd034de2b0c44cb456df87527737eed64b948791c7a7239", "metadata_sha256": "a6a6402a32fe83763b1d93fde73347705c0e3a3060d4a3eb401551f3db6d249e", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 358, "production": 1, "technosphere": 16}, "identity": ["Purified terephthalic acid, at plant", "Purified terephthalic acid, at plant", "RER", "kilogram"], "inventory_sha256": "008a9250c08661e15dfb141e25f03b1ae313e409069ee3307a0db691a918f2e6", "metadata_sha256": "abdebd47bfacdc3ffdff2c18dbdacf449462e7b018eb4bd1d8a11760c0d2f6d1", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "8de1f48608bad93a9257403e2a0c96466b75cb757efa002bd318c07f7da0219f",
-      "reason": "Both references supply polyethylene terephthalate, granulate, amorphous from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary amorphous PET granulate at the factory gate by mass. Both represent the amorphous grade using ethylene glycol and purified terephthalic acid. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 34},"identity": ["polyethylene terephthalate production, granulate, amorphous","polyethylene terephthalate, granulate, amorphous","RoW","kilogram"],"inventory_sha256": "164cc64e9c2e46e3d2224471b2997a8cb206f4a39cf8bc773dac25dcac12a983","metadata_sha256": "7d15fc39eb435af0f9409ecf64721c8d2627592707462762f3fcaa5f279f39bf","reference_outputs": [[1.0,true]]
         },
@@ -472642,10 +472735,14 @@
       }
     },
     "bp-d8e8cc1d82e16130": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "KR", "kilogram"], "inventory_sha256": "0963f8ba1f638b125fad7ff8a5385dbcb945784186d7e88621acec8fad57fd8a", "metadata_sha256": "cffa9a025ce292ef52e024bbb44b09f70c6c3c557d69336b1aeb44251f1de819", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "a9bc8696d4c9162217dccdf15b3d91ba647cc6d376aca573c2e4c03950cf2239",
-      "reason": "Both references supply polyethylene, low density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The KR process and the European UVEK inventory supply primary low-density polyethylene granulate at the factory gate by mass. Both cover high-pressure polymerisation of ethylene to LDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 16},"identity": ["polyethylene production, low density, granulate","polyethylene, low density, granulate","KR","kilogram"],"inventory_sha256": "3509f20a75c0d9d7b3c4a4e80429fca49d59c53ff6578d322e13afc531c9a50e","metadata_sha256": "79dda7a1ea10c55553a32390c85277d923b7959d8cc6d4bab5c03daaf664700b","reference_outputs": [[1.0,true]]
         },
@@ -477925,10 +478022,19 @@
       }
     },
     "bp-db51cb1ad7f58064": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["market for pentane", "pentane", "GLO", "kilogram"], "inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187", "metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "CN", "kilogram"], "inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426", "metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "JP", "kilogram"], "inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f", "metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "KR", "kilogram"], "inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c", "metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["market for styrene", "styrene", "RoW", "kilogram"], "inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6", "metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "US", "kilogram"], "inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3", "metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "f9f820ae7b16a62316dc63f4d9186e1351ed522dfd3d45ea5e718f1c6782f077",
-      "reason": "Both references supply polystyrene, expandable from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary expandable polystyrene beads at the factory gate by mass. Both cover making styrene beads with a blowing agent, prior to expansion and moulding. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 23},"identity": ["polystyrene production, expandable","polystyrene, expandable","RoW","kilogram"],"inventory_sha256": "1dd0a78bcff716a30f39f514a365ce6a34d2a9580f429fea71df327fece8d9a3","metadata_sha256": "0f9f910f3256f9ba7431fd354185ad178d409b143981f0d395eb56dd6f5f46bd","reference_outputs": [[1.0,true]]
         },
@@ -493718,10 +493824,18 @@
       }
     },
     "bp-e2e3cc3d0b434ab0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "CN", "kilogram"], "inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426", "metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "JP", "kilogram"], "inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f", "metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "KR", "kilogram"], "inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c", "metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["market for styrene", "styrene", "RoW", "kilogram"], "inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6", "metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "US", "kilogram"], "inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3", "metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "9fa109fe90f1751b008d2f5c30b9f02aabf50c649f8202d290452f2f52801965",
-      "reason": "Both references supply polystyrene, general purpose from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary general-purpose polystyrene at the factory gate by mass. Both cover polymerising styrene to the general-purpose grade. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 23},"identity": ["polystyrene production, general purpose","polystyrene, general purpose","RoW","kilogram"],"inventory_sha256": "62ac72763adc6fb71be501931ed948fe1f0d2fdc5504a2002189c1471b449df2","metadata_sha256": "7b6480d59738c3f65093b25eb4f2a0c70f4d64348ba382c76c07b27e4a0aeb95","reference_outputs": [[1.0,true]]
         },
@@ -518984,10 +519098,24 @@
       }
     },
     "bp-ee88cdf9774c4403": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for chipper, stationary, electric", "chipper, stationary, electric", "GLO", "unit"], "inventory_sha256": "087555e1dc2c45dc6e5b9c0afa792286028b1c102e88b73cf1266b4ddbd1df19", "metadata_sha256": "188ae9b818e2800119fb59b4acbcb450eba56f0984c777ebaeef4a0c77a93104", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for lubricating oil", "lubricating oil", "RER", "kilogram"], "inventory_sha256": "18c7cb40f7f423cc8d5481f82e6385f5e495ab455c9a49468f5499f5458fd0b8", "metadata_sha256": "9c73f5049605605f1a964fe1038960f93f90ff6fc12a0dcdf76e6f72c057c448", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "GLO", "kilogram"], "inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162", "metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 39}, "identity": ["market group for electricity, medium voltage", "electricity, medium voltage", "Europe without Switzerland", "kilowatt hour"], "inventory_sha256": "82e337cd3c61abf9a52faa1e1d3d2c32651cb57f0494f8698a1aae44218c1fba", "metadata_sha256": "6c79776d2deac61d2359d74ef85d2b5a19065b7d297b07a0d882141183685d5e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 6}, "identity": ["sawing, hardwood", "slab and siding, hardwood, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "2b514248e76bedfa652ab127b92d17228669223f970f677b7e416f5bd6d55fc6", "metadata_sha256": "5638c905b68f22426b587c580ca21c0ceb5513fcec2c4f9879a9c6b6dd8c9fe7", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["Chipper, stationary, electric", "Chipper, stationary, electric", "RER", "unit"], "inventory_sha256": "f54c869a0fdbc21f158dcaa4c52f7cf6ff3075d36f16e324937735429d8d4b40", "metadata_sha256": "845ee1c2123ece2c228e0d8e2afea2115a66c091605df5f770b78f17e08bd34c", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 3, "production": 1, "technosphere": 3}, "identity": ["Electricity, medium voltage, at grid", "Electricity, medium voltage, at grid", "CH", "kilowatt hour"], "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9", "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 4}, "identity": ["Lubricating oil, at plant", "Lubricating oil, at plant", "RER", "kilogram"], "inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e", "metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 8}, "identity": ["Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"], "inventory_sha256": "513e4212b3fc97e3b5663e2f1c0fd06e13e8a99804dc0f54179b59800bd6fd4a", "metadata_sha256": "08e9f994bced60a72f34ad3902fbbe032d1266be32bcf56413c5250139349508", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Steel, low-alloyed, at plant", "Steel, low-alloyed, at plant", "RER", "kilogram"], "inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd", "metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
       "fingerprint": "83476b02b18d96faf1eb8cfc3e647c626d6870558ab3a6f5d38a20c915f4a514",
-      "reason": "Both references supply green sawmill chips from hardwood. It remains open whether the Swiss sawmill feedstock, electricity and freight represent the source region.",
+      "reason": "Both inventories chip wet hardwood sawmill slabs and sidings with a stationary electric chipper. The chips remain wet and the two references count the mass of dry wood. The Swiss UVEK model has the same chipping electricity requirement but uses its own supply mix, wood allocation and freight. Preserve the kilograms on the dry-mass basis at the sawmill.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["wood chips production, hardwood, at sawmill","wood chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256": "57b1660ce473e95bf52f252176f90e4b27a383c2c0488de9b6531cf91dc29e90","metadata_sha256": "036f576e3aa7fe96a7aaef0097cc6b4b60378b3812e803b5daced1dafbec441c","reference_outputs": [[1.0,true]]
         },
@@ -523775,10 +523903,30 @@
       }
     },
     "bp-f0b983a37f0faea7": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "AE", "kilogram"], "inventory_sha256": "925be6ed3d7cb76acfe12948f0fdf97631d7fb7600fcd4354c461174ee667479", "metadata_sha256": "c1b298ece1bed28b4114d0e35a4047dfb102f340fd9223918625636f8c467215", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "AR", "kilogram"], "inventory_sha256": "1598a36185ce407a6726647f3cf0498a4f8735e4516e07ae0abef7fc3ef6dc06", "metadata_sha256": "762f8fd6d619eba17fb6356d51f6d80bf2bdfa3aaaf02a9baa65a965d9def154", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "AU", "kilogram"], "inventory_sha256": "d1400b9d7f83039dda9d264af88ad2ccd0eed7313b24b5bb985c37fdf76ebfd5", "metadata_sha256": "784f2fee3da0c4e3faa6e714c6ebf6af27ac1dc4806b17debf7a8b2c93bdc3fb", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "CA", "kilogram"], "inventory_sha256": "ab2922b01e360ed9f7be0fcdbd0041d2f27558d638d63fbe752295d4ae65c52c", "metadata_sha256": "e4be6a090d596e231d936c308727cfa07fe33fef84be2a69e6c1b394de8c0f28", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for ethylene", "ethylene", "CN", "kilogram"], "inventory_sha256": "1fdf769938676eaced27465e7508734b9bce8733bb82dad2edcc6e7ccf16af6b", "metadata_sha256": "b06c95576ea56f2c30731261123dff5971fd35f68655bc294d93f19b4407e991", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "IL", "kilogram"], "inventory_sha256": "76ae5d662ddc1f9a4ef4ab921665e71c83a3d412908e22f50cf41f536405c58e", "metadata_sha256": "98225b6825d191a3f8cfbd9a8ebc2dd74d86b02a5135887d633e752b52544748", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "JP", "kilogram"], "inventory_sha256": "7a6007dac00e32e23eeea728e3dc1a94c96503c2a94b0da605d8dd6e8a6e85de", "metadata_sha256": "c46d7a9621590c6245678638c18b14a2f4bd1681e445dc3098e7f14d3b96e9bf", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "MY", "kilogram"], "inventory_sha256": "967398ff428c4db0e1f84e5cbc251e3f121b834fefd7de8e6e38c0294f0d57fe", "metadata_sha256": "75dbc603efa2c1a17859b625d5c8f51d6df28d59c20a8fe2870868c32d0777f3", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "QA", "kilogram"], "inventory_sha256": "82bdcc06511bad30dd58ff99ad5a91eeaa202d18872226712f32653fe8922297", "metadata_sha256": "6e524c46ff0fa3c34616bd6f81f8e0b1859adb30a7dd790dea87253cb35e606f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for ethylene", "ethylene", "RoW", "kilogram"], "inventory_sha256": "3db6126f7395367c11624d65656cac22dca58be3aca426ea3708b8909a493f35", "metadata_sha256": "713c1b0c173e5fc82b73aedc1d5a694a0d9b4269973b1d72541d02373499cf40", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "SA", "kilogram"], "inventory_sha256": "d7e23b3124c7ecb00d390507bf237c1fd1aa90821190d18b0d99335816cf4543", "metadata_sha256": "6ad85ba1b6bb18f1b172c4ecd36ae40fe03695c496547d056675ba4fcc137009", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "SG", "kilogram"], "inventory_sha256": "a548fae8a751780fafc57357044ec778333c91fd14ef95a09423d0c6d723ac73", "metadata_sha256": "7a93b44289bc7b1aea3ecb2dd4ea9b7184f66088cfcc721a31f072d629d6ee75", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "TH", "kilogram"], "inventory_sha256": "3521aac3878de4fdddb9808e688164a9f2e014df11d95c070deb2991426b7174", "metadata_sha256": "407d6e1e70453d26d7e80c4fa64392df112cc398eab8e572ca72f403fcb11c58", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "TR", "kilogram"], "inventory_sha256": "70e13391694961a501c91fa0c07a74fad70f0fda36d3cc7485b480d105c45e0d", "metadata_sha256": "e7c8682cdd78a34aaaebb37e855de916224c482631c1a257ee6bdd3513476766", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "TW", "kilogram"], "inventory_sha256": "7446ec85f3061f64cb531b0af01fc0f29aa9207aed88472f6dabc1c12f89522f", "metadata_sha256": "4dc71989ce35aa74e0dc250f39d2cc39462b7c2f66f8736ed88ccb5f07947912", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for ethylene", "ethylene", "VE", "kilogram"], "inventory_sha256": "3fef0d4c981a961778db3522cca6e6300fdd7aa8d0c573f04e3c5d2c62564180", "metadata_sha256": "4d0c95c391a87c8d5d1e961be1fd8f212b86dc7a97ca5387ac8e8f7032dfd408", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for ethylene", "ethylene", "ZA", "kilogram"], "inventory_sha256": "8af5dc7b280166b34f143b61cd8c01a8b807313ae3dd097643fdebc06755aa9d", "metadata_sha256": "42783c728122fe1b0d8a07006a63006855e5ff98df2c3641d12967ffe2367ee3", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "adbf2e4802a929901baeeb01f4b3ff525fe6fbb3c64c540010bba220e7c7a417",
-      "reason": "Both references supply polyethylene, low density, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RoW process and the European UVEK inventory supply primary low-density polyethylene granulate at the factory gate by mass. Both cover high-pressure polymerisation of ethylene to LDPE. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 132},"identity": ["polyethylene production, low density, granulate","polyethylene, low density, granulate","RoW","kilogram"],"inventory_sha256": "faa9c53bd45e951ecc4ae0be38bfbc388483872fd308b8bcd9760a908d333e61","metadata_sha256": "5ca5ac37938c96b3562bd68f8d23b7d4242530003517a62e948738204492d2f2","reference_outputs": [[1.0,true]]
         },
@@ -533584,10 +533732,14 @@
       }
     },
     "bp-f53d37cd37936ab2": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for propylene", "propylene", "ZA", "kilogram"], "inventory_sha256": "19d1a895808b16fcc621de583a29bf166e5f55953f2e35b95996c086cf6c6374", "metadata_sha256": "ed5faedd4e9e25652868bb9a40bf6482d78cd69c32b974ea6880f9ab7054b1b0", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "primary polymer production",
       "fingerprint": "4bfbea60b03f6888a4c95a854330eabd9e855ea79e673cff5d017eee6ffdc6f8",
-      "reason": "Both references supply polypropylene, granulate from primary production. The source uses feedstock and utilities for its own region. The European industry inventory still needs evidence as a proxy for that regional resin supply.",
+      "reason": "The RAF process and the European UVEK inventory supply primary polypropylene granulate at the factory gate by mass. Both cover catalytic propylene polymerisation with a mix of commercial technologies. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 20},"identity": ["polypropylene production, granulate","polypropylene, granulate","RAF","kilogram"],"inventory_sha256": "3cc72625317d7244aed12dceab6ef1aee91d0d17c6fad703d7ac899589312c96","metadata_sha256": "21270d37f967b34b03ff72f61165c1e17df0335597b3f4ccaee49840677d06d0","reference_outputs": [[1.0,true]]
         },
@@ -551516,10 +551668,24 @@
       }
     },
     "bp-fdd2f7bdc0ccf929": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for chipper, stationary, electric", "chipper, stationary, electric", "GLO", "unit"], "inventory_sha256": "087555e1dc2c45dc6e5b9c0afa792286028b1c102e88b73cf1266b4ddbd1df19", "metadata_sha256": "188ae9b818e2800119fb59b4acbcb450eba56f0984c777ebaeef4a0c77a93104", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for lubricating oil", "lubricating oil", "RER", "kilogram"], "inventory_sha256": "18c7cb40f7f423cc8d5481f82e6385f5e495ab455c9a49468f5499f5458fd0b8", "metadata_sha256": "9c73f5049605605f1a964fe1038960f93f90ff6fc12a0dcdf76e6f72c057c448", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "GLO", "kilogram"], "inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162", "metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 39}, "identity": ["market group for electricity, medium voltage", "electricity, medium voltage", "Europe without Switzerland", "kilowatt hour"], "inventory_sha256": "82e337cd3c61abf9a52faa1e1d3d2c32651cb57f0494f8698a1aae44218c1fba", "metadata_sha256": "6c79776d2deac61d2359d74ef85d2b5a19065b7d297b07a0d882141183685d5e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 6}, "identity": ["sawing, softwood", "slab and siding, softwood, green, measured as dry mass", "CH", "kilogram"], "inventory_sha256": "937721c3a20caca469c16f25544aba14455f044c5339e46634e77983047b40ab", "metadata_sha256": "8bd50805e33bf711dc5bff69e31f32e261d8b51867ca309a3b9946a82cad2c57", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["Chipper, stationary, electric", "Chipper, stationary, electric", "RER", "unit"], "inventory_sha256": "f54c869a0fdbc21f158dcaa4c52f7cf6ff3075d36f16e324937735429d8d4b40", "metadata_sha256": "845ee1c2123ece2c228e0d8e2afea2115a66c091605df5f770b78f17e08bd34c", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 3, "production": 1, "technosphere": 3}, "identity": ["Electricity, medium voltage, at grid", "Electricity, medium voltage, at grid", "CH", "kilowatt hour"], "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9", "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 4}, "identity": ["Lubricating oil, at plant", "Lubricating oil, at plant", "RER", "kilogram"], "inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e", "metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 7}, "identity": ["Slab and siding, softwood, wet, measured as dry mass, at sawmill", "Slab and siding, softwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"], "inventory_sha256": "8ebacd1f039278df541a72a13d9a6a695bf72c005456ad948ca20092c033684e", "metadata_sha256": "3d37cd34999cf6c464cb50371f36683b5f0de6558df3969411edd0ac14ba6be8", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Steel, low-alloyed, at plant", "Steel, low-alloyed, at plant", "RER", "kilogram"], "inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd", "metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
       "fingerprint": "d715244d15cb4ef722a2d75957bf8951bb22a3a235c45eb4c016a5bb1b9bf527",
-      "reason": "Both references supply green sawmill chips from softwood. It remains open whether the Swiss sawmill feedstock, electricity and freight represent the source region.",
+      "reason": "Both inventories chip wet softwood sawmill slabs and sidings with a stationary electric chipper. The chips remain wet and the two references count the mass of dry wood. The Swiss UVEK model has the same chipping electricity requirement but uses its own supply mix, wood allocation and freight. Preserve the kilograms on the dry-mass basis at the sawmill.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["wood chips production, softwood, at sawmill","wood chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256": "1615d4e52d746291b1a3b3c261f7c99accd67613015b762f126ec7e16f03f12f","metadata_sha256": "cee312671b5ad4dd47b69dced4453b4556e00f18b35a544bb304766492c4b770","reference_outputs": [[1.0,true]]
         },

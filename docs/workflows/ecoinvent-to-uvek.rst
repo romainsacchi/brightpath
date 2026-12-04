@@ -20757,6 +20757,29 @@ delivered shavings against the native mill process, which ends at the
 silo after powered collection. `Swiss wood inventories, chapter 3
 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`_.
 
+The hardwood and softwood sawmill chip producers for Europe outside
+Switzerland use the corresponding Swiss UVEK mills. Both count wet
+chips by dry wood mass and use the same amount of electricity for
+chipping. The Swiss inventories use their own wood sourcing,
+allocation and freight.
+
+The reviewed primary resin producers use European UVEK factory-gate
+inventories of the same grade. The links preserve HDPE, LDPE,
+polypropylene, amorphous and bottle-grade PET, and expandable,
+general-purpose and high-impact polystyrene separately. UVEK uses
+European feedstock, energy and waste assumptions. These links cover
+resin production and leave fabrication and finished-product freight
+outside the supplied reference.
+`FOEN plastics inventory report <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_,
+`PlasticsEurope polystyrene eco-profile <https://www.styrenics.info/wp-content/uploads/2022/12/221107_Eco-profile_PS.pdf>`_.
+
+The bauxite mining links remain open. The industry report behind the
+native mine-gate inventory describes the preparation stage without
+specifying the moisture basis of the reported tonne. The source
+inventories specify wet mass. The conversion needs the native moisture
+basis to preserve the amount of dry ore.
+`European Aluminium environmental profile, section 3.2.1 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf>`_.
+
 The metals review retains primary aluminium ingots at the factory and
 chloride-process titanium dioxide pigment. The native pigment inventory
 aggregates extraction, incoming transport and production. The underlying

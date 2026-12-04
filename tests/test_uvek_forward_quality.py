@@ -3675,6 +3675,46 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         *[
+            (rule_id, 2, name, "specified resin")
+            for name, rule_ids in (
+                (
+                    "Polyethylene, HDPE, granulate, at plant",
+                    ("bp-0eadbc5da608ebfd", "bp-3113a6f642765fa0", "bp-cdc3835f8a9bb426", "bp-1b0f60bf3f22a7bc"),
+                ),
+                (
+                    "Polyethylene, LDPE, granulate, at plant",
+                    ("bp-87a7139e51fb406d", "bp-d8e8cc1d82e16130", "bp-f0b983a37f0faea7", "bp-8616ccd1a6adf920"),
+                ),
+                (
+                    "Polyethylene terephthalate, granulate, amorphous, at plant",
+                    ("bp-588c12df0b079473", "bp-ce2407d0d5a06fca"),
+                ),
+                (
+                    "Polyethylene terephthalate, granulate, bottle grade, at plant",
+                    ("bp-2d97b69ccc20d0f0", "bp-48182053d8087198"),
+                ),
+                (
+                    "Polypropylene, granulate, at plant",
+                    (
+                        "bp-7a575770a4b0eba4",
+                        "bp-9c402e9299facdbe",
+                        "bp-f53d37cd37936ab2",
+                        "bp-8b72216eb49d5b4d",
+                        "bp-9ac015ebe8dfc5e3",
+                        "bp-448fb062f59d7876",
+                    ),
+                ),
+                ("Polystyrene, expandable, at plant", ("bp-db51cb1ad7f58064",)),
+                ("Polystyrene, general purpose, GPPS, at plant", ("bp-e2e3cc3d0b434ab0",)),
+                ("Polystyrene, high impact, HIPS, at plant", ("bp-54fb1939365f600c",)),
+            )
+            for rule_id in rule_ids
+        ],
+        *[
+            (rule_id, 2, f"Wood chips, {wood}, wet, measured as dry mass, at sawmill", "chipping electricity requirement")
+            for rule_id, wood in (("bp-ee88cdf9774c4403", "hardwood"), ("bp-fdd2f7bdc0ccf929", "softwood"))
+        ],
+        *[
             (rule_id, 2, "Grass seed organic, at regional storehouse", "10% moisture")
             for rule_id in ("bp-3dd6450000ec9faf", "bp-f0f3c19217572806", "bp-32b13fbd363e320e")
         ],
