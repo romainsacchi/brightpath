@@ -3937,7 +3937,7 @@
       ]
     },
     {
-      "basis": "The lithium-sulfur sorting study ends at separated recyclable scrap. The archived negative copper exchange selects a municipal-incineration supply chain with recovery of some copper. Confirm whether the published foreground intends a sorting handoff or a disposal service before treating this exchange as resolved.",
+      "basis": "The original study and corrected sorting inventories model copper as separated recyclable scrap at the cut-off boundary. The archived negative copper exchange instead selects a municipal incineration service with some copper recovery. The records need a reviewed scrap handoff that preserves the signed mass and avoids adding incineration or a recycling credit.",
       "evidence": [
         "https://doi.org/10.1021/acssuschemeng.3c00141 (section S3.13 and Table S34)",
         "https://doi.org/10.1021/acssuschemeng.4c01782 (corrected Table S36)",
@@ -4180,6 +4180,72 @@
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2110; Parameters B4, B12, E61 and D68)",
         "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
         "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ]
+    },
+    {
+      "basis": "Wickerts Table S33 declares steel as recyclable module scrap and applies the cut-off convention. The archived ecoinvent 3.9 supplier treats discarded steel through landfill and municipal incineration and adds collection freight. Restore a sorted steel scrap handoff before approving conversion. Keep the separate waste plastic treatment.",
+      "evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S33, module steel scrap)",
+        "https://zenodo.org/records/24278693 (CLIC record 1205, exact archived exchange)",
+        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
+      ],
+      "archived_identity": [
+        "market for scrap steel",
+        "scrap steel",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 1205,
+          "consumer_publication": 4349,
+          "exchange_index": 5
+        }
+      ]
+    },
+    {
+      "basis": "Wickerts Table S32 declares steel as recyclable installation scrap and applies the cut-off convention. It resolves the recorded aluminium-versus-steel ambiguity in favour of steel. The archived ecoinvent 3.9 supplier treats disposed steel through landfill and incineration. Restore a sorted steel scrap handoff before approving conversion.",
+      "evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S32, installation steel scrap)",
+        "https://zenodo.org/records/24278693 (CLIC record 1206, exact archived exchange)",
+        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
+      ],
+      "archived_identity": [
+        "market for scrap steel",
+        "scrap steel",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 1206,
+          "consumer_publication": 1206,
+          "exchange_index": 3
+        }
+      ]
+    },
+    {
+      "basis": "Wickerts Table S32 declares separated electronic scrap as recyclable at the cut-off boundary. The archived negative exchange points to an ecoinvent 3.9 market supplying positive cut-off stock with freight. Applying the negative amount to that supply would credit its transport. Retain the recyclable handoff without adding disposal or avoided freight.",
+      "evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S32, installation electronic scrap)",
+        "https://zenodo.org/records/24278693 (CLIC record 1206, exact archived exchange)",
+        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
+      ],
+      "archived_identity": [
+        "market for electronics scrap",
+        "electronics scrap",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 1206,
+          "consumer_publication": 1206,
+          "exchange_index": 4
+        }
       ]
     }
   ],
