@@ -3593,6 +3593,8 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
             "Heat, wood pellets, at furnace 15kW",
             "within the source operating class",
         ),
+        ("bp-7f6e4e7d47b27ad1", 2, "Waste paper, sorted, for further treatment", "at the deinking mill gate"),
+        ("bp-c1e437fcf18c55fc", 2, "Waste paper, sorted, for further treatment", "at the deinking mill gate"),
         ("bp-5a5568dacad87386", 2, "Heat, hardwood chips from forest, at furnace 1000kW", "wet hardwood"),
         ("bp-f4846a4f0408d12a", 2, "Heat, softwood chips from forest, at furnace 1000kW", "wet softwood"),
         ("bp-475d00e1b376f5f1", 2, "Heat, hardwood chips from forest, at furnace 50kW", "wet hardwood"),

@@ -279463,10 +279463,18 @@
       }
     },
     "bp-7f6e4e7d47b27ad1": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for waste paper, unsorted", "waste paper, unsorted", "Europe without Switzerland", "kilogram"], "inventory_sha256": "55d40fb7a50926c24deb7c70fd6c6243c2f8562f3f13c35a6f57c502f2f70e5c", "metadata_sha256": "05e928f9cd21eedb7c85558867013b83efc7c21151e79bed6dd348927d19daa1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 22}, "identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average", "Transport, freight, lorry, 3.5t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121", "metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average", "Transport, freight, lorry, 32t-40t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "ff48a9e56db0fde20b1ce7dd078b5308031b20bad7ea30be2e99f5db2e58f3e3", "metadata_sha256": "69412279f77ffa82dbd3f3aeb0d9d07afa73ddd57c900bdd7edc317968e2f44c", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 56, "production": 1, "technosphere": 10}, "identity": ["Transport, freight, rail, electricity with shunting", "Transport, freight, rail, electricity with shunting", "CH", "ton kilometer"], "inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436", "metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["Waste paper, mixed, from public collection, for further treatment", "Waste paper, mixed, from public collection, for further treatment", "CH", "kilogram"], "inventory_sha256": "313f2a80b0f641dd647a0703b0792ac47bb9dcccdc45d0e7605193000f276597", "metadata_sha256": "ae060229616b658e2c6d91cefe7d53933d440005bc54573cfe6b7720afe8ecf4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sorted waste paper for deinking",
       "fingerprint": "8a09bbe9b8362c8d2039289136c75261758e21c5ae22e30afdf2657813080f9b",
-      "reason": "Both references supply sorted recovered paper. The proposed Swiss model uses different collection and residue management. Its representativeness for the source region still needs evidence.",
+      "reason": "Both inventories deliver one kilogram of sorted recovered paper at the deinking mill gate. The sorted output, incoming recovered paper mass, quantities of the six sorting rejects and sorting electricity agree. UVEK uses Swiss collection and rail and road delivery, oil-fired sorting heat and municipal incineration for the rejects. Ecoinvent uses regional utilities and separate waste markets. Preserve the kilogram of sorted paper. Evidence: https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["treatment of waste paper, unsorted, sorting","waste paper, sorted","Europe without Switzerland","kilogram"],"inventory_sha256": "fd18bc33eb7cdafddb766a812d5e5133cd8a282c09ff50e970fa5152e06d7e27","metadata_sha256": "718d34ba38fefce63c254fc61c6c058d21f805f7a8f7123d2db9b213bdd5dadf","reference_outputs": [[1.0,true]]
         },
@@ -423833,10 +423841,18 @@
       }
     },
     "bp-c1e437fcf18c55fc": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for waste paper, unsorted", "waste paper, unsorted", "RoW", "kilogram"], "inventory_sha256": "d32c43cb9b813bfa5759ece0b491c51c48fa897ff568620be51dec0becf2e431", "metadata_sha256": "abf46dcaea3af6fc2133683f0bfa49637b04ce0ffcee6826597f4228bbee38ff", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 22}, "identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average", "Transport, freight, lorry, 3.5t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121", "metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average", "Transport, freight, lorry, 32t-40t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "ff48a9e56db0fde20b1ce7dd078b5308031b20bad7ea30be2e99f5db2e58f3e3", "metadata_sha256": "69412279f77ffa82dbd3f3aeb0d9d07afa73ddd57c900bdd7edc317968e2f44c", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 56, "production": 1, "technosphere": 10}, "identity": ["Transport, freight, rail, electricity with shunting", "Transport, freight, rail, electricity with shunting", "CH", "ton kilometer"], "inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436", "metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["Waste paper, mixed, from public collection, for further treatment", "Waste paper, mixed, from public collection, for further treatment", "CH", "kilogram"], "inventory_sha256": "313f2a80b0f641dd647a0703b0792ac47bb9dcccdc45d0e7605193000f276597", "metadata_sha256": "ae060229616b658e2c6d91cefe7d53933d440005bc54573cfe6b7720afe8ecf4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sorted waste paper for deinking",
       "fingerprint": "79f01650851b40319d2a2f1000a60c370c742e135ed1f0864fc44772a7bc2c17",
-      "reason": "Both references supply sorted recovered paper. The proposed Swiss model uses different collection and residue management. Its representativeness for the source region still needs evidence.",
+      "reason": "Both inventories deliver one kilogram of sorted recovered paper at the deinking mill gate. The sorted output, incoming recovered paper mass, quantities of the six sorting rejects and sorting electricity agree. UVEK uses Swiss collection and rail and road delivery, oil-fired sorting heat and municipal incineration for the rejects. Ecoinvent uses regional utilities and separate waste markets. Preserve the kilogram of sorted paper. Evidence: https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 43},"identity": ["treatment of waste paper, unsorted, sorting","waste paper, sorted","RoW","kilogram"],"inventory_sha256": "a92e9b78f80948b9b9b3e83484effd640a9c3ec5f5bb3a27315d3c67f59176bc","metadata_sha256": "b6c0dcc429b7875da0e5030371bf2205bc09f7826f69feab074fd5e66885aa45","reference_outputs": [[1.0,true]]
         },

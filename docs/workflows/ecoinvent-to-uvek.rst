@@ -21163,6 +21163,15 @@ apply to heat purchases. Separate purchases of furnace equipment have their
 own review. Cases with different modelled particulate controls and the
 300 kW hardwood furnace with an open infrastructure issue still need review.
 
+The European and rest-of-world sorted recovered paper links preserve the
+feedstock supplied to the mill. The sorting yield, electricity and quantities
+of the six sorting rejects agree. UVEK represents collection and delivery
+with Swiss road and rail, oil-fired sorting heat and incineration of rejects.
+The source uses regional utilities and separate waste markets. The comparison
+covers the seven purchases in the published CLIC archive and keeps their
+quantities. `Doka, inventory guidance for waste outputs, section 3.2.3
+<https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26>`_.
+
 The crop-protection review retains 29 delivered active ingredients and
 compound classes. The UVEK regional storage inventories include delivery.
 The corresponding ecoinvent markets have a delivery stage with their own
