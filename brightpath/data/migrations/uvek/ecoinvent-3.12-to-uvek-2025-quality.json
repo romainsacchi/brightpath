@@ -144585,7 +144585,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "ab0fffcc935d41c365ba28a90af546602d58c88b2a03cb7ba4c0aed904007fa7",
-      "reason": "The source delivers hydrogen sulfide to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The five reviewed CLIC nickel routes buy gaseous hydrogen sulfide by mass, and their published workbooks specify the RoW market. The existing recovered-sulfur helper covers the plant gate. In a read-only EF 3.1 screen of the exact source market, final delivery contributed about one fifth of terrestrial eutrophication, land use and marine eutrophication. The workbooks give no on-site supply or separate product delivery to support a plant-gate substitution. Retain the delivery question and use a documented logistics basis if a delivered supplier can be built. Evidence: https://zenodo.org/records/12724733 (BAT4EVER sheet 0.Ni, rows 153, 244 and 388) and https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World, rows 113 and 191).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for hydrogen sulfide","hydrogen sulfide","RoW","kilogram"],"inventory_sha256": "6cf5484acb2b6ae1100721b7a80c7145a30fdfc0a309af7e04ea8f47666fc774","metadata_sha256": "f3496fd61556d250563e4aa77c0159c5c7ebf99743c46e2a227b3a60d60bb93a","reference_outputs": [[1.0,true]]
         },
