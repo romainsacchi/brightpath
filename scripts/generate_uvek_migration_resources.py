@@ -1716,6 +1716,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
             remove_retired_titanium_reconstruction,
         )
         from scripts.generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
+        from scripts.review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
         from scripts.review_clic_supplier_endpoints import (
             apply_clic_supplier_endpoints,
             apply_electric_road_cable,
@@ -1728,6 +1729,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
             remove_retired_titanium_reconstruction,
         )
         from generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
+        from review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
         from review_clic_supplier_endpoints import (
             apply_clic_supplier_endpoints,
             apply_electric_road_cable,
@@ -1752,6 +1754,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
         technosphere, {key: decision for key, decision in decisions.items() if key not in priority_reviews}
     )
     apply_clic_supplier_endpoints(technosphere, priority_reviews)
+    apply_country_tap_water_312_review(technosphere)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 

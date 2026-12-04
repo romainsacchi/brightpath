@@ -21270,6 +21270,15 @@ excavation. The global, rest-of-world and South African tap water links
 stay blocked because the Swiss candidate changes where water is withdrawn
 and uses an unspecified water release in place of groundwater leakage.
 
+The 3.12 cut-off markets for Brazil and India use the corresponding UVEK
+tap water delivered to the user. Each national inventory includes treatment,
+pumping and distribution, with electricity from the same country. The
+native utility uses its own treatment, losses, water returns and Swiss
+infrastructure assumptions. The mapping retains the purchased kilograms.
+The foreground accounts for what happens to the delivered water after use.
+The national inventory model and water balance are described in the
+`IEA PVPS report, section A.2 <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31>`_.
+
 The industrial review retains conventional and CNC chromium-steel
 drilling, matching powder-coating and tin-plating services, and Swedish
 secondary palladium from electronics scrap. The two palladium inventories

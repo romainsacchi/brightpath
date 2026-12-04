@@ -3702,6 +3702,36 @@ def test_documented_modelling_differences_allow_direct_conversion(rule_id, amoun
 
 
 @pytest.mark.parametrize(
+    "rule_id,location",
+    [("bp-b1c848d10c671d4e", "BR"), ("bp-7d638cba68e295b2", "IN")],
+)
+def test_312_tap_water_uses_the_native_country_utility(rule_id, location):
+    supplier = rule(rule_id)
+    original = foreground({**supplier["source"], "type": "technosphere", "amount": 2})
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    exchange = dataset["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Tap water, water balance according to MoeK 2013, at user",
+        location,
+        "kilogram",
+        2,
+    )
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert finding.details["confidence"] == "medium"
+    historic = next(
+        item
+        for item in supplier["reference_flow_sign_review"]["profiles"]
+        if item["source_profile"]["version"] == "3.9"
+    )
+    assert historic["target"] == supplier["target"]
+    assert "recipe_ref" in historic["target"]
+
+
+@pytest.mark.parametrize(
     "rule_id,amount,supplier,unit,expected",
     [
         ("bp-4b1d84179efa58e8", -2, "Shredding, electrical and electronic scrap", "kilogram", 2),

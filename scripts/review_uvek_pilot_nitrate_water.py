@@ -6,6 +6,10 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
+from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+from brightpath.background.reference_signs import select_profile_sign_rules
+from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.migrations.schema import intern_review
 
 if __package__:
@@ -18,6 +22,62 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pilot_nitrate_water_review.json"
 REVIEW_SHA256 = "a9db19e74455732385fcddaceae44a514807126ad5cf549e95253242fd5c8e8b"
+COUNTRY_WATER_312 = {"bp-b1c848d10c671d4e": "BR", "bp-7d638cba68e295b2": "IN"}
+COUNTRY_WATER_EVIDENCE = [
+    "Exact read-only Brightway inventories for ecoinvent 3.12 cut-off and UVEK 2025",
+    "https://support.ecoinvent.org/water-supply (tap water production and distribution boundaries)",
+    "https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity"
+    "_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31 "
+    "(section A.2 and Table A.1, regionalized tap water at the user)",
+]
+
+
+def _country_water_312_rule(resource, rule):
+    """Compile the newer exact-profile decision from the quality ledger."""
+    country = COUNTRY_WATER_312[rule["id"]]
+    decision = load_uvek_quality_review()["decisions"][rule["id"]]
+    name = "Tap water, water balance according to MoeK 2013, at user"
+    target = {"name": name, "reference product": name, "location": country, "unit": "kilogram"}
+    profile = {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"}
+    result = deepcopy(rule)
+    profiles = result["reference_flow_sign_review"]["profiles"]
+    entry = {
+        "source_profile": profile,
+        "conversion_factor": 1,
+        "target": target,
+        "technosphere_information_loss": None,
+        "review": {
+            "status": "verified",
+            "source_sign": 1,
+            "target_sign": 1,
+            "reason": decision["reason"],
+            "evidence": COUNTRY_WATER_EVIDENCE,
+        },
+    }
+    current = next((item for item in profiles if item["source_profile"] == profile), None)
+    if current is None:
+        profiles.append(entry)
+    elif current != entry:
+        raise ValueError(f"Country tap water override changed for {rule['id']}.")
+    (selected,) = select_profile_sign_rules({**resource, "replace": [result]}, UVEK_IMPORT_SOURCE)["replace"]
+    if decision["disposition"] != "keep" or decision["fingerprint"] != compatibility_rule_fingerprint(
+        resource, "replace", selected, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+    ):
+        raise ValueError(f"Country tap water approval changed for {rule['id']}.")
+    return result
+
+
+def apply_country_tap_water_312_review(resource):
+    """Replay the medium-confidence country approvals after the historical pilot."""
+    pending = [
+        (rule, _country_water_312_rule(resource, rule))
+        for rule in resource["replace"]
+        if rule["id"] in COUNTRY_WATER_312
+    ]
+    if len(pending) != len(COUNTRY_WATER_312):
+        raise ValueError("A country tap water parent is missing.")
+    for rule, revised in pending:
+        rule.update(revised)
 
 
 def apply_pilot_nitrate_water_review(resource, root=ROOT):
@@ -70,7 +130,9 @@ def apply_pilot_nitrate_water_review(resource, root=ROOT):
             compiled["reference_flow_sign_review"]["profiles"].append(deepcopy(row["preserved_profile"]))
 
         if rule not in (row["previous_rule"], compiled):
-            raise ValueError("Pilot water utility parent changed; repeat its review.")
+            if row["rule_id"] not in COUNTRY_WATER_312 or rule != _country_water_312_rule(resource, compiled):
+                raise ValueError(f"Pilot water utility parent {row['rule_id']} changed; repeat its review.")
+            compiled = deepcopy(rule)
         for key, recipe in decision["recipes"].items():
             if key in resource["recipes"] and resource["recipes"][key] != recipe:
                 raise ValueError("Pilot water utility composed helper changed; repeat its review.")

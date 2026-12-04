@@ -12,7 +12,11 @@ from brightpath import DATA_DIR, BrightwayInventory
 from brightpath.core.policies import MigrationPolicy
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
-from scripts.review_uvek_pilot_nitrate_water import apply_pilot_nitrate_water_review
+from scripts.review_uvek_pilot_nitrate_water import (
+    COUNTRY_WATER_312,
+    apply_country_tap_water_312_review,
+    apply_pilot_nitrate_water_review,
+)
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_water_review.json").read_text())
 
@@ -93,6 +97,13 @@ def test_water_preserves_signed_caller_uncertainty_and_native_utility_inputs(row
 def test_water_refuses_uninspected_source_versions(row, version):
     source = BrightwayInventory.from_data(consumer(row["source"], -1), context=contexts("ecoinvent", version))
     before = deepcopy(source.data)
+    if version == "3.12" and row["rule_id"] in COUNTRY_WATER_312:
+        actual = source.migrate_background(target_context("2025"), policy=MigrationPolicy.permissive())
+        assert len(actual.data) == 1
+        exchange = actual.data[0]["exchanges"][1]
+        assert (exchange["location"], exchange["amount"]) == (COUNTRY_WATER_312[row["rule_id"]], -1)
+        assert source.data == before
+        return
     later = reviewed_fuels_312_record(row["rule_id"], version)
     if later is not None:
         actual = source.migrate_background(target_context("2026"), policy=MigrationPolicy.permissive())
@@ -132,6 +143,20 @@ def test_water_authoring_replay_is_atomic_and_freezes_all_helpers(change):
         with pytest.raises(ValueError):
             apply_pilot_nitrate_water_review(resource)
         assert resource == before
+
+
+def test_country_tap_water_profile_approvals_replay_from_the_ledger():
+    published = load_uvek_technosphere_resource()
+    replay = {**published, "replace": []}
+    for rule in published["replace"]:
+        if rule["id"] not in COUNTRY_WATER_312:
+            continue
+        original = deepcopy(rule)
+        profiles = original["reference_flow_sign_review"]["profiles"]
+        profiles[:] = [item for item in profiles if item["source_profile"]["version"] != "3.12"]
+        replay["replace"].append(original)
+    apply_country_tap_water_312_review(replay)
+    assert replay["replace"] == [rule for rule in published["replace"] if rule["id"] in COUNTRY_WATER_312]
 
 
 def test_water_substitution_keeps_european_mix_and_caller_accounting_contract():

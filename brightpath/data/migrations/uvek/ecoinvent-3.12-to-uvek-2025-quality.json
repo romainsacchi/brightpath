@@ -273708,6 +273708,102 @@
         }
       }
     },
+    "bp-7d638cba68e295b2": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "IN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "537f2237957b3d0fc754ec71db8832ffe226d2c276089c5e3d52f7b32801b483",
+          "metadata_sha256": "44cb4255c77e7a85188dae9d71abc5dab6a525df28c201520f838a53c469d536",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Water supply network",
+            "Water supply network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "e2a3ac686c374dac83d4c6daba29dcf29e8d573760b75aeabf9f928c097d3863",
+          "metadata_sha256": "03845b79b4f08ac1675f234a10ca8753b70dfdfdd99f552184f05f7387133660",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered tap water",
+      "fingerprint": "0a43d70492a0e9f71575d8d288bc3d3f5f57389f28140fab5c2b55cf145531e1",
+      "reason": "Both inventories deliver treated tap water through a distribution network per positive kilogram in India. The native utility includes treatment chemicals, pumping and network infrastructure and uses electricity from the same country. It uses a regionalized European treatment model with Swiss infrastructure. Its withdrawal, returns, treatment mix and distribution losses follow UVEK. Track the later fate of the delivered water in the foreground under its own convention. Preserve the purchased kilograms.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for tap water",
+            "tap water",
+            "IN",
+            "kilogram"
+          ],
+          "inventory_sha256": "4e4e13dd67a8ed0579de963b961399ac1bcf57ffd0558bcf31fbe5c5be7e4854",
+          "metadata_sha256": "af863f9faf8d1422f3c9e583fa2e26bf53e62cc5100c2910e76984b1bc6b698f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "IN",
+            "kilogram"
+          ],
+          "inventory_sha256": "c19a6b8eeeb8d49d54bb8e3d714f0f0199cc24f20efc0dd0834c445fc2e36f25",
+          "metadata_sha256": "531d2bd83fdb73c407f673ff98fc57d55d0acf40128c89dec771a813fa8b6892",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-7d6b7395d9a62271": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -386767,6 +386863,102 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste wood, untreated","waste wood, untreated","MT","kilogram"],"inventory_sha256": "f51af3213853b0f9421de8a4d9967dda0f429f7e5d743f82e72a643f8926b2e8","metadata_sha256": "e123b607e0b981cfc57876b1df7943523ed5c09a12f9952297e0726687416813","reference_outputs": [[-1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, waste wood, untreated, to final disposal","Disposal, building, waste wood, untreated, to final disposal","CH","kilogram"],"inventory_sha256": "26c0a717f986fe2c47a8d5e626b66fc710f68d8f5dd534f19353ff9664915f32","metadata_sha256": "0847e4930d7d69c6d07dd88cade07eeace5aaea8fc3acc8ebeddd143ee76b302","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-b1c848d10c671d4e": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "BR",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "01ff2dfce252f6a59a790b7ef100294c3dd9df0170a14303cfc1bb0bd7e64760",
+          "metadata_sha256": "0af810ffa389be8616db7a900bf329329fb32b51a2dd7191dc0ec819643ec94c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Water supply network",
+            "Water supply network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "e2a3ac686c374dac83d4c6daba29dcf29e8d573760b75aeabf9f928c097d3863",
+          "metadata_sha256": "03845b79b4f08ac1675f234a10ca8753b70dfdfdd99f552184f05f7387133660",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered tap water",
+      "fingerprint": "6c29a9a11e838b901a404510a705704021d382ac822bc2840d3bb5cebce2099a",
+      "reason": "Both inventories deliver treated tap water through a distribution network per positive kilogram in Brazil. The native utility includes treatment chemicals, pumping and network infrastructure and uses electricity from the same country. It uses a regionalized European treatment model with Swiss infrastructure. Its withdrawal, returns, treatment mix and distribution losses follow UVEK. Track the later fate of the delivered water in the foreground under its own convention. Preserve the purchased kilograms.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for tap water",
+            "tap water",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "9ea9f4803021226b0c7d76b96012e63deb5bf4de827a3a3b203cf0be76d9b43b",
+          "metadata_sha256": "2c64f023ddceb1dea1f50548309acf36935d5b80aec6c0c0aa65034a8caf33e5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "04c83edc0c803a7db7fc443953547a4118cc3271c9e5c2d391fb5fe4514c5192",
+          "metadata_sha256": "9a092e888e0274edf8c0693ca96b981522b34fbed1ac06150832d7d4ba79a2fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
