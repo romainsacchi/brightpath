@@ -110368,10 +110368,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "organic ryegrass seed processing freight unverified",
       "fingerprint": "f195085998b2011489cd0f4bd07a79a3bc9ae1a7a46098393b2931b31964d5fe",
-      "reason": "The seed and stated stages agree: organic ryegrass dried to 10% water, including processing and storage. The native inventory adds a large haul to seed processing, while the exact source entries have only the short field-to-farm leg. Confirm the processing freight and whether it is counted elsewhere in each inventory before treating their boundaries as equivalent.",
+      "reason": "The global market passes through Swiss and rest-of-world producers without adding freight or losses. Both inventories supply organic ryegrass seed for sowing at 10% moisture. The crop operations, manure, harvest and water removed in drying agree. The original bioenergy inventory describes processing, transport and storage together. UVEK keeps its own road freight to the storehouse and Swiss field and utility suppliers. Preserve the fresh kilograms of prepared seed. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=59.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for grass seed, organic, for sowing","grass seed, organic, for sowing","GLO","kilogram"],"inventory_sha256": "be49e2539a37030edeaeb5ae9b8fde627bafc34098ea7a1e952938385660d2a0","metadata_sha256": "24e0d03abbc53a1e9e4463c6147885b6455290cc920c83564b08534f30109358","reference_outputs": [[1.0,true]]
         },
@@ -135191,10 +135192,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "organic ryegrass seed processing freight unverified",
       "fingerprint": "ef7552707c75162c44d5da0fc0135c9d3831cdaf1a577339cf13416e569f85b2",
-      "reason": "The seed and stated stages agree: organic ryegrass dried to 10% water, including processing and storage. The native inventory adds a large haul to seed processing, while the exact source entries have only the short field-to-farm leg. Confirm the processing freight and whether it is counted elsewhere in each inventory before treating their boundaries as equivalent.",
+      "reason": "Both inventories supply organic ryegrass seed for sowing at 10% moisture. The crop operations, manure, harvest and water removed in drying agree. The original bioenergy inventory describes processing, transport and storage together. UVEK keeps its own road freight to the storehouse and Swiss field and utility suppliers. Preserve the fresh kilograms of prepared seed. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=59.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 12},"identity": ["grass seed production, organic, for sowing","grass seed, organic, for sowing","CH","kilogram"],"inventory_sha256": "9bb831efc29f2a66df01f65a5c7d0553b5fe7c779ca2095fb04232fa99226dda","metadata_sha256": "e7878a78cdd7093e49ec370645664ab076d409ca733464aaf8b7c7bd1f24117f","reference_outputs": [[1.0,true]]
         },
@@ -178481,10 +178483,16 @@
       }
     },
     "bp-51b627c2c6b88495": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 12}, "identity": ["market for wheat grain, organic", "wheat grain, organic", "RoW", "kilogram"], "inventory_sha256": "4bb6b667c96e339d7825aee3b9107f0a3ba65896b3a95dde2541ea2ae3d5714c", "metadata_sha256": "f3240440d2513393b494f13c09c68f0db67bae55269b2474fa9466f6c5075ec2", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 33, "production": 1, "technosphere": 12}, "identity": ["Wheat grains organic, at farm", "Wheat grains organic, at farm", "CH", "kilogram"], "inventory_sha256": "0cda05a597b587a2f12aff1c7cb3cadb477ab336cb370f326a9a21b5b984e14c", "metadata_sha256": "7a425433a740c86fed9a71a36bfb10bea67adbfa7190bfa22ed7ce376376e1dd", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "c171380a6a7cf63edf98e3a6815e34c491cd88553109f642ef96acfcff5d37f5",
-      "reason": "Both references supply seed for sowing. The Swiss organic wheat seed inventory needs evidence as a proxy for the source seed grade and production geography.",
+      "reason": "Both inventories supply prepared wheat seed for sowing at up to 15% moisture. They use the same fresh-mass crop input and processing electricity basis. Both supply organic seed from organic farm stock. UVEK uses Swiss farms and road freight to its storehouse. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 11},"identity": ["wheat seed production, organic, for sowing","wheat seed, organic, for sowing","RoW","kilogram"],"inventory_sha256": "5fc4d5dcef4ca43b7df78350bd89106201f95b6003e2f32846ed68e55f32707a","metadata_sha256": "c75ebbd195a54b790a404cebf544f2ce8a4f2e57b644d7e038d7941e8bc71221","reference_outputs": [[1.0,true]]
         },
@@ -349660,10 +349668,23 @@
       }
     },
     "bp-a0589709438a7672": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for packaging, for pesticides", "packaging, for pesticides", "GLO", "kilogram"], "inventory_sha256": "f58ec7f69a673734053867921dde10c2b0c8c5f69f54f3193198586b0c85d8de", "metadata_sha256": "c87cdb50d065b760fac57b182cb4bea3acf46c8f27ab7f10b54b4a740bf09940", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for pesticide, unspecified", "pesticide, unspecified", "GLO", "kilogram"], "inventory_sha256": "d59a8eaa3e82b7eb4f8a9f40e9683b9735fda84b4d46dcf225a4b8ac4fd7a62e", "metadata_sha256": "68deaa794d9789eb55d4f7da0666b94ea0e5f67e93be32adce9cf69e3f331e17", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for protein pea", "protein pea", "GLO", "kilogram"], "inventory_sha256": "31031da7a446d6c938cf939f4a35b745604d5809ba29bf29d2be863e4c17450d", "metadata_sha256": "c0abd7efc5d51760b251422797780e6d587b036502a814c520104ecc81cbbff7", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for protein pea, Swiss integrated production", "protein pea, Swiss integrated production", "CH", "kilogram"], "inventory_sha256": "95a169f6601cb4660833f543a2385dcd18e680148e6a8d353319c9bd0e8714dd", "metadata_sha256": "c7d11c21f61f202d81ae3ad278cff66bd48604673edf3f6434c5df7bdd5b95d2", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 6}, "identity": ["pea seed production, for sowing", "pea seed, for sowing", "CH", "kilogram"], "inventory_sha256": "e25fad4d0f184624299d5f15e874e7de08b876beb7d160954b122f9ba050c4dd", "metadata_sha256": "6d83f1278d8fbaf4674362c59b28530aa728c86a14897da415bd401fb2eb6e1a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 13}, "identity": ["pea seed production, for sowing", "pea seed, for sowing", "RoW", "kilogram"], "inventory_sha256": "6aaabe41e84628b68dc64a6231279249befda42e38bec63acdf9eac31c80ede2", "metadata_sha256": "0e9afa24bb928c51bcd55b3708dca004318b3b07ad27534f9c84b1155d00ea10", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 147, "production": 1, "technosphere": 101}, "identity": ["Pesticide unspecified, at regional storehouse", "Pesticide unspecified, at regional storehouse", "CH", "kilogram"], "inventory_sha256": "72ce90428489623c4d8656a882e357bb8ed6998d37e3c4563f8b7f318f83d978", "metadata_sha256": "417bbd590e9b99e20336a59d270e99fc7fb925d31dcdf26a460ca392bde5bc2f", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 37, "production": 1, "technosphere": 29}, "identity": ["Protein peas, IP, at farm", "Protein peas, IP, at farm", "CH", "kilogram"], "inventory_sha256": "17c88488c9828e31fd43c2b9cd5fd5dcdafe8361071cbb4de55193f27bcaa463", "metadata_sha256": "e6f7da0320a599594015e0a6a63e046eba94c78020b328b2b0a2882eac296cfe", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["Transport, freight, lorry, fleet average", "Transport, freight, lorry, fleet average", "RER", "ton kilometer"], "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c", "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "fbb38d885db18c670f81ab93989de7bbff25cc4607eb2367590974b201f95154",
-      "reason": "The source market brings together regional pea seed suppliers. The grade and geographic coverage still need verification against the Swiss storehouse model.",
+      "reason": "The global market passes through Swiss and rest-of-world producers without adding freight or losses. Both inventories supply prepared pea seed for sowing at up to 13% moisture. They use the same fresh-mass crop input and processing electricity basis. Both use the same type of seed dressing. UVEK uses Swiss integrated production as a proxy for conventional farm stock and models packaging and transport differently. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pea seed, for sowing","pea seed, for sowing","GLO","kilogram"],"inventory_sha256": "af0a8776a9a4b6f1c0b03334fed47b0c5bd83f1c8e817ae940470e36e4ce614f","metadata_sha256": "215a94675d25c790b99064ec71fe06fa513c4b282605424576cee3d5af2fcc3d","reference_outputs": [[1.0,true]]
         },
@@ -406931,10 +406952,17 @@
       }
     },
     "bp-ba5972f199158a47": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for protein pea, organic", "protein pea, organic", "GLO", "kilogram"], "inventory_sha256": "974917080d4ff7cdca43ea856be30ef9d63c4f85270d1b2a4b6bc0147ed74025", "metadata_sha256": "805bce4e6105f2d2b190389f46cc6334ed1c257046b1ed67d9e09925c44f08d2", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 12}, "identity": ["Protein peas, organic, at farm", "Protein peas, organic, at farm", "CH", "kilogram"], "inventory_sha256": "7fa11342f098d5716cdb22f7343dee84f30c0a6df005da3ea1c23b89fa4a420d", "metadata_sha256": "29076d6d0b94a3a71c35f9622d37678ff1d0b2cc53959ea98901c5a21b7c9085", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["Transport, freight, lorry, fleet average", "Transport, freight, lorry, fleet average", "RER", "ton kilometer"], "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c", "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "60e45e3d9747a16e281f37a80fd4cf368fa96ace0935e15ae835735af80e337b",
-      "reason": "Both references supply seed for sowing. The Swiss organic pea seed inventory needs evidence as a proxy for the source seed grade and production geography.",
+      "reason": "Both inventories supply prepared pea seed for sowing at up to 13% moisture. They use the same fresh-mass crop input and processing electricity basis. Both supply organic seed from organic farm stock. UVEK uses Swiss farms and road freight to its storehouse. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 11},"identity": ["pea seed production, organic, for sowing","pea seed, organic, for sowing","RoW","kilogram"],"inventory_sha256": "021a1471124fd928112cdd843736159ba82cf08e942b801ccd5d535a0157926a","metadata_sha256": "eb004e1ac966c23dfe61886a1ca5d089c31d6b34cfe5b8d016195114edd7a7e6","reference_outputs": [[1.0,true]]
         },
@@ -426302,10 +426330,22 @@
       }
     },
     "bp-c3235caccf4d7ec8": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for diphenylether-compound", "diphenylether-compound", "GLO", "kilogram"], "inventory_sha256": "1ffd600dbf9d2664171389163fbb8821a32d1bc2a21907dab005c55b07550dc9", "metadata_sha256": "984c9efea3e11affdf553c35d7e12556743443df8660b014374f3c4c5f57e95f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for packaging, for pesticides", "packaging, for pesticides", "GLO", "kilogram"], "inventory_sha256": "f58ec7f69a673734053867921dde10c2b0c8c5f69f54f3193198586b0c85d8de", "metadata_sha256": "c87cdb50d065b760fac57b182cb4bea3acf46c8f27ab7f10b54b4a740bf09940", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for wheat grain", "wheat grain", "CH", "kilogram"], "inventory_sha256": "3f7e4fae618fc27cce1a236c24aaf748095c36ca0622e199a4873f5475d78ff2", "metadata_sha256": "d4b627b7fb88329a281be4559764f801578d7068590d0a866d411682e585d941", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 17}, "identity": ["market for wheat grain", "wheat grain", "RoW", "kilogram"], "inventory_sha256": "71fde9f8351d660e1dd03419a8bf751b2f799abc239fdc20f9c47f1d29c6dce1", "metadata_sha256": "a49cc706acaacd2bcaff82b02c8ee41735c59c091fb48a79c601fb811c25fb53", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for wheat grain", "wheat grain", "ZA", "kilogram"], "inventory_sha256": "d9bfc7280ae011b80aea32ea24e08a2a00126fe250848a1c08336bcfca533ef2", "metadata_sha256": "52401563b35ef8210c977bd7121964bb6120be87713998b5b6e77fee1d4a2f0b", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market group for wheat grain", "wheat grain", "AU", "kilogram"], "inventory_sha256": "16ff94568a703125f76928119eaabf2361a9b2eef526e7f85b114d7dd166401e", "metadata_sha256": "7d8e3506d358a7e26f8e710b581a7aa8c5f68fec1fb229ecc1d33cef144547a0", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 31, "production": 1, "technosphere": 26}, "identity": ["Diphenylether-compounds, at regional storehouse", "Diphenylether-compounds, at regional storehouse", "CH", "kilogram"], "inventory_sha256": "d80e8fe26eb7e46583a26c0d5f460f274c34250d78a855d6178c210c8633d6a6", "metadata_sha256": "fcefb3d2eccf73d550dcb108f1ba650cff4a4696f5c93a39db7a5f8a528d773a", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 35}, "identity": ["Wheat grains IP, at farm", "Wheat grains IP, at farm", "CH", "kilogram"], "inventory_sha256": "8470a8098cfdd431e82576d05a42f6a45ec04d54da2c6d079f0910a8d0975d5f", "metadata_sha256": "4da51bcdeecd0d711203312f7fb8d96e131808e678b19f11aa69bd2dce6b160b", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "63570bce7edb2a820e1dedee00a3364ee6829aeba029464dbbd48a32a350bef9",
-      "reason": "Both references supply seed for sowing. The Swiss wheat seed inventory needs evidence as a proxy for the source seed grade and production geography.",
+      "reason": "Both inventories supply prepared wheat seed for sowing at up to 15% moisture. They use the same fresh-mass crop input and processing electricity basis. Both use the same type of seed dressing. UVEK uses Swiss integrated production as a proxy for conventional farm stock and models packaging and transport differently. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["wheat seed production, for sowing","wheat seed, for sowing","GLO","kilogram"],"inventory_sha256": "e66addcb4c6fdefef1a5f77bd22b9824e65e7bae7326669e6d4736b7769ec73c","metadata_sha256": "042f8038011eab50cd4a46901556f88a7dbec6d4d706b13c1040031dc2a16a58","reference_outputs": [[1.0,true]]
         },
@@ -462594,10 +462634,19 @@
       }
     },
     "bp-d480e4e20d93017e": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 6}, "identity": ["market for protein pea, organic", "protein pea, organic", "GLO", "kilogram"], "inventory_sha256": "974917080d4ff7cdca43ea856be30ef9d63c4f85270d1b2a4b6bc0147ed74025", "metadata_sha256": "805bce4e6105f2d2b190389f46cc6334ed1c257046b1ed67d9e09925c44f08d2", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 3}, "identity": ["pea seed production, organic, for sowing", "pea seed, organic, for sowing", "CH", "kilogram"], "inventory_sha256": "e3a5063452b46aa9d6431799a380c6ece7d5957a7e70a9c81870466ccf0f9014", "metadata_sha256": "8eb6d64860bb1f1bf75ccf849c741d2be1325f7fd2e3bf8ced7f399938a97c8f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 11}, "identity": ["pea seed production, organic, for sowing", "pea seed, organic, for sowing", "RoW", "kilogram"], "inventory_sha256": "021a1471124fd928112cdd843736159ba82cf08e942b801ccd5d535a0157926a", "metadata_sha256": "eb004e1ac966c23dfe61886a1ca5d089c31d6b34cfe5b8d016195114edd7a7e6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 12}, "identity": ["Protein peas, organic, at farm", "Protein peas, organic, at farm", "CH", "kilogram"], "inventory_sha256": "7fa11342f098d5716cdb22f7343dee84f30c0a6df005da3ea1c23b89fa4a420d", "metadata_sha256": "29076d6d0b94a3a71c35f9622d37678ff1d0b2cc53959ea98901c5a21b7c9085", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["Transport, freight, lorry, fleet average", "Transport, freight, lorry, fleet average", "RER", "ton kilometer"], "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c", "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "9243fa5639ba8aaa278a13fa525554e816cd1888c0c80f13cea30f366994e0ba",
-      "reason": "The source market brings together regional organic pea seed suppliers. The grade and geographic coverage still need verification against the Swiss storehouse model.",
+      "reason": "The global market passes through Swiss and rest-of-world producers without adding freight or losses. Both inventories supply prepared pea seed for sowing at up to 13% moisture. They use the same fresh-mass crop input and processing electricity basis. Both supply organic seed from organic farm stock. UVEK uses Swiss farms and road freight to its storehouse. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pea seed, organic, for sowing","pea seed, organic, for sowing","GLO","kilogram"],"inventory_sha256": "ef9b853c317e7eb36ddde0fd2c4631b7a5f7058bafec8f9b70b860fb5f7b15fe","metadata_sha256": "19d0dc146af8cbf4db623254cddfc1fc60572aa0ab3160569006989b0c1f1e53","reference_outputs": [[1.0,true]]
         },
@@ -463561,10 +463610,20 @@
       }
     },
     "bp-d515b09b0a79ffa2": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["market for packaging, for pesticides", "packaging, for pesticides", "GLO", "kilogram"], "inventory_sha256": "f58ec7f69a673734053867921dde10c2b0c8c5f69f54f3193198586b0c85d8de", "metadata_sha256": "c87cdb50d065b760fac57b182cb4bea3acf46c8f27ab7f10b54b4a740bf09940", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for pesticide, unspecified", "pesticide, unspecified", "GLO", "kilogram"], "inventory_sha256": "d59a8eaa3e82b7eb4f8a9f40e9683b9735fda84b4d46dcf225a4b8ac4fd7a62e", "metadata_sha256": "68deaa794d9789eb55d4f7da0666b94ea0e5f67e93be32adce9cf69e3f331e17", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["market for protein pea", "protein pea", "GLO", "kilogram"], "inventory_sha256": "31031da7a446d6c938cf939f4a35b745604d5809ba29bf29d2be863e4c17450d", "metadata_sha256": "c0abd7efc5d51760b251422797780e6d587b036502a814c520104ecc81cbbff7", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 147, "production": 1, "technosphere": 101}, "identity": ["Pesticide unspecified, at regional storehouse", "Pesticide unspecified, at regional storehouse", "CH", "kilogram"], "inventory_sha256": "72ce90428489623c4d8656a882e357bb8ed6998d37e3c4563f8b7f318f83d978", "metadata_sha256": "417bbd590e9b99e20336a59d270e99fc7fb925d31dcdf26a460ca392bde5bc2f", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 37, "production": 1, "technosphere": 29}, "identity": ["Protein peas, IP, at farm", "Protein peas, IP, at farm", "CH", "kilogram"], "inventory_sha256": "17c88488c9828e31fd43c2b9cd5fd5dcdafe8361071cbb4de55193f27bcaa463", "metadata_sha256": "e6f7da0320a599594015e0a6a63e046eba94c78020b328b2b0a2882eac296cfe", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 4}, "identity": ["Transport, freight, lorry, fleet average", "Transport, freight, lorry, fleet average", "RER", "ton kilometer"], "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c", "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "0e7a8d4ca0e62ac023d35a687ac378b6475b8087ac029b4498cfe364b9007aee",
-      "reason": "Both references supply seed for sowing. The Swiss pea seed inventory needs evidence as a proxy for the source seed grade and production geography.",
+      "reason": "Both inventories supply prepared pea seed for sowing at up to 13% moisture. They use the same fresh-mass crop input and processing electricity basis. Both use the same type of seed dressing. UVEK uses Swiss integrated production as a proxy for conventional farm stock and models packaging and transport differently. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["pea seed production, for sowing","pea seed, for sowing","RoW","kilogram"],"inventory_sha256": "6aaabe41e84628b68dc64a6231279249befda42e38bec63acdf9eac31c80ede2","metadata_sha256": "0e9afa24bb928c51bcd55b3708dca004318b3b07ad27534f9c84b1155d00ea10","reference_outputs": [[1.0,true]]
         },
@@ -498717,10 +498776,19 @@
       }
     },
     "bp-e5362c7ad7035b88": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for wheat grain, organic", "wheat grain, organic", "CH", "kilogram"], "inventory_sha256": "47e41799dd61f555b0b379cf66d5d809b4b950d677be0a5011eeec558ba0ec98", "metadata_sha256": "15f91eddf3c4f7405144f58151f8d4a5c7c0c94c3cd1a85fb051a3d6f953eedf", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 12}, "identity": ["market for wheat grain, organic", "wheat grain, organic", "RoW", "kilogram"], "inventory_sha256": "4bb6b667c96e339d7825aee3b9107f0a3ba65896b3a95dde2541ea2ae3d5714c", "metadata_sha256": "f3240440d2513393b494f13c09c68f0db67bae55269b2474fa9466f6c5075ec2", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 3}, "identity": ["wheat seed production, organic, for sowing", "wheat seed, organic, for sowing", "CH", "kilogram"], "inventory_sha256": "f2c0066d94f0286f6758425bdef887618f304e694342789dced1dacae2afd9d7", "metadata_sha256": "e52e311c39d65d9ee1738b3979250572499a2b1437f548951010174010f29468", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 11}, "identity": ["wheat seed production, organic, for sowing", "wheat seed, organic, for sowing", "RoW", "kilogram"], "inventory_sha256": "5fc4d5dcef4ca43b7df78350bd89106201f95b6003e2f32846ed68e55f32707a", "metadata_sha256": "c75ebbd195a54b790a404cebf544f2ce8a4f2e57b644d7e038d7941e8bc71221", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 33}, "identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average", "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"], "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1", "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 33, "production": 1, "technosphere": 12}, "identity": ["Wheat grains organic, at farm", "Wheat grains organic, at farm", "CH", "kilogram"], "inventory_sha256": "0cda05a597b587a2f12aff1c7cb3cadb477ab336cb370f326a9a21b5b984e14c", "metadata_sha256": "7a425433a740c86fed9a71a36bfb10bea67adbfa7190bfa22ed7ce376376e1dd", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "prepared seed by crop and farming standard",
       "fingerprint": "152037242101e424e691e6da379872b225f5c4a95fd2aaf575f0ee6682a3ff96",
-      "reason": "The source market brings together regional organic wheat seed suppliers. The grade and geographic coverage still need verification against the Swiss storehouse model.",
+      "reason": "The global market passes through Swiss and rest-of-world producers without adding freight or losses. Both inventories supply prepared wheat seed for sowing at up to 15% moisture. They use the same fresh-mass crop input and processing electricity basis. Both supply organic seed from organic farm stock. UVEK uses Swiss farms and road freight to its storehouse. Preserve the fresh kilograms of prepared seed.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for wheat seed, organic, for sowing","wheat seed, organic, for sowing","GLO","kilogram"],"inventory_sha256": "99e063524357ceb041d401916d4226a69221b5e8027e33844d1f600dedc138ca","metadata_sha256": "4609982cc030c49a6b1670f4684b2e37b8d4c1bd8b8cc9cc782f802acd2edddf","reference_outputs": [[1.0,true]]
         },
@@ -524345,10 +524413,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "organic ryegrass seed processing freight unverified",
       "fingerprint": "74b9f2dd51f94fb9698ba92a97f9b6dcb135e66665a539f43e7482b22f9cd3a5",
-      "reason": "The seed and stated stages agree: organic ryegrass dried to 10% water, including processing and storage. The native inventory adds a large haul to seed processing, while the exact source entries have only the short field-to-farm leg. Confirm the processing freight and whether it is counted elsewhere in each inventory before treating their boundaries as equivalent.",
+      "reason": "Both inventories supply organic ryegrass seed for sowing at 10% moisture. The crop operations, manure, harvest and water removed in drying agree. The original bioenergy inventory describes processing, transport and storage together. UVEK keeps its own road freight to the storehouse and Swiss field and utility suppliers. Preserve the fresh kilograms of prepared seed. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=59.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 20},"identity": ["grass seed production, organic, for sowing","grass seed, organic, for sowing","RoW","kilogram"],"inventory_sha256": "aae95df0b129d8f0e922161750e02e4e8169e5d4d21ac0f53a7c42e390afd6dc","metadata_sha256": "78bc014df0adee77912364fba1f2519aa6180c612f3138d66c5486f9cc8fbf00","reference_outputs": [[1.0,true]]
         },

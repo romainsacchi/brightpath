@@ -20730,9 +20730,25 @@ and greasy fleece and live sheep from the matching meat-oriented flock.
 The same grass grade can come from a different land-use rotation. The
 review blocks links that turn permanent grassland into a temporary crop.
 Processed barley feed also remains distinct from grain at the farm.
-Organic ryegrass seed remains open while processing freight is checked.
+The Swiss and rest-of-world organic ryegrass seed producers and their
+global market use UVEK's Swiss organic ryegrass seed at the storehouse.
+Both inventories use the same seed moisture, cultivation operations,
+and drying basis. UVEK includes a longer road haul in the seed preparation
+chain. The earlier inventory documentation includes transport to the
+storehouse in the preparation boundary.
 `Grass cultivation and seed inventory, chapter 2
 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf>`_.
+
+The reviewed pea and wheat seed links preserve the fresh mass of prepared
+seed at the corresponding moisture limit. UVEK uses Swiss organic farm
+stock for the organic links and Swiss integrated production for the
+conventional links. UVEK includes its own transport to the storehouse
+and has fewer separately recorded seed-dressing inputs.
+
+The general sugar beet seed producer remains open. The source and
+UVEK inventories use the same atmospheric carbon dioxide resource
+flow with opposite signs. The native inventory needs a carbon-balance
+check before the scoped sugar beet seed decision can be extended.
 
 The review retains hardwood charcoal at the factory, untreated clay at
 the mine and the service of conditioning natural gas before pipeline

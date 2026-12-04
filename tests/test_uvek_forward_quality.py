@@ -3675,6 +3675,20 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         *[
+            (rule_id, 2, "Grass seed organic, at regional storehouse", "10% moisture")
+            for rule_id in ("bp-3dd6450000ec9faf", "bp-f0f3c19217572806", "bp-32b13fbd363e320e")
+        ],
+        *[
+            (rule_id, 2, name, "Preserve the fresh kilograms of prepared seed")
+            for name, rule_ids in (
+                ("Pea seed IP, at regional storehouse", ("bp-a0589709438a7672", "bp-d515b09b0a79ffa2")),
+                ("Pea seed organic, at regional storehouse", ("bp-d480e4e20d93017e", "bp-ba5972f199158a47")),
+                ("Wheat seed organic, at regional storehouse", ("bp-e5362c7ad7035b88", "bp-51b627c2c6b88495")),
+                ("Wheat seed IP, at regional storehouse", ("bp-c3235caccf4d7ec8",)),
+            )
+            for rule_id in rule_ids
+        ],
+        *[
             (rule_id, 2, f"Furnace, wood chips, hardwood, {power}kW", "automatic fuel feed")
             for power, rule_ids in (
                 (1000, ("bp-7a549f99e808ae8e", "bp-788806bfd861a599", "bp-51e77cb7e9856bf6")),
