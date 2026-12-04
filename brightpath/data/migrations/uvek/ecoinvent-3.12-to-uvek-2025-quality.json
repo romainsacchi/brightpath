@@ -11777,6 +11777,14 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
@@ -117597,6 +117605,20 @@
     },
     "bp-35c7a09fc71ff9db": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 10},"identity": ["Bentonite, at mine","Bentonite, at mine","DE","kilogram"],"inventory_sha256": "1d20dd2585b0c389d6192acf504e5966209230ef3221dcd54ce52a7bcd028f79","metadata_sha256": "467d243eee45119b78735e47263859d8f2597a8b10b7de623071eb29a67b2407","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge, NaCl electrolysis, 0% water, to residual material landfill","Disposal, sludge, NaCl electrolysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "0dcc9319f24367b39cfa935a7abb7c26483d5017fef9d90da5d19cb0a818b2a8","metadata_sha256": "8e1cc9c57e132edf94042126ab4fb8b4fde238d17486c056d03fa362810e4fb2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","US","kilowatt hour"],"inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0","metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["Extrusion, plastic film","Extrusion, plastic film","RER","kilogram"],"inventory_sha256": "23e5daab6d958a50f0c603c17a9205431b3c8e499c57176ff2f5bde662a2810f","metadata_sha256": "66753a182ae9707890ad0c80e62510a9fd733d3a32fcac12f400abaf1313c6ae","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "documented treatment at the reviewed ethanol filling stations",
       "fingerprint": "7ee7cd6fb33b0106c90eeed1e258a918b2f700cc9760def6d8337e67b3827b1d",
@@ -131439,6 +131461,8 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, with particle filter","Diesel, burned in building machine, with particle filter","GLO","megajoule"],"inventory_sha256": "14e47a62fd625f9b60ce256a8bdae7b37c1e5dc8def59f32a3ae0d99d6c29a5d","metadata_sha256": "b804001ead957a39621b2a6ea53ac678af48e7504fed9f4dbd1e798947963921","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
@@ -138284,6 +138308,30 @@
     },
     "bp-3f469d7044efc437": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 11},"identity": ["1-butanol, propylene hydroformylation, at plant","1-butanol, propylene hydroformylation, at plant","RER","kilogram"],"inventory_sha256": "22ea005fbe9b5a06ab89ffd885c41cc78e134f0f77f552e87e9716b0e7f305f8","metadata_sha256": "6588f3062985e614d097ba4a2e70c3d8383ca550d11fdbd4078516bb7f5a63ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Barite, at plant","Barite, at plant","RER","kilogram"],"inventory_sha256": "4ac83ede0155a567ff569938d59f628f537d6a5e6957ba92e55c64d41d668478","metadata_sha256": "0d97478d7f3c0a4dc5925be86edf7a7ba1f06ed493cb30c09229ec58e9d33669","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GB","kilowatt hour"],"inventory_sha256": "c9423cac0c79b403d9635cd7b0fbf9a89360010879888b239abfeb712e57aaa8","metadata_sha256": "62c281d4dd09d26a44dee7fd98b1b77a5eecfe0d64852c6602d9ee69532e5525","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 102,"production": 1,"technosphere": 9},"identity": ["Epoxy resin, liquid, at plant","Epoxy resin, liquid, at plant","RER","kilogram"],"inventory_sha256": "e3a840103d230fca666df62e39dc3c30ccdfcb26200c98310b3195a149cb1dd2","metadata_sha256": "74324784ca1ec3a15c7bcdf0a53f61ce2edb5e3594863fe33cc139e425ce3339","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 8},"identity": ["Ethylenediamine, at plant","Ethylenediamine, at plant","RER","kilogram"],"inventory_sha256": "4188104cb4e2468c0e109a1718b43b931945a5e7e5d00400179c09e1ed3938d1","metadata_sha256": "7b878b67cdecf68425dc6a536d0f60fdd24f2af1eca8c5453fc1ed88f77ca0cc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["White spirit, at plant","White spirit, at plant","RER","kilogram"],"inventory_sha256": "09896504b1fa78df9d72da01771b5cb63ff9c6299f6b2b53b37b3deb6e26047b","metadata_sha256": "4f6f52fce91813d7e4cb4d5fccd931b9fb29e60a4416f0552c5fa4dcf7f73e76","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 341,"production": 1,"technosphere": 8},"identity": ["Xylene, at plant","Xylene, at plant","RER","kilogram"],"inventory_sha256": "5351665fbd0f35757e454282a8e8271819633a857b9e3ad0c04e7d571908a77f","metadata_sha256": "885f7edaab5a1296348d5ea17b4e005be5224369ac750ce8463eee58bddd2bf6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "lorry cabin liquid paint",
       "fingerprint": "2e57a2bb57ea8a2f4b448971a3e2a3f5187f750a67edc24a89ab7799a943c1de",
@@ -287422,6 +287470,14 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 14},"identity": ["Aluminium hydroxide, at plant","Aluminium hydroxide, at plant","RER","kilogram"],"inventory_sha256": "5530c924d1596e10a74122693ead28f079bef4048c8cd20290c47c352dc2f5c9","metadata_sha256": "e0fd3c6a4d55f689692851a895c7da5c2ab39105db47685d255ce90b9eb5b660","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","DE","kilowatt hour"],"inventory_sha256": "8998aba342a233078bc62f31a5a0c7155a9bbcc8738f85719ff88bcdbecb27f4","metadata_sha256": "8708f20840cc24be4e25dd771b8118fe38bd485380cab1dd4088049a9429e801","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 12},"identity": ["Fatty acids, from vegetarian oil, at plant","Fatty acids, from vegetarian oil, at plant","RER","kilogram"],"inventory_sha256": "bdbcdd5e4e937931f2c843fb0cd7d401e7eff6a18241b7cc351bfc383b0e449c","metadata_sha256": "fac3816de4b556925c259a81b7080e4ee6c97964f642e6dfac6b20168bec46a2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
@@ -429509,6 +429565,15 @@
         {"code": "dc8b758a48f218243049f72f5dad667a2583dc4a6226921684b4d0b7833bf8d6","identity": ["bioethanol, burned in motorcycle","heat","RER","megajoule"]
         }
       ],
+      "mass_basis": {
+        "evidence": [
+          "brightpath/data/export/uvek_final_energy_retained_boundaries_310_review.json (pure ethanol source basis and station solution mass convention)",
+          "Exact ecoinvent 3.12 cutoff and UVEK 2025 reference outputs; the native 99.7% is interpreted as a mass fraction for this scoped proxy"
+        ],
+        "quantity": "ethanol mass",
+        "source_mass_fraction": 1,
+        "target_mass_fraction": 0.997
+      },
       "reason": "Use native Swiss vehicle-grade bioethanol at the pump. The motorcycle inventory states its reference in kilograms of pure ethanol in a 99.7% solution. Divide by 0.997 for the native solution mass. Keep the workbook fuel energy and foreground emissions. Blend origin and supply logistics follow the native dataset.",
       "witnesses": {
         "source": {"identity": ["market for ethanol, without water, in 99.7% solution state, from fermentation, vehicle grade","ethanol, without water, in 99.7% solution state, from fermentation, vehicle grade","CH","kilogram"],"reference_outputs": [[1.0,true]]
