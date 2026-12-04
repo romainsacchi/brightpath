@@ -21180,6 +21180,23 @@ a global mix with surface freight. The conversion retains the purchased
 mass and the separate catalyst production. `USGS, Platinum-group elements
 <https://pubs.usgs.gov/publication/pp1802N>`_.
 
+Five CLIC electronics inventories use the mercury-cell caustic soda
+inventory. Both databases count active sodium hydroxide supplied in a
+50% solution. The native inventory's allocation and shared inputs agree
+with a dry-product basis. The conversion keeps the active mass and the
+historical mercury-cell production route. UVEK uses a different European
+grid mix, input freight and treatment for mercury-bearing residues.
+`Euro Chlor 2022, declared unit <https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=6>`_.
+
+Four CLIC aircraft inventories use a carton-board converting service in
+their battery-treatment models. The ecoinvent market passes through records
+that regionalize the same Swiss converting operation. The native UVEK
+module uses the same service unit for cutting, folding and gravure printing.
+The conversion preserves the service quantity and keeps board supply
+separate. The UVEK model uses Swiss electricity and its own transport,
+waste treatment and elementary-flow coverage.
+`ecoinvent 3.12, carton board converting service <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8265/documentation>`_.
+
 The crop-protection review retains 29 delivered active ingredients and
 compound classes. The UVEK regional storage inventories include delivery.
 The corresponding ecoinvent markets have a delivery stage with their own

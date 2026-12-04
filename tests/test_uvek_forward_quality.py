@@ -3595,6 +3595,18 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ),
         ("bp-7f6e4e7d47b27ad1", 2, "Waste paper, sorted, for further treatment", "at the deinking mill gate"),
         ("bp-784eaa38818bbb13", 2, "Rhodium, at regional storage", "older European mix"),
+        (
+            "bp-b842828621746864",
+            2,
+            "xx Production of carton board boxes, gravure printing, at plant",
+            "separately purchased cartonboard",
+        ),
+        (
+            "bp-1c3a7bf5c127863a",
+            2,
+            "Sodium hydroxide, 50% in H2O, mercury cell, at plant",
+            "Preserve active kilograms",
+        ),
         ("bp-c1e437fcf18c55fc", 2, "Waste paper, sorted, for further treatment", "at the deinking mill gate"),
         ("bp-5a5568dacad87386", 2, "Heat, hardwood chips from forest, at furnace 1000kW", "wet hardwood"),
         ("bp-f4846a4f0408d12a", 2, "Heat, softwood chips from forest, at furnace 1000kW", "wet softwood"),
