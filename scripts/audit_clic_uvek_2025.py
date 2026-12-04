@@ -73,6 +73,15 @@ VEHICLE_ALIASES = DATA_DIR / "export" / "clic_24278693_vehicle_aliases.json"
 PREMISE_LINKS = DATA_DIR / "export" / "clic_24278693_premise_hydrogen.json"
 FOREGROUND_RENAMES = CLIC_FOREGROUND_REVIEWS
 INFORMATION_LOSS = "migration.technosphere_information_loss"
+# Keep exact fingerprints for reviewed recipes authored directly in the packaged resource.
+# Barium: 41c223a, EPA barite route and Chinese industrial energy benchmarks.
+# Battery salts: d2b2c2a, plant inputs derived from public process studies and patents.
+REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
+    "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",
+    "clic-nmc-precursor-manganese-sulfate": "1aee4ff420195578a8d1a3ce3a2b016525a5db4d9a20c95dfa53a19c65b42561",
+    "clic-nmc111-manganese-sulfate": "df7fc3d729451729c45cd8cb1be657df7cb992d159afb051cc4c243ed19272d1",
+}
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
 FOREGROUND_SUPPLIER_INTENT_REVIEW = "audit.foreground_supplier_intent_review_required"
@@ -1420,6 +1429,10 @@ def reviewed_helper_provenance(resource):
             continue
         if recipe == authored.get(recipe_id):
             provenance[recipe_id] = "uvek_or_public"
+        elif recipe_id in REVIEWED_PACKAGED_HELPER_DIGESTS:
+            canonical = json.dumps(recipe, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+            if hashlib.sha256(canonical.encode()).hexdigest() == REVIEWED_PACKAGED_HELPER_DIGESTS[recipe_id]:
+                provenance[recipe_id] = "uvek_or_public"
         elif recipe.get("zero_burden") and not recipe["inputs"] and not recipe.get("parameters"):
             provenance[recipe_id] = "input_free_cutoff_stock"
     return provenance

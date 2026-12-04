@@ -1451,7 +1451,7 @@ def test_helper_provenance_uses_executed_recipes_and_exact_authored_inputs(monke
     assert audit.unreviewed_recipe_roots(resource, provenance) == {"changed", "legacy", "unsafe_root"}
 
 
-def test_reviewed_epoxy_and_western_grid_helpers_match_exact_uvek_inputs():
+def test_reviewed_helpers_match_exact_uvek_inputs():
     resource = audit.load_uvek_technosphere_resource()
     reviewed = audit.reviewed_helper_provenance(resource)
     provider = audit.PackageCatalogProvider()
@@ -1461,6 +1461,10 @@ def test_reviewed_epoxy_and_western_grid_helpers_match_exact_uvek_inputs():
     for recipe_id in (
         "clic-shift-asian-liquid-epoxy",
         "clic-western-us-medium-voltage-electricity",
+        "clic-capacitor-barium-carbonate",
+        "clic-battery-vinylene-carbonate",
+        "clic-nmc-precursor-manganese-sulfate",
+        "clic-nmc111-manganese-sulfate",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]
@@ -1472,6 +1476,15 @@ def test_reviewed_epoxy_and_western_grid_helpers_match_exact_uvek_inputs():
             elif exchange["type"] == "biosphere":
                 identity = (exchange["name"], tuple(exchange["categories"]), exchange["unit"])
                 assert identity in biosphere_catalog
+
+
+def test_packaged_helper_provenance_rejects_changed_inputs():
+    resource = audit.load_uvek_technosphere_resource()
+    recipe_id = "clic-capacitor-barium-carbonate"
+    original = resource["recipes"][recipe_id]
+    first, *remaining = original["inputs"]
+    altered = {**original, "inputs": [{**first, "amount": first["amount"] * 2}, *remaining]}
+    assert recipe_id not in audit.reviewed_helper_provenance({"recipes": {recipe_id: altered}})
 
 
 def test_copper_generic_organic_inputs_reuse_the_scoped_direct_uvek_mapping():
