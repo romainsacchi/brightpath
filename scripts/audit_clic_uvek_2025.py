@@ -77,6 +77,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Barium: 41c223a, EPA barite route and Chinese industrial energy benchmarks.
 # Battery salts: d2b2c2a, plant inputs derived from public process studies and patents.
 # Rare earths: d918242, Spanish oxalic acid inventory and public sludge recovery factors.
+# Casting and battery acid: a339b7f, the public Alucast assessment and MSA patent inventory.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",
@@ -84,6 +85,8 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-nmc111-manganese-sulfate": "df7fc3d729451729c45cd8cb1be657df7cb992d159afb051cc4c243ed19272d1",
     "clic-rare-earth-oxalic-acid": "9c3ecfe0fda60f907271dd09807b39a2c0060ec48406f3f3bb0f0a78fc0e4e84",
     "clic-rare-earth-dried-sludge": "9a87b7704256bb1c5d29cfdcbbd4ec90634f801e19b83b253a924d3c06ff0d9f",
+    "clic-aluminium-investment-casting-cz": "7469e93f6f1785070700250e2caceefccc09a3ce8947d60c4f541e54750e6c10",
+    "clic-methanesulfonic-acid-direct-sulfonation": "675799d26dcab32a0ff4ba2897d4f412d33487b16471dad1000d0d5f9a1a4f85",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
