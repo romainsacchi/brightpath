@@ -186818,15 +186818,120 @@
         "https://zenodo.org/records/24278693 (records 1453 and 1489, archived cellulase intent)",
         "https://zenodo.org/records/4491825 (Morales et al., supplementary Table S.6)",
         "https://doi.org/10.1016/j.biteb.2020.100549 (liquid-preparation reference basis)",
-        "Exact UVEK 2025 maize starch inventory, 14% water"
+        "Exact UVEK 2025 maize starch inventory, 14% water",
+        "https://zenodo.org/records/24278693 (same US switchgrass and miscanthus ethanol families, CLIC 1452–1457 and 1488–1493, including allocation and carbon capture variants)"
       ],
       "foregrounds": [
-        {"code": "c4b5b2f44a56cd819394771ee10cc8dc","identity": ["ethanol production, via fermentation, from miscanthus, energy allocation","ethanol, from miscanthus","US","kilogram"]
+        {
+          "code": "c4b5b2f44a56cd819394771ee10cc8dc",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, energy allocation",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
         },
-        {"code": "1737a5a25d401826807109eab049cd46","identity": ["ethanol production, via fermentation, from switchgrass, energy allocation","ethanol, from switchgrass","US","kilogram"]
+        {
+          "code": "1737a5a25d401826807109eab049cd46",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, energy allocation",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "31110be665e5dcb1e07e8fc25a5c9dd6",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, economic allocation",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "00a206f7f9d5738a7dceac5520df1589",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, system expansion",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "dcbc7a9c1c31137b60013ee1d00ef5ea",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, with carbon capture and storage, economic allocation",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "2b05e87ca7347c97b6bb49c108292889",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, with carbon capture and storage, energy allocation",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "711285bd848ae409b98017e8e3bc0349",
+          "identity": [
+            "ethanol production, via fermentation, from switchgrass, with carbon capture and storage, system expansion",
+            "ethanol, from switchgrass",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "6fccf9dc9104b03853e29108d4e13dd6",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, economic allocation",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "404606b366b0f446594fef56009143ed",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, system expansion",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "2731b2d495a79ed4e8e230d5d08e7abc",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, with carbon capture and storage, economic allocation",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "d703560af0552becf90abbce010a81a9",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, with carbon capture and storage, energy allocation",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "e1d233e4d7186796363901215a07e679",
+          "identity": [
+            "ethanol production, via fermentation, from miscanthus, with carbon capture and storage, system expansion",
+            "ethanol, from miscanthus",
+            "US",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity are unresolved. US electricity represents the installation and the available native European material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; the archive does not establish dry active-protein equivalence.",
+      "reason": "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity are unresolved. US electricity represents the installation and the available native European material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; the archive does not establish dry active-protein equivalence. The remaining US switchgrass and miscanthus variants repeat the same archived cellulase proxy. The dose written in the exchange comment does not reproduce the recorded kilogram amounts. Apply the same preparation model to these exact variants, preserving their individual recorded quantities without recalculating from the comment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["enzymes production","enzymes","RoW","kilogram"],"inventory_sha256": "d965880a1ba1885bffe0104b38784e4915fefc29b6d3e09405bbf21e8405bf16","metadata_sha256": "809b6bdfaf5329bdd7480e77c20c02f4ad1353941ce27396a0b3626d6aa11874","reference_outputs": [[1.0,true]]
         }
@@ -454848,10 +454953,27 @@
       }
     },
     "bp-d069775c07322866": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "delivered crop-derived product mapped to a production inventory",
       "fingerprint": "9a381cbafb9896a286777281ce8b1c44b07dfd16d3c5ea3f1dcc42cf8f2b8719",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1563, sugar exchange and local-feedstock proxy justification)",
+        "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf (Table 7, standalone Brazilian VSB sugar input per MJ ethanol)",
+        "Exact ecoinvent 3.12 cut-off global sugar market and UVEK 2025 Brazilian sugar refinery inventories"
+      ],
+      "foregrounds": [
+        {
+          "code": "clic-386317a1f7f250a68d3d05faeb459117",
+          "identity": [
+            "ethanol production, via fermentation, from sugarcane straw, system expansion",
+            "ethanol, from sugarcane straw",
+            "BR",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "CLIC 1563 represents standalone Brazilian sugarcane-straw ethanol and explicitly models the sugar input as a local cane-sugar proxy. The study gives a mass of sugar and does not specify its grade or country of origin. Use the native Brazilian cane sugar refiner per kilogram, without changing the recorded dose. This replaces global sourcing and final delivery with a local refinery-gate proxy. Upstream cane cultivation and transport to the refinery are included. Local final transport is unquantified. Refining vintage and allocation between sugar, ethanol and other coproducts follow the native inventory. Other purchasers still require separate grade and delivery evidence.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for sugar, from sugarcane","sugar, from sugarcane","GLO","kilogram"],"inventory_sha256": "82d4f9b4718c96df104071c350780e24335cd7cb3c68181d1ffa142404230737","metadata_sha256": "8c7efa3f5834c4743337355e8014321d4107f4b2157b80cf4dfe0efe366a297f","reference_outputs": [[1.0,true]]
         },

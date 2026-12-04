@@ -8318,17 +8318,25 @@ def test_legacy_omission_cannot_discard_an_environmental_contribution():
 @pytest.mark.parametrize(
     ("rule_id", "owner_name", "amount", "product"),
     [
-        ("bp-55a841faae9fa9c8", "miscanthus", 0.03331966492550165, "cellulase preparation"),
-        ("bp-55a841faae9fa9c8", "switchgrass", 0.03331966492550165, "cellulase preparation"),
+        ("bp-55a841faae9fa9c8", "miscanthus, energy allocation", 0.03331966492550165, "cellulase preparation"),
+        ("bp-55a841faae9fa9c8", "switchgrass, energy allocation", 0.03331966492550165, "cellulase preparation"),
         ("bp-4a404acf0533fc8b", "curing agent", 0.04, "m-xylylenediamine"),
         ("bp-e0d99723a54a3a56", "curing agent", 0.02, "2,4,6-tris(dimethylaminomethyl)phenol"),
         ("bp-89484aa3a547e45c", "wave energy converter", 5625, "Transport, transoceanic freight ship"),
         ("bp-89484aa3a547e45c", "wave energy converter", 257171610, "Transport, transoceanic freight ship"),
         ("bp-6486e8e7fd39dc3e", "co-firing wood and coal power plant, 50-50", 2, "Hard coal mix, at regional storage"),
         ("bp-7431264e8037a627", "co-firing wood and coal power plant, 80-20", 3, "Water, decarbonised, at plant"),
+        (
+            "bp-55a841faae9fa9c8",
+            "switchgrass, with carbon capture and storage, system expansion",
+            0.035739100880167025,
+            "cellulase preparation",
+        ),
+        ("bp-55a841faae9fa9c8", "miscanthus, economic allocation", 0.030838907290352022, "cellulase preparation"),
+        ("bp-d069775c07322866", "sugarcane straw, system expansion", 0.002144, "Sugar, from sugarcane, at sugar refinery"),
     ],
 )
-def test_image_and_tiam_approved_purchases_preserve_quantity(rule_id, owner_name, amount, product):
+def test_reviewed_foreground_purchases_preserve_quantity(rule_id, owner_name, amount, product):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
     (owner,) = [row for row in decision["foregrounds"] if owner_name in row["identity"][0].lower()]
@@ -8350,7 +8358,7 @@ def test_image_and_tiam_approved_purchases_preserve_quantity(rule_id, owner_name
     purchase = result.value.data[0]["exchanges"][1]
     assert (purchase["reference product"], purchase["amount"]) == (product, amount)
     outside = document.replace(data=[{**dataset, "code": "unreviewed-scenario-use"}])
-    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    blocked = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded
 
 
