@@ -4,15 +4,15 @@
     "dispositions": {
       "omitted": 257,
       "proxy": 306,
-      "recipe": 1120,
-      "unclassified": 29047,
+      "recipe": 1121,
+      "unclassified": 29046,
       "unresolved": 2
     },
     "mapped_identities": 30730,
     "mapping_methods": {
       "curated_legacy": 249,
       "followup_review": 163,
-      "heuristic_similarity": 26302,
+      "heuristic_similarity": 26301,
       "named_native_teos_proxy": 1,
       "pairwise_review": 2202,
       "product_checked": 35,
@@ -47,6 +47,7 @@
       "reviewed_chemical_markets_39_retained_delivery": 6,
       "reviewed_clic_aircraft_furnishing_foam": 1,
       "reviewed_clic_araxa_graphite_electrode": 1,
+      "reviewed_clic_nca_hydroxide_precursor": 1,
       "reviewed_clic_public_cable_materials_and_manufacturing": 1,
       "reviewed_clic_reagent_identity": 1,
       "reviewed_clic_straw_ethanol_reagent": 2,
@@ -253,7 +254,7 @@
       "reviewed_waste_concrete_inert_reconstruction": 2,
       "uvek_inventory_review": 62
     },
-    "mean_confidence": 0.445457,
+    "mean_confidence": 0.445464,
     "omitted_identities": 257,
     "source_identities": 30732,
     "target_identities": 11747,
@@ -131217,6 +131218,133 @@
       "name": "Oxygen, liquid, delivered to a European customer",
       "rationale": "The helper supplies a delivered kilogram of oxygen, liquid. The native producer uses cryogenic air separation. A measured Polish bulk liquid oxygen delivery distance serves as the European proxy, using native heavy road freight for the tanker. The road vehicle, freight mix and separation allocation differ.",
       "reference product": "oxygen, liquid",
+      "unit": "kilogram"
+    },
+    "clic-delivered-nca-hydroxide-precursor": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1234 and 1312, latest publications 4377 and 4438 with identical positive 1 kg purchases, and historical freight amounts)",
+        "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=190 (Table B.28, 80:15:5 precursor recipe per kg, before lithiation and calcination)",
+        "https://patents.google.com/patent/US9416023B2/en (aqueous cobalt sulfate from metallic cobalt, sulfuric acid and oxygen)",
+        "https://pubchem.ncbi.nlm.nih.gov/compound/24850 (commercial solid aluminium sulfate at about 57% active salt, consistent with the native reagent balance)",
+        "Exact UVEK 2025 supplies, existing dry-equivalent nickel sulfate recipe, and dry mass, sign and full-dependency check"
+      ],
+      "inputs": [
+        {
+          "amount": 0.09886257257393055,
+          "location": "GLO",
+          "name": "Cobalt, at plant",
+          "reference product": "Cobalt, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.1645310833734641,
+          "location": "RER",
+          "name": "Sulphuric acid, liquid, at plant",
+          "reference product": "Sulphuric acid, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.026838903362514422,
+          "location": "RER",
+          "name": "Oxygen, liquid, at plant",
+          "reference product": "Oxygen, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.15789473684210528,
+          "location": "RER",
+          "name": "Aluminium sulphate, powder, at plant",
+          "reference product": "Aluminium sulphate, powder, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.78,
+          "location": "RER",
+          "name": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "reference product": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.0181,
+          "location": "RER",
+          "name": "Ammonia, liquid, at regional storehouse",
+          "reference product": "Ammonia, liquid, at regional storehouse",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 40.74,
+          "location": "CH",
+          "name": "Heat, natural gas, at industrial furnace 1MW",
+          "reference product": "Heat, natural gas, at industrial furnace 1MW",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 7.41e-10,
+          "location": "RER",
+          "name": "Chemical plant, organics",
+          "reference product": "Chemical plant, organics",
+          "type": "technosphere",
+          "unit": "unit"
+        },
+        {
+          "amount": 0.000638,
+          "location": "CH",
+          "name": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "reference product": "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+          "type": "technosphere",
+          "unit": "cubic meter"
+        },
+        {
+          "amount": 0.022225176,
+          "location": "RER",
+          "name": "Transport, freight, lorry, fleet average",
+          "reference product": "Transport, freight, lorry, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 0.032859232,
+          "location": "RER",
+          "name": "Transport, freight, rail",
+          "reference product": "Transport, freight, rail",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 1.36,
+          "recipe": "clic-nickel-sulfate-dry-equivalent"
+        },
+        {
+          "amount": 0.0181,
+          "categories": [
+            "air"
+          ],
+          "name": "Ammonia",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.000638,
+          "categories": [
+            "natural resource",
+            "in water"
+          ],
+          "name": "Water, cooling, unspecified natural origin",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "CN",
+      "name": "NCA hydroxide precursor, from sulfate coprecipitation, delivered",
+      "rationale": "The two archived profiles purchase one dry kilogram of NCA hydroxide from the Chinese market. Use Baars Table B.28, representing aqueous coprecipitation before lithiation and calcination at a nickel:cobalt:aluminium molar ratio of 80:15:5. Represent nickel sulfate using the reviewed dry-equivalent helper. Supply the published cobalt sulfate equivalent as dissolved cobalt, using native cobalt metal, stoichiometric sulfuric acid and oxygen. This uses a different cobalt feedstock and allocation from the hydroxide-refining route. Using dissolved sulfate avoids assuming a separate crystallization and drying step for that feed. Sulfate supply losses, purification and cobalt dissolution overhead are unquantified. Normalize the native solid aluminium sulfate at 57% active salt based on the commercial grade and its native input balance. Interpret the published caustic amount as active NaOH, consistent with the precipitation balance, and convert it to the native 50% solution mass. Retain the public ammonia input and release, gas process heat, cooling-water intake, treatment and plant infrastructure. Use the native unpolluted wastewater service for the separately identified cooling volume, with positive service demand. Give no credit for the reported sodium sulfate residual and no assumed discharge or landfill for that salt. Its handling and other plant releases are unquantified. The native services represent European supply conditions. Apply the road and rail amounts documented in the earlier public CLIC precursor version. These modes also occur in the Chinese market, but its exact routes and haul are not reproduced. The helper does not include lithium chemicals, active oxide synthesis, cathode paste or cell manufacturing.",
+      "reference product": "NCA hydroxide",
       "unit": "kilogram"
     },
     "clic-delivered-nca-static-capacity-pack": {
@@ -957405,7 +957533,7 @@
     {"confidence": 0.445435, "id": "bp-5d16cd6aa16e031e", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for N,N-dimethylformamide", "reference product": "N,N-dimethylformamide", "unit": "kilogram"}, "target": {"location": "RER", "name": "xx N,N-dimethylformamide, at plant", "reference product": "xx N,N-dimethylformamide, at plant", "unit": "kilogram"}},
     {"confidence": 0.575929, "id": "bp-0aad4bc42cf9b4c7", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/", "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)", "Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/", "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)", "Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier"], "reason": "The exact UVEK LFP cathode-paste inventory uses this solvent at the same mass per kilogram as the archived paste. Preserve the purchased mass, binding polymer and other ingredients. The European solvent inventory uses its own production and inbound freight. It ends at the plant gate and omits the source market's distribution of finished solvent.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"location": "RER", "name": "N-methyl-2-pyrrolidone, at plant", "reference product": "N-methyl-2-pyrrolidone, at plant", "unit": "kilogram"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "source": {"location": "GLO", "name": "market for N-methyl-2-pyrrolidone", "reference product": "N-methyl-2-pyrrolidone", "unit": "kilogram"}, "target": {"location": "RER", "name": "N-methyl-2-pyrrolidone, at plant", "reference product": "N-methyl-2-pyrrolidone, at plant", "unit": "kilogram"}},
     {"confidence": 0.21803, "id": "bp-dbae3190203b1dc9", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for N2O retained, by regenerative thermal oxidation", "reference product": "N2O retained, by regenerative thermal oxidation", "unit": "kilogram"}, "target": {"location": "GLO", "name": "NOx retained, in SCR", "reference product": "NOx retained, in SCR", "unit": "kilogram"}},
-    {"confidence": 0.231176, "id": "bp-8627d598dbaca7c9", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "market for NCA hydroxide", "reference product": "NCA hydroxide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Lithium hydroxide, at plant", "reference product": "Lithium hydroxide, at plant", "unit": "kilogram"}},
+    {"classification": "proxy", "conversion_factor": 1, "id": "bp-8627d598dbaca7c9", "mapping_method": "reviewed_clic_nca_hydroxide_precursor", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 1234 and 1312, latest publications 4377 and 4438 with identical positive 1 kg purchases, and historical freight amounts)", "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=190 (Table B.28, 80:15:5 precursor recipe per kg, before lithiation and calcination)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 1234 and 1312, latest publications 4377 and 4438 with identical positive 1 kg purchases, and historical freight amounts)", "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=190 (Table B.28, 80:15:5 precursor recipe per kg, before lithiation and calcination)"], "reason": "Preserve the positive dry precursor kilograms in the two published NCA hydroxide records.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}}], "reason": "Only the exact 3.12 cutoff reference is reviewed.", "status": "unresolved"}, "review_ref": "r-e2138000531278dc", "source": {"location": "CN", "name": "market for NCA hydroxide", "reference product": "NCA hydroxide", "unit": "kilogram"}, "target": {"recipe_ref": "clic-delivered-nca-hydroxide-precursor"}},
     {"confidence": 0.231176, "id": "bp-481eb130e0fdecf0", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for NCA hydroxide", "reference product": "NCA hydroxide", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Lithium hydroxide, at plant", "reference product": "Lithium hydroxide, at plant", "unit": "kilogram"}},
     {"classification": "proxy", "confidence": 0.8, "conversion_factor": 1.0, "id": "bp-71160c84c9244bfa", "mapping_method": "reviewed_battery_native_basic_312", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_battery_basic_312_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://clic.psi.ch/datasets/nca-oxide/versions/1.0.1/", "https://doi.org/10.1016/j.resconrec.2021.105619", "https://doi.org/10.1021/acs.est.8b05317", "Crenna et al., modular active material, electrode preparation and cell manufacture", "Schmidt et al., supporting battery inventory and native UVEK 2025 NCA active material", "Exact ecoinvent 3.12 cut-off market reference and local read-only EF 3.1 finished delivery comparison", "Exact UVEK 2025 target and EF 3.1 sensitivity to exchanging global and Chinese medium-voltage power"], "reason": "The reviewed CLIC inventory buys one kilogram of finished lithium nickel cobalt aluminium oxide active material from the Chinese market. The native UVEK plant supplies the same lithiation stage and 80:15:5 metal ratio. Preserve the positive mass and the separate electrode and cell manufacturing stages. The native factory-gate model uses its own precursors, global electricity and European industrial heat. A read-only EF 3.1 comparison found that finished-product delivery was a minor part of the source market. The direct link omits that delivery. A UVEK grid sensitivity found a small climate effect and a material water-use difference. The scope covers the generic active-material inventory with the documented proxy for production geography.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"location": "JP", "name": "NCA electrode material (LiNi0.8Co0.15Al0.05O2)", "reference product": "NCA electrode material (LiNi0.8Co0.15Al0.05O2)", "unit": "kilogram"}, "technosphere_information_loss": null}], "reason": "Only the independently inspected exact source-3.12 cut-off identity qualifies.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-25de83af54e4ff2e", "source": {"location": "CN", "name": "market for NCA oxide", "reference product": "NCA oxide", "unit": "kilogram"}, "target": {"location": "JP", "name": "NCA electrode material (LiNi0.8Co0.15Al0.05O2)", "reference product": "NCA electrode material (LiNi0.8Co0.15Al0.05O2)", "unit": "kilogram"}, "technosphere_information_loss": "Correct neodymium oxide to native NCA electrode material LiNi0.8Co0.15Al0.05O2. This is active material, not the complete electrode or cell; no binder, foil or assembly is added. Complete native technology, geography, supply/delivery, grade/composition, vintage, allocation and internal uncertainty replace source details. Documented BAFU biosphere exclusions remain. Inventory and impact-score equivalence are not established. Preserve signed caller quantities, formulas, uncertainty and separately listed inputs/emissions. No additional upstream inventory, scaling, recovery credit, foreground omission or zero-burden authority. Only this exact ecoinvent 3.12 cut-off identity is approved."},
     {"confidence": 0.182251, "id": "bp-59cf03fac500162f", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for NCA oxide", "reference product": "NCA oxide", "unit": "kilogram"}, "target": {"location": "RER", "name": "Zinc oxide, at plant", "reference product": "Zinc oxide, at plant", "unit": "kilogram"}},
@@ -988063,6 +988191,7 @@
       ],
       "rationale": "Auto-approved on 2026-11-05 under the similar unvalidated nutritional-basis omission authorization: omit the external sugar beet pulp to generic market for energy feed / energy feed, gross / GLO / megajoule reference only in its enumerated inspected profiles and continue conversion with a warning. This reference represents gross nutritional feed energy in MJ, not industrial heat or fuel energy. No validated nutritional conversion establishes equivalence with the former Heat, at heat pump 30kW, allocation energy / CH provider. Its nutritional supply contributions and any associated substitution credits are excluded from the target dataset; score effects are method-dependent and unquantified. The complete original exchange remains in the loss report. Production, matching foreground suppliers and other foreground inputs/emissions are preserved."
     },
+    "r-e2138000531278dc": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 1234 and 1312, latest publications 4377 and 4438 with identical positive 1 kg purchases, and historical freight amounts)", "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=190 (Table B.28, 80:15:5 precursor recipe per kg, before lithiation and calcination)", "https://patents.google.com/patent/US9416023B2/en (aqueous cobalt sulfate from metallic cobalt, sulfuric acid and oxygen)", "https://pubchem.ncbi.nlm.nih.gov/compound/24850 (commercial solid aluminium sulfate at about 57% active salt, consistent with the native reagent balance)", "Exact UVEK 2025 supplies, existing dry-equivalent nickel sulfate recipe, and dry mass, sign and full-dependency check"], "rationale": "The two archived profiles purchase one dry kilogram of NCA hydroxide from the Chinese market. Use Baars Table B.28, representing aqueous coprecipitation before lithiation and calcination at a nickel:cobalt:aluminium molar ratio of 80:15:5. Represent nickel sulfate using the reviewed dry-equivalent helper. Supply the published cobalt sulfate equivalent as dissolved cobalt, using native cobalt metal, stoichiometric sulfuric acid and oxygen. This uses a different cobalt feedstock and allocation from the hydroxide-refining route. Using dissolved sulfate avoids assuming a separate crystallization and drying step for that feed. Sulfate supply losses, purification and cobalt dissolution overhead are unquantified. Normalize the native solid aluminium sulfate at 57% active salt based on the commercial grade and its native input balance. Interpret the published caustic amount as active NaOH, consistent with the precipitation balance, and convert it to the native 50% solution mass. Retain the public ammonia input and release, gas process heat, cooling-water intake, treatment and plant infrastructure. Use the native unpolluted wastewater service for the separately identified cooling volume, with positive service demand. Give no credit for the reported sodium sulfate residual and no assumed discharge or landfill for that salt. Its handling and other plant releases are unquantified. The native services represent European supply conditions. Apply the road and rail amounts documented in the earlier public CLIC precursor version. These modes also occur in the Chinese market, but its exact routes and haul are not reproduced. The helper does not include lithium chemicals, active oxide synthesis, cathode paste or cell manufacturing."},
     "r-e21a435e4faa642a": {
       "evidence": [
         "brightpath/data/export/uvek_pilot_teg_supply_review.json"

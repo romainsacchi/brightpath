@@ -295006,6 +295006,7 @@
       }
     },
     "bp-8627d598dbaca7c9": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["NCA hydroxide production, for Li-ion battery","NCA hydroxide","CN","kilogram"],"inventory_sha256": "01dfaacfcbdce1df3afe0381b8465a03a6df5fa71c5b7223eaa9e5994dc69eeb","metadata_sha256": "7468551f11ddbfd89579110c585e814a6c0a9b59349dc51d97a2e1394902aaf5","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -295022,12 +295023,50 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 18},"identity": ["Cobalt, at plant","Cobalt, at plant","GLO","kilogram"],"inventory_sha256": "ec2d310e64b4ec143f974d815232dd6afca05a9f3bfa0153601878184a67a814","metadata_sha256": "739e440252eee96e23e7716c471e64069848ae1261d267c530331c8621c26143","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Aluminium sulphate, powder, at plant","Aluminium sulphate, powder, at plant","RER","kilogram"],"inventory_sha256": "fd12138e1b6845f3c3aeee267823bd98477721fd0309c36bf799e89b6fd04290","metadata_sha256": "348d9327395f3fc6ba7b6a2c20c804b9fc34a6693a7e92ee261b413f8f35b482","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "NCA hydroxide precursor replaced by lithium hydroxide",
-      "fingerprint": "79fc70a8e4d2f826adcac4d10384e601dcf3e41980b05bde4064a77ba3f8cc48",
-      "reason": "The source supplies nickel-cobalt-aluminium hydroxide precursor for a battery active material. The native product is lithium hydroxide, a separate reagent, and cannot supply the defined precursor.",
+      "disposition": "keep",
+      "family": "NCA hydroxide for the two published CLIC precursor profiles",
+      "fingerprint": "f2fb8dc6545cd9081b172cdbe376858293511a3ad96dc15f70207abecd44f74c",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1234 and 1312, latest publications 4377 and 4438 with identical positive 1 kg purchases, and historical freight amounts)",
+        "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=190 (Table B.28, 80:15:5 precursor recipe per kg, before lithiation and calcination)",
+        "https://patents.google.com/patent/US9416023B2/en (aqueous cobalt sulfate from metallic cobalt, sulfuric acid and oxygen)",
+        "https://pubchem.ncbi.nlm.nih.gov/compound/24850 (commercial solid aluminium sulfate at about 57% active salt, consistent with the native reagent balance)",
+        "Exact UVEK 2025 supplies, existing dry-equivalent nickel sulfate recipe, and dry mass, sign and full-dependency check"
+      ],
+      "foregrounds": [
+        {
+          "code": "4fd7589ff5b6e424b6f4d535f25ffb61",
+          "identity": [
+            "NCA hydroxide",
+            "NCA hydroxide",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The two archived profiles purchase one dry kilogram of NCA hydroxide from the Chinese market. Use Baars Table B.28, representing aqueous coprecipitation before lithiation and calcination at a nickel:cobalt:aluminium molar ratio of 80:15:5. Represent nickel sulfate using the reviewed dry-equivalent helper. Supply the published cobalt sulfate equivalent as dissolved cobalt, using native cobalt metal, stoichiometric sulfuric acid and oxygen. This uses a different cobalt feedstock and allocation from the hydroxide-refining route. Using dissolved sulfate avoids assuming a separate crystallization and drying step for that feed. Sulfate supply losses, purification and cobalt dissolution overhead are unquantified. Normalize the native solid aluminium sulfate at 57% active salt based on the commercial grade and its native input balance. Interpret the published caustic amount as active NaOH, consistent with the precipitation balance, and convert it to the native 50% solution mass. Retain the public ammonia input and release, gas process heat, cooling-water intake, treatment and plant infrastructure. Use the native unpolluted wastewater service for the separately identified cooling volume, with positive service demand. Give no credit for the reported sodium sulfate residual and no assumed discharge or landfill for that salt. Its handling and other plant releases are unquantified. The native services represent European supply conditions. Apply the road and rail amounts documented in the earlier public CLIC precursor version. These modes also occur in the Chinese market, but its exact routes and haul are not reproduced. The helper does not include lithium chemicals, active oxide synthesis, cathode paste or cell manufacturing.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for NCA hydroxide","NCA hydroxide","CN","kilogram"],"inventory_sha256": "a1ec1fe749e8396c2a35393d0603f5b4726aa4fa07409b943c41d4364790e096","metadata_sha256": "eed03840104ca05861baf53811f728b491c3fd9dbc256bae074b878decb21e79","reference_outputs": [[1.0,true]]
         },

@@ -107,6 +107,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-brazilian-cellulase-fermentation-preparation": "99a2044255217d3a6254169170af874ae85c09f58bbfd3294ea14dfcf370d909",
     "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
     "clic-araxa-furnace-graphite-electrode": "d91def938cfae3b07829d755936acb4c58c4f74218471689e78e929961d5a4e6",
+    "clic-delivered-nca-hydroxide-precursor": "cb2dfb5c7fde80e80dbfe0b26702b6f3940d52a14f4a5d787c32700df90b4dfa",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"

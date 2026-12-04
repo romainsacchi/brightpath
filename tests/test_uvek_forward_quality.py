@@ -7439,6 +7439,41 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
+def test_nca_precursor_uses_dry_sulfates_and_positive_cooling_water_treatment():
+    rule_id = "bp-8627d598dbaca7c9"
+    (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 1}
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    doc = foreground().replace(data=[activity])
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    parent, *helpers = result.value.data
+    by_recipe = {helper["brightpath_conversion"]["recipe_id"]: helper for helper in helpers}
+    nickel = by_recipe["clic-nickel-sulfate-dry-equivalent"]
+    precursor = by_recipe["clic-delivered-nca-hydroxide-precursor"]
+    assert parent["exchanges"][1]["amount"] == 1
+    assert parent["exchanges"][1]["input"][1] == precursor["code"]
+    purchases = {row["name"]: row for row in precursor["exchanges"] if row["type"] == "technosphere"}
+    assert purchases[nickel["name"]]["amount"] == 1.36
+    assert tuple(purchases[nickel["name"]][field] for field in fields) == tuple(nickel[field] for field in fields)
+    assert purchases["Aluminium sulphate, powder, at plant"]["amount"] == pytest.approx(0.09 / 0.57)
+    assert purchases["Sodium hydroxide, 50% in H2O, membrane cell, at plant"]["amount"] == 1.78
+    assert purchases["Treatment, sewage, unpolluted, to wastewater treatment, class 3"]["amount"] == 0.000638
+    assert doc.data[0]["exchanges"][1] == demand
+
+    outside = doc.replace(data=[{**activity, "code": "unreviewed-nca-user"}])
+    rejected = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_araxa_electrode_is_available_for_both_reviewed_foregrounds():
     rule_id = "bp-e31533cdb6e20f29"
     owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
