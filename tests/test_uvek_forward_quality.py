@@ -6280,7 +6280,12 @@ def test_wet_lignite_scrubber_adds_gypsum_disposal_only_in_reviewed_foregrounds(
 def test_shift_epoxy_preserves_the_two_sourcing_mixes():
     rule_id = "bp-82ca8cadae025cdb"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    scopes = decision["recipe_alternative"]["foregrounds"]
+    (shift_epoxy,) = (
+        alternative
+        for alternative in uvek_quality.reviewed_recipe_alternatives(decision)
+        if alternative["recipe_id"] == "clic-shift-asian-liquid-epoxy"
+    )
+    scopes = shift_epoxy["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere"}
     owners = []
