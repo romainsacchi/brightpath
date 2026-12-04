@@ -51,30 +51,29 @@ def test_shandong_coke_hard_coal_does_not_reuse_thermal_coal_approval():
     ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
-def test_araxa_niobium_wastewater_scopes_remain_blocked_for_negative_service_links():
+def test_araxa_niobium_wastewater_uses_the_reviewed_treatment_for_both_owners():
     rule_id = "bp-3c10f9aaee8ffe42"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
     source = tuple(audit._identity(mapping["source"]))
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
-    expected = {
-        4742: (
+    expected = [
+        (
             "rawclic-reviewed-0418",
             "mining, concentration, production and refining of ferroniobium",
             "ferroniobium",
+            -0.02,
         ),
-        4746: (
+        (
             "rawclic-reviewed-0422",
             "mining, concentration and production of niobium pentoxide",
             "niobium pentoxide",
+            -0.03,
         ),
-    }
+    ]
 
-    for dataset_id, (code, name, product) in expected.items():
-        reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, dataset_id)]
-        assert "on-site industrial wastewater treatment" in reason
-        assert "stream-specific composition" in reason
+    for code, name, product, amount in expected:
         owner = {
             "code": code,
             "name": name,
@@ -82,10 +81,13 @@ def test_araxa_niobium_wastewater_scopes_remain_blocked_for_negative_service_lin
             "location": "BR",
             "unit": "kilogram",
         }
-        exchange = {**mapping["source"], "type": "technosphere", "amount": -1}
+        exchange = {**mapping["source"], "type": "technosphere", "amount": amount}
         owner["exchanges"] = [exchange]
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=owner, exchange=exchange
+        ) == ("keep", rule_id)
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground={**owner, "code": "unreviewed"}, exchange=exchange
         ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 

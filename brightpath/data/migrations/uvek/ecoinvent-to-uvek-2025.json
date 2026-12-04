@@ -127230,6 +127230,87 @@
       "reference product": "graphite furnace electrode",
       "unit": "kilogram"
     },
+    "clic-araxa-industrial-effluent-treatment": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the two signed wastewater demands)",
+        "https://doi.org/10.1016/j.jclepro.2022.131327 (Araxá, Figure 3.1 and Tables 3.1 and 3.2)",
+        "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/XJpfdM_NTeXQ1GMjaB_GblG-CFEUFf8A.pdf#page=12 (2012 Minas Gerais permit, section 2.5.6, recirculation and industrial treatment before discharge)",
+        "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=308 (EFT sample 2382406, September 2019)",
+        "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=339 (EFT sample 2206552, March 2019)",
+        "Exact UVEK 2025 class 3 pig-iron effluent treatment and sewer exchanges, plus exact surface-water flows"
+      ],
+      "inputs": [
+        {
+          "amount": 1,
+          "recipe": "clic-pig-iron-effluent-treatment-excluding-sewer-grid"
+        },
+        {
+          "amount": 0.00015,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Barium II",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.418755,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Chloride",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.001905,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Fluoride",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 2.4e-05,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Phosphorus",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.326,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Potassium I",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.11205,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Sodium I",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "BR",
+      "name": "Treatment, industrial effluent, Araxá",
+      "rationale": "The 2019 Araxá inventories send 0.02 and 0.03 cubic metres per kilogram to on-site industrial treatment. Keep both amounts. The permit documents water recirculation upstream of treatment and treated discharge to the Pirapitinga stream. Use the reviewed UVEK pig-iron effluent treatment without the sewer grid as a proxy for plant operations. Its Swiss energy, reagents and residue management are approximate. For six substances absent from the proxy's direct releases, use the mean of the March and September 2019 final-outlet samples as kg per cubic metre of wastewater sent for treatment. This assumes one cubic metre reaches the outlet per cubic metre treated after upstream recirculation. The samples describe the shared outlet and do not separate the two niobium products or represent a flow-weighted annual mean. The proxy's existing trace-metal releases are retained. Keep the original water withdrawal and return exchanges without adding a separate water return, because the reported water balance does not reconcile the outlet volume for each product.",
+      "reference product": "industrial effluent treatment",
+      "unit": "cubic meter"
+    },
     "clic-asian-primary-aluminium-ingot": {
       "evidence": [
         "https://zenodo.org/records/24278693",

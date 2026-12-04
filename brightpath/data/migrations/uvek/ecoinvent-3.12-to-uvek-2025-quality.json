@@ -131958,6 +131958,39 @@
         {"evidence": ["https://link.springer.com/article/10.1007/s11367-018-01578-3 (Figure 1, coal and wastewater treatment)","https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR1_Pb_CN_Jiangxi, rows 39–52 and water releases)","https://zenodo.org/records/24278693 (record 4619)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=28 (Table 8)"],"fingerprint": "8d2113c6501793c874b7ebea4777f18077209beaeca7bf2f822e4a1769c1c5ff","foregrounds": [{"code": "rawclic-reviewed-0295","identity": ["lead production and refining, pyrometallurgical","lead, refined","CN","kilogram"]}],"reason": "The Jiangxi lead plant treats the combined smelting and refining wastewater and recirculates part of the water. The published model reports direct water emissions separately and uses a generic background treatment volume. Reuse the plant-gate pig iron effluent treatment for metallurgical wastewater containing several of the same metals. It uses Swiss treatment and retains the native effluent and sludge assumptions. Keep the recorded volume and convert the physical waste sign once. Keep site water intake, existing reuse assumptions, and direct water releases separate. The EF 3.1 screen found a 10–25% decrease in freshwater ecotoxicity when substituting only the treatment model, including the study's direct releases in the comparison. All other screened indicators changed by less than 5%.","recipe_id": "clic-pig-iron-effluent-treatment-excluding-sewer-grid"
         },
         {"evidence": ["https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass mining, row 15)","https://doi.org/10.1021/acssuschemeng.7b04165.s001 (Marx et al., Table S7 and reference 26)","https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mpmcexhibit961123125.htm (Tables 13-4 and 13-8 and section 13.6.5)","https://www.waterboards.ca.gov/rwqcb6/board_decisions/adopted_orders/2005/docs/molycorpwdr2005_0011.pdf (mine-pit corrective action wells and use for dust control)","https://www.scribd.com/document/763413719/Komatsu-Performance-Handbook-fuel-consumption-tables (Komatsu Performance Handbook, HM400-3 medium-load fuel range)"],"fingerprint": "4ff91e8d58353ffc7194105f31d68ab224b08be3477cadc32c726e5764ee7165","foregrounds": [{"code": "rawclic-reviewed-0477","identity": ["mining of bastnaesite ore","bastnaesite ore","US-WECC","kilogram"]}],"reason": "CLIC 4801 transfers an estimated mine wastewater volume based on the Mount Weld analogy. Keep the volume and use road dust control as the receiving service. The Mountain Pass technical report records approximately 18 million US gallons applied on mine roads over six months in 2025. Use the planned HM400 water truck and the midpoint of the scheduled support-equipment hours as a truck time proxy. Use 25 litres of diesel per operating hour and native non-road diesel combustion. The existing foreground retains its dust estimate and aggregate mining energy. Possible overlap of the truck fuel with that mining estimate is small. Assume eventual evaporation of the applied water in the arid setting. Dissolved solids remain on the road, with unquantified later runoff, infiltration and resuspension. The service starts at receipt of pumped water and gives no avoided freshwater credit.","recipe_id": "clic-mountain-pass-pit-water-road-reuse"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the two signed wastewater demands)",
+            "https://doi.org/10.1016/j.jclepro.2022.131327 (Araxá, Figure 3.1 and Tables 3.1 and 3.2)",
+            "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/XJpfdM_NTeXQ1GMjaB_GblG-CFEUFf8A.pdf#page=12 (2012 Minas Gerais permit, section 2.5.6, recirculation and industrial treatment before discharge)",
+            "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=308 (EFT sample 2382406, September 2019)",
+            "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=339 (EFT sample 2206552, March 2019)",
+            "Exact UVEK 2025 class 3 pig-iron effluent treatment and sewer exchanges, plus exact surface-water flows"
+          ],
+          "fingerprint": "e1b1e6f8203f05ad1391df59714c44218ffdeae3c26a6abe4441add2e64eaa82",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0418",
+              "identity": [
+                "mining, concentration, production and refining of ferroniobium",
+                "ferroniobium",
+                "BR",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0422",
+              "identity": [
+                "mining, concentration and production of niobium pentoxide",
+                "niobium pentoxide",
+                "BR",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 Araxá inventories send 0.02 and 0.03 cubic metres per kilogram to on-site industrial treatment. Keep both amounts. The permit documents water recirculation upstream of treatment and treated discharge to the Pirapitinga stream. Use the reviewed UVEK pig-iron effluent treatment without the sewer grid as a proxy for plant operations. Its Swiss energy, reagents and residue management are approximate. For six substances absent from the proxy's direct releases, use the mean of the March and September 2019 final-outlet samples as kg per cubic metre of wastewater sent for treatment. This assumes one cubic metre reaches the outlet per cubic metre treated after upstream recirculation. The samples describe the shared outlet and do not separate the two niobium products or represent a flow-weighted annual mean. The proxy's existing trace-metal releases are retained. Keep the original water withdrawal and return exchanges without adding a separate water return, because the reported water balance does not reconcile the outlet volume for each product.",
+          "recipe_id": "clic-araxa-industrial-effluent-treatment"
         }
       ],
       "witnesses": {

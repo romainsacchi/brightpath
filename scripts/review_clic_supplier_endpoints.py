@@ -444,13 +444,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The wastewater estimate comes from a different mine. Mountain Pass records show pit water used for "
         "dust suppression. A proxy still needs a reconciled link between that service and the recorded volume."
     ),
-    **dict.fromkeys(
-        (("bp-3c10f9aaee8ffe42", rid) for rid in (4742, 4746)),
-        "The Araxá study (Figure 3.1 and Tables 3.1–3.2) identifies on-site industrial wastewater treatment "
-        "and reports treatment demands of 0.02 and 0.03 cubic metres in 2019. The negative archived amounts "
-        "represent those demands. The study gives no stream-specific composition, treatment inputs or outlet "
-        "inventory. The existing UVEK treatment helper is scoped to other water balances.",
-    ),
     ("bp-35c7a09fc71ff9db", 4804): (
         "The original separation model sends saline water to reagent recycling. The sewage approval covers "
         "conventional treatment. Brine recovery needs separate treatment inputs and reagent accounting."
@@ -20773,6 +20766,65 @@ def _reviewed_taycan_thermal_paste():
     }
 
 
+def _reviewed_araxa_industrial_effluent():
+    """Represent treatment and measured outlet releases for the Araxá niobium inventories."""
+    reason = (
+        "The 2019 Araxá inventories send 0.02 and 0.03 cubic metres per kilogram to on-site industrial treatment. "
+        "Keep both amounts. The permit documents water recirculation upstream of treatment and treated discharge "
+        "to the Pirapitinga stream. Use the reviewed UVEK pig-iron effluent treatment without the sewer grid as "
+        "a proxy for plant operations. Its Swiss energy, reagents and residue management are approximate. "
+        "For six substances absent from the proxy's direct releases, use the mean of the March and September "
+        "2019 final-outlet samples as kg per cubic metre of wastewater sent for treatment. This assumes one cubic "
+        "metre reaches the outlet per cubic metre treated after upstream recirculation. The samples describe the "
+        "shared outlet and do not separate the two niobium products or represent a flow-weighted annual mean. "
+        "The proxy's existing trace-metal releases are retained. Keep the original water withdrawal and return "
+        "exchanges without adding a separate water return, because the reported water balance does not reconcile "
+        "the outlet volume for each product."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the two signed wastewater demands)",
+        "https://doi.org/10.1016/j.jclepro.2022.131327 (Araxá, Figure 3.1 and Tables 3.1 and 3.2)",
+        "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/XJpfdM_NTeXQ1GMjaB_GblG-CFEUFf8A.pdf#page=12 "
+        "(2012 Minas Gerais permit, section 2.5.6, recirculation and industrial treatment before discharge)",
+        "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=308 "
+        "(EFT sample 2382406, September 2019)",
+        "https://cbmm.com/-/media/cbmm/pdf/barragens/2025/barragem-6---fev-2025.pdf#page=339 "
+        "(EFT sample 2206552, March 2019)",
+        "Exact UVEK 2025 class 3 pig-iron effluent treatment and sewer exchanges, plus exact surface-water flows",
+    ]
+    return {
+        "recipe_id": "clic-araxa-industrial-effluent-treatment",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Treatment, industrial effluent, Araxá",
+            "reference product": "industrial effluent treatment",
+            "location": "BR",
+            "unit": "cubic meter",
+            "inputs": [{"recipe": "clic-pig-iron-effluent-treatment-excluding-sewer-grid", "amount": 1}]
+            + [
+                {
+                    "name": name,
+                    "categories": ["water", "surface water"],
+                    "unit": "kilogram",
+                    "type": "biosphere",
+                    "amount": (march + september) / 2_000,
+                }
+                for name, march, september in (
+                    ("Barium II", 0.11, 0.19),
+                    ("Chloride", 320.27, 517.24),
+                    ("Fluoride", 1.48, 2.33),
+                    ("Phosphorus", 0.026, 0.022),
+                    ("Potassium I", 257.0, 395.0),
+                    ("Sodium I", 88.4, 135.7),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def _reviewed_mountain_pass_mine_water():
     """Represent on-site road application of Mountain Pass pit water."""
     reason = (
@@ -21199,6 +21251,7 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
         ("bp-35c7a09fc71ff9db", 4804): _reviewed_mountain_pass_separation_brine(),
         "bp-3f469d7044efc437": _reviewed_liquid_industrial_epoxy_coating(),
