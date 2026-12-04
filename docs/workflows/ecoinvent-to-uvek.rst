@@ -21154,6 +21154,15 @@ blocked because the native inventory treats the frame alone.
 `Werner, wood inventory report, section 1.2 and Annex A.1
 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`_.
 
+The forest-chip review retains seven useful-heat links at matching furnace
+capacities of 50, 300 or 1,000 kW. The pellet review retains three household
+heat links from 9 or 25 kW source furnaces to the 15 kW Swiss furnace. UVEK
+uses its own efficiency, fuel sourcing, furnace construction, ash treatment
+and emissions. The conversion preserves useful megajoules. The approvals
+apply to heat purchases. Separate purchases of furnace equipment have their
+own review. Cases with different modelled particulate controls and the
+300 kW hardwood furnace with an open infrastructure issue still need review.
+
 The crop-protection review retains 29 delivered active ingredients and
 compound classes. The UVEK regional storage inventories include delivery.
 The corresponding ecoinvent markets have a delivery stage with their own

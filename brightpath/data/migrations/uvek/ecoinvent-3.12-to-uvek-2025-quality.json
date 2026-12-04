@@ -48572,12 +48572,19 @@
     "bp-16b405474ea1f7cf": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 300kW","Wood chips, from forest, softwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "77cb4f61780bf1ad54d92fe622d746e7f164c3fbbac8b8903e490d03601aaacb","metadata_sha256": "7f817644f679757964997679e4f559f61ab5947e74d13193b23ad64a4c76f286","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, wood chips, with silo, 300kW", "furnace, wood chips, with silo, 300kW", "GLO", "unit"], "inventory_sha256": "68cbf0d3ac6f9e100d723e6b00d6408a242e3967b75a187999d148c3d9178ffe", "metadata_sha256": "39e504af365fe3cc20a54c37bedc5688f440749aae99257891a2a5db65055f72", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, softwood, 300kW", "Furnace, wood chips, softwood, 300kW", "CH", "unit"], "inventory_sha256": "39e1b64a755aedda7d09dbe100cd5e49f394f5c62341db5ec83de176dbc1a083", "metadata_sha256": "d32408acabcf4d93b2d5b490782c9f60630293bcece1572798f7ee3414e299d3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e", "metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "fa9b9838b37f279a321f507878ef3094aeba86b81d7fa7f18dd797f27ca26450",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet softwood forest chips in a 300 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, softwood chips from forest, at furnace 300kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "8750094b3cbe5d9421071e0166b60093dad66a418be70c57017b4b5dfd02166c","metadata_sha256": "1a3eafee18ea8737e383087cc988e9b7d7b29f684b0e3ca0c6bdf4153c5e3d94","reference_outputs": [[1.0,true]]
         },
@@ -155996,12 +156003,19 @@
     "bp-475d00e1b376f5f1": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 50kW","Wood chips, from forest, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "14414d0d1f4e6a02ea297259e861db14afc04c11885147c902c3314ff1d9d34c","metadata_sha256": "57e75de4db2e7bc19c19be5996ba50745552934cc2a79182d30f62aec4bb138d","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for furnace, wood chips, with silo, 50kW", "furnace, wood chips, with silo, 50kW", "GLO", "unit"], "inventory_sha256": "6211e3a2a808c9bfcd633db77841fd0170e51b26bdda8e7db63a152320e8a4bb", "metadata_sha256": "7c5a1963f0379c55846d1d6147cd806f55c7eb4da0edc27e1949f75bdc21a6da", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, hardwood, 50kW", "Furnace, wood chips, hardwood, 50kW", "CH", "unit"], "inventory_sha256": "06e54f0ad61a780fc08b7879621c78d7070c060d06b9c81be83bca1a0ed09317", "metadata_sha256": "fccd0e7e9699554f11b8a18c6b0d9d2e89df989455e1d45efb02074cd9331fd0", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "ddd95f8711bd207aea2e2d3a672a938e2dcd9132f995d2e98e4b3eff7bed1347", "metadata_sha256": "e71698a1f32d2ffaa7ae59416340e4f550afec5f3d9f0e9f57b7e73bd055f114", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "9c8e6685e906ae4f3cf73ec351e649b368d3104940ae96a4f99b2675e1232e14",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet hardwood forest chips in a 50 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, hardwood chips from forest, at furnace 50kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "f05b97871fce4dc402dcb462d5da667ee8c2a6fd3b5c26d645b8a6097edb7f84","metadata_sha256": "6637abe85a1a79f9bf1e799ec3dadb09c8c79221cfa1eb3a91adf1d86309395a","reference_outputs": [[1.0,true]]
         },
@@ -157110,12 +157124,19 @@
     "bp-47e30fb276dff65f": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 50kW","Wood chips, from forest, softwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "dfc05672a85cd03cb3e867b0df8c9772861765c1eb88b875f5fb0f35eb710d8d","metadata_sha256": "3628cc8b5e913432dc5517c51cc755c0c83547553f3140297fa0fe7fb8585233","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for furnace, wood chips, with silo, 50kW", "furnace, wood chips, with silo, 50kW", "GLO", "unit"], "inventory_sha256": "6211e3a2a808c9bfcd633db77841fd0170e51b26bdda8e7db63a152320e8a4bb", "metadata_sha256": "7c5a1963f0379c55846d1d6147cd806f55c7eb4da0edc27e1949f75bdc21a6da", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, softwood, 50kW", "Furnace, wood chips, softwood, 50kW", "CH", "unit"], "inventory_sha256": "3891911ba0a18b7f23467dc4a731e1eb7d5bd7ab8560dec2fa18df24d92ab103", "metadata_sha256": "d95d1a55cd2d6140b100e2b61a8014fdcff5daa7aaa72d70a96fd38b886d8bad", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e", "metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "acb012c7fba15eb6f3200814bd12f1340f7d53aa463b5caaa9e5b3be89b2ffaa",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet softwood forest chips in a 50 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, softwood chips from forest, at furnace 50kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "5168e3b27a5b0a5ebe5b07e97e640a0767a0c13650d87b5930320a7ab2723302","metadata_sha256": "95fbb81c9fd97fe42233302188cadb2093b3335692d8b460ac54e26b51f2ba4c","reference_outputs": [[1.0,true]]
         },
@@ -196745,12 +196766,19 @@
     "bp-5a5568dacad87386": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 1000kW","Wood chips, from forest, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "580059ba6601fdd9200d012e513e7e465820124823adb231fb43c764e8696204","metadata_sha256": "16f697b1edc5b0d071447eacdd6cae20aa848de14fe1445184c98798cef9dd7c","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, wood chips, with silo, 1000kW", "furnace, wood chips, with silo, 1000kW", "GLO", "unit"], "inventory_sha256": "fbba8b90fd1065bc12ea6c4f1f539756dcca033bacbc0c3883ab185e0b0f1b6b", "metadata_sha256": "23ed28ad80ed80f2e9006565f5e9aa61f62948160301fbf7f1c6d3f2e1d73f17", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, hardwood, 1000kW", "Furnace, wood chips, hardwood, 1000kW", "CH", "unit"], "inventory_sha256": "38f245b2c9b488fb52d555ec8a051968947ab6810a6f66c5ef2a63dd2e95f1d5", "metadata_sha256": "6c54074383ccf14f9d2428373da30f88e941bf69eb084ce2456e2c55d8f6b57e", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "ddd95f8711bd207aea2e2d3a672a938e2dcd9132f995d2e98e4b3eff7bed1347", "metadata_sha256": "e71698a1f32d2ffaa7ae59416340e4f550afec5f3d9f0e9f57b7e73bd055f114", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "f3a6b35abc1d32d38c4af07b708fdb0133a5f29d2b3741bee34a27a31a373f28",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet hardwood forest chips in a 1000 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, hardwood chips from forest, at furnace 1000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "54372d24851156de81110b2f372022d415bca97caa03413b077041e6107b609f","metadata_sha256": "b8af3daf47bcc9f994eb19b54f32ae2fc3667823b18834aea0f5d5c6b06bd83b","reference_outputs": [[1.0,true]]
         },
@@ -208300,12 +208328,17 @@
     "bp-5f51cc3133051207": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["Pellets, mixed, burned in furnace 15kW","Pellets, mixed, burned in furnace 15kW","CH","megajoule"],"inventory_sha256": "a676899489d65e6ef0e665eba3244dd4a33ba4782349d48986633c4951405363","metadata_sha256": "789f627e970e19c890024f0bcdb6c5bd0e0c79a4468296e71ea44caa0e194a22","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, pellets, 9kW", "furnace, pellets, 9kW", "GLO", "unit"], "inventory_sha256": "d892b2a6ff0e3522d1d3b1499e8bb701fc9f4b93eecb3891c48e040b1c0885dc", "metadata_sha256": "0b09447a3a05e8811acc13c69737ea54a4d354871e21ed8b12af28ec26a72e95", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for wood pellets, dry, measured as dry mass", "wood pellets, dry, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "d4e9dfa8f678beccad6ca48ac028bbcb043c13cbae4d67eb5f10654560c7998b", "metadata_sha256": "7a9c75a47baa877463b9163cc3cfff549b6678a78d9e697244c3f2ea890f6e47", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 18}, "identity": ["Furnace, pellets, 15kW", "Furnace, pellets, 15kW", "CH", "unit"], "inventory_sha256": "b0bf6a49b1fd4f8acff1bdffe9dbc547a9e34fea38c4ad23dfcac5c374130f4f", "metadata_sha256": "b423a7a02ffc1d4daa1fa026385f399001d2494075733281259937bf583918f3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 3, "production": 1, "technosphere": 18}, "identity": ["Wood pellet, measured as dry mass, at plant", "Wood pellet, measured as dry mass, at plant", "RER", "kilogram"], "inventory_sha256": "e15ab742fa9fa0660bc5a24b33a7f16f50cb843385f31ee60519e357935c1f86", "metadata_sha256": "b9431951d1633338d4008c746f3c64cfb7ce8d270d35ba7b3756635b67760d56", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "8d3f040ae7f6df0bf806524d120e99f841bb1644831d76be56bdde37d9ae27f3",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from household-scale wood pellets. The 9 kW source and the 15 kW Swiss furnace serve the same small-heating application. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses European pellet supply and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories use dry-mass pellet feed with comparable particulate emissions per useful megajoule. The boiler capacity and vintage are different. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 10},"identity": ["heat production, wood pellet, at furnace 9kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "1abc83f0b6035f2c3c2596c7373a50526a780c456a5af0a7323d16fd3219ad2e","metadata_sha256": "31acad54169b3107d099a25fb67c5fc9594b3bb136d1e2d6a675617f3dbf9691","reference_outputs": [[1.0,true]]
         },
@@ -245104,12 +245137,17 @@
     "bp-6fae304d2a16b89d": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["Pellets, mixed, burned in furnace 15kW","Pellets, mixed, burned in furnace 15kW","CH","megajoule"],"inventory_sha256": "a676899489d65e6ef0e665eba3244dd4a33ba4782349d48986633c4951405363","metadata_sha256": "789f627e970e19c890024f0bcdb6c5bd0e0c79a4468296e71ea44caa0e194a22","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, pellets, 25kW", "furnace, pellets, 25kW", "GLO", "unit"], "inventory_sha256": "298d86c302e0522f6a83076256c964490a908ce978d6e80db9e06e657718a0d0", "metadata_sha256": "9496eea6e00012b111cc4265bbbf2e4bd5f353bae96d80f875a2ec4704edd02d", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for wood pellets, dry, measured as dry mass", "wood pellets, dry, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "d4e9dfa8f678beccad6ca48ac028bbcb043c13cbae4d67eb5f10654560c7998b", "metadata_sha256": "7a9c75a47baa877463b9163cc3cfff549b6678a78d9e697244c3f2ea890f6e47", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 18}, "identity": ["Furnace, pellets, 15kW", "Furnace, pellets, 15kW", "CH", "unit"], "inventory_sha256": "b0bf6a49b1fd4f8acff1bdffe9dbc547a9e34fea38c4ad23dfcac5c374130f4f", "metadata_sha256": "b423a7a02ffc1d4daa1fa026385f399001d2494075733281259937bf583918f3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 3, "production": 1, "technosphere": 18}, "identity": ["Wood pellet, measured as dry mass, at plant", "Wood pellet, measured as dry mass, at plant", "RER", "kilogram"], "inventory_sha256": "e15ab742fa9fa0660bc5a24b33a7f16f50cb843385f31ee60519e357935c1f86", "metadata_sha256": "b9431951d1633338d4008c746f3c64cfb7ce8d270d35ba7b3756635b67760d56", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "pellet heating across boiler classes",
       "fingerprint": "fbb40056bc1f7f2f03832e746d9cbf286a06b96e5ccf3f5f857516190dba6799",
-      "reason": "The source models a 25 kW pellet furnace in the documented 20 to 100 kW domestic class. The UVEK heat uses a 15 kW furnace. Equivalence for the intended operating class remains open.",
+      "reason": "Both inventories deliver useful heat from household-scale wood pellets. The 25 kW source and the 15 kW Swiss furnace serve the same small-heating application. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses European pellet supply and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories use dry-mass pellet feed with comparable particulate emissions per useful megajoule. The boiler capacity and vintage are different. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood pellet, at furnace 25kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "cff98329aedba4116a3ee5af246ab39dcc603d9704580fdaedfd975cd832ee96","metadata_sha256": "226112c541ab9634001c8b7fd446daaab88152e71722e8be4dbc9cedaaa9c2af","reference_outputs": [[1.0,true]]
         },
@@ -262654,12 +262692,19 @@
     "bp-779a70385b05fafa": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 50kW","Wood chips, from forest, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "14414d0d1f4e6a02ea297259e861db14afc04c11885147c902c3314ff1d9d34c","metadata_sha256": "57e75de4db2e7bc19c19be5996ba50745552934cc2a79182d30f62aec4bb138d","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for furnace, wood chips, with silo, 50kW", "furnace, wood chips, with silo, 50kW", "GLO", "unit"], "inventory_sha256": "6211e3a2a808c9bfcd633db77841fd0170e51b26bdda8e7db63a152320e8a4bb", "metadata_sha256": "7c5a1963f0379c55846d1d6147cd806f55c7eb4da0edc27e1949f75bdc21a6da", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, hardwood, 50kW", "Furnace, wood chips, hardwood, 50kW", "CH", "unit"], "inventory_sha256": "06e54f0ad61a780fc08b7879621c78d7070c060d06b9c81be83bca1a0ed09317", "metadata_sha256": "fccd0e7e9699554f11b8a18c6b0d9d2e89df989455e1d45efb02074cd9331fd0", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "ddd95f8711bd207aea2e2d3a672a938e2dcd9132f995d2e98e4b3eff7bed1347", "metadata_sha256": "e71698a1f32d2ffaa7ae59416340e4f550afec5f3d9f0e9f57b7e73bd055f114", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "7fd8fc902368ec0cb173b06f88daaa648cdf7f4047dafda1ad8baadead7f6843",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet hardwood forest chips in a 50 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. The Swiss inventory models a different equipment vintage. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, hardwood chips from forest, at furnace 50kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "96bf8f9e211de4c7a2e6b4eb0eef1dd799d09480049f05ceaf1d910c7dc101e9","metadata_sha256": "c8d9b165f71ba4983c54931f3c1d6979a33a4f49382bb58a54ef6fb800e1937c","reference_outputs": [[1.0,true]]
         },
@@ -292270,12 +292315,19 @@
     "bp-8517beeb1b2a87e9": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 50kW","Wood chips, from forest, softwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "dfc05672a85cd03cb3e867b0df8c9772861765c1eb88b875f5fb0f35eb710d8d","metadata_sha256": "3628cc8b5e913432dc5517c51cc755c0c83547553f3140297fa0fe7fb8585233","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["market for furnace, wood chips, with silo, 50kW", "furnace, wood chips, with silo, 50kW", "GLO", "unit"], "inventory_sha256": "6211e3a2a808c9bfcd633db77841fd0170e51b26bdda8e7db63a152320e8a4bb", "metadata_sha256": "7c5a1963f0379c55846d1d6147cd806f55c7eb4da0edc27e1949f75bdc21a6da", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, softwood, 50kW", "Furnace, wood chips, softwood, 50kW", "CH", "unit"], "inventory_sha256": "3891911ba0a18b7f23467dc4a731e1eb7d5bd7ab8560dec2fa18df24d92ab103", "metadata_sha256": "d95d1a55cd2d6140b100e2b61a8014fdcff5daa7aaa72d70a96fd38b886d8bad", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e", "metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "e959c3d223bba46bc701b49d0237302e9fb2683bf96a7b96da503e8636270a76",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet softwood forest chips in a 50 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. The Swiss inventory models a different equipment vintage. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, softwood chips from forest, at furnace 50kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "e0f20800909e043763514de8b7e7463a8101ad28524a8d4bb4fee0f76836dd7d","metadata_sha256": "007e886c5011420cc9ec3c27f68c4fc1fb6055d5a5647267da3317b8b699a91c","reference_outputs": [[1.0,true]]
         },
@@ -488313,12 +488365,17 @@
     "bp-e00166de71f1f5a7": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["Pellets, mixed, burned in furnace 15kW","Pellets, mixed, burned in furnace 15kW","CH","megajoule"],"inventory_sha256": "a676899489d65e6ef0e665eba3244dd4a33ba4782349d48986633c4951405363","metadata_sha256": "789f627e970e19c890024f0bcdb6c5bd0e0c79a4468296e71ea44caa0e194a22","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, pellets, 9kW", "furnace, pellets, 9kW", "GLO", "unit"], "inventory_sha256": "d892b2a6ff0e3522d1d3b1499e8bb701fc9f4b93eecb3891c48e040b1c0885dc", "metadata_sha256": "0b09447a3a05e8811acc13c69737ea54a4d354871e21ed8b12af28ec26a72e95", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 7}, "identity": ["market for wood pellets, dry, measured as dry mass", "wood pellets, dry, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "d4e9dfa8f678beccad6ca48ac028bbcb043c13cbae4d67eb5f10654560c7998b", "metadata_sha256": "7a9c75a47baa877463b9163cc3cfff549b6678a78d9e697244c3f2ea890f6e47", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 18}, "identity": ["Furnace, pellets, 15kW", "Furnace, pellets, 15kW", "CH", "unit"], "inventory_sha256": "b0bf6a49b1fd4f8acff1bdffe9dbc547a9e34fea38c4ad23dfcac5c374130f4f", "metadata_sha256": "b423a7a02ffc1d4daa1fa026385f399001d2494075733281259937bf583918f3", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 3, "production": 1, "technosphere": 18}, "identity": ["Wood pellet, measured as dry mass, at plant", "Wood pellet, measured as dry mass, at plant", "RER", "kilogram"], "inventory_sha256": "e15ab742fa9fa0660bc5a24b33a7f16f50cb843385f31ee60519e357935c1f86", "metadata_sha256": "b9431951d1633338d4008c746f3c64cfb7ce8d270d35ba7b3756635b67760d56", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "324edb6f8efedb32d30d510c49a76a197466b9e947e41865b3f4ba5827cffbd3",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from household-scale wood pellets. The 9 kW source and the 15 kW Swiss furnace serve the same small-heating application. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses European pellet supply and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories use dry-mass pellet feed with comparable particulate emissions per useful megajoule. The boiler capacity and vintage are different. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 10},"identity": ["heat production, wood pellet, at furnace 9kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "73dddd941bcaed376a66cf01f32b6628aa56e9b1b31f1abbc4c0432e4b40e830","metadata_sha256": "6d826004a6f379be54a1508c7b29a491ff64b506f073c7fe67aea5b3e6ac5996","reference_outputs": [[1.0,true]]
         },
@@ -532791,12 +532848,19 @@
     "bp-f4846a4f0408d12a": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 1000kW","Wood chips, from forest, softwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "f3376e42a197bf8a8df826fd3586121a01d5776f786ff598c44816e4eea8ca05","metadata_sha256": "3ed8c22aa13d3dc08a0bcf09c373de4c7f765159fb131298d20ef1b544c470d3","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for furnace, wood chips, with silo, 1000kW", "furnace, wood chips, with silo, 1000kW", "GLO", "unit"], "inventory_sha256": "fbba8b90fd1065bc12ea6c4f1f539756dcca033bacbc0c3883ab185e0b0f1b6b", "metadata_sha256": "23ed28ad80ed80f2e9006565f5e9aa61f62948160301fbf7f1c6d3f2e1d73f17", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b", "metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "Europe without Switzerland", "kilogram"], "inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a", "metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for wood chips, green, measured as dry mass", "wood chips, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c", "metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 6, "production": 1, "technosphere": 20}, "identity": ["Furnace, wood chips, softwood, 1000kW", "Furnace, wood chips, softwood, 1000kW", "CH", "unit"], "inventory_sha256": "d30070ca9ec6050a7a0e5e4294f5a4f492b243fc065dd2a53627322b4fd259e7", "metadata_sha256": "56edf5bdf47aa63160043490ef9420aa98844dd64f950a501e8c359117359993", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 8, "production": 1, "technosphere": 12}, "identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road", "CH", "kilogram"], "inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e", "metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
       "fingerprint": "c5ed1e0151ec43b404790f39d157ff2e65e9a589861573a9a890f2d651715700",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "Both inventories deliver useful heat from wet softwood forest chips in a 1000 kW furnace. UVEK models fuel combustion separately and accounts for boiler efficiency at the heat output. It uses Swiss forest fuel and its own furnace infrastructure, ash treatment and emissions. The reviewed heat inventories have comparable dry-mass fuel use and particulate emissions per useful megajoule, with neither inventory specifying a separate precipitator. Preserve useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, softwood chips from forest, at furnace 1000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "5899b6f28e7cbdf6c9be6d57f5202bf417e16573f2871d23c9869a88003b02a0","metadata_sha256": "0bf099f72b17d410ba0daafe7bdcaa3f4ef3f67ffc2f17d5b343b81bf9b490b3","reference_outputs": [[1.0,true]]
         },
