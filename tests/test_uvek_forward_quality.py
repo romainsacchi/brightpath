@@ -3595,6 +3595,7 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ),
         ("bp-7f6e4e7d47b27ad1", 2, "Waste paper, sorted, for further treatment", "at the deinking mill gate"),
         ("bp-784eaa38818bbb13", 2, "Rhodium, at regional storage", "older European mix"),
+        ("bp-5541747fd8380a81", 2, "Borax, anhydrous, powder, at plant", "omits final delivery"),
         (
             "bp-b842828621746864",
             2,

@@ -21215,6 +21215,15 @@ separate. The UVEK model uses Swiss electricity and its own transport,
 waste treatment and elementary-flow coverage.
 `ecoinvent 3.12, carton board converting service <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8265/documentation>`_.
 
+Six CLIC metallurgical inventories buy anhydrous borax powder. Both
+ecoinvent producers supplying the market already have a reviewed match to
+the native plant. A read-only EF 3.1 comparison found that the source
+market's final delivery contributed under 8% in each of the 16 headline
+categories. The direct UVEK mapping covers the dry powder at the plant
+gate and retains the recorded mass. The boric acid market still needs
+review. Final delivery contributed nearly 12% in the most affected
+categories, and the proposed native process ends at the plant gate.
+
 The crop-protection review retains 29 delivered active ingredients and
 compound classes. The UVEK regional storage inventories include delivery.
 The corresponding ecoinvent markets have a delivery stage with their own
