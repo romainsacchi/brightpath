@@ -20116,6 +20116,17 @@ markets and the UVEK mix. The conversion preserves the kilograms of K2O
 and keeps field application separate. UVEK uses more potassium sulfate
 and its own fertiliser sourcing and transport.
 
+The global 1 MW and 5 MW wood-chip furnace markets and their Swiss and
+rest-of-world producers use the matching Swiss UVEK equipment inventories.
+Both models include storage, fuel feed, the chimney and disposal.
+UVEK uses Swiss furnace designs with different material quantities,
+manufacturing energy and disposal assumptions. Fuel use in operation
+stays separate. The reviewed 300 kW hardwood design remains open
+because its reported waste-concrete mass is inconsistent with its
+construction concrete. The 50 kW design remains open because its
+concrete requirement is substantially larger than the source.
+`FOEN life cycle inventories of heating, wood-chip furnace metadata <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139>`_.
+
 The fuel review retains Swiss refinery diesel and kerosene and the Swiss
 consumer supply of liquefied petroleum gas. It also retains reviewed petrol
 blends when the constituent proportions agree and records differences in

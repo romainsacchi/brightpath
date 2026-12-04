@@ -1227,10 +1227,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "f79e0e0bc6e823ac8adc7a4b279e598d11cd44f43f48681eb8ae8faa35ed51e1",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "The CH inventory supplies fabrication and disposal of the wood-chip furnace with its silo. The native Swiss inventory supplies one 5000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 29},"identity": ["furnace production, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","CH","unit"],"inventory_sha256": "e94e6ecc0cd0075ced02d9bf1bd42ea2a21418a48bf5a50fe6183681c9c5922a","metadata_sha256": "67fce0b07113bb26ff84875a38c9ea7c27569f1f026f089a2cb0112a60227003","reference_outputs": [[1.0,true]]
         },
@@ -134658,7 +134659,7 @@
       "disposition": "reject",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "8d702951fb29fa04a2d58e0dc0b328c805b407021ca085c34f8c963fb4e1a805",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "Both inventories include a 300 kW furnace and silo. The Swiss heating inventory report confirms the equipment boundary and records the same concrete discrepancy as the local UVEK inventory. The hardwood variant sends roughly ten times as much concrete to disposal as its construction inputs can explain. An exact correction or a supported alternative native installation is needed. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=137.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 25},"identity": ["furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","CH","unit"],"inventory_sha256": "db347b7eaffee2fc78660c142fbdaa63d288b0503ddd186c5923979a4046fac5","metadata_sha256": "cd147d9addad73e8c33539cb78808874e423631b33841bcee1dcafd144259b26","reference_outputs": [[1.0,true]]
         },
@@ -148019,7 +148020,7 @@
       "disposition": "reject",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "2d708a501bf4c54b9c4212198a58e5169eaab40200211f59b71a9d40bdd1812b",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "Both inventories include a 50 kW furnace and silo. The native small installation uses substantially more construction concrete than the source and includes a correspondingly larger concrete disposal demand. The supporting document confirms the silo and fuel-feed boundary. The basis of the larger civil works must be understood before approving the proxy. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=134.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for furnace, wood chips, with silo, 50kW","furnace, wood chips, with silo, 50kW","GLO","unit"],"inventory_sha256": "6211e3a2a808c9bfcd633db77841fd0170e51b26bdda8e7db63a152320e8a4bb","metadata_sha256": "7c5a1963f0379c55846d1d6147cd806f55c7eb4da0edc27e1949f75bdc21a6da","reference_outputs": [[1.0,true]]
         },
@@ -178938,10 +178939,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "029a47a6a19af32fafed1d55702102018632982bd97c14450ae1f40a0b94d9c3",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "The RoW inventory supplies fabrication and disposal of the wood-chip furnace with its silo. The native Swiss inventory supplies one 1000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 63},"identity": ["furnace production, wood chips, with silo, 1000kW","furnace, wood chips, with silo, 1000kW","RoW","unit"],"inventory_sha256": "579f34970162d803afade666d0a25a93c1929a712bc36ceda827c8c6f20c6d60","metadata_sha256": "ff6eeb9343cce3ecf90867bc817bb32386969f257012cf75d7784b44cfee17bc","reference_outputs": [[1.0,true]]
         },
@@ -264405,10 +264407,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "c5487f79e1790ba5e050ae9be36be75383e1534a3bdd9e27a5897ae3c80204e7",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "The CH inventory supplies fabrication and disposal of the wood-chip furnace with its silo. The native Swiss inventory supplies one 1000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 29},"identity": ["furnace production, wood chips, with silo, 1000kW","furnace, wood chips, with silo, 1000kW","CH","unit"],"inventory_sha256": "2544020b42d78649943db0f711aef2639a9d62d630b68b7c09f271c285de5a33","metadata_sha256": "c7c04f77569aa7d971fc203cb5a0d62520097a1be4fd28311367325259311c77","reference_outputs": [[1.0,true]]
         },
@@ -268882,10 +268885,11 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 63},"identity": ["furnace production, wood chips, with silo, 1000kW","furnace, wood chips, with silo, 1000kW","RoW","unit"],"inventory_sha256": "579f34970162d803afade666d0a25a93c1929a712bc36ceda827c8c6f20c6d60","metadata_sha256": "ff6eeb9343cce3ecf90867bc817bb32386969f257012cf75d7784b44cfee17bc","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "760d6dcc110982c0b5e1d9a42149870cc8f2e7c25754ef6fb6b5262e434a6114",
-      "reason": "The source supplies a 1000 kW furnace with a specified storage silo and its end of life. The native model uses the older plant design. Evidence is needed that the native construction represents the integrated silo and fuel supply.",
+      "reason": "The global market passes through Swiss and rest-of-world producers of the same equipment without separate delivery exchanges. The native Swiss inventory supplies one 1000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 1000kW","furnace, wood chips, with silo, 1000kW","GLO","unit"],"inventory_sha256": "fbba8b90fd1065bc12ea6c4f1f539756dcca033bacbc0c3883ab185e0b0f1b6b","metadata_sha256": "23ed28ad80ed80f2e9006565f5e9aa61f62948160301fbf7f1c6d3f2e1d73f17","reference_outputs": [[1.0,true]]
         },
@@ -272872,7 +272876,7 @@
       "disposition": "reject",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "6aa2d9c6051bbd94398d663a9948097bbcffc9b2ccc92299a508d3a6645845a4",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "Both inventories include a 50 kW furnace and silo. The native small installation uses substantially more construction concrete than the source and includes a correspondingly larger concrete disposal demand. The supporting document confirms the silo and fuel-feed boundary. The basis of the larger civil works must be understood before approving the proxy. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=134.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 58},"identity": ["furnace production, wood chips, with silo, 50kW","furnace, wood chips, with silo, 50kW","RoW","unit"],"inventory_sha256": "87992d9927073e19d89388dba4b2630e03b625dc441727c4beccc30a4d99c112","metadata_sha256": "aab94d693ec48d2cea87a83b4a2c5bb3816dabd2b2c4e14e6056a023047ccc69","reference_outputs": [[1.0,true]]
         },
@@ -284734,10 +284738,11 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 63},"identity": ["furnace production, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","RoW","unit"],"inventory_sha256": "5c303137998b0e06e18b0324ade06c2594fef05034e4b32978481356aad18764","metadata_sha256": "46de1e32383b431dbf8d77b8bd55bbb4bbd0d52fd3a687ac30acb04b717724d1","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "0f7dd4e9e214ca891025b569025fecb6a96b42cc018a33704a21671b7773c532",
-      "reason": "The source supplies a 5000 kW furnace with a specified storage silo and its end of life. The native model uses the older plant design. Evidence is needed that the native construction represents the integrated silo and fuel supply.",
+      "reason": "The global market passes through Swiss and rest-of-world producers of the same equipment without separate delivery exchanges. The native Swiss inventory supplies one 5000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","GLO","unit"],"inventory_sha256": "e8769a6a42d0e7e8cf5badaa6d164093652d8d217273b0d154cc30fef405a4df","metadata_sha256": "e2d261d517897a53426c9aa006a9d1666dc81ddfb00286afc56fdd0e0390b015","reference_outputs": [[1.0,true]]
         },
@@ -302612,10 +302617,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "586e8a34d950cf29172d99fd78b0f64e0ce51e81cd289f354dea4d7b7c6e5fe7",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "The RoW inventory supplies fabrication and disposal of the wood-chip furnace with its silo. The native Swiss inventory supplies one 5000 kW wood-chip furnace including the storage silo, chimney, automatic fuel feed and controls confirmed in the federal heating inventory report. It models the equipment and disposal, with fuel burned during operation modelled separately. The Swiss hardwood-furnace design uses its own steel, concrete, manufacturing energy, freight and end-of-life treatment. The rated output and number of installations are preserved. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=139.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 63},"identity": ["furnace production, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","RoW","unit"],"inventory_sha256": "5c303137998b0e06e18b0324ade06c2594fef05034e4b32978481356aad18764","metadata_sha256": "46de1e32383b431dbf8d77b8bd55bbb4bbd0d52fd3a687ac30acb04b717724d1","reference_outputs": [[1.0,true]]
         },
@@ -457733,7 +457739,7 @@
       "disposition": "pending",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "a97dbdad3401fad82bf2a35b36a8acb6b7824d67fcd6f5de4a80b9dbdd1b586d",
-      "reason": "The source supplies a 300 kW furnace with a specified storage silo and its end of life. The native model uses the older plant design. Evidence is needed that the native construction represents the integrated silo and fuel supply.",
+      "reason": "Both inventories include a 300 kW furnace and silo. The Swiss heating inventory report confirms the equipment boundary and records the same concrete discrepancy as the local UVEK inventory. The hardwood variant sends roughly ten times as much concrete to disposal as its construction inputs can explain. An exact correction or a supported alternative native installation is needed. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=137.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","GLO","unit"],"inventory_sha256": "68cbf0d3ac6f9e100d723e6b00d6408a242e3967b75a187999d148c3d9178ffe","metadata_sha256": "39e504af365fe3cc20a54c37bedc5688f440749aae99257891a2a5db65055f72","reference_outputs": [[1.0,true]]
         },
@@ -511347,7 +511353,7 @@
       "disposition": "reject",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "661c7a30bd3bfe66d14f8e3910f00ac1ae033624438f0126873da7ee07ffb192",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "Both inventories include a 300 kW furnace and silo. The Swiss heating inventory report confirms the equipment boundary and records the same concrete discrepancy as the local UVEK inventory. The hardwood variant sends roughly ten times as much concrete to disposal as its construction inputs can explain. An exact correction or a supported alternative native installation is needed. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=137.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 59},"identity": ["furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","RoW","unit"],"inventory_sha256": "0ef78eaf061d4a8e1e078d3c98b5a15a09371de96b79e9852cdb643afa4d464c","metadata_sha256": "ee78791989885d28d07d75250c48bc5d4953b9315e43402ee7343d37a597af26","reference_outputs": [[1.0,true]]
         },
@@ -527386,7 +527392,7 @@
       "disposition": "reject",
       "family": "furnace with integrated new storage silo",
       "fingerprint": "fafa1fec666ac9e68f12fbfe0a7ca973337f4eae138db095a32793f0981b364b",
-      "reason": "The source includes a specified wood-chip storage silo and its retirement. The target documents a furnace model without demonstrating that silo. Its insulation inventory cannot account for the insulated equipment specified in the source design.",
+      "reason": "Both inventories include a 50 kW furnace and silo. The native small installation uses substantially more construction concrete than the source and includes a correspondingly larger concrete disposal demand. The supporting document confirms the silo and fuel-feed boundary. The basis of the larger civil works must be understood before approving the proxy. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=134.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 25},"identity": ["furnace production, wood chips, with silo, 50kW","furnace, wood chips, with silo, 50kW","CH","unit"],"inventory_sha256": "6b599958aae5ba1dd4dcf27cccbf57399711a1064487dc53ce19be98beccc92c","metadata_sha256": "6afc3366067e467cf396461d4ed61c74e614d5f43ccf22a4a34f661ce2754d9d","reference_outputs": [[1.0,true]]
         },

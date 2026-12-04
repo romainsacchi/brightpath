@@ -3675,6 +3675,14 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         *[
+            (rule_id, 2, f"Furnace, wood chips, hardwood, {power}kW", "automatic fuel feed")
+            for power, rule_ids in (
+                (1000, ("bp-7a549f99e808ae8e", "bp-788806bfd861a599", "bp-51e77cb7e9856bf6")),
+                (5000, ("bp-82133b468f88ea57", "bp-008bd049fc15eb9d", "bp-8a76e619ce9d39bf")),
+            )
+            for rule_id in rule_ids
+        ],
+        *[
             (rule_id, 2, "Average mineral fertiliser, as K2O, at regional storehouse", "Preserve the potassium dose")
             for rule_id in (
                 "bp-690af2fdfec79a4b",
