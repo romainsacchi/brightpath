@@ -6,16 +6,14 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
-from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
-from brightpath.background.reference_signs import select_profile_sign_rules
-from brightpath.background.rule_approvals import compatibility_rule_fingerprint
-from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.migrations.schema import intern_review
 
 if __package__:
+    from scripts.review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
     from scripts.review_uvek_market_compositions import composition_decision, validate_composition_bindings
     from scripts.review_uvek_venting import compiled_venting_rule
 else:
+    from review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
     from review_uvek_market_compositions import composition_decision, validate_composition_bindings
     from review_uvek_venting import compiled_venting_rule
 
@@ -32,52 +30,9 @@ COUNTRY_WATER_EVIDENCE = [
 ]
 
 
-def _country_water_312_rule(resource, rule):
-    """Compile the newer exact-profile decision from the quality ledger."""
-    country = COUNTRY_WATER_312[rule["id"]]
-    decision = load_uvek_quality_review()["decisions"][rule["id"]]
-    name = "Tap water, water balance according to MoeK 2013, at user"
-    target = {"name": name, "reference product": name, "location": country, "unit": "kilogram"}
-    profile = {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"}
-    result = deepcopy(rule)
-    profiles = result["reference_flow_sign_review"]["profiles"]
-    entry = {
-        "source_profile": profile,
-        "conversion_factor": 1,
-        "target": target,
-        "technosphere_information_loss": None,
-        "review": {
-            "status": "verified",
-            "source_sign": 1,
-            "target_sign": 1,
-            "reason": decision["reason"],
-            "evidence": COUNTRY_WATER_EVIDENCE,
-        },
-    }
-    current = next((item for item in profiles if item["source_profile"] == profile), None)
-    if current is None:
-        profiles.append(entry)
-    elif current != entry:
-        raise ValueError(f"Country tap water override changed for {rule['id']}.")
-    (selected,) = select_profile_sign_rules({**resource, "replace": [result]}, UVEK_IMPORT_SOURCE)["replace"]
-    if decision["disposition"] != "keep" or decision["fingerprint"] != compatibility_rule_fingerprint(
-        resource, "replace", selected, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
-    ):
-        raise ValueError(f"Country tap water approval changed for {rule['id']}.")
-    return result
-
-
 def apply_country_tap_water_312_review(resource):
     """Replay the medium-confidence country approvals after the historical pilot."""
-    pending = [
-        (rule, _country_water_312_rule(resource, rule))
-        for rule in resource["replace"]
-        if rule["id"] in COUNTRY_WATER_312
-    ]
-    if len(pending) != len(COUNTRY_WATER_312):
-        raise ValueError("A country tap water parent is missing.")
-    for rule, revised in pending:
-        rule.update(revised)
+    apply_312_direct_review(resource, COUNTRY_WATER_312, COUNTRY_WATER_EVIDENCE)
 
 
 def apply_pilot_nitrate_water_review(resource, root=ROOT):
@@ -130,7 +85,9 @@ def apply_pilot_nitrate_water_review(resource, root=ROOT):
             compiled["reference_flow_sign_review"]["profiles"].append(deepcopy(row["preserved_profile"]))
 
         if rule not in (row["previous_rule"], compiled):
-            if row["rule_id"] not in COUNTRY_WATER_312 or rule != _country_water_312_rule(resource, compiled):
+            if row["rule_id"] not in COUNTRY_WATER_312 or rule != compile_312_direct_rule(
+                resource, compiled, COUNTRY_WATER_EVIDENCE
+            ):
                 raise ValueError(f"Pilot water utility parent {row['rule_id']} changed; repeat its review.")
             compiled = deepcopy(rule)
         for key, recipe in decision["recipes"].items():

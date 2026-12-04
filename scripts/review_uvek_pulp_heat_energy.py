@@ -8,9 +8,25 @@ from pathlib import Path
 
 from brightpath.migrations.schema import intern_review
 
+if __package__:
+    from scripts.review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
+else:
+    from review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
+
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pulp_heat_energy_review.json"
 REVIEW_SHA256 = "065cccb9f42aa08586f915b9ebfbfbbba4b06e10c795de3a846690a449955e1e"
+HIGH_VOLTAGE_312 = {"bp-5d81d9c06acf9a3c", "bp-44c7195a29158540"}
+HIGH_VOLTAGE_EVIDENCE = [
+    "Exact read-only Brightway inventories for ecoinvent 3.12 cut-off and UVEK 2025",
+    "https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf "
+    "(UVEK electricity generation and supply mixes)",
+]
+
+
+def apply_high_voltage_312_review(resource):
+    """Replay the reviewed Australian and North American grid supplies."""
+    apply_312_direct_review(resource, HIGH_VOLTAGE_312, HIGH_VOLTAGE_EVIDENCE)
 
 
 def apply_pulp_heat_energy_review(resource, root=ROOT):
@@ -25,9 +41,14 @@ def apply_pulp_heat_energy_review(resource, root=ROOT):
     staged = {"reviews": deepcopy(resource.get("reviews", {}))}
     for row in review["records"]:
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        if parent not in (row["original_rule"], row["compiled_rule"]):
-            raise ValueError("Pulp heat energy parent changed; repeat review.")
-        pending.append((parent, row["compiled_rule"]))
+        compiled = row["compiled_rule"]
+        if parent not in (row["original_rule"], compiled):
+            if row["rule_id"] not in HIGH_VOLTAGE_312 or parent != compile_312_direct_rule(
+                resource, compiled, HIGH_VOLTAGE_EVIDENCE
+            ):
+                raise ValueError("Pulp heat energy parent changed; repeat review.")
+            compiled = deepcopy(parent)
+        pending.append((parent, compiled))
     for key, expected in review["recipe_dependencies"].items():
         if resource.get("recipes", {}).get(key) != expected:
             raise ValueError("Residue dependency changed; repeat review.")

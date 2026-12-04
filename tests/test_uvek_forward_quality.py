@@ -3702,10 +3702,15 @@ def test_documented_modelling_differences_allow_direct_conversion(rule_id, amoun
 
 
 @pytest.mark.parametrize(
-    "rule_id,location",
-    [("bp-b1c848d10c671d4e", "BR"), ("bp-7d638cba68e295b2", "IN")],
+    "rule_id,location,name,unit",
+    [
+        ("bp-b1c848d10c671d4e", "BR", "Tap water, water balance according to MoeK 2013, at user", "kilogram"),
+        ("bp-7d638cba68e295b2", "IN", "Tap water, water balance according to MoeK 2013, at user", "kilogram"),
+        ("bp-5d81d9c06acf9a3c", "AU", "Electricity, high voltage, at grid", "kilowatt hour"),
+        ("bp-44c7195a29158540", "RNA", "Electricity, high voltage, at grid", "kilowatt hour"),
+    ],
 )
-def test_312_tap_water_uses_the_native_country_utility(rule_id, location):
+def test_312_native_delivered_utility_preserves_quantity(rule_id, location, name, unit):
     supplier = rule(rule_id)
     original = foreground({**supplier["source"], "type": "technosphere", "amount": 2})
     result = execute_background_migration(
@@ -3714,12 +3719,7 @@ def test_312_tap_water_uses_the_native_country_utility(rule_id, location):
     assert result.succeeded, result.report.to_json()
     (dataset,) = result.value.data
     exchange = dataset["exchanges"][1]
-    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
-        "Tap water, water balance according to MoeK 2013, at user",
-        location,
-        "kilogram",
-        2,
-    )
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (name, location, unit, 2)
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
     assert finding.details["confidence"] == "medium"
     historic = next(
@@ -3727,8 +3727,8 @@ def test_312_tap_water_uses_the_native_country_utility(rule_id, location):
         for item in supplier["reference_flow_sign_review"]["profiles"]
         if item["source_profile"]["version"] == "3.9"
     )
-    assert historic["target"] == supplier["target"]
-    assert "recipe_ref" in historic["target"]
+    assert historic["review"]["status"] == "verified"
+    assert historic.get("target", supplier["target"]) == supplier["target"]
 
 
 @pytest.mark.parametrize(

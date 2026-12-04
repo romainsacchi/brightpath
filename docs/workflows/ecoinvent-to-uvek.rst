@@ -65,6 +65,14 @@ and its inputs. The migration report identifies the selected supplier.
 When a helper is used, its report entry and the converted exchange note
 explain the approval that applies to that foreground.
 
+The Australian and Canada–United States high-voltage markets use the
+corresponding UVEK 2021–2023 grids. The Canadian and US supplies appear
+in both versions of the regional market. The Australian versions differ
+in coal and solar shares. The retained exchanges preserve the purchased
+kilowatt-hours and apply the native generation mix, transmission losses
+and infrastructure.
+`UVEK electricity mix update <https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf>`_.
+
 Experimental CLIC supplier fallbacks
 ------------------------------------
 

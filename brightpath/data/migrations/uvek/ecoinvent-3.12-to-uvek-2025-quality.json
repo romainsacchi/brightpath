@@ -149725,6 +149725,121 @@
         }
       }
     },
+    "bp-44c7195a29158540": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "RNA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "e3fd745171ac2314041299f8a8b863ff7fe9e709b12ea985965e2e0e123365a7",
+          "metadata_sha256": "d490e1f0e70830456761a23f6d687120a37d9866fd14ac36f19ed4439a19d4c3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "CA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "7c1f7a89f150b4100548dba979a1c9dee18693ab2161d5fd5e5b8d77efdd63c3",
+          "metadata_sha256": "bd590e15cdab607ae83b6ec9aa1b79d892ea95cd8610abd388bd6c7217f0e798",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "US",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ff1aeaff5540fff1dd04dc1f21a2f0037c80819b62ddeaa5df6b811dffee79fe",
+          "metadata_sha256": "a7a0538b39bd48e091db53f7f633980e56c8bb66a5f77695ae1facce028338c5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered tap water",
+      "fingerprint": "2f59267d3d5239d3ec0bf8ceb2c6658f95a741a7d0f534d1c1fc1c08292c5440",
+      "reason": "Both references deliver one positive kilowatt-hour at high voltage for the same two-country aggregate, Canada and the United States. Both mixes are dominated by US generation and include Canadian supply. The native 2021–2023 mix retains its own country weights, generation technologies, transmission losses and infrastructure assumptions. Preserve the purchased kilowatt-hours.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for electricity, high voltage",
+            "electricity, high voltage",
+            "RNA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "46fd741be3b7b9c826465f2fa1065e4340203ed56e2921b0290a706fc3592040",
+          "metadata_sha256": "b931a779d532c267f2e8b73ab8d8f2babc78744894e036a5652eb3c325328da0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "RNA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "81695483b8668536df437b0418e9ba3a480ed3c8f13fb8fbebf1c30265d8cfc6",
+          "metadata_sha256": "cbee153fa2b79b1b2cfee2441eb4bbdf16ea54941a61c4c59c6310652abd6a38",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-44c7fceee53d816d": {
       "disposition": "reject",
       "family": "generation versus grid delivery",
@@ -202838,6 +202953,80 @@
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 28},"identity": ["building construction, hostel","building, hostel","PE","unit"],"inventory_sha256": "473d1cecacc04dd84574474d7c51f91b701f5b63a530e88371ecd1d4cf1dfd8d","metadata_sha256": "3c13d10d4390f2dd95d99ca43db1507952e71ce80ee2164f1f075f434771aba8","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Building machine","Building machine","RER","unit"],"inventory_sha256": "c58c95bdbc64d67ade18d74c102ffee8e6eab8eaf385c97a5986b86b30be1da5","metadata_sha256": "ce5ac419415b11d613811fd7c8fc13b624d020b96f9002451ae7b7e62535593e","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-5d81d9c06acf9a3c": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "AU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "d826efa30b2f18cea9a4f990c8ec83cfc41e42b9d05263b17d1d9c58f2279ee4",
+          "metadata_sha256": "48903463bc6bad6a6199316f375deb65bf06450b9774376e83fbffbb12ab2233",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered tap water",
+      "fingerprint": "8e4423c52bbf97259e4781ab05b482da2073e4f4ac55458b17b1c6ed2e76e94e",
+      "reason": "Both references deliver one positive kilowatt-hour at high voltage in the Australian national grid. The native 2021–2023 mix includes transmission and uses its own losses, infrastructure, generation years and technology mix. Native coal and solar shares differ from the source, and individual generator inventories can use geographical proxies. Preserve the purchased kilowatt-hours.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 19
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "AU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b7a921d865526c8a0952ee2ad15f9517ad1906bd17f0f82f9e48ced8600fab38",
+          "metadata_sha256": "288a51d5a6d935109450b91aa7d3673bc6d7d8c51a65bf892cc1fb4a207cc28c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "AU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "157c46f6dbb2bc71d8f4cc38d773bb5c470d398a161899d07b8505e7d6d2c077",
+          "metadata_sha256": "3ed4f3837f58297f6d0eb458ccd1276e5505c8945e8c41dea6a7f16b43b737c6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
