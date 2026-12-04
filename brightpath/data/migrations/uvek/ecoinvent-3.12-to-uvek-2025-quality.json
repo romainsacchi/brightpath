@@ -199659,18 +199659,245 @@
       }
     },
     "bp-5b716ead2db17059": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["intermodal shipping container production, 40-foot","intermodal shipping container, 40-foot","GLO","unit"],"inventory_sha256": "596b9331b2aa803e2ea9984970559dc9469b00fb62804cfbcd39d06bfdc6eb48","metadata_sha256": "0e21b6dd38cfdaa146d830e7db51b0adb9cec054282208b1c5f1dd203a26a361","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "intermodal shipping container production, 40-foot",
+            "intermodal shipping container, 40-foot",
+            "GLO",
+            "unit"
+          ],
+          "inventory_sha256": "596b9331b2aa803e2ea9984970559dc9469b00fb62804cfbcd39d06bfdc6eb48",
+          "metadata_sha256": "0e21b6dd38cfdaa146d830e7db51b0adb9cec054282208b1c5f1dd203a26a361",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for used intermodal shipping container, 40-foot",
+            "used intermodal shipping container, 40-foot",
+            "GLO",
+            "unit"
+          ],
+          "inventory_sha256": "e50b0256d35fc8f2af00d11115cd305c7d74ed5cbf2089b82fc30f62adfeabc7",
+          "metadata_sha256": "6150acae80da8d73c67d79a08313a31a6bd3714a513390daca5a59ce9b4beb68",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Steel, low-alloyed, at plant",
+            "Steel, low-alloyed, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd",
+          "metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Chromium steel 18/8, at plant",
+            "Chromium steel 18/8, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc",
+          "metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Steel product manufacturing, average metal working",
+            "Steel product manufacturing, average metal working",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "e05572e771a650338290dbe75ae4a5bcd35c8907436dec217f293b6de53942db",
+          "metadata_sha256": "f5aa636d99b661c6954597817f129259df9ddf6aa5eaf16704c025987c508ee1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Chromium steel product manufacturing, average metal working",
+            "Chromium steel product manufacturing, average metal working",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "37c96d8b47c4fd299b5c03d144456ac0d9d45bcdeff320bcc55191bcf92ec73f",
+          "metadata_sha256": "7f4dc0982e200bed770f2d9a1d0508a4927ed1cbd30d8619596d67f05104c9b9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Plywood, outdoor use, at plant",
+            "Plywood, outdoor use, at plant",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "88b63fad29f01b401a800c6f8d0289f04d13aa09149d7e3cd7cabbebea535a83",
+          "metadata_sha256": "5acfb51145160ccc316128a3c56e3968450665fedab85d71cd8f6dd0e5697556",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Synthetic rubber, at plant",
+            "Synthetic rubber, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558",
+          "metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 19,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Powder coating, steel",
+            "Powder coating, steel",
+            "RER",
+            "square meter"
+          ],
+          "inventory_sha256": "0785171c1c3621c830f037b4bdb56ef8985aa4641d0ef0d5a19c43898d8d2f0f",
+          "metadata_sha256": "2484bd40aedaf03608cdf2b63139b483e338e32fa0d44fe3691bc410ef64bcd1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different infrastructure or equipment function",
-      "fingerprint": "c68771aa428abccd65d734810398033a224354841aefdf1e5d8bde097cb20dc2",
-      "reason": "The source supplies intermodal shipping container, 40-foot. UVEK supplies a container outfitted with a diaphragm compressor's pipes and fittings. One unit denotes a different asset with a different use.",
+      "disposition": "keep",
+      "family": "40-foot dry container for a stationary battery installation",
+      "fingerprint": "553d8470c9ef84567e88dbf396b8d2f207e4f13f74e43e71389105f6ba2cfa18",
+      "foreground_scope_evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141 (stationary installation and separate operating equipment)",
+        "https://zenodo.org/records/24278693 (CLIC 1195, one 40-foot container)",
+        "https://hdl.handle.net/2027.42/145427 (Buchanan, Table 1, conventional steel dry-container bill of materials)",
+        "https://repository.pm.szczecin.pl/handle/123456789/2813 (Wojnowski, Figure 1, steel rolling, stamping and assembly boundary)",
+        "https://www.containertjanst.se/wp-content/uploads/2025/08/40-fot-container-ritning-storlek-och-matt.pdf (28.3 m² floor and 28 mm marine plywood)",
+        "https://www.pentacontainer.com/en/products/40-dry.html (standard 40-foot external dimensions)",
+        "Exact UVEK 2025 finished steel conversion, plywood, coating and technical rubber inventories and EF 3.1 end-of-life screen of the exact ecoinvent 3.12 producer"
+      ],
+      "foregrounds": [
+        {
+          "code": "b26df04d0b999ab712d89df579e04333",
+          "identity": [
+            "installation production, for LiS battery",
+            "installation",
+            "GLO",
+            "unit"
+          ]
+        }
+      ],
+      "reason": "The stationary Li-S installation purchases one ordinary 40-foot dry cargo container. Use the published masses of weathering and mild steel, stainless steel and rubber. Charge the full published steel mass through native hot-rolled steel supply, and add the native metalworking operations. The metalworking services include processing and their own steel losses. Use outdoor plywood at the published floor area and thickness, and the native steel powder-coating service over the projected exterior walls and roof. The European low-alloy and stainless steel mix, generic metal forming, EPDM seal compound, outdoor plywood and powder coating are manufacturing proxies. The model excludes exact steel grades, paint chemistry, corrugation and interior coating, separate welding and site infrastructure, and final delivery. The original market has no separate delivery exchange. Its producer includes disposal of one used container. The disposal chain accounted for at most about 2.1% of the original producer score across 16 screened EF 3.1 categories. Disposal is excluded from this manufacturing proxy, and no scrap credit is introduced. Keep the recorded positive container count and the installation equipment in its own foreground.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for intermodal shipping container, 40-foot","intermodal shipping container, 40-foot","GLO","unit"],"inventory_sha256": "e79864dc44bb83b247b281f0b456340f6c43b9b36e867732098dd2ea304e76c3","metadata_sha256": "71240f8aadc6f750cb202374dd7fee3592ef657d27f81308bc9f559f613f8bd0","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Container, with pipes and fittings, for diaphragm compressor","Container, with pipes and fittings, for diaphragm compressor","GLO","unit"],"inventory_sha256": "6a356249d693223bc8f6dc870f7f5c671be5692e43475aeea4f2f0fb36beac71","metadata_sha256": "64121247bb06bfc379fa0098be134e5dc6598e99a31dc3efff3564a811fc96df","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for intermodal shipping container, 40-foot",
+            "intermodal shipping container, 40-foot",
+            "GLO",
+            "unit"
+          ],
+          "inventory_sha256": "e79864dc44bb83b247b281f0b456340f6c43b9b36e867732098dd2ea304e76c3",
+          "metadata_sha256": "71240f8aadc6f750cb202374dd7fee3592ef657d27f81308bc9f559f613f8bd0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -1472,6 +1472,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-electric-scooter-dismantling-facility",
         "clic-vinylidene-fluoride-monomer",
         "clic-polyvinylidene-fluoride-binder",
+        "clic-steel-dry-intermodal-container-40ft",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]
@@ -1494,6 +1495,16 @@ def test_packaged_helper_provenance_rejects_changed_inputs():
     first, *remaining = original["inputs"]
     altered = {**original, "inputs": [{**first, "amount": first["amount"] * 2}, *remaining]}
     assert recipe_id not in audit.reviewed_helper_provenance({"recipes": {recipe_id: altered}})
+
+
+def test_container_helper_counts_steel_separately_from_metalworking():
+    resource = audit.load_uvek_technosphere_resource()
+    recipe = resource["recipes"]["clic-steel-dry-intermodal-container-40ft"]
+    quantities = {exchange["name"]: exchange["amount"] for exchange in recipe["inputs"]}
+    assert quantities["Steel, low-alloyed, at plant"] == 2899 + 178
+    assert quantities["Chromium steel 18/8, at plant"] == 15
+    assert quantities["Steel product manufacturing, average metal working"] == 2899 + 178
+    assert quantities["Chromium steel product manufacturing, average metal working"] == 15
 
 
 def test_copper_generic_organic_inputs_reuse_the_scoped_direct_uvek_mapping():
