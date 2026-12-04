@@ -34131,13 +34131,19 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 3088)",
         "Exact UVEK 2025 electric scooter glider inventory",
-        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)",
+        "https://zenodo.org/records/24278693 (CLIC 3084, 3086, 3088, 3090, 3122, 3124, Swiss electric two-wheelers and their declared exchange units)"
       ],
       "foregrounds": [
         {"code": "19b8495a074e0d84094ddacb36ba99cc","identity": ["motorbike, battery electric, 11-35kW","Motorbike, battery electric, 11-35kW","CH","unit"]
-        }
+        },
+        {"code": "e2063dcf8a4d1f03e666459d52ab9b58","identity": ["motorbike, battery electric, <4kW","Motorbike, battery electric, <4kW","CH","unit"]},
+        {"code": "6bedb7ce2477073e720b8016dff67bab","identity": ["motorbike, battery electric, 4-11kW","Motorbike, battery electric, 4-11kW","CH","unit"]},
+        {"code": "16c76ba831ee3ea10c08354e4e5ff5ba","identity": ["motorbike, battery electric, >35kW","Motorbike, battery electric, >35kW","CH","unit"]},
+        {"code": "97d6d345eec400b47353d2754a8c88ee","identity": ["scooter, battery electric, <4kW","Scooter, battery electric, <4kW","CH","unit"]},
+        {"code": "0a78f43d0d0fa8bb3b3843bcab6c62d1","identity": ["scooter, battery electric, 4-11kW","Scooter, battery electric, 4-11kW","CH","unit"]}
       ],
-      "reason": "Use the native electric scooter glider on the same mass basis for this Swiss motorbike. Both inventories include the glider's eventual waste treatment. The receiving Swiss background incinerates plastics instead of the landfill and dump routes used in most of the source disposal mix. This is a regional disposal scenario for the same vehicle component. Keep the archived glider kilograms, freight, and separate facility-only dismantling.",
+      "reason": "Use the native electric scooter glider on the same mass basis for this Swiss motorbike. Both inventories include the glider's eventual waste treatment. The receiving Swiss background incinerates plastics instead of the landfill and dump routes used in most of the source disposal mix. This is a regional disposal scenario for the same vehicle component. Keep the archived glider kilograms, freight, and separate facility-only dismantling. The other reviewed Swiss two-wheelers use the same scooter glider by component mass and account for its separate facility-only dismantling. Reuse the regional glider model for these exact variants. Retain the individual glider masses.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for glider, for electric scooter","glider, for electric scooter","GLO","kilogram"],"inventory_sha256": "631a2b76f30b0d663c55e33eb072126ef7c36244fb27217a1a07a56aae29dbb6","metadata_sha256": "273044503b87e190a31d51d0c0a8de89467a14949a1231ffd3f7f11abcbe054c","reference_outputs": [[1.0,true]]
         },
@@ -485232,13 +485238,19 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 3088, glider and powertrain mass-based dismantling)",
         "UVEK 2025 Manual treatment plant, WEEE scrap, plant lifetime and throughput",
-        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)",
+        "https://zenodo.org/records/24278693 (CLIC 3084, 3086, 3088, 3090, 3122, 3124, Swiss electric two-wheelers and their declared exchange units)"
       ],
       "foregrounds": [
         {"code": "19b8495a074e0d84094ddacb36ba99cc","identity": ["motorbike, battery electric, 11-35kW","Motorbike, battery electric, 11-35kW","CH","unit"]
-        }
+        },
+        {"code": "e2063dcf8a4d1f03e666459d52ab9b58","identity": ["motorbike, battery electric, <4kW","Motorbike, battery electric, <4kW","CH","unit"]},
+        {"code": "6bedb7ce2477073e720b8016dff67bab","identity": ["motorbike, battery electric, 4-11kW","Motorbike, battery electric, 4-11kW","CH","unit"]},
+        {"code": "16c76ba831ee3ea10c08354e4e5ff5ba","identity": ["motorbike, battery electric, >35kW","Motorbike, battery electric, >35kW","CH","unit"]},
+        {"code": "97d6d345eec400b47353d2754a8c88ee","identity": ["scooter, battery electric, <4kW","Scooter, battery electric, <4kW","CH","unit"]},
+        {"code": "0a78f43d0d0fa8bb3b3843bcab6c62d1","identity": ["scooter, battery electric, 4-11kW","Scooter, battery electric, 4-11kW","CH","unit"]}
       ],
-      "reason": "The manual dismantling dataset documents treatment per kilogram of scooter even though the reference unit is labelled unit. Its boundary is the dismantling facility for already collected glider or drivetrain. Use the native manual WEEE dismantling facility at one kg of lifetime throughput per exchange unit, using the facility's published 2,500 tonnes per year and 25-year life. Preserve both archived amounts. Labour and facility operation are unspecified. Component treatment is part of the separate scooter flows.",
+      "reason": "The manual dismantling dataset documents treatment per kilogram of scooter even though the reference unit is labelled unit. Its boundary is the dismantling facility for already collected glider or drivetrain. Use the native manual WEEE dismantling facility at one kg of lifetime throughput per exchange unit, using the facility's published 2,500 tonnes per year and 25-year life. Preserve both archived amounts. Labour and facility operation are unspecified. Component treatment is part of the separate scooter flows. The other reviewed Swiss two-wheelers repeat the same two kilogram-based discard exchanges, for the glider and the powertrain. The recorded glider discard equals the incoming glider mass for each variant. Apply the same facility capacity proxy and preserve both amounts.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["manual dismantling of used electric scooter","manual dismantling of electric scooter","GLO","unit"],"inventory_sha256": "1299c805065ed82abe16287a8ef68121999efb3abe35c5505308aec59d42e65d","metadata_sha256": "9778a3a65d272910124fec697d6cc002b52e7268fb04f60743c61b61c99d927f","reference_outputs": [[1.0,true]]
         }
@@ -493078,13 +493090,19 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 3089)",
         "Exact UVEK 2025 electric scooter maintenance inventory",
-        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)"
+        "https://doi.org/10.5281/zenodo.7769251 (PSI road vehicle inventory report)",
+        "https://zenodo.org/records/24278693 (CLIC 3085, 3087, 3089, 3091, 3123, 3125, Swiss electric two-wheelers and their declared exchange units)"
       ],
       "foregrounds": [
         {"code": "61c88b7cbbbf3525a52f2acb16013504","identity": ["transport, motorbike, battery electric, 11-35kW","transport, Motorbike, battery electric, 11-35kW","CH","kilometer"]
-        }
+        },
+        {"code": "590f2bc9ee2c4bb91409da9771b6be93","identity": ["transport, motorbike, battery electric, <4kW","transport, Motorbike, battery electric, <4kW","CH","kilometer"]},
+        {"code": "59335e9d0f0c5743c00b40e4e70aa1c3","identity": ["transport, motorbike, battery electric, 4-11kW","transport, Motorbike, battery electric, 4-11kW","CH","kilometer"]},
+        {"code": "bae4d2699b26ceec4c50d0563625e54f","identity": ["transport, motorbike, battery electric, >35kW","transport, Motorbike, battery electric, >35kW","CH","kilometer"]},
+        {"code": "13f8d02cb320b55f0dd227118ba36ffa","identity": ["transport, scooter, battery electric, <4kW","transport, Scooter, battery electric, <4kW","CH","kilometer"]},
+        {"code": "aecf09014c1926f325f1a3eaef361a87","identity": ["transport, scooter, battery electric, 4-11kW","transport, Scooter, battery electric, 4-11kW","CH","kilometer"]}
       ],
-      "reason": "Use the native Swiss lifetime maintenance service for the same type of scooter, excluding its battery. The exchange buys a fraction of one service per vehicle-kilometre. Preserve that fraction, the replacement components accounted for in the native service, and the separate foreground tyre wear. The native service sends half the modelled replacement rubber to municipal incineration. The rest of the native rubber fate and differences in disposal assumptions remain unquantified.",
+      "reason": "Use the native Swiss lifetime maintenance service for the same type of scooter, excluding its battery. The exchange buys a fraction of one service per vehicle-kilometre. Preserve that fraction, the replacement components accounted for in the native service, and the separate foreground tyre wear. The native service sends half the modelled replacement rubber to municipal incineration. The rest of the native rubber fate and differences in disposal assumptions remain unquantified. The other reviewed Swiss two-wheelers buy the same fraction of the generic battery-free lifetime maintenance service per kilometre. Use the native service and retain the modelled servicing frequency, battery boundary and separate wear flows.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for maintenance, electric scooter, without battery","maintenance, electric scooter, without battery","GLO","unit"],"inventory_sha256": "0ac713a1a1247e48827c908ac548c4140203acf1ebb8b77e3456192061eb1485","metadata_sha256": "5d191a9a96a56a194d45e70a52a60888fc7e1925bd220a1fd307ea3d9c4947af","reference_outputs": [[1.0,true]]
         },

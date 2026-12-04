@@ -4548,9 +4548,9 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-7c7f45b80cac8321", 2, "Oxalic acid, sugar oxidation, active equivalent", 1),
         ("bp-d7244bff43b030c4", -2, "Treatment of dried sewage sludge in a cement kiln", 1),
         ("bp-2aa95f1013b806b9", 2, "Stationary valve-regulated lead-acid battery", 1),
-        ("bp-10799085709611fb", 2, "Glider, for electric scooter", 1),
-        ("bp-de7bbb22092c2263", 2, "Manual dismantling of electric scooter, facility only", 1),
-        ("bp-e235ec08e7729377", 2, "Maintenance, electric scooter, without battery", 1),
+        ("bp-10799085709611fb", 2, "Glider, for electric scooter", 6),
+        ("bp-de7bbb22092c2263", 2, "Manual dismantling of electric scooter, facility only", 6),
+        ("bp-e235ec08e7729377", 2, "Maintenance, electric scooter, without battery", 6),
         ("bp-7a38e8a58e458e09", 2, "Sodium-nickel chloride battery pack manufacturing", 2),
         ("bp-ae632332ea38e930", 2, "xx Compost, at plant", 1),
         ("bp-afd07e4d1223d368", 2, "Irrigation, sprinkler", 1),
@@ -4877,6 +4877,9 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         "bp-c5787d3324b33a1c",
         "bp-abc1d07ff55a5bbe",
         "bp-14c85826881a6371",
+        "bp-10799085709611fb",
+        "bp-de7bbb22092c2263",
+        "bp-e235ec08e7729377",
     }
     owner = scope[-1] if rule_id in latest_reviewed else scope[0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
