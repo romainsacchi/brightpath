@@ -4300,10 +4300,19 @@
       }
     },
     "bp-0224fc5986cb57f4": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from NPK (15-15-15) fertiliser", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62", "metadata_sha256": "ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potash salt", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df", "metadata_sha256": "47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "691ffa1ecde2d70e1c4c62ff8745f6dcb4606f2e2732a4c0dabcfdff0ae42e40",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Costa Rica's source mix is dominated by potassium chloride, with smaller potassium sulfate, potash salt and NPK contributions. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","CR","kilogram"],"inventory_sha256": "ca845fefc9a31cdcade5cc6be1461dc35eeaf5c835786ee17398452895fc4881","metadata_sha256": "47f2cebf01eb76e52f0182610b52764efe3c6f0ad85433a713bdd0e404a87503","reference_outputs": [[1.0,true]]
         },
@@ -7613,12 +7622,14 @@
         {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"biosphere": 56, "production": 1, "technosphere": 10}, "identity": ["Transport, freight, rail", "Transport, freight, rail", "RER", "ton kilometer"], "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400", "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "near-complete polyethylene incineration with different collection",
       "fingerprint": "4de24bda3eb45e29d72997b0b8da127046e1b3ccc55729b9abd7072f55713953",
-      "reason": "The source routes about 98.1% of this polyethylene to incineration, with 0.042 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Municipal incineration treats almost all collected polyethylene in Denmark. The Swiss UVEK chain treats the same polymer and mass by municipal incineration. It includes road collection and road and rail transport in the treatment chain, with freight of comparable magnitude. UVEK uses Swiss routes and operating assumptions and omits the source's minor landfill and open-burning shares. Use positive treatment demand for the same kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","DK","kilogram"],"inventory_sha256": "531ff5cad51beb99f27dabe407e687dd928d9fd4a094e83a8566e9a15604cdce","metadata_sha256": "f85486438a9fec715d79042b31cd73729cba0ba465ac00a823a034f6371a6f08","reference_outputs": [[-1.0,true]]
         },
@@ -43453,12 +43464,14 @@
         {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"biosphere": 56, "production": 1, "technosphere": 10}, "identity": ["Transport, freight, rail", "Transport, freight, rail", "RER", "ton kilometer"], "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400", "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "near-complete polyethylene incineration with different collection",
       "fingerprint": "2dfe21742f099962838569c576f2454c06d71fb199d1bf714de3f0afefd9f4cd",
-      "reason": "The source routes about 99.4% of this polyethylene to incineration, with 0.068 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Municipal incineration treats almost all collected polyethylene in Germany. The Swiss UVEK chain treats the same polymer and mass by municipal incineration. It includes road collection and road and rail transport in the treatment chain, with freight of comparable magnitude. UVEK uses Swiss routes and operating assumptions and omits the source's minor landfill and open-burning shares. Use positive treatment demand for the same kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","DE","kilogram"],"inventory_sha256": "e7f1a0129308dc3443b4442b3ecbc7f34124c625fa022d128183e606a2142e88","metadata_sha256": "01f180ef3fb9b019deb09c687a7472c3f48edf16dcc2996e3f2269da5b905724","reference_outputs": [[-1.0,true]]
         },
@@ -154787,10 +154800,19 @@
       }
     },
     "bp-46c82fca9baa9494": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium nitrate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba", "metadata_sha256": "9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from NPK (15-15-15) fertiliser", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62", "metadata_sha256": "ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "a5644a9836abf03061a9b4e4ed36fbbe79de04e44dedde77b7f44cbad3a3b38b",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Brazil's source mix is dominated by potassium chloride, with minor potassium sulfate, potassium nitrate and NPK contributions. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","BR","kilogram"],"inventory_sha256": "0799856eae8c1f5cee7173812181e1adae54623b7f047e4622787301dce1c4c5","metadata_sha256": "bceae468a614def847a59bdf332ef14da28e347d18d4ac6d502c61817ebe9c83","reference_outputs": [[1.0,true]]
         },
@@ -229429,10 +229451,17 @@
       }
     },
     "bp-690af2fdfec79a4b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "546ece211128bf47b028991c04e2aa92cdf43d7fe9faf5a0168e7a183bc36a15",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Bangladesh's source mix uses potassium chloride with a small potassium sulfate share. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","BD","kilogram"],"inventory_sha256": "fcd34403357a2c3a51d546b8b4c85e22ca4a536d2f99356769e16755af40f3bd","metadata_sha256": "08676422d5fa1f114141a2a215eec6d7ba2654979112a5f44e2b1300c0a2459d","reference_outputs": [[1.0,true]]
         },
@@ -280934,10 +280963,17 @@
       }
     },
     "bp-805d1adcc96b32a3": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from NPK (15-15-15) fertiliser", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62", "metadata_sha256": "ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "ee69207d146cf1c9fcb0d7a6f036b60c9092817e8e9098376f655133a696069a",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Sri Lanka's source mix is dominated by potassium chloride, with a minor NPK contribution. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","LK","kilogram"],"inventory_sha256": "766210b59f9c48c5da7378debcc2f638287e7a2b6e98a7aa2b575c388d7fdb72","metadata_sha256": "d0d220a8bb8cb9c361b38696742d05291e630f26db30e4024984447f7ea60c0b","reference_outputs": [[1.0,true]]
         },
@@ -336705,12 +336741,14 @@
         {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts": {"biosphere": 56, "production": 1, "technosphere": 10}, "identity": ["Transport, freight, rail", "Transport, freight, rail", "RER", "ton kilometer"], "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400", "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "near-complete polyethylene incineration with different collection",
       "fingerprint": "5d091a4587af9eac624f16fc674d1d67a5c6c90dd0f3f22c4ad1c15d33bee8f5",
-      "reason": "The source routes about 98.8% of this polyethylene to incineration, with 0.071 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Municipal incineration treats almost all collected polyethylene in Sweden. The Swiss UVEK chain treats the same polymer and mass by municipal incineration. It includes road collection and road and rail transport in the treatment chain, with freight of comparable magnitude. UVEK uses Swiss routes and operating assumptions and omits the source's minor landfill and open-burning shares. Use positive treatment demand for the same kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","SE","kilogram"],"inventory_sha256": "a479e44bb0ab453204a60950a0963375fc0db7dad60c31a83313509fdf1a0b1c","metadata_sha256": "d7cec816da29244d76007972e375860cca45d8fb92f6e4f427a117be376f32ad","reference_outputs": [[-1.0,true]]
         },
@@ -394150,10 +394188,18 @@
       }
     },
     "bp-b4b5dd626f0cab2f": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from NPK (15-15-15) fertiliser", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62", "metadata_sha256": "ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "0902b5fc615aa4fb19797ca68810d852981d7cc6a4f08d2e0e617161affb134a",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Côte d’Ivoire's source mix is dominated by potassium chloride, with minor potassium sulfate and NPK contributions. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","CI","kilogram"],"inventory_sha256": "d95748d972f3b7a46f35992e91e35fe49d9f4f5e58a137e3bf0d6c1241d17c8c","metadata_sha256": "213bb5f02f56b1a7a34bff03023ab33cfd730809cbb18967e63443f8328f1060","reference_outputs": [[1.0,true]]
         },
@@ -398540,10 +398586,18 @@
       }
     },
     "bp-b6a8e5771d7ed989": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from NPK (15-15-15) fertiliser", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62", "metadata_sha256": "ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "d0622c16d24a031fa4fb0816c105fc2d3231ee7927bbf9dbc2a80ee8e65a4996",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. New Zealand's source mix is dominated by potassium chloride, with smaller potassium sulfate and NPK contributions. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","NZ","kilogram"],"inventory_sha256": "cf9050a4aa12996a7c04a6f08561b85fe348069294b689dff09b7f5b2260e84a","metadata_sha256": "9efffa0d1f248b1704c1949cc7f7be95fdc876fa06d96f75fac4f955600e5e3e","reference_outputs": [[1.0,true]]
         },
@@ -410999,10 +411053,18 @@
       }
     },
     "bp-bc0cce12614575ab": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium chloride", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67", "metadata_sha256": "fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potassium sulfate", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add", "metadata_sha256": "ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 1}, "identity": ["nutrient supply from potash salt", "inorganic potassium fertiliser, as K2O", "RoW", "kilogram"], "inventory_sha256": "438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df", "metadata_sha256": "47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 10}, "identity": ["Potassium chloride, as K2O, at regional storehouse", "Potassium chloride, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "9c0edde5e02007e9c8f6c782c65746124329c1f99a8c2c42db596a245827d04d", "metadata_sha256": "88a4508d93acbd4784923608140edf667631258ecea268f834bb8fafc001cb13", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["Potassium sulphate, as K2O, at regional storehouse", "Potassium sulphate, as K2O, at regional storehouse", "RER", "kilogram"], "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8", "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "091a9fdef8a3f3fdcd7ddb07e8a7f0796b7ab2f7b44c671c5e8ebb5c32cb967e",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "reason": "Both inventories supply generic mineral potassium fertiliser on a kilogram K2O basis before field application. Canada's source mix is dominated by potassium chloride, with smaller potassium sulfate and potash salt shares. The native European storehouse mix is also chloride-dominated, with more sulfate and its own sourcing, allocation and freight. Preserve the potassium dose. The conversion carries any field application and field emissions separately.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","CA","kilogram"],"inventory_sha256": "3ea28f0cfea7af5fc2b14f9422f4d1a87a6684759c18e6970b1797359dd7b3bb","metadata_sha256": "709001b96720aaab85caec91d63d94fcf36ffc8d2521a722ee6835af38497daf","reference_outputs": [[1.0,true]]
         },

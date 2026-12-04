@@ -3674,6 +3674,18 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-779d80e9145d2457", 2, "Potato grading", "without adding transport or losses"),
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
+        *[
+            (rule_id, 2, "Average mineral fertiliser, as K2O, at regional storehouse", "Preserve the potassium dose")
+            for rule_id in (
+                "bp-690af2fdfec79a4b",
+                "bp-bc0cce12614575ab",
+                "bp-b4b5dd626f0cab2f",
+                "bp-0224fc5986cb57f4",
+                "bp-46c82fca9baa9494",
+                "bp-805d1adcc96b32a3",
+                "bp-b6a8e5771d7ed989",
+            )
+        ],
         (
             "bp-2d4ca917d5aa5740",
             2,
@@ -7752,6 +7764,10 @@ def test_cell_casing_wastewater_preserves_volume_at_the_treatment_plant_inlet():
         ("bp-f1047c6df79b088d", -2, "Disposal, air filter, in exhaust air valve"),
         ("bp-711e58d0ee480768", -2, "Disposal, air filter, decentralized unit, 180-250 m3/h"),
         ("bp-ac85c3f7672a1782", -2, "Disposal, air filter, central unit, 600 m3/h"),
+        *[
+            (rule_id, -2, "Disposal, polyethylene/polypropylene products, to municipal waste incineration")
+            for rule_id in ("bp-03cd21c7d2be2251", "bp-1493d8d1ad27d758", "bp-9a762d7528ffbe77")
+        ],
     ],
 )
 def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, target_name):

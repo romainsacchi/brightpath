@@ -20102,6 +20102,20 @@ number of filters as a positive treatment demand. The UVEK chains use
 their own collection distances, municipal incineration for polyester
 fleece and cardboard, and sorting for the steel frame.
 
+The Danish, German and Swedish waste-polyethylene markets use native
+Swiss municipal incineration with collection. The three markets already
+send almost all of this waste to municipal incineration and have similar
+total freight per kilogram to the native chain. UVEK uses Swiss
+collection and treatment assumptions, with the minor landfill and
+open-burning shares omitted.
+
+The generic potassium fertiliser markets for Bangladesh, Brazil, Canada,
+Costa Rica, Côte d’Ivoire, New Zealand and Sri Lanka use the native
+European storehouse mix. Potassium chloride dominates each of those
+markets and the UVEK mix. The conversion preserves the kilograms of K2O
+and keeps field application separate. UVEK uses more potassium sulfate
+and its own fertiliser sourcing and transport.
+
 The fuel review retains Swiss refinery diesel and kerosene and the Swiss
 consumer supply of liquefied petroleum gas. It also retains reviewed petrol
 blends when the constituent proportions agree and records differences in
