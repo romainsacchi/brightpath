@@ -20136,6 +20136,24 @@ fuel links remain pending where the UVEK reference grade is unclear. Generator
 links preserve the extraction-site convention for counting methane, nitrogen
 oxides and sulfur dioxide in the extraction inventory.
 
+Reviewed European and rest-of-world refinery links preserve the
+kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
+gas and petroleum coke at the refinery gate. The rest-of-world entries
+in this batch are based on the source's European refinery model.
+The native inventories use their own crude slate, energy and allocation.
+The refinery-gas heating value differs by about 3 percent per kilogram.
+Delivered fuels and separately specified sulfur grades have their own
+mapping decisions.
+`ESU refinery inventory, chapters 3 and 6 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
+
+The Russian and North American hard-coal markets use native regional
+storage inventories. Russia uses the native Russian supply. For North
+America the US supply represents the dominant producer in the source
+mix. The native datasets use their own transport and handling and omit
+the smaller import shares. The Latin American and Indian markets remain
+open because the native storage datasets omit much larger import shares.
+`FOEN solid fossil fuel inventory, hard coal supply chain <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
+
 The petrochemical review retains European ethylene, ethylene oxide, glycol,
 acrylic acid, liquid toluene and toluene diisocyanate links where the reference
 product and production stage agree. The European UVEK ethylene inventory is

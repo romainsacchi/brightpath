@@ -3675,6 +3675,19 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         *[
+            (rule_id, 2, name, "Preserve the kilograms of refinery output")
+            for name, rule_ids in (
+                ("Diesel, at refinery", ("bp-e6e80343a8900946", "bp-fc4fbff622e409cc")),
+                ("Kerosene, at refinery", ("bp-49a97ddbc6706fdd",)),
+                ("Petroleum coke, at refinery", ("bp-408454f7152540a8",)),
+                ("Heavy fuel oil, at refinery", ("bp-ebec86b68ae4899d",)),
+                ("Refinery gas, at refinery", ("bp-8cc643aae6b24d9b", "bp-ea6b2d15588f3d3b")),
+                ("Naphtha, at refinery", ("bp-dcf7f779a5b2059f", "bp-f6ff964bc0711773")),
+                ("Light fuel oil, at refinery", ("bp-0592a7db8704daf0", "bp-d4375d169e037065")),
+            )
+            for rule_id in rule_ids
+        ],
+        *[
             (rule_id, 2, name, "specified resin")
             for name, rule_ids in (
                 (
@@ -3782,6 +3795,8 @@ def test_documented_modelling_differences_allow_direct_conversion(rule_id, amoun
         ("bp-7d638cba68e295b2", "IN", "Tap water, water balance according to MoeK 2013, at user", "kilogram"),
         ("bp-5d81d9c06acf9a3c", "AU", "Electricity, high voltage, at grid", "kilowatt hour"),
         ("bp-44c7195a29158540", "RNA", "Electricity, high voltage, at grid", "kilowatt hour"),
+        ("bp-b1c5bccd675656ac", "RU", "Hard coal, at regional storage", "kilogram"),
+        ("bp-ddfc7a065a8c7309", "US", "Hard coal, at regional storage", "kilogram"),
         (
             "bp-61178cfdbac64a96",
             "RER",

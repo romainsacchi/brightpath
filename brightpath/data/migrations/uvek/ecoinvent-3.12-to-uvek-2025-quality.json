@@ -11223,10 +11223,15 @@
       }
     },
     "bp-0592a7db8704daf0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "Europe without Switzerland", "kilogram"], "inventory_sha256": "4ffad12c25a1c1df5c8dbd1a1354c099bc27592efba198f3d1f3cf7fc315b824", "metadata_sha256": "2b58604739b50112f89041777ad55e6312cf6463ae8251b13f6f7b6cf599b249", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "4e90cc5f38b8f4c59f1a880b6a69f4965de5df42d7cef9136f93fee5c9920907",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both inventories supply conventional distillate light fuel oil as a positive kilogram at the refinery gate. The source models refinery production in Europe outside Switzerland. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 20},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","Europe without Switzerland","kilogram"],"inventory_sha256": "f67453c4b3d70060a20f8d0a088e7c8b47dc2a7abe42520be65e628c48aae9b7","metadata_sha256": "5ae36cf251d07e5d37e939d15b627e17b677a458ccea030576de8bbc42be386f","reference_outputs": [[1.0,true]]
         },
@@ -140789,10 +140794,15 @@
       }
     },
     "bp-408454f7152540a8": {
-      "disposition": "reject",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 38}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "RER", "kilogram"], "inventory_sha256": "e6895eb5cfeb893c80810ef3beb29687437b8308f9036d77e98e658e76a2d6e2", "metadata_sha256": "228c9f0cdfbbe6a34da67b3259b3bd127388f9e3361ba79f8dd5a82a601a19bb", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "different physical output",
       "fingerprint": "8a3bbab266b30dfa7d461117a487b805ebd1f0bbeac73942878f017c5507813d",
-      "reason": "The ecoinvent reference is petroleum coke. The UVEK inventory represents petroleum coke at the refinery gate. The target does not supply the source product or service.",
+      "reason": "Both inventories supply petroleum coke from refining as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native European process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 69},"identity": ["petroleum coke production, petroleum refinery operation","petroleum coke","RoW","kilogram"],"inventory_sha256": "15871788c338f1c4406dbe5709e11395345786913779c5d040a1a113711c176c","metadata_sha256": "9bb93421fbcbd22c71e31d2374311c97d747daecbab8193420f8a4fd8e14a855","reference_outputs": [[1.0,true]]
         },
@@ -160942,10 +160952,15 @@
       }
     },
     "bp-49a97ddbc6706fdd": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "Europe without Switzerland", "kilogram"], "inventory_sha256": "4ffad12c25a1c1df5c8dbd1a1354c099bc27592efba198f3d1f3cf7fc315b824", "metadata_sha256": "2b58604739b50112f89041777ad55e6312cf6463ae8251b13f6f7b6cf599b249", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
       "fingerprint": "ce0fbf39a50eb25acb44c07d52482f890b028780cf8a6c55200b7730196fa04d",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "reason": "Both inventories supply conventional refinery kerosene as a positive kilogram at the refinery gate. The source models refinery production in Europe outside Switzerland. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 20},"identity": ["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256": "8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256": "5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs": [[1.0,true]]
         },
@@ -308516,10 +308531,15 @@
       }
     },
     "bp-8cc643aae6b24d9b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "61bd4e3c22e5b815f654446f9472a398e1c875a94b65eb48ba77eaebd454a19a",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "reason": "Both inventories supply refinery fuel gas as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. The exact source declares 50.3 MJ/kg net, while the native refinery study uses 48.7 MJ/kg and a different sulfur content. Both record the fuel-gas output by mass. The differences remain in the respective fuel models. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 61},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","RoW","kilogram"],"inventory_sha256": "ef3e4e807c711af4b4ab73a8cc7dfdfd32470a994aa799c3fad92fabe6abe3d7","metadata_sha256": "8adcd74b8d93e677b81450698ca18a28eea82308e908e1d2d13faf85dea07654","reference_outputs": [[1.0,true]]
         },
@@ -388753,6 +388773,103 @@
         }
       }
     },
+    "bp-b1c5bccd675656ac": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Hard coal, at mine",
+            "Hard coal, at mine",
+            "RU",
+            "kilogram"
+          ],
+          "inventory_sha256": "395f467870865193c333c6aef7c879534256e83823faac3c7af8919e808162f2",
+          "metadata_sha256": "60c936b63baa5053caca2aa8d6a0f1bf388395cef5a078e0fc205ac128d1bc78",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "hard coal mine operation and hard coal preparation",
+            "hard coal",
+            "RU",
+            "kilogram"
+          ],
+          "inventory_sha256": "69f0a16e2cb1c70c885356f521e3374ee15a31125c7ce71fed0ee520b26f1703",
+          "metadata_sha256": "58057c96bfc0472000625c49247f86ed5736691156c9e7dca3434c73075be599",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "regional delivered hard coal",
+      "fingerprint": "afda21b07403fdb9b52b25805ffb7a79a97b7c59409fdbee7b17085d1b37973b",
+      "reason": "Both inventories supply one positive kilogram of hard coal with storage and distribution for Russia. Russian mines supply the large majority of the ecoinvent market and all of the native market. The native model omits the minor import share and has its own rail distance, grid and handling assumptions. Preserve the purchased hard coal mass.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 22,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for hard coal",
+            "hard coal",
+            "RU",
+            "kilogram"
+          ],
+          "inventory_sha256": "6bff27d1ce0ea7d0636afdd4d8e2db3b6b802dbcd65e32f8079ec370d2ee65f2",
+          "metadata_sha256": "010abb29eed9799f673010044052b13f55eccca51364d674d2a88cdfb34b0d28",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 21,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Hard coal, at regional storage",
+            "Hard coal, at regional storage",
+            "RU",
+            "kilogram"
+          ],
+          "inventory_sha256": "ee72627d7023517072f4f6c281ca2cee43d4944586ea4b45346e7c1ef5c02654",
+          "metadata_sha256": "5da5e2e6801a207e446188758e2bdb00b530d310fc3e665ea1a213735677a668",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-b1c826560d9a6cd9": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 71,"production": 1},"identity": ["treatment of waste wood, untreated, open burning","waste wood, untreated","GLO","kilogram"],"inventory_sha256": "0fbbdfa907783d3ecbbb5eecf940b7ffa3ff12faa702d3853c74b444198e6b16","metadata_sha256": "9b18c584d9edfcc7db5b67d168ece561cfd1f8350a4910543f60d36a59ecda0f","reference_outputs": [[-1.0,true]],"role": "source"
@@ -462148,10 +462265,15 @@
       }
     },
     "bp-d4375d169e037065": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "941ed5f61d4191cb1c05761f21043cb594fc5d8b3d0c52da5328e1101e4b2b37",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both inventories supply conventional distillate light fuel oil as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","RoW","kilogram"],"inventory_sha256": "a12ed1fded01364dc0f214f8a577fc4ffb257a7c2513328f645bd7bd353b2c8d","metadata_sha256": "5dc4f717d412d241d51bd2220b50b64f3b54ff48d0dd04991652e73512e5e86d","reference_outputs": [[1.0,true]]
         },
@@ -481333,10 +481455,15 @@
       }
     },
     "bp-dcf7f779a5b2059f": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "Europe without Switzerland", "kilogram"], "inventory_sha256": "4ffad12c25a1c1df5c8dbd1a1354c099bc27592efba198f3d1f3cf7fc315b824", "metadata_sha256": "2b58604739b50112f89041777ad55e6312cf6463ae8251b13f6f7b6cf599b249", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "0ce7b20e949c08740a4fa92b680fbe5b43544c7aa026829f3c25f91020ee6520",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "reason": "Both inventories supply conventional petroleum naphtha as a positive kilogram at the refinery gate. The source models refinery production in Europe outside Switzerland. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 20},"identity": ["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256": "3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256": "1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs": [[1.0,true]]
         },
@@ -483523,6 +483650,103 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for wood preservation, dipping/immersion method, water-based, indoor use, occasionally wet","wood preservation, dipping/immersion method, water-based, indoor use, occasionally wet","GLO","kilogram"],"inventory_sha256": "08517fa182da4591808beb657d73926727e1be9b85361950e8cc4d061692623e","metadata_sha256": "f23e5d33c71764714e48580687bdc20db2acafd97de776f6776976a0a652af17","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 8},"identity": ["Residual wood, dry, from plywood production, for indoor use, measured as dry mass, at plant","Residual wood, dry, from plywood production, for indoor use, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "f193fd8578f8ccf1d4c731b52936fd3b0f2917e598ed01b233355ef64ab07191","metadata_sha256": "d8f452b27a2b01a36abf7520f69a1fcd15925b50ce6f81b477066e0ce796cffb","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-ddfc7a065a8c7309": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Hard coal, at mine",
+            "Hard coal, at mine",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "97df7cf1eb004d068c32ceebcc1622fbde004d95966fdd9a0db291ba58e52e72",
+          "metadata_sha256": "ae19e9fe0aa60913321591e22dac72987ccde16153979b98fb9ff32df034b87a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "hard coal mine operation and hard coal preparation",
+            "hard coal",
+            "RNA",
+            "kilogram"
+          ],
+          "inventory_sha256": "b1215c95c1ed7695c5791a8f8b76778e93e1688ff1394d92b5e7986f70d40661",
+          "metadata_sha256": "c6a7853cf9e4dfe29e175ce165c0158a14917b192981dd4636d0021d604c2313",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "regional delivered hard coal",
+      "fingerprint": "8c8e3a04eacb7c7a842daff3832d031ff8dff0323153782c978b8cfc46165f51",
+      "reason": "Both inventories supply one positive kilogram of hard coal with storage and inland distribution. The North American source is dominated by US coal and rail freight. The native US supply uses its own mines, rail and handling and stands in for the US and Canadian aggregate, with the remaining import share and the source's minor non-rail modes outside the native model. Preserve the purchased hard coal mass.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 22,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for hard coal",
+            "hard coal",
+            "RNA",
+            "kilogram"
+          ],
+          "inventory_sha256": "f28c2e35d2fc1b8ccafb5e2d1bef66eadb7bd0c8dc79ebbf0607dc1f27b40112",
+          "metadata_sha256": "b87309c708d7086abe71b627f17993e428c9d302b223ca2ef4f6fc544b440f2f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 21,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Hard coal, at regional storage",
+            "Hard coal, at regional storage",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "c7b27d5b1522d9fb78e3b9d4a2be7bebf25b584ad87d1191de8bf5ab2bb49942",
+          "metadata_sha256": "a7f4f71cfc21e337e0fcc130fbb432ba82ee6fddbc14e395668fc5b903f2405d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -502114,10 +502338,15 @@
       }
     },
     "bp-e6e80343a8900946": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "Europe without Switzerland", "kilogram"], "inventory_sha256": "4ffad12c25a1c1df5c8dbd1a1354c099bc27592efba198f3d1f3cf7fc315b824", "metadata_sha256": "2b58604739b50112f89041777ad55e6312cf6463ae8251b13f6f7b6cf599b249", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
       "fingerprint": "9ed1fa42320524cc48e3cddd9dbc7e58c8ab7c2c6257dfc9e71aaddb350de9a2",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "reason": "Both inventories supply unblended petroleum diesel as a positive kilogram at the refinery gate. The source models refinery production in Europe outside Switzerland. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 20},"identity": ["diesel production, petroleum refinery operation","diesel","Europe without Switzerland","kilogram"],"inventory_sha256": "e06e0b1995eb0166032d3b8d8395fae02c4aef3a4371c8bfc2fd1cc271902a56","metadata_sha256": "2ddd2f7a307c757887f7ea8da31ad8ea3c21ea015edc7f8ba872f70ed6e5ea3e","reference_outputs": [[1.0,true]]
         },
@@ -509418,10 +509647,15 @@
       }
     },
     "bp-ea6b2d15588f3d3b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "Europe without Switzerland", "kilogram"], "inventory_sha256": "4ffad12c25a1c1df5c8dbd1a1354c099bc27592efba198f3d1f3cf7fc315b824", "metadata_sha256": "2b58604739b50112f89041777ad55e6312cf6463ae8251b13f6f7b6cf599b249", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "8661387d9fa9b859f60757dfac4b8dc38381221a2372ca697af8afffd587480e",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "reason": "Both inventories supply refinery fuel gas as a positive kilogram at the refinery gate. The source models refinery production in Europe outside Switzerland. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. The exact source declares 50.3 MJ/kg net, while the native refinery study uses 48.7 MJ/kg and a different sulfur content. Both record the fuel-gas output by mass. The differences remain in the respective fuel models. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 20},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256": "df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256": "9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs": [[1.0,true]]
         },
@@ -513076,10 +513310,15 @@
       }
     },
     "bp-ebec86b68ae4899d": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "699b3e2419369b6a2c9a38a4a23070d95a0fd627d1909ca7af3bdb21936b7029",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both inventories supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","RoW","kilogram"],"inventory_sha256": "9a525abc75a218df221fc26eb4bdf5d09ef7272bcd6f10e63a45878b6266acdb","metadata_sha256": "253aebc2e38fd34d996d08c31d25a2bfb58316a25f5533bee150fc1c77e54ea2","reference_outputs": [[1.0,true]]
         },
@@ -538155,10 +538394,15 @@
       }
     },
     "bp-f6ff964bc0711773": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery output grade and delivery",
       "fingerprint": "5df8b1e430eb7c3ea02df434eba871e6d608d5490953f96c82d36b59ba377962",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "reason": "Both inventories supply conventional petroleum naphtha as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["naphtha production, petroleum refinery operation","naphtha","RoW","kilogram"],"inventory_sha256": "353fb27a3754f75fc0a1e36bdfe0749ffb910301f3610b5d74afe41148b95b39","metadata_sha256": "71013b25c46c871236115f19c58550800d48203ac459e82c676249de85f01f9e","reference_outputs": [[1.0,true]]
         },
@@ -548529,10 +548773,15 @@
       }
     },
     "bp-fc4fbff622e409cc": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 62}, "identity": ["market for petroleum", "petroleum", "RoW", "kilogram"], "inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d", "metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 9, "production": 1, "technosphere": 8}, "identity": ["Crude oil, market mix, at long distance transport", "Crude oil, market mix, at long distance transport", "CH", "kilogram"], "inventory_sha256": "ce440017596d17b5b809b6b7941099b2fa34d38aa31ead95d02212279123cc80", "metadata_sha256": "c790e7c9e6e13a3fa180e5d4240d3f8b1c35ef2d54bfcb8fffd639e1b5e2b6d4", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
       "fingerprint": "f567e9f791040322c43eef3f94759d85c15140d14349aec17ec5a53b1ccd58a0",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "reason": "Both inventories supply unblended petroleum diesel as a positive kilogram at the refinery gate. The source is based on the Europe-without-Switzerland refinery model with its own geographically linked inputs. The native Swiss process uses its own crude supply, refinery process fuels, coproduct allocation, waste treatment and upstream freight. Special sulfur grades and prepared blends use separate references. Preserve the kilograms of refinery output. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["diesel production, petroleum refinery operation","diesel","RoW","kilogram"],"inventory_sha256": "9def81d7a09473b11836d0ebea4b6728d728b0f01ef9212a49484db205d77070","metadata_sha256": "1189856178b565ef252d0e577521c15a7669e00cf386bda32a2e5dcfc7b0a8c0","reference_outputs": [[1.0,true]]
         },
