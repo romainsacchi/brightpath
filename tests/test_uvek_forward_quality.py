@@ -4537,6 +4537,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-656e502f8a1766b9", 2, "Polyacrylamide flocculant, anionic dry powder", 1),
         ("bp-8fa6bb43a07f3b4e", 2, "Manganese sulfate, reductive oxide route, dry equivalent", 6),
         ("bp-c18af03acca016b9", 2, "Nickel sulfate from refined nickel, dry equivalent, at plant", 8),
+        ("bp-7026eb5487656719", 2, "Bitumen, at refinery", 1),
+        ("bp-d700fe3d29d48083", 2, "Bitumen, at refinery", 3),
         ("bp-fc047c72b6020ab2", 2, "Vinylene carbonate, purified battery additive", 1),
         ("bp-4535df8ba0d2a220", 2, "Cobalt sulfate", 1),
         ("bp-effadcf67d6cad91", 2, "Barium carbonate from barite, capacitor grade", 1),
@@ -4883,6 +4885,7 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         "bp-4d2d56eb915f5068",
         "bp-8fa6bb43a07f3b4e",
         "bp-c18af03acca016b9",
+        "bp-d700fe3d29d48083",
     }
     owner = scope[-1] if rule_id in latest_reviewed else scope[0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))

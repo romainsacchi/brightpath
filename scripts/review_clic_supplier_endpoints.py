@@ -169,6 +169,19 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "approving the credit."
     ),
     **dict.fromkeys(
+        (("bp-5f43331f2df20f27", rid) for rid in (3890, 4314)),
+        "The BAT4EVER residue treatment and GENESIS fuel-cell manufacture purchase citric acid as a "
+        "complexing reagent. Sulfuric acid does not supply citrate. A candidate based on Chen et al. "
+        "Table S1 needs a reconciled sulfur balance: the listed sulfuric acid alone cannot account for "
+        "the gypsum output. Verify the compound, dry basis, recovery route and delivery for these purchases.",
+    ),
+    ("bp-6e90c099a01c27e6", 4009): (
+        "Table A20 specifies 300 mL of 3 M citric acid, corresponding to 172.91 g anhydrous acid before "
+        "allocation. The archived supplier is a European plant-gate fermentation process. Nitric acid "
+        "cannot reproduce citrate leaching. A substitute needs a dry citric acid reference and a "
+        "reviewed fermentation, purification and waste-treatment inventory."
+    ),
+    **dict.fromkeys(
         (
             ("bp-e5c0f91e3ad85dad", 4326),
             ("bp-d072bb271c449f54", 4335),
@@ -410,6 +423,11 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     ("bp-3c10f9aaee8ffe42", 1159): "The archived wastewater splits do not reconcile with cooling water.",
     ("bp-3c10f9aaee8ffe42", 1165): "This is a lithium nitrate synthesis stream, with no matching cooling-water flow.",
+    ("bp-3c10f9aaee8ffe42", 3878): (
+        "BAT4EVER 0.Ni row 79 supplies positive 2.7e-6 cubic metres of a wastewater market with a negative "
+        "reference. The amount does not match the recorded water inputs or releases. Establish the intended "
+        "direction, stream composition and treatment before extending an existing wastewater approval."
+    ),
     ("bp-3c10f9aaee8ffe42", 2005): "Flotation effluent has no documented residual composition or receiving treatment.",
     ("bp-1a7bdb91f5c42bbc", 4392): (
         "The RAWCLIC beryllium resource row and stored tailings mass need a reconciled basis. "
@@ -18194,7 +18212,7 @@ def reviewed_clic_endpoints():
 
 
 def _reviewed_hard_carbon_petroleum_bitumen():
-    """Match the petroleum refinery residue used in the hard-carbon study."""
+    """Match the refinery residue used for carbon precursors and graphite coatings."""
     return {
         "bp-d700fe3d29d48083": {
             "target": _native("Bitumen, at refinery", "RER", "kilogram"),
@@ -18214,6 +18232,25 @@ def _reviewed_hard_carbon_petroleum_bitumen():
                 "https://doi.org/10.1016/j.electacta.2024.143812 (petroleum asphalt as a sodium-ion hard-carbon precursor)",
                 "https://eurobitume.eu/wp-content/uploads/2025/03/EB-LCA-4.0-2025.pdf (petroleum asphalt refinery boundary)",
                 "Exact ecoinvent 3.12 regional market and petroleum refinery producer, checked against UVEK 2025.",
+            ],
+        },
+        "bp-7026eb5487656719": {
+            "target": _native("Bitumen, at refinery", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The coated spherical graphite inventory buys 0.05 kg of petroleum pitch for its carbon coating. "
+                "Engels et al. specify high-softening-point oil pitch. The archived refinery dataset represents "
+                "generic petroleum pitch using a European refinery as its regional proxy. Use native European "
+                "bitumen to represent the refinery supply at the same mass and keep the foreground coating "
+                "operations and other inputs. The native model has its own refinery allocation and does not "
+                "specify the actual pitch grade or its additional refining, carbon yield or delivery to China."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/24278693 (CLIC 4557, Graphite_LCIs_BW_Final_v1.xlsx, PR1_NaturalGraphite_CN)",
+                "https://doi.org/10.1016/j.jclepro.2022.130474 (Engels et al., high-softening-point oil pitch)",
+                "https://www.csiro.au/-/media/Science-Connect/Futures/Minerals-to-materials/CMRDD_Graphite_FINAL.pdf#page=21"
+                " (petroleum bitumen and pitch as graphite coating precursors)",
+                "Exact ecoinvent 3.12 RoW petroleum refinery pitch and UVEK 2025 European bitumen references",
             ],
         },
     }

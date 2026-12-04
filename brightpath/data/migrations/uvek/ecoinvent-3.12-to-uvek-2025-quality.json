@@ -247235,14 +247235,70 @@
       }
     },
     "bp-7026eb5487656719": {
-      "disposition": "reject",
-      "family": "fuel product",
-      "fingerprint": "44c68c7545265769b93bc5ded622b2ad293d456c742e24d6995b1da0aeef4130",
-      "reason": "The original supplies pitch from petroleum refining. The native candidate supplies petroleum coke, with a different production stage and properties.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "petroleum pitch as a graphite coating precursor",
+      "fingerprint": "a6611ae9d95464a442d91dacb12e60167a9502c60ecb04858b8de220b1b03d01",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4557, Graphite_LCIs_BW_Final_v1.xlsx, PR1_NaturalGraphite_CN)",
+        "https://doi.org/10.1016/j.jclepro.2022.130474 (Engels et al., high-softening-point oil pitch)",
+        "https://www.csiro.au/-/media/Science-Connect/Futures/Minerals-to-materials/CMRDD_Graphite_FINAL.pdf#page=21 (petroleum bitumen and pitch as graphite coating precursors)",
+        "Exact ecoinvent 3.12 RoW petroleum refinery pitch and UVEK 2025 European bitumen references"
+      ],
+      "foregrounds": [
+        {
+          "code": "rawclic-reviewed-0233",
+          "identity": [
+            "coated spherical graphite production and refining",
+            "coated spherical graphite",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The coated spherical graphite inventory buys 0.05 kg of petroleum pitch for its carbon coating. Engels et al. specify high-softening-point oil pitch. The archived refinery dataset represents generic petroleum pitch using a European refinery as its regional proxy. Use native European bitumen to represent the refinery supply at the same mass and keep the foreground coating operations and other inputs. The native model has its own refinery allocation and does not specify the actual pitch grade or its additional refining, carbon yield or delivery to China.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["pitch production, petroleum refinery operation","pitch","RoW","kilogram"],"inventory_sha256": "8da6c776ced740a8a87a0de7e24fa25de6549514ecba5c221a3dc3af16aadefd","metadata_sha256": "e45a0650165e137ea76dcb90945896098545418b89af09f4bcec6c312e688477","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 90,
+            "production": 1,
+            "technosphere": 61
+          },
+          "identity": [
+            "pitch production, petroleum refinery operation",
+            "pitch",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "8da6c776ced740a8a87a0de7e24fa25de6549514ecba5c221a3dc3af16aadefd",
+          "metadata_sha256": "e45a0650165e137ea76dcb90945896098545418b89af09f4bcec6c312e688477",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Petroleum coke, at refinery","Petroleum coke, at refinery","RER","kilogram"],"inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5","metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "Bitumen, at refinery",
+            "Bitumen, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "f8efda93f2bdff8366d4fa1bded4a3226a2d7495cc13fc6ce2112902d09f7368",
+          "metadata_sha256": "33129cace2524f35c810e65e86d012e2868df319644d5098b40f376a227ed083",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -469524,15 +469580,17 @@
         "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf (Zhang et al., section 2.2.2)",
         "https://doi.org/10.1016/j.electacta.2024.143812 (petroleum asphalt as a sodium-ion hard-carbon precursor)",
         "https://eurobitume.eu/wp-content/uploads/2025/03/EB-LCA-4.0-2025.pdf (petroleum asphalt refinery boundary)",
-        "Exact ecoinvent 3.12 regional market and petroleum refinery producer, checked against UVEK 2025."
+        "Exact ecoinvent 3.12 regional market and petroleum refinery producer, checked against UVEK 2025.",
+        "https://zenodo.org/records/24278693 (CLIC 2002, same 0.05 kg petroleum pitch dose from Engels et al.)"
       ],
       "foregrounds": [
         {"code": "8001ccf62b27d2e1d524e57d815a4fc4","identity": ["hard carbon, from pitch, for SIB battery","hard carbon, from pitch","RER","kilogram"]
         },
         {"code": "clic-8ceba98617f146b8b70b2a1c2c1d7d98","identity": ["hard carbon, from pitch, for SIB battery","hard carbon, from pitch","RER","kilogram"]
-        }
+        },
+        {"code": "clic-f6db0f65b5d45ca185d906bcb4b203da", "identity": ["natural graphite production, coated", "natural graphite, coated", "CN", "kilogram"]}
       ],
-      "reason": "The migrated European pitch market specifies petroleum bitumen and obtains it from a petroleum refinery. The hard-carbon workbook uses it as the carbon precursor before functionalization and carbonization. Production studies demonstrate the same precursor role for petroleum asphalt. Use the native European refinery bitumen per kilogram and preserve the separate foreground processing and freight. The native inventory uses its own refinery allocation and ends at the gate. Neither inventory specifies a carbon-residue or softening-point grade.",
+      "reason": "The migrated European pitch market specifies petroleum bitumen and obtains it from a petroleum refinery. The hard-carbon workbook uses it as the carbon precursor before functionalization and carbonization. Production studies demonstrate the same precursor role for petroleum asphalt. Use the native European refinery bitumen per kilogram and preserve the separate foreground processing and freight. The native inventory uses its own refinery allocation and ends at the gate. Neither inventory specifies a carbon-residue or softening-point grade. The curated CLIC graphite coating step uses the same petroleum pitch dose as the RAWCLIC inventory. Reuse the native refinery supply and keep the archived mass and coating process. The regional market includes delivery, while the native refinery model ends at the plant. The intended high-softening-point specialty grade and actual shipping route are unspecified by the linked background inventory.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","Europe without Switzerland","kilogram"],"inventory_sha256": "4bc50507b2c44f2c067b8dd3ccb8c5452fe83a74f74b344b10936e9acda14810","metadata_sha256": "586816aa884e3657fcc00f48e45ad725f11c2632ed6e4a9e557aa1d682203f37","reference_outputs": [[1.0,true]]
         },
