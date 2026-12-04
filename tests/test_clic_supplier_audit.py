@@ -1313,7 +1313,7 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
 
 
 def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
-    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     reviews = [
@@ -1323,8 +1323,9 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         for link in review["links"]
         if "runtime_owner" in link
     ]
-    assert {link["consumer_id"] for _, link in reviews} == {40, 42, 45, 74, 1136, 1139, 1316, 1318, 1396, 1399, 2060, 4434}
-    assert len(reviews) == 14
+    owner_ids = {40, 42, 45, 74, 1136, 1139, 1316, 1318, 1396, 1399, 2060, 3878, 4434}
+    assert {link["consumer_id"] for _, link in reviews} == owner_ids
+    assert len(reviews) == 15
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -1345,6 +1346,11 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}]}
         ambiguous = {**dataset, "exchanges": [exchange, exchange.copy()]}
         assert not prepare_clic_foregrounds([other, changed, ambiguous], source)
+        if review.get("restore_treatment_demand") and exchange["amount"] > 0:
+            target = [*link["supplier_identity"]]
+            target[2] = "CH"
+            invalid = {**review, "links": [{**link, "supplier_identity": target}]}
+            assert not reviewed_exchange_edits(dataset, source, proof={"background_supplier_corrections": [invalid]})
         if not exchange["amount"]:
             formula_exchange = {**dataset, "exchanges": [{**exchange, "formula": "mass"}]}
             assert not prepare_clic_foregrounds([formula_exchange], source)

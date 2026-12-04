@@ -132013,6 +132013,96 @@
         {"evidence": ["https://zenodo.org/records/24278693 (record 1159, regional shares and separate releases)","https://doi.org/10.1021/acssuschemeng.3c00141 (supporting section S3.1.3 and co-production proxy)"],"foregrounds": [{"code": "a2f48bfd70e336ce313c1e15e8918370","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]}],"reason": "The silane foreground also sends a rest-of-world share of the same generic wastewater service. Reuse the class 3 reference for that volume, preserving the other regional demands and the separately accounted cooling water and direct releases.","target_witness": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]]}
         },
         {"evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al., Figure 2)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25)"],"exchange_match": {"amount": -0.000460992907801418,"comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Zn_LCIs_BW_Final_v2.xlsx / PR1_Zn_CN_Jiangxi_Hydro / row 24."},"foregrounds": [{"code": "rawclic-reviewed-0699","identity": ["mining and concentration of zinc concentrate in jiangxi, china","zinc concentrate","CN-JX","kilogram"]}],"reason": "Qi et al. identify this exact signed wastewater volume as domestic sewage from the mine. The existing Swiss class 3 sewage treatment inventory supplies the corresponding treatment per cubic metre, with Swiss collection, capacity and sludge assumptions. Convert the sign once and preserve the volume. The separate mining-process wastewater stays outside this review.","target_witness": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]]}
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (0.Ni rows 50–79 and 81–115, wastewater and common operating exchanges)",
+            "https://doi.org/10.1016/j.clscn.2023.100130 (solvent extraction context, Supplement D Table D.3)",
+            "https://zenodo.org/records/24278693 (CLIC 3878 and 3879, opposite signs on equal volumes)",
+            "Exact ecoinvent 3.12 negative wastewater-market reference and UVEK 2025 positive class 3 average treatment"
+          ],
+          "exchange_match": {
+            "amount": -2.7e-06,
+            "comment": "Source 0.Ni!A79; published amount 2.7e-06 cubic meter. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "foregrounds": [
+            {
+              "code": "19586f62bf0959f9b42a38fcaf295026",
+              "identity": [
+                "tributyl phosphate production",
+                "tributyl phosphate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The two BAT4EVER solvent inventories use the same manufacturing water, cooling-water and operating utility amounts. Both record a separate wastewater exchange of 2.7 mL per kilogram. The Cyanex 272 row sends that volume for treatment. The tributyl phosphate row has the opposite sign for the same supplier. There is no record of a substituted treatment service. Interpret the two rows as equal treatment demands and correct the tributyl phosphate sign in the UVEK route. Use the existing Swiss class 3 average treatment including collection as a volume-based proxy. Actual stream chemistry, receiving facility and drainage are not specified. Retain the separate cooling-water, water releases, chloride and sulfite exchanges. Do not treat this small volume as the total water discharge or claim the same removal performance.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 104,
+              "production": 1,
+              "technosphere": 30
+            },
+            "identity": [
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "CH",
+              "cubic meter"
+            ],
+            "inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389",
+            "metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (0.Ni rows 50–79 and 81–115, wastewater and common operating exchanges)",
+            "https://doi.org/10.1016/j.clscn.2023.100130 (solvent extraction context, Supplement D Table D.3)",
+            "https://zenodo.org/records/24278693 (CLIC 3878 and 3879, opposite signs on equal volumes)",
+            "Exact ecoinvent 3.12 negative wastewater-market reference and UVEK 2025 positive class 3 average treatment"
+          ],
+          "exchange_match": {
+            "amount": -2.7e-06,
+            "comment": "Source 0.Ni!A115; published amount -2.7e-06 cubic meter. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "foregrounds": [
+            {
+              "code": "b6e4cede98d25b9f8aabb31b01e14753",
+              "identity": [
+                "extractant production, Cyanex 272",
+                "extractant, Cyanex 272",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The two BAT4EVER solvent inventories use the same manufacturing water, cooling-water and operating utility amounts. Both record a separate wastewater exchange of 2.7 mL per kilogram. The Cyanex 272 row sends that volume for treatment. The tributyl phosphate row has the opposite sign for the same supplier. There is no record of a substituted treatment service. Interpret the two rows as equal treatment demands and correct the tributyl phosphate sign in the UVEK route. Use the existing Swiss class 3 average treatment including collection as a volume-based proxy. Actual stream chemistry, receiving facility and drainage are not specified. Retain the separate cooling-water, water releases, chloride and sulfite exchanges. Do not treat this small volume as the total water discharge or claim the same removal performance.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 104,
+              "production": 1,
+              "technosphere": 30
+            },
+            "identity": [
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "CH",
+              "cubic meter"
+            ],
+            "inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389",
+            "metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The five reviewed rare-earth processes count deionised process water plus reaction water less water consumed by lime hydration. Their balances assign captured fluoride to solid waste and the remaining excess hydrogen fluoride to air. The issued water volume follows that balance. Use the native Swiss class 3 volume-based treatment service for this modelled water. It includes collection and treatment infrastructure and utilities under its own assumptions. The reviewed battery assembly and anode-paste inventories track the entire recorded deionised water input as a matching wastewater volume. The same native service represents collection and treatment of that nominal water volume. The link replaces the generic wastewater composition, untreated share and sewer mix. Invert the waste sign once and preserve the volume, solid residues and air releases. Actual discharge composition, residual dissolved contaminants and the receiving facility remain unspecified. The historical combustion equipment books its full tap-water mass as a nominal wastewater volume, using 1000 kilograms per cubic metre. Use the same volume-based class 3 sewer and treatment service for this utility proxy. Keep the separate used oil, glycol and residue disposal. The archived inventory does not specify the manufacturing effluent chemistry or receiving plant. Four Wickerts electrolyte intermediate inventories send the full modelled cooling-water volume to wastewater treatment and account for organic residues separately. The Swiss class 3 sewer and treatment service represents that cooling-water load by cubic metre. Keep the published water withdrawal, separate spent-solvent treatment and wastewater volume, and convert its sign once. The service uses Swiss sewer, plant and sludge assumptions. The study does not specify a receiving plant or cooling-water contaminants. The two cobalt sulfate refining allocations return the full modelled cooling-water volume to average wastewater treatment. Reuse the existing Swiss class 3 service for that volume. Keep separate reaction water and hazardous residue. The original model assumes cooling use and gives no actual effluent assay. The gasket inventory sends the full nominal deionised-water volume to average wastewater treatment and reports hazardous residues separately. Reuse the existing volume-based collection and treatment proxy for that reported water balance. The inventory does not quantify residual dissolved contaminants. The retained combustion-equipment manufacturing worksheet sends a wastewater volume equal to its nominal process tap-water input at 1,000 kilograms per cubic metre. Reuse the volume-based wastewater service and preserve the separate materials and wastes.",

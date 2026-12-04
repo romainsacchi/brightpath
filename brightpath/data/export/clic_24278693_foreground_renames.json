@@ -3,6 +3,49 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount": 2.7e-06,
+      "archived_amount_sign": 1,
+      "corrected_amount": -2.7e-06,
+      "restore_treatment_demand": true,
+      "basis": "The two BAT4EVER solvent inventories use the same manufacturing water, cooling-water and operating utility amounts. Both record a separate wastewater exchange of 2.7 mL per kilogram. The Cyanex 272 row sends that volume for treatment. The tributyl phosphate row has the opposite sign for the same supplier. There is no record of a substituted treatment service. Interpret the two rows as equal treatment demands and correct the tributyl phosphate sign in the UVEK route. Use the existing Swiss class 3 average treatment including collection as a volume-based proxy. Actual stream chemistry, receiving facility and drainage are not specified. Retain the separate cooling-water, water releases, chloride and sulfite exchanges. Do not treat this small volume as the total water discharge or claim the same removal performance.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (0.Ni rows 50–79 and 81–115, wastewater and common operating exchanges)",
+        "https://doi.org/10.1016/j.clscn.2023.100130 (solvent extraction context, Supplement D Table D.3)",
+        "https://zenodo.org/records/24278693 (CLIC 3878 and 3879, opposite signs on equal volumes)",
+        "Exact ecoinvent 3.12 negative wastewater-market reference and UVEK 2025 positive class 3 average treatment"
+      ],
+      "links": [
+        {
+          "consumer_id": 3878,
+          "consumer_publication": 6079,
+          "exchange_index": 9,
+          "supplier_identity": [
+            "market for wastewater, average",
+            "wastewater, average",
+            "RoW",
+            "cubic meter"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "19586f62bf0959f9b42a38fcaf295026",
+            "identity": [
+              "tributyl phosphate production",
+              "tributyl phosphate",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for petrol, unleaded, burned in machinery",
         "petrol, unleaded, burned in machinery",
         "GLO",

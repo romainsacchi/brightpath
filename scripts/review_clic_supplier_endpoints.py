@@ -408,11 +408,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     ("bp-3c10f9aaee8ffe42", 1159): "The archived wastewater splits do not reconcile with cooling water.",
     ("bp-3c10f9aaee8ffe42", 1165): "This is a lithium nitrate synthesis stream, with no matching cooling-water flow.",
-    ("bp-3c10f9aaee8ffe42", 3878): (
-        "BAT4EVER 0.Ni row 79 supplies positive 2.7e-6 cubic metres of a wastewater market with a negative "
-        "reference. The amount does not match the recorded water inputs or releases. Establish the intended "
-        "direction, stream composition and treatment before extending an existing wastewater approval."
-    ),
     ("bp-3c10f9aaee8ffe42", 2005): "Flotation effluent has no documented residual composition or receiving treatment.",
     ("bp-1a7bdb91f5c42bbc", 4392): (
         "The RAWCLIC beryllium resource row and stored tailings mass need a reconciled basis. "
