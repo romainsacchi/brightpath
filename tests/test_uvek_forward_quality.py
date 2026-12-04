@@ -2900,11 +2900,8 @@ def test_construction_material_boundary_mismatches_stop_migration(rule_id, reaso
 
 @pytest.mark.parametrize("source_version", ["3.11", "3.12"])
 @pytest.mark.parametrize("release", ["2025", "2026"])
-@pytest.mark.parametrize(
-    "rule_id,reason",
-    [("bp-4b5ffb9631a00fd6", "22.7 kWh"), ("bp-3f2bdc14588c01de", "replaces all NMC532 cells with NMC111")],
-)
-def test_battery_pack_helpers_with_incompatible_cell_inventories_are_blocked(rule_id, reason, source_version, release):
+@pytest.mark.parametrize("rule_id", ["bp-4b5ffb9631a00fd6", "bp-3f2bdc14588c01de"])
+def test_reviewed_battery_pack_helpers_are_blocked_outside_their_scope(rule_id, source_version, release):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
     source = BackgroundContext(TechnosphereProfile("ecoinvent", source_version, "cutoff"), BIOSPHERE)
     original = InventoryDocument(data=original.data, context=InventoryContext(original.context.format, source))
@@ -2912,8 +2909,7 @@ def test_battery_pack_helpers_with_incompatible_cell_inventories_are_blocked(rul
     result = execute_background_migration(original, target, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
-    assert reason in finding.message
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "outside_foreground_scope")
 
 
 def test_scrap_lead_battery_market_preserves_its_production_only_stock():
@@ -7437,6 +7433,61 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
         assert {row["input"][1] for row in parent["exchanges"][1:]} == {helper["code"]}
     (sulfate,) = (row for row in helper["exchanges"] if row["type"] == "biosphere")
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
+
+
+def test_clic_nmc811_modules_and_packs_purchase_cells_without_pack_hardware():
+    rule_id = "bp-1083a30344f2d1f3"
+    owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    amounts = (0.63, 78.34821428571428, 4.1311986, 4.4536364)
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for owner, amount in zip(owners, amounts, strict=True):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        )
+    doc = foreground().replace(data=datasets)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    *parents, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-nmc811-cell-at-chinese-factory"
+    assert tuple(parent["exchanges"][1]["amount"] for parent in parents) == amounts
+    assert {parent["exchanges"][1]["input"][1] for parent in parents} == {helper["code"]}
+    purchases = {row["name"]: row["amount"] for row in helper["exchanges"] if row["type"] == "technosphere"}
+    assert "Battery BoP" not in purchases
+    assert all(not name.startswith("Transport, freight,") for name in purchases)
+    assert purchases["Graphite, battery grade, at plant"] == pytest.approx(64.60 / 226.50)
+    assert purchases["Sodium hydroxide, 50% in H2O, membrane cell, at plant"] == pytest.approx(
+        0.890 / 0.50 * 0.949 * 89.81 / 226.50
+    )
+    assert doc.data == datasets
+
+    outside = doc.replace(data=[{**datasets[0], "code": "unreviewed-nmc811-cell-user"}])
+    rejected = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+@pytest.mark.parametrize(
+    "recipe_id,precursor_mass",
+    [
+        ("clic-delivered-nmc532-static-capacity-pack", 0.945 * 1.80375 * 0.146),
+        ("clic-delivered-nmc811-static-capacity-pack", 0.949 * 89.81 / 70.6 * 0.1988),
+        ("clic-nmc532-cell-at-chinese-factory", 0.945 * 1.80375 / 4.895665),
+    ],
+)
+def test_reviewed_nmc_recipes_preserve_the_active_caustic_mass(recipe_id, precursor_mass):
+    recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
+    (caustic,) = [row for row in recipe["inputs"] if row.get("name", "").startswith("Sodium hydroxide, 50%")]
+    assert caustic["amount"] * 0.50 == pytest.approx(0.89 * precursor_mass)
 
 
 def test_nca_precursor_uses_dry_sulfates_and_positive_cooling_water_treatment():

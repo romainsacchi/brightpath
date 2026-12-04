@@ -34320,18 +34320,111 @@
       }
     },
     "bp-1083a30344f2d1f3": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NMC811","battery cell, Li-ion, NMC811","CN","kilogram"],"inventory_sha256": "b5bd9770e3c999ec65d3379c08112ae7877eb56f90339a8b679616da23789f6d","metadata_sha256": "171acb0d66ef41cc336a6ff3d1c47ba76ebac929013ff5cd8a7942162745b08f","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 65},"identity": ["battery cell production, Li-ion, NMC811","battery cell, Li-ion, NMC811","RoW","kilogram"],"inventory_sha256": "fde8bc0c236396f9f3d3486ea99aed0c4e3d207ce0d2905e33d937c21bc7f3c6","metadata_sha256": "39c027220a5453efb97a1fed7a093c50f007367a37787c2bd2fe5e789f6eb5d9","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Cathode, lithium-ion battery, NMC111","Cathode, lithium-ion battery, NMC111","GLO","kilogram"],"inventory_sha256": "6c1901d8e653e2e917a945930077ba4078c243db1fd882ee6616b1702e5228e9","metadata_sha256": "a96846ca76e8af51d88e405597f4a22945bd1a79ec4803dfcc339f53aa556012","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 24},"identity": ["Nickel, 99.5%, at plant","Nickel, 99.5%, at plant","GLO","kilogram"],"inventory_sha256": "97de377fb08df40ffb7c2d81d7c59d6bdab710362993cc7f76b4d234bd80fa3e","metadata_sha256": "6a603bffb1aa9334052485cd82c3d9e7634b3473c2869c601ba49ef64a66f405","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Manganese, at regional storage","Manganese, at regional storage","RER","kilogram"],"inventory_sha256": "d70bba1c08e452d686599dac8c871a84582dd4174ea8ef30eacc94caa0c671a7","metadata_sha256": "c43727f4e41e8127afd144f3e51e12387a8a5a34421869187a47b057d23fb1e3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cobalt sulfate","Cobalt sulfate","GLO","kilogram"],"inventory_sha256": "993dbba7352e5926102de771a39f2cbb0f13226478201d901009cd8ef93c2be9","metadata_sha256": "485491eda767f618204d2d6045dc4ae92d26d810b550fadf40659581ee58b49a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Lithium hydroxide, at plant","Lithium hydroxide, at plant","GLO","kilogram"],"inventory_sha256": "774ba8adc9f0de4b61d8afc29bee4a2b585f1308577cc8d269b566d04145ea83","metadata_sha256": "ac25fc344b5a2d2d84e39ec8242bff7a657a04f14466fa740698fa469e369cf7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 10},"identity": ["Graphite, battery grade, at plant","Graphite, battery grade, at plant","CN","kilogram"],"inventory_sha256": "995750604393d4952051e995cd631d28bf7173c7ff726111327ce2ebe13b1294","metadata_sha256": "9090d21c6d23a64d9740ef07240cf70cf83a6254cf9fb8e2e6bfab2eadf46b6e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Carbon black, at plant","Carbon black, at plant","GLO","kilogram"],"inventory_sha256": "daaa769228fd69f533492071959fec935d2e6dde79455c50b0c64f1dec2b0198","metadata_sha256": "5e63149fdc1ca27190ee4269f18975a12a1dcff7bb47621d62dbc02a09529246","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Polyvinylfluoride, at plant","Polyvinylfluoride, at plant","US","kilogram"],"inventory_sha256": "96b9e42dbac40c76ac4ee98c33c4a0352ad7499f7c44b143829d4aef0d49ee27","metadata_sha256": "63b8302d42fa4207021a9c98eeea6fe20d98b2612b29390e510ea7c555b82b77","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Negative current collector Cu","Negative current collector Cu","GLO","kilogram"],"inventory_sha256": "2e6f787b6f739e2c0051ad1853f5ce7bc7e9b16eac731a7c1b22c5f5e6a2f0b6","metadata_sha256": "7c6899806124f0edf701774cb37dc72b4dbaabe33e741ea3b24bef60fc29c90a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Positive current collector Al","Positive current collector Al","GLO","kilogram"],"inventory_sha256": "b00688cd2f6274d3eb9262b2a986d10428914d4dba64734345fa7205c4a44cb6","metadata_sha256": "af6291c5edf0d503dfb8b21de41b02f3609ee3cc02b3f0afbe85f616dd11c6f0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Electrolyte","Electrolyte","GLO","kilogram"],"inventory_sha256": "1ab9b3c12ce001210e8b125ecafe41f6d87b5f951cd432e0695047d5a96d7080","metadata_sha256": "af6ac28e662f59402dce0ad8c86c83e47cf3e685983bca13bc4014adcc26bb65","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Separator","Separator","GLO","kilogram"],"inventory_sha256": "325d9411871a7f36b69f8d853874e2e15dac2b1664ec213b170de0220a2a41ad","metadata_sha256": "ab0c44dda511b609c2741613c7124bcc5f996f1bc862a58f97b9e0358c9c63bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 16},"identity": ["Polyethylene terephthalate, granulate, amorphous, at plant","Polyethylene terephthalate, granulate, amorphous, at plant","RER","kilogram"],"inventory_sha256": "4a007e156f9b8e43c5fb77eae1d98074bc6a6da48345fa08a4e12435f9a7f276","metadata_sha256": "ac22569a2ebb9ab1e3a7009b5a69321a6d114caba7f706f022f1913f3917481d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["N-methyl-2-pyrrolidone, at plant","N-methyl-2-pyrrolidone, at plant","RER","kilogram"],"inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7","metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "fecdf54d3b68782233a599699c3e3e9bfabfa658a89564ea68c33d92d998c306",
-      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NMC811. The UVEK reference is Battery cell, Li-ion, NMC111. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification. The published CLIC NMC811 cell (record 1225, version 1.0.2) supplies one kilogram of complete cell with a silicon/graphite anode. Its copper and aluminium current-collector inventories still have unresolved spent-bath treatment. The CLIC cell is a candidate once those dependencies, anode design, delivered market boundary and application-specific capacity assumptions are reviewed. The four published positive CLIC demands include two home-storage module variants (2024 and 3746) and two vehicle packs (3983 and 3989). See https://clic.psi.ch/datasets/battery-cell-production-li-ion-nmc811/versions/1.0.2/ and https://doi.org/10.1016/j.resconrec.2021.105619.",
+      "disposition": "keep",
+      "family": "NMC811 cell supply for CLIC storage modules and vehicle packs",
+      "fingerprint": "690e206bf1df01fea2b719873e1aa93c76e2e3318dc6541701e81de6d67595b5",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 2024, 3746, 3983 and 3989, positive cell purchases)",
+        "https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., component transport and alternative NMC811 cells)",
+        "https://doi.org/10.1016/j.resconrec.2026.109203 (Mercedes and Tesla pack and cell mass breakdowns)",
+        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
+        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
+        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
+        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
+        "Exact ecoinvent 3.12 cut-off cell market and read-only EF 3.1 final freight comparison"
+      ],
+      "foregrounds": [
+        {
+          "code": "0f4a1e3163fa8ea2f202065c0d61e8b7",
+          "identity": [
+            "cell module production, NMC811, for home storage system",
+            "cell module, NMC811, for home storage system",
+            "RER",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "clic-8a05a75258184a37b1cdab1d0099d293",
+          "identity": [
+            "battery module production, home storage, lithium-ion, nmc811, 19.5 kwh",
+            "battery module, home storage, Li-ion, NMC811, 19.5 kWh",
+            "RER",
+            "unit"
+          ]
+        },
+        {
+          "code": "cbf828dd39ed5e00963dc813b4f59652",
+          "identity": [
+            "battery pack production, Mercedes EQS 2021, NMC811 chemistry",
+            "battery pack, Mercedes EQS 2021, NMC811 chemistry, per kWh specified capacity",
+            "GLO",
+            "kilowatt hour"
+          ]
+        },
+        {
+          "code": "a3994ab3e7e25fd582d5113887add68a",
+          "identity": [
+            "battery pack production, Tesla Model Y AWD 2022, NMC811 chemistry",
+            "battery pack, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity",
+            "GLO",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "reason": "The two home-storage module records and two commercial vehicle packs purchase complete NMC811 cells by positive mass. Reuse the public Argonne graphite-anode NMC811 cell balance and reviewed native UVEK sulfate inputs, cell materials and manufacturing utilities. Preserve the original kilograms, capacity and replacement assumptions, pack hardware, and separately modelled transport and end-of-life exchanges. Convert the published dry sodium hydroxide dose to the native 50% solution mass. The model represents a Chinese factory proxy, with generic graphite, binder, collector, casing and electrolyte choices. Its form factor and cell-specific energy are not a measurement of the Mercedes, Tesla or stationary cells. The rest-of-pack models remain separate. The stationary cases model their own international component freight. This proxy ends at the cell factory gate, replacing the global market's supplier mix and generic final delivery. Final freight contributed below 0.7% in the seven screened source-market EF 3.1 indicators. Actual battery factory purification, manufacturing losses and wastewater are unspecified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery cell, Li-ion, NMC811","battery cell, Li-ion, NMC811","GLO","kilogram"],"inventory_sha256": "1d1b06d64feeb2e552bf40c3fe6287866e0591f1d8e3be7e971a07006bf0e61a","metadata_sha256": "b85f1fa8729ee7e2ec33b71cc6f1e912df618a77b1e82f6c3a92d3f2563dc5ce","reference_outputs": [[1.0,true]]
         },
@@ -138142,7 +138235,7 @@
       ],
       "disposition": "keep",
       "family": "rated NMC532 rechargeable traction pack",
-      "fingerprint": "062ba37663f2648c61a9cd9f30d4ff50db488b4216ef0529b5747bdadeb5cdfb",
+      "fingerprint": "10d0cb6aff8ab854e156cbe7ed41e02c1f881c4782031bf260fb7f53d2c84f66",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
         "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
@@ -138154,10 +138247,17 @@
         "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
       ],
       "foregrounds": [
-        {"code": "clic-e1323c8ace024f9b83ab436c05f62173","identity": ["battery capacity supply, Li-ion MIX, static, ecoinvent 3.12","electricity storage capacity","GLO","kilowatt hour"]
+        {
+          "code": "clic-e1323c8ace024f9b83ab436c05f62173",
+          "identity": [
+            "battery capacity supply, Li-ion MIX, static, ecoinvent 3.12",
+            "electricity storage capacity",
+            "GLO",
+            "kilowatt hour"
+          ]
         }
       ],
-      "reason": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.",
+      "reason": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, Li-ion, NMC532, rechargeable","battery, Li-ion, NMC532, rechargeable","GLO","kilogram"],"inventory_sha256": "f8e470e3e083b708dbfc51b5ecf1f7ff440355c33b35c447f093aefbb84d5eb7","metadata_sha256": "24fe25f507af8379b1a8e4809ffc432a1ea7f5da64e16210c35778d000eaec71","reference_outputs": [[1.0,true]]
         }
@@ -156725,7 +156825,7 @@
       ],
       "disposition": "keep",
       "family": "rated NMC811 rechargeable traction pack",
-      "fingerprint": "57369cbad1b5230d85462dd1dc4d22277501724a836af37aee4cf5a88cb92ac3",
+      "fingerprint": "49b2fe5ae0089a477ce5c35edbe44e0d5916d87310cf18f755812edb863ee1c0",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
         "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
@@ -156737,10 +156837,17 @@
         "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
       ],
       "foregrounds": [
-        {"code": "clic-e1323c8ace024f9b83ab436c05f62173","identity": ["battery capacity supply, Li-ion MIX, static, ecoinvent 3.12","electricity storage capacity","GLO","kilowatt hour"]
+        {
+          "code": "clic-e1323c8ace024f9b83ab436c05f62173",
+          "identity": [
+            "battery capacity supply, Li-ion MIX, static, ecoinvent 3.12",
+            "electricity storage capacity",
+            "GLO",
+            "kilowatt hour"
+          ]
         }
       ],
-      "reason": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment.",
+      "reason": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, Li-ion, NMC811, rechargeable","battery, Li-ion, NMC811, rechargeable","GLO","kilogram"],"inventory_sha256": "052449f75db22213bf45710abf988727aa0ee1a0ea8a273df3095648b62aa451","metadata_sha256": "1410d0fdcca169229b66915db5269b2767271660709170338715d0c8c920fa88","reference_outputs": [[1.0,true]]
         }
@@ -305103,7 +305210,7 @@
       ],
       "disposition": "keep",
       "family": "NMC532 cell manufacture",
-      "fingerprint": "cbae1def86d83246294faa81a05ac85c371aa03f4e477ce97085eede5c58c1e4",
+      "fingerprint": "e5dca343042fbfda16a57ab942715b30b15cee26463ff572d7f5829b10db5bee",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
         "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
@@ -305114,10 +305221,17 @@
         "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)"
       ],
       "foregrounds": [
-        {"code": "af885111eafb0c26c2d3eb4c159f8009","identity": ["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","GLO","kilogram"]
+        {
+          "code": "af885111eafb0c26c2d3eb4c159f8009",
+          "identity": [
+            "battery cell production, Li-ion, NMC532",
+            "battery cell, Li-ion, NMC532",
+            "GLO",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "Record 1267 requests a kilogram of complete NMC532 cells at a Chinese factory. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. Normalise the finished cell material balance by kilograms of cells, including their cases. The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain approximations or unquantified.",
+      "reason": "Record 1267 requests a kilogram of complete NMC532 cells at a Chinese factory. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. Normalise the finished cell material balance by kilograms of cells, including their cases. The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain approximations or unquantified. Convert the published dry NaOH requirement to the native 50% solution mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","CN","kilogram"],"inventory_sha256": "78db5b24345b1595c4401292ce17e67ee6a61984db6fb710a343f36852114667","metadata_sha256": "f99ce42f278025b7ac561c45188d63297b2f23b04ee0ace6c667824ebf6a2062","reference_outputs": [[1.0,true]]
         }

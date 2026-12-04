@@ -1483,6 +1483,10 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-aircraft-furnishing-flame-retardant-foam",
         "clic-araxa-furnace-graphite-electrode",
         "clic-delivered-nca-hydroxide-precursor",
+        "clic-delivered-nmc532-static-capacity-pack",
+        "clic-delivered-nmc811-static-capacity-pack",
+        "clic-nmc532-cell-at-chinese-factory",
+        "clic-nmc811-cell-at-chinese-factory",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]

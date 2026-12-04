@@ -7,9 +7,22 @@ import pytest
 
 from brightpath import DATA_DIR
 from brightpath.migrations.resources import load_uvek_technosphere_resource
-from scripts.archive_uvek_unreferenced_reviews import archive_unreferenced_reviews
+from scripts.archive_uvek_unreferenced_reviews import archive_unreferenced_reviews, refresh_forward_coverage
 
 ARCHIVED = json.loads((DATA_DIR / "export/uvek_archived_unreferenced_reviews.json").read_text())["reviews"]
+
+
+def test_refresh_coverage_counts_reviewed_rules_without_scoring_them():
+    resource = {
+        "replace": [
+            {"target": {}, "mapping_method": "heuristic_similarity", "confidence": 0.55},
+            {"target": {"recipe_ref": "reviewed"}, "mapping_method": "reviewed_clic_supplier"},
+        ],
+        "coverage": {"source_identities": 2, "omitted_identities": 0},
+    }
+    refresh_forward_coverage(resource)
+    assert resource["coverage"]["mapped_identities"] == 2
+    assert resource["coverage"]["mean_confidence"] == 0.55
 
 
 @pytest.mark.parametrize("drift", [None, "changed", "referenced", "new_orphan"])

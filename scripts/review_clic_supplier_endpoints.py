@@ -18150,6 +18150,7 @@ def reviewed_clic_endpoints():
     reviews["bp-3f2bdc14588c01de"] = _reviewed_static_nmc_pack("NMC532")
     reviews["bp-47a1834bbd65636b"] = _reviewed_static_nmc_pack("NMC811")
     reviews["bp-8b019b267d41ab62"] = _reviewed_static_nmc_pack("NMC532", factory_cell=True)
+    reviews["bp-1083a30344f2d1f3"] = _reviewed_nmc811_cell_market()
     reviews.update(_reviewed_premise_material_purchases())
     reviews["bp-6e92a90be37a3d27"] = _reviewed_spent_zeolite_landfill()
     reviews.update(_reviewed_premise_battery_suppliers())
@@ -19797,7 +19798,7 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
             "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
             "RER",
             "kilogram",
-            0.890 * precursor_kg,
+            0.890 * precursor_kg / 0.50,
         ),
         (
             "Ammonia, liquid, at regional storehouse",
@@ -19932,6 +19933,7 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
             "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
             *evidence[1:-1],
         ]
+    reason += " Convert the published dry NaOH requirement to the native 50% solution mass."
     return {
         "new_source": {
             "name": market_name,
@@ -19954,6 +19956,35 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
             "evidence": evidence,
         },
     }
+
+
+def _reviewed_nmc811_cell_market():
+    """Use the reviewed cell inventory for four documented cell purchases."""
+    review = _reviewed_static_nmc_pack("NMC811", factory_cell=True)
+    reason = (
+        "The two home-storage module records and two commercial vehicle packs purchase complete NMC811 cells by "
+        "positive mass. Reuse the public Argonne graphite-anode NMC811 cell balance and reviewed native UVEK "
+        "sulfate inputs, cell materials and manufacturing utilities. Preserve the original kilograms, capacity "
+        "and replacement assumptions, pack hardware, and separately modelled transport and end-of-life exchanges. "
+        "Convert the published dry sodium hydroxide dose to the native 50% solution mass. The model represents a "
+        "Chinese factory proxy, with generic graphite, binder, collector, casing and electrolyte choices. Its "
+        "form factor and cell-specific energy are not a measurement of the Mercedes, Tesla or stationary cells. "
+        "The rest-of-pack models remain separate. The stationary cases model their own international component "
+        "freight. This proxy ends at the cell factory gate, replacing the global market's supplier mix and generic "
+        "final delivery. Final freight contributed below 0.7% in the seven screened source-market EF 3.1 indicators. "
+        "Actual battery factory purification, manufacturing losses and wastewater are unspecified."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 2024, 3746, 3983 and 3989, positive cell purchases)",
+        "https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., component transport and alternative NMC811 cells)",
+        "https://doi.org/10.1016/j.resconrec.2026.109203 (Mercedes and Tesla pack and cell mass breakdowns)",
+        *review["evidence"][1:],
+        "Exact ecoinvent 3.12 cut-off cell market and read-only EF 3.1 final freight comparison",
+    ]
+    review["new_source"].update(name="market for battery cell, Li-ion, NMC811", location="GLO")
+    review.update(reason=reason, evidence=evidence)
+    review["recipe"].update(rationale=reason, evidence=evidence)
+    return review
 
 
 def _reviewed_rutile_titanium_ingot():

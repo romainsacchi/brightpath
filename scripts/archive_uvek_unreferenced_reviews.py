@@ -268,6 +268,12 @@ def remove_retired_titanium_reconstruction(resource, decisions):
     return published
 
 
+def mean_forward_confidence(rules):
+    """Average the available mapping scores without assigning scores to reviewed rules."""
+    scores = [rule["confidence"] for rule in rules if "confidence" in rule]
+    return round(sum(scores) / len(scores), 6) if scores else 0.0
+
+
 def refresh_forward_coverage(resource):
     """Update the forward coverage after adding or removing reviewed suppliers."""
     rules = resource["replace"]
@@ -285,6 +291,6 @@ def refresh_forward_coverage(resource):
         "mapped_identities": len(rules) + omissions,
         "unresolved_identities": unresolved,
         "mapping_methods": dict(sorted(Counter(rule["mapping_method"] for rule in rules).items())),
-        "mean_confidence": round(sum(rule["confidence"] for rule in rules) / len(rules), 6),
+        "mean_confidence": mean_forward_confidence(rules),
         "dispositions": dict(dispositions),
     }
