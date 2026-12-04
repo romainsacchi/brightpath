@@ -2555,10 +2555,17 @@
       }
     },
     "bp-015a1d1c07f3d148": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "92d00050f41040b709faa930e449fbe3bc1d5b612663fa4465acb985d4785312",
-      "reason": "The references both supply a integrated paper mill. The construction materials, building and equipment models for the different region need evidence before applying the European inventory.",
+      "reason": "Both inventories supply the same infrastructure per installation. One integrated paper mill rated at 368 kilotonnes per year over 50 years. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["paper mill construction, integrated","paper mill, integrated","RoW","unit"],"inventory_sha256": "94d2de0fbdff573e93ca34cc89673f94b76b0bdd45c9f0f0b261676ce9e64afd","metadata_sha256": "5b91751675feed09961febde631ff71d60552a04063109c6ce61eeedc1be99f7","reference_outputs": [[1.0,true]]
         },
@@ -4610,10 +4617,15 @@
       }
     },
     "bp-024162b533a76d9b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 6}, "identity": ["sawing, hardwood", "slab and siding, hardwood, green, measured as dry mass", "CA-QC", "kilogram"], "inventory_sha256": "f48f664e8ca5622d43531c22620a7675846f21a03179854275d40a5e95de5e62", "metadata_sha256": "9aaa1984c905be2e566495b2bc3cf94d623db14a563afb1064ad42f5d99c9e8b", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 8}, "identity": ["Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"], "inventory_sha256": "513e4212b3fc97e3b5663e2f1c0fd06e13e8a99804dc0f54179b59800bd6fd4a", "metadata_sha256": "08e9f994bced60a72f34ad3902fbbe032d1266be32bcf56413c5250139349508", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
       "fingerprint": "d5fd405d24e9e0fc7bb966bab3bd662ea7dc09216e524195fd3679ab2b3d41b5",
-      "reason": "Both references supply green sawmill chips from hardwood. It remains open whether the Swiss sawmill feedstock, electricity and freight represent the source region.",
+      "reason": "Both inventories prepare wet hardwood wood chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["wood chips production, hardwood, at sawmill","wood chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "fa69f680c2d7305001bb82c34d9ae5564ab4a44910bf69003512701da393b1b1","metadata_sha256": "cbddc1677c84f598c38320bb5e6875646706d150df333533d24004c4049561bd","reference_outputs": [[1.0,true]]
         },
@@ -10600,10 +10612,15 @@
       }
     },
     "bp-05564cba946f478b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for bark, green, measured as dry mass", "bark, green, measured as dry mass", "GLO", "kilogram"], "inventory_sha256": "b2c000a8ccc207510162de9ceae50858ca8edfac38b73945471baf7d9fac1d5c", "metadata_sha256": "930d52c6162537c9c904584cbcb829c9c4a4f1f13b439fb9ff39e56d9d857609", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 7}, "identity": ["Bark, softwood, after debarking, at sawmill", "Bark, softwood, after debarking, at sawmill", "CH", "kilogram"], "inventory_sha256": "a57dd9bba710c7799fb4e6399356c9b1dd49bf85993b0471ceab02c585886b44", "metadata_sha256": "dfa13def2bb9250f95b599ff17728e4aa8d26ffc6499930f6df0a9907aa2f12f", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawmill bark chips",
       "fingerprint": "ba2509968a07d388c6769dffbb44175845269e5b23fea7b59f2d9a730b72b860",
-      "reason": "Both inventories supply softwood bark chips at a sawmill on a dry-mass basis. Evidence is still needed to use Swiss electricity and sawmill bark in place of the configured regional supply.",
+      "reason": "Both inventories prepare wet softwood bark chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["bark chips production, softwood, at sawmill","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "d1ad60a1013f375461a892632459b9d9803343acc873b1ef5a5121c2aebc04bc","metadata_sha256": "bdb0f631d853475dec8b8b05d59b21de2c5323e90cd536cbc2febf1ca9ad153a","reference_outputs": [[1.0,true]]
         },
@@ -24642,10 +24659,17 @@
       }
     },
     "bp-0bf4fc17891a8744": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "6d7a0d9da3512f9558a9c32ca5c8ee229d747486e571d419b096132957ba859c",
-      "reason": "The references both supply a pulp mill. The construction materials, building and equipment models for the different region need evidence before applying the European inventory.",
+      "reason": "Both inventories supply the same infrastructure per installation. One pulp plant rated at 400 kilotonnes per year over 50 years. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["pulp factory construction","pulp factory","RoW","unit"],"inventory_sha256": "f3d668a4c20f66b0605e8fd68ed2ee3dba63f808ae9a6a38838c4d4867deff5b","metadata_sha256": "efe0d7c501962d7a05056409ca0a202d1a8f05977783e28cfb5405ceb33fd591","reference_outputs": [[1.0,true]]
         },
@@ -38730,10 +38754,15 @@
       }
     },
     "bp-1227aa667d19573d": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 13}, "identity": ["sawing, softwood", "slab and siding, softwood, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "d7747ac1160014fa6f20dbbedf367cafbdb6807222182b6f3113d5276de47c62", "metadata_sha256": "c46f4ecead3fd4ff17aca78bbc799d1cdfd81e152d2667b60677e9879a7af5e5", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 7}, "identity": ["Slab and siding, softwood, wet, measured as dry mass, at sawmill", "Slab and siding, softwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"], "inventory_sha256": "8ebacd1f039278df541a72a13d9a6a695bf72c005456ad948ca20092c033684e", "metadata_sha256": "3d37cd34999cf6c464cb50371f36683b5f0de6558df3969411edd0ac14ba6be8", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
       "fingerprint": "2f5dbe88446440ecdeb7e5a6b863e76ff756cde635f3b20783de6bd89c393ef9",
-      "reason": "Both references supply green sawmill chips from softwood. It remains open whether the Swiss sawmill feedstock, electricity and freight represent the source region.",
+      "reason": "Both inventories prepare wet softwood wood chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["wood chips production, softwood, at sawmill","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "5c58af3aa732e27e4ea86a82941c399b2f0118568b23fa25a02fc7404c76b0f8","metadata_sha256": "3bde84a78c5029180259fd84d1d38d78f3d0168cfb5c7934f8ccb5532ab60492","reference_outputs": [[1.0,true]]
         },
@@ -42251,10 +42280,20 @@
       }
     },
     "bp-140cc7e89a89adc1": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 32}, "identity": ["building construction, multi-storey", "building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "ef7e83ec61e103715f2085aa56d7d5d607652e4e3ab649f826ca83bdbaa32805", "metadata_sha256": "ad8cc945b22cda5230377d06df9ad9d7433fc4bcc6ce6235d724c7944dadeb7e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 8}, "identity": ["paper mill construction, integrated", "paper mill, integrated", "RER", "unit"], "inventory_sha256": "5e71b7c8d529404e5cd96971603856b33b8ebcaccd6c7b1a5a16ce443f2458c6", "metadata_sha256": "70d73ba889d6a714e7e0a56baf46b095c021e51cbc5cbed6482f1f0d3af5b0dc", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 8}, "identity": ["paper mill construction, integrated", "paper mill, integrated", "RoW", "unit"], "inventory_sha256": "94d2de0fbdff573e93ca34cc89673f94b76b0bdd45c9f0f0b261676ce9e64afd", "metadata_sha256": "5b91751675feed09961febde631ff71d60552a04063109c6ce61eeedc1be99f7", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "6d24d4a8a1cb2b27da046892ac65f08244ac81274faa36976a59b685ced1d3f0",
-      "reason": "The global market combines regional construction inventories for a integrated paper mill. The European construction, equipment supply and dismantling assumptions need evidence as a proxy for the actual market.",
+      "reason": "Both inventories supply the same infrastructure per installation. One integrated paper mill rated at 368 kilotonnes per year over 50 years. The global market passes through the two regional construction inventories without an additional freight or loss exchange. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for paper mill, integrated","paper mill, integrated","GLO","unit"],"inventory_sha256": "8eeeb89d70562230896ede132628175ec2e779d0e02169669ce8b36c8b289924","metadata_sha256": "69a8432c5c834088ae9a0753406376481fe6a0a8220203750eaf8132c36b4078","reference_outputs": [[1.0,true]]
         },
@@ -48175,10 +48214,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "cf2f7353028fbc238e07c62926b9ad772d561bf6622232ccb9508e0778cdddab",
-      "reason": "Both supply a cubic metre of softwood at 10% moisture from a sawmill mix of beams, boards and laths. Both inventories include planing. The production weights and modeled wood consumption can differ. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "Both inventories combine planed beams, boards and laths at 10% moisture by cubic metre at the sawmill. The shape weights can differ in the shared grade. UVEK uses its own Swiss wood, electricity and forest model. Preserve the cubic metres of the sawmill production mix. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, softwood, dried (u=10%), planed","sawnwood, softwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "5fbb3ce131cb0e2acc113f06205302ac401bea3bea4507e4534a61c54134976e","metadata_sha256": "414dcefe9c8d4b355872985b741501a7c50726b95f966c723b97288b85ec2fd7","reference_outputs": [[1.0,true]]
         },
@@ -82664,10 +82704,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","RER","cubic meter"],"inventory_sha256": "cf381479a6fbcaae9e8f92da6be368606cb83ed435f855c078e35b972b693f14","metadata_sha256": "ccb3c84b0aa79d8b1e1f0650349f2ecffa9b8fe99b00f11143f4727d7027b1f5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "1699d8a669d2da2ee01ac30369a0ef3387ddd769676cba6a6b99a194e8d21c3b",
-      "reason": "Both supply raw hardwood sawnwood per cubic metre at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply raw hardwood sawnwood by green volume at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, hardwood","sawnwood, hardwood, raw","RoW","cubic meter"],"inventory_sha256": "b0697180b31c8c97da28a0b1f161ccaa513398468dec9d2d2e717e98f64af9be","metadata_sha256": "9ecf8ec9bdc67553e29ca6248fd1c1b84460d7a562d54e1337b83ab00ca1d58e","reference_outputs": [[1.0,true]]
         },
@@ -89000,10 +89041,11 @@
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256": "ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256": "9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "513b7090b7edbd90136f64017e39eb19ebbdf6ec95f0657e6705c5dce56b113a",
-      "reason": "Both supply softwood slab and siding from green wood per kilogram of dry mass at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply wet softwood sawmill coproduct on a kilogram dry-mass basis at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, softwood","slab and siding, softwood, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "d7747ac1160014fa6f20dbbedf367cafbdb6807222182b6f3113d5276de47c62","metadata_sha256": "c46f4ecead3fd4ff17aca78bbc799d1cdfd81e152d2667b60677e9879a7af5e5","reference_outputs": [[1.0,true]]
         },
@@ -120131,10 +120173,19 @@
       }
     },
     "bp-36d9aa85d7692d7e": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, chromium steel 18/8, hot rolled", "steel, chromium steel 18/8, hot rolled", "GLO", "kilogram"], "inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22", "metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "GLO", "kilogram"], "inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162", "metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 16}, "identity": ["paper machine production", "paper machine", "RER", "unit"], "inventory_sha256": "0d8fe5124104ad95bb725715a8250bc5abae4c59cd6bac4e62ab4c7719126d64", "metadata_sha256": "05a805a6dcea78edfcd94cb23a5f5874c38eef191b74f91639ccdbd95a2280e1", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 50}, "identity": ["paper machine production", "paper machine", "RoW", "unit"], "inventory_sha256": "ea2674c478a11edc507f33f11bbf7bdf608c1329945dda0ce0798871dfd0b3c6", "metadata_sha256": "cb1286f472183eb4bb746ac122ee1dce948d5dd81ead75e91856697f941c8eb7", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Chromium steel 18/8, at plant", "Chromium steel 18/8, at plant", "RER", "kilogram"], "inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc", "metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Steel, low-alloyed, at plant", "Steel, low-alloyed, at plant", "RER", "kilogram"], "inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd", "metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "243661896a0fbbc039cf676ab734fd9af2eb426fe4f4a55b57ab44f5e9155441",
-      "reason": "The global market combines regional construction inventories for a paper machine. The European construction, equipment supply and dismantling assumptions need evidence as a proxy for the actual market.",
+      "reason": "Both inventories supply the same infrastructure per installation. One large offset paper machine, with matching foundation, steel and electricity basis. The global market passes through the two regional construction inventories without an additional freight or loss exchange. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for paper machine","paper machine","GLO","unit"],"inventory_sha256": "4d0723be46f1d5602f0788893fd946ba4d1754f5f8af3d2dc6df88c9cceb4b71","metadata_sha256": "5aa3425b42ec9cc7cade52be8ab735e2ea9b2f83d5ef985e5714181b434db8a7","reference_outputs": [[1.0,true]]
         },
@@ -132394,10 +132445,15 @@
       }
     },
     "bp-3c7f96c6052c23a0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for bark, green, measured as dry mass", "bark, green, measured as dry mass", "GLO", "kilogram"], "inventory_sha256": "b2c000a8ccc207510162de9ceae50858ca8edfac38b73945471baf7d9fac1d5c", "metadata_sha256": "930d52c6162537c9c904584cbcb829c9c4a4f1f13b439fb9ff39e56d9d857609", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 8}, "identity": ["Bark, hardwood, after debarking, at sawmill", "Bark, hardwood, after debarking, at sawmill", "CH", "kilogram"], "inventory_sha256": "52b391c5b19c1bce144ca95718293920891a1d20869728e7fd79c4bf6d7a9be6", "metadata_sha256": "2cef67a487abc7509bb8182d71928c71c5048cf2c03be88bfe5526634dedb42a", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawmill bark chips",
       "fingerprint": "9798012263cff325e141394de0f5f515c5fac8480462881301969e3c8211ec83",
-      "reason": "Both inventories supply hardwood bark chips at a sawmill on a dry-mass basis. Evidence is still needed to use Swiss electricity and sawmill bark in place of the configured regional supply.",
+      "reason": "Both inventories prepare wet hardwood bark chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["bark chips production, hardwood, at sawmill","bark chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "83738db6055373bc603d3f977b75901250d639a68af23a748cd51229af56fec1","metadata_sha256": "380e4cfa1e47f8837f15782775d9b3c2c329b26d74aa1d267a5e3e9b1b003035","reference_outputs": [[1.0,true]]
         },
@@ -132793,10 +132849,15 @@
       }
     },
     "bp-3cc1eb06032375ee": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for bark, green, measured as dry mass", "bark, green, measured as dry mass", "GLO", "kilogram"], "inventory_sha256": "b2c000a8ccc207510162de9ceae50858ca8edfac38b73945471baf7d9fac1d5c", "metadata_sha256": "930d52c6162537c9c904584cbcb829c9c4a4f1f13b439fb9ff39e56d9d857609", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 8}, "identity": ["Bark, hardwood, after debarking, at sawmill", "Bark, hardwood, after debarking, at sawmill", "CH", "kilogram"], "inventory_sha256": "52b391c5b19c1bce144ca95718293920891a1d20869728e7fd79c4bf6d7a9be6", "metadata_sha256": "2cef67a487abc7509bb8182d71928c71c5048cf2c03be88bfe5526634dedb42a", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawmill bark chips",
       "fingerprint": "ba4b1de2ebe387fc6c85bc78a64207af7040b26f639c8ca1c10ac188973fc4a3",
-      "reason": "Both inventories supply hardwood bark chips at a sawmill on a dry-mass basis. Evidence is still needed to use Swiss electricity and sawmill bark in place of the configured regional supply.",
+      "reason": "Both inventories prepare wet hardwood bark chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["bark chips production, hardwood, at sawmill","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "40022c10526fa608e9ce662378df59df5ebd6fd852c8837f7291ab5bc4a4f43a","metadata_sha256": "0056350d54e4c16bdba1db39b7d41e226c9175f49bb1ef4a934a0e11959c181d","reference_outputs": [[1.0,true]]
         },
@@ -139963,10 +140024,20 @@
       }
     },
     "bp-402d48c6a9d040ce": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 32}, "identity": ["building construction, multi-storey", "building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "ef7e83ec61e103715f2085aa56d7d5d607652e4e3ab649f826ca83bdbaa32805", "metadata_sha256": "ad8cc945b22cda5230377d06df9ad9d7433fc4bcc6ce6235d724c7944dadeb7e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["pulp factory construction", "pulp factory", "RER", "unit"], "inventory_sha256": "b4305af2ae3bea50dd5ec740d5ad59a772c5e6ca38966d48501cb4934f072e6c", "metadata_sha256": "c8b4b37d2c3c092348983a1fca2e70eef35a96687aef4753046f1db6ac3ec768", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 7}, "identity": ["pulp factory construction", "pulp factory", "RoW", "unit"], "inventory_sha256": "f3d668a4c20f66b0605e8fd68ed2ee3dba63f808ae9a6a38838c4d4867deff5b", "metadata_sha256": "efe0d7c501962d7a05056409ca0a202d1a8f05977783e28cfb5405ceb33fd591", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "92c1d31ed782e32682cdbe62853b84cb070c796d3f01a5b1c6922aa53d158950",
-      "reason": "The global market combines regional construction inventories for a pulp mill. The European construction, equipment supply and dismantling assumptions need evidence as a proxy for the actual market.",
+      "reason": "Both inventories supply the same infrastructure per installation. One pulp plant rated at 400 kilotonnes per year over 50 years. The global market passes through the two regional construction inventories without an additional freight or loss exchange. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pulp factory","pulp factory","GLO","unit"],"inventory_sha256": "da716d4ec2d880bb7b688219fffc8a3e0c550e78dfd5635d567c58637305ec0e","metadata_sha256": "1ee6331087e41c3ced562902ce4772ca500832ed050854428febfd6d6492881f","reference_outputs": [[1.0,true]]
         },
@@ -167917,10 +167988,20 @@
       }
     },
     "bp-4cea519fff525672": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 32}, "identity": ["building construction, multi-storey", "building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "ef7e83ec61e103715f2085aa56d7d5d607652e4e3ab649f826ca83bdbaa32805", "metadata_sha256": "ad8cc945b22cda5230377d06df9ad9d7433fc4bcc6ce6235d724c7944dadeb7e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 8}, "identity": ["paper mill construction, non-integrated", "paper mill, non-integrated", "RER", "unit"], "inventory_sha256": "7fc79699736512e4036dc8b4f6e7c0b5dd8d7f36d464bbba295d500d73b8ca93", "metadata_sha256": "cb6c3fafeb8940064cf9427df5c017f7bf8ab60d4e69baec50d73607ebf1063a", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 8}, "identity": ["paper mill construction, non-integrated", "paper mill, non-integrated", "RoW", "unit"], "inventory_sha256": "b493dedb5a7a1ee2d88e634e6e0279eea1a519f7b5a46a363dfbc48a75f28e6c", "metadata_sha256": "a8760744fcdd3da3468658d32f73f00401add6a1a4c25f5f499f968fd4dfc71e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "86f434ed7eec7da8a8322d2e6378c106e8ad16e46069e19592921c2c1126c0fd",
-      "reason": "The global market combines regional construction inventories for a non-integrated paper mill. The European construction, equipment supply and dismantling assumptions need evidence as a proxy for the actual market.",
+      "reason": "Both inventories supply the same infrastructure per installation. One non-integrated paper mill rated at 368 kilotonnes per year over 50 years. The global market passes through the two regional construction inventories without an additional freight or loss exchange. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for paper mill, non-integrated","paper mill, non-integrated","GLO","unit"],"inventory_sha256": "f88ea25893f6db4dedf63f14e67cf1b2fb88ac96d0a7f953b71b30125f86ba82","metadata_sha256": "d711e71bf5ad941bab85f3e215c68d8c7d6a32f5981f77449e2e6d23f37fa5b0","reference_outputs": [[1.0,true]]
         },
@@ -198298,10 +198379,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","RER","cubic meter"],"inventory_sha256": "cf381479a6fbcaae9e8f92da6be368606cb83ed435f855c078e35b972b693f14","metadata_sha256": "ccb3c84b0aa79d8b1e1f0650349f2ecffa9b8fe99b00f11143f4727d7027b1f5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "b72a4ef8f08caa20ca1f6fab13b4b46c5aa826845f24ff989133738deacceea0",
-      "reason": "Both supply hardwood sawdust from green wood per kilogram of dry mass at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply wet hardwood sawmill coproduct on a kilogram dry-mass basis at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, hardwood","sawdust, green, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "81b348e507f111605488824fa87e63322424f555e8b9b38f468068d51b97dee4","metadata_sha256": "58694446b26ccca8dcfedcf80a80960a2f2dad5d20ba640055ea62f955847af9","reference_outputs": [[1.0,true]]
         },
@@ -208821,10 +208903,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "524e41d4f439f5c9c094f51c0374e2a50e9e059bdcaeaa56b0436db9e68a953f",
-      "reason": "Both supply a cubic metre of hardwood at 10% moisture from a sawmill mix of beams, boards and laths. Both use kiln drying for all three dimensions. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "Both inventories combine kiln-dried and unplaned beams, boards and laths at 10% moisture by cubic metre at the sawmill. The shape weights can differ in the shared grade. UVEK uses its own Swiss wood, electricity and forest model. Preserve the cubic metres of the sawmill production mix. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, hardwood, raw, dried (u=10%)","sawnwood, hardwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "baca927de3b2e59f7ca4e97f0f610f78bfac54b5133d9e530e810c3fd8ea6e3d","metadata_sha256": "d8f0d42fb9f0ac405e6b2a0c44da6e696e7162ba4c05de06ed818df12ff02bcd","reference_outputs": [[1.0,true]]
         },
@@ -241677,10 +241760,15 @@
       }
     },
     "bp-6e1b83cce0170ead": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 13}, "identity": ["sawing, hardwood", "slab and siding, hardwood, green, measured as dry mass", "RoW", "kilogram"], "inventory_sha256": "c9fdfebd6a1fb8aed4138a88ecc1ce71a07329d8fe93bdaf343f036230188bcd", "metadata_sha256": "4dabb5d62bae8b08a67b0ae9e37ed33d2e3e52952067e36d2f26efca6f3e2ac4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 8}, "identity": ["Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "Slab and siding, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"], "inventory_sha256": "513e4212b3fc97e3b5663e2f1c0fd06e13e8a99804dc0f54179b59800bd6fd4a", "metadata_sha256": "08e9f994bced60a72f34ad3902fbbe032d1266be32bcf56413c5250139349508", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
       "fingerprint": "91f5ca2452fe1c084713271e9728516da85dc0b1f29b1425a4947c9a7d9fcbd8",
-      "reason": "Both references supply green sawmill chips from hardwood. It remains open whether the Swiss sawmill feedstock, electricity and freight represent the source region.",
+      "reason": "Both inventories prepare wet hardwood wood chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["wood chips production, hardwood, at sawmill","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "470a408a2581aa6e8e5b00b42d55de354eeb43ecfa433daa5b3b1960b032740f","metadata_sha256": "243c5394e16c079b52396d0247d3821e9cb06d891c302864fc6f89e5a468bf48","reference_outputs": [[1.0,true]]
         },
@@ -264436,10 +264524,15 @@
       }
     },
     "bp-787cb6effae14088": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["market for bark, green, measured as dry mass", "bark, green, measured as dry mass", "GLO", "kilogram"], "inventory_sha256": "b2c000a8ccc207510162de9ceae50858ca8edfac38b73945471baf7d9fac1d5c", "metadata_sha256": "930d52c6162537c9c904584cbcb829c9c4a4f1f13b439fb9ff39e56d9d857609", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 7}, "identity": ["Bark, softwood, after debarking, at sawmill", "Bark, softwood, after debarking, at sawmill", "CH", "kilogram"], "inventory_sha256": "a57dd9bba710c7799fb4e6399356c9b1dd49bf85993b0471ceab02c585886b44", "metadata_sha256": "dfa13def2bb9250f95b599ff17728e4aa8d26ffc6499930f6df0a9907aa2f12f", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawmill bark chips",
       "fingerprint": "2223681722d48bf38bee6e6df4212cd1f2b2b8d05be2f013df26b98d8131f8bd",
-      "reason": "Both inventories supply softwood bark chips at a sawmill on a dry-mass basis. Evidence is still needed to use Swiss electricity and sawmill bark in place of the configured regional supply.",
+      "reason": "Both inventories prepare wet softwood bark chips at the sawmill per kilogram of dry matter. The dry-mass feed and chipping electricity agree. UVEK uses Swiss sawmill inputs, electricity and its own allocation and freight. The upstream allocation to sawmill residues can differ materially. Preserve the dry kilograms. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["bark chips production, softwood, at sawmill","bark chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "5ee96f80c92a08572fd4bca355646f114a3c1a2b512552fadb04fe8d4d01a1fc","metadata_sha256": "2f27550b28f161ba20a77bb396912c76315ebeab9945f2e956f254ac5bec216b","reference_outputs": [[1.0,true]]
         },
@@ -279449,10 +279542,20 @@
       }
     },
     "bp-7f92c1ae871b048c": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 32}, "identity": ["building construction, multi-storey", "building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "ef7e83ec61e103715f2085aa56d7d5d607652e4e3ab649f826ca83bdbaa32805", "metadata_sha256": "ad8cc945b22cda5230377d06df9ad9d7433fc4bcc6ce6235d724c7944dadeb7e", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 9}, "identity": ["waste paper sorting facility construction", "waste paper sorting facility", "RER", "unit"], "inventory_sha256": "7f9afbf0f0f4809a196384ff1d36d75c5ef8a5ed2c6c80d608ac982b9dd42fb5", "metadata_sha256": "e91e7ed5a483f23dbd2d15fcdc3b48a75f3981a1c6de847b4177b57b1071320b", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 4, "production": 1, "technosphere": 19}, "identity": ["waste paper sorting facility construction", "waste paper sorting facility", "RoW", "unit"], "inventory_sha256": "0c665b1d53b7f3d21fb1ef9b30985207c47ec603cf7a2509e9f8ba190bab463c", "metadata_sha256": "b2b386b0666a3891a866983643c982b68fb22bbce017bda4627252759e790387", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "8155eaacca187d0ae428a2277524dea3219d11714ee61fd84a71841a42155dc7",
-      "reason": "The global market combines regional construction inventories for a waste-paper sorting plant. The European construction, equipment supply and dismantling assumptions need evidence as a proxy for the actual market.",
+      "reason": "Both inventories supply the same infrastructure per installation. One waste paper sorting plant rated at 33 kilotonnes per year over 50 years. The global market passes through the two regional construction inventories without an additional freight or loss exchange. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste paper sorting facility","waste paper sorting facility","GLO","unit"],"inventory_sha256": "d0937ead9a4edd93280cefafdfb8a546edbfeb2b6a9a8963f8c8b616add7f903","metadata_sha256": "c226ec33778cb8b0ee582c599b48ab653783efc89343929a348c6d1b3f88211e","reference_outputs": [[1.0,true]]
         },
@@ -331131,10 +331234,17 @@
       }
     },
     "bp-97d3a1b452c04e5d": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "ad3aad3285ae883645c3c003632be3010250f5eb87ec387966dd1512d69b1ae8",
-      "reason": "The references both supply a non-integrated paper mill. The construction materials, building and equipment models for the different region need evidence before applying the European inventory.",
+      "reason": "Both inventories supply the same infrastructure per installation. One non-integrated paper mill rated at 368 kilotonnes per year over 50 years. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["paper mill construction, non-integrated","paper mill, non-integrated","RoW","unit"],"inventory_sha256": "b493dedb5a7a1ee2d88e634e6e0279eea1a519f7b5a46a363dfbc48a75f28e6c","metadata_sha256": "a8760744fcdd3da3468658d32f73f00401add6a1a4c25f5f499f968fd4dfc71e","reference_outputs": [[1.0,true]]
         },
@@ -336645,10 +336755,11 @@
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256": "ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256": "9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "ebdf420eb1406ea7de7dbbc445cd5bbbedeb3f89c4a07c51ec1d37aaba030830",
-      "reason": "Both supply softwood sawdust from green wood per kilogram of dry mass at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply wet softwood sawmill coproduct on a kilogram dry-mass basis at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, softwood","sawdust, green, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "74d7f44b82616e4f4f31993599e76dbe97d1f288541a27de313a0a3d6b5d3188","metadata_sha256": "75e912cfe9e83fb881cb533f00bffec5595521c029f77425c39457bbcec3ee09","reference_outputs": [[1.0,true]]
         },
@@ -339770,10 +339881,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "d9cd71d000696d283fc885f2a1a6a8d06230cc29a1f25eed1d6dee2f7881bf3c",
-      "reason": "Both supply a cubic metre of softwood at 10% moisture from a sawmill mix of beams, boards and laths. Both use kiln drying for all three dimensions. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "Both inventories combine kiln-dried and unplaned beams, boards and laths at 10% moisture by cubic metre at the sawmill. The shape weights can differ in the shared grade. UVEK uses its own Swiss wood, electricity and forest model. Preserve the cubic metres of the sawmill production mix. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, softwood, raw, dried (u=10%)","sawnwood, softwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "75e0dc4f85764f694c65ca8fc8803f71e82bc6a22da655242aa79a6a0c6d3333","metadata_sha256": "b90727c5ed2e48615228de3c4dbd7c6f30eeda85845981c53bbcc617bf35afec","reference_outputs": [[1.0,true]]
         },
@@ -380573,10 +380685,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","RER","cubic meter"],"inventory_sha256": "cf381479a6fbcaae9e8f92da6be368606cb83ed435f855c078e35b972b693f14","metadata_sha256": "ccb3c84b0aa79d8b1e1f0650349f2ecffa9b8fe99b00f11143f4727d7027b1f5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "b40a8b93ea060d2f5bca9537a1ff23c686a328ff09da2a42ca0be4b21d77bf8b",
-      "reason": "Both supply hardwood sawdust from green wood per kilogram of dry mass at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply wet hardwood sawmill coproduct on a kilogram dry-mass basis at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["sawing, hardwood","sawdust, green, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "e5bfe8245d9f0524109fd56aa2f5c49b295fd1a43045c29f048a3d4807122066","metadata_sha256": "0dc6e8af0e8a810a4dd81764adef9d72c3c0c78cbf9b56659237654eb0a575a3","reference_outputs": [[1.0,true]]
         },
@@ -456259,10 +456372,17 @@
       }
     },
     "bp-d15276a1b290c727": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, chromium steel 18/8, hot rolled", "steel, chromium steel 18/8, hot rolled", "GLO", "kilogram"], "inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22", "metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "GLO", "kilogram"], "inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162", "metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Chromium steel 18/8, at plant", "Chromium steel 18/8, at plant", "RER", "kilogram"], "inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc", "metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["Steel, low-alloyed, at plant", "Steel, low-alloyed, at plant", "RER", "kilogram"], "inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd", "metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "36876d57e8bb9f508f0841b9331f1aefa5dcde321c4f43c39212b9f063b69eec",
-      "reason": "The references both supply a paper machine. The construction materials, building and equipment models for the different region need evidence before applying the European inventory.",
+      "reason": "Both inventories supply the same infrastructure per installation. One large offset paper machine, with matching foundation, steel and electricity basis. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 50},"identity": ["paper machine production","paper machine","RoW","unit"],"inventory_sha256": "ea2674c478a11edc507f33f11bbf7bdf608c1329945dda0ce0798871dfd0b3c6","metadata_sha256": "cb1286f472183eb4bb746ac122ee1dce948d5dd81ead75e91856697f941c8eb7","reference_outputs": [[1.0,true]]
         },
@@ -475113,10 +475233,11 @@
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256": "ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256": "9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "d344f07021a2da703013121909f35ffdb4da4fb7a7c0112f3c4998f2e6aeb2ad",
-      "reason": "Both supply raw softwood sawnwood per cubic metre at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply raw softwood sawnwood by green volume at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, softwood","sawnwood, softwood, raw","RoW","cubic meter"],"inventory_sha256": "c18e5d7f94c3675fdc9fa8560fa8fd7cbde475015841633ba5800ae2177159bd","metadata_sha256": "1ed6b94b4b414b3434f255d47292345a9127130c9eaabf7327e7ec111d1628e5","reference_outputs": [[1.0,true]]
         },
@@ -513893,10 +514014,17 @@
       }
     },
     "bp-ec27316a9d3ec43b": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, hall, steel construction", "building, hall, steel construction", "GLO", "square meter"], "inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7", "metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 2}, "identity": ["market for building, multi-storey", "building, multi-storey", "GLO", "cubic meter"], "inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7", "metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["Building, hall, steel construction", "Building, hall, steel construction", "CH", "square meter"], "inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f", "metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 24}, "identity": ["Building, multi-storey", "Building, multi-storey", "RER", "cubic meter"], "inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548", "metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86", "reference_outputs": [[1.0, true]], "role": "target"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper-industry infrastructure",
       "fingerprint": "695ea4ff3103dac4621cf9a89d145ef55df118ee4ec6f4259153d27f5d1a6910",
-      "reason": "The references both supply a waste-paper sorting plant. The construction materials, building and equipment models for the different region need evidence before applying the European inventory.",
+      "reason": "Both inventories supply the same infrastructure per installation. One waste paper sorting plant rated at 33 kilotonnes per year over 50 years. UVEK uses European construction, equipment and dismantling suppliers. Quantities for the principal materials and construction inputs agree. Preserve the installation count.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 19},"identity": ["waste paper sorting facility construction","waste paper sorting facility","RoW","unit"],"inventory_sha256": "0c665b1d53b7f3d21fb1ef9b30985207c47ec603cf7a2509e9f8ba190bab463c","metadata_sha256": "b2b386b0666a3891a866983643c982b68fb22bbce017bda4627252759e790387","reference_outputs": [[1.0,true]]
         },
@@ -529121,10 +529249,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, hardwood, sustainable forest management, measured as solid wood under bark, at forest road","RER","cubic meter"],"inventory_sha256": "cf381479a6fbcaae9e8f92da6be368606cb83ed435f855c078e35b972b693f14","metadata_sha256": "ccb3c84b0aa79d8b1e1f0650349f2ecffa9b8fe99b00f11143f4727d7027b1f5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "raw sawmill product and green coproduct",
       "fingerprint": "1d7136808c8c988c6a6b9c9e58040831deca7118d73e8084f4d10d0d10527645",
-      "reason": "Both supply raw hardwood sawnwood per cubic metre at the sawmill. Both account for the log supply and transport to the mill. The source uses a regional mill and regional log supply. The Swiss model changes these linked supplies, so its regional representativeness needs evidence.",
+      "reason": "Both inventories supply raw hardwood sawnwood by green volume at the sawmill. The source follows the Swiss-derived sawmill model and the log volume and mill electricity are comparable. UVEK uses Swiss and European forest supply and its own fuel, inbound transport, allocation and biogenic-carbon accounting. Preserve the reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["sawing, hardwood","sawnwood, hardwood, raw","CA-QC","cubic meter"],"inventory_sha256": "e3cd378977d1b2e8c31ab840ea6620dc640a247de815cc5d4a6515c51f93c231","metadata_sha256": "b528109c19555ab0c44d7b82de7463da64296605348b54dbb4f2319ca07291d6","reference_outputs": [[1.0,true]]
         },

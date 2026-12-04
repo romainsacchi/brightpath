@@ -20791,6 +20791,23 @@ electricity and represents biogenic carbon with its own resource
 accounting. Forestry-related impacts can change with the geography.
 `Swiss wood inventory, sections 3.1 and 3.2 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49>`_.
 
+The reviewed sawmill production mixes retain 10 percent moisture and
+the raw or planed grade. The native shape proportions can differ.
+The raw sawmill and chip mappings preserve the wood type, processing
+stage and reference quantity, with Swiss forest and electricity
+suppliers. Quebec softwood sawing and its direct coproducts remain
+open because the source mill uses substantially more fossil fuel.
+The hardwood slab and siding inventories allocate materially different
+wood and energy inputs to the coproduct. The 20 percent production mixes
+remain open because the drying shares or total wood inputs differ
+substantially.
+
+The paper-industry infrastructure links use native European
+construction for the same paper machine, integrated or non-integrated
+mill, pulp plant or paper sorting plant. Their main equipment and
+material quantities agree, with matching rated output and lifetime
+where specified. Construction and dismantling supply follow UVEK.
+
 The reviewed primary resin producers use European UVEK factory-gate
 inventories of the same grade. The links preserve HDPE, LDPE,
 polypropylene, amorphous and bottle-grade PET, and expandable,

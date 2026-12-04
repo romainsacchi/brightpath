@@ -3735,6 +3735,49 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
         ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         *[
+            (rule_id, 2, name, "Preserve the installation count")
+            for name, rules in (
+                ("Paper machine, at paper mill", ("bp-36d9aa85d7692d7e", "bp-d15276a1b290c727")),
+                ("Paper mill, integrated", ("bp-140cc7e89a89adc1", "bp-015a1d1c07f3d148")),
+                ("Paper mill, non-integrated", ("bp-4cea519fff525672", "bp-97d3a1b452c04e5d")),
+                ("Pulp plant", ("bp-402d48c6a9d040ce", "bp-0bf4fc17891a8744")),
+                ("Waste paper sorting plant", ("bp-7f92c1ae871b048c", "bp-ec27316a9d3ec43b")),
+            )
+            for rule_id in rules
+        ],
+        *[
+            (rule_id, 2, name, "Preserve the reference quantity")
+            for name, rules in (
+                ("Sawnwood, hardwood, raw, at saw", ("bp-f30ad52c40e7efb6", "bp-25748cf9aa131bc4")),
+                ("Sawnwood, softwood, raw, at saw", ("bp-d9f39c7fe0166907",)),
+                ("Slab and siding, softwood, wet, measured as dry mass, at sawmill", ("bp-28d58048849d2b3d",)),
+                (
+                    "Saw dust, loose, hardwood, wet, measured as dry mass, at saw",
+                    ("bp-add960ad67fd8fc2", "bp-5ae87a0f896370b3"),
+                ),
+                ("Saw dust, loose, softwood, wet, measured as dry mass, at saw", ("bp-9a594e119d9083ab",)),
+            )
+            for rule_id in rules
+        ],
+        *[
+            (rule_id, 2, f"Sawnwood, production mix, {grade}, at sawmill", "Preserve the cubic metres")
+            for rule_id, grade in (
+                ("bp-5fb10501698cd437", "hardwood, raw, dried (u=10%)"),
+                ("bp-9b981e18e112e6f9", "softwood, raw, dried (u=10%)"),
+                ("bp-16a1b4bcf6042bae", "softwood, dried (u=10%), planed"),
+            )
+        ],
+        *[
+            (rule_id, 2, f"{kind} chips, {wood}, wet, measured as dry mass, at sawmill", "Preserve the dry kilograms")
+            for kind, wood, rules in (
+                ("Bark", "hardwood", ("bp-3c7f96c6052c23a0", "bp-3cc1eb06032375ee")),
+                ("Bark", "softwood", ("bp-787cb6effae14088", "bp-05564cba946f478b")),
+                ("Wood", "hardwood", ("bp-024162b533a76d9b", "bp-6e1b83cce0170ead")),
+                ("Wood", "softwood", ("bp-1227aa667d19573d",)),
+            )
+            for rule_id in rules
+        ],
+        *[
             (rule_id, 2, name, "Preserve the kilograms of refinery output")
             for name, rule_ids in (
                 ("Diesel, at refinery", ("bp-e6e80343a8900946", "bp-fc4fbff622e409cc")),
