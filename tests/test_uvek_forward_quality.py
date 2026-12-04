@@ -3731,6 +3731,27 @@ def test_312_native_delivered_utility_preserves_quantity(rule_id, location, name
     assert historic.get("target", supplier["target"]) == supplier["target"]
 
 
+def test_312_country_gas_markets_preserve_recorded_net_energy():
+    from scripts.review_uvek_ferrosilicon_gas import COUNTRY_GAS_312
+
+    rules = [entry for entry in load_uvek_technosphere_resource()["replace"] if entry["id"] in COUNTRY_GAS_312]
+    assert len(rules) == 28
+    original = foreground(*({**entry["source"], "type": "technosphere", "amount": 2} for entry in rules))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    for exchange, entry in zip(dataset["exchanges"][1:], rules, strict=True):
+        assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+            entry["target"]["name"],
+            entry["source"]["location"],
+            "megajoule",
+            72,
+        )
+    approvals = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert {issue.details["rule_id"] for issue in approvals} == COUNTRY_GAS_312
+    assert {issue.details["confidence"] for issue in approvals} == {"medium"}
+
+
 @pytest.mark.parametrize(
     "rule_id,amount,supplier,unit,expected",
     [

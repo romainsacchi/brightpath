@@ -9598,6 +9598,81 @@
         }
       }
     },
+    "bp-04ddcdd25ff854d6": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "d9e5e6e612bdc1b9bb1c1b40ccb2d6c0b25cb88494d849e11014f4413d09bc18",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in FR. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "FR",
+            "cubic meter"
+          ],
+          "inventory_sha256": "31b20ee53b0524d7a3b665fd17efd5b53deba13aef2301a9009404e56266a99a",
+          "metadata_sha256": "f084723e763f45bbe6f9f86c102430cc59396b399c9dd099a85ccd27e22e429d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "FR",
+            "megajoule"
+          ],
+          "inventory_sha256": "06eb9138425131ca1e88b013c611d9f6ce9d7bd79e2e4231b4dbb318ecb7a654",
+          "metadata_sha256": "6f9655af8c7d096edc41301f9be427ded1b43e1c0aa76024e134b46e05e1f5d6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-04df07b6c9718c15": {
       "disposition": "reject",
       "family": "wind turbine component boundary",
@@ -37885,6 +37960,81 @@
         }
       }
     },
+    "bp-11ef3fad06f7bde0": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "6427bf4f5475ee5f3dffe7eb3e6cdfbcd5781cb028ded20ad3feed2d625479d5",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in VE. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "VE",
+            "cubic meter"
+          ],
+          "inventory_sha256": "004515a3d0f57f37b593826a72fbc4a9ed02db57460a721ee818189364d153a1",
+          "metadata_sha256": "1e85cac2f350113f703f0b35e64de7bd345e2332106e29ca72477fd6f797f569",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "VE",
+            "megajoule"
+          ],
+          "inventory_sha256": "eca29b5fb27fc72fa876aefa6824fdeb0a38a338d580bfc30f6b5c308793f11c",
+          "metadata_sha256": "8dfcececf6612716d9695856c141aea1c50c8208d5211b91544ff78bd1ef46b3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-11f133feb51bdd79": {
       "disposition": "reject",
       "family": "cogeneration technology and common components",
@@ -38757,6 +38907,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for deep drawing, steel, 10000 kN press, single stroke","deep drawing, steel, 10000 kN press, single stroke","GLO","kilogram"],"inventory_sha256": "fa3ee216a58b584b140e220d3558320610515991476035ad07d5f206c2707aee","metadata_sha256": "a73eddd9582e61e24cdea1d03750d4d8177439bbf733b6356f10a504c3cfee54","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["xx Deep drawing, steel, 10000 kN press, single stroke operation","xx Deep drawing, steel, 10000 kN press, single stroke operation","RER","kilogram"],"inventory_sha256": "6fe084558ab8202c6f5238ed1a1c62f654a37aabffbba2d000576b256b4f7738","metadata_sha256": "50989a7d50fb1c428e59862f2642ba727762fee6f050464dac223c2c73297b1f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-1248701ad1f2f6d1": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "fb5fbbbb52a3ddc1f5c86f5e4f0d78daac77c1af9ec6566bca59493cce9df216",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in IQ. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "IQ",
+            "cubic meter"
+          ],
+          "inventory_sha256": "db1962840983dff746a3acfe49828dd379037a0adeddf18d084382fb9c4e8397",
+          "metadata_sha256": "96ecacffd095df1ed1175ac46156c8161712e29952cf1ae976e8d7a59019b4e6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "IQ",
+            "megajoule"
+          ],
+          "inventory_sha256": "2106d8cb599483ad1ddbb09376fb123ce5cadd2a2a2552ff7f5f87e3bf3a9723",
+          "metadata_sha256": "e3f85a9bb635ded0a523cc25840f050f322d313da8bbbf90b94bebdd39788b79",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -56963,6 +57188,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for ethanol, without water, in 95% solution state, from fermentation","ethanol, without water, in 95% solution state, from fermentation","RoW","kilogram"],"inventory_sha256": "b03cbf124c4d2193da6d9a412216497c25dcf7a8391b5b41e656a5f1ff87dc35","metadata_sha256": "aad25d1d113c26a826057e565e155f35b9865a15cc96cb284d21825a920356ba","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 13},"identity": ["Ethanol, 95% in H2O, from whey, at fermentation plant","Ethanol, 95% in H2O, from whey, at fermentation plant","CH","kilogram"],"inventory_sha256": "7b59fcf05f388c32dfc28ea53ba1e02c969f88e46d390b36fa17b5e5e80ee541","metadata_sha256": "5280e499d58d83876854a0e0a6bb8d426713dc203cd0061accbcd233f5bd534a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-1a00345f7022dec7": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "552642b258517ed38b2dda24ce6a5909f41121daff7645aa9b92666558d2e1f1",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in IT. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "IT",
+            "cubic meter"
+          ],
+          "inventory_sha256": "52c6788f36db4b0a0a7aae5a643434bde1877f4a7d6839dc63c9a52260549184",
+          "metadata_sha256": "92111430694d965fd735411990ef4054cc979a648e2f9921a66538441d8476e9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "IT",
+            "megajoule"
+          ],
+          "inventory_sha256": "711e901cfefe6f22310aa7a678f2f167b6581272118f23e032688c00cc827291",
+          "metadata_sha256": "f66fb031f8f4902dfaa535bd7c4cb5e5bb7189994dddd7aa2c6a3e3d8d744668",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -80665,6 +80965,81 @@
         }
       }
     },
+    "bp-24abf52da8e881d2": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "0b7c7033dfa0f1560233e980a525b60d658dc1008406e947363a665315dcecef",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in ID. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "ID",
+            "cubic meter"
+          ],
+          "inventory_sha256": "c262ddc34b07ec55bbf5c9c58bcf38f44eaa25d0a981043bf6f066b1d4e5219f",
+          "metadata_sha256": "fcd9f558862d0053cbf22595fc47fdcbe035eeef0ab7b8a77264b94837b9e2f9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "ID",
+            "megajoule"
+          ],
+          "inventory_sha256": "eb6023dea0d22fcdc138ec2f94a5a33264a6d387548c9fee69e97966b2e96cb7",
+          "metadata_sha256": "27b22df32b499a581cd94318881873298110da9623a6e9127c3e57a8b6a8f340",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-24b20241dc7706cd": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -93076,6 +93451,81 @@
         }
       }
     },
+    "bp-2ac6af629b3f8339": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "aa2d777e3dc7398e50f89509fbfbd87b432a265d0e5e91c3e93a25ac90c4fb77",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in KW. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "KW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "2e52f9d91e193e50d30bf94caa56aff4d8ff45edb6ab9c4d834060ee7b51da76",
+          "metadata_sha256": "fabaa2e8612f548a1fcd10f5f682b1d4ede43590dc4ce10cd083376bb1c36dec",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "KW",
+            "megajoule"
+          ],
+          "inventory_sha256": "c168622327579ce57401d624b77bdcc7f0a2124bc67352d6f68e7e29a5933cfd",
+          "metadata_sha256": "0a76a9619d362ffafef113f35a7cabeee4449e133db501548e1795cc3f0fa667",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-2acd8cfc037f00b5": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for small pelagic fish, fresh","small pelagic fish, fresh","GLO","kilogram"],"inventory_sha256": "c3d7037fc1bb6241d8ae74fb3311aababcc244204ecdb784fa27456731631663","metadata_sha256": "92eb1261299eb38999aaab7ae721dabfb8c8c1c1bf24691c42b45470e3687d33","reference_outputs": [[1.0,true]],"role": "source"
@@ -99579,6 +100029,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for ethylene dichloride","ethylene dichloride","RER","kilogram"],"inventory_sha256": "c82a0023ae32a9b99cde1a47782b050150a5651311c3de48a3d6e25d3255b9de","metadata_sha256": "15634079c12dfe4be24c39e6643729471e261cf531eb10da74085b32a6eb7b11","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 6},"identity": ["Ethylene dichloride, at plant","Ethylene dichloride, at plant","RER","kilogram"],"inventory_sha256": "705184052c461b3dca61146ebb7b52fea0b5b335d52069bc76773738a072b779","metadata_sha256": "fb6225f3488197185da328450abd636838fbf199d8fb627b1259e9771b3702d3","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-2e7bdc0598307a42": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "d41dbba4bccafd8c9711b7fb5dced1890d92bae11da4bb3dd756718be6682ae1",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in US. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "US",
+            "cubic meter"
+          ],
+          "inventory_sha256": "1e1d85cc1d8b2dbb7f67faad041b54bb3772b190a7aa0ed464a298154b3068d6",
+          "metadata_sha256": "6a0d8c4ed0a3c8f91b283c40170557a41a96b101106af0b3952ffd9b3260e07e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "US",
+            "megajoule"
+          ],
+          "inventory_sha256": "4d65935579f6c0cf60316ee07423344b61733ab1812828681e8e958f523051b2",
+          "metadata_sha256": "d47d8b7e15f4cdf44acf1b0bdf1f07a7bc02f88a50aa324dec1db8fe88417ce5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -110847,6 +111372,81 @@
         }
       }
     },
+    "bp-331faf225e3f29c8": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "9eb5cb61187a19af9617bd760cd889c38a8acc2bc102dbdf1f7257d8f1e63c88",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in MY. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "MY",
+            "cubic meter"
+          ],
+          "inventory_sha256": "f5c1ac81b8661ab0f112f1f70e18329fd84d71e5067a5bdcd2573e83bd09f3d8",
+          "metadata_sha256": "fa1552a56cc74eea23c75fd3e57c4b5bef9c4a00cd2e6247f9abd21b73ae6518",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "MY",
+            "megajoule"
+          ],
+          "inventory_sha256": "a874377bd221f7b1178b55595dfd3d5d4dd82777b63721dc305b01edb1c5a082",
+          "metadata_sha256": "1af19b486e2987b007e393e8354af978a25558e7e223f0a19aa897ac1aab70c7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-33213f9bf7604385": {
       "disposition": "reject",
       "family": "biomethane replaced with intermediate synthesis gas",
@@ -116210,6 +116810,81 @@
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 91},"identity": ["treatment of sewage sludge, 70% water, WWT, WW from ceramic production, municipal incineration","sewage sludge, 70% water, WWT, WW from ceramic production","GLO","kilogram"],"inventory_sha256": "79bb1f6bebe7120b0e39e1f78db07645dd02b973c11acc156ff19946f655bcfc","metadata_sha256": "27aadb65dab3b3917c48c46392c90f8421f335bfef21bb43bdb2e361b2f55081","reference_outputs": [[-1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 87,"production": 1,"technosphere": 20},"identity": ["Disposal, raw sewage sludge, to municipal incineration","Disposal, raw sewage sludge, to municipal incineration","CH","kilogram"],"inventory_sha256": "05601d6fc1e55dd4ce88ac2536c0a94a8d6b92d5a03d927fb04de8d5fbf5c3f5","metadata_sha256": "e08fe812ec4ef6110cb033d496a4aaeedb8ca07296e383e44ca1a407c9ec683b","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-357e0fb21516c7dd": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "369797541b3d3c0ab6441a848861f249de30d9617b66b2ccc43efb82dacd7a2b",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in BE. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "BE",
+            "cubic meter"
+          ],
+          "inventory_sha256": "b0294d60c0d85f4e017d87430e1bd91a6ea3d19a4fb7ca6b209a13e168b08dad",
+          "metadata_sha256": "7984f33191cc5031fa40179a2b4423d4997f72dea598c25eee10160f32522726",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "BE",
+            "megajoule"
+          ],
+          "inventory_sha256": "3896d23f33934a20eb03e021552d4e636d03129b08bccd39fd0c5f023de8ea99",
+          "metadata_sha256": "a1f28628ee63cb3a66638154c95f84379a12a64ca00774d69a6e79c415890d7d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -143201,6 +143876,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for residues, MSWI-WWT-SLF[W], waste plastic, consumer electronics","residues, MSWI-WWT-SLF[W], waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "0b71e52173c6f374a00c64a563c82ca11e20f4709c521d20ec9629524664cc7e","metadata_sha256": "4e5463b926eaa16de6f5a4274e3e63e7d8ba1a22819ca1e489f140992802ce84","reference_outputs": [[-1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 20},"identity": ["Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c","metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-4215db0bcb3a8d32": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "97f7a71456dd28ec19d7f3ded8e3d1ef9df24c7e7e116bef64fbd61418c3c4a5",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in SA. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "SA",
+            "cubic meter"
+          ],
+          "inventory_sha256": "b2f76714dce7ff866e1f941706b0d7074981380962643a6a8fc22b08ed49e182",
+          "metadata_sha256": "aae1f7a8b1acea06918b0419128249f487d1bc3544d5530af3fca868ad824ca5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "SA",
+            "megajoule"
+          ],
+          "inventory_sha256": "0577df0e4a0836afb77b355afc9a214bf33a9dfa5b3012320a4e5242c7287379",
+          "metadata_sha256": "249afe5513e783e7c20892ed7db7ce5cb17eb05c43390a363ee599f0591e68d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -174204,6 +174954,81 @@
         }
       }
     },
+    "bp-50177d788f6227e9": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "6717bf0e4008aad21f8359bf6c966aee2ca1ad223f756c0cabba8b863d8f4d2f",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in KZ. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "KZ",
+            "cubic meter"
+          ],
+          "inventory_sha256": "3ba07134bc500baaa9164b9a15e0261aa4d853fb6ab5aa876621cdd50376e225",
+          "metadata_sha256": "282f8bc946b7564809fa175b89224fdf7ba68f0d1a30e7e8fe42e728bdc2037b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "KZ",
+            "megajoule"
+          ],
+          "inventory_sha256": "949c98d876f43bc1f8c080792e27952fd4d267bbbdd6226d7e0b818173f19f19",
+          "metadata_sha256": "8de50e6f1a44b3e5ff9069d52ad63e3a96a606782d3be90df7622706240fbfde",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-501a23b387b3baa2": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 34},"identity": ["blower and heat exchange unit production, GE 250 RH","blower and heat exchange unit, GE 250 RH","RoW","unit"],"inventory_sha256": "00ba2ff33ee7f5e04e31ed3ceaf2f6436e5d90ffe23a6aac60ba8fcb95c9ab6d","metadata_sha256": "e454a77bbe2dc4a2761593195867dd5a15f2b1760ddaaab261fbaf9e4bf4e2db","reference_outputs": [[1.0,true]],"role": "source"
@@ -179933,6 +180758,81 @@
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 5},"identity": ["wood chipping, mobile chipper, at forest road","wood chipping, chipper, mobile, diesel, at forest road","RoE","hour"],"inventory_sha256": "4f97a1dc7a57e8120d4d52158c9cf69f47fe9e7159c84767f93230cd644ce1fb","metadata_sha256": "d84b716634dea8c81c4cccb7de82e642bb439878c7c1d45a3ad5ac19db02dd69","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use of CPE, for transmission network per hour","Use of CPE, for transmission network per hour","CH","hour"],"inventory_sha256": "9f224b106c54a34826adb71042f0acab522f109564a0c553735409e35d890f3d","metadata_sha256": "d67a438d4f8220c2f75cd1b781f5328ab8517aeb2a500c1b15899d68a4c52b78","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-52beda005fa4c06a": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "3715fb767cd38e779095450c084a1a12ab29b48622b4127386a7b07485831a51",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in ES. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "ES",
+            "cubic meter"
+          ],
+          "inventory_sha256": "871b04b59342e20876cca285c4a727d29a0dee0c24effc5a5c5a1383b66e0766",
+          "metadata_sha256": "efac173c25d6f728bb06f7efd0075940bc85f31945149032df093ea555e27a4c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "ES",
+            "megajoule"
+          ],
+          "inventory_sha256": "306033c93f16a8efeeb37932d05c431422b4ded46b6ca091050afc6d6ee14535",
+          "metadata_sha256": "561e9474e58e7508ae05aaada61f160bc33843242016b3acfac3879f3b7f6e38",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -189336,6 +190236,81 @@
         }
       }
     },
+    "bp-571686d88e3eeedb": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "e85c82baf74a947fcd804e527b7b31d4ee5171c894fd49c8a787c75a987a35e8",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in AZ. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "AZ",
+            "cubic meter"
+          ],
+          "inventory_sha256": "ff9da2ea249749a4b01240d7ff014a4665aa820c20eee424c1094aecf1589db9",
+          "metadata_sha256": "5e59e60215d2783ddcee521b46212f8afbe4c8658b215bc8c76c6678664dad43",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "AZ",
+            "megajoule"
+          ],
+          "inventory_sha256": "b83cc156b70383605744effe7dc568028928cb32f83b83981a2c9e8e02305a68",
+          "metadata_sha256": "6dd0585bca7eea952f0f5f629a2fe5eb7a794cad118909aefc166fb8b67f644e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-571938a218f33556": {
       "disposition": "reject",
       "family": "chemical product",
@@ -191701,6 +192676,81 @@
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 12},"identity": ["mine construction, underground, hard coal","mine infrastructure, underground, hard coal","CN","unit"],"inventory_sha256": "1f2ef2e06549f0ddf0bdb3ba608e3acffe76a827b45824cb9506b3c94bf844b2","metadata_sha256": "7f0aa6c3d9fdefe48a06d92cabf115777fffd802e89180c207834a02eb6b6cae","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Underground mine, hard coal","Underground mine, hard coal","CN","unit"],"inventory_sha256": "c8bac035cdfa1404a8f3c8523a6aee4dc92251b38afb05960ad777e8c7c40683","metadata_sha256": "83ee5d20e125a2d5be3540c30e82eca998e8e8a1844b5552fb06764ea5d688db","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-587245b0c0ce743d": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "c0cd2a6af221f8db49761efe997d9b6c5ce42deec5c5a68a446f6eeebab35a26",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in MX. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "MX",
+            "cubic meter"
+          ],
+          "inventory_sha256": "328873f1b4e0dba113c41b4baffd71580077d9ba332ca8046e18143c897c0d57",
+          "metadata_sha256": "c10d52a6492bfcac164179fcb18408dfcfd7d0dbfef1c00b94464f6170de6b2e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "MX",
+            "megajoule"
+          ],
+          "inventory_sha256": "5a4c59c368ce56e610160f3cb454495b51f51f3f5d8cfd8e9ae735d5e13adc67",
+          "metadata_sha256": "e7ca1e582b56ea88917d8420f11d48fcea224db0f182892571c3495ece2220f4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -248597,6 +249647,81 @@
         }
       }
     },
+    "bp-71cc566904b1b342": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "64647fdeb57f19b7ccc42db7f1a6dcf3b7ea891a3f951010be8362a727287a83",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in NG. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "NG",
+            "cubic meter"
+          ],
+          "inventory_sha256": "0b51b853a162a4948873e7f6ce35d1808fd28a8ce49ecd3721059f5cc9de06bd",
+          "metadata_sha256": "5a08d0dc7b8b6ef9df7e831f21c98e6a216fe49a9e1ba5a7015cf9d7a26f861d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "NG",
+            "megajoule"
+          ],
+          "inventory_sha256": "b6ec23468cb0129cdc22d3fba7c8b55d88998ff2b285d14ccebd9c2927ea76cf",
+          "metadata_sha256": "c6f5cb98fb7c50ae2bd2f7da83fbb4414851296722a634fbe3dd8394d4bb2bf6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-71da079f2a219f19": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 54},"identity": ["market for electricity, high voltage","electricity, high voltage","CN-ECGC","kilowatt hour"],"inventory_sha256": "129ae83a59a3813b21c4e5a7febe7fae98e1b7015efabac85325248f3c84a238","metadata_sha256": "ab0bc0b6e7911840062344129d0071d504399bf5221584eef6498a8514116472","reference_outputs": [[1.0,true]],"role": "source"
@@ -264849,6 +265974,81 @@
         }
       }
     },
+    "bp-793ec401d048b592": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "393274ba4072ae48e6874a9eaa07da193c43a7703bdf17892fdd2d2eb33326df",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in AE. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "AE",
+            "cubic meter"
+          ],
+          "inventory_sha256": "7add0b85128bfcc9bcc4877146ec528fc036737c769b15db148f56fae61c4d95",
+          "metadata_sha256": "165e8a8687e57772ffed76aa6759ee7d432479f2161002014f7f9d0f327a87aa",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "AE",
+            "megajoule"
+          ],
+          "inventory_sha256": "f2144d8566ebb04825696d72fad7279b62e829cde188f6e20495e1db85552d81",
+          "metadata_sha256": "a2f7bda1d0d47a611a25fe603076e19c8be895d5cf7724fc771c2bddcd26e3ab",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-7943d9e379d1ed0c": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["methyl vinyl ketone production, from acetone and formaldehyde","methyl vinyl ketone","GLO","kilogram"],"inventory_sha256": "70dce91500e36ef5f72e6b3bf0e50098811665d678fd4a239621af5848e60492","metadata_sha256": "49840dc4b16673121f02b8876b47418f22d286075e309195fe60a7450feaee5f","reference_outputs": [[1.0,true]],"role": "source"
@@ -276145,6 +277345,81 @@
         }
       }
     },
+    "bp-7ea71c282ec7ddb2": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "2bea35ad027ad9ad23a038617dae233dce2f01ca9f0b03cfd2cf118d42a98506",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in TR. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "TR",
+            "cubic meter"
+          ],
+          "inventory_sha256": "7b6ceac0f566095a203cdc31d9eb81ee3e2a0f6d2ee999f576d2dad9ebcb763f",
+          "metadata_sha256": "e051b34e7fb9b6e386904f6f87b0188e66082bcb171e3a50ac1af9053c1fbfc0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "TR",
+            "megajoule"
+          ],
+          "inventory_sha256": "17185f6adaa2b819ca70d45752f824339729fe03f0bdcee739cb73de7b870af2",
+          "metadata_sha256": "df20032432822f19144770af71ba4f88983e579ff402e375094ff097a734fc78",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-7ea89e3a078e1f30": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 8},"identity": ["transport, helicopter, kerosene, LTO cycle","transport, helicopter, kerosene, LTO cycle","GLO","unit"],"inventory_sha256": "8fd04401494ec87f7f1b7c3cdcce8ccaf147840a0521d706e00e8f9a9142b7af","metadata_sha256": "fd69783bae726aad964209cb29153e2a23b6a39afe4785632f724ededaaeb7bc","reference_outputs": [[1.0,true]],"role": "source"
@@ -287017,6 +288292,81 @@
         }
       }
     },
+    "bp-8392832991a8bc43": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "eb50ad5d07cff926e514e82ef055b112124bd0bcdc92b81b510a62ce04628b7b",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in DZ. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "DZ",
+            "cubic meter"
+          ],
+          "inventory_sha256": "4ee37a6e0f723dafdf513501b44a5c9734d76d897131cda3d9fce353a1edcebf",
+          "metadata_sha256": "855e5e68d5a8db43cb5e7cae98ebba39bdb1b048133b439bd85783aac8815f1f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "DZ",
+            "megajoule"
+          ],
+          "inventory_sha256": "204e77293361da968dc4e075304a758b24e06df7468e4286e4f271f0a57ba59d",
+          "metadata_sha256": "80f8df7cd340da6c988f4b8aadcb0ecc6acb9a748c1a5ea8641348496fa3fe34",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-8392c25100068e81": {
       "disposition": "reject",
       "family": "chemical product",
@@ -287447,6 +288797,81 @@
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 4},"identity": ["drying of feed grain","drying of feed grain","CH","litre"],"inventory_sha256": "8b3875878596b46fb54c1fc53641573bb34c3b2f0f89e68cd50ca876fce9d0e7","metadata_sha256": "b208c086cc2f50e9788d05814e4587a61f10fcdb90d25cdda74f7d9b1eadd073","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 18},"identity": ["Drying, natural gas","Drying, natural gas","NO","cubic meter"],"inventory_sha256": "c5ce4ec8571ebf0421365db7e198e03ba709b212c92839721866383cad36bf62","metadata_sha256": "89ed3af1f14ec773bdd6f16ed0afed559e7c95a2a9d032d3359e6d638b4bfc6f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-83cdd455fcf026b6": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "8723329703443989d9ecfae436c5ce236c76f50516519d54f95e4682f05d298d",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in CH. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "f11fc61bc6973b2bdfd161bc64f7573ae3ab1002f819bc85ae6e28c982082086",
+          "metadata_sha256": "b895416a6f423e59df6536cd3b5304b161465a6a4f16e85613f3680980d42b75",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "afdf96ddb2b330279e3705341d77f6fd8c05866d2bc7e477555b79bcde74a14a",
+          "metadata_sha256": "f1787073bb3e36584df53e1e8d4c09d02aa0a3b31f27dd78bdb30ee8f246af64",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -447623,6 +449048,81 @@
         }
       }
     },
+    "bp-cdefe5242c7c0ca6": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "d244c8c75e8fc8f13de8d19d9cdf3e8104bbe9619b42e3b93582afe8e2b6119c",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in QA. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "QA",
+            "cubic meter"
+          ],
+          "inventory_sha256": "d4032c4a040f908444fbe8e04b91db36cdb49f257e15d422558fd903cd0192e3",
+          "metadata_sha256": "e4e290af211dfe4b204e2cd2ced4a4a93a8401c443f29cbc5e7909a7a1a4c290",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "QA",
+            "megajoule"
+          ],
+          "inventory_sha256": "ebcf15a2fb08837737c3244ba57899c2ed9f27c196bcc38e4eb1438317f2e3aa",
+          "metadata_sha256": "c473dd1b516cdec1a838b8474bcbe0bb3b55ad946e93f19c8df9e8f08ccc92b3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-cdf1c60b21108007": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 114},"identity": ["market for heavy fuel oil","heavy fuel oil","RoW","kilogram"],"inventory_sha256": "6cd45de645de73e2afc45248f05622d4ba2e9951066b058f745e2662f1049c01","metadata_sha256": "783c07949bc14bf706483ec640959069da84f6e625ebb361269b3c72be3857b7","reference_outputs": [[1.0,true]],"role": "source"
@@ -460766,6 +462266,81 @@
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 36},"identity": ["concrete production, 35MPa, for building construction, with cement, CEM II/A","concrete, 35MPa","GLO","cubic meter"],"inventory_sha256": "0ad811cf20a2344747011db133d48e203c6525bdc7e635c4eb2d0fa35f8338cf","metadata_sha256": "4f144cc8631ec07cf1c396c906ad55759376ef37ddf4f11012be1f88406bc723","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["Concrete for building construction, CEM III, A, NPK A, primary, at plant","Concrete for building construction, CEM III, A, NPK A, primary, at plant","CH","cubic meter"],"inventory_sha256": "bc7261d8f369c6a38ad0684927c3fdeed9f6592dcfeca9c3ba4be1f4954c9d28","metadata_sha256": "d9724536a2a247e48fa5d57780f1a81ca7f2de4d0dfbcd223b4a20ab533cbd5a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-d47d41f001be78fb": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "6ff2f0d2201fdd7d88bded0680baa94da19b283b9b6287e9219b0a496cb16220",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in MX. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "MX",
+            "cubic meter"
+          ],
+          "inventory_sha256": "18505b80eabebbdb4f5f4d83c361b5ee8b7716125f07e9e0b950e03cea719564",
+          "metadata_sha256": "dd5de635bb58ff221dd14063c901aba212ed5ede9ea31870221529bc6a0ef90a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "MX",
+            "megajoule"
+          ],
+          "inventory_sha256": "2409e88f2f71c8e8016e7a1cbb171d65a71e1b87bff82debf6a30199dd9728d4",
+          "metadata_sha256": "91af1ab4eed1f79ffcb95ec6720580c65c5a6b08073d987ff8b779fd08ab67a2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -477502,6 +479077,81 @@
         }
       }
     },
+    "bp-dc1c67b4284cf022": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "86006c993b72f3188b61bb04953e65bc0e5ecb9a0556316357681e1b10cb6e00",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in NL. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "NL",
+            "cubic meter"
+          ],
+          "inventory_sha256": "e6b1221dcd428ff62f265d3ae2fd17dfde7100a4a9cb34b350957422261ae260",
+          "metadata_sha256": "3a7783a0afc5b1a39a510468769cbf6befbc52e42d91e133651c83111076d728",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "NL",
+            "megajoule"
+          ],
+          "inventory_sha256": "44e798014058712805ebaae08ff3ff78cac82e02e3f2fa8b1fe934a033e7b13d",
+          "metadata_sha256": "32bc5c93b6e7006c338db8abb834d4c1fa35d1868fb760a1d3f02e483580185e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-dc21e11b1af69b77": {
       "disposition": "reject",
       "family": "land use",
@@ -491044,6 +492694,81 @@
         }
       }
     },
+    "bp-e280cf6fd7ed9124": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "9460c9e578f43bc55ed1e117d12ce06611f2af5f6af0d97540fe47d84bd6cac4",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in CA. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "CA",
+            "cubic meter"
+          ],
+          "inventory_sha256": "9c0cb1f6919b3095458cd377da253aadb9a166fce6b3d7bf7700e71c6e82629d",
+          "metadata_sha256": "70dd55e4d0c1ed434884142d12a7a24ef67d7320ab0c51040540560230329d35",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "CA",
+            "megajoule"
+          ],
+          "inventory_sha256": "0e3df6294654574f32f6b3282b99d36471d65d8594d829c3104eb527debbc64c",
+          "metadata_sha256": "3481a81af426ca010457859c8d4084c30d9a1f5402d5ae8063c3c5416652e006",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-e283aec4d5428593": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 2","Sewer grid, class 2","CH","kilometer"],"inventory_sha256": "564fa8444069443257aec100bd397a9637337f2445baa93452951354d08ed790","metadata_sha256": "1dc5145f69b8386149ce0c8a73536104dfdc75417348925220aac37a42189475","reference_outputs": [[1.0,true]],"role": "target"
@@ -492504,6 +494229,81 @@
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 54},"identity": ["maintenance, passenger car, electric, without battery","maintenance, passenger car, electric, without battery","GLO","unit"],"inventory_sha256": "ba756ab47a8bbab1c6370a9185e89448f0a8299dd51a03a974d6e4d2a8a78960","metadata_sha256": "8aadff75688b784dce9101b1fc6a5c2664a66b904cb6c0d2c9bcff952cf0d616","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Maintenance, electric scooter, without battery","Maintenance, electric scooter, without battery","CH","unit"],"inventory_sha256": "8a4db95e04d40e75825037c8b108737581473b3f69691abfb5eb60fcd951a9d3","metadata_sha256": "bb7a3009e1012c0e8a49ea0df907174e5690e6bdf31ca9aa463b1f89eb8d035b","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-e33fb26e8652f60d": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "dbb7aa5bcfe5182d39a335b5e9f14f4c05f2ca3b515ec32a547fb13acfd69803",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in JP. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "JP",
+            "cubic meter"
+          ],
+          "inventory_sha256": "72dccf64a06490e9cc3e7e7e3ad1cb846d3b089906201364c21bb4f19078e8ff",
+          "metadata_sha256": "6baa929b9abdee54f6cfe59eaf0f41a47530e881c14ed632556732999f45d551",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "JP",
+            "megajoule"
+          ],
+          "inventory_sha256": "aab256c8f3f7815798571ab7737f9e99fb0c0e2649fb10eec9bfbf573b828f7b",
+          "metadata_sha256": "2b10ef04fdfafbd228823a21ea44e5d4c3e0fd151559a483391d7ff4e03a9f20",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -526457,6 +528257,81 @@
         }
       }
     },
+    "bp-f2ef0ea026208f2e": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "14c55c67736dd92859711e18ad3de08a1c66bc4d7b7ed14ec469927dba3250df",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in IR. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "IR",
+            "cubic meter"
+          ],
+          "inventory_sha256": "966f0767a9ec2fb8b4774342b761a5b6ae44363157b3be928379cd29d543a80c",
+          "metadata_sha256": "9173edd1a5b0b271f93b12674a6de5bef618c733d048c364f69d701d029b5053",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "IR",
+            "megajoule"
+          ],
+          "inventory_sha256": "c6d5faa50485afd5f5f4467cdeee41ab5f9606227550d1028fa677f7275f6ae2",
+          "metadata_sha256": "9fc844c417b390925df4e6d7ca15257f572ff18ee0d2f5f70dd0d6119f5f8ee7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-f2f00cf46a431d54": {
       "disposition": "pending",
       "family": "iron ore pellet quality and production geography",
@@ -535431,6 +537306,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for maintenance, intermodal shipping container, 45-foot, high-cube","maintenance, intermodal shipping container, 45-foot, high-cube","GLO","unit"],"inventory_sha256": "5f7cd004b7f65b9ed93bec48b64b696382cacc3900c52118abba614656ef5ec2","metadata_sha256": "bec5cf0691d7941bf481929e0c04f290da9d97b179ee8aa25098bd7348707851","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Maintenance, scooter","Maintenance, scooter","CH","unit"],"inventory_sha256": "f63ac3858443fc80c1f71aceb6032e883af0530d6661c7afcf3c7bf59c8f0b52","metadata_sha256": "0e6fa9c22da25a53fdc22870645f542f9d485a4e8af1cddf6ba4f2f577741abd","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-f6e0a3f70b122bc1": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "5c8f545a1e917b40a4a6134f04d628373ad7f6715de4a9b6722a91b5bdbaf92a",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in LY. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "LY",
+            "cubic meter"
+          ],
+          "inventory_sha256": "2062966c5b2a68fd377e9885ac230525de95ccae9b5857dcf90bbfade35c856e",
+          "metadata_sha256": "86b243c71f8e7960f1ec16f3a2e9deef8ac55c49bc3b915c4ee50b69a8f60de5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "LY",
+            "megajoule"
+          ],
+          "inventory_sha256": "1230f804107fb5a76b72972e485d705e59f7aee940fa48d2c976800b74f7e41f",
+          "metadata_sha256": "7b0e6f8f4c914ae4ebdcb17171205efa487ae01b67524793ceb0f17090022393",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -546659,6 +548609,81 @@
         }
       }
     },
+    "bp-fc9d8ebe89ee9198": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Pipeline, natural gas, high pressure distribution network",
+            "Pipeline, natural gas, high pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371",
+          "metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "33786458933702a1119676cdb92b21868ce36ae9bda6e82fc193a7b760252515",
+      "reason": "Both inventories supply natural gas at high pressure to consumers in CA. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "CA",
+            "cubic meter"
+          ],
+          "inventory_sha256": "4e510eadf98e5ec3951e3963bd51111bd896b3ab35e4e58c78224411f2e1b76c",
+          "metadata_sha256": "3c9d7e2802f307e3cf761172c1a04c1aa405d468f1d4d1dd17c4910451d8ed83",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Natural gas, high pressure, at consumer",
+            "Natural gas, high pressure, at consumer",
+            "CA",
+            "megajoule"
+          ],
+          "inventory_sha256": "392010590076a3b9b967cead820db558ce95dd27280fe7d2ea6ae1c75c4b5943",
+          "metadata_sha256": "864847e45362ef162f50a8fc50d69c80d6760114ae41a63242defdcc94ffb8f7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-fc9dfbb3a9e830e1": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 36},"identity": ["market for electricity, high voltage","electricity, high voltage","DE","kilowatt hour"],"inventory_sha256": "03fa651537adbd580cb21ea2bf482375bdf8756e9b002a0aac724da46e48ddc7","metadata_sha256": "5251c128f43fbc129a24f4971fb9e35333d2b6ca5d8f0cb93095a95a4fa9fb72","reference_outputs": [[1.0,true]],"role": "source"
@@ -546975,6 +549000,81 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["natural gas, high pressure, import from FR","natural gas, high pressure","CH","cubic meter"],"inventory_sha256": "1ce843a3548d3ad66f6be71773ef885870ef129094763b70c53e75908073f3eb","metadata_sha256": "052258b9df629d7b2428a51b4dd894c55563e31a0c7d025517b363275e6c2afc","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-fcc8499d54091163": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 18
+          },
+          "identity": [
+            "Pipeline, natural gas, low pressure distribution network",
+            "Pipeline, natural gas, low pressure distribution network",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7",
+          "metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "country-level delivered gas with documented net heat",
+      "fingerprint": "5b44ebcbbdc402eff8d6f3bf597de8880b50811273a19c66316a4af746c51f18",
+      "reason": "Both inventories supply natural gas at low pressure to consumers in GB. The exact ecoinvent 3.12 production reference declares 36 MJ net per recorded cubic metre. Use that energy per source reference directly against the native megajoule. The native model keeps its own supply and imports, network, leakage and compression assumptions. The model applies Swiss network assumptions to national supply mixes.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for natural gas, low pressure",
+            "natural gas, low pressure",
+            "GB",
+            "cubic meter"
+          ],
+          "inventory_sha256": "1f53432807d5bad986ed13a35fd166fb2a06cc1fa308d9dbbe6c80f910aed9c6",
+          "metadata_sha256": "6f9b6f20ac396a32c3cf1fe23df17abba4b0c8e8e45c94df2ee813ee6baa0084",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Natural gas, low pressure, at consumer",
+            "Natural gas, low pressure, at consumer",
+            "GB",
+            "megajoule"
+          ],
+          "inventory_sha256": "45898b10ed09cb5c8044d2d0077d5cda8bf558a72918afd1f8c91b3c125a6948",
+          "metadata_sha256": "004653891bf0233dcd2880140310f56c80002f8d2faead6309d1e1d8cf73a93f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

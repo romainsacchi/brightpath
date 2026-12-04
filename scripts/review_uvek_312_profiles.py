@@ -8,12 +8,14 @@ from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.background.uvek_quality import load_uvek_quality_review
 
 
-def compile_312_direct_rule(resource, rule, evidence):
+def compile_312_direct_rule(resource, rule, evidence, *, conversion_factor=1, units=None):
     """Compile the newer exact-profile decision from the quality ledger."""
     decision = load_uvek_quality_review()["decisions"][rule["id"]]
     fields = ("name", "reference product", "location", "unit")
     target = dict(zip(fields, decision["witnesses"]["target"]["identity"], strict=True))
-    if target["unit"] != rule["source"]["unit"] or any(
+    source_unit = rule["source"]["unit"]
+    expected_units = units or (source_unit, source_unit)
+    if (source_unit, target["unit"]) != expected_units or any(
         witness["reference_outputs"] != [[1, True]] for witness in decision["witnesses"].values()
     ):
         raise ValueError(f"Expected matching positive unit reference outputs for {rule['id']}.")
@@ -22,7 +24,7 @@ def compile_312_direct_rule(resource, rule, evidence):
     profiles = result["reference_flow_sign_review"]["profiles"]
     entry = {
         "source_profile": profile,
-        "conversion_factor": 1,
+        "conversion_factor": conversion_factor,
         "target": target,
         "technosphere_information_loss": None,
         "review": {
@@ -46,10 +48,10 @@ def compile_312_direct_rule(resource, rule, evidence):
     return result
 
 
-def apply_312_direct_review(resource, rule_ids, evidence):
+def apply_312_direct_review(resource, rule_ids, evidence, **quantity_basis):
     """Replay approved profile overrides without changing other source profiles."""
     pending = [
-        (rule, compile_312_direct_rule(resource, rule, evidence))
+        (rule, compile_312_direct_rule(resource, rule, evidence, **quantity_basis))
         for rule in resource["replace"]
         if rule["id"] in rule_ids
     ]

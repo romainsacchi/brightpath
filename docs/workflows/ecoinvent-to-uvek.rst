@@ -73,6 +73,15 @@ kilowatt-hours and apply the native generation mix, transmission losses
 and infrastructure.
 `UVEK electricity mix update <https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf>`_.
 
+The reviewed 3.12 country markets for high- and low-pressure natural gas
+now use the corresponding UVEK supplies at the consumer. Each source
+reference declares 36 MJ of net energy per recorded cubic metre. These
+mappings express that energy directly in the target megajoules. The
+native supply mixes, imports, network assumptions, leakage and compression
+remain in the UVEK inventory. This basis applies to the exact reviewed
+3.12 references. Existing volume-based decisions have their own evidence.
+`Life cycle inventories of natural gas transport and distribution, sections 5.4 and 6.4 <https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf>`_.
+
 Experimental CLIC supplier fallbacks
 ------------------------------------
 

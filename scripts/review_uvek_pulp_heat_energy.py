@@ -10,8 +10,10 @@ from brightpath.migrations.schema import intern_review
 
 if __package__:
     from scripts.review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
+    from scripts.review_uvek_ferrosilicon_gas import COUNTRY_GAS_312, compile_country_gas_312_rule
 else:
     from review_uvek_312_profiles import apply_312_direct_review, compile_312_direct_rule
+    from review_uvek_ferrosilicon_gas import COUNTRY_GAS_312, compile_country_gas_312_rule
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pulp_heat_energy_review.json"
@@ -43,11 +45,12 @@ def apply_pulp_heat_energy_review(resource, root=ROOT):
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
         compiled = row["compiled_rule"]
         if parent not in (row["original_rule"], compiled):
-            if row["rule_id"] not in HIGH_VOLTAGE_312 or parent != compile_312_direct_rule(
-                resource, compiled, HIGH_VOLTAGE_EVIDENCE
-            ):
+            if row["rule_id"] in HIGH_VOLTAGE_312:
+                compiled = compile_312_direct_rule(resource, compiled, HIGH_VOLTAGE_EVIDENCE)
+            elif row["rule_id"] in COUNTRY_GAS_312:
+                compiled = compile_country_gas_312_rule(resource, compiled)
+            if parent != compiled:
                 raise ValueError("Pulp heat energy parent changed; repeat review.")
-            compiled = deepcopy(parent)
         pending.append((parent, compiled))
     for key, expected in review["recipe_dependencies"].items():
         if resource.get("recipes", {}).get(key) != expected:
