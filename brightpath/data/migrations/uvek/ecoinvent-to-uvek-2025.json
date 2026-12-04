@@ -142759,6 +142759,37 @@
       "reference product": "electricity, medium voltage, aluminium industry",
       "unit": "kilowatt hour"
     },
+    "clic-south-china-lead-slag-disposal-with-collection": {
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR2_Pb_CN_South rows 41 and 46–56, residue disposal and reference basis)",
+        "https://zenodo.org/records/24278693 (CLIC 4622 and 4623, signed residue masses)",
+        "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=23 (Table 4.4, residual landfill road distance)",
+        "Exact ecoinvent 3.12 lead slag disposal market and UVEK 2025 dry slag landfill and freight suppliers"
+      ],
+      "inputs": [
+        {
+          "amount": 1,
+          "location": "GLO",
+          "name": "Disposal, lead smelter slag, 0% water, to residual material landfill",
+          "reference product": "Disposal, lead smelter slag, 0% water, to residual material landfill",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.05,
+          "location": "RER",
+          "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        }
+      ],
+      "location": "GLO",
+      "name": "Treatment, lead smelter slag, residual landfill with road collection",
+      "rationale": "The South China workbook uses the same lead-slag disposal market for metal refining and for the process labelled effluent treatment. Both recorded masses represent the study's solid residue disposal proxy. The market uses a dry lead-smelter slag reference and sends it to residual landfill with road collection. Use the native dry lead-slag landfill plus a documented 50 km default lorry haul, which approximates the original collection boundary. The actual residue moisture, site disposal or recovery route, fleet and distance are unknown. The native landfill uses Swiss infrastructure and leaching assumptions. Keep the archival negative waste demands on their original mass basis and convert their signs once for the positive treatment output. The effluent process input and output amounts are per kilogram of refined lead, so do not interpret the slag mass as a mass of wastewater.",
+      "reference product": "lead smelter slag treatment",
+      "unit": "kilogram"
+    },
     "clic-southwest-china-medium-voltage-electricity": {
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite, medium-voltage demands)",

@@ -29,11 +29,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "activated-carbon mixture. Confirm the spent sorbent composition and receiving treatment before "
         "reusing a generic mineral-waste landfill."
     ),
-    ("bp-ac5bc38712aa35c5", 4623): (
-        "The South China effluent-treatment activity uses a slag market with collection and transport. "
-        "The approved dry slag landfill is an at-gate service. The residue's origin, moisture and "
-        "destination still need confirmation."
-    ),
     ("bp-454fe7a83cbaa613", 4604): (
         "The German workbook assigns two separate outgoing masses to one basic oxygen furnace slag market. "
         "Its route table gives no furnace type. Identify each residue and confirm disposal or recovery before "
@@ -20756,6 +20751,55 @@ def _reviewed_taycan_thermal_paste():
     }
 
 
+def _reviewed_south_china_lead_slag():
+    """Preserve dry slag disposal and collection for the South China lead inventory."""
+    reason = (
+        "The South China workbook uses the same lead-slag disposal market for metal refining and for the "
+        "process labelled effluent treatment. Both recorded masses represent the study's solid residue "
+        "disposal proxy. The market uses a dry lead-smelter slag reference and sends it to residual landfill "
+        "with road collection. Use the native dry lead-slag landfill plus a documented 50 km default lorry "
+        "haul, which approximates the original collection boundary. The actual residue moisture, site disposal "
+        "or recovery route, fleet and distance are unknown. The native landfill uses Swiss infrastructure and "
+        "leaching assumptions. Keep the archival negative waste demands on their original mass basis and "
+        "convert their signs once for the positive treatment output. The effluent process input and output "
+        "amounts are per kilogram of refined lead, so do not interpret the slag mass as a mass of wastewater."
+    )
+    evidence = [
+        RAWCLIC_LEAD_WORKBOOK + " (PR2_Pb_CN_South rows 41 and 46–56, residue disposal and reference basis)",
+        "https://zenodo.org/records/24278693 (CLIC 4622 and 4623, signed residue masses)",
+        "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/"
+        "overview_methodology_ecoinvent%20version%202.pdf#page=23 (Table 4.4, residual landfill road distance)",
+        "Exact ecoinvent 3.12 lead slag disposal market and UVEK 2025 dry slag landfill and freight suppliers",
+    ]
+    return {
+        "recipe_id": "clic-south-china-lead-slag-disposal-with-collection",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Treatment, lead smelter slag, residual landfill with road collection",
+            "reference product": "lead smelter slag treatment",
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native(
+                        "Disposal, lead smelter slag, 0% water, to residual material landfill", "GLO", "kilogram"
+                    ),
+                    "type": "technosphere",
+                    "amount": 1,
+                },
+                {
+                    **_native("Transport, freight, lorry, 16t-32t gross weight, fleet average", "RER", "ton kilometer"),
+                    "type": "technosphere",
+                    "amount": 50 / 1_000,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def _reviewed_araxa_industrial_effluent():
     """Represent treatment and measured outlet releases for the Araxá niobium inventories."""
     reason = (
@@ -21241,6 +21285,7 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        ("bp-ac5bc38712aa35c5", 4623): _reviewed_south_china_lead_slag(),
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
         ("bp-35c7a09fc71ff9db", 4804): _reviewed_mountain_pass_separation_brine(),
