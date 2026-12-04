@@ -11762,6 +11762,16 @@ silicon quantity still needs confirmation.
 `SHIFT6m original LCI deposit, LED process <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `UVEK ICT inventories, LED input table 8.4-27 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
+The SHIFT6m OLED precursor inventory (4059) retains its aluminium
+sulfate question. The original archive carries the same mass and names a
+supplier on an active-salt basis. Treating the amount as a 4.33% aluminium
+solution gives an aluminium dose close to the metal in the reported product
+output. Treating it as anhydrous salt gives roughly four times that amount.
+Confirm the basis of the recorded amount and the role of the separate water
+purchase before applying the native powder mapping.
+`SHIFT6m original LCI deposit, LP:Alq3 process <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`PubChem, aluminium tris(8-quinolinolate) formula <https://pubchem.ncbi.nlm.nih.gov/compound/16683111>`_.
+
 The three aircraft furnishing inventories still require flame-retardant
 flexible polyurethane foam. The native general-purpose foam uses TDI
 and polyols. The European foam eco-profile identifies a distinct

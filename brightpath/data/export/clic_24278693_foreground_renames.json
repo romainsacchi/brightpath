@@ -1402,6 +1402,29 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for aluminium sulfate, without water, in 4.33% aluminium solution state",
+        "aluminium sulfate, without water, in 4.33% aluminium solution state",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.9921,
+      "basis": "The SHIFT6m source carries the same aluminium sulfate exchange as the archive. It gives no explanation of the mass basis. If the number denotes 4.33% aluminium solution, the aluminium dose is close to the amount in the reference product. Reading it as anhydrous salt implies roughly four times the aluminium in the output. Confirm whether the original data used the solution mass and whether the separately listed ultrapure water already covers dilution before substituting powdered aluminium sulfate.",
+      "links": [
+        {
+          "consumer_id": 4059,
+          "consumer_publication": 6260,
+          "exchange_index": 4
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (lci-shift6m_20022025.zip, process f5b8a43f-8f92-45f9-bd8f-5e8513bfcd40, SHA-256 ba461e3e83a5d50ce9d528b23e5f3848ff47693ba5aa856246f1ac934366f3e3)",
+        "https://pubchem.ncbi.nlm.nih.gov/compound/16683111 (aluminium complex formula)",
+        "https://zenodo.org/records/24278693 (record 4059, publication 6260)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for soda ash, dense",
         "soda ash, dense",
         "GLO",
