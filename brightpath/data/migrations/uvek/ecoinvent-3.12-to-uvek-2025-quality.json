@@ -24588,10 +24588,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "ab98aabdc045dc0504f000bbc518fcb7d0dea88e403988881b037bc517844557",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["board, softwood, raw, kiln drying to u=10%","sawnwood, board, softwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "bb15348bc6bac33f2bc7e23a5158153f99cbb44dc44cafc71ac9eb3d2cb3cf5a","metadata_sha256": "93c639104707b29fc7d7bf3a3ed0830374e48369d045caa976545976718a226f","reference_outputs": [[1.0,true]]
         },
@@ -26217,10 +26218,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d4c9ee647b7ca884561de09552ca280e1188175f6fe4b5a97a0d6bb19e4918f","metadata_sha256": "69c986d72e30695a72c4e209cad0cdc8b0000b65446cd1e7b47aa70f72074933","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "8e13340177fe8b2f0225ecd4c0b0773a5961c67f7afc01a4b2bb9a0d6b112fdd",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a lath at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing laths at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, lath, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "c0567132452ec0808947561c031e251ff6c4d9a5f0381f811bf556627e14fa4a","metadata_sha256": "b8e0e7444276fdaf8961b4145d927f8805449f1c8eb2a43a344967f530d52e83","reference_outputs": [[1.0,true]]
         },
@@ -29253,10 +29255,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "f76670ebe2191aa0fa4e97523f54dd73ef326994756a8a3b956429773da60d09","metadata_sha256": "5b976f86955d0d72b03b107b82c5041619294734f034df4ea57ec0af9d6e2638","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "2a229d15ce3fbab5ee51cb568bc93a3f34c4bdcea345dfa3c0629ac1063583f6",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a beam at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing beams at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, beam, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "f2b97b775d9c766563ca0e5eb21095263056107e536a4c30ada78f003de08e21","metadata_sha256": "a3ea04554f310fa093d10ba0436ae2ff65392193d50082c1ca4b81dbc0109544","reference_outputs": [[1.0,true]]
         },
@@ -43130,10 +43133,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "5dfb64fcd5788dd010b6919adeca06f01ae96f4a3b7b32082ceeb3bd96e49d97","metadata_sha256": "9ad818a1a3423e0bb8bcadd7bb05d7b58a8a9156246d2bd081d442d290659c89","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "8b2cb7f0620dc29a3832b84b8b63dad68d4bcc5096355bce57f3b7073749a736",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a beam at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing beams at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, beam, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "f50c6053c1fc90b4b360ab344e34b465673ce32d1ebc34179fbf9256a710a0bd","metadata_sha256": "805744acc88e25accdefc30428c3006d2b7a615a97a2f4fb0ba3d2b950f35d44","reference_outputs": [[1.0,true]]
         },
@@ -43438,10 +43442,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d4c9ee647b7ca884561de09552ca280e1188175f6fe4b5a97a0d6bb19e4918f","metadata_sha256": "69c986d72e30695a72c4e209cad0cdc8b0000b65446cd1e7b47aa70f72074933","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "eaed758ae19ff8fc7974d88ea6d9f79b7c43e59506ea0e77cb32be2c321912bb",
-      "reason": "Both supply planed hardwood lath at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood laths at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, lath, hardwood, u=20%","sawnwood, lath, hardwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "7b448502b009bedd439600a0a7bb5b63d47805f72e46e29eca715e38552a17e3","metadata_sha256": "f5ea35db8f88ea5382ea576722a96f263b7e173389f731b74472316ac762f187","reference_outputs": [[1.0,true]]
         },
@@ -61169,10 +61174,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "65f83311e6d9cabaef46e34f9e0336eaaaecea06d22758f856ddd1225ca989d4","metadata_sha256": "8cde4aca8a47750ad616c03e4d066db6c89ccbef90eb78479f450d270490a296","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "c8cfb24e74e364a8be87c89902da6344c73a92150e303698a9d7d5d47bc3e80d",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a board at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing boards at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, board, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "fda94d7aac6478e2460262965029c36fcd6ef65dfe150f9c369f2bcd21dfb130","metadata_sha256": "fafdb51de6916fadf2d700758a1ba530a7dfc2c3bcdc72d66ba5798ce3bcdaed","reference_outputs": [[1.0,true]]
         },
@@ -74433,10 +74439,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "f76670ebe2191aa0fa4e97523f54dd73ef326994756a8a3b956429773da60d09","metadata_sha256": "5b976f86955d0d72b03b107b82c5041619294734f034df4ea57ec0af9d6e2638","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "7f9913c57121de873b62ccb6ddbc8a61161b3891531b39400551a7943860cee4",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a beam at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing beams at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, beam, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "bb4cf134ec415ec933068ebb5e7c95319c38e306d6ccc1db3923371a8bc66217","metadata_sha256": "711da6b8c80bdd620026c0bdb4ab7d2a345b549e615f472b8003d73ec718c8b8","reference_outputs": [[1.0,true]]
         },
@@ -95971,10 +95978,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "df4bd899f46880cb84b1f32c96fa203d9df04985d73e1014cc7b1afc9cd1bdf1",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["beam, softwood, raw, kiln drying to u=10%","sawnwood, beam, softwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "752fdeceadfeb0c3b7268c4e708a14e4df02a723613950faa79ceebb8edc92dd","metadata_sha256": "f7968404e1bb69538c52447b4d33be7d096afe1ae3ab3d1cdd1ef23022ad333a","reference_outputs": [[1.0,true]]
         },
@@ -96855,10 +96863,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "c5acb4bc2f1c9714470395db240a18e647f243f94ae8d23719a23e8423be1207",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["lath, softwood, raw, kiln drying to u=10%","sawnwood, lath, softwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "b3f73036fa739b0322f0ee1f17ca30aa2db9354d931a0f089d3b554dd17d9e8e","metadata_sha256": "91815489e381a7e2f21491fcf0a64dba0d300479c1c4d09f3360374af957f7be","reference_outputs": [[1.0,true]]
         },
@@ -97147,10 +97156,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "1ec6d883feb7f8f76e755efb9252e2f27397f808eaa757d67d32e15bb3e44707",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["board, hardwood, raw, kiln drying to u=20%","sawnwood, board, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "349028980a118283ddcbdb8d1cf391fcc049b597a35929667d4f6b5435b026b7","metadata_sha256": "ff28052a738def59826a40de320e5d8800b588900057939327be3a57ef45289e","reference_outputs": [[1.0,true]]
         },
@@ -98792,10 +98802,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "577623a54c9060a69d23f261d1be0491d58354a8d13f24d9b4ec26d42f26b1e5",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["board, softwood, raw, air drying to u=20%","sawnwood, board, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "dcf1de7202bd31d92739f5c15a13c24686583fa6e872254b1c2948137fde6a37","metadata_sha256": "c511330142c52a1c72e1514475f54092aac66205902e7dcd7aff8bfceb60e235","reference_outputs": [[1.0,true]]
         },
@@ -100956,10 +100967,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "7e7cf092fe8f2f69b9f7f9ea48a964e3c17082afa5167dd731516314334e0b7b","metadata_sha256": "bf73888807201fff7087935f91d98a82a7b6081ab50955ef15bf718f7429a4ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "08af71e0e594762469ce81828fcfc126a91c9560ebfb2b2d4e85c92612886b3a",
-      "reason": "Both supply planed hardwood board at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood boards at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, board, hardwood, u=20%","sawnwood, board, hardwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "d9df19cc6a0adc2176c07277afe5edde87f66916c7d9099afe74a7d646de482b","metadata_sha256": "2265d49609e65cbf6a23a5e80149ede5531dded8883491012240b455252e4497","reference_outputs": [[1.0,true]]
         },
@@ -104852,10 +104864,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "db6fd860b5dd66bccfc36b225bf1d2b9d066efb98d19e7b79f3ade655be30bd7",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["board, hardwood, raw, kiln drying to u=10%","sawnwood, board, hardwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "f7fe5506a0c1e44f946c6d46cc87ee6ccc50963e4ba08cb18e1f33f7d4bc9c05","metadata_sha256": "049ac1aad19d6d15fe51ebaec733e1a182f814e00f58b0687e033bbfb28c2922","reference_outputs": [[1.0,true]]
         },
@@ -105326,10 +105339,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "f505c0e55177884b6576b5eedd15b159b8e50b6c314a4b010bb5085a518df45e",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["beam, hardwood, raw, air drying to u=20%","sawnwood, beam, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "781461bdfabb4d571b2d97f6f853f3cdf10444a4234500792d2cfb28a0589ace","metadata_sha256": "be3047fbb57ff5f5e187a7bbc3ef95706124ef3350093db14f6694b3db307623","reference_outputs": [[1.0,true]]
         },
@@ -108323,10 +108337,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "24aba69dc0991c9de6ac9881d1a67ea13f43bc373b1c7ef5825ddbaa736182f7","metadata_sha256": "8cd1e9277e17c15206deb614f494ee3d43ece04d146326214135e120ff21e05c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "79611e8297323c74c0138590e2b7a970e3bc857ea149310ae7e2f7fe0dae99e2",
-      "reason": "Both supply planed softwood lath at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood laths at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, lath, softwood, u=10%","sawnwood, lath, softwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "7e1edf04ae2cc4505feb4c4c9243b12e467f0fc57b4f4600b4d22cff162226e9","metadata_sha256": "a1d14535a24444418aa3a6fe2c97fe48983f75e046d0f7d2d514021e1a74e725","reference_outputs": [[1.0,true]]
         },
@@ -109022,10 +109037,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "32a1b307d7afac13b263b914b32ff0b6b1eab517ca368e3deb0a3170fce3087e",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["lath, softwood, raw, kiln drying to u=20%","sawnwood, lath, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "295c6420931ea2302dcc3f8c62ef6e72028ac70f17b5fa920b0cac9d51c12d67","metadata_sha256": "3f131dce000f60ddb0759a0c98716339b1fad378878d170eed32915291585d0b","reference_outputs": [[1.0,true]]
         },
@@ -126465,10 +126481,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d447e81aa5013c161381b9dd80c500db6d0842166045be1e9116da6ce6b64de","metadata_sha256": "42fbdb51e609c3e0c065d413930f84df0f314ee85b25ecc328682902470222d9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "97aa226abc21a6f0bfa8a0de37bd3389afa717816a60ea08ace0c430e6d16be4",
-      "reason": "Both supply planed softwood board at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood boards at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, board, softwood, u=20%","sawnwood, board, softwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "e2a162f839838f293992dfcd6f2c72ef73909eb5dffb047abea00aab78a159ff","metadata_sha256": "0d8544a246c9f9a2d8b06538c72330b349c6dbc845ed97904a14a12c4d344980","reference_outputs": [[1.0,true]]
         },
@@ -130172,10 +130189,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "62845e3cd8219934fe06747fd8f0ec7a32a7b314611422b3540ed8e3fe9bac10",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["lath, softwood, raw, kiln drying to u=10%","sawnwood, lath, softwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "8fa0d20d1326c1da401eaf33f0a5aabba8ff07ca9343dd8b5f91bbbfdc76e6ef","metadata_sha256": "13e8fce745eaadd89f5414c9775f135c66d63bcc4bc171c08d2baaf7233976c5","reference_outputs": [[1.0,true]]
         },
@@ -130493,10 +130511,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "4d4e208a0491d91c474b1e83c5983f306cc66784c027a4158302f2024b22bf21",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["board, softwood, raw, air drying to u=20%","sawnwood, board, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "909a0d2c31a2ed274ae7e3ac230ffeb48e2ab20599222f89f6bad488ac21ba43","metadata_sha256": "c65ddf02d95782af597a3f9b802760ba83e4e146e8c6a6c8983875d2eef40513","reference_outputs": [[1.0,true]]
         },
@@ -131520,10 +131539,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "83858e928bb1da90dfff2cc5cb61de63186405bb9affce168f1bee737c7f0cf8","metadata_sha256": "ff5007b3150f1bcaf9f1006f1616e1709927a5ad160f3aba30f92e0eb19c767e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "a0034ad42d21c7372bcb545cdad3d2785c38c3b78767c8a4ae3c097ec712ba1a",
-      "reason": "Both supply planed hardwood lath at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood laths at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, lath, hardwood, u=10%","sawnwood, lath, hardwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "f2560cc8efaba22c4407404f95a9d6603f006550728aee346d3ee1ca64eebbab","metadata_sha256": "546513f3afa554f1dc5002f51d035bf2c006ed7166987e3e9d75d8b84482ebb6","reference_outputs": [[1.0,true]]
         },
@@ -133029,10 +133049,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "f4b105dc4ba0877235bd97b4c55983ffd4211269ab049b67510ae95b948076c2",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["beam, softwood, raw, air drying to u=20%","sawnwood, beam, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "0bf844d245580adcfa558cd59899fab5f162195123583cb423282360693de291","metadata_sha256": "1b1cdb96f1459c413b34b8ce0537326c566a41df54e133c1ddc772dc05340bb1","reference_outputs": [[1.0,true]]
         },
@@ -134179,10 +134200,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "24aba69dc0991c9de6ac9881d1a67ea13f43bc373b1c7ef5825ddbaa736182f7","metadata_sha256": "8cd1e9277e17c15206deb614f494ee3d43ece04d146326214135e120ff21e05c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "f32e6e9147ca78e2b705ecbdff4fcbadf999fde10e6a0c933ed1c974560a5f26",
-      "reason": "Both supply planed softwood lath at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood laths at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, lath, softwood, u=10%","sawnwood, lath, softwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "d9e8bdf0c700935c75537663230caf447d68326e6f6d82c320525c30e4d47af6","metadata_sha256": "3252addd9fdd308b61ee0e40788d0dcf0f40f62c098476ab30a923ba8c31fd19","reference_outputs": [[1.0,true]]
         },
@@ -135500,10 +135522,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "1befe8723deeeeec6fb98d27c48b437fd5052c3b50bc25777e9a05981f471673",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["lath, softwood, raw, air drying to u=20%","sawnwood, lath, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "1bdb6a0ae6dde73cf37458cd79cd01c9978d66f99cb7a9a5296c1a3aecb29e5f","metadata_sha256": "3361ec53f9e62fad999b40a279add2187c1db31237aadb183e304eff556d5d8f","reference_outputs": [[1.0,true]]
         },
@@ -137011,10 +137034,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "5dfb64fcd5788dd010b6919adeca06f01ae96f4a3b7b32082ceeb3bd96e49d97","metadata_sha256": "9ad818a1a3423e0bb8bcadd7bb05d7b58a8a9156246d2bd081d442d290659c89","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "617640dec297d89a88c58933cbacba4624b5e7caea392f304eade88f31a53e3e",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a beam at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing beams at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, beam, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "45623061cb22aa0560f885de935688d814cccd41fa552ad722e121de6991d070","metadata_sha256": "9375f6ce008b7d8a56feb22419133c5e3b7b77b8cf513f7784e040862adb01d6","reference_outputs": [[1.0,true]]
         },
@@ -161272,10 +161296,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "65f83311e6d9cabaef46e34f9e0336eaaaecea06d22758f856ddd1225ca989d4","metadata_sha256": "8cde4aca8a47750ad616c03e4d066db6c89ccbef90eb78479f450d270490a296","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "66fe89b153e21dbe2376e152a17879b4db99d45fbbbf26576eefd88cfd4348a9",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a board at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing boards at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, board, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "0622ba7da30184e9f8049e4457fbcc87186103f76aaba277a99aaa077f4572d7","metadata_sha256": "fc71507badde5bda9d63ee5e5f33631cf334a14157910488ff5b3ad76f1ef1e5","reference_outputs": [[1.0,true]]
         },
@@ -162115,10 +162140,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "7e7cf092fe8f2f69b9f7f9ea48a964e3c17082afa5167dd731516314334e0b7b","metadata_sha256": "bf73888807201fff7087935f91d98a82a7b6081ab50955ef15bf718f7429a4ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "47294ddcdeac7681500166743fa2186edb2769d30630d18207e866fa75126636",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a board at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing boards at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, board, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "1afc8abf30c7ce1c5c5a1607f436ffa441a8e06165ca1d9a9f5e475404a308bf","metadata_sha256": "849432b027180bb35f3ee7275fe1ed1ec0eb01baf2e0ea17d53a10a05469d0ff","reference_outputs": [[1.0,true]]
         },
@@ -165950,10 +165976,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d447e81aa5013c161381b9dd80c500db6d0842166045be1e9116da6ce6b64de","metadata_sha256": "42fbdb51e609c3e0c065d413930f84df0f314ee85b25ecc328682902470222d9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "315a4a7bd1fed81fd1efcd68d1252de67ba78411cc4a5301d35ddd86793e9645",
-      "reason": "Both supply planed softwood board at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood boards at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, board, softwood, u=20%","sawnwood, board, softwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "34e5ac7f77347636d0ccd4e4cdb6303d29f8155328bbec38c2c64c1bc9409f51","metadata_sha256": "8f7f02fd260ff700533fbd4dabea545b73a3f4080e2221282030e106e5612d9b","reference_outputs": [[1.0,true]]
         },
@@ -169207,10 +169234,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "128d5981e133b432bcfc38d5cf85afbf94b6571cd45ba61a7b1919927f53457c","metadata_sha256": "d3ed2730dfe9ffb99ad7c837d68150efad7a10b0c74d0237d84c399f3c2a65ba","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "812656dbb0c3bbacd52f2300f428e0916bf3368bd51c2cdfa0de0463a3a21054",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a beam at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing beams at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, beam, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "f5992529ee4ab80381ea794533ab6c9bce087c5a59acde024da259155c3ac814","metadata_sha256": "0fc323d27b206b007d29e8b53c7e7754de155c5b77b76f86d889f76f93255ef1","reference_outputs": [[1.0,true]]
         },
@@ -169620,10 +169648,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "f24dc2d82858714c30578d6f6a7fc4368d8d3253c4579acc2a53f80e316fa737",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["lath, hardwood, raw, kiln drying to u=10%","sawnwood, lath, hardwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "bfe015b0d0a213f898508f9453aff947e9eb9abe56bd98816a27410c432de0f5","metadata_sha256": "863df62222f064977af633bfd5bfc8cfa76b1b306d1c2ee81424dfcb2db6c2d1","reference_outputs": [[1.0,true]]
         },
@@ -170107,10 +170136,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "5b38828724101a200d1b88beceb7fec693b22e766442dac0afa38f61cb57ca8f",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["beam, hardwood, raw, kiln drying to u=10%","sawnwood, beam, hardwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "e270acfad77eb6cf6c6a44fb2f761ca86539d86b8b64f539aa8569c46d4a08d8","metadata_sha256": "199b7181ae3505e258de6675056fc76fa820260153af87950748e22d905cc44b","reference_outputs": [[1.0,true]]
         },
@@ -185639,10 +185669,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "f76670ebe2191aa0fa4e97523f54dd73ef326994756a8a3b956429773da60d09","metadata_sha256": "5b976f86955d0d72b03b107b82c5041619294734f034df4ea57ec0af9d6e2638","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "2ebc0e2d83868e10d36f9d094f153476b363d49e985aaa164bde57358f71a5d1",
-      "reason": "Both supply planed softwood beam at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood beams at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, beam, softwood, u=20%","sawnwood, beam, softwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "c378f206f01b87c713303b1cf19f57b1d32541a0c0b024efe3f2a270b32b5c23","metadata_sha256": "72dc82baeca7c006169be001cf23f07720b6792c235a86d5cfd2e083fba1f577","reference_outputs": [[1.0,true]]
         },
@@ -194966,10 +194997,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "09eb10a0f3088053ba5750bd05ed8e3644db552ece6d35ad8a57392bb5196cb6","metadata_sha256": "830ef6943af3a6dc533d3915f7e9c898f39a9f1747b2321525076a8f7bfc5ea7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "11e13c139a1580d7f90c9cf1b484a7ef532b44c1948f7473ed7da4382ef41f1d",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a beam at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing beams at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, beam, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "19bd8b8491183f0bb6b79a4ce65b0ae4c65f99100d2b0fd0517e7a422e5d6afe","metadata_sha256": "82de75402ee155e16179047c67224336313c18171469274c6bfd719a12b4dd4e","reference_outputs": [[1.0,true]]
         },
@@ -201355,10 +201387,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "5c7c9d920120c6fa063932c2c5b12b4cbabb68158ca97de2e9355926e5a8a471",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["beam, hardwood, raw, air drying to u=20%","sawnwood, beam, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "0f1149228d454897600675f0e8bc25c52f2fe0cd7caf52459088080a85d3dc64","metadata_sha256": "6d4d62935ce6d4c65482b5905f216078aea8c8994b24cf862f1bdd85bda6dee9","reference_outputs": [[1.0,true]]
         },
@@ -216852,10 +216885,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "36aa451daf76c0a8ec78c8e2999a7e6c3cef6a2257b93653027ae7588c1992f4",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["beam, softwood, raw, kiln drying to u=20%","sawnwood, beam, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "c4e0a3f62c1ba258af11c4e470db3bd72b1df17b040ae78b714c26b5e9f71401","metadata_sha256": "55d4087223d013b03d3da245076c05ef84cb40fb334dfb7b8229703e999693ad","reference_outputs": [[1.0,true]]
         },
@@ -221212,10 +221246,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "7690737d3ee2fc0040b769c243eb57ab1eaf6927590b67fe4408961c5529d994",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["beam, softwood, raw, kiln drying to u=20%","sawnwood, beam, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "7836bb96ed772c48347e9e6cd9176dac9903d71e3fb5356d017b30211b0510a9","metadata_sha256": "34636ef9873907d8aa8d810d7abd0d0210a55f59887135b5b0ca4cb5532814ca","reference_outputs": [[1.0,true]]
         },
@@ -225342,10 +225377,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d4c9ee647b7ca884561de09552ca280e1188175f6fe4b5a97a0d6bb19e4918f","metadata_sha256": "69c986d72e30695a72c4e209cad0cdc8b0000b65446cd1e7b47aa70f72074933","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "f1ce3045d77686162ca268a849ba02a4b0f4d33c045c3f30ab2a5f89523601a0",
-      "reason": "Both supply planed hardwood lath at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood laths at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, lath, hardwood, u=20%","sawnwood, lath, hardwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "1fe7be9aa53849821562d9a513f0cab089e06b6977ab44e29f53011869bcaca1","metadata_sha256": "45b26fc5acb3611b45669e7bfaeb486857df42cafb008c2acf47146d57960187","reference_outputs": [[1.0,true]]
         },
@@ -228194,10 +228230,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "403d249b0d4a6ceae8d4eb18661e5c5c48e9c0ae3b52bdabeb79f39fa678aba9","metadata_sha256": "8ded473507c8aade165d45d014c882c7c62e9fb4462f975f3585bedefd4bd95a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "f5fa5696cda094dd4b0ae492a8bcd80769b7693c548911d0d4a3e432c7e3f418",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a lath at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing laths at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, lath, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "055b541d3fa83a175511f75453a758911dfe608849c1e819ccea4699da4b906d","metadata_sha256": "8b2d14e206625302e4d11cca4f0564ee21b27cdb78971445c2ee8c88a6668ae5","reference_outputs": [[1.0,true]]
         },
@@ -232050,10 +232087,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "56f642ef2b7f63376c5dc34e7dafa28254b145e3b4977eea37ab4bf9cb525a50","metadata_sha256": "063437fa7f94a696892bcb88a5571be18dc1ef407a01f2456cdb7ecc00935313","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "22b4d200a96e14cdd528a1a575fb4afed8161eb856a4698f35a34503260f03e0",
-      "reason": "Both supply planed hardwood board at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood boards at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, board, hardwood, u=10%","sawnwood, board, hardwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "2ace9b39410b73ace0628a85a3b68f90bc31e28421fe8818fc0bd4d2a7cc7b9c","metadata_sha256": "0a0960211baa004224d8d7cdd05a10d1871b689a5c64275d65e12d0be078ca83","reference_outputs": [[1.0,true]]
         },
@@ -233857,10 +233895,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "56f642ef2b7f63376c5dc34e7dafa28254b145e3b4977eea37ab4bf9cb525a50","metadata_sha256": "063437fa7f94a696892bcb88a5571be18dc1ef407a01f2456cdb7ecc00935313","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "a11b87182430f06f072977cfc0751b8acd3ba85e5faf30da842299b388213b0d",
-      "reason": "Both supply planed hardwood board at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood boards at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, board, hardwood, u=10%","sawnwood, board, hardwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "7e1a906cde4a5dba1b2af7515685931eee8bab276691a7ecb2ab5ef648bd53ef","metadata_sha256": "403f853b42530ae5d10ff3698153ed62fbbb627b1411d5c85352acf6e358cb33","reference_outputs": [[1.0,true]]
         },
@@ -235756,10 +235795,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "403d249b0d4a6ceae8d4eb18661e5c5c48e9c0ae3b52bdabeb79f39fa678aba9","metadata_sha256": "8ded473507c8aade165d45d014c882c7c62e9fb4462f975f3585bedefd4bd95a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "a19779e477bd1f98d1d5bd67e1a56a2262baeaef4fb190d9b0a250ee18a33f5f",
-      "reason": "Both supply planed softwood lath at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood laths at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, lath, softwood, u=20%","sawnwood, lath, softwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "47ad77fcf56a5c1117ac32a3061e196b4fbfcafbef50afd22ccf69265249484a","metadata_sha256": "b30e5fa78d2226d1d829ea3a950c10566904c251f1c07da51801b589e9bc9069","reference_outputs": [[1.0,true]]
         },
@@ -238520,10 +238560,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "24aba69dc0991c9de6ac9881d1a67ea13f43bc373b1c7ef5825ddbaa736182f7","metadata_sha256": "8cd1e9277e17c15206deb614f494ee3d43ece04d146326214135e120ff21e05c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "d2e279cae7adbfbca30d50ffc258dd22cd8d6ecccbc8b679964fc6958bca98a4",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a lath at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing laths at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, lath, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "76abce31db437118474d3773ab40c40b98d114de146dc65e27b7cebf84bb9c3e","metadata_sha256": "1493590a1b513ee1d5f4cf64cf0c6bc3042de59433d0b7196a41fc2ce8328038","reference_outputs": [[1.0,true]]
         },
@@ -239363,10 +239404,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "128d5981e133b432bcfc38d5cf85afbf94b6571cd45ba61a7b1919927f53457c","metadata_sha256": "d3ed2730dfe9ffb99ad7c837d68150efad7a10b0c74d0237d84c399f3c2a65ba","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "19c99f4b7d3e68e2d362ee024a322b3ace36de4b3758bf77df24e49cdbdbb64c",
-      "reason": "Both supply planed hardwood beam at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood beams at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, beam, hardwood, u=10%","sawnwood, beam, hardwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "d9e668dca8d6c37644b6f9ba11ff8efc731a43445220e883baa5309c1a9197da","metadata_sha256": "07744392b7f3a3644274c2e5b1731d19f1beb3c9cc01c8c788c08775703eab43","reference_outputs": [[1.0,true]]
         },
@@ -253314,10 +253356,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "56f642ef2b7f63376c5dc34e7dafa28254b145e3b4977eea37ab4bf9cb525a50","metadata_sha256": "063437fa7f94a696892bcb88a5571be18dc1ef407a01f2456cdb7ecc00935313","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "2dcc99fd50ad8eb4c3ebce496f5fbe1b19bc36556d2af91b42e8ea6eddfdb017",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a board at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing boards at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, board, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "e697b8e93591c1f5d4d2a716ec11de9481fbd7a5dca5ce989f6b91c69e6adfa9","metadata_sha256": "5b6af033889326e3b7b99a60ef7d460f2576f6d43b1bdfaa7738b488fb2a4485","reference_outputs": [[1.0,true]]
         },
@@ -256380,10 +256423,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d447e81aa5013c161381b9dd80c500db6d0842166045be1e9116da6ce6b64de","metadata_sha256": "42fbdb51e609c3e0c065d413930f84df0f314ee85b25ecc328682902470222d9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "29f07459f4691cf1fa18c10a3005badf6f137b5a7b50db1cb375689fbde98ca8",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a board at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing boards at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, board, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "f79729d613ea1a17c2f4b8bdfeaa0e9fa3cc148bb3ae8d0effac5ea326c4e665","metadata_sha256": "9bdea522ac743f7601f4fc5e7702079c2d906b95615f04abb9c060ed463ee16e","reference_outputs": [[1.0,true]]
         },
@@ -262650,10 +262694,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d447e81aa5013c161381b9dd80c500db6d0842166045be1e9116da6ce6b64de","metadata_sha256": "42fbdb51e609c3e0c065d413930f84df0f314ee85b25ecc328682902470222d9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "2f2e468e83a65da877542e2409719d44e8e8f1793cecec2ad5ae2def4c89638c",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a board at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing boards at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, board, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "d0c8c78156774e868f28c72892b3f3509c466681816e9c3ba7b8391847f07644","metadata_sha256": "52a0e8cf7177b797187195e002e7ea27bea2bca0ab942580a25f42a1ba9b02cf","reference_outputs": [[1.0,true]]
         },
@@ -272206,10 +272251,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "9adf37c42792ab1cf9c848a9612545adf12322bbcce91ca4f4ee3683a506e480",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["beam, hardwood, raw, kiln drying to u=10%","sawnwood, beam, hardwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "ac47a3464d61ecdbc2a598600776699c31e0a592642715c18028065d85359978","metadata_sha256": "79ad8c4b0bec347d2caba65b4713d9d33a1369de8080417fb2af7f9b3f35f1f1","reference_outputs": [[1.0,true]]
         },
@@ -272430,10 +272476,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "65f83311e6d9cabaef46e34f9e0336eaaaecea06d22758f856ddd1225ca989d4","metadata_sha256": "8cde4aca8a47750ad616c03e4d066db6c89ccbef90eb78479f450d270490a296","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "9d2f09968b8c4adcd9386630422f5bb2c447a5ec3bf73d34432291407987f9d4",
-      "reason": "Both supply planed softwood board at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood boards at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, board, softwood, u=10%","sawnwood, board, softwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "72d3d28a1c560a9235102f4d567703f64619ede16401cb43774d3ba8c228b87b","metadata_sha256": "1978fdb11ddbc8e4070ab802bdbebfc1aa497a7657d07627ee91a86bae6f30fc","reference_outputs": [[1.0,true]]
         },
@@ -274444,10 +274491,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "09eb10a0f3088053ba5750bd05ed8e3644db552ece6d35ad8a57392bb5196cb6","metadata_sha256": "830ef6943af3a6dc533d3915f7e9c898f39a9f1747b2321525076a8f7bfc5ea7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "e8928dcfe0b5b716181b0cd6932d5929289f14a478c3c3a26b1e1a7b68c297bb",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a beam at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing beams at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, beam, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "1ce1853bf68f74001c65955870c83b2b7ecd0999ead64d64534a469ab3cb1145","metadata_sha256": "44cca89bcca11d79bc4d89ebc68a2a5c323d66b6c571f38fe2826bb4d2cf967d","reference_outputs": [[1.0,true]]
         },
@@ -278709,10 +278757,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "5c7cfbbdb0e3e29a362c9c067dd21d28a6643516dca5c9f0798bb2da6f9c4338",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["board, softwood, raw, kiln drying to u=20%","sawnwood, board, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "71480b1c3457edb53d625e9770fe628dd0811a6187b9dbb03a56e4ddee84e475","metadata_sha256": "9bad42becab5bc30125cd899e298327924539c9b26dfa63cd92d687d3da5872d","reference_outputs": [[1.0,true]]
         },
@@ -281844,10 +281893,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "1f017c5e4f0b5f24b7672dde1fdd87a4d818b5bc8aab29dd0c9f0180eb9f3abe",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["lath, hardwood, raw, kiln drying to u=10%","sawnwood, lath, hardwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "01f9d3d2e21376544cc3e3e03b4878851121b5348b44efa858e48932eee17fb8","metadata_sha256": "20676889c92a2fcaa52a3e54a323fa94f860aaac5fca9588c378c9f7c0f0a657","reference_outputs": [[1.0,true]]
         },
@@ -294459,10 +294509,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "5dfb64fcd5788dd010b6919adeca06f01ae96f4a3b7b32082ceeb3bd96e49d97","metadata_sha256": "9ad818a1a3423e0bb8bcadd7bb05d7b58a8a9156246d2bd081d442d290659c89","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "aeffb1450ccfbe39c0c5525c3681d5c44b4aed8d242abc4b4f460b1f178a3878",
-      "reason": "Both supply planed hardwood beam at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood beams at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, beam, hardwood, u=20%","sawnwood, beam, hardwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "ee39ffa1a5f260f0a2473b2309936574aeb266601601a74966f5465c23478d70","metadata_sha256": "9102140079ed9aecb152fed16e041b51694128b1274328b3dbe22ca9ab50084f","reference_outputs": [[1.0,true]]
         },
@@ -295401,10 +295452,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "f76670ebe2191aa0fa4e97523f54dd73ef326994756a8a3b956429773da60d09","metadata_sha256": "5b976f86955d0d72b03b107b82c5041619294734f034df4ea57ec0af9d6e2638","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "e8ee5a7cd2c6ffe4a55eeff1cbac1c0454c7fe50da0adc552c6740f85db5b078",
-      "reason": "Both supply planed softwood beam at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood beams at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, beam, softwood, u=20%","sawnwood, beam, softwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "3550794790dc79aed6e4bf68e677d43cc5255080c2e2f9448251822e8a6cf245","metadata_sha256": "3b4ff22a7a831e8ec47c6f0b06f949205ecf1a9dcf5d26c18c3e31a6eb069f1b","reference_outputs": [[1.0,true]]
         },
@@ -296604,10 +296656,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "5dfb64fcd5788dd010b6919adeca06f01ae96f4a3b7b32082ceeb3bd96e49d97","metadata_sha256": "9ad818a1a3423e0bb8bcadd7bb05d7b58a8a9156246d2bd081d442d290659c89","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "5070ab7b27964e6ec6aa3cf48de0e15f1ba2da0c6931564489626343c5ae109c",
-      "reason": "Both supply planed hardwood beam at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood beams at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, beam, hardwood, u=20%","sawnwood, beam, hardwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "642efc452e916ee32bc862a15cf734fb87918e7fd74cfae23db8fc4a5eda62e6","metadata_sha256": "fe94e57ca9e599a85b0ba7d9bedbfdb9eddc678f37974cddbe951cc70f278ea1","reference_outputs": [[1.0,true]]
         },
@@ -305031,10 +305084,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "128d5981e133b432bcfc38d5cf85afbf94b6571cd45ba61a7b1919927f53457c","metadata_sha256": "d3ed2730dfe9ffb99ad7c837d68150efad7a10b0c74d0237d84c399f3c2a65ba","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "086a52f08eb08b97117a531dbed1769bda43dd69ecdc7cde0c2db934a044d059",
-      "reason": "Both supply planed hardwood beam at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood beams at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, beam, hardwood, u=10%","sawnwood, beam, hardwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "aec8f39f83a88820f9abd0b5a93cc7357045584f9f11457ac3faf18e60c6fdb7","metadata_sha256": "6eaefa4ee36b8bc1071a14c3d3e6fac1ccf0c2ac71bb86aeff5e4953a7d9e237","reference_outputs": [[1.0,true]]
         },
@@ -307523,10 +307577,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "6d4c9ee647b7ca884561de09552ca280e1188175f6fe4b5a97a0d6bb19e4918f","metadata_sha256": "69c986d72e30695a72c4e209cad0cdc8b0000b65446cd1e7b47aa70f72074933","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "e92b59033af277e36a764feae22f5116e5e967f75c2685e278e7231a19f029b4",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a lath at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing laths at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, lath, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "39f8a54c51c20cfa7b3e7f76f651ea33eb47686b1dcbb039dd343db86f446e3b","metadata_sha256": "be72d86f077f1661cc6810c9eef4825d647e6409e17389a710837af733df376f","reference_outputs": [[1.0,true]]
         },
@@ -322285,10 +322340,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "83858e928bb1da90dfff2cc5cb61de63186405bb9affce168f1bee737c7f0cf8","metadata_sha256": "ff5007b3150f1bcaf9f1006f1616e1709927a5ad160f3aba30f92e0eb19c767e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "ef0db88e8ca83f594192949524a3c7d6c68f7cefcb63859e9ac3a0fd921477e1",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a lath at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing laths at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, lath, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "8a7c7fe5a11320a8f770f32489b4814d9846336ca16941cce9f2cd0569a2e635","metadata_sha256": "6b648dec3ab890b9c92be003922ca6794d65aca0bd3ac3a49fa70ea14430fec5","reference_outputs": [[1.0,true]]
         },
@@ -338091,10 +338147,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "72bbbc9402e2741ca9c365912ef9897c3f9f0104be5ffeb0cccaa1bf2298f4ea",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["lath, hardwood, raw, kiln drying to u=20%","sawnwood, lath, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "5a15fac7f8a5df8ab4f900056e307605a400c48dc7533d294eeb3d7830109550","metadata_sha256": "e4d739bce8e425b937ccb6471196e2810e4975f0893a82e43b139843fbbb28e6","reference_outputs": [[1.0,true]]
         },
@@ -338499,10 +338556,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "7e7cf092fe8f2f69b9f7f9ea48a964e3c17082afa5167dd731516314334e0b7b","metadata_sha256": "bf73888807201fff7087935f91d98a82a7b6081ab50955ef15bf718f7429a4ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "fb19dd5fd4b7459fc2ad5c3affb61cfe5b2d2e9c111f32bec7087e1ac8b0bbd1",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a board at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing boards at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, board, hardwood, u=20%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "0cff58bd3e5e705649bcaa78ef5dfc699f3ec59857018b0e35f46912aa48f654","metadata_sha256": "b42f79fb15e0b10a0d10d07878c466b9f7b08188d91639da49cf6eea0ef6351e","reference_outputs": [[1.0,true]]
         },
@@ -339430,10 +339488,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "1a6872425143678ad07564911f37f0b66dff50efc6f716508fffd2ea65f93a27",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["board, hardwood, raw, air drying to u=20%","sawnwood, board, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "9f051a100aeb74da8c0c4e34e574380c2362b5bb7f36d9577765507cb1fadc67","metadata_sha256": "3672892519ceef9e85a5071ac461ed16fc3f33a3106da61a0606ce7eda3b047c","reference_outputs": [[1.0,true]]
         },
@@ -353780,10 +353839,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "403d249b0d4a6ceae8d4eb18661e5c5c48e9c0ae3b52bdabeb79f39fa678aba9","metadata_sha256": "8ded473507c8aade165d45d014c882c7c62e9fb4462f975f3585bedefd4bd95a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "ba093823bb21411a91a0580458666bf9f452a0883ba15400ae7aaa1bdf2756de",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a lath at 20% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing laths at 20% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, lath, softwood, u=20%","shavings, softwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "b118bb69eff39b4a4b2a27a51b1531319cd2cdcbf7ad4bdc45aa8e8a98cb8287","metadata_sha256": "ccf5a67b58bb96f4654d4b4a6e155a0f7942919be1a52ac2bc353593c11574e1","reference_outputs": [[1.0,true]]
         },
@@ -358912,10 +358972,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "a258cbcd8e921fbb24f37bb517213c181f9577ffa19724849b31211e1e4a2b7c",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["lath, hardwood, raw, air drying to u=20%","sawnwood, lath, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "ea4aac250ddcf5ed326a8fd5e5c678e9924caf0442b157486c647f4190d7d972","metadata_sha256": "6a4b051e706df9817470e7df222ee8479797826e67e49442d73fb5eb758a85b9","reference_outputs": [[1.0,true]]
         },
@@ -359425,10 +359486,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "83858e928bb1da90dfff2cc5cb61de63186405bb9affce168f1bee737c7f0cf8","metadata_sha256": "ff5007b3150f1bcaf9f1006f1616e1709927a5ad160f3aba30f92e0eb19c767e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "961a78cce5ad9ba77a0c238c760f30937163dfa4ce1c776d2fdf2d18969dc113",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a lath at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing laths at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, lath, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "bda5fc1b5298fc04fbe04ff2e7d60a9f99142e56dfcbfd712c3df43dfc1cb99a","metadata_sha256": "1f752634ae4be773a5faba478ff58f2ad18f0df06a84f2c2b0d35ad76efcc270","reference_outputs": [[1.0,true]]
         },
@@ -371999,10 +372061,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "56f642ef2b7f63376c5dc34e7dafa28254b145e3b4977eea37ab4bf9cb525a50","metadata_sha256": "063437fa7f94a696892bcb88a5571be18dc1ef407a01f2456cdb7ecc00935313","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "fd2a90a341016a12589fc92185e6f448e6d90f76b252df570e3d0cbf14eef9b7",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a board at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing boards at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, board, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "217a05c977607c12e10adf05209f18894718ae44c416298edaeac20ead0fef26","metadata_sha256": "62dfd3fad25f1b0dc368a07306afd571ef49c847f1c754f2fc8645af8fb11346","reference_outputs": [[1.0,true]]
         },
@@ -386474,10 +386537,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "128d5981e133b432bcfc38d5cf85afbf94b6571cd45ba61a7b1919927f53457c","metadata_sha256": "d3ed2730dfe9ffb99ad7c837d68150efad7a10b0c74d0237d84c399f3c2a65ba","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "7feef0ed81693cb27162161f5048371fe8a5bf26f4f3f0485d1f2861a27e7980",
-      "reason": "Both supply loose hardwood shavings per kilogram of dry mass from planing a beam at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose hardwood shavings from planing beams at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, beam, hardwood, u=10%","shavings, hardwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "31a0a328d097d4633dc826c3e921f44fa1612a23a4a10167023b7aead22b5491","metadata_sha256": "c7055aa184923c32c10024672298a50efce1f2c1760aa4627a8a6e197feed56d","reference_outputs": [[1.0,true]]
         },
@@ -394239,10 +394303,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "c9606f6df8e5d9fae841358dfe9fad5c361fc9aa3d0006b4fe33f068b8c6ea15",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["beam, hardwood, raw, kiln drying to u=20%","sawnwood, beam, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "0d8c735bc8ea3990ef3a1da19d1e5abb33f5d0438318034ea0c0b805bd67bec4","metadata_sha256": "1d309aa1f174744bc223e546f21c0ee8a72e7c4ee7c7ba620f9deaf6819c328f","reference_outputs": [[1.0,true]]
         },
@@ -397975,10 +398040,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "629d633eb0886557526839f6d15b0a73ae312e92c0b2a48feab7f91973606bdf",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["beam, softwood, raw, air drying to u=20%","sawnwood, beam, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "7603cec678d7a3f28140149c4133db00534c2674297af6905399b3bcdb022465","metadata_sha256": "1343112c3153aaa4ecbd6a50db331eb5a3355492c9ae54606f441c0ab7a26736","reference_outputs": [[1.0,true]]
         },
@@ -398710,10 +398776,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "ccc356cb6a5bba571a2a20f0044d4e0f12cd4d8a361902e6c50d46e035af1d1a",
-      "reason": "Both supply a cubic metre of raw softwood beam dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["beam, softwood, raw, kiln drying to u=10%","sawnwood, beam, softwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "41a10c715f84cf00e9774db0ed4a9385f30e7095f48b43b111a6480cfd0fcd1d","metadata_sha256": "496465bdf952ea876562680b167070eab20236a237d4086153c3bd2434ed6150","reference_outputs": [[1.0,true]]
         },
@@ -405147,10 +405214,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "09eb10a0f3088053ba5750bd05ed8e3644db552ece6d35ad8a57392bb5196cb6","metadata_sha256": "830ef6943af3a6dc533d3915f7e9c898f39a9f1747b2321525076a8f7bfc5ea7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "3f8fac899d506ffc03b8f57498c04363b8eea4f8065858ea8250ae76b0ac0e8f",
-      "reason": "Both supply planed softwood beam at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood beams at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, beam, softwood, u=10%","sawnwood, beam, softwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "365053f524f5e2bd0f8e1b275adece683ac54082c8e9978329998f2156ff194e","metadata_sha256": "848c96c6fb6517160771e1a00a6578473ebe63e40e4a416cb0d58ca909df72a6","reference_outputs": [[1.0,true]]
         },
@@ -415133,10 +415201,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "54fde3d0e81eb21369155b5725b154af8150366f432bbc5c0fe7249a42b64680",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["lath, hardwood, raw, air drying to u=20%","sawnwood, lath, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "e07d2b5c83b6e314f8e02c3bf097def0dba5777b8c7f147c23227157864b06f8","metadata_sha256": "b4dad4b462f4cd51bba949b26c2bf48997f7f041b1285d384f997fa78a47ee51","reference_outputs": [[1.0,true]]
         },
@@ -432009,10 +432078,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "68268d2573f9c0854789da925a32e3d9c2317e6e34ac89d5642164f19ea755f9",
-      "reason": "Both supply a cubic metre of raw hardwood beam dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["beam, hardwood, raw, kiln drying to u=20%","sawnwood, beam, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "3e48f6def2166b30b1e2f9cbd051fb9f7248315e8139844e4694e5844e4bcb79","metadata_sha256": "1bc79523e7c18fa4e6369bfb301150b17cbb94393ce3b3e2689d9a3568a3d091","reference_outputs": [[1.0,true]]
         },
@@ -432498,10 +432568,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, board, hardwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "7e7cf092fe8f2f69b9f7f9ea48a964e3c17082afa5167dd731516314334e0b7b","metadata_sha256": "bf73888807201fff7087935f91d98a82a7b6081ab50955ef15bf718f7429a4ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "0e2085e551e5a65143e194c31c1ee0dd6b43c0151ccddc687f9476ce65eede43",
-      "reason": "Both supply planed hardwood board at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood boards at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, board, hardwood, u=20%","sawnwood, board, hardwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "d93f948f60794c8ca9531d0e362cc557f93c404e697836cdf3d91383037d82cc","metadata_sha256": "310ceb7dcb0f27c8dd07bdaef17a5e27d5465f081171ff5cb22d36b341e8c341","reference_outputs": [[1.0,true]]
         },
@@ -440690,10 +440761,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=20%), at sawmill","CH","cubic meter"],"inventory_sha256": "403d249b0d4a6ceae8d4eb18661e5c5c48e9c0ae3b52bdabeb79f39fa678aba9","metadata_sha256": "8ded473507c8aade165d45d014c882c7c62e9fb4462f975f3585bedefd4bd95a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "166750b035857d08e5d79efd46d381f98eca742c1e20512cbe50eae5d135b967",
-      "reason": "Both supply planed softwood lath at 20% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood laths at 20% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, lath, softwood, u=20%","sawnwood, lath, softwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "86988089c04834062a23aef15f11ca11bd172fe111fdef264709e93870efb80c","metadata_sha256": "e35f7b35421c4dfd15e03395f9abd177d69c953cd206f2ee03c6dbe5396bc5ab","reference_outputs": [[1.0,true]]
         },
@@ -442398,10 +442470,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Sawnwood, softwood, raw, at saw","Sawnwood, softwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "9716e7cbf5a22c98155f96006ca13321278b23a95d49362cb5a3dca2c4ec48eb","metadata_sha256": "df823e9c4dcade1f29414b8ee3c7c55e9ac22d07bcccc92afdf13182ce7d663e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "0db3ba3ff6daf50a03f3042ea35424fb7ebd27f60bb3818cdbdc2338cbd5923b",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["lath, softwood, raw, air drying to u=20%","sawnwood, lath, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "a6dec9d1f8ae29fe277a48c2a8477fdea81bbbbd81a31219825e9ca978b77471","metadata_sha256": "3acc6625dc183788e1835a24093a4c08990c52b32ffa509449e36dd2e7eb3650","reference_outputs": [[1.0,true]]
         },
@@ -447084,10 +447157,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, beam, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "09eb10a0f3088053ba5750bd05ed8e3644db552ece6d35ad8a57392bb5196cb6","metadata_sha256": "830ef6943af3a6dc533d3915f7e9c898f39a9f1747b2321525076a8f7bfc5ea7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "f23c82395f66103ac2873a956445ae384f84bbf855b9414ed62f0d334724ddf2",
-      "reason": "Both supply planed softwood beam at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood beams at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, beam, softwood, u=10%","sawnwood, beam, softwood, dried (u=10%), planed","RoW","cubic meter"],"inventory_sha256": "2bad761bc22de39a77ff891d04366e13e623db82003a60e8f2d82d52ec46274b","metadata_sha256": "7201374623ea27bd2ee08c50a7e4497b6c64b565932df3dbbfc5b09473390ee6","reference_outputs": [[1.0,true]]
         },
@@ -468167,10 +468241,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "5c505ce11591d1753e84490ade51bafe49a984af1c203b5fbb5b22c045ab9a1b",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["board, softwood, raw, kiln drying to u=20%","sawnwood, board, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "eb52214679a7144838fd70ec2c38fcf5f2af35fc4205db4abda9b12917ff2bad","metadata_sha256": "edde125f5b47a39666cfbac608935ed4f0cc86398860b697e42892bfb93f0c2c","reference_outputs": [[1.0,true]]
         },
@@ -473064,10 +473139,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "65f83311e6d9cabaef46e34f9e0336eaaaecea06d22758f856ddd1225ca989d4","metadata_sha256": "8cde4aca8a47750ad616c03e4d066db6c89ccbef90eb78479f450d270490a296","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "9a61110353653ecfca55e2ad0f8af22353c7c0910b2c187be22196629f88d9fb",
-      "reason": "Both supply planed softwood board at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed softwood boards at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, board, softwood, u=10%","sawnwood, board, softwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "e41410552ab3f1e257fc2cc96d4359c203c263acb6e41f4819b0e77ac2646af6","metadata_sha256": "453fb29ee4c0820735502dd2e41b39def8e56a9a6a89492906bbff2572591f66","reference_outputs": [[1.0,true]]
         },
@@ -490411,10 +490487,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "6f1d8fd4260c33153cce2ff73b816ddf553dd5e1ca41e3827b6669049e20b8a8",
-      "reason": "Both supply a cubic metre of raw softwood board dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["board, softwood, raw, kiln drying to u=10%","sawnwood, board, softwood, raw, dried (u=10%)","CA-QC","cubic meter"],"inventory_sha256": "93859a6a3c00b57326c6332548b9e8a21ff15a22354a49e93a7941c27087dab8","metadata_sha256": "7a30c5a88cc253f8939fd150d863a6090ce9da15a33d92def1bcf1622d6e78b0","reference_outputs": [[1.0,true]]
         },
@@ -498157,10 +498234,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "739cc6de91cbcf38eb4d5cabd3da51be4ea80848b33e4bb063dd2a74c2fef15e",
-      "reason": "Both supply a cubic metre of raw hardwood lath dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["lath, hardwood, raw, kiln drying to u=20%","sawnwood, lath, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "470a3cc82655f1b84d2378393c4c82045df74992246f55ab47cd95608ded505e","metadata_sha256": "b55c287a94da8f92e1a89a124bfbc526ae54037f5ee27ddf2e2b0112f51e362d","reference_outputs": [[1.0,true]]
         },
@@ -503910,10 +503988,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, hardwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "83858e928bb1da90dfff2cc5cb61de63186405bb9affce168f1bee737c7f0cf8","metadata_sha256": "ff5007b3150f1bcaf9f1006f1616e1709927a5ad160f3aba30f92e0eb19c767e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dried and planed sawmill timber",
       "fingerprint": "e44ff8cf4fdc4d15ffecf025b30d1b662ceb33f486899319323cddde2a3a8bcb",
-      "reason": "Both supply planed hardwood lath at 10% moisture per cubic metre. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply planed hardwood laths at 10% moisture by cubic metre at the sawmill. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["planing, lath, hardwood, u=10%","sawnwood, lath, hardwood, dried (u=10%), planed","CA-QC","cubic meter"],"inventory_sha256": "6c65e97dd0d54e2b236fa94c63d075472e82cdb7179846bbf6a1af30b65c420d","metadata_sha256": "72fba5ed426d38b1c660511a3ea534ad31e2408e62e19319e48ae5712a41d1fe","reference_outputs": [[1.0,true]]
         },
@@ -507314,10 +507393,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "9393831a0b95a4ae9033a9d79f76a23abb031fb40272c994644c1003713e1492",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 10% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 10% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["board, hardwood, raw, kiln drying to u=10%","sawnwood, board, hardwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "27c863bd5e48f998af80da83ab295631faa808facb66c3dfdeb85bf79af548ec","metadata_sha256": "619967402ea6af46a0b3c4546d396a6daf27f1b6dc61b4d9f570a0dd0fcd50a4","reference_outputs": [[1.0,true]]
         },
@@ -508821,10 +508901,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "1516f8db10b729b7d3127e7b18ad1a6707017893e74952a285bdf1a197839623",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["board, hardwood, raw, kiln drying to u=20%","sawnwood, board, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "431bf693e1b6c39981114c7f25de391a702a384b13b9740bae4cef2d202c58e5","metadata_sha256": "c0b158da30a16a7b3ce480863b27fb1e1a366977a958c65d58c9be420a5b5361","reference_outputs": [[1.0,true]]
         },
@@ -513667,10 +513748,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "24aba69dc0991c9de6ac9881d1a67ea13f43bc373b1c7ef5825ddbaa736182f7","metadata_sha256": "8cd1e9277e17c15206deb614f494ee3d43ece04d146326214135e120ff21e05c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "dry planer shavings coproduct",
       "fingerprint": "c001257d51d8606f19ffa3a01d2461d527acdc2c79b686d6e9d8a7da74715629",
-      "reason": "Both supply loose softwood shavings per kilogram of dry mass from planing a lath at 10% moisture. The drying mix, planing electricity and wood quantities agree closely. UVEK changes the linked wood supply to Swiss inputs. Its representativeness for the source region's wood production remains open.",
+      "reason": "Both inventories supply loose softwood shavings from planing laths at 10% moisture. The reference is a kilogram of dry shavings at the planing machine, before powered collection. The source applies the Swiss sawmill process design. The drying mix, wood demand and planing electricity agree closely. UVEK uses Swiss wood and electricity and its own biogenic-carbon resource accounting. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["planing, lath, softwood, u=10%","shavings, softwood, dry, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "49c6c1a4af97cca005d5f538f9414fa0a37efd88e16207aaf8d684682ac3ffc9","metadata_sha256": "c5604038e9e675aa2ba9e7a705dad1eeb7f46cd480cf7024585337a99c890e48","reference_outputs": [[1.0,true]]
         },
@@ -515348,10 +515430,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Sawnwood, hardwood, raw, at saw","Sawnwood, hardwood, raw, at saw","CH","cubic meter"],"inventory_sha256": "bab1f49d86b47feaa0191cbc1efddfc9775f1c1cf83e4bf4741c316ed7720f6d","metadata_sha256": "32794ce2e8674daa8b6741e9eb8d86230bc188641b9a80c798878367d86f9d0e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood air drying at the sawmill",
       "fingerprint": "97b5eb4124a4e3e6f2722592914b22fd09276cbbf922f877e2d9fb90c10fafd3",
-      "reason": "Both supply a cubic metre of raw hardwood board dried to 20% moisture. Both operations take raw sawnwood at the mill and model air drying and shrinkage. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw hardwood at 20% moisture after air drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["board, hardwood, raw, air drying to u=20%","sawnwood, board, hardwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "870458b7a446a7b24c89b63bc7897590b12489ce8ae0e268b4038b15aa35b03d","metadata_sha256": "87b76bfa63770907bef5601758f9b6cc62f1374b00bc37d11873a2d6bcf7fa11","reference_outputs": [[1.0,true]]
         },
@@ -550177,10 +550260,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "sawnwood kiln drying at the sawmill",
       "fingerprint": "e5a7d9d69d136ece61a3c285cfb64447e4dc2ab35af8945b840712bc16c0e0ec",
-      "reason": "Both supply a cubic metre of raw softwood lath dried to 20% moisture. Both model a wood-chip-fired kiln at the sawmill, electricity, the drying facility and ash treatment. The native process uses a Swiss mill and log supply. Its representativeness for the source region remains open.",
+      "reason": "Both inventories supply one cubic metre of raw raw softwood at 20% moisture after kiln drying at the sawmill. The Swiss-derived sawmill design gives similar wood yield and electricity and wood-chip demand. UVEK uses Swiss wood and utility supply and its own coproduct and residue assumptions. The geography change can affect forest-related impacts. Preserve the stated reference quantity. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["lath, softwood, raw, kiln drying to u=20%","sawnwood, lath, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "7d400068f6e59c730f38965bfbae501ae46c57cd5735f048471c9a8b23c3501b","metadata_sha256": "d31bddf6fbc3823586f906f493347dd617576add5a9961c56e8e17fdddd89fd5","reference_outputs": [[1.0,true]]
         },

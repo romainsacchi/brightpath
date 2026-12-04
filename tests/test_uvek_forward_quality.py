@@ -3,6 +3,7 @@
 from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
+from itertools import product
 
 import pytest
 
@@ -40,6 +41,65 @@ def foreground(*exchanges):
         data=[{**identity, "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges]}],
         context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
     )
+
+
+@pytest.mark.parametrize("location", ["CA-QC", "RoW"])
+def test_sawmill_matches_keep_product_moisture_and_quantity(location):
+    exchanges = []
+    expected = []
+    for shape, wood in product(("beam", "board", "lath"), ("hardwood", "softwood")):
+        variants = [
+            (
+                f"{shape}, {wood}, raw, {mode} drying to u={moisture}%",
+                f"sawnwood, {shape}, {wood}, raw, dried (u={moisture}%)",
+                f"Sawnwood, {shape}, {wood}, raw, {mode} dried (u={moisture}%), at sawmill",
+                "cubic meter",
+            )
+            for mode, moisture in (("air", 20), ("kiln", 10), ("kiln", 20))
+        ]
+        for moisture in (10, 20):
+            activity = f"planing, {shape}, {wood}, u={moisture}%"
+            variants.extend(
+                [
+                    (
+                        activity,
+                        f"sawnwood, {shape}, {wood}, dried (u={moisture}%), planed",
+                        f"Sawnwood, {shape}, {wood}, dried (u={moisture}%), planed, at sawmill",
+                        "cubic meter",
+                    ),
+                    (
+                        activity,
+                        f"shavings, {wood}, dry, loose, measured as dry mass",
+                        f"Shavings, loose, {wood}, from planing, {shape}, u={moisture}%, "
+                        "measured as dry mass, at planing machine",
+                        "kilogram",
+                    ),
+                ]
+            )
+        for activity, reference, name, unit in variants:
+            exchanges.append(
+                {
+                    "name": activity,
+                    "reference product": reference,
+                    "unit": unit,
+                    "location": location,
+                    "type": "technosphere",
+                    "amount": 2,
+                }
+            )
+            expected.append((name, name, "CH", unit, 2))
+
+    document = foreground(*exchanges)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues[1:]]
+    (dataset,) = result.value.data
+    keys = ("name", "reference product", "location", "unit", "amount")
+    assert [tuple(exchange[key] for key in keys) for exchange in dataset["exchanges"][1:]] == expected
+    approvals = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert len(approvals) == len(expected) == 42
+    assert {issue.details["confidence"] for issue in approvals} == {"medium"}
 
 
 def test_packaged_quality_review_covers_the_source_catalog():

@@ -20781,6 +20781,16 @@ chips by dry wood mass and use the same amount of electricity for
 chipping. The Swiss inventories use their own wood sourcing,
 allocation and freight.
 
+The Québec and rest-of-world drying and planing inventories use the
+corresponding Swiss UVEK sawmill processes. The links retain hardwood
+and softwood beams, boards and laths at 10 or 20 percent moisture, with
+air drying and kiln drying kept distinct. Planed wood stays on a
+volume basis. Loose shavings stay on a dry-mass basis at the planing
+machine before powered collection. UVEK uses Swiss forestry and
+electricity and represents biogenic carbon with its own resource
+accounting. Forestry-related impacts can change with the geography.
+`Swiss wood inventory, sections 3.1 and 3.2 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49>`_.
+
 The reviewed primary resin producers use European UVEK factory-gate
 inventories of the same grade. The links preserve HDPE, LDPE,
 polypropylene, amorphous and bottle-grade PET, and expandable,
