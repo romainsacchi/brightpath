@@ -7439,6 +7439,44 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
+def test_aircraft_furnishing_foam_preserves_quantity_and_retardant_fraction():
+    rule_id = "bp-e6ada59b622034d7"
+    owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    inputs = (667.2462528, 742.72442, 726.9475)
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for owner, amount in zip(owners, inputs, strict=True):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    *parents, recipe = result.value.data
+    assert recipe["brightpath_conversion"]["recipe_id"] == "clic-aircraft-furnishing-flame-retardant-foam"
+    assert {row["name"]: row["amount"] for row in recipe["exchanges"] if row["type"] == "technosphere"} == {
+        "Polyurethane, flexible foam, at plant": 0.92,
+        "Melamine, at plant": 0.08,
+    }
+    assert tuple(parent["exchanges"][1]["amount"] for parent in parents) == inputs
+    assert {parent["exchanges"][1]["input"][1] for parent in parents} == {recipe["code"]}
+    assert doc.data == datasets
+
+    outside = doc.replace(data=[{**datasets[0], "code": "unreviewed-foam-consumer"}])
+    result = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
+
+
 def test_straw_ethanol_reagents_preserve_active_mass_in_the_reviewed_scope():
     rule_ids = ("bp-869d0408b6bc7981", "bp-0f73fabc45e8cffe")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

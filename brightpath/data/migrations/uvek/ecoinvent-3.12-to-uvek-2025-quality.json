@@ -503207,16 +503207,58 @@
       }
     },
     "bp-e6ada59b622034d7": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 51},"identity": ["polyurethane production, flexible foam, TDI-based, flame retardant","polyurethane, flexible foam, flame retardant","RoW","kilogram"],"inventory_sha256": "a881e0474ace3ac715ea6680963c0916eb411d6c574b4d911b4f865fd331f2d9","metadata_sha256": "94a6f7a4625c543c82fff8897b87baa193a67ebbc71565a1bbd0cdec9f34a1c0","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 28},"identity": ["polyurethane production, flexible foam, TDI-based, flame retardant","polyurethane, flexible foam, flame retardant","RER","kilogram"],"inventory_sha256": "29d8d8470baaa1efeb15aaa777df7244a3c9c6a16937668a9f66fc78f71ee1cf","metadata_sha256": "1e63ffd1cbb845e18a8090c83faa65b9c1fa41e82e29ce29a6e84808b901d587","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 6},"identity": ["Polyurethane, flexible foam, at plant","Polyurethane, flexible foam, at plant","RER","kilogram"],"inventory_sha256": "a98415cf78b02c5d1e967ab8157d20fc1502f3621241d34b7cc3049e87f63f23","metadata_sha256": "bc8cfa8bb928dfd25437a649a2d6752d98dc360fa692ed90706adb73a1d9ae5f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["Melamine, at plant","Melamine, at plant","RER","kilogram"],"inventory_sha256": "ecf941484bbd4995d7b72f33760f4c88cd85754c88ff34ad3025a481e433aaea","metadata_sha256": "2405411a7b62dceafc3266bef7e6123ca3b6d1a946210b789ae849329de70b63","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "flexible polyurethane foam grade",
-      "fingerprint": "50f172476d973ae4a98746f55e6c653583bddc99f3cde25737b04a018a279b9e",
-      "reason": "The source specifies flame-retardant flexible foam and includes additives for that formulation. The UVEK model describes a general formulation without the specified flame-retardant grade.",
+      "disposition": "keep",
+      "family": "flexible flame-retardant foam for aircraft furnishings",
+      "fingerprint": "90e2efffc541af8451ec40f7a25c3b084ab571d63a0343e2fdd8e10ec09f8f39",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4266, 4298 and 4311, positive purchases for regional aircraft furnishing)",
+        "https://doi.org/10.1016/j.jclepro.2023.140314 and https://zenodo.org/records/8155003 (GENESIS technology inventories and modelling basis)",
+        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/08b5149e-414a-4dfa-9614-55bfda6b21cb/content (Höhne et al., typical 5–10 wt% loading in aircraft cushion foam)",
+        "https://doi.org/10.1002/fam.2504 (Höhne et al., section 3.2.4, experimental flexible foam with approximately 8 wt% melamine for a limited flame test)",
+        "https://doi.org/10.1177/0021955X08095502 (König et al., melamine as a flame retardant in flexible TDI foam)",
+        "Exact ecoinvent 3.12 flame-retardant foam market and both producers, and exact UVEK 2025 flexible TDI foam and melamine; read-only EF 3.1 comparison"
+      ],
+      "foregrounds": [
+        {
+          "code": "cf6ee691ac1f6ffb11ab2e149b98c2fb",
+          "identity": [
+            "furnishing production, for airframe and aircraft systems, regional aircraft",
+            "furnishing, for airframe and aircraft systems, regional aircraft",
+            "RER",
+            "unit"
+          ]
+        },
+        {
+          "code": "66e85691ff1a5be4c1bf75fe7a3ead65",
+          "identity": [
+            "furnishing production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+            "furnishing, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+            "RER",
+            "unit"
+          ]
+        },
+        {
+          "code": "117d9df56136c27a76db7a8278aa8184",
+          "identity": [
+            "furnishing production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+            "furnishing, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+            "RER",
+            "unit"
+          ]
+        }
+      ],
+      "reason": "Model the three GENESIS cabin furnishing purchases using one kilogram of flexible polyurethane foam containing a nominal eight mass percent melamine. Use native European flexible TDI foam for the remaining mass and its plant burden. The aviation seating study gives a typical additive loading range and independent tests establish that melamine is used in flexible polyurethane, including TDI formulations. The exact GENESIS foam chemistry, density, additive mix and forming requirements are unspecified. This is a screening manufacturing inventory; fire performance and aircraft certification are outside its scope. The source market models melamine and triphenyl phosphate. The manufacturing proxy represents a different formulation with melamine only. The original triphenyl phosphate chain contributes up to 24.2% of the source freshwater eutrophication score. Native water-use and land-use scores are also lower in the screened categories. Final source market delivery contributes up to 4.4% across the sixteen screened categories and remains unquantified for the European proxy. Keep the recorded positive amount and separate furnishing inputs. The charging cable and airframe composite have different functions and require their own review.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for polyurethane, flexible foam, flame retardant","polyurethane, flexible foam, flame retardant","GLO","kilogram"],"inventory_sha256": "6d1494f71395b1f7ce9bf811ac4d160ac871ac93f2867a6940eea48364221e3c","metadata_sha256": "619524f56f6c6fcfe5ddbfc8ba51f31951245472b900d832a91b4405d6f3041b","reference_outputs": [[1.0,true]]
         },

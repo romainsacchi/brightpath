@@ -100,6 +100,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-tailings-polyacrylamide-powder": "4d018de86ad250cfc9e1c95f0195303711f448c3d772f381ea6f2e6963211e89",
     "clic-virgin-granular-hard-coal-activated-carbon": "deb41a903de9e7e8f7372323586985d168a5fae5d9f68c6f9a0809f8af6a7cbb",
     "clic-brazilian-cellulase-fermentation-preparation": "99a2044255217d3a6254169170af874ae85c09f58bbfd3294ea14dfcf370d909",
+    "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
