@@ -7439,6 +7439,50 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
+def test_straw_ethanol_reagents_preserve_active_mass_in_the_reviewed_scope():
+    rule_ids = ("bp-869d0408b6bc7981", "bp-0f73fabc45e8cffe")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owners = decisions[rule_ids[0]]["foregrounds"]
+    assert owners == decisions[rule_ids[1]]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    doses = ((0.00021829385903348185, 0.0014992422238419535), (0.0002549869423286181, 0.0017512503199129492))
+    datasets = []
+    for owner, amounts in zip(owners, doses, strict=True):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    *(
+                        {**rule(rule_id)["source"], "type": "technosphere", "amount": amount, "loc": amount}
+                        for rule_id, amount in zip(rule_ids, amounts, strict=True)
+                    ),
+                ],
+            }
+        )
+    doc = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    for parent, (zeolite, acid) in zip(result.value.data, doses, strict=True):
+        zeolite_input, acid_input = parent["exchanges"][1:]
+        assert zeolite_input["name"] == "Zeolite, slurry, 50% in H2O, at plant"
+        assert zeolite_input["amount"] == zeolite_input["loc"] == 2 * zeolite
+        assert acid_input["name"] == "Phosphoric acid, fertiliser grade, 70% in H2O, at plant"
+        assert acid_input["amount"] == acid_input["loc"] == acid
+    assert doc.data == datasets
+
+    unreviewed = doc.replace(data=[{**datasets[0], "code": "unreviewed-reagent-buyer"}])
+    blocked = execute_background_migration(unreviewed, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unreviewed
+    findings = [
+        issue for issue in blocked.report.issues if issue.details.get("disposition") == "outside_foreground_scope"
+    ]
+    assert len(findings) == 2
+
+
 def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount():
     rule_id = "bp-55a841faae9fa9c8"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

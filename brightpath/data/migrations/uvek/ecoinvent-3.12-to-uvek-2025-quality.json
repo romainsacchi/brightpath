@@ -31538,10 +31538,49 @@
       }
     },
     "bp-0f73fabc45e8cffe": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "5e2459eefc2e088dda099dc7a525dbfb9d0fb119df3946ee760e68ccb1f3b192",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "active wet-process phosphoric acid for Brazilian straw ethanol",
+      "fingerprint": "e2173574d714e3cac7570a58ed6cb0ab0d2809661187ca2da5b597220e03c95b",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1561 and 1562, exact positive reagent purchases)",
+        "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf (VSB standalone Table 7 and integrated Table 10)",
+        "https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (Althaus et al. 2007, section 63.5 and Table 63.9, active H3PO4 reference and wet dihydrate supply)",
+        "BrightPath direct rule bp-afbae319611f36db with the same UVEK 2025 native producer and active H3PO4 basis",
+        "Exact ecoinvent 3.12 cut-off RoW market and UVEK 2025 GLO wet-process mix with producers in the US and Morocco",
+        "Final freight sensitivity of the exact source supplier, read-only EF 3.1 Brightway comparison"
+      ],
+      "foregrounds": [
+        {
+          "code": "d854af837abcde939acabdfc75104a9d",
+          "identity": [
+            "ethanol production, via fermentation, from sugarcane straw, economic allocation",
+            "ethanol, from sugarcane straw",
+            "BR",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "d4a9853b36866ce34e5951f236e1b0d7",
+          "identity": [
+            "ethanol production, via fermentation, from sugarcane straw, energy allocation",
+            "ethanol, from sugarcane straw",
+            "BR",
+            "kilogram"
+          ]
+        }
+      ],
+      "mass_basis": {
+        "evidence": [
+          "https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (Althaus et al. 2007, section 63.5 and Table 63.9, active H3PO4 reference and wet dihydrate supply)",
+          "BrightPath direct rule bp-afbae319611f36db with the same UVEK 2025 native producer and active H3PO4 basis",
+          "Exact ecoinvent 3.12 cut-off RoW market and UVEK 2025 GLO wet-process mix with producers in the US and Morocco"
+        ],
+        "quantity": "active H3PO4 mass",
+        "source_mass_fraction": 1,
+        "target_mass_fraction": 1
+      },
+      "reason": "The two archived Brazilian straw ethanol allocation variants explicitly buy fertiliser-grade wet-process phosphoric acid. Connect that existing purchase to the native wet dihydrate acid mix from Florida and Morocco. Both references are kilograms of active H3PO4 in commercial solution, so the original mass is retained. The 68.68 mg/MJ figure appears in the integrated VSB case and Table 7 does not list this input for the standalone case. The published allocation inventories nevertheless retain the phosphoric acid purchase and its process intent needs source clarification. This route converts the archived positive acid demand without changing it. The native mix proxies production geography and producer allocation at the factory gate. The original market delivery contributes about 6.2% of the acid climate score and at most 14.0% across the 16 headline EF 3.1 categories (terrestrial eutrophication). The native mix also has a materially lower EF 3.1 water-use score. The actual transport to the biorefinery is unquantified. Preserve other plant inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for phosphoric acid, fertiliser grade, without water, in 70% solution state","phosphoric acid, fertiliser grade, without water, in 70% solution state","RoW","kilogram"],"inventory_sha256": "bd28aacc5ee68bc8f2c5e7fe4c73d2beb5a72117441c6f92dde70d4f601e74b4","metadata_sha256": "601120fc7fac55b1b5284348e407aaa55d5ddd3a3c5ecc39e809bf696f88d361","reference_outputs": [[1.0,true]]
         },
@@ -295968,6 +296007,7 @@
       }
     },
     "bp-869d0408b6bc7981": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","RoW","ton kilometer"],"inventory_sha256": "4e657c2aaf7fe2f1514fc9fbfd585f8a794149d5cf1858ff4e15eed3fd75931f","metadata_sha256": "c4c4d474a47a2a8d8dbde8f3a1d04f226545ce07e862c6ddb57c2fe052173a1a","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -295994,10 +296034,48 @@
         {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["zeolite production, slurry, without water, in 50% solution state","zeolite, slurry, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "ee41c5810440778b80a90a4ab313406ebbff3670c8b3bdce134c4681e349bb2a","metadata_sha256": "736bf29aeeba8bff4c71bf7e39d3c9f71ce3cdb096f6a0b5cdcb205c3f69fad2","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "zeolite slurry market loses delivery to consumers",
-      "fingerprint": "7466f8ef58fe9ab92e9859c0a80e19ce5f90eccc8da76cd94ffac72f7d362611",
-      "reason": "The source carries the slurry market delivery. The candidate is a factory-gate inventory without that delivery. The source also labels the quantity as excluding water and the native name includes the water fraction.",
+      "disposition": "keep",
+      "family": "zeolite slurry for Brazilian straw ethanol",
+      "fingerprint": "6a22d0b26a7040b3c1473a57325d34fe12024f0f6557d76e528961fbf0cfca5d",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1561 and 1562, exact positive reagent purchases)",
+        "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf (VSB standalone Table 7 and integrated Table 10)",
+        "https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A16431/datastream/PDF/Fawer-1996-Life_cycle_inventory_for_the-%28published_version%29.pdf#page=37 (Table 14, dry Zeolite A and wet 50% slurry functional units)",
+        "https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah (Zah and Hischier, sections 5.4 and 5.5, exact historical slurry inventory and five European producers)",
+        "Exact ecoinvent 3.12 cut-off market on the water-excluded basis and UVEK 2025 European slurry inventory per kg of nominal 50% suspension; plant-stage origin and same Zeolite A hydrogel route",
+        "Final freight sensitivity of the exact source supplier, read-only EF 3.1 Brightway comparison"
+      ],
+      "foregrounds": [
+        {
+          "code": "d854af837abcde939acabdfc75104a9d",
+          "identity": [
+            "ethanol production, via fermentation, from sugarcane straw, economic allocation",
+            "ethanol, from sugarcane straw",
+            "BR",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "d4a9853b36866ce34e5951f236e1b0d7",
+          "identity": [
+            "ethanol production, via fermentation, from sugarcane straw, energy allocation",
+            "ethanol, from sugarcane straw",
+            "BR",
+            "kilogram"
+          ]
+        }
+      ],
+      "mass_basis": {
+        "evidence": [
+          "https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A16431/datastream/PDF/Fawer-1996-Life_cycle_inventory_for_the-%28published_version%29.pdf#page=37 (Table 14, dry Zeolite A and wet 50% slurry functional units)",
+          "https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah (Zah and Hischier, sections 5.4 and 5.5, exact historical slurry inventory and five European producers)",
+          "Exact ecoinvent 3.12 cut-off market on the water-excluded basis and UVEK 2025 European slurry inventory per kg of nominal 50% suspension; plant-stage origin and same Zeolite A hydrogel route"
+        ],
+        "quantity": "dry zeolite mass",
+        "source_mass_fraction": 1,
+        "target_mass_fraction": 0.5
+      },
+      "reason": "The two Brazilian straw ethanol inventories use this slurry market for the zeolite line in the published standalone recipe. Preserve the archived dry zeolite quantity by supplying two kilograms of the native nominal 50% aqueous zeolite slurry per source kilogram. The exact source and native inventories both trace the slurry process to the same five European producers studied by EMPA. The native aggregated inventory includes factory and upstream production but ends at the plant gate. Its geography, upstream background and final delivery boundary differ. Final market delivery in the exact source accounts for 4.2% of its EF 3.1 climate score and at most 9.6% across the 16 headline categories (land use). The dose-adjusted native water-use score is materially lower under EF 3.1 and is sensitive to the native aggregate water flows. The study does not document the actual Brazilian delivery route or an adsorbent performance grade. The native slurry proxies the specific archived purchase; preserve the separate process-water demand and add no inferred product-delivery or system expansion terms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for zeolite, slurry, without water, in 50% solution state","zeolite, slurry, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "84409ac76ed7379978cd967ec1d2b0c2876330b00511bd259457b5b6d127d7bd","metadata_sha256": "8f985cdc9be1fb28b7e4bbe4462a5f8228b4bb76c1ef7316edff21e159f668ec","reference_outputs": [[1.0,true]]
         },
