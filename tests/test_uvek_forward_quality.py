@@ -2626,8 +2626,13 @@ def test_fujian_repository_preserves_disposal_volume_within_reviewed_scope():
 
 @pytest.mark.parametrize(
     "rule_id,expected_scopes",
-    (("bp-5484396eb5e79c5d", 7), ("bp-6b08bbe4d92bd7c7", 1), ("bp-6d6bd5e2524913cf", 6)),
-    ids=("market", "production", "ronnskar-archived-label"),
+    (
+        ("bp-5484396eb5e79c5d", 7),
+        ("bp-6b08bbe4d92bd7c7", 1),
+        ("bp-6d6bd5e2524913cf", 6),
+        ("bp-c56f5f3c2b9a021a", 1),
+    ),
+    ids=("market", "production", "ronnskar-archived-label", "tungsten-trioxide"),
 )
 def test_dry_sulfite_keeps_salt_mass_within_reviewed_scope(rule_id, expected_scopes):
     scopes = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

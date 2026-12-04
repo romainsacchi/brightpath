@@ -431212,14 +431212,32 @@
       }
     },
     "bp-c56f5f3c2b9a021a": {
-      "disposition": "reject",
-      "family": "different industrial chemical reference",
-      "fingerprint": "75bec5bba491059d7e013d04ade3ee1078c9db58dbec5a65a16e20153596e677",
-      "reason": "The positive source reference supplies sodium sulfite, and the target supplies sodium phosphate. The chemicals have distinct identities and cannot be substituted per kilogram.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "dry sodium sulfite for European tungsten trioxide production",
+      "fingerprint": "f760df88a4103551e5990753cd6b9be5322c7f2e2a6ca1e0eb39851ebd65e803",
+      "foreground_scope_evidence": [
+        "https://clic.psi.ch/datasets/mining-concentration-and-production-of-tungsten-trioxide/ (record 4991, positive European sodium sulfite input)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR3_WC_RER, row 15)",
+        "Exact UVEK 2025 Sulphite, at plant inventory and verified dry salt basis reused from the reviewed RAWCLIC Rönnskär scope",
+        "Screen of the exact ecoinvent 3.12 cutoff market and the archived tungsten foreground's background demands across 16 EF 3.1 categories"
+      ],
+      "foregrounds": [
+        {
+          "code": "rawclic-reviewed-0667",
+          "identity": [
+            "mining, concentration and production of tungsten trioxide",
+            "tungsten trioxide",
+            "IAI Area, EU27 & EFTA",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The European tungsten trioxide workbook buys sodium sulfite by positive mass. Replace the rejected sodium phosphate candidate with the native European dry sodium sulfite proxy. Preserve the recorded mass. The native estimate models chemical synthesis and includes its own freight. It replaces the regional market's producer mix, including resorcinol coproduct supply, and separately modelled final freight. That final freight is up to 15.3% of the source salt market's screened impacts and below 0.1% of this foreground's screened background-demand impacts across 16 EF 3.1 categories. The native freight stage and coproduct allocation are different. Other users of this market still need a separate scope review.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium sulfite","sodium sulfite","RER","kilogram"],"inventory_sha256": "8c3c746baf4dd733ce2af72b6589f56e787a5c0ff1f97c2b5c921a7d6ed631cd","metadata_sha256": "43f9d55177f0eef7f51af52be3344c829eceacbe148131407fa0a5e0d08b0b72","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for sodium sulfite","sodium sulfite","RER","kilogram"],"inventory_sha256":"8c3c746baf4dd733ce2af72b6589f56e787a5c0ff1f97c2b5c921a7d6ed631cd","metadata_sha256":"43f9d55177f0eef7f51af52be3344c829eceacbe148131407fa0a5e0d08b0b72","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["Sodium phosphate, at plant","Sodium phosphate, at plant","RER","kilogram"],"inventory_sha256": "ec182d4ab303c901b015bc91808afc3f4e2672b92f15b8efc551ccef4940295d","metadata_sha256": "508dca9093c67a2cbf2bff2954c59ddebb39d1d4adad0e933a10ae2849b8ed4e","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":1,"production":1,"technosphere":7},"identity":["Sulphite, at plant","Sulphite, at plant","RER","kilogram"],"inventory_sha256":"5a9b49e4b8b4dbe661a0e2ef0195c2b2df440e6554cba1757e0f13f2ae6bd47f","metadata_sha256":"e34f113c9ff8007c91f2db84a4e44bbeea3f9350e5f8dc9747a3647542893306","reference_outputs":[[1.0,true]]
         }
       }
     },
