@@ -5940,7 +5940,7 @@ def test_antimony_refinery_uses_beneficiated_ore_and_dry_slag_disposal():
 def test_clic_recipes_follow_the_exact_foreground(monkeypatch, rule_id, base_recipe):
     ledger = uvek_quality.load_uvek_quality_review()
     decision = ledger["decisions"][rule_id]
-    alternative = decision["recipe_alternative"]
+    alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
 
@@ -5952,28 +5952,33 @@ def test_clic_recipes_follow_the_exact_foreground(monkeypatch, rule_id, base_rec
             "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
         }
 
-    alternate_owners = [activity(scope) for scope in alternative["foregrounds"]]
-    owners = [*alternate_owners, activity(decision["foregrounds"][0])]
+    cases = [
+        (activity(scope), alternative["recipe_id"])
+        for alternative in alternatives
+        for scope in alternative["foregrounds"]
+    ]
+    cases.append((activity(decision["foregrounds"][0]), base_recipe))
+    owners, required = zip(*cases, strict=True)
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
-    document = InventoryDocument(data=owners, context=context)
+    document = InventoryDocument(data=list(owners), context=context)
     provider = PackageCatalogProvider()
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(document, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
     converted = result.value.data[: len(owners)]
     helpers = result.value.data[len(owners) :]
-    assert len(helpers) == 2
+    assert len(helpers) == len(set(required))
     by_recipe = {helper["brightpath_conversion"]["recipe_id"]: helper for helper in helpers}
-    required = [alternative["recipe_id"]] * len(alternate_owners) + [base_recipe]
     for owner, recipe_id in zip(converted, required, strict=True):
         exchange = owner["exchanges"][1]
         assert exchange["input"][1] == by_recipe[recipe_id]["code"]
         assert (exchange["unit"], exchange["amount"]) == ("kilogram", 2.5)
-    assert document.data == owners
+    assert document.data == list(owners)
     repeated = execute_background_migration(result.value, TARGET, provider, policy)
     assert repeated.succeeded and repeated.value.data == result.value.data
 
-    stale_review = {**decision, "recipe_alternative": {**alternative, "fingerprint": "0" * 64}}
+    stale_alternatives = [{**alternatives[0], "fingerprint": "0" * 64}, *alternatives[1:]]
+    stale_review = {**decision, "recipe_alternative": stale_alternatives}
     stale_ledger = {**ledger, "decisions": {**ledger["decisions"], rule_id: stale_review}}
     monkeypatch.setattr(uvek_quality, "load_uvek_quality_review", lambda: stale_ledger)
     blocked = execute_background_migration(document, TARGET, provider, policy)

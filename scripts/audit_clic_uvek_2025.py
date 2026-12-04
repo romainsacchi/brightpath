@@ -98,6 +98,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-stationary-lead-acid-battery": "85583521188e5d7f8bd1f774b7c1059ebe73298bfa85de5bffb4f67f3348dfa7",
     "clic-backfill-polyester-fibre": "6b8bfb6708e841cbde25fe5071cde79eec4347e13af4b87b22afadf9a14f00f0",
     "clic-tailings-polyacrylamide-powder": "4d018de86ad250cfc9e1c95f0195303711f448c3d772f381ea6f2e6963211e89",
+    "clic-virgin-granular-hard-coal-activated-carbon": "deb41a903de9e7e8f7372323586985d168a5fae5d9f68c6f9a0809f8af6a7cbb",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"

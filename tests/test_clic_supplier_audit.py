@@ -1476,6 +1476,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-stationary-lead-acid-battery",
         "clic-backfill-polyester-fibre",
         "clic-tailings-polyacrylamide-powder",
+        "clic-virgin-granular-hard-coal-activated-carbon",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]

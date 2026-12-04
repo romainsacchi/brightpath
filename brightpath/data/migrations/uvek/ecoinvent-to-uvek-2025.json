@@ -143624,6 +143624,70 @@
       "reference product": "vinylidene fluoride",
       "unit": "kilogram"
     },
+    "clic-virgin-granular-hard-coal-activated-carbon": {
+      "evidence": [
+        "https://clic.psi.ch/datasets/palladium-catalyst-production-10-palladium-on-activated-carbon/ (CLIC 3650, granular support and exact signed quantity)",
+        "https://doi.org/10.1016/j.watres.2005.02.005 (Bayer et al., Section 2.2, virgin granular coal carbon, process requirements and 400 km delivery scenario)",
+        "https://www.psa.es/en/unidades/tsa/projects/cadox/documents/THESIS.pdf#page=197 (Muñoz, Table 6.28, coal feed and burn-off split and supplemental gas)",
+        "https://www.sciencedirect.com/org/science/article/pii/S1860539721020570 (coal-derived granular activated carbon as a catalyst support, including grade limitations)",
+        "Exact UVEK 2025 hard-coal storage and industrial furnace inventories, including documented coal heating value and combustion emissions"
+      ],
+      "inputs": [
+        {
+          "amount": 1,
+          "location": "UCTE",
+          "name": "Hard coal mix, at regional storage",
+          "reference product": "Hard coal mix, at regional storage",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 57.8,
+          "location": "RER",
+          "name": "Hard coal, burned in industrial furnace 1-10MW",
+          "reference product": "Hard coal, burned in industrial furnace 1-10MW",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 1.6,
+          "location": "ENTSO-E",
+          "name": "Electricity, medium voltage, production ENTSO-E, at grid",
+          "reference product": "Electricity, medium voltage, production ENTSO-E, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 12,
+          "location": "CH",
+          "name": "Water, deionised, at plant",
+          "reference product": "Water, deionised, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 13.2,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MWth",
+          "reference product": "Natural gas, burned in industrial furnace 1MWth",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.4,
+          "location": "RER",
+          "name": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+          "reference product": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        }
+      ],
+      "location": "RER",
+      "name": "Virgin granular activated carbon from hard coal, delivered",
+      "rationale": "Use a virgin hard-coal granular carbon proxy for the CLIC 3650 catalyst support. The Bayer and Muñoz models specify a three kilogram coal feed per kilogram of virgin granular carbon. Use one kilogram of the native European coal mix for the retained solid and model the remaining two kilograms with native industrial coal combustion using its documented heating value. This is a burn-off emissions proxy for the activated-carbon kiln. Preserve the published process electricity and activation water, the supplemental natural-gas input and the 400 km European delivery scenario. Native coal sourcing, electricity, furnace emissions, heat recovery assumptions and final freight replace the original global producer and delivery mixture. The source market also includes reactivated carbon. This engineering foreground specifies no secondary support content, particle acceptance test, pore structure, acidity or ash limit. The proxy covers granular material production. Specific grade washing, purification and manufacturing effluent remain unspecified. Preserve the original positive mass and the separate palladium, fabrication and spent catalyst flows.",
+      "reference product": "activated carbon, granular",
+      "unit": "kilogram"
+    },
     "clic-weber-copper-scrap-electrorefining": {
       "evidence": [
         "https://zenodo.org/records/10589869 (Weber, supplementary Tables S33 and S36)",

@@ -482576,6 +482576,16 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","DE","kilowatt hour"],"inventory_sha256": "8998aba342a233078bc62f31a5a0c7155a9bbcc8738f85719ff88bcdbecb27f4","metadata_sha256": "8708f20840cc24be4e25dd771b8118fe38bd485380cab1dd4088049a9429e801","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 11},"identity": ["Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul","Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul","RER","ton kilometer"],"inventory_sha256": "d760323fb5b5641c530af82e9245e3cc1b0fc73941e352797e3d410d6c210183","metadata_sha256": "4110b1bf96522990e7cb61e97a2212909102becda8cf2d98b2cd67718541a8a8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["Hard coal mix, at regional storage","Hard coal mix, at regional storage","UCTE","kilogram"],"inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643","metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 69,"production": 1,"technosphere": 6},"identity": ["Hard coal, burned in industrial furnace 1-10MW","Hard coal, burned in industrial furnace 1-10MW","RER","megajoule"],"inventory_sha256": "ee9e6fd3ef92d1406b0cdcd1dc74005c0b7fdcd66164e6bc003ba78213334654","metadata_sha256": "f1db1c27acf0dcaf3399648e9910660f3efe3613dfd0cac4d7e204a8a2ead61e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, deionised, at plant","Water, deionised, at plant","CH","kilogram"],"inventory_sha256": "bd7bbc1dab9ed071b021b11d8f27fdf5f8ce3dcc69ce2923c6d4844ac9142191","metadata_sha256": "f7243056c2b914cac1744fc5c6d8218047608c12caf8d3880df34f936467d944","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
@@ -482739,15 +482749,148 @@
         }
       ],
       "reason": "The reviewed CLIC waste-incineration foregrounds buy activated carbon for flue-gas cleaning. Use virgin powdered activated lignite for the same mercury and dioxin removal function in the documented semi-dry or wet systems and retain the positive kilograms. The powder represents one Northern European supply chain. Lignite comes from the UVEK European mine and travels to the furnace by electric rail. The furnace uses recovered process heat. Attribute its releases to the coke with no coproduct credit. Use 2020 oven-specific air releases on the corresponding coke output and 2024 verified fossil carbon dioxide per kg. Represent reported fluorine in gas compounds by hydrogen fluoride and reported mercury compounds by Mercury II. Add grid electricity as a proxy for finishing and road delivery in bulk to the Kolding benchmark. Cooling-system makeup and furnace-ash handling are outside the model, with their materiality screened separately. The treatment foreground retains its own pollution controls, residue fates and emissions. The approval covers flue-gas cleaning in the reviewed CLIC inventories. The Bayan Obo solvent extraction model uses a generic powdered activated sorbent. Bailey et al. specify powder at the same dose as the published workbook granular-market proxy. The existing European HOK supply represents virgin pulverised activated lignite, which the producer also supplies for liquid treatment. Reuse its production, grinding and generic European delivery model by purchased kilogram. The source gives no contaminant, pore specification or performance requirement. Site-specific sorption capacity, replacement rates and delivery are unspecified. The approval covers the powdered sorbent purchase and preserves the separate foreground water, disposal and emission exchanges.",
-      "recipe_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (biomethane upgrading, record 1616)","https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-biogas.xlsx (Biogas rows 80, 83 and 88)","https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/hok_brochure_waste-gas-treatment_dina4_en_rz_web.pdf (pp. 2–3, 7–8, granular grade and process gas H2S)","https://pmc.ncbi.nlm.nih.gov/articles/PMC6372171/ (separate iodide treatment of granular carbon)","https://www.opengeodata.nrw.de/produkte/umwelt_klima/anlagen_abfall/bimschv/11_bimschv/ (2020 report, site 0197043, installation 1.11EG; 2016 dust split corroboration)","https://unfccc.int/sites/default/files/resource/NID2026_Germany.pdf (tables 112–113)","https://climate.ec.europa.eu/document/download/53018483-62b3-499e-9ab9-b4a831cc44f4_en?filename=verified_emissions_2025_en.xlsx (2024 verified emissions for DE 4100)","https://www.gemis.de/de/doc/prd/%7B59590EE7-5CE7-41A5-A734-9966D1492FA3%7D.htm (Rhenish raw lignite carbon content)","https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/sicherheitstechnische_aspekte_bei_der_anwendung_von_kohlenstoffhaltigen_sorbentien_zur_flugstromadsorption.pdf (HOK elemental composition, table 1)","https://www.umweltbundesamt.de/sites/default/files/medien/5750/publikationen/2021-04-26_texte_67-2021_quecksilberemissionen_0.pdf (section 2.7.1, furnace waste heat recovery)","https://www.kuladig.de/Objektansicht/BKM-20103044 (electrified freight on the 21.5 km Hambach railway)","https://doi.org/10.3390/en14133844 (supplement table S2, sorting-electricity proxy)","https://mst.dk/media/aoubvq2o/20240422-revurdering-energnist-kolding_endelig.pdf (reference for the representative Northern European bulk delivery route)","https://zenodo.org/records/24278693 (MEA capture-stage carbon in records 1613 and 1791)","https://backend.orbit.dtu.dk/ws/files/256804087/Christensen_and_Bisinella_2021_CCU_Orbit.pdf (section 2.3 and Table 2, carbon consumable within the capture stage)","https://ens.dk/sites/ens.dk/files/Analyser/technology_data_for_carbon_capture_transport_and_storage.pdf (section 401, activated carbon in amine capture and solvent reclamation)","https://aminefiltration.com/docs/Activated%20Carbon%20Beds%20in%20Amine%20Units.pdf (pages 1–2, granular lignite for larger organic contaminants in a liquid amine stream)","https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/hok_broschuere_wasserreinigung_dina4_en_rz_web.pdf (granular grade and fixed-bed liquid service)","https://zenodo.org/records/24278693 (record 1112, non-energy capture consumables)","https://doi.org/10.1016/j.heliyon.2024.e27547","https://github.com/polca/premise/blob/8a4085813b2a821ed5ea80a2c34fee76e81ea3a78/premise/data/additional_inventories/lci-ammonia.xlsx (lci-ammonia_39, rows 14–17 in the cached workbook)","https://zenodo.org/records/24278693 (records 1796 and 2701, capture-stage carbon demand and exchange notes)","https://zenodo.org/records/8250228 (2040 and 2050 PEMFC workbooks, Production of Air Filter)","https://oem.mann-hummel.com/en/oem-products/filter-solutions-electrified-drive-systems/fuel-cells/cathode-air-filters.html (adsorption of gases in PEM fuel-cell intake air)","https://www.rheinbraun-brennstoff.de/en/products-for-industry-and-the-environment/hokr-activated-lignite/downloads/ (granular activated lignite for gas and liquid filtration)","https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR7_Ni_CN_LEM, row 110)","https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf (nickel electrowinning project, Table 3.1-7 and activated-carbon de-oiling)"
-        ],
-        "fingerprint": "b054cf1be3521e99094201abbe5d9d89ac48bb06e8b0585c397e882a7d983640",
-        "foregrounds": [{"code": "c95249ee9bf4d1f83a14923e3a2159b8","identity": ["biomethane production, from biogas upgrading, using amine scrubbing","biomethane, from biogas upgrading, using amine scrubbing","RER","kilogram"]},{"code": "clic-ee6ac1b657e25e3fbbd20c8811a0e42d","identity": ["kerosene production, via fischer-tropsch, from forest product (non-residual), with carbon capture and storage, energy allocation","kerosene, from forest residues","RER","kilogram"]},{"code": "a4fabaed49e9948b8d0a5924712f09f1","identity": ["carbon dioxide, captured, at municipal solid waste incineration plant, for subsequent reuse","carbon dioxide, captured","RER","kilogram"]},{"code": "4a0d6368e0378b3bfc7ff9933ed0e4a2","identity": ["carbon dioxide capture, from flue gas emissions, using monoethanolamine","carbon dioxide capture, from flue gas emissions, using monoethanolamine","GLO","kilogram"]},{"code": "e67d01f24eb3f204c7bf5b1ca035052d","identity": ["carbon dioxide, captured and stored, at wood burning power plant, pipeline 200km, storage 1000m","carbon dioxide, captured","RER","kilogram"]},{"code": "6b71716eaad58c710fdd02c4ee15f540","identity": ["carbon dioxide, captured at pig iron production plant, using monoethanolamine","carbon dioxide, captured","GLO","kilogram"]},{"code": "91c001abef324560dbcef691fcd40243","identity": ["proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","RER","unit"]},{"code": "e44813e536690c160df55a65826ad820","identity": ["proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","RER","unit"]},{"code": "rawclic-reviewed-0398","identity": ["nickel production, in gansu, china, through lem","nickel, class 1","CN-GS","kilogram"]}
-        ],
-        "reason": "The biomethane inventory buys granular activated carbon to remove hydrogen sulfide before amine scrubbing. The original workbook includes a separate potassium iodide solution and sulfur dioxide from the use stage. Use virgin granular HOK (1.25–5 mm) as a European base sorbent. The producer documents hydrogen sulfide removal with HOK in process gas and supplies the granular form from the same rotary hearth furnace as its powder. Reuse the public furnace and raw lignite model, use the published sorting electricity proxy without powder grinding, and use the existing 670 km European road delivery scenario. Keep each reported kilogram, separate iodide solution and foreground sulfur dioxide. The purchased base sorbent contains no added iodide. The two reviewed MEA capture models also buy granular activated carbon as a capture-stage consumable. Granular activated lignite is used for liquid-phase contaminant adsorption, and process guidance documents granular lignite for some amine streams. Keep the kilogram of purchased material on the stated generic basis. The original market includes other feedstocks and reactivated material. Adsorption capacity, solvent compatibility and replacement intervals remain unspecified for the individual plants. The Boyce ammonia capture workbook specifies the same granular adsorbent for the MEA capture stage. Reuse the existing granular supply for that demand and retain the separate solvent, water and waste entries. The foreground does not give an adsorbent origin or replacement schedule. The wood-power and pig-iron capture inventories buy granular carbon for the same MEA capture stage. The pig-iron entry explicitly names removal of degraded amine. Use the existing granular lignite supply for both positive purchases and retain the reported doses. The inventory uses a representative virgin carbon supply and does not model plant-specific bed capacity or regeneration. The 2040 and 2050 GENESIS PEM fuel-cell systems use generic granular activated carbon in the air filter. The source workbooks trace the same material through the air-system subassembly. Reuse the gas adsorbent as the bulk filtration medium and preserve each per-system mass. The supplier proxy does not establish the performance of a specific cathode air filter or model impregnated media. The Gansu nickel LEM inventory buys the same material during refining. The regional assessment documents solid activated carbon in a column to remove oil from nickel sulfate solution before electrowinning. Use the existing granular media as a liquid adsorption proxy. Its European production and delivery, ash and adsorption characteristics can differ from the unspecified purchased grades. Keep the separate assembly, solvents, utilities and foreground waste exchanges.",
-        "recipe_id": "clic-granular-activated-lignite-for-biogas"
-      },
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (biomethane upgrading, record 1616)",
+            "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-biogas.xlsx (Biogas rows 80, 83 and 88)",
+            "https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/hok_brochure_waste-gas-treatment_dina4_en_rz_web.pdf (pp. 2–3, 7–8, granular grade and process gas H2S)",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372171/ (separate iodide treatment of granular carbon)",
+            "https://www.opengeodata.nrw.de/produkte/umwelt_klima/anlagen_abfall/bimschv/11_bimschv/ (2020 report, site 0197043, installation 1.11EG; 2016 dust split corroboration)",
+            "https://unfccc.int/sites/default/files/resource/NID2026_Germany.pdf (tables 112–113)",
+            "https://climate.ec.europa.eu/document/download/53018483-62b3-499e-9ab9-b4a831cc44f4_en?filename=verified_emissions_2025_en.xlsx (2024 verified emissions for DE 4100)",
+            "https://www.gemis.de/de/doc/prd/%7B59590EE7-5CE7-41A5-A734-9966D1492FA3%7D.htm (Rhenish raw lignite carbon content)",
+            "https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/sicherheitstechnische_aspekte_bei_der_anwendung_von_kohlenstoffhaltigen_sorbentien_zur_flugstromadsorption.pdf (HOK elemental composition, table 1)",
+            "https://www.umweltbundesamt.de/sites/default/files/medien/5750/publikationen/2021-04-26_texte_67-2021_quecksilberemissionen_0.pdf (section 2.7.1, furnace waste heat recovery)",
+            "https://www.kuladig.de/Objektansicht/BKM-20103044 (electrified freight on the 21.5 km Hambach railway)",
+            "https://doi.org/10.3390/en14133844 (supplement table S2, sorting-electricity proxy)",
+            "https://mst.dk/media/aoubvq2o/20240422-revurdering-energnist-kolding_endelig.pdf (reference for the representative Northern European bulk delivery route)",
+            "https://zenodo.org/records/24278693 (MEA capture-stage carbon in records 1613 and 1791)",
+            "https://backend.orbit.dtu.dk/ws/files/256804087/Christensen_and_Bisinella_2021_CCU_Orbit.pdf (section 2.3 and Table 2, carbon consumable within the capture stage)",
+            "https://ens.dk/sites/ens.dk/files/Analyser/technology_data_for_carbon_capture_transport_and_storage.pdf (section 401, activated carbon in amine capture and solvent reclamation)",
+            "https://aminefiltration.com/docs/Activated%20Carbon%20Beds%20in%20Amine%20Units.pdf (pages 1–2, granular lignite for larger organic contaminants in a liquid amine stream)",
+            "https://www.rheinbraun-brennstoff.de/fileadmin/user_upload/hok_broschuere_wasserreinigung_dina4_en_rz_web.pdf (granular grade and fixed-bed liquid service)",
+            "https://zenodo.org/records/24278693 (record 1112, non-energy capture consumables)",
+            "https://doi.org/10.1016/j.heliyon.2024.e27547",
+            "https://github.com/polca/premise/blob/8a4085813b2a821ed5ea80a2c34fee76e81ea3a78/premise/data/additional_inventories/lci-ammonia.xlsx (lci-ammonia_39, rows 14–17 in the cached workbook)",
+            "https://zenodo.org/records/24278693 (records 1796 and 2701, capture-stage carbon demand and exchange notes)",
+            "https://zenodo.org/records/8250228 (2040 and 2050 PEMFC workbooks, Production of Air Filter)",
+            "https://oem.mann-hummel.com/en/oem-products/filter-solutions-electrified-drive-systems/fuel-cells/cathode-air-filters.html (adsorption of gases in PEM fuel-cell intake air)",
+            "https://www.rheinbraun-brennstoff.de/en/products-for-industry-and-the-environment/hokr-activated-lignite/downloads/ (granular activated lignite for gas and liquid filtration)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR7_Ni_CN_LEM, row 110)",
+            "https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf (nickel electrowinning project, Table 3.1-7 and activated-carbon de-oiling)"
+          ],
+          "fingerprint": "b054cf1be3521e99094201abbe5d9d89ac48bb06e8b0585c397e882a7d983640",
+          "foregrounds": [
+            {
+              "code": "c95249ee9bf4d1f83a14923e3a2159b8",
+              "identity": [
+                "biomethane production, from biogas upgrading, using amine scrubbing",
+                "biomethane, from biogas upgrading, using amine scrubbing",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-ee6ac1b657e25e3fbbd20c8811a0e42d",
+              "identity": [
+                "kerosene production, via fischer-tropsch, from forest product (non-residual), with carbon capture and storage, energy allocation",
+                "kerosene, from forest residues",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "a4fabaed49e9948b8d0a5924712f09f1",
+              "identity": [
+                "carbon dioxide, captured, at municipal solid waste incineration plant, for subsequent reuse",
+                "carbon dioxide, captured",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "4a0d6368e0378b3bfc7ff9933ed0e4a2",
+              "identity": [
+                "carbon dioxide capture, from flue gas emissions, using monoethanolamine",
+                "carbon dioxide capture, from flue gas emissions, using monoethanolamine",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "e67d01f24eb3f204c7bf5b1ca035052d",
+              "identity": [
+                "carbon dioxide, captured and stored, at wood burning power plant, pipeline 200km, storage 1000m",
+                "carbon dioxide, captured",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "6b71716eaad58c710fdd02c4ee15f540",
+              "identity": [
+                "carbon dioxide, captured at pig iron production plant, using monoethanolamine",
+                "carbon dioxide, captured",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "91c001abef324560dbcef691fcd40243",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0398",
+              "identity": [
+                "nickel production, in gansu, china, through lem",
+                "nickel, class 1",
+                "CN-GS",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The biomethane inventory buys granular activated carbon to remove hydrogen sulfide before amine scrubbing. The original workbook includes a separate potassium iodide solution and sulfur dioxide from the use stage. Use virgin granular HOK (1.25–5 mm) as a European base sorbent. The producer documents hydrogen sulfide removal with HOK in process gas and supplies the granular form from the same rotary hearth furnace as its powder. Reuse the public furnace and raw lignite model, use the published sorting electricity proxy without powder grinding, and use the existing 670 km European road delivery scenario. Keep each reported kilogram, separate iodide solution and foreground sulfur dioxide. The purchased base sorbent contains no added iodide. The two reviewed MEA capture models also buy granular activated carbon as a capture-stage consumable. Granular activated lignite is used for liquid-phase contaminant adsorption, and process guidance documents granular lignite for some amine streams. Keep the kilogram of purchased material on the stated generic basis. The original market includes other feedstocks and reactivated material. Adsorption capacity, solvent compatibility and replacement intervals remain unspecified for the individual plants. The Boyce ammonia capture workbook specifies the same granular adsorbent for the MEA capture stage. Reuse the existing granular supply for that demand and retain the separate solvent, water and waste entries. The foreground does not give an adsorbent origin or replacement schedule. The wood-power and pig-iron capture inventories buy granular carbon for the same MEA capture stage. The pig-iron entry explicitly names removal of degraded amine. Use the existing granular lignite supply for both positive purchases and retain the reported doses. The inventory uses a representative virgin carbon supply and does not model plant-specific bed capacity or regeneration. The 2040 and 2050 GENESIS PEM fuel-cell systems use generic granular activated carbon in the air filter. The source workbooks trace the same material through the air-system subassembly. Reuse the gas adsorbent as the bulk filtration medium and preserve each per-system mass. The supplier proxy does not establish the performance of a specific cathode air filter or model impregnated media. The Gansu nickel LEM inventory buys the same material during refining. The regional assessment documents solid activated carbon in a column to remove oil from nickel sulfate solution before electrowinning. Use the existing granular media as a liquid adsorption proxy. Its European production and delivery, ash and adsorption characteristics can differ from the unspecified purchased grades. Keep the separate assembly, solvents, utilities and foreground waste exchanges.",
+          "recipe_id": "clic-granular-activated-lignite-for-biogas"
+        },
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/palladium-catalyst-production-10-palladium-on-activated-carbon/ (CLIC 3650, granular support and exact signed quantity)",
+            "https://doi.org/10.1016/j.watres.2005.02.005 (Bayer et al., Section 2.2, virgin granular coal carbon, process requirements and 400 km delivery scenario)",
+            "https://www.psa.es/en/unidades/tsa/projects/cadox/documents/THESIS.pdf#page=197 (Muñoz, Table 6.28, coal feed and burn-off split and supplemental gas)",
+            "https://www.sciencedirect.com/org/science/article/pii/S1860539721020570 (coal-derived granular activated carbon as a catalyst support, including grade limitations)",
+            "Exact UVEK 2025 hard-coal storage and industrial furnace inventories, including documented coal heating value and combustion emissions"
+          ],
+          "fingerprint": "b9044f3f6f0c7f78c1b28ba29a07cc1b634fade4acc5e48dc4dae28f2a889c99",
+          "foregrounds": [
+            {
+              "code": "clic-4b79a027f24b4eb2b52c1c7f265d6667",
+              "identity": [
+                "palladium catalyst production, 10% palladium on activated carbon",
+                "palladium catalyst, 10% palladium on activated carbon",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use a virgin hard-coal granular carbon proxy for the CLIC 3650 catalyst support. The Bayer and Muñoz models specify a three kilogram coal feed per kilogram of virgin granular carbon. Use one kilogram of the native European coal mix for the retained solid and model the remaining two kilograms with native industrial coal combustion using its documented heating value. This is a burn-off emissions proxy for the activated-carbon kiln. Preserve the published process electricity and activation water, the supplemental natural-gas input and the 400 km European delivery scenario. Native coal sourcing, electricity, furnace emissions, heat recovery assumptions and final freight replace the original global producer and delivery mixture. The source market also includes reactivated carbon. This engineering foreground specifies no secondary support content, particle acceptance test, pore structure, acidity or ash limit. The proxy covers granular material production. Specific grade washing, purification and manufacturing effluent remain unspecified. Preserve the original positive mass and the separate palladium, fabrication and spent catalyst flows.",
+          "recipe_id": "clic-virgin-granular-hard-coal-activated-carbon"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for activated carbon, granular","activated carbon, granular","GLO","kilogram"],"inventory_sha256": "7c4726cecdc5e1221a913e2d4a99b00e67370201984548c78da2fa1577d1b79b","metadata_sha256": "36cc99974bfec215be174df6329397f2cac2c9f8f1cd3a531f97137eaa101c98","reference_outputs": [[1.0,true]]
         }
