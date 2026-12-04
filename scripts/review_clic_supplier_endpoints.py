@@ -142,9 +142,13 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "for recovered calcium fluoride and needs the displaced grade and mass basis."
     ),
     ("bp-6d6bd5e2524913cf", 4951): (
-        "The strontium carbonate workbook credits recovered sodium sulfide. The Rönnskär approval restores "
-        "purchased sodium sulfite in six other inventories. The credit requires a verified displaced sodium "
-        "sulfide supplier and confirmation of the recovered product's mass basis."
+        "The published RAWCLIC Sr workbook (PR1_SrCO3_GLO, rows 27 and 33) specifies a 0.5 kg substitution "
+        "credit against the global sodium sulfide market per kilogram of strontium carbonate. The market "
+        "reference is active sodium sulfide and includes supply from primary reduction and strontium "
+        "carbonate coproducts. A virgin reduction proxy based on UNIDO's 60–62% product, normalized to "
+        "active sulfide, substantially reduces the freshwater ecotoxicity credit in the EF 3.1 comparison. "
+        "The displaced mix or a justified alternative and the recovered product specification remain open. "
+        "The positive Rönnskär sodium sulfite approval does not represent this credit."
     ),
     **dict.fromkeys(
         (

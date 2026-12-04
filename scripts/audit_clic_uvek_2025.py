@@ -18,7 +18,12 @@ from pathlib import Path
 from brightpath import DATA_DIR, BackgroundContext, BiosphereProfile, FormatProfile, InventoryContext
 from brightpath.background import PackageCatalogProvider, execute_background_migration
 from brightpath.background.catalogs import CatalogNotFoundError
-from brightpath.background.clic_preparation import CLIC_FOREGROUND_REVIEWS, inactive_zero_demand, reviewed_exchange_edits
+from brightpath.background.clic_preparation import (
+    CLIC_FOREGROUND_REVIEWS,
+    inactive_zero_demand,
+    matches_reviewed_clic_producer,
+    reviewed_exchange_edits,
+)
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
 from brightpath.background.uvek_quality import (
     OUTSIDE_FOREGROUND_SCOPE,
@@ -921,13 +926,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                     and not demand.get("code")
                 )
             elif review.get("use_published_producer") is True:
-                product_matches_review = (
-                    not target[0].startswith("market for ")
-                    and archived[1] == target[1]
-                    and archived[2] == "RoW"
-                    and target[2] == "GLO"
-                    and archived[3] == target[3]
-                )
+                product_matches_review = matches_reviewed_clic_producer(archived, target)
             else:
                 product_matches_review = (
                     target[0].startswith("market for ") and archived[1:] == target[1:] and target[2] == "GLO"

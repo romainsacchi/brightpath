@@ -64,10 +64,22 @@ def reviewed_clic_market_links():
     """Return exact archive links approved for runtime foreground resolution."""
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
     return tuple(
-        link
+        {**link, "use_published_producer": True} if review.get("use_published_producer") is True else link
         for review in proof.get("foreground_market_reviews", ())
         if review.get("premise_runtime") is True
         for link in review["links"]
+    )
+
+
+def matches_reviewed_clic_producer(archived, target):
+    """Check the product and unit of an exact producer replacing a rest-of-world market."""
+    return (
+        archived[0].startswith("market for ")
+        and archived[2] == "RoW"
+        and not target[0].startswith("market for ")
+        and bool(target[2])
+        and archived[1] == target[1]
+        and archived[3] == target[3]
     )
 
 

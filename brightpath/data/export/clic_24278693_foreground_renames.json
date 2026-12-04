@@ -624,6 +624,43 @@
   "foreground_market_reviews": [
     {
       "use_published_producer": true,
+      "premise_runtime": true,
+      "basis": "The Chilean hydrometallurgical copper inventory buys cobalt sulfate by dry salt mass. Cobalt sulfate dissolves into the electrowinning electrolyte to protect the anodes. Reuse the existing CLIC inventory for Chinese sulfate refining from Congolese cobalt hydroxide based on the public GREET route. Preserve the purchased kilograms and the separate foreground utilities and chemicals. Use the economic allocation case for the copper and cobalt coproducts as a proxy for the source cut-off supplier. This is a single plant-gate producer in place of a rest-of-world market. Its route, upstream allocation and delivery differ. No supplier-specific shipment to Chile or concentration is documented. The native UVEK cobalt sulfate uses cobalt metal and credits other products, producing negative acidification and freshwater ecotoxicity contributions at this dose in the EF 3.1 comparison. This reviewed link keeps the published cobalt hydroxide route and its separately modelled upstream burdens.",
+      "evidence": [
+        "https://zenodo.org/records/15075067 (Cu_LCIs_BW_Final_v2.xlsx, PR10_Cu_CL_Hydro row 40)",
+        "https://www.codelco.com/en/el-teniente-prueba-con-exito-uso-de-sulfato-de-cobalto-reciclado-para-la (cobalt sulfate in Chilean copper electrowinning)",
+        "https://link.springer.com/article/10.1007/s11367-022-02084-3 (GREET-based cobalt sulfate production and economic allocation case)",
+        "https://zenodo.org/records/24278693 (consumer record 4500 and supplier record 1826, positive CoSO4 kilograms)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4500,
+          "consumer_publication": 6701,
+          "exchange_index": 12,
+          "archived_identity": [
+            "market for cobalt sulfate",
+            "cobalt sulfate",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 0.004452,
+          "supplier_id": 1826,
+          "supplier_publication": 1826,
+          "supplier_key": [
+            "cobalt",
+            "c7211634415396cabc5a64cf6ea656f2"
+          ],
+          "supplier_identity": [
+            "cobalt sulfate production, from copper mining, economic allocation",
+            "cobalt sulfate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "use_published_producer": true,
       "basis": "Both solid-state cells buy NMC811 cathode active powder by kilogram. Crenna et al.'s published oxide produces the same active material. The exact source market purchases its regional version and adds generic delivery. Read-only comparison confirms matching scales for electricity, the hydroxide precursor and factory capacity. The freight contribution stayed below five percent in the screened EF 3.1 indicators. Use the public global oxide production inventory and its own modelled freight as a proxy for these purchases. Keep the recorded powder kilograms and each foreground's coating, binder, current collector and electrolyte. Follow the published oxide's precursor and cobalt links.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (NMC811, active oxide rows 190–201)",

@@ -73,7 +73,8 @@ def test_araxa_niobium_wastewater_scopes_remain_blocked_for_negative_service_lin
 
     for dataset_id, (code, name, product) in expected.items():
         reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, dataset_id)]
-        assert "negative wastewater-service link" in reason
+        assert "on-site industrial wastewater treatment" in reason
+        assert "stream-specific composition" in reason
         owner = {
             "code": code,
             "name": name,
@@ -477,16 +478,17 @@ def test_selected_audit_closes_over_active_foreground_links(monkeypatch):
     assert selected == {rid: latest[rid] for rid in (1, 2, 3)}
 
 
-@pytest.mark.parametrize("kind", ["market", "product_correction", "producer"])
+@pytest.mark.parametrize("kind", ["market", "product_correction", "producer", "regional_producer"])
 def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publications(kind):
     source_identity = ("market for an oxide", "oxide", "GLO", "kilogram")
     target_identity = ("market for an oxide, 2023 supply mix", *source_identity[1:])
     corrects_product = kind == "product_correction"
     if corrects_product:
         target_identity = ("production of another oxide", "another oxide", "CN", "kilogram")
-    if kind == "producer":
+    if kind in {"producer", "regional_producer"}:
         source_identity = ("market for an oxide", "oxide", "RoW", "kilogram")
-        target_identity = ("production of the oxide", "oxide", "GLO", "kilogram")
+        producer_region = "CN" if kind == "regional_producer" else "GLO"
+        target_identity = ("production of the oxide", "oxide", producer_region, "kilogram")
     source = dict(zip(audit.FIELDS, source_identity, strict=True))
     target = dict(zip(audit.FIELDS, target_identity, strict=True))
     key = ("clic-example", "market-code")
@@ -528,7 +530,7 @@ def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publi
         section = "foreground_supplier_corrections"
         link["archived_database"] = demand["database"] = "ecoinvent-3.9-cutoff"
     review = {"basis": "Reviewed purchase", "evidence": ["Public inventory"], "links": [link]}
-    if kind == "producer":
+    if kind in {"producer", "regional_producer"}:
         review["use_published_producer"] = True
     proof = {section: [review]}
     catalog = {source_identity}
@@ -550,7 +552,7 @@ def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publi
             audit.apply_reviewed_foreground_suppliers({1: wrong_region, 2: supplier}, proof, provider)
         with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
             audit.apply_reviewed_foreground_suppliers(latest, {"foreground_market_reviews": [review]}, provider)
-    if kind == "producer":
+    if kind in {"producer", "regional_producer"}:
         with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
             audit.apply_reviewed_foreground_suppliers(
                 latest, {section: [{**review, "use_published_producer": False}]}, provider
