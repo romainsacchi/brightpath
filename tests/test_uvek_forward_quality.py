@@ -7439,6 +7439,47 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
+def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount():
+    rule_id = "bp-55a841faae9fa9c8"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (us_owner,) = (owner for owner in decision["foregrounds"] if owner["identity"][1] == "ethanol, from poplar")
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (br_owner,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    amounts = (0.035739100880167025, 0.02278)
+    datasets = []
+    for owner, amount in zip((us_owner, br_owner), amounts, strict=True):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        )
+    document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    parents, helpers = result.value.data[:2], result.value.data[2:]
+    by_code = {helper["code"]: helper for helper in helpers}
+    for parent, region, amount in zip(parents, ("US", "BR"), amounts, strict=True):
+        purchase = parent["exchanges"][1]
+        assert purchase["amount"] == amount
+        helper = by_code[purchase["input"][1]]
+        (power,) = (row for row in helper["exchanges"] if row["unit"] == "kilowatt hour")
+        (water,) = (row for row in helper["exchanges"] if row["name"].startswith("Tap water,"))
+        assert (helper["location"], power["location"], power["amount"]) == (region, region, 0.271)
+        assert (water["location"], water["amount"]) == (("BR" if region == "BR" else "RER"), 0.825)
+
+    unreviewed = document.replace(data=[{**datasets[1], "code": "another-straw-ethanol-inventory"}])
+    blocked = execute_background_migration(unreviewed, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unreviewed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_shift_primary_aluminium_uses_chinese_power_only_in_reviewed_scope():
     rule_id = "bp-4a50212522570988"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

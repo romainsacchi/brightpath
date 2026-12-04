@@ -186857,15 +186857,158 @@
     "bp-55a841faae9fa9c8": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Maize starch, at plant","Maize starch, at plant","DE","kilogram"],"inventory_sha256": "b77c3513c612f00548df9135c6c0e6295aec70ec3978ac4de5aad749cb153602","metadata_sha256": "372db994fee97a0eb47c1d3c0757e77ab6aad687b521444578d8e096f9ad255f","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Maize starch, at plant",
+            "Maize starch, at plant",
+            "DE",
+            "kilogram"
+          ],
+          "inventory_sha256": "b77c3513c612f00548df9135c6c0e6295aec70ec3978ac4de5aad749cb153602",
+          "metadata_sha256": "372db994fee97a0eb47c1d3c0757e77ab6aad687b521444578d8e096f9ad255f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Ammonia, liquid, at regional storehouse",
+            "Ammonia, liquid, at regional storehouse",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae",
+          "metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Sulphur dioxide, liquid, at plant","Sulphur dioxide, liquid, at plant","RER","kilogram"],"inventory_sha256": "34bf665c90c028f8b435189d66f6f02c3c7b7dbff2ba65f5e890feb69973d1bd","metadata_sha256": "7500a53c4177f671601ad3d6e5217221b39a0f82300417df4aa8c221334f8060","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Sulphur dioxide, liquid, at plant",
+            "Sulphur dioxide, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "34bf665c90c028f8b435189d66f6f02c3c7b7dbff2ba65f5e890feb69973d1bd",
+          "metadata_sha256": "7500a53c4177f671601ad3d6e5217221b39a0f82300417df4aa8c221334f8060",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, at user",
+            "Tap water, at user",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe",
+          "metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","US","kilowatt hour"],"inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0","metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "US",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0",
+          "metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "04c83edc0c803a7db7fc443953547a4118cc3271c9e5c2d391fb5fe4514c5192",
+          "metadata_sha256": "9a092e888e0274edf8c0693ca96b981522b34fbed1ac06150832d7d4ba79a2fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "BR",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "01ff2dfce252f6a59a790b7ef100294c3dd9df0170a14303cfc1bb0bd7e64760",
+          "metadata_sha256": "0af810ffa389be8616db7a900bf329329fb32b51a2dd7191dc0ec819643ec94c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -186875,7 +187018,8 @@
         "https://zenodo.org/records/4491825 (Morales et al., supplementary Table S.6)",
         "https://doi.org/10.1016/j.biteb.2020.100549 (liquid-preparation reference basis)",
         "Exact UVEK 2025 maize starch inventory, 14% water",
-        "https://zenodo.org/records/24278693 (same US switchgrass and miscanthus ethanol families, CLIC 1452–1457 and 1488–1493, including allocation and carbon capture variants)"
+        "https://zenodo.org/records/24278693 (same US switchgrass and miscanthus ethanol families, CLIC 1452–1457 and 1488–1493, including allocation and carbon capture variants)",
+        "https://zenodo.org/records/24278693 (CLIC 1468 and 1534–1536, exact US poplar and forage sorghum cellulase demands)"
       ],
       "foregrounds": [
         {
@@ -186985,11 +187129,87 @@
             "US",
             "kilogram"
           ]
+        },
+        {
+          "code": "9cbdae5f1532433e1c17bb5432ac6530",
+          "identity": [
+            "ethanol production, via fermentation, from poplar, system expansion",
+            "ethanol, from poplar",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "b7785564a2d462bb240517190578386f",
+          "identity": [
+            "ethanol production, via fermentation, from forage sorghum, economic allocation",
+            "ethanol, from forage sorghum",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "0bb92c01a82ae761d2757a9c7fcd343f",
+          "identity": [
+            "ethanol production, via fermentation, from forage sorghum, energy allocation",
+            "ethanol, from forage sorghum",
+            "US",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "b1d6d8771b3fed910cb985f21bcc7b25",
+          "identity": [
+            "ethanol production, via fermentation, from forage sorghum, system expansion",
+            "ethanol, from forage sorghum",
+            "US",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity are unresolved. US electricity represents the installation and the available native European material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; the archive does not establish dry active-protein equivalence. The remaining US switchgrass and miscanthus variants repeat the same archived cellulase proxy. The dose written in the exchange comment does not reproduce the recorded kilogram amounts. Apply the same preparation model to these exact variants, preserving their individual recorded quantities without recalculating from the comment.",
+      "reason": "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity are unresolved. US electricity represents the installation and the available native European material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; the archive does not establish dry active-protein equivalence. The remaining US switchgrass and miscanthus variants repeat the same archived cellulase proxy. The dose written in the exchange comment does not reproduce the recorded kilogram amounts. Apply the same preparation model to these exact variants, preserving their individual recorded quantities without recalculating from the comment. The US poplar and forage sorghum records explicitly use the same supplier as cellulase for lignocellulose hydrolysis. The poplar case repeats the original scenario and the forage sorghum cases document a different loading. Apply the same preparation proxy to these owners and preserve each recorded kilogram amount.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (CLIC 1563, standalone sugarcane straw ethanol and explicit mass proxy for purchased cellulase)",
+          "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf#page=28 (Table 7 and Brazilian standalone supply function)",
+          "https://zenodo.org/records/4491825 (Morales et al., Table S.6, existing liquid preparation process proxy)",
+          "Exact UVEK 2025 Brazilian medium voltage grid and tap water at user"
+        ],
+        "fingerprint": "fb8bd5d5d8b05924706e822d8136e14c979f6bde1e01326042d2c6b9c05aea33",
+        "foregrounds": [
+          {
+            "code": "clic-386317a1f7f250a68d3d05faeb459117",
+            "identity": [
+              "ethanol production, via fermentation, from sugarcane straw, system expansion",
+              "ethanol, from sugarcane straw",
+              "BR",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The Brazilian standalone straw ethanol foreground explicitly purchases generic cellulase on a one-for-one mass basis. Use the already reviewed liquid fermentation preparation as a separate supplier, with native Brazilian medium voltage power and tap water. The Brazilian enzyme plant and grid use are modelling assumptions because the study does not identify the supplier or its utility contracts. Keep the existing materials and fermentation assumptions, including European starch and chemicals as upstream proxies. Product transport and concentration or activity equivalence are unquantified. The exact positive preparation amount is retained, and ethanol process electricity and cogeneration stay in their own foreground.",
+        "recipe_id": "clic-brazilian-cellulase-fermentation-preparation"
+      },
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["enzymes production","enzymes","RoW","kilogram"],"inventory_sha256": "d965880a1ba1885bffe0104b38784e4915fefc29b6d3e09405bbf21e8405bf16","metadata_sha256": "809b6bdfaf5329bdd7480e77c20c02f4ad1353941ce27396a0b3626d6aa11874","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "enzymes production",
+            "enzymes",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "d965880a1ba1885bffe0104b38784e4915fefc29b6d3e09405bbf21e8405bf16",
+          "metadata_sha256": "809b6bdfaf5329bdd7480e77c20c02f4ad1353941ce27396a0b3626d6aa11874",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

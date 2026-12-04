@@ -128336,6 +128336,70 @@
       "reference product": "useful heat from blast furnace gas",
       "unit": "megajoule"
     },
+    "clic-brazilian-cellulase-fermentation-preparation": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 1563, standalone sugarcane straw ethanol and explicit mass proxy for purchased cellulase)",
+        "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf#page=28 (Table 7 and Brazilian standalone supply function)",
+        "https://zenodo.org/records/4491825 (Morales et al., Table S.6, existing liquid preparation process proxy)",
+        "Exact UVEK 2025 Brazilian medium voltage grid and tap water at user"
+      ],
+      "inputs": [
+        {
+          "amount": 0.21557607707877233,
+          "location": "DE",
+          "name": "Maize starch, at plant",
+          "reference product": "Maize starch, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.008,
+          "location": "RER",
+          "name": "Ammonia, liquid, at regional storehouse",
+          "reference product": "Ammonia, liquid, at regional storehouse",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.001,
+          "location": "RER",
+          "name": "Sulphur dioxide, liquid, at plant",
+          "reference product": "Sulphur dioxide, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.825,
+          "location": "BR",
+          "name": "Tap water, water balance according to MoeK 2013, at user",
+          "reference product": "Tap water, water balance according to MoeK 2013, at user",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.271,
+          "location": "BR",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.165,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, non-fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "BR",
+      "name": "Cellulase preparation, Brazilian utilities, at plant",
+      "rationale": "The Brazilian standalone straw ethanol foreground explicitly purchases generic cellulase on a one-for-one mass basis. Use the already reviewed liquid fermentation preparation as a separate supplier, with native Brazilian medium voltage power and tap water. The Brazilian enzyme plant and grid use are modelling assumptions because the study does not identify the supplier or its utility contracts. Keep the existing materials and fermentation assumptions, including European starch and chemicals as upstream proxies. Product transport and concentration or activity equivalence are unquantified. The exact positive preparation amount is retained, and ethanol process electricity and cogeneration stay in their own foreground.",
+      "reference product": "cellulase preparation",
+      "unit": "kilogram"
+    },
     "clic-capacitor-barium-carbonate": {
       "evidence": [
         "https://zenodo.org/records/24278693",

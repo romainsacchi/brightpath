@@ -1477,6 +1477,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-backfill-polyester-fibre",
         "clic-tailings-polyacrylamide-powder",
         "clic-virgin-granular-hard-coal-activated-carbon",
+        "clic-brazilian-cellulase-fermentation-preparation",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]
