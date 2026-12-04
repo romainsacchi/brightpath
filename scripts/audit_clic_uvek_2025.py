@@ -101,6 +101,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-virgin-granular-hard-coal-activated-carbon": "deb41a903de9e7e8f7372323586985d168a5fae5d9f68c6f9a0809f8af6a7cbb",
     "clic-brazilian-cellulase-fermentation-preparation": "99a2044255217d3a6254169170af874ae85c09f58bbfd3294ea14dfcf370d909",
     "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
+    "clic-araxa-furnace-graphite-electrode": "d91def938cfae3b07829d755936acb4c58c4f74218471689e78e929961d5a4e6",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"

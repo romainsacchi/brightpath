@@ -1479,6 +1479,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-virgin-granular-hard-coal-activated-carbon",
         "clic-brazilian-cellulase-fermentation-preparation",
         "clic-aircraft-furnishing-flame-retardant-foam",
+        "clic-araxa-furnace-graphite-electrode",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]

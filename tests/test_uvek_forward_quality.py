@@ -7439,6 +7439,45 @@ def test_current_collector_wastes_share_one_neutralisation_recipe():
     assert (sulfate["name"], sulfate["amount"]) == ("Sulfate", pytest.approx((1 / 3) / 40 / 2 * 96.06 / 0.54))
 
 
+def test_araxa_electrode_is_available_for_both_reviewed_foregrounds():
+    rule_id = "bp-e31533cdb6e20f29"
+    owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    amount = 0.01006141492173206
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for owner in owners:
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    first, second, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-araxa-furnace-graphite-electrode"
+    for parent in (first, second):
+        assert parent["exchanges"][1]["amount"] == amount
+        assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert {row["name"] for row in helper["exchanges"] if row["type"] == "biosphere"} == {
+        "Carbon dioxide, fossil",
+        "Sulfur dioxide",
+    }
+    assert doc.data == datasets
+
+    outside = doc.replace(data=[{**datasets[0], "code": "unreviewed-electrode-consumer"}])
+    rejected = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_aircraft_furnishing_foam_preserves_quantity_and_retardant_fraction():
     rule_id = "bp-e6ada59b622034d7"
     owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

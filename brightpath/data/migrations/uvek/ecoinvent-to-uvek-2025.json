@@ -4,15 +4,15 @@
     "dispositions": {
       "omitted": 257,
       "proxy": 306,
-      "recipe": 1119,
-      "unclassified": 29048,
+      "recipe": 1120,
+      "unclassified": 29047,
       "unresolved": 2
     },
     "mapped_identities": 30730,
     "mapping_methods": {
       "curated_legacy": 249,
       "followup_review": 163,
-      "heuristic_similarity": 26303,
+      "heuristic_similarity": 26302,
       "named_native_teos_proxy": 1,
       "pairwise_review": 2202,
       "product_checked": 35,
@@ -46,6 +46,7 @@
       "reviewed_chemical_heat_with_retained_water": 4,
       "reviewed_chemical_markets_39_retained_delivery": 6,
       "reviewed_clic_aircraft_furnishing_foam": 1,
+      "reviewed_clic_araxa_graphite_electrode": 1,
       "reviewed_clic_public_cable_materials_and_manufacturing": 1,
       "reviewed_clic_reagent_identity": 1,
       "reviewed_clic_straw_ethanol_reagent": 2,
@@ -252,7 +253,7 @@
       "reviewed_waste_concrete_inert_reconstruction": 2,
       "uvek_inventory_review": 62
     },
-    "mean_confidence": 0.44547,
+    "mean_confidence": 0.445457,
     "omitted_identities": 257,
     "source_identities": 30732,
     "target_identities": 11747,
@@ -127088,6 +127089,144 @@
       "name": "Petroleum coke, calcined, anode grade, at plant",
       "rationale": "The eight RAWCLIC anode-paste inventories follow the IAI calcined coke rates by mass. Use anode-grade rotary calcination at Vizag as a shared production proxy. Allocate the actual plant inputs and emissions between coke and net electricity exports using the published benchmark prices. The plant uses recovered power for its own electricity and sends sulfated lime to brick manufacture. The proxy assigns no avoided grid or brick burden. UVEK supplies the green coke, hydrated lime, dedusting oil, startup fuel, water and local port haul. The fresh water intake has no quantified return. The published stack inventory covers carbon dioxide, sulfur dioxide and estimated particle emissions. Site-specific nitrogen oxides and trace emissions, seawater cooling, infrastructure, green coke ocean freight and finished delivery remain outside the proxy. The actual procurement mix for each region is unknown. Preserve the published calcined coke mass, separate pitch and anode processing.",
       "reference product": "Petroleum coke, calcined, anode grade, at plant",
+      "unit": "kilogram"
+    },
+    "clic-araxa-furnace-graphite-electrode": {
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the equal graphite electrode quantities archived under the battery-anode supplier)",
+        "https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E#page=102 (Araxá furnace electrode, Tables 3.1 and 3.2)",
+        "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (Graphite India 2024, pp. 16 and 36–41, industrial electrode material, energy and inbound freight inventory)",
+        "https://www.rsc.org/suppdata/d5/va/d5va00171d/d5va00171d1.pdf (Pandey et al., Table S2, allocated petroleum coke calcination inputs and releases)",
+        "Exact UVEK 2025 refinery coke, hard coal coke, coal tar, Indian grid and other recipe suppliers; the native milled graphite comes from a mining route"
+      ],
+      "inputs": [
+        {
+          "amount": 0.838231,
+          "location": "RER",
+          "name": "Petroleum coke, at refinery",
+          "reference product": "Petroleum coke, at refinery",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 6.5208,
+          "location": "RER",
+          "name": "Hard coal coke, at plant",
+          "reference product": "Hard coal coke, at plant",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.246,
+          "location": "GLO",
+          "name": "Tar, at coke plant",
+          "reference product": "Tar, at coke plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.024718,
+          "location": "CH",
+          "name": "Lime, hydrated, packed, at plant",
+          "reference product": "Lime, hydrated, packed, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.507522,
+          "location": "IN",
+          "name": "Electricity, medium voltage, at grid",
+          "reference product": "Electricity, medium voltage, at grid",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 1.686769,
+          "location": "IN",
+          "name": "Tap water, water balance according to MoeK 2013, at user",
+          "reference product": "Tap water, water balance according to MoeK 2013, at user",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 9.667091412998495,
+          "location": "CH",
+          "name": "Natural gas, burned in industrial furnace 1MW",
+          "reference product": "Natural gas, burned in industrial furnace 1MW",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.228,
+          "location": "RER",
+          "name": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+          "reference product": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.178665,
+          "location": "GLO",
+          "name": "Diesel, burned in building machine, with particle filter",
+          "reference product": "Diesel, burned in building machine, with particle filter",
+          "type": "technosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.0064,
+          "location": "RER",
+          "name": "Lubricating oil, at plant",
+          "reference product": "Lubricating oil, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.008,
+          "location": "RER",
+          "name": "Polypropylene, granulate, at plant",
+          "reference product": "Polypropylene, granulate, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.8880965255107001,
+          "location": "RER",
+          "name": "Transport, freight, lorry, fleet average",
+          "reference product": "Transport, freight, lorry, fleet average",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 4.1018959872,
+          "location": "OCE",
+          "name": "Transport, transoceanic freight ship",
+          "reference product": "Transport, transoceanic freight ship",
+          "type": "technosphere",
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 1.1877400000000002,
+          "categories": [
+            "air"
+          ],
+          "name": "Carbon dioxide, fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.000180296,
+          "categories": [
+            "air"
+          ],
+          "name": "Sulfur dioxide",
+          "type": "biosphere",
+          "unit": "kilogram"
+        }
+      ],
+      "location": "IN",
+      "name": "Synthetic graphite furnace electrode, at plant",
+      "rationale": "The published Araxá inventories buy a graphite furnace electrode. The archived link names a lithium-ion anode, which supplies a different component. Replace it for these two exact purchasers with an industrial synthetic graphite electrode proxy and preserve the positive kilogram amounts. Use the Indian producer inventory for forming, baking and graphitization, with the reported coke, pitch, electricity, water and bulk inbound freight. Use UVEK refinery coke plus an allocated published calcination inventory. Native coal tar proxies the pitch; pitch distillation is unresolved. Native coal coke is an unburned material input expressed using its documented 28.6 MJ/kg. Convert the documented gas fuel on a 0.90 LHV/HHV ratio and use native industrial gas combustion in place of the original coal-bed methane and CNG. Account for the reported heavy oil and diesel on a fuel-energy basis. Native fuel inventories represent their own upstream supply and releases. The recipe uses an upper-bound fossil CO2 estimate for electrode forming losses by oxidizing the difference between the reported carbon-feed mass and one kilogram of finished electrode. Actual carbon content, material recycling and non-CO2 forming releases are uncertain. The Indian facility profile is a manufacturing proxy; the actual electrode supplier and final delivery to Araxá are unspecified. Account for calcination allocation once and add no avoided methane or recovered electricity credit. Keep furnace operation, wastewater and other separate foreground exchanges.",
+      "reference product": "graphite furnace electrode",
       "unit": "kilogram"
     },
     "clic-asian-primary-aluminium-ingot": {
@@ -957528,7 +957667,7 @@
     {"confidence": 0.903313, "id": "bp-7de77a8c64dd14a0", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for anode slime, silver and tellurium containing, from primary copper production", "reference product": "anode slime, silver and tellurium containing, from primary copper production", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Anode slime, silver and tellurium containing, primary copper production", "reference product": "Anode slime, silver and tellurium containing, primary copper production", "unit": "kilogram"}},
     {"confidence": 0.858077, "id": "bp-ebcd400b75b919e6", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for anode, for metal electrolysis", "reference product": "anode, for metal electrolysis", "unit": "kilogram"}, "target": {"location": "RER", "name": "Anode, for metal electrolysis", "reference product": "Anode, for metal electrolysis", "unit": "kilogram"}},
     {"confidence": 0.861818, "id": "bp-a45f636175b4b6da", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "market for anode, graphite, for Li-ion battery", "reference product": "anode, graphite, for Li-ion battery", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Anode, graphite, for Li-ion battery", "reference product": "Anode, graphite, for Li-ion battery", "unit": "kilogram"}},
-    {"confidence": 0.861818, "id": "bp-e31533cdb6e20f29", "mapping_method": "heuristic_similarity", "source": {"location": "RoW", "name": "market for anode, graphite, for Li-ion battery", "reference product": "anode, graphite, for Li-ion battery", "unit": "kilogram"}, "target": {"location": "GLO", "name": "Anode, graphite, for Li-ion battery", "reference product": "Anode, graphite, for Li-ion battery", "unit": "kilogram"}},
+    {"classification": "proxy", "conversion_factor": 1, "id": "bp-e31533cdb6e20f29", "mapping_method": "reviewed_clic_araxa_graphite_electrode", "reference_flow_sign_review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the equal graphite electrode quantities archived under the battery-anode supplier)", "https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E#page=102 (Araxá furnace electrode, Tables 3.1 and 3.2)"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the equal graphite electrode quantities archived under the battery-anode supplier)", "https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E#page=102 (Araxá furnace electrode, Tables 3.1 and 3.2)"], "reason": "Preserve positive kilograms of finished graphite electrode in the two reviewed Araxá inventories.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}}], "reason": "Only the exact 3.12 cutoff reference is reviewed.", "status": "unresolved"}, "review_ref": "r-83df5088855b9f05", "source": {"location": "RoW", "name": "market for anode, graphite, for Li-ion battery", "reference product": "anode, graphite, for Li-ion battery", "unit": "kilogram"}, "target": {"recipe_ref": "clic-araxa-furnace-graphite-electrode"}},
     {"confidence": 1.0, "id": "bp-b45b8aaf37603e1e", "mapping_method": "curated_legacy", "source": {"location": "GLO", "name": "market for anode, graphite, for lithium-ion battery", "reference product": "anode, graphite, for lithium-ion battery", "unit": "kilogram"}, "target": {"location": "CN", "name": "Anode, lithium-ion battery, graphite, at plant", "reference product": "Anode, lithium-ion battery, graphite, at plant", "unit": "kilogram"}},
     {"confidence": 0.633502, "id": "bp-018b9443818d1672", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for anode, paste, for aluminium electrolysis", "reference product": "anode, paste, for aluminium electrolysis", "unit": "kilogram"}, "target": {"location": "RER", "name": "Anode, aluminium electrolysis", "reference product": "Anode, aluminium electrolysis", "unit": "kilogram"}},
     {"confidence": 0.612962, "id": "bp-102e4268b778c33d", "mapping_method": "heuristic_similarity", "source": {"location": "GLO", "name": "market for anode, prebake, for aluminium electrolysis", "reference product": "anode, prebake, for aluminium electrolysis", "unit": "kilogram"}, "target": {"location": "RER", "name": "Anode, aluminium electrolysis", "reference product": "Anode, aluminium electrolysis", "unit": "kilogram"}},
@@ -983524,6 +983663,7 @@
       ],
       "rationale": "Auto-approved under the existing unsupported nonbiogenic industrial wastewater-residue omission policy: omit the exact market for sewage sludge, 97% water, WWT, WW from wafer fabrication / RoW / kg external exchange with a warning. All inspected direct service comments for wafer fabrication document 0% biogenic carbon. No dedicated complete UVEK counterpart for this residue and route was established. Manufacturing, municipal/pulp-paper or other-industry sludge, mechanical screen recycling and standalone landfill-operation components do not establish the same residue-specific fate model. The market supplies 100% treatment of its own industrial residue plus freight; omit that market freight too. Exclude treatment burdens, metal/leachate releases, downstream residue handling and any associated energy/fertilizer credits. Score effects are method-dependent and unquantified."
     },
+    "r-83df5088855b9f05": {"evidence": ["https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the equal graphite electrode quantities archived under the battery-anode supplier)", "https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E#page=102 (Araxá furnace electrode, Tables 3.1 and 3.2)", "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (Graphite India 2024, pp. 16 and 36–41, industrial electrode material, energy and inbound freight inventory)", "https://www.rsc.org/suppdata/d5/va/d5va00171d/d5va00171d1.pdf (Pandey et al., Table S2, allocated petroleum coke calcination inputs and releases)", "Exact UVEK 2025 refinery coke, hard coal coke, coal tar, Indian grid and other recipe suppliers; the native milled graphite comes from a mining route"], "rationale": "The published Araxá inventories buy a graphite furnace electrode. The archived link names a lithium-ion anode, which supplies a different component. Replace it for these two exact purchasers with an industrial synthetic graphite electrode proxy and preserve the positive kilogram amounts. Use the Indian producer inventory for forming, baking and graphitization, with the reported coke, pitch, electricity, water and bulk inbound freight. Use UVEK refinery coke plus an allocated published calcination inventory. Native coal tar proxies the pitch; pitch distillation is unresolved. Native coal coke is an unburned material input expressed using its documented 28.6 MJ/kg. Convert the documented gas fuel on a 0.90 LHV/HHV ratio and use native industrial gas combustion in place of the original coal-bed methane and CNG. Account for the reported heavy oil and diesel on a fuel-energy basis. Native fuel inventories represent their own upstream supply and releases. The recipe uses an upper-bound fossil CO2 estimate for electrode forming losses by oxidizing the difference between the reported carbon-feed mass and one kilogram of finished electrode. Actual carbon content, material recycling and non-CO2 forming releases are uncertain. The Indian facility profile is a manufacturing proxy; the actual electrode supplier and final delivery to Araxá are unspecified. Account for calcination allocation once and add no avoided methane or recovered electricity credit. Keep furnace operation, wastewater and other separate foreground exchanges."},
     "r-83e8efb14be26772": {
       "evidence": [
         "brightpath/data/export/uvek_native_nongas_heat_proxy_review.json"

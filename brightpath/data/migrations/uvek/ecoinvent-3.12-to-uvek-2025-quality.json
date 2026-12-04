@@ -495704,6 +495704,7 @@
       }
     },
     "bp-e31533cdb6e20f29": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 65},"identity": ["anode production, graphite, for Li-ion battery","anode, graphite, for Li-ion battery","RoW","kilogram"],"inventory_sha256": "88244ff8db636b2715889d9464c63db7f654b6511836c143a6b7d8daaf154381","metadata_sha256": "67f57589f5882f4f44c5eea206b142e154603af58039a25828a19f362af25314","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -495720,12 +495721,65 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Petroleum coke, at refinery","Petroleum coke, at refinery","RER","kilogram"],"inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5","metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 8},"identity": ["Hard coal coke, at plant","Hard coal coke, at plant","RER","megajoule"],"inventory_sha256": "83812df80bbb7b282928d52dd6145013973b67fc5bfd4d4ab05d7866cc74653b","metadata_sha256": "9ac5a9c89a26f42be1e2b216ccdb780f7da855307bd657ffc9c8457b46508381","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 8},"identity": ["Tar, at coke plant","Tar, at coke plant","GLO","kilogram"],"inventory_sha256": "5fa4e9e6c5f10b25186e0389c47173ac6a734c87a7a65abe00ed161a3da2501e","metadata_sha256": "3040d4cecabe68b973b226fdcb5587136394573326dc7c07995af76ab6b6f5ab","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Lime, hydrated, packed, at plant","Lime, hydrated, packed, at plant","CH","kilogram"],"inventory_sha256": "08f1cc184c46501d0109fa0cb702b6106d58f51046b442afef1a6d3cea3119e4","metadata_sha256": "caf87295659106bc5219e6f9c1290ba589533242b72c758ddff58e8a88e150f5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","IN","kilowatt hour"],"inventory_sha256": "537f2237957b3d0fc754ec71db8832ffe226d2c276089c5e3d52f7b32801b483","metadata_sha256": "44cb4255c77e7a85188dae9d71abc5dab6a525df28c201520f838a53c469d536","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","IN","kilogram"],"inventory_sha256": "c19a6b8eeeb8d49d54bb8e3d714f0f0199cc24f20efc0dd0834c445fc2e36f25","metadata_sha256": "531d2bd83fdb73c407f673ff98fc57d55d0acf40128c89dec771a813fa8b6892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 5},"identity": ["Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","Heavy fuel oil, burned in industrial furnace 1MW, non-modulating","RER","megajoule"],"inventory_sha256": "b59f0c3f100887abcbd8116fe79eb1b8dd186e2879cf6125b5d649e76b765c02","metadata_sha256": "407d6713b7a4f28661d6acc044bf6a695ed4bb1ee1c95cf324d6c2b62cd140a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, with particle filter","Diesel, burned in building machine, with particle filter","GLO","megajoule"],"inventory_sha256": "14e47a62fd625f9b60ce256a8bdae7b37c1e5dc8def59f32a3ae0d99d6c29a5d","metadata_sha256": "b804001ead957a39621b2a6ea53ac678af48e7504fed9f4dbd1e798947963921","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Lubricating oil, at plant","Lubricating oil, at plant","RER","kilogram"],"inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e","metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "battery material or electronics market delivery",
-      "fingerprint": "dce6ac59725daca145904259c3a488f7bf564c52141ca8ccaf4453de45c7e1d2",
-      "reason": "The source buys the finished material, component or service from its producers and models its delivery separately. The UVEK candidate has a different plant or treatment boundary and does not preserve the original delivery legs.",
+      "disposition": "keep",
+      "family": "graphite furnace electrode for Araxá niobium processing",
+      "fingerprint": "bfeda515a56861adb7234bc698603487c7262b76e48027739fd763a2f7ce5ee3",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4742 and 4746, the equal graphite electrode quantities archived under the battery-anode supplier)",
+        "https://backoffice.biblio.ugent.be/download/01H2G6SD3W18WSNKJ70779FJXK/01H2ZE5WF590K6RVNA4YKSR51E#page=102 (Araxá furnace electrode, Tables 3.1 and 3.2)",
+        "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (Graphite India 2024, pp. 16 and 36–41, industrial electrode material, energy and inbound freight inventory)",
+        "https://www.rsc.org/suppdata/d5/va/d5va00171d/d5va00171d1.pdf (Pandey et al., Table S2, allocated petroleum coke calcination inputs and releases)",
+        "Exact UVEK 2025 refinery coke, hard coal coke, coal tar, Indian grid and other recipe suppliers; the native milled graphite comes from a mining route"
+      ],
+      "foregrounds": [
+        {
+          "code": "rawclic-reviewed-0418",
+          "identity": [
+            "mining, concentration, production and refining of ferroniobium",
+            "ferroniobium",
+            "BR",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "rawclic-reviewed-0422",
+          "identity": [
+            "mining, concentration and production of niobium pentoxide",
+            "niobium pentoxide",
+            "BR",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The published Araxá inventories buy a graphite furnace electrode. The archived link names a lithium-ion anode, which supplies a different component. Replace it for these two exact purchasers with an industrial synthetic graphite electrode proxy and preserve the positive kilogram amounts. Use the Indian producer inventory for forming, baking and graphitization, with the reported coke, pitch, electricity, water and bulk inbound freight. Use UVEK refinery coke plus an allocated published calcination inventory. Native coal tar proxies the pitch; pitch distillation is unresolved. Native coal coke is an unburned material input expressed using its documented 28.6 MJ/kg. Convert the documented gas fuel on a 0.90 LHV/HHV ratio and use native industrial gas combustion in place of the original coal-bed methane and CNG. Account for the reported heavy oil and diesel on a fuel-energy basis. Native fuel inventories represent their own upstream supply and releases. The recipe uses an upper-bound fossil CO2 estimate for electrode forming losses by oxidizing the difference between the reported carbon-feed mass and one kilogram of finished electrode. Actual carbon content, material recycling and non-CO2 forming releases are uncertain. The Indian facility profile is a manufacturing proxy; the actual electrode supplier and final delivery to Araxá are unspecified. Account for calcination allocation once and add no avoided methane or recovered electricity credit. Keep furnace operation, wastewater and other separate foreground exchanges.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for anode, graphite, for Li-ion battery","anode, graphite, for Li-ion battery","RoW","kilogram"],"inventory_sha256": "68c668ff11372668a37a73ca7aab99ccb3f1a33d01ede835dc4411f9cf8a9afe","metadata_sha256": "d764e199fafd28b82281a0ab3443cb69b47a6bff6e907d35ee06ae1cf0ab95e5","reference_outputs": [[1.0,true]]
         },

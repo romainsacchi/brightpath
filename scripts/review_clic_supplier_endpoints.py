@@ -406,10 +406,10 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     **dict.fromkeys(
         (("bp-3c10f9aaee8ffe42", rid) for rid in (4742, 4746)),
-        "The Araxá ferroniobium and niobium pentoxide records contain a negative wastewater-service link. Their "
-        "source rows do not identify whether this is a return, treatment credit or sign convention, and give no "
-        "effluent quality or receiving treatment. The existing UVEK treatment helper is scoped to other water "
-        "balances. Confirm the exchange direction, stream and treatment before extending that approval.",
+        "The Araxá study (Figure 3.1 and Tables 3.1–3.2) identifies on-site industrial wastewater treatment "
+        "and reports treatment demands of 0.02 and 0.03 cubic metres in 2019. The negative archived amounts "
+        "represent those demands. The study gives no stream-specific composition, treatment inputs or outlet "
+        "inventory. The existing UVEK treatment helper is scoped to other water balances.",
     ),
     ("bp-35c7a09fc71ff9db", 4804): (
         "The original separation model sends saline water to reagent recycling. The sewage approval covers "
