@@ -624,6 +624,68 @@
   "foreground_market_reviews": [
     {
       "use_published_producer": true,
+      "verified_reference_grade": true,
+      "premise_runtime": true,
+      "basis": "Both purchases are kilograms of ferroniobium alloy at 66 percent niobium. CLIC 4745 supplies one kilogram of contained niobium using 1.5151515 kg of the Araxá alloy from CLIC 4742, which agrees with the producer composition. Use kilogram for kilogram of alloy for both purchases. The ecoinvent 3.12 global market gets about 88 percent from Brazil and includes delivery. The CLIC replacement uses a Brazilian plant-gate process. It omits the other producing regions and final delivery. Keep the separate processing and alloying exchanges and the archived amounts.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 3644, 3646, 4742 and 4745; original market demands and contained-niobium mass basis)",
+        "https://clic.psi.ch/datasets/ferroniobium-supply-from-pyrochlore-ore-mining-in-araxa-per-kilogram-of-contained-niobium/ (CLIC 4745 source and reference basis)",
+        "https://assets.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_mining-ore-preparation-and-ferroniobium-production-at-cbmm.pdf#page=20 (Table IX, typical 66 percent alloy)",
+        "Exact ecoinvent 3.12 cut-off global ferroniobium market and its Brazilian supply share and freight boundary"
+      ],
+      "links": [
+        {
+          "consumer_id": 3644,
+          "consumer_publication": 5757,
+          "exchange_index": 1,
+          "archived_identity": [
+            "market for ferroniobium, 66% Nb",
+            "ferroniobium, 66% Nb",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 1.5151515151515151,
+          "supplier_id": 4742,
+          "supplier_publication": 6943,
+          "supplier_key": [
+            "clic-28271e41d145",
+            "rawclic-reviewed-0418"
+          ],
+          "supplier_identity": [
+            "mining, concentration, production and refining of ferroniobium",
+            "ferroniobium",
+            "BR",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 3646,
+          "consumer_publication": 5759,
+          "exchange_index": 3,
+          "archived_identity": [
+            "market for ferroniobium, 66% Nb",
+            "ferroniobium, 66% Nb",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 0.07765151515151514,
+          "supplier_id": 4742,
+          "supplier_publication": 6943,
+          "supplier_key": [
+            "clic-28271e41d145",
+            "rawclic-reviewed-0418"
+          ],
+          "supplier_identity": [
+            "mining, concentration, production and refining of ferroniobium",
+            "ferroniobium",
+            "BR",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "use_published_producer": true,
       "premise_runtime": true,
       "basis": "The Chilean hydrometallurgical copper inventory buys cobalt sulfate by dry salt mass. Cobalt sulfate dissolves into the electrowinning electrolyte to protect the anodes. Reuse the existing CLIC inventory for Chinese sulfate refining from Congolese cobalt hydroxide based on the public GREET route. Preserve the purchased kilograms and the separate foreground utilities and chemicals. Use the economic allocation case for the copper and cobalt coproducts as a proxy for the source cut-off supplier. This is a single plant-gate producer in place of a rest-of-world market. Its route, upstream allocation and delivery differ. No supplier-specific shipment to Chile or concentration is documented. The native UVEK cobalt sulfate starts from the cobalt metal inventory and subtracts estimated metal-reduction inputs. It gives negative acidification and freshwater ecotoxicity contributions at this dose in the EF 3.1 comparison. This reviewed link keeps the published cobalt hydroxide route and its separately modelled upstream burdens.",
       "evidence": [

@@ -71,15 +71,28 @@ def reviewed_clic_market_links():
     )
 
 
+@lru_cache(maxsize=1)
+def _reviewed_producer_grade_pairs():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    return frozenset(
+        (tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+        for review in proof.get("foreground_market_reviews", ())
+        if review.get("use_published_producer") is True and review.get("verified_reference_grade") is True
+        for link in review["links"]
+    )
+
+
 def matches_reviewed_clic_producer(archived, target):
-    """Check the product and unit of an exact producer replacing a rest-of-world market."""
+    """Check the reference basis of a producer replacing an exact archived market."""
     return (
         archived[0].startswith("market for ")
-        and archived[2] == "RoW"
         and not target[0].startswith("market for ")
         and bool(target[2])
-        and archived[1] == target[1]
         and archived[3] == target[3]
+        and (
+            (archived[2] == "RoW" and archived[1] == target[1])
+            or (archived, target) in _reviewed_producer_grade_pairs()
+        )
     )
 
 

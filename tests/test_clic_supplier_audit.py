@@ -566,6 +566,19 @@ def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publi
             audit.apply_reviewed_foreground_suppliers(latest, changed, provider)
 
 
+def test_reviewed_ferroniobium_producer_requires_the_exact_grade():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    links = [item for item in reviewed_clic_market_links() if item["supplier_id"] == 4742]
+    assert {item["consumer_id"] for item in links} == {3644, 3646}
+    for link in links:
+        source = tuple(link["archived_identity"])
+        target = tuple(link["supplier_identity"])
+        assert audit.matches_reviewed_clic_producer(source, target)
+        assert not audit.matches_reviewed_clic_producer(source, (target[0], "niobium pentoxide", *target[2:]))
+        assert not audit.matches_reviewed_clic_producer((source[0], "ferroniobium, 60% Nb", *source[2:]), target)
+
+
 def test_reviewed_workbook_supplier_restores_the_migrated_pressure_and_keeps_the_demand(monkeypatch, tmp_path):
     proof = json.loads(audit.PREMISE_LINKS.read_bytes())
     (correction,) = proof["supplier_corrections"]
