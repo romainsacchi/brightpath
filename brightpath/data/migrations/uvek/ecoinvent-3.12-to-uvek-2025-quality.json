@@ -187173,7 +187173,8 @@
           "https://zenodo.org/records/24278693 (CLIC 1563, standalone sugarcane straw ethanol and explicit mass proxy for purchased cellulase)",
           "https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf#page=28 (Table 7 and Brazilian standalone supply function)",
           "https://zenodo.org/records/4491825 (Morales et al., Table S.6, existing liquid preparation process proxy)",
-          "Exact UVEK 2025 Brazilian medium voltage grid and tap water at user"
+          "Exact UVEK 2025 Brazilian medium voltage grid and tap water at user",
+          "https://zenodo.org/records/24278693 (CLIC 1561 and 1562; cellulase, ammonia, zeolite and straw amounts share the same allocation factor against IEA Table 7)"
         ],
         "fingerprint": "fb8bd5d5d8b05924706e822d8136e14c979f6bde1e01326042d2c6b9c05aea33",
         "foregrounds": [
@@ -187185,9 +187186,27 @@
               "BR",
               "kilogram"
             ]
+          },
+          {
+            "code": "d854af837abcde939acabdfc75104a9d",
+            "identity": [
+              "ethanol production, via fermentation, from sugarcane straw, economic allocation",
+              "ethanol, from sugarcane straw",
+              "BR",
+              "kilogram"
+            ]
+          },
+          {
+            "code": "d4a9853b36866ce34e5951f236e1b0d7",
+            "identity": [
+              "ethanol production, via fermentation, from sugarcane straw, energy allocation",
+              "ethanol, from sugarcane straw",
+              "BR",
+              "kilogram"
+            ]
           }
         ],
-        "reason": "The Brazilian standalone straw ethanol foreground explicitly purchases generic cellulase on a one-for-one mass basis. Use the already reviewed liquid fermentation preparation as a separate supplier, with native Brazilian medium voltage power and tap water. The Brazilian enzyme plant and grid use are modelling assumptions because the study does not identify the supplier or its utility contracts. Keep the existing materials and fermentation assumptions, including European starch and chemicals as upstream proxies. Product transport and concentration or activity equivalence are unquantified. The exact positive preparation amount is retained, and ethanol process electricity and cogeneration stay in their own foreground.",
+        "reason": "The Brazilian standalone straw ethanol foreground explicitly purchases generic cellulase on a one-for-one mass basis. Use the already reviewed liquid fermentation preparation as a separate supplier, with native Brazilian medium voltage power and tap water. The Brazilian enzyme plant and grid use are modelling assumptions because the study does not identify the supplier or its utility contracts. Keep the existing materials and fermentation assumptions, including European starch and chemicals as upstream proxies. Product transport and concentration or activity equivalence are unquantified. The exact positive preparation amount is retained, and ethanol process electricity and cogeneration stay in their own foreground. The economic and energy allocation variants retain the same standalone process. Within each of their archives, dividing the recorded enzyme, ammonia, zeolite and straw quantities by their respective Table 7 rates gives the same factor. This supports the same cellulase manufacturing proxy. The energy allocation comment repeats the 0.23 g/MJ figure from the integrated case, while its recorded amount follows the standalone ratio. Keep the archived quantities and apply this approval to the enzyme exchanges only.",
         "recipe_id": "clic-brazilian-cellulase-fermentation-preparation"
       },
       "witnesses": {

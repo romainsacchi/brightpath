@@ -7444,11 +7444,11 @@ def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount(
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (us_owner,) = (owner for owner in decision["foregrounds"] if owner["identity"][1] == "ethanol, from poplar")
     (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
-    (br_owner,) = alternative["foregrounds"]
+    brazilian_owners = sorted(alternative["foregrounds"], key=lambda owner: owner["identity"][0])
     fields = ("name", "reference product", "location", "unit")
-    amounts = (0.035739100880167025, 0.02278)
+    amounts = (0.035739100880167025, 0.018554978017845954, 0.021673890097932535, 0.02278)
     datasets = []
-    for owner, amount in zip((us_owner, br_owner), amounts, strict=True):
+    for owner, amount in zip((us_owner, *brazilian_owners), amounts, strict=True):
         identity = dict(zip(fields, owner["identity"], strict=True))
         datasets.append(
             {
@@ -7463,9 +7463,9 @@ def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount(
     document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
     result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert result.succeeded, result.report.to_json()
-    parents, helpers = result.value.data[:2], result.value.data[2:]
+    parents, helpers = result.value.data[: len(datasets)], result.value.data[len(datasets) :]
     by_code = {helper["code"]: helper for helper in helpers}
-    for parent, region, amount in zip(parents, ("US", "BR"), amounts, strict=True):
+    for parent, region, amount in zip(parents, ("US", "BR", "BR", "BR"), amounts, strict=True):
         purchase = parent["exchanges"][1]
         assert purchase["amount"] == amount
         helper = by_code[purchase["input"][1]]
