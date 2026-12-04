@@ -211233,6 +211233,142 @@
         }
       }
     },
+    "bp-61178cfdbac64a96": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, average generation",
+            "compressed air, 600 kPa gauge",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "0d7d8f9482d2bc7762c7eef8532f0bef6c512a6ad76cd764f7c9d6f232068dd4",
+          "metadata_sha256": "21ad3fdeb0e1b26bc300d16b575ab4735486ce98a58aa730b936d6d9f29cb37d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, optimized generation",
+            "compressed air, 600 kPa gauge",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "0d5d861f0559fb5167a746c3cbe322d36c332ab381b5b44aeb631adca231b839",
+          "metadata_sha256": "ab529b4505243f194afda02876be62552b6a7c88c099b90278e8accb9bafba9d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, best generation",
+            "compressed air, 600 kPa gauge",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "f978768c8a260fda5c925bcb635b38f2d11ac7b2beaf48cdaf517ecf94ce6f2b",
+          "metadata_sha256": "6f1ce1969a3ffc6decf26f87ba200b546876ce02ef54791a3fdfa8e0cf34bde9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Compressed air, average generation, >30kW, 6 bar gauge, at compressor",
+            "Compressed air, average generation, >30kW, 6 bar gauge, at compressor",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "d0f99b10e58fe8a27a81f931684b967580551e54bdd538025dea83c06d1af327",
+          "metadata_sha256": "dee7ff70f468d3777bb7da14288735b76430b17ff3fd61ec74b687047aac85a1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "network-delivered industrial compressed air",
+      "fingerprint": "277dcaac4b4bb60bbf649d8abacae5c6c9ae765f3f06f9e95f7f62924fd1693b",
+      "reason": "Both European references supply a cubic metre of compressed air at 600 kPa gauge (6 bar gauge), from compressors above 30 kW through an on-site supply network. The ecoinvent market uses average, optimised and best generation, each including network materials and losses. UVEK uses a single average installation with its own electricity supply and leakage assumptions. Preserve the delivered volume.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for compressed air, 600 kPa gauge",
+            "compressed air, 600 kPa gauge",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "f59dfd0f02e0ebb3011e7bfd84a1b8575c05f5d08d9b664aaece0e6c0fd713f2",
+          "metadata_sha256": "6c6d0766a8e30a5696694c62ebe26512df8ea14c47d58976f7c929f784375c20",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+            "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "7bcd6f9cdd8f21bcd4bd0b7ceed905dadb91ee5fb58553f4973a81625005db23",
+          "metadata_sha256": "6727b4339e9d2a7ed1195adb4d5684bc0b05426ff5540203f1f61b4ede363e96",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-611b1bb066d0033e": {
       "disposition": "reject",
       "family": "hazardous-waste electricity provenance",
@@ -248149,12 +248285,17 @@
     "bp-711e58d0ee480768": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of used air filter, decentralized unit, 180-250 m3/h","used air filter decentralized unit, 180-250 m3/h","CH","unit"],"inventory_sha256": "1ac722250653ace8dbc2f716e939c247a220e3ad0396f65b80c6a5a0678f2eb7","metadata_sha256": "b579a556ce36824248672e0e84f1c243a02e47f7cd6e52ba86655a3b31837be0","reference_outputs": [[-1.0,true]],"role": "source"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for waste polyethylene terephthalate", "waste polyethylene terephthalate", "CH", "kilogram"], "inventory_sha256": "92c55e47af928f1063c7fafd148e98ba8f2ea478daa4ac7c9e7ee7d7c11d89a8", "metadata_sha256": "85e0da85d32e0005b72d67c4e82ce4dcf8db45e0d6e6b08e69af51a422732d61", "reference_outputs": [[-1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 108, "production": 1, "technosphere": 20}, "identity": ["Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "CH", "kilogram"], "inventory_sha256": "5acf218b0a949a2f4ff858b2a2a9432ec2967c861666518c53a97e4c85ce88e5", "metadata_sha256": "a82df3648038ec43c15cdbc9c76455c6378d74018dfb8b84c67e2079c65fa9a6", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for waste paperboard", "waste paperboard", "CH", "kilogram"], "inventory_sha256": "4d64fd31599fed07d05dca1ef2c7ec2cb1c599a102397ccd40982f1b43d10bf4", "metadata_sha256": "f74dd6499c11991f6564599ab40db650a8da77bca07d67cc536fbb3ac1e36169", "reference_outputs": [[-1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 82, "production": 1, "technosphere": 20}, "identity": ["Disposal, packaging cardboard, 19.6% water, to municipal incineration", "Disposal, packaging cardboard, 19.6% water, to municipal incineration", "CH", "kilogram"], "inventory_sha256": "64c7b27ed6920a6ec2d7b010b394adc7451ff5429e50b1679b191bf90fb36286", "metadata_sha256": "b27c2736f5e971d823dcf9180a32f61bd16b34db72e36b452bda75879990d304", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "used filter market collection and terminal transport",
       "fingerprint": "00769d453f3769540df6dbd97018ae77d155d9867a5802943cf2d3feb9b9b065",
-      "reason": "The target treats the same filter with matching waste masses. It includes a road leg, while the source market separately models road and rail and some material branches may include their own freight. The collection boundary needs a check.",
+      "reason": "Both Swiss inventories accept one used filter with matching material composition and mass. Both predominantly incinerate the polyester fleece and cardboard frame. The native chain includes its own collection and terminal freight, uses all municipal incineration and models the paperboard on a packaging-cardboard moisture basis. The ecoinvent market includes longer collection and a minor open-burning and dump share. Use positive treatment demand for the same number of filters.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used air filter decentralized unit, 180-250 m3/h","used air filter decentralized unit, 180-250 m3/h","CH","unit"],"inventory_sha256": "39ad1572471f7faeb8962ec5cab15dd767efc92fdfe2f0e273b7fe1e25333b6a","metadata_sha256": "534f82b72e32020a4fadd681004b1e1fbecce67a715e51a51419d1950ef6beb2","reference_outputs": [[-1.0,true]]
         },
@@ -377727,12 +377868,17 @@
     "bp-ac85c3f7672a1782": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of used air filter, central unit, 600 m3/h","used air filter central unit, 600 m3/h","CH","unit"],"inventory_sha256": "17e935cf2e6bef0166c8649c832ed8d7afd045aaa8d43e2b8bdecd393819627b","metadata_sha256": "67c1645817f15492d1c665125bc2756ea10fdcf32a00aebe7d30f93c6cab6786","reference_outputs": [[-1.0,true]],"role": "source"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for waste polyethylene terephthalate", "waste polyethylene terephthalate", "CH", "kilogram"], "inventory_sha256": "92c55e47af928f1063c7fafd148e98ba8f2ea478daa4ac7c9e7ee7d7c11d89a8", "metadata_sha256": "85e0da85d32e0005b72d67c4e82ce4dcf8db45e0d6e6b08e69af51a422732d61", "reference_outputs": [[-1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 108, "production": 1, "technosphere": 20}, "identity": ["Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "CH", "kilogram"], "inventory_sha256": "5acf218b0a949a2f4ff858b2a2a9432ec2967c861666518c53a97e4c85ce88e5", "metadata_sha256": "a82df3648038ec43c15cdbc9c76455c6378d74018dfb8b84c67e2079c65fa9a6", "reference_outputs": [[1.0, true]], "role": "target"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["market for waste bulk iron, excluding reinforcement", "waste bulk iron, excluding reinforcement", "CH", "kilogram"], "inventory_sha256": "2fd69c5277c9d92da7015b84b86105f3175616ec007789473588382e2b9c1f46", "metadata_sha256": "d5bf9b924359ca2534303aa69c05b339a36e744f389f637eab50aa76d2db82db", "reference_outputs": [[-1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 1, "production": 1, "technosphere": 4}, "identity": ["Disposal, building, bulk iron (excluding reinforcement), to sorting plant", "Disposal, building, bulk iron (excluding reinforcement), to sorting plant", "CH", "kilogram"], "inventory_sha256": "3b708df070beb11945db7eea8eaf2a21dfe48d3c75b40be2eca7b674b4a30843", "metadata_sha256": "121f5c2011aa24a291842756422ba80ee199d809c42e002a32edbac076d13a09", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "used filter market collection and terminal transport",
       "fingerprint": "e3443d513b9d6be1cc3351702bd734d739a5257b3a247fe154fabe3cb63756f0",
-      "reason": "The target treats the same filter with matching waste masses. It includes a road leg, while the source market separately models road and rail and some material branches may include their own freight. The collection boundary needs a check.",
+      "reason": "Both Swiss inventories accept one used filter with matching material composition and mass. Both send the galvanised steel frame to sorting and predominantly incinerate the polyester fleece. The native chain includes its own collection and terminal freight and uses all municipal incineration for the polyester. The ecoinvent market includes longer collection and a minor open-burning and dump share for the polyester. Use positive treatment demand for the same number of filters.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used air filter central unit, 600 m3/h","used air filter central unit, 600 m3/h","CH","unit"],"inventory_sha256": "ffdaf0ef27377432ec8938d86350470681d5c75d1b89f9354abb7d26e5b0cc67","metadata_sha256": "6301c134ab420c52d5513f7e89528137ba2c00e5a1da3a56b468c0424121f936","reference_outputs": [[-1.0,true]]
         },
@@ -524229,12 +524375,15 @@
     "bp-f1047c6df79b088d": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["treatment of used air filter, in exhaust air valve","used air filter in exhaust air valve","CH","unit"],"inventory_sha256": "d9979446ebef69cc64e6f0b1b653d1a6db7731103a5196a50fdaf790647fccb3","metadata_sha256": "1a7590d5352b4e412e8e3928b4dab546bf51f95b55c60f53ed1aef67e0ebf183","reference_outputs": [[-1.0,true]],"role": "source"
-        }
+        },
+        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for waste polyethylene terephthalate", "waste polyethylene terephthalate", "CH", "kilogram"], "inventory_sha256": "92c55e47af928f1063c7fafd148e98ba8f2ea478daa4ac7c9e7ee7d7c11d89a8", "metadata_sha256": "85e0da85d32e0005b72d67c4e82ce4dcf8db45e0d6e6b08e69af51a422732d61", "reference_outputs": [[-1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 108, "production": 1, "technosphere": 20}, "identity": ["Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration", "CH", "kilogram"], "inventory_sha256": "5acf218b0a949a2f4ff858b2a2a9432ec2967c861666518c53a97e4c85ce88e5", "metadata_sha256": "a82df3648038ec43c15cdbc9c76455c6378d74018dfb8b84c67e2079c65fa9a6", "reference_outputs": [[1.0, true]], "role": "target"}
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "used filter market collection and terminal transport",
       "fingerprint": "cd8a93ad28b6d86c4bb00450b7df3b55aa024b8141281d9e85fe9dcc601423ab",
-      "reason": "The target treats the same filter with matching waste masses. It includes a road leg, while the source market separately models road and rail and some material branches may include their own freight. The collection boundary needs a check.",
+      "reason": "Both Swiss inventories accept one used filter with matching material composition and mass. Both incinerate the polyester fleece. The native chain includes its own road and rail legs and uses Swiss municipal incineration for all of the material. The ecoinvent market includes longer collection and a minor open-burning and dump share. Use positive treatment demand for the same number of filters.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used air filter in exhaust air valve","used air filter in exhaust air valve","CH","unit"],"inventory_sha256": "a57665a0198a150ec16f80ad8cc4bf047408101bb0dc2ad4e06edeb4bdbb536e","metadata_sha256": "64f4560a332c14313189f0da59c4a438919a3dfd23eecd5df7051fa2933c8b90","reference_outputs": [[-1.0,true]]
         },

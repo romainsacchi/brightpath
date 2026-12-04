@@ -3708,6 +3708,12 @@ def test_documented_modelling_differences_allow_direct_conversion(rule_id, amoun
         ("bp-7d638cba68e295b2", "IN", "Tap water, water balance according to MoeK 2013, at user", "kilogram"),
         ("bp-5d81d9c06acf9a3c", "AU", "Electricity, high voltage, at grid", "kilowatt hour"),
         ("bp-44c7195a29158540", "RNA", "Electricity, high voltage, at grid", "kilowatt hour"),
+        (
+            "bp-61178cfdbac64a96",
+            "RER",
+            "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+            "cubic meter",
+        ),
     ],
 )
 def test_312_native_delivered_utility_preserves_quantity(rule_id, location, name, unit):
@@ -7743,9 +7749,12 @@ def test_cell_casing_wastewater_preserves_volume_at_the_treatment_plant_inlet():
         ("bp-28c9ffc0aa47ce18", 2, "Sewer grid, class 2"),
         ("bp-a8996f03a32e19f9", -2, "Treatment, PV cell production effluent, to wastewater treatment, class 3"),
         ("bp-487336db8891f0f0", -2, "Disposal, raw sewage sludge, to municipal incineration"),
+        ("bp-f1047c6df79b088d", -2, "Disposal, air filter, in exhaust air valve"),
+        ("bp-711e58d0ee480768", -2, "Disposal, air filter, decentralized unit, 180-250 m3/h"),
+        ("bp-ac85c3f7672a1782", -2, "Disposal, air filter, central unit, 600 m3/h"),
     ],
 )
-def test_reviewed_swiss_wastewater_links_keep_the_native_service(rule_id, amount, target_name):
+def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, target_name):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)

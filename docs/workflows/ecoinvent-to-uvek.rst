@@ -20090,6 +20090,18 @@ at the compressor outlet, so equal cubic metres supply different amounts
 of usable air.
 `Frischknecht and Steiner (2008) <https://esu-services.ch/fileadmin/download/Frischknecht-2008_engineering_080314.pdf>`__.
 
+The European 6 bar gauge market now uses the native supply network for
+compressors above 30 kW. Both inventories deliver air to the point of use
+and include network losses. The conversion keeps the recorded cubic
+metres. UVEK models one average installation, while the ecoinvent market
+combines average, optimised and best generation.
+
+Three Swiss used-air-filter markets use native UVEK treatment for the
+same filter designs and material masses. The conversion carries the
+number of filters as a positive treatment demand. The UVEK chains use
+their own collection distances, municipal incineration for polyester
+fleece and cardboard, and sorting for the steel frame.
+
 The fuel review retains Swiss refinery diesel and kerosene and the Swiss
 consumer supply of liquefied petroleum gas. It also retains reviewed petrol
 blends when the constituent proportions agree and records differences in

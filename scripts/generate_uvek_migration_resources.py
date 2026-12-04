@@ -1719,6 +1719,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
         from scripts.review_uvek_ferrosilicon_gas import apply_country_gas_312_review
         from scripts.review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
         from scripts.review_uvek_pulp_heat_energy import apply_high_voltage_312_review
+        from scripts.review_uvek_steel_39_air import apply_delivered_air_312_review
         from scripts.review_clic_supplier_endpoints import (
             apply_clic_supplier_endpoints,
             apply_electric_road_cable,
@@ -1734,6 +1735,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
         from review_uvek_ferrosilicon_gas import apply_country_gas_312_review
         from review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
         from review_uvek_pulp_heat_energy import apply_high_voltage_312_review
+        from review_uvek_steel_39_air import apply_delivered_air_312_review
         from review_clic_supplier_endpoints import (
             apply_clic_supplier_endpoints,
             apply_electric_road_cable,
@@ -1761,6 +1763,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
     apply_country_tap_water_312_review(technosphere)
     apply_high_voltage_312_review(technosphere)
     apply_country_gas_312_review(technosphere)
+    apply_delivered_air_312_review(technosphere)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 
