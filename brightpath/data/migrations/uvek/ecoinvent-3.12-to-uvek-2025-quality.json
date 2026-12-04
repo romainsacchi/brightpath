@@ -120176,15 +120176,20 @@
     },
     "bp-374bffd96cb63d38": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["packing, cement", "packing, cement", "CH", "kilogram"], "inventory_sha256": "a68de605c0d90509d802268d8c66df5d435cfd1742d639622cbb21f36196bf0e", "metadata_sha256": "fcddb51fd7112b8739059ac68db2d52d1feaddc7fc863edee4c9f99b492ac661", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 34}, "identity": ["packing, cement", "packing, cement", "RoW", "kilogram"], "inventory_sha256": "b6e338cfeb5b553cb42a9da349a04fa46e7866e83e9657cb1e2158f50297e94a", "metadata_sha256": "4058c4bae36b5477e85bf9f38096e0c64fed6257cf04b8a504bcd107f91646c9", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["packing, cement","packing, cement","CH","kilogram"],"inventory_sha256": "a68de605c0d90509d802268d8c66df5d435cfd1742d639622cbb21f36196bf0e","metadata_sha256": "fcddb51fd7112b8739059ac68db2d52d1feaddc7fc863edee4c9f99b492ac661","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 34},"identity": ["packing, cement","packing, cement","RoW","kilogram"],"inventory_sha256": "b6e338cfeb5b553cb42a9da349a04fa46e7866e83e9657cb1e2158f50297e94a","metadata_sha256": "4058c4bae36b5477e85bf9f38096e0c64fed6257cf04b8a504bcd107f91646c9","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "packing and loading mineral products",
       "fingerprint": "e2e6c006b730087dd5a4db375c17f9f8dbd49ca18c9ba6d1c37518daa7da411c",
-      "reason": "This market passes through the named packing and loading service, mostly or entirely from outside Switzerland. The Swiss UVEK service needs evidence as a representative proxy for those packaging and equipment supply assumptions.",
+      "reason": "The global market passes through Swiss and RoW cement packing services, adding no transport or losses. Both producers pack and load cement supplied separately by the caller and use the same pallet, paper, film and machine basis as the native Swiss service. The proxy retains native packaging freight and Swiss waste treatment. Keep the recorded kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for packing, cement","packing, cement","GLO","kilogram"],"inventory_sha256": "4dc3fae962044c3b1032b8548565a941dbb9d77236c027f13d356da5f0db9ed4","metadata_sha256": "d85ad50a79349b234155b03c600a67ccd8c551f7a3dd772dd5021e97f329e33f","reference_outputs": [[1.0,true]]
         },
@@ -260977,10 +260982,17 @@
       }
     },
     "bp-779d80e9145d2457": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["potato grading", "potato grading", "US", "kilogram"], "inventory_sha256": "cb8cac861d4f7dbf0b827cc9f6c37d689a115133924bdc0debf10b4b7785b55b", "metadata_sha256": "53972da0060629e93dc098c72fe0ab45b9bb16d09c6e1f980c2c7f369397ff45", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 11}, "identity": ["potato grading", "potato grading", "RoW", "kilogram"], "inventory_sha256": "5f6d90c500d875262da38f628efe5bec29b8e01ea86b08fd31cb694269d61bf5", "metadata_sha256": "bab852effbdb04ea6d0827e92bd13b83bf4d169718e48056d7ca88c0d04b15f6", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["potato grading", "potato grading", "CA-QC", "kilogram"], "inventory_sha256": "0a0d3fb3ab65fec1ce1d25460d45e167a6d938be268715d1a4582941847cdad1", "metadata_sha256": "60f5833a940349590a86904a860c843ffa16b203a7adc4f7283d3a59dbe4baaa", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"production": 1, "technosphere": 3}, "identity": ["potato grading", "potato grading", "CH", "kilogram"], "inventory_sha256": "142b52e9e441871b41a169e8ba9cf81c330b5e08dd6f8c8396dd02fb4deca82a", "metadata_sha256": "595a18698f7ec56199c34ce03d10ebdb37279ad3577127adaf1b9a1311f0874b", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potato farming service and product stage",
       "fingerprint": "04ef4601f2a8576465e79870b6505e13f0eb5b5fa6169faf21e8f6b39129523a",
-      "reason": "The source supplies the named potato operation. The Swiss equipment, energy and grading or cutting scope need evidence as a substitute for the source region or service market.",
+      "reason": "The global market passes through four regional grading services without adding transport or losses. All four have the same potato grading and weighing function and the same machinery, shed and electricity requirements per kilogram of ungraded potatoes. The native Swiss service retains that boundary while using its own electricity and equipment supply and reporting waste heat. Keep the recorded kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for potato grading","potato grading","GLO","kilogram"],"inventory_sha256": "0ea9f8de7bbbb4fedadb41e9c4039febdbd3a9625f4952db9513439572593999","metadata_sha256": "e5805b50bc8fe7a2884d1c6be636fb09af471660ad3efdfa96db39d4b6cb1115","reference_outputs": [[1.0,true]]
         },
@@ -311051,10 +311063,11 @@
       }
     },
     "bp-8f02e7527e42cb4e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "packing and loading mineral products",
       "fingerprint": "76779f50b1d43b22ffa2ca41493a971a7476379dac3c55021eb695c925c2dc17",
-      "reason": "Both references supply the specified packing and loading service. The source uses supply outside Switzerland. The Swiss electricity, packaging and equipment model still needs evidence as a proxy for that supply.",
+      "reason": "Both inventories supply packing and loading per kilogram of cement supplied separately by the caller. They use the same pallet, kraft paper, polyethylene film, conveyor and packaging machinery basis. The native Swiss process uses its own packaging supply, includes inbound packaging freight and models packaging waste through Swiss municipal incineration. Keep the recorded kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 34},"identity": ["packing, cement","packing, cement","RoW","kilogram"],"inventory_sha256": "b6e338cfeb5b553cb42a9da349a04fa46e7866e83e9657cb1e2158f50297e94a","metadata_sha256": "4058c4bae36b5477e85bf9f38096e0c64fed6257cf04b8a504bcd107f91646c9","reference_outputs": [[1.0,true]]
         },
@@ -330427,10 +330440,11 @@
       }
     },
     "bp-9879ba8386ed097e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potato farming service and product stage",
       "fingerprint": "87201cb8008dabfc5f60a74be5c6996f8755442290949f39411345fec239b5a5",
-      "reason": "The source supplies the named potato operation. The Swiss equipment, energy and grading or cutting scope need evidence as a substitute for the source region or service market.",
+      "reason": "The US inventory is a regional copy of the Swiss potato grading process. Both provide grading and weighing per kilogram of ungraded potatoes and use the same quantities of grading machinery, shed and electricity. The Swiss proxy changes electricity and equipment supply geography and includes native waste heat reporting. Neither supplies the potatoes themselves. Keep the recorded kilograms.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["potato grading","potato grading","US","kilogram"],"inventory_sha256": "cb8cac861d4f7dbf0b827cc9f6c37d689a115133924bdc0debf10b4b7785b55b","metadata_sha256": "53972da0060629e93dc098c72fe0ab45b9bb16d09c6e1f980c2c7f369397ff45","reference_outputs": [[1.0,true]]
         },
@@ -350277,10 +350291,11 @@
       }
     },
     "bp-a125a65e1fdd4b75": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potato farming service and product stage",
       "fingerprint": "0eff675b4089e18c494c010c4cba2cce2c0d9c0f8d90a03de6b2de56d6f6bac0",
-      "reason": "Both references concern potato planting per hectare. The source is a different regional equipment model or a market for planting. The corresponding planting stage, fuels and machinery need verification.",
+      "reason": "Both inventories supply machine planting of potatoes with a four-row planter per hectare. They cover the same machinery, tractor and shelter functions and use diesel for the field operation. The Swiss inventory excludes planting material and covers planting only. Differences in diesel demand, emissions and regional fuel supply remain in the native Swiss proxy. Keep the recorded hectares.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, potato","potato planting","CA-QC","hectare"],"inventory_sha256": "11d880d559a1023f8680e854070ce2d3df1819f5fb92113eafb6531171d6dc0f","metadata_sha256": "36a5ad82b75e58f5ae108712e678a60b0811ae8a3ac219d176cabc61abe133c3","reference_outputs": [[1.0,true]]
         },
@@ -382781,10 +382796,15 @@
       }
     },
     "bp-afef0500308944f6": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 21, "production": 1, "technosphere": 10}, "identity": ["planting, potato", "potato planting", "RoW", "hectare"], "inventory_sha256": "46b632b30ccd4198a52b20891633993b18243a5f6345e2b339159520966f00bd", "metadata_sha256": "ebdc37151fc6cbdda776acd4d1bf636ebe92c039de0e0069f5273ef6cba83c71", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 21, "production": 1, "technosphere": 4}, "identity": ["planting, potato", "potato planting", "CA-QC", "hectare"], "inventory_sha256": "11d880d559a1023f8680e854070ce2d3df1819f5fb92113eafb6531171d6dc0f", "metadata_sha256": "36a5ad82b75e58f5ae108712e678a60b0811ae8a3ac219d176cabc61abe133c3", "reference_outputs": [[1.0, true]], "role": "source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potato farming service and product stage",
       "fingerprint": "6986e80c10cff4a2247a5ac47db3f77783bf252bdbaf78c0b2f4aa3bb4a0bd43",
-      "reason": "Both references concern potato planting per hectare. The source is a different regional equipment model or a market for planting. The corresponding planting stage, fuels and machinery need verification.",
+      "reason": "The global market passes through potato planting services from RoW and Quebec per hectare, without added transport or losses. Both producer references cover machine planting only. The native Swiss four-row planting service supplies the same function without planting material. It retains its own diesel demand, emissions and regional fuel supply in place of the source mix. Keep the recorded hectares.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for potato planting","potato planting","GLO","hectare"],"inventory_sha256": "84de2cd5f9bd75019a1c2e49b882fcdf4659c139bcc4b322a6d00f97d110cab7","metadata_sha256": "81620508f8c280601ba25c5b10a404a6ae68d659e0e2b2b7e43519cf12d00d0e","reference_outputs": [[1.0,true]]
         },

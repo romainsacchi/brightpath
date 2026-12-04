@@ -20390,6 +20390,21 @@ pulp helpers are blocked where the native plant assigns different shares of
 cultivation and processing to the coproducts. Retained potato planting,
 grading, and other field operations preserve their equipment and operating
 quantities and record changes in supply geography and chromium speciation.
+The direct 3.12 cut-off route also accepts the Quebec potato planting
+operation and the global planting-service market at medium confidence. The
+market adds no transport or losses to its two producer inputs. Both links
+retain the recorded hectares and use the Swiss four-row planting service,
+with its own diesel demand, emissions and regional fuel supply.
+The US potato grading operation and the global grading market use the
+native Swiss grading and weighing service per kilogram of ungraded
+potatoes. The machinery, shed and electricity requirements match.
+Electricity supply geography and waste heat reporting differ.
+
+The RoW cement packing service and its global market also match the native
+Swiss packing and loading service. The caller still supplies the cement.
+The native process uses the same types of packaging and equipment, with its
+own packaging freight and Swiss waste treatment.
+
 The five starch wastewater bottom-ash helpers retain the direct releases, slag
 compartment demand and any collection freight. They use reported Swiss proxies
 for landfill operation and construction.

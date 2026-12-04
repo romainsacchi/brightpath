@@ -3668,6 +3668,12 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
         ),
         ("bp-3957e7cc9358ee62", 2, "Lead, at regional storage", "includes road, rail and ocean transport"),
         ("bp-4844549cc0c07d18", 2, "Epoxy resin, liquid, at plant", "same precursor family"),
+        ("bp-a125a65e1fdd4b75", 2, "Potato planting", "diesel demand"),
+        ("bp-afef0500308944f6", 2, "Potato planting", "without added transport or losses"),
+        ("bp-9879ba8386ed097e", 2, "Potato grading", "per kilogram of ungraded potatoes"),
+        ("bp-779d80e9145d2457", 2, "Potato grading", "without adding transport or losses"),
+        ("bp-8f02e7527e42cb4e", 2, "Packing, cement", "cement supplied separately by the caller"),
+        ("bp-374bffd96cb63d38", 2, "Packing, cement", "adding no transport or losses"),
         (
             "bp-2d4ca917d5aa5740",
             2,
