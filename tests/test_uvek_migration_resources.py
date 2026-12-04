@@ -233,6 +233,8 @@ def test_every_executable_forward_rule_runs_from_a_real_supported_source_catalog
     target_biosphere = provider.load_biosphere(target.biosphere).identities
     checked = 0
     for profile in profiles:
+        if not remaining:
+            break
         available = provider.load_technosphere(profile).identities
         candidates = [remaining[key] for key in sorted(available & remaining.keys())]
         selected_resource = select_profile_sign_rules({"replace": candidates}, profile)
