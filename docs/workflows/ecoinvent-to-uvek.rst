@@ -21190,6 +21190,14 @@ a global mix with surface freight. The conversion retains the purchased
 mass and the separate catalyst production. `USGS, Platinum-group elements
 <https://pubs.usgs.gov/publication/pp1802N>`_.
 
+The same four aircraft inventories have an open paperboard end-of-life
+question. The source workbooks link the used packaging to municipal
+incineration. The adjacent row comment says that the paperboard is collected
+and recycled. The treatment route needs confirmation before reusing the
+existing Swiss incineration approval. The recorded waste quantities are
+preserved. `Thonemann et al., GENESIS battery end-of-life workbooks
+<https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel>`_.
+
 Five CLIC electronics inventories use the mercury-cell caustic soda
 inventory. Both databases count active sodium hydroxide supplied in a
 50% solution. The native inventory's allocation and shared inputs agree

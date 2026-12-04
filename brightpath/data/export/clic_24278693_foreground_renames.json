@@ -1402,6 +1402,43 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "treatment of waste paperboard, municipal incineration FAE",
+        "waste paperboard",
+        "CH",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original GENESIS battery end-of-life worksheets assign the packaging paperboard to municipal incineration. The comment on the same row assumes collection and recycling. Confirm whether the paperboard is burned or recycled before extending the Swiss incineration approval. The archived negative waste exchange is a treatment demand under the selected supplier convention.",
+      "links": [
+        {
+          "consumer_id": 4275,
+          "consumer_publication": 6476,
+          "exchange_index": 47
+        },
+        {
+          "consumer_id": 4282,
+          "consumer_publication": 6483,
+          "exchange_index": 37
+        },
+        {
+          "consumer_id": 4299,
+          "consumer_publication": 6500,
+          "exchange_index": 36
+        },
+        {
+          "consumer_id": 4313,
+          "consumer_publication": 6514,
+          "exchange_index": 36
+        }
+      ],
+      "evidence": [
+        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2040 (GT and PEMFC workbooks, battery end-of-life packaging row 52)",
+        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050 (PEMFC and SOFC workbooks, battery end-of-life packaging row 40)",
+        "https://zenodo.org/records/24278693 (records 4275, 4282, 4299 and 4313)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for aluminium sulfate, without water, in 4.33% aluminium solution state",
         "aluminium sulfate, without water, in 4.33% aluminium solution state",
         "GLO",
