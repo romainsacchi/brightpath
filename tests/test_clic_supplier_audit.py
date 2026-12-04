@@ -1469,12 +1469,17 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-rare-earth-dried-sludge",
         "clic-aluminium-investment-casting-cz",
         "clic-methanesulfonic-acid-direct-sulfonation",
+        "clic-electric-scooter-dismantling-facility",
+        "clic-vinylidene-fluoride-monomer",
+        "clic-polyvinylidene-fluoride-binder",
     ):
         assert reviewed[recipe_id] == "uvek_or_public"
         recipe = resource["recipes"][recipe_id]
         assert not recipe.get("source_input_omissions")
         for exchange in recipe["inputs"]:
-            if exchange["type"] == "technosphere":
+            if "recipe" in exchange:
+                assert reviewed[exchange["recipe"]] == "uvek_or_public"
+            elif exchange["type"] == "technosphere":
                 identity = tuple(exchange[key] for key in ("name", "reference product", "location", "unit"))
                 assert identity in target_catalog
             elif exchange["type"] == "biosphere":

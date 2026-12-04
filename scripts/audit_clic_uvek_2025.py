@@ -78,6 +78,8 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Battery salts: d2b2c2a, plant inputs derived from public process studies and patents.
 # Rare earths: d918242, Spanish oxalic acid inventory and public sludge recovery factors.
 # Casting and battery acid: a339b7f, the public Alucast assessment and MSA patent inventory.
+# Scooter dismantling: 3cc1d98, the native manual treatment facility and published scooter inventory.
+# Fluoropolymers: 41c223a, public manufacturing assessments and native supplies.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",
@@ -87,6 +89,9 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-rare-earth-dried-sludge": "9a87b7704256bb1c5d29cfdcbbd4ec90634f801e19b83b253a924d3c06ff0d9f",
     "clic-aluminium-investment-casting-cz": "7469e93f6f1785070700250e2caceefccc09a3ce8947d60c4f541e54750e6c10",
     "clic-methanesulfonic-acid-direct-sulfonation": "675799d26dcab32a0ff4ba2897d4f412d33487b16471dad1000d0d5f9a1a4f85",
+    "clic-electric-scooter-dismantling-facility": "6302fffb9c7858e2e7023453a18de0011790be6f28166f66c4e995fb9651b364",
+    "clic-vinylidene-fluoride-monomer": "37c177f31027cefc7dbcd339e384681372c879071120606cdc18b77191d2d6f8",
+    "clic-polyvinylidene-fluoride-binder": "fc9f5615de60116b42d34bf8a55f15da358d9531d76a7278bb8723a91a2465e2",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
