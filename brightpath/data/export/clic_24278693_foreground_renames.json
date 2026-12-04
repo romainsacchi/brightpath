@@ -3,6 +3,47 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for petrol, unleaded, burned in machinery",
+        "petrol, unleaded, burned in machinery",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.689586,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0120888,
+      "basis": "The NETL source records 0.0002628 kg of LPG burned for chromite beneficiation per kilogram of open-furnace ferrochromium. The adjacent closed-furnace records establish a factor of 46 MJ per kilogram of LPG to rounding. Restore 0.0120888 MJ on that basis in the UVEK conversion and use the available propane combustion identity for the source feed. The archived 0.689586 MJ of petrol does not reconcile with the documented LPG line. The other fuels and direct foreground emissions retain their archived amounts.",
+      "evidence": [
+        "https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx (PS row 15, columns F–H, LPG for beneficiation)",
+        "https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx (PR1–PR3 row 16, archived fuel proxies and cross-check of 46 MJ/kg)",
+        "https://zenodo.org/records/24278693 (record 4434, publication 6635, exchange 7)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4434,
+          "consumer_publication": 6635,
+          "exchange_index": 7,
+          "supplier_identity": [
+            "market for propane, burned in building machine",
+            "propane, burned in building machine",
+            "GLO",
+            "megajoule"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0110",
+            "identity": [
+              "mining, concentration, production and refining of ferrochromium through open furnace smelting",
+              "ferrochromium",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "Europe without Switzerland",
@@ -2161,28 +2202,6 @@
         "https://doi.org/10.1016/S1003-6326(19)65086-7 (Figure 1, lime-soda Bayer route, and section 3)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 28)",
         "https://patents.google.com/patent/CN101708859B/zh (claims 1 and 2)",
-        "https://zenodo.org/records/24278693"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for petrol, unleaded, burned in machinery",
-        "petrol, unleaded, burned in machinery",
-        "GLO",
-        "megajoule"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "RAWCLIC records petrol burned in machinery for open-furnace ferrochromium. NETL identifies the beneficiation fuel as LPG. The archived amount also disagrees with the NETL LPG demand on an energy basis. Confirm both fuel and amount before applying an LPG or petrol service.",
-      "links": [
-        {
-          "consumer_id": 4434,
-          "consumer_publication": 6635,
-          "exchange_index": 7
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx (PR1 row 16)",
-        "https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx (PS row 15)",
         "https://zenodo.org/records/24278693"
       ]
     },

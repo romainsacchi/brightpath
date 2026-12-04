@@ -322461,6 +322461,47 @@
         {"code": "clic-dccc3b4a4c214b08b659a1a2b6506ac6","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
         }
       ],
+      "native_alternative": {
+        "evidence": [
+          "https://www.netl.doe.gov/projects/files/DS_Stage12345_M_chromium_products_2016.01.xlsx (PS row 15, columns F–H, LPG for beneficiation)",
+          "https://zenodo.org/records/15075067/files/Cr_LCIs_BW_Final_v1.xlsx (PR1–PR3 row 16, archived fuel proxies and cross-check of 46 MJ/kg)",
+          "https://zenodo.org/records/24278693 (record 4434, publication 6635, exchange 7)",
+          "Exact UVEK 2025 propane-butane combustion reviewed for the closed-furnace variants"
+        ],
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0110",
+            "identity": [
+              "mining, concentration, production and refining of ferrochromium through open furnace smelting",
+              "ferrochromium",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "Use the same native Swiss propane-butane combustion model approved for the closed-furnace beneficiation LPG. Its positive reference is a megajoule of fuel burned. NETL does not specify the beneficiation equipment. Swiss fuel supply and a condensing boiler are proxies for the actual combustion equipment. Preserve the documented 0.0120888 MJ of fuel and keep the separate fuels and direct foreground emissions.",
+        "target_witness": {
+          "exchange_counts": {
+            "biosphere": 28,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Propane,butane, burned in boiler condensing modulating 50kW",
+            "Propane,butane, burned in boiler condensing modulating 50kW",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "65ea52bf002c5bcee778f129a7a2505ec009255f2b4eacb7b1b02cbfcf00d62d",
+          "metadata_sha256": "fb3b26bdd79ace64ba5e3d69e8b96a90432188abf2e52b5fff549472c51bab3c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      },
       "reason": "The vanadium slag inventory calls for a megajoule of propane burned in mobile equipment. Use delivered UVEK LPG as a propane fuel proxy on a net calorific basis. Use the native average building machine model for the equipment and lubrication per megajoule, and published non-road LPG factors for combustion. The gas blend, engine age, operating load, particulate and trace emissions are unspecified. Preserve the recorded megajoules and the foreground's other fuel uses.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propane, burned in building machine","propane, burned in building machine","GLO","megajoule"],"inventory_sha256": "4ad2f65859cdfc29865c613236b1f0d5ee10fc158fd83e799bee7c04f2c9bc25","metadata_sha256": "fdcb37807a25ad2dc173c038e7f2f6902d432c57b11010861006cff532dfa378","reference_outputs": [[1.0,true]]
