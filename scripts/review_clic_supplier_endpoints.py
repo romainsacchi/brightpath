@@ -1653,6 +1653,126 @@ def reviewed_southwest_china_electricity():
     }
 
 
+def reviewed_zambian_electricity():
+    """Return a delivered 2022 grid mix for the reviewed Zambian purchases."""
+    recipe_id = "clic-zambia-medium-voltage-electricity-2022"
+    reason = (
+        "The reviewed Zambian copper inventories purchase medium-voltage electricity. The country electricity "
+        "reference uses 2022 statistics. Use the regulator's 2022 hydro, coal, photovoltaic and diesel generation "
+        "and ZESCO imports, pooled before exports. The UVEK South African mix represents the small regional import "
+        "share. Use native tropical reservoir infrastructure and operation, with local evaporation rates for Kariba "
+        "and the Kafue cascade. Use Indian hard coal, South African photovoltaic generation and Swiss diesel "
+        "cogeneration as technology proxies. Apply the native African regional high- and medium-voltage "
+        "losses, line infrastructure and direct emissions once. Preserve the archived delivered kilowatt-hours. "
+        "Long-run evaporation estimates use Kariba generation and apply the Kafue rate to other Zambian hydro. "
+        "Reservoir emissions and other operating flows, fuel supply, infrastructure and mine-specific procurement "
+        "remain representative assumptions. The workbook does not identify the mine's operating year or power contract."
+    )
+    evidence = [
+        "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf "
+        "(Tables 12–15 and 18, 2022 MWh sent out and imports)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx "
+        "(PR1 and PR2 Cu ZM medium-voltage purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)",
+        "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137"
+        " (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)",
+        "Exact UVEK 2025 African regional grid services and corresponding native generation references",
+    ]
+    generation = (
+        ("Electricity, hard coal, at power plant", "IN", 2_164_699.65),
+        ("Electricity, production mix photovoltaic, at plant", "ZA", 143_107.71),
+        ("Electricity, at cogen 300kWth, diesel, allocation exergy", "CH", 2_467.63),
+        ("Electricity mix", "ZA", 17_761.90),
+    )
+    hydro = 17_088_838.47
+    kariba = 3_615_147.10 + 1_501_197.00
+    evaporation = (1.04 * kariba + 0.064 * (hydro - kariba)) / hydro
+    total = hydro + fsum(mwh for _, _, mwh in generation)
+    high_voltage = 1.01478779501836
+    generated = high_voltage * 1.04208333455314
+    hydro_per_delivered_kwh = hydro * generated / total
+    reservoir_flows = (
+        (
+            "Carbon dioxide, from soil or biomass stock",
+            ["air", "non-urban air or from high stacks"],
+            "kilogram",
+            0.03085106322,
+        ),
+        ("Energy, potential (in hydropower reservoir), converted", ["natural resource", "in water"], "megajoule", 3.79),
+        ("Methane, non-fossil", ["air", "non-urban air or from high stacks"], "kilogram", 0.000556068375),
+        ("Occupation, industrial area", ["natural resource", "land"], "square meter-year", 0.00018),
+        ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", 0.018),
+        ("Oils, unspecified", ["water", "surface water"], "kilogram", 2.268e-08),
+        ("Oils, unspecified", ["soil", "industrial"], "kilogram", 9.76e-09),
+        ("Sulfur hexafluoride", ["air", "non-urban air or from high stacks"], "kilogram", 3.4e-13),
+        ("Transformation, from forest, extensive", ["natural resource", "land"], "square meter", 0.0001212),
+        ("Transformation, to industrial area", ["natural resource", "land"], "square meter", 1.2e-06),
+        ("Transformation, to unspecified", ["natural resource", "land"], "square meter", 0.00012),
+        ("Volume occupied, reservoir", ["natural resource", "in water"], "cubic meter-year", 0.2533333333),
+        ("Water", ["air"], "cubic meter", evaporation),
+        ("Water", ["water"], "cubic meter", 0.2901312),
+        ("Water, turbine use, unspecified natural origin", ["natural resource", "in water"], "cubic meter", 0.2901312),
+    )
+    return {
+        "target": {"recipe_ref": recipe_id},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Electricity, medium voltage, Zambia 2022, at grid",
+            "reference product": "electricity, medium voltage",
+            "location": "ZM",
+            "unit": "kilowatt hour",
+            "inputs": [
+                {**_native(name, location, "kilowatt hour"), "type": "technosphere", "amount": mwh * generated / total}
+                for name, location, mwh in generation
+            ]
+            + [
+                {
+                    **_native(name, location, unit),
+                    "type": "technosphere",
+                    "amount": amount * hydro_per_delivered_kwh,
+                }
+                for name, location, unit, amount in (
+                    ("Reservoir hydropower plant", "BR", "unit", 8.888888889e-14),
+                    ("Lubricating oil, at plant", "RER", "kilogram", 3.244e-08),
+                    ("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram", 3.4e-13),
+                )
+            ]
+            + [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Transmission network, electricity, high voltage", "CH", "kilometer", 6.82e-09 * high_voltage),
+                    ("Transmission network, electricity, medium voltage", "CH", "kilometer", 1.86e-08),
+                    ("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram", 1.1169e-07),
+                )
+            ]
+            + [
+                {"name": name, "type": "biosphere", "categories": [compartment], "unit": unit, "amount": amount}
+                for name, compartment, unit, amount in (
+                    ("Heat, waste", "soil", "megajoule", 0.0046789 * high_voltage + 0.011879),
+                    ("Heat, waste", "air", "megajoule", 0.088899 * high_voltage + 0.014519),
+                    ("Dinitrogen monoxide", "air", "kilogram", 5e-06 * high_voltage),
+                    ("Ozone", "air", "kilogram", 4.5e-06 * high_voltage),
+                    ("Sulfur hexafluoride", "air", "kilogram", 1.1169e-07),
+                )
+            ]
+            + [
+                {
+                    "name": name,
+                    "type": "biosphere",
+                    "categories": categories,
+                    "unit": unit,
+                    "amount": amount * hydro_per_delivered_kwh,
+                }
+                for name, categories, unit, amount in reservoir_flows
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_south_american_aluminium_electricity():
     """Return the published IAI regional power mix delivered at medium voltage."""
     recipe_id = "clic-south-american-aluminium-medium-voltage"
@@ -16078,6 +16198,7 @@ def reviewed_clic_endpoints():
     reviews["bp-6f3df80c57491efd"] = reviewed_battery_binder_rubber()
     reviews["bp-7cb1bc0d031575e5"] = reviewed_mountain_pass_electricity()
     reviews["bp-31566bfe80c3a485"] = reviewed_southwest_china_electricity()
+    reviews["bp-08d2535dc9b4532d"] = reviewed_zambian_electricity()
     reviews["bp-ea15dec65fc353b2"] = reviewed_south_american_aluminium_electricity()
     reviews["bp-561db61b644cb833"] = reviewed_recycled_hdpe_for_lorry_battery()
     reviews["bp-71160c84c9244bfa"] = {

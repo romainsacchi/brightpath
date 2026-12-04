@@ -663,6 +663,66 @@
     {
       "use_published_producer": true,
       "premise_runtime": true,
+      "basis": "The published Zambian copper cathode inventories each purchase cobalt sulfate at 0.4 grams per kilogram of cathode. Cobalt sulfate supplies dissolved cobalt to protect the anodes during electrowinning. Use the same published cobalt hydroxide-to-sulfate supply reviewed for the Chilean hydrometallurgical case. Keep the reported dry-equivalent salt and separate process inputs. The producer uses Congolese hydroxide and Chinese refining with economic allocation. The original rest-of-world market includes a different supplier mix and freight. The actual delivered grade and shipment to Zambia are unspecified.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1_Cu_ZM_HeapLeaching row 14 and PR2_Cu_ZM_HeapAgitationLeaching row 16)",
+        "https://www.codelco.com/en/el-teniente-prueba-con-exito-uso-de-sulfato-de-cobalto-reciclado-para-la (cobalt sulfate in copper electrowinning)",
+        "https://zenodo.org/records/24278693 (CLIC records 4472 and 4474 and existing reviewed supplier 1826)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4472,
+          "consumer_publication": 6673,
+          "exchange_index": 5,
+          "archived_identity": [
+            "market for cobalt sulfate",
+            "cobalt sulfate",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 0.0004,
+          "supplier_id": 1826,
+          "supplier_publication": 1826,
+          "supplier_key": [
+            "cobalt",
+            "c7211634415396cabc5a64cf6ea656f2"
+          ],
+          "supplier_identity": [
+            "cobalt sulfate production, from copper mining, economic allocation",
+            "cobalt sulfate",
+            "CN",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 4474,
+          "consumer_publication": 6675,
+          "exchange_index": 7,
+          "archived_identity": [
+            "market for cobalt sulfate",
+            "cobalt sulfate",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 0.0004,
+          "supplier_id": 1826,
+          "supplier_publication": 1826,
+          "supplier_key": [
+            "cobalt",
+            "c7211634415396cabc5a64cf6ea656f2"
+          ],
+          "supplier_identity": [
+            "cobalt sulfate production, from copper mining, economic allocation",
+            "cobalt sulfate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "use_published_producer": true,
+      "premise_runtime": true,
       "basis": "The BAT4EVER NMC811 oxide synthesis buys positive cobalt sulfate kilograms for battery cathode production. The workbook states the oxide formula and the three metal sulfate masses support a dry-equivalent salt basis. Reuse the published Chinese battery-precursor refinery from Congolese cobalt hydroxide. Keep the economic allocation used upstream, the producer’s documented freight and the archived cobalt sulfate dose. The original rest-of-world market uses its own mix, allocation and delivery. The published producer gives a documented supply route for this case rather than the exact original market.",
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER, 1.Cathode materials rows 71 and 85–87)",

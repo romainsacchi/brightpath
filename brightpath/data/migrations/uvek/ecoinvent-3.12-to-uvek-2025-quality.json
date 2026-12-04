@@ -17040,14 +17040,277 @@
       }
     },
     "bp-08d2535dc9b4532d": {
-      "disposition": "reject",
-      "family": "electricity geography",
-      "fingerprint": "eb148ea51cfa029c1723849e35ecea18526eada4c555ef79c99890509b0b30df",
-      "reason": "The source supplies the ZM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ZM","kilowatt hour"],"inventory_sha256": "ebb2c45d338cd4a5f936dcdc50412aeb77a89284a02ee290958741136a6f7295","metadata_sha256": "ba5b3b0ed5021e5928be5a822e68efea244617567e0e62fe06bbd1cee4ff9da8","reference_outputs": [[1.0,true]]
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Electricity, hard coal, at power plant",
+            "Electricity, hard coal, at power plant",
+            "IN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "95e28df412e209e61d350b0b17b9565e746b02021c24a51a5c3b7eae185df37b",
+          "metadata_sha256": "cf15d20e2d1f785da7a8bd302242f5918d8e2e4038a40851a65e88ef003ab69e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 29
+          },
+          "identity": [
+            "Electricity, production mix photovoltaic, at plant",
+            "Electricity, production mix photovoltaic, at plant",
+            "ZA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "17059993a8f396ebba234ba12ffbe6e0ba979262cfc51b834a3a3881b5c9bab0",
+          "metadata_sha256": "41d31835921781cdaf298a54d53316779d0da9feb9cfc055a5ccd0b5d1e4d5cb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Electricity, at cogen 300kWth, diesel, allocation exergy",
+            "Electricity, at cogen 300kWth, diesel, allocation exergy",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b075d591e644a732c228ebe247d64b96f1b375a4816c2fa823b7f0a0ab319fb8",
+          "metadata_sha256": "3589beec06575bf97b6c791f7016189ed3c2dfaa930c5ae007825f9a88704569",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "ZA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "339d34ca5948b511dea5da2ab629b12939e98eb5f2326023ca846efbc2816145",
+          "metadata_sha256": "f650e6d9025dfed92c2014028808043d537e1e3f6a6c79798e2ac8b3aa9b6212",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Reservoir hydropower plant",
+            "Reservoir hydropower plant",
+            "BR",
+            "unit"
+          ],
+          "inventory_sha256": "f29835056305059c054270a8bec630675adeed3d436bd99b4b847b01c7299ddb",
+          "metadata_sha256": "bc24e631bc083921ea9dcc2ed26d55a80d2935a8aa6ad46bf736739f92f0c9e6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Lubricating oil, at plant",
+            "Lubricating oil, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e",
+          "metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Sulphur hexafluoride, liquid, at plant",
+            "Sulphur hexafluoride, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "082f56cf3266712bc2fd9bfa408a09666aabb32f749ce92f5de2eb26c93b3279",
+          "metadata_sha256": "0a4dac59b502598f9844aa6b854583654c14a6c6d50036d8a13a9ce6cee595b7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Transmission network, electricity, high voltage",
+            "Transmission network, electricity, high voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54",
+          "metadata_sha256": "96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 25
+          },
+          "identity": [
+            "Transmission network, electricity, medium voltage",
+            "Transmission network, electricity, medium voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "f7b934f9a54c83a9974ba919e17bf5467cfd1cf3fb02c50f18e62ff4a83b3b4f",
+          "metadata_sha256": "567143f2b39f387a7d61054e754bf47ec81ce2c54cd04050fe4bfc76749b5660",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Zambian grid supply for hydrometallurgical copper cathode production",
+      "fingerprint": "a0a13d1af307c6ce28aa5c124218d0020e8ebaf7e3b7e123e7dfcdd47f59e0fd",
+      "foreground_scope_evidence": [
+        "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Tables 12–15 and 18, 2022 MWh sent out and imports)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1 and PR2 Cu ZM medium-voltage purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)",
+        "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)",
+        "Exact UVEK 2025 African regional grid services and corresponding native generation references"
+      ],
+      "foregrounds": [
+        {
+          "code": "rawclic-reviewed-0148",
+          "identity": [
+            "mining, concentration, production and refining of copper cathode, heap leaching, hydrometallurgical",
+            "copper, cathode",
+            "ZM",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "rawclic-reviewed-0150",
+          "identity": [
+            "mining, concentration, production and refining of copper cathode, hydrometallurgical",
+            "copper, cathode",
+            "ZM",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The reviewed Zambian copper inventories purchase medium-voltage electricity. The country electricity reference uses 2022 statistics. Use the regulator's 2022 hydro, coal, photovoltaic and diesel generation and ZESCO imports, pooled before exports. The UVEK South African mix represents the small regional import share. Use native tropical reservoir infrastructure and operation, with local evaporation rates for Kariba and the Kafue cascade. Use Indian hard coal, South African photovoltaic generation and Swiss diesel cogeneration as technology proxies. Apply the native African regional high- and medium-voltage losses, line infrastructure and direct emissions once. Preserve the archived delivered kilowatt-hours. Long-run evaporation estimates use Kariba generation and apply the Kafue rate to other Zambian hydro. Reservoir emissions and other operating flows, fuel supply, infrastructure and mine-specific procurement remain representative assumptions. The workbook does not identify the mine's operating year or power contract.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "ZM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ebb2c45d338cd4a5f936dcdc50412aeb77a89284a02ee290958741136a6f7295",
+          "metadata_sha256": "ba5b3b0ed5021e5928be5a822e68efea244617567e0e62fe06bbd1cee4ff9da8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -1453,6 +1453,17 @@ def test_helper_provenance_uses_executed_recipes_and_exact_authored_inputs(monke
     assert audit.unreviewed_recipe_roots(resource, provenance) == {"changed", "legacy", "unsafe_root"}
 
 
+def test_zambian_grid_counts_evaporation_separately_from_returned_turbine_water():
+    recipe = audit.load_uvek_technosphere_resource()["recipes"]["clic-zambia-medium-voltage-electricity-2022"]
+    water = {
+        tuple(exchange["categories"]): exchange["amount"]
+        for exchange in recipe["inputs"]
+        if exchange["type"] == "biosphere" and exchange["unit"] == "cubic meter"
+    }
+    assert water[("water",)] == pytest.approx(water[("natural resource", "in water")])
+    assert water[("air",)] == pytest.approx(0.331, abs=0.001)
+
+
 def test_reviewed_helpers_match_exact_uvek_inputs():
     resource = audit.load_uvek_technosphere_resource()
     reviewed = audit.reviewed_helper_provenance(resource)
@@ -1463,6 +1474,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
     for recipe_id in (
         "clic-shift-asian-liquid-epoxy",
         "clic-western-us-medium-voltage-electricity",
+        "clic-zambia-medium-voltage-electricity-2022",
         "clic-capacitor-barium-carbonate",
         "clic-battery-vinylene-carbonate",
         "clic-nmc-precursor-manganese-sulfate",

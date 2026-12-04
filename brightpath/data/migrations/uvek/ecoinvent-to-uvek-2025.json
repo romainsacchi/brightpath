@@ -144864,6 +144864,295 @@
       "reference product": "electricity, high voltage",
       "unit": "kilowatt hour"
     },
+    "clic-zambia-medium-voltage-electricity-2022": {
+      "evidence": [
+        "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Tables 12–15 and 18, 2022 MWh sent out and imports)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1 and PR2 Cu ZM medium-voltage purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)",
+        "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)",
+        "Exact UVEK 2025 African regional grid services and corresponding native generation references"
+      ],
+      "inputs": [
+        {
+          "amount": 0.1178951637236836,
+          "location": "IN",
+          "name": "Electricity, hard coal, at power plant",
+          "reference product": "Electricity, hard coal, at power plant",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.007794017475159398,
+          "location": "ZA",
+          "name": "Electricity, production mix photovoltaic, at plant",
+          "reference product": "Electricity, production mix photovoltaic, at plant",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.00013439353716321496,
+          "location": "CH",
+          "name": "Electricity, at cogen 300kWth, diesel, allocation exergy",
+          "reference product": "Electricity, at cogen 300kWth, diesel, allocation exergy",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 0.0009673591939388432,
+          "location": "ZA",
+          "name": "Electricity mix",
+          "reference product": "Electricity mix",
+          "type": "technosphere",
+          "unit": "kilowatt hour"
+        },
+        {
+          "amount": 8.272911247806662e-14,
+          "location": "BR",
+          "name": "Reservoir hydropower plant",
+          "reference product": "Reservoir hydropower plant",
+          "type": "technosphere",
+          "unit": "unit"
+        },
+        {
+          "amount": 3.0191989598493016e-08,
+          "location": "RER",
+          "name": "Lubricating oil, at plant",
+          "reference product": "Lubricating oil, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.1643885522464936e-13,
+          "location": "RER",
+          "name": "Sulphur hexafluoride, liquid, at plant",
+          "reference product": "Sulphur hexafluoride, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 6.920852762025215e-09,
+          "location": "CH",
+          "name": "Transmission network, electricity, high voltage",
+          "reference product": "Transmission network, electricity, high voltage",
+          "type": "technosphere",
+          "unit": "kilometer"
+        },
+        {
+          "amount": 1.86e-08,
+          "location": "CH",
+          "name": "Transmission network, electricity, medium voltage",
+          "reference product": "Transmission network, electricity, medium voltage",
+          "type": "technosphere",
+          "unit": "kilometer"
+        },
+        {
+          "amount": 1.1169e-07,
+          "location": "RER",
+          "name": "Sulphur hexafluoride, liquid, at plant",
+          "reference product": "Sulphur hexafluoride, liquid, at plant",
+          "type": "technosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.016627090614111405,
+          "categories": [
+            "soil"
+          ],
+          "name": "Heat, waste",
+          "type": "biosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.10473262018933718,
+          "categories": [
+            "air"
+          ],
+          "name": "Heat, waste",
+          "type": "biosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 5.0739389750918e-06,
+          "categories": [
+            "air"
+          ],
+          "name": "Dinitrogen monoxide",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 4.56654507758262e-06,
+          "categories": [
+            "air"
+          ],
+          "name": "Ozone",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 1.1169e-07,
+          "categories": [
+            "air"
+          ],
+          "name": "Sulfur hexafluoride",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.028713162140588482,
+          "categories": [
+            "air",
+            "non-urban air or from high stacks"
+          ],
+          "name": "Carbon dioxide, from soil or biomass stock",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.5273625332394736,
+          "categories": [
+            "natural resource",
+            "in water"
+          ],
+          "name": "Energy, potential (in hydropower reservoir), converted",
+          "type": "biosphere",
+          "unit": "megajoule"
+        },
+        {
+          "amount": 0.0005175342353283265,
+          "categories": [
+            "air",
+            "non-urban air or from high stacks"
+          ],
+          "name": "Methane, non-fossil",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.00016752645276599083,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Occupation, industrial area",
+          "type": "biosphere",
+          "unit": "square meter-year"
+        },
+        {
+          "amount": 0.01675264527659908,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Occupation, lake, artificial",
+          "type": "biosphere",
+          "unit": "square meter-year"
+        },
+        {
+          "amount": 2.1108333048514844e-08,
+          "categories": [
+            "water",
+            "surface water"
+          ],
+          "name": "Oils, unspecified",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 9.083656549978168e-09,
+          "categories": [
+            "soil",
+            "industrial"
+          ],
+          "name": "Oils, unspecified",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 3.1643885522464936e-13,
+          "categories": [
+            "air",
+            "non-urban air or from high stacks"
+          ],
+          "name": "Sulfur hexafluoride",
+          "type": "biosphere",
+          "unit": "kilogram"
+        },
+        {
+          "amount": 0.00011280114486243384,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Transformation, from forest, extensive",
+          "type": "biosphere",
+          "unit": "square meter"
+        },
+        {
+          "amount": 1.1168430184399388e-06,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Transformation, to industrial area",
+          "type": "biosphere",
+          "unit": "square meter"
+        },
+        {
+          "amount": 0.00011168430184399389,
+          "categories": [
+            "natural resource",
+            "land"
+          ],
+          "name": "Transformation, to unspecified",
+          "type": "biosphere",
+          "unit": "square meter"
+        },
+        {
+          "amount": 0.23577797052851926,
+          "categories": [
+            "natural resource",
+            "in water"
+          ],
+          "name": "Volume occupied, reservoir",
+          "type": "biosphere",
+          "unit": "cubic meter-year"
+        },
+        {
+          "amount": 0.331526760362021,
+          "categories": [
+            "air"
+          ],
+          "name": "Water",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        },
+        {
+          "amount": 0.27002583762633464,
+          "categories": [
+            "water"
+          ],
+          "name": "Water",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        },
+        {
+          "amount": 0.27002583762633464,
+          "categories": [
+            "natural resource",
+            "in water"
+          ],
+          "name": "Water, turbine use, unspecified natural origin",
+          "type": "biosphere",
+          "unit": "cubic meter"
+        }
+      ],
+      "location": "ZM",
+      "name": "Electricity, medium voltage, Zambia 2022, at grid",
+      "rationale": "The reviewed Zambian copper inventories purchase medium-voltage electricity. The country electricity reference uses 2022 statistics. Use the regulator's 2022 hydro, coal, photovoltaic and diesel generation and ZESCO imports, pooled before exports. The UVEK South African mix represents the small regional import share. Use native tropical reservoir infrastructure and operation, with local evaporation rates for Kariba and the Kafue cascade. Use Indian hard coal, South African photovoltaic generation and Swiss diesel cogeneration as technology proxies. Apply the native African regional high- and medium-voltage losses, line infrastructure and direct emissions once. Preserve the archived delivered kilowatt-hours. Long-run evaporation estimates use Kariba generation and apply the Kafue rate to other Zambian hydro. Reservoir emissions and other operating flows, fuel supply, infrastructure and mine-specific procurement remain representative assumptions. The workbook does not identify the mine's operating year or power contract.",
+      "reference product": "electricity, medium voltage",
+      "unit": "kilowatt hour"
+    },
     "clic-zinc-oxide-with-post-consumer-zinc": {
       "evidence": [
         "https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf",
@@ -960092,7 +960381,7 @@
     {"confidence": 0.63567, "id": "bp-c34c636da08b60fa", "mapping_method": "heuristic_similarity", "source": {"location": "XK", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "CH", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}},
     {"classification": "proxy", "confidence": 1, "conversion_factor": 1, "id": "bp-f1c7b653d5a7f72c", "mapping_method": "reviewed_global_grid_geographic_proxy_39", "reference_flow_sign_review": {"evidence": ["brightpath/data/export/uvek_separator_grids_39_review.json"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["brightpath/data/export/uvek_separator_grids_39_review.json"], "reason": "Only the independently inspected exact ecoinvent3.9 cut-off ordinary medium-voltage electricity market is reviewed. Source and selected native references provide positive1deliveredkWh at medium voltage. Preserve signed caller kWh,supported uncertainty/formulas and separately listed processes/emissions with factor+1. Do not apply3.6,a generation-demand/voltage/loss/efficiency ratio,capacity factor or source import coefficient. Native generation,trade,voltage transformation,grid losses,infrastructure,SF6 and other emissions remain included once;do not overlay source grid loops,assets or releases. Use the complete native supply for the same source geography where available. This family includes17national supplies and one regional RMEaggregate. For22source countries without a corresponding native grid in either inspected release,use the existing complete native GLO grid as an explicit geographic screening proxy rather than the prior Swiss suggestion. Preserve each original country coefficient and uncertainty separately;country and generation composition are not thereby reproduced. This does not create source-country market datasets or claim that the global grid represents their exact geology,power system,losses or future IAM region. Native generation/import mix,grid technology,geographic coverage,allocation,age and internal uncertainty replace the source supply model. Repeated global supplier calls can share native uncertainty unlike distinct source country supplies;source/native LCI,LCIA,temporal and stochastic equivalence are not established and score effects remain unquantified. A small source country coefficient does not establish a small score difference. No new generation mix,helper,artificial regional clone,caller omission or credit is added. Keep native national/regional/global ordinary grids subject to the existing shared Premise electricity market update,voltage/loss accounting and geographic behavior. No runtime code,YAML filter,alternative sector engine or source/target validation changes. Source countries replaced by global supply follow that native global geography;no exact source-country IAM trajectory is claimed. Existing earlier approvals,raw rules and fingerprints remain unchanged wherever their supplier is retained. Other source versions,patches,system models and reverse routes gain no new permission. Source YE has no matching native ordinary medium-voltage grid in the inspected releases. Global supply is an explicit proxy;the old Swiss target is not retained for this new3.9scope.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.9"}}], "reason": "Only independently inspected exact source3.9cutoff geographic proxy is reviewed.", "status": "unresolved"}, "report_correspondence": true, "review_ref": "r-8b3c1d408dce4b89", "source": {"location": "YE", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "GLO", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}, "technosphere_information_loss": "Only the independently inspected exact ecoinvent3.9 cut-off ordinary medium-voltage electricity market is reviewed. Source and selected native references provide positive1deliveredkWh at medium voltage. Preserve signed caller kWh,supported uncertainty/formulas and separately listed processes/emissions with factor+1. Do not apply3.6,a generation-demand/voltage/loss/efficiency ratio,capacity factor or source import coefficient. Native generation,trade,voltage transformation,grid losses,infrastructure,SF6 and other emissions remain included once;do not overlay source grid loops,assets or releases. Use the complete native supply for the same source geography where available. This family includes17national supplies and one regional RMEaggregate. For22source countries without a corresponding native grid in either inspected release,use the existing complete native GLO grid as an explicit geographic screening proxy rather than the prior Swiss suggestion. Preserve each original country coefficient and uncertainty separately;country and generation composition are not thereby reproduced. This does not create source-country market datasets or claim that the global grid represents their exact geology,power system,losses or future IAM region. Native generation/import mix,grid technology,geographic coverage,allocation,age and internal uncertainty replace the source supply model. Repeated global supplier calls can share native uncertainty unlike distinct source country supplies;source/native LCI,LCIA,temporal and stochastic equivalence are not established and score effects remain unquantified. A small source country coefficient does not establish a small score difference. No new generation mix,helper,artificial regional clone,caller omission or credit is added. Keep native national/regional/global ordinary grids subject to the existing shared Premise electricity market update,voltage/loss accounting and geographic behavior. No runtime code,YAML filter,alternative sector engine or source/target validation changes. Source countries replaced by global supply follow that native global geography;no exact source-country IAM trajectory is claimed. Existing earlier approvals,raw rules and fingerprints remain unchanged wherever their supplier is retained. Other source versions,patches,system models and reverse routes gain no new permission. Source YE has no matching native ordinary medium-voltage grid in the inspected releases. Global supply is an explicit proxy;the old Swiss target is not retained for this new3.9scope."},
     {"confidence": 0.69567, "id": "bp-6af8519b6eae52db", "mapping_method": "heuristic_similarity", "source": {"location": "ZA", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "ZA", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}},
-    {"confidence": 0.63567, "id": "bp-08d2535dc9b4532d", "mapping_method": "heuristic_similarity", "source": {"location": "ZM", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "CH", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}},
+    {"confidence": 0.63567, "id": "bp-08d2535dc9b4532d", "mapping_method": "heuristic_similarity", "reference_flow_sign_review": {"evidence": ["https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Tables 12–15 and 18, 2022 MWh sent out and imports)", "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1 and PR2 Cu ZM medium-voltage purchases)", "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)", "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)", "Exact UVEK 2025 African regional grid services and corresponding native generation references"], "profiles": [{"conversion_factor": 1, "review": {"evidence": ["https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Tables 12–15 and 18, 2022 MWh sent out and imports)", "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1 and PR2 Cu ZM medium-voltage purchases)", "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)", "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)", "Exact UVEK 2025 African regional grid services and corresponding native generation references"], "reason": "The reviewed Zambian copper inventories purchase medium-voltage electricity. The country electricity reference uses 2022 statistics. Use the regulator's 2022 hydro, coal, photovoltaic and diesel generation and ZESCO imports, pooled before exports. The UVEK South African mix represents the small regional import share. Use native tropical reservoir infrastructure and operation, with local evaporation rates for Kariba and the Kafue cascade. Use Indian hard coal, South African photovoltaic generation and Swiss diesel cogeneration as technology proxies. Apply the native African regional high- and medium-voltage losses, line infrastructure and direct emissions once. Preserve the archived delivered kilowatt-hours. Long-run evaporation estimates use Kariba generation and apply the Kafue rate to other Zambian hydro. Reservoir emissions and other operating flows, fuel supply, infrastructure and mine-specific procurement remain representative assumptions. The workbook does not identify the mine's operating year or power contract.", "source_sign": 1, "status": "verified", "target_sign": 1}, "source_profile": {"family": "ecoinvent", "system_model": "cutoff", "version": "3.12"}, "target": {"recipe_ref": "clic-zambia-medium-voltage-electricity-2022"}}], "reason": "The replacement has a review for an exact source profile.", "status": "unresolved"}, "review_ref": "r-c16ed46460366cc2", "source": {"location": "ZM", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "CH", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}},
     {"confidence": 0.63567, "id": "bp-f16087e7f4f03b32", "mapping_method": "heuristic_similarity", "source": {"location": "ZW", "name": "market for electricity, medium voltage", "reference product": "electricity, medium voltage", "unit": "kilowatt hour"}, "target": {"location": "CH", "name": "Electricity, medium voltage, at grid", "reference product": "Electricity, medium voltage, at grid", "unit": "kilowatt hour"}},
     {"confidence": 0.714343, "id": "bp-c4721b4c96d47d75", "mapping_method": "heuristic_similarity", "source": {"location": "CA", "name": "market for electricity, medium voltage, aluminium industry", "reference product": "electricity, medium voltage, aluminium industry", "unit": "kilowatt hour"}, "target": {"location": "GLO", "name": "Electricity, medium voltage, aluminium industry, at grid", "reference product": "Electricity, medium voltage, aluminium industry, at grid", "unit": "kilowatt hour"}},
     {"confidence": 0.714343, "id": "bp-e2942930d00f1cda", "mapping_method": "heuristic_similarity", "source": {"location": "CN", "name": "market for electricity, medium voltage, aluminium industry", "reference product": "electricity, medium voltage, aluminium industry", "unit": "kilowatt hour"}, "target": {"location": "GLO", "name": "Electricity, medium voltage, aluminium industry, at grid", "reference product": "Electricity, medium voltage, aluminium industry, at grid", "unit": "kilowatt hour"}},
@@ -986770,6 +987059,16 @@
         "Approved produced-water discharge screening proxy: preserve discharged water mass with factor -1, without concentration-based scaling. UVEK substitutes its own discharge-emission inventory. Ecoinvent 3.10--3.12 has dissolved organic carbon 0.02003 kg/kg versus UVEK 0.000295 kg/kg; UVEK uses chromium VI where ecoinvent 3.9--3.12 uses chromium III. Older ecoinvent 3.6--3.8 air and water-balance exchanges are absent from the proxy. UVEK OCE represents the source global offshore ocean-discharge service. Pollutant concentrations, speciation, geography and emission coverage differ; LCIA equivalence, including toxicity scores, is not established or quantified. This represents discharge after pre-treatment; no additional wastewater-treatment plant or recovered-product credit is inferred. Caller-owned production, matching foreground suppliers and separately listed emissions are preserved. Only the enumerated exact profiles are approved; no reverse reconstruction is inferred."
       ],
       "rationale": "Approved by the user: map this exact produced-water discharge reference directly to the corresponding UVEK onshore/offshore discharge service with factor -1, converting the source negative waste reference to the positive service reference. No helper dataset is needed. Approved produced-water discharge screening proxy: preserve discharged water mass with factor -1, without concentration-based scaling. UVEK substitutes its own discharge-emission inventory. Ecoinvent 3.10--3.12 has dissolved organic carbon 0.02003 kg/kg versus UVEK 0.000295 kg/kg; UVEK uses chromium VI where ecoinvent 3.9--3.12 uses chromium III. Older ecoinvent 3.6--3.8 air and water-balance exchanges are absent from the proxy. UVEK OCE represents the source global offshore ocean-discharge service. Pollutant concentrations, speciation, geography and emission coverage differ; LCIA equivalence, including toxicity scores, is not established or quantified. This represents discharge after pre-treatment; no additional wastewater-treatment plant or recovered-product credit is inferred. Caller-owned production, matching foreground suppliers and separately listed emissions are preserved. Only the enumerated exact profiles are approved; no reverse reconstruction is inferred."
+    },
+    "r-c16ed46460366cc2": {
+      "evidence": [
+        "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Tables 12–15 and 18, 2022 MWh sent out and imports)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR1 and PR2 Cu ZM medium-voltage purchases)",
+        "https://zenodo.org/records/24278693 (CLIC 4472 and 4474)",
+        "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (consumptive evaporation: 1.04 and 0.064 m³/kWh for Kariba and Itezhi-Tezhi/Kafue Gorge)",
+        "Exact UVEK 2025 African regional grid services and corresponding native generation references"
+      ],
+      "rationale": "The reviewed Zambian copper inventories purchase medium-voltage electricity. The country electricity reference uses 2022 statistics. Use the regulator's 2022 hydro, coal, photovoltaic and diesel generation and ZESCO imports, pooled before exports. The UVEK South African mix represents the small regional import share. Use native tropical reservoir infrastructure and operation, with local evaporation rates for Kariba and the Kafue cascade. Use Indian hard coal, South African photovoltaic generation and Swiss diesel cogeneration as technology proxies. Apply the native African regional high- and medium-voltage losses, line infrastructure and direct emissions once. Preserve the archived delivered kilowatt-hours. Long-run evaporation estimates use Kariba generation and apply the Kafue rate to other Zambian hydro. Reservoir emissions and other operating flows, fuel supply, infrastructure and mine-specific procurement remain representative assumptions. The workbook does not identify the mine's operating year or power contract."
     },
     "r-c181dd580e1a1210": {
       "evidence": [
