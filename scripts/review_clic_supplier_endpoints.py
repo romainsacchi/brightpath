@@ -100,16 +100,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The pellet inventory estimates this line from waste oil burned in ore beneficiation. Confirm whether "
         "the quantity represents a fresh lubricant purchase, recovered fuel or a waste treatment demand."
     ),
-    **dict.fromkeys(
-        (
-            (rule, rid)
-            for rule in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
-            for rid in (4434, 4437, 4440)
-        ),
-        "RAWCLIC rows 19 and 23 use the same hard-coal market for bulk coal and anthracite. Both are "
-        "unburned furnace reductants purchased by mass. The approved fuel cases do not cover both grades. "
-        "Identify suitable supplies for each row and verify the carbon basis before approving reuse.",
-    ),
     ("bp-ef673f7bc19f4581", 1388): (
         "The original FKM gasket inventory does not list these two wastes. Identify the two streams and "
         "confirm the treatment boundary for fluoropolymer manufacturing residues."

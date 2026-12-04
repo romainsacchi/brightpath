@@ -90062,15 +90062,77 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
-      "native_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
-        ],
-        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
-        ],
-        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
-        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+      "native_alternative": [
+        {
+          "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+          ],
+          "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+          ],
+          "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+          "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067 (RAWCLIC Cr_LCIs_BW_Final_v1.xlsx, rows 19 and 23 in the three ferrochromium worksheets)",
+            "https://www.netl.doe.gov/projects/files/DF_Stage12345_M_chromium_products_2016.01.pdf#page=7 (Table 2, separate coal and anthracite quantities for open, closed and preheated closed furnaces)",
+            "https://zenodo.org/records/24278693 (CLIC records 4434, 4437 and 4440)",
+            "https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=26 (Table 2.9, anthracite falls within the UVEK hard-coal group)",
+            "Exact UVEK 2025 unburned hard coal supply and the native anthracite model that uses it"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0110",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through open furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0113",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0116",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting with preheating",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The public ferrochromium inventory records bulk coal and anthracite as separate purchases, each supplied by the same generic hard-coal market in RAWCLIC. Use native unburned hard coal at regional storage for the upstream coal supply of both rows. The UVEK anthracite stove inventory uses this same upstream supplier. Keep both purchased masses through the 3.10 to 3.12 market split, and keep the separate coke, charcoal, fuel and reported furnace emissions. The UVEK supplier models a European import mix including coal preparation, transport and storage. Mine shares and freight differ from the original generic market. Anthracite rank, mine sourcing and the furnace carbon balance remain as recorded by the foreground study. The upstream proxy does not represent an anthracite-specific coal grade or add combustion.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 21,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Hard coal mix, at regional storage",
+              "Hard coal mix, at regional storage",
+              "UCTE",
+              "kilogram"
+            ],
+            "inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643",
+            "metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
+      ],
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","KR","kilogram"],"inventory_sha256": "fafa71e09b0aa300b56abef1f505c64be786e6bba89cfaf5c0aef6bd3d784b91","metadata_sha256": "ce9dfcd9baa9ebef6c8af0cf4e9d2614f48cb29f6718d60a7a6d70d4c46bcbf0","reference_outputs": [[1.0,true]]
@@ -208297,15 +208359,77 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
-      "native_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
-        ],
-        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
-        ],
-        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
-        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+      "native_alternative": [
+        {
+          "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+          ],
+          "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+          ],
+          "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+          "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067 (RAWCLIC Cr_LCIs_BW_Final_v1.xlsx, rows 19 and 23 in the three ferrochromium worksheets)",
+            "https://www.netl.doe.gov/projects/files/DF_Stage12345_M_chromium_products_2016.01.pdf#page=7 (Table 2, separate coal and anthracite quantities for open, closed and preheated closed furnaces)",
+            "https://zenodo.org/records/24278693 (CLIC records 4434, 4437 and 4440)",
+            "https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=26 (Table 2.9, anthracite falls within the UVEK hard-coal group)",
+            "Exact UVEK 2025 unburned hard coal supply and the native anthracite model that uses it"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0110",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through open furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0113",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0116",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting with preheating",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The public ferrochromium inventory records bulk coal and anthracite as separate purchases, each supplied by the same generic hard-coal market in RAWCLIC. Use native unburned hard coal at regional storage for the upstream coal supply of both rows. The UVEK anthracite stove inventory uses this same upstream supplier. Keep both purchased masses through the 3.10 to 3.12 market split, and keep the separate coke, charcoal, fuel and reported furnace emissions. The UVEK supplier models a European import mix including coal preparation, transport and storage. Mine shares and freight differ from the original generic market. Anthracite rank, mine sourcing and the furnace carbon balance remain as recorded by the foreground study. The upstream proxy does not represent an anthracite-specific coal grade or add combustion.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 21,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Hard coal mix, at regional storage",
+              "Hard coal mix, at regional storage",
+              "UCTE",
+              "kilogram"
+            ],
+            "inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643",
+            "metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
+      ],
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 96},"identity": ["market for hard coal","hard coal","RoW","kilogram"],"inventory_sha256": "bc9e76808b007f3d2d80d7dfd9cedd00f56d8cfea87172b2f0b90b36a3a26a88","metadata_sha256": "709966577b7883d047c93317374db2a163f24a24cb05c29a7caecf140ab1a79a","reference_outputs": [[1.0,true]]
@@ -522435,15 +522559,77 @@
         {"code": "rawclic-reviewed-0166","identity": ["copper production and refining, cathode, from end-of-life vehicle waste","copper, cathode","CN","kilogram"]
         }
       ],
-      "native_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
-        ],
-        "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
-        ],
-        "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
-        "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+      "native_alternative": [
+        {
+          "evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417, shared process coal charge)","https://doi.org/10.1021/acs.est.8b02073 (supporting Tables S11–S13, South African iron and vanadium slag)","https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23 (Highveld local coal supply)","https://www.saimm.co.za/Journal/v080n09p323.pdf (Witbank district kiln coal)"
+          ],
+          "foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}
+          ],
+          "reason": "The Weber vanadium slag and cast-iron inventories model the shared Highveld process and the same underlying hard-coal charge before allocation. Published site documentation identifies local South African coal. The version migration divides the legacy Rest-of-World market across supplier regions. Use the same native South African regional-storage supply for each migrated share and retain the total coal mass and the published allocation. Grade, historical sourcing and storage assumptions vary.",
+          "target_witness": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067 (RAWCLIC Cr_LCIs_BW_Final_v1.xlsx, rows 19 and 23 in the three ferrochromium worksheets)",
+            "https://www.netl.doe.gov/projects/files/DF_Stage12345_M_chromium_products_2016.01.pdf#page=7 (Table 2, separate coal and anthracite quantities for open, closed and preheated closed furnaces)",
+            "https://zenodo.org/records/24278693 (CLIC records 4434, 4437 and 4440)",
+            "https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=26 (Table 2.9, anthracite falls within the UVEK hard-coal group)",
+            "Exact UVEK 2025 unburned hard coal supply and the native anthracite model that uses it"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0110",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through open furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0113",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0116",
+              "identity": [
+                "mining, concentration, production and refining of ferrochromium through closed furnace smelting with preheating",
+                "ferrochromium",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The public ferrochromium inventory records bulk coal and anthracite as separate purchases, each supplied by the same generic hard-coal market in RAWCLIC. Use native unburned hard coal at regional storage for the upstream coal supply of both rows. The UVEK anthracite stove inventory uses this same upstream supplier. Keep both purchased masses through the 3.10 to 3.12 market split, and keep the separate coke, charcoal, fuel and reported furnace emissions. The UVEK supplier models a European import mix including coal preparation, transport and storage. Mine shares and freight differ from the original generic market. Anthracite rank, mine sourcing and the furnace carbon balance remain as recorded by the foreground study. The upstream proxy does not represent an anthracite-specific coal grade or add combustion.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 21,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Hard coal mix, at regional storage",
+              "Hard coal mix, at regional storage",
+              "UCTE",
+              "kilogram"
+            ],
+            "inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643",
+            "metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
+      ],
       "reason": "The two reviewed coal-gasification inventories derive the unburned hard-coal feed from the Chinese study. Each originally uses one Rest-of-World hard-coal market and records the coal at its process mass. The version route subdivides this market. Apply the native Chinese hard-coal mix to each migrated share to preserve that total mass and represent Chinese procurement. The native steam-coal model supplies bulk, non-coking hard coal through regional storage with preparation, freight and losses. The CLIC record specifies no single coal grade. Supply vintages and coal properties vary. Keep the separate freight and gasification exchanges. The three Chinese secondary copper foregrounds reproduce the bulk hard coal purchase in the published smelting and refining inventory, which specifies a Chinese hard coal market and records separate steam and oil. Use the native Chinese bulk hard-coal mix for these inputs. Preserve the full positive mass across the version split of the generic coal link. The use is furnace fuel and the foreground gives no coking or metallurgical coal grade. The target covers its own fuel origins, preparation and haul.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","JP","kilogram"],"inventory_sha256": "52e783fc099be8270e748afe5faa37e9640200347ff86b03e5d4738d7c25ca74","metadata_sha256": "c542cfa7ce50f8eed8591320d05ace238cbda613732ddeafb329a32abc366a68","reference_outputs": [[1.0,true]]
