@@ -21172,6 +21172,14 @@ covers the seven purchases in the published CLIC archive and keeps their
 quantities. `Doka, inventory guidance for waste outputs, section 3.2.3
 <https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26>`_.
 
+Two CLIC fuel-cell inventories buy rhodium metal for catalyst manufacture.
+The regional UVEK supply delivers refined rhodium from the same two primary
+producing regions and includes recovered metal. Its historical European mix
+has more Russian and recovered metal and uses air freight. The source uses
+a global mix with surface freight. The conversion retains the purchased
+mass and the separate catalyst production. `USGS, Platinum-group elements
+<https://pubs.usgs.gov/publication/pp1802N>`_.
+
 The crop-protection review retains 29 delivered active ingredients and
 compound classes. The UVEK regional storage inventories include delivery.
 The corresponding ecoinvent markets have a delivery stage with their own
