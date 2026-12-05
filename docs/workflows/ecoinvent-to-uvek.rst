@@ -15027,8 +15027,8 @@ It does not imply that 250 foreground scores change by 10%. Verify the
 original rows before changing a mapping or its target. Do not apply a
 blanket chromium VI to chromium III replacement.
 
-The next review rejects all eight direct candidates for three inspected
-2025 endpoints. The high-carbon 68% ferrochromium workbook folds its
+The next review rejects the direct endpoint substitutions for three
+inspected 2025 inventories. The high-carbon 68% ferrochromium workbook folds its
 main air release into chromium VI although it also has a separate
 hexavalent air release. The old ecoinvent precursor preserves the two
 rows. The current ecoinvent and native 2026 representations retain a
@@ -15041,10 +15041,23 @@ For drilling waste and pure wood ash landfarming, the original waste
 composition tables provide total chromium. The model sends that mass to
 soil. The local UVEK 2025 workbook treats all of it as chromium VI,
 whereas the exact ecoinvent cut-off and UVEK 2026 representations use
-chromium III. The native workbook cannot serve as a proxy on this
-basis, even though the spreading service is suitable. The review adds
-no replacement treatment and does not strengthen the original
-composition measurement into a claim about oxidation state.
+chromium III. The direct substitutions remain rejected. Instead, use
+two small helpers built from the published Table A.9 waste compositions.
+The calculations convert the drilling column from wet mass percent to
+kilograms per kilogram and use the dry ash column as printed. All
+19 drilling and 23 ash soil releases agree with the source inventory
+within rounding. Use chromium III as the source convention, without
+treating total chromium as a measurement of that species.
+
+Each kilogram buys exactly 0.001 cubic metre of the existing Swiss
+vacuum-tanker spreading service, with no extra transport or fertilizer
+credit. Preserve industrial soil for drilling waste and agricultural
+soil for pure ash, as in the exact source. The older ash report describes
+non-food use, so the soil compartment does not establish food-crop
+application. The only optional item is the non-hazardous waste accounting
+indicator. The original negative waste reference becomes a positive
+treatment demand of the same mass. The UVEK workbook and the
+foreground data are not edited.
 `ecoinvent 3.8 change report, ferrochromium updates
 <https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=58>`_,
 `Doka, waste composition Table A.9
@@ -21420,10 +21433,9 @@ processed bark chips.
 The wood panel review retains matching Swiss glued laminated timber by
 adhesive type and matching Swiss and European fibreboard grades. It blocks
 the link from a market that includes outdoor plywood to an indoor-only panel.
-The Swiss landfarming operation has the right function for pure wood ash,
-but the 2025 workbook's chromium label blocks the link. A market that
-sends some ash to landfill and incineration cannot use a single
-landfarming process in any case.
+The pure wood ash landfarming links use the published-composition helper
+instead of the 2025 workbook process. A market that sends some ash to
+landfill and incineration cannot use a single landfarming process.
 
 The paper review retains matching European paper and pulp grades. It also
 retains Swiss carton-box printing and converting services with board stock

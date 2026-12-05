@@ -140,26 +140,55 @@ def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
     assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
 
 
-def test_landfarming_and_ferrochromium_do_not_use_relabelled_chromium():
+def test_ferrochromium_does_not_use_relabelled_chromium():
     metal = ("bp-20d6cc6fceb46d84", "bp-2fc225951e454d7e", "bp-d41411d94bc7b3a1")
-    landfarming = (
-        "bp-74209bb3aff5ad90",
-        "bp-59a11c7a85ee3532",
-        "bp-263e52a8ecb636b1",
-        "bp-3fa9e166438f7344",
-        "bp-eff6b97ccd0a4c41",
-    )
-    original = foreground(
-        *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in metal),
-        *({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in landfarming),
-    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in metal))
     before = deepcopy(original.data)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert {issue.details["rule_id"] for issue in blocked} == {*metal, *landfarming}
+    assert {issue.details["rule_id"] for issue in blocked} == set(metal)
     assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
+
+
+def test_public_landfarming_recipes_keep_the_waste_amount_and_distinct_soils():
+    groups = (
+        (("bp-74209bb3aff5ad90", "bp-59a11c7a85ee3532"), "industrial", 0.00005, 19),
+        (("bp-263e52a8ecb636b1", "bp-3fa9e166438f7344", "bp-eff6b97ccd0a4c41"), "agricultural", 0.0001949, 23),
+    )
+    ids = [key for group, *_ in groups for key in group]
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": -i - 0.5} for i, key in enumerate(ids))
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    activity, *helpers = result.value.data
+    assert original.data == before
+    exchanges = activity["exchanges"][1:]
+    assert [e["amount"] for e in exchanges] == [i + 0.5 for i in range(len(exchanges))]
+    names = [e["name"] for e in exchanges]
+    assert names[:2] == [names[0]] * 2
+    assert names[2:] == [names[-1]] * 3
+    assert len(helpers) == 2
+    by_name = {h["name"]: h for h in helpers}
+    for name, (_, soil, chromium, releases) in zip((names[0], names[-1]), groups, strict=True):
+        helper = by_name[name]
+        assert (helper["location"], helper["unit"]) == ("CH", "kilogram")
+        (service,) = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+        assert (service["name"], service["unit"], service["amount"]) == (
+            "Slurry spreading, by vacuum tanker",
+            "cubic meter",
+            0.001,
+        )
+        soil_exchanges = [e for e in helper["exchanges"] if tuple(e.get("categories") or ()) == ("soil", soil)]
+        assert len(soil_exchanges) == releases
+        assert {e["name"]: e["amount"] for e in soil_exchanges if e["name"].startswith("Chromium")} == {
+            "Chromium III": chromium
+        }
 
 
 def test_standalone_dichromate_residue_treatment_preserves_waste_mass():

@@ -89,7 +89,10 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Dry cargo container: published material inventory and native steel, fabrication, and coating services.
 # Stationary batteries and tailings: d918242, 309abaf and 510e9ba, public designs and native inputs.
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
+# Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "landfarming-drilling-waste-doka": "56daad09367e5980a6ee7fb3195ec4ae9df79e7acb414ad85c987ec92366a291",
+    "landfarming-pure-wood-ash-doka": "6143bedfc47e6fab3a60eb2360073fdb81c3c7ba5e2c46be58498a0080f79dd7",
     "regional-freight-market-composition-1d952e720b85db0ba6d9": "33cd97cee994efe518c92b1f8f1259116558e16b37fd4626adc0a71a65d999bb",
     "regional-freight-market-composition-edf85ab6aca6761b28e7": "046209fb58b643f223f013cb8c2ea6c69ffb977f45bfcc8f32b9857257ec9b30",
     "regional-freight-market-composition-fbbe64a75f01d08d2985": "7022c2c4bf141a09d99fa7ae7ffe302bda0c54c182ba9117a8fad69bd4e1618f",
