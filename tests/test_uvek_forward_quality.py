@@ -19,7 +19,7 @@ from brightpath.background import PackageCatalogProvider, execute_background_mig
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.models import InventoryDocument
 from scripts.audit_uvek_2025_quality import _collect_witnesses, audit_quality
 
@@ -3746,6 +3746,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-500dc7e85f0cdb95", "reject", id="eps-recycled-content-and-delivery"),
         pytest.param("bp-6bc966c9e61a4705", "outside_foreground_scope", id="low-pressure-gas-network-unreviewed-use"),
         pytest.param("bp-523c71f13c41f304", "outside_foreground_scope", id="high-pressure-gas-network-unreviewed-use"),
+        pytest.param("bp-bcce1e75e09e77c0", "outside_foreground_scope", id="high-pressure-pipe-material-unreviewed-use"),
         pytest.param("bp-0b6d25635c95d5e6", "reject", id="wrong-inverter-capacity"),
         pytest.param("bp-0d1fada13a96a314", "outside_foreground_scope", id="surface-mount-board-unreviewed-use"),
         pytest.param("bp-cfaaba11d054ec79", "reject", id="engine-production-adds-end-of-life"),
@@ -5014,7 +5015,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
     [
         ("bp-2528ceec9ef5882a", "nominal panel power ratings differ"),
         ("bp-576f7e2395394ee3", "include the equivalent frame"),
-        ("bp-bcce1e75e09e77c0", "much less decommissioned pipe per kilometre"),
         ("bp-e34a0a81f4b9a854", "excluding solution water"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
@@ -5840,13 +5840,26 @@ def test_312_native_delivered_utility_preserves_quantity(rule_id, location, name
     assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (name, location, unit, 2)
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
     assert finding.details["confidence"] == "medium"
+    assert {p["source_profile"]["version"] for p in supplier["reference_flow_sign_review"]["profiles"]} == {"3.12"}
+    history = load_uvek_technosphere_history()
+    archived = next(entry for entry in history["replace"] if entry["id"] == rule_id)
     historic = next(
         item
-        for item in supplier["reference_flow_sign_review"]["profiles"]
+        for item in archived["reference_flow_sign_review"]["profiles"]
         if item["source_profile"]["version"] == "3.9"
     )
     assert historic["review"]["status"] == "verified"
-    assert historic.get("target", supplier["target"]) == supplier["target"]
+    historic_target = historic.get("target", archived["target"])
+    if location in {"BR", "IN"}:
+        # The archived 3.9 water used a European proxy, not the current local utility.
+        (historic_water,) = history["recipes"][historic_target["recipe_ref"]]["inputs"]
+        assert (historic_water["name"], historic_water["location"], historic_water["amount"]) == (
+            "Tap water, at user",
+            "RER",
+            1,
+        )
+    else:
+        assert historic_target == supplier["target"]
 
 
 def test_312_country_gas_markets_preserve_recorded_net_energy():
@@ -6007,9 +6020,9 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-5ceacf15388a9200", 2, "Bentonite, at processing", 14),
         ("bp-14bf816819fd5112", 2, "Propylene, at plant", 1),
         ("bp-476511d499d06401", 2, "Lignite, at mine", 8),
-        ("bp-1d21220403ae07ee", 2, "Chemicals inorganic, at plant", 115),
+        ("bp-1d21220403ae07ee", 2, "Chemicals inorganic, at plant", 117),
         ("bp-4e56f4fe21cebede", 2, "Propane, butane, at refinery", 2),
-        ("bp-cc620f28c2eab956", 2, "Chemicals organic, at plant", 106),
+        ("bp-cc620f28c2eab956", 2, "Chemicals organic, at plant", 108),
         ("bp-4e3df09f8766f52a", 2, "xx Fraction 8, from naphtha, at plant", 1),
         ("bp-07968f74bde91ad7", 2, "Diesel, burned in diesel-electric generating set", 2),
         ("bp-c6f0c708990e4109", 2, "Barite, at plant", 1),
@@ -6091,17 +6104,17 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-7546b19438a70c79", 2, "Graphite, at plant", 23),
         ("bp-5afb2df291009287", 2, "Cryolite, at plant", 1),
         ("bp-1f80296f3951d1fb", 2, "Aluminium fluoride, at plant", 9),
-        ("bp-f23821c38567da88", 2, "Paraffin, at plant", 6),
+        ("bp-f23821c38567da88", 2, "Paraffin, at plant", 7),
         ("bp-da84316c5feab494", 2, "Sodium formate, reaction of formaldehyde with acetaldehyde, at plant", 6),
         ("bp-309772879dd39d26", 2, "Aluminium sulphate, powder, at plant", 2),
         ("bp-785d3ed7e6f39c4f", 2, "Boric oxide, at plant", 2),
         ("bp-b16c64b2ed0f8102", 2, "Aluminium oxide, at plant", 9),
-        ("bp-86d40fed1e499150", -2, "Disposal, hazardous waste, 0% water, to underground deposit", 10),
+        ("bp-86d40fed1e499150", -2, "Disposal, hazardous waste, 0% water, to underground deposit", 12),
         ("bp-d8074f637b4b54f4", 2, "Neodymium oxide, at plant", 9),
         ("bp-31f1107786ba7c47", 2, "xx Praseodymium oxide, at plant", 7),
         ("bp-3c10f9aaee8ffe42", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 19),
         ("bp-50d00531fead75d6", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 4),
-        ("bp-56d89eddd1ac15a4", 2, "Cobalt, at plant", 12),
+        ("bp-56d89eddd1ac15a4", 2, "Cobalt, at plant", 13),
         ("bp-0f0a53931271cedf", 2, "Carbon monoxide, CO, at plant", 4),
         ("bp-07ddf8c234151cab", 2, "Carbon monoxide, CO, at plant", 2),
         ("bp-e380b6fdb2ffce26", 2, "Carbon monoxide, CO, at plant", 1),
@@ -6114,7 +6127,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-1a7bdb91f5c42bbc", -2, "Disposal, sulfidic tailings, off-site", 2),
         ("bp-023f7765de659691", 2, "Electricity, hydropower, at reservoir power plant", 4),
         ("bp-2d2b80140d7f768a", 2, "Ammonia, liquid, at regional storehouse", 14),
-        ("bp-6266394c5017e628", 2, "Hydrogen fluoride, at plant", 15),
+        ("bp-6266394c5017e628", 2, "Hydrogen fluoride, at plant", 16),
         ("bp-2c31977a8dd582df", 2, "Magnesium, at plant", 5),
         ("bp-a9d3eaa7a7b04898", 2, "Lithium carbonate, at plant", 5),
         ("bp-282e917963656877", 2, "Lanthanum oxide, at plant", 4),
@@ -6135,7 +6148,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-ec6cace9d071615c", 2, "Diesel, at refinery", 1),
         ("bp-dd3e07b2dd28af80", 2, "Powdered activated lignite, for waste flue-gas cleaning, at user", 67),
         ("bp-5190369e8ee0e087", 2, "Lifetime hull maintenance, container ship, UVEK 2025 proxy", 9),
-        ("bp-c7c88174c5f11ce8", 2, "Sodium hypochlorite, 15% in H2O, at plant", 15),
+        ("bp-c7c88174c5f11ce8", 2, "Sodium hypochlorite, 15% in H2O, at plant", 17),
         ("bp-523c71f13c41f304", 2, "Pipeline, natural gas, high pressure distribution network", 6),
         ("bp-6bc966c9e61a4705", 2, "Pipeline, natural gas, low pressure distribution network", 6),
         ("bp-8b0b137161accffe", 2, "Polyethylene, HDPE, granulate, at plant", 57),
@@ -6151,7 +6164,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
             "bp-88052ac3bcf5d9fe",
             2,
             "xx Samarium europium gadolinium concentrate, 94% rare earth oxide, at plant",
-            1,
+            2,
         ),
         ("bp-1d3c1471e7cd537b", 2, "Expanded perlite, at plant", 1),
         ("bp-6ae0c9629bfaef7e", 2, "Light clay brick, at plant", 1),
@@ -6160,7 +6173,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-b5f627281d517e19", 2, "Tap water, water balance according to MoeK 2013, at user", 1),
         ("bp-9411900911982127", 2, "Polymethyl methacrylate, beads, at plant", 4),
         ("bp-18eeff78cb669d0c", 2, "Epoxy resin insulator (SiO2), at plant", 11),
-        ("bp-31d7335a1d0c9bda", 2, "Sulphur hexafluoride, liquid, at plant", 5),
+        ("bp-31d7335a1d0c9bda", 2, "Sulphur hexafluoride, liquid, at plant", 6),
         ("bp-898be691cfdfaa80", 2, "Structural timber, average glue mix, at plant", 8),
         ("bp-be14d433dc614a89", 2, "Sanitary ceramics, at regional storage", 5),
         ("bp-9ee5114f42cb94ba", 2, "xx Heat, natural gas, allocation exergy, at micro gas turbine 100kWe", 4),
@@ -6180,7 +6193,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ),
         ("bp-14c85826881a6371", -2, "Treatment, sewage, class 4 wastewater treatment, excluding sewer grid", 98),
         ("bp-beb7fbad32b18a5f", -2, "Treatment, pig iron production effluent, class 3, excluding sewer grid", 1),
-        ("bp-9f742d14ef4d8ca9", 2, "Zinc oxide, at plant", 30),
+        ("bp-9f742d14ef4d8ca9", 2, "Zinc oxide, at plant", 33),
         ("bp-22b1efe936b917b7", 2, "ITO powder, for target production, at plant", 3),
         ("bp-325c741dcd89c1fa", 2, "Silicon tetrachloride, at plant", 1),
         ("bp-7194283771fba104", 2, "Fluorine, liquid, at plant", 1),
@@ -6196,7 +6209,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-54fa038eaae8ff64", 2, "Molybdenum trioxide, technical oxide from controlled roasting", 10),
         ("bp-0b4a136d437e9565", 2, "Hydrogen peroxide, 50% in H2O, at plant", 11),
         ("bp-5df95a4dc7805fe3", 2, "Hydrogen peroxide, 50% in H2O, at plant", 13),
-        ("bp-8c6775e26e569761", 2, "Acetylene, at regional storehouse", 9),
+        ("bp-8c6775e26e569761", 2, "Acetylene, at regional storehouse", 11),
         ("bp-7be54ee0a78ede98", 2, "Acetylene, at regional storehouse", 2),
         ("bp-13fe1162d0e820bf", 2, "Acetic acid, 98% in H2O, at plant", 12),
         ("bp-501714855d082f7e", -2, "Sodium sulphate, powder, production mix, at plant", 3),
@@ -6320,7 +6333,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-56f1f68f931b8c2a", -2, "Disposal, building, reinforced concrete, to final disposal", 1),
         ("bp-e1fa2902468e8014", 2, "Heat, unspecific, in chemical plant", 4),
         ("bp-46a8f88f9ecae2d1", 2, "Heat, unspecific, in chemical plant", 8),
-        ("bp-1104956dff1c701e", 2, "Nickel, 99.5%, at plant", 87),
+        ("bp-1104956dff1c701e", 2, "Nickel, 99.5%, at plant", 88),
         ("bp-1000a6cd16a9b940", 2, "Adhesive for metals, at plant", 2),
         ("bp-78e4020f050f2da6", 2, "Ethylene vinyl acetate copolymer, at plant", 1),
         ("bp-e3089caf388e94b1", 2, "Polysulphide, sealing compound, at plant", 1),
@@ -6522,7 +6535,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-9914e977f4d6e7d2", 2, "Graphite, at plant", 4),
         ("bp-8bd0de0ccb4876c7", 2, "Petroleum coke, at refinery", 4),
         ("bp-949eece289308a22", 2, "Electricity, at cogen 1MWe lean burn, allocation exergy", 1),
-        ("bp-33cdedc674c8f78b", 2, "Helium, at plant", 4),
+        ("bp-33cdedc674c8f78b", 2, "Helium, at plant", 6),
         ("bp-76e87e8f3896d4a9", 2, "Lubricating oil, at plant", 1),
         ("bp-4bcf22902e6261d9", -2, "Disposal, used mineral oil, 10% water, to hazardous waste incineration", 1),
         ("bp-1b31732bf2e51fb6", 2, "Sodium silicate, spray powder 80%, at plant", 1),
@@ -6567,7 +6580,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c5650845ae949c62", 2, "Wire drawing, steel", 1),
         ("bp-6600e85513001ede", 2, "Wire drawing, copper", 1),
         ("bp-ebd7c279dbf36002", 2, "Cadmium sulphide, semiconductor-grade, at plant", 3),
-        ("bp-3aedb5762ff23e68", -2, "Disposal, inert waste, 5% water, to construction waste landfill", 8),
+        ("bp-3aedb5762ff23e68", -2, "Disposal, inert waste, 5% water, to construction waste landfill", 11),
+        ("bp-bcce1e75e09e77c0", 2, "Pipeline, natural gas, high pressure distribution network", 1),
         ("bp-6d3c19294fda3c9d", 2, "Gravel, crushed, market mix, at regional storage", 5),
         ("bp-1a960033d07f1ebd", 2, "Building, multi-storey", 5),
         ("bp-8be1ae15c0ed8dc7", -2, "Disposal, construction waste, to final disposal type B", 18),
@@ -8476,10 +8490,11 @@ def test_shift_epoxy_preserves_the_two_sourcing_mixes():
 
 
 @pytest.mark.parametrize(
-    "rule_id,expected_inputs",
+    "rule_id,recipe_id,expected_inputs",
     [
         (
             "bp-7d1cbd89fff74546",
+            "clic-collected-steel-landfill",
             {
                 "Disposal, steel, 0% water, to construction waste landfill": 1,
                 "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery": 0.1,
@@ -8487,6 +8502,7 @@ def test_shift_epoxy_preserves_the_two_sourcing_mixes():
         ),
         (
             "bp-e172491d6da0b115",
+            "clic-collected-elastomeric-insulation-incineration",
             {
                 "Disposal, rubber, unspecified, 0% water, to municipal incineration": 1,
                 "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery": 0.1,
@@ -8494,6 +8510,7 @@ def test_shift_epoxy_preserves_the_two_sourcing_mixes():
         ),
         (
             "bp-11eb77f35655db2a",
+            "clic-cell-free-module-hardware-treatment",
             {
                 "Shredding, electrical and electronic scrap": 1,
                 "Disposal, polyethylene, 0.4% water, to municipal incineration": 2.75 / (24.971 - 18.768),
@@ -8501,11 +8518,11 @@ def test_shift_epoxy_preserves_the_two_sourcing_mixes():
         ),
     ],
 )
-def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, expected_inputs):
+def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, recipe_id, expected_inputs):
     resource = load_uvek_technosphere_resource()
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
-    alternative = decision["recipe_alternative"]
+    (alternative,) = [r for r in uvek_quality.reviewed_recipe_alternatives(decision) if r["recipe_id"] == recipe_id]
     fields = ("name", "reference product", "location", "unit")
     demand = {
         **rule(rule_id)["source"],
@@ -9193,7 +9210,7 @@ def test_clic_zinc_oxide_replaces_the_native_iron_scrap_demand_with_verified_cut
         ("bp-ffaef0670fe0ba5c", "high", "RoE", 36 * 273.15 / 288.15, 4),
         ("bp-7fe8308839f735bb", "high", "Europe without Switzerland", 36 * 273.15 / 288.15, 22),
         ("bp-c05bcd27383a0d1d", "high", "US", 36 * 273.15 / 288.15, 5),
-        ("bp-e5c0f91e3ad85dad", "high", "GLO", 38.3, 19),
+        ("bp-e5c0f91e3ad85dad", "high", "GLO", 38.3, 27),
         ("bp-76fe8c58029110f6", "low", "RoW", 36, 2),
     ],
 )
@@ -9280,7 +9297,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         ("bp-571ade4459ecb5b2", 1, 2),
         ("bp-d0e6ca1d19a58c1d", 1, 5),
         ("bp-c0dbb27c3e0f6dce", 1, 6),
-        ("bp-d1a5414553397565", 1, 6),
+        ("bp-d1a5414553397565", 1, 9),
         ("bp-3e5f6625beee2bab", 1, 2),
         ("bp-33120325c5f49bb0", 1, 1),
         ("bp-562e18e3a3a7fd55", 1 / 43, 1),
@@ -9293,7 +9310,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         ("bp-bffc6eba947895c6", 1, 1),
         ("bp-df858386f29b0d49", 1, 4),
         ("bp-02a7b829ce8d862e", 1, 8),
-        ("bp-89b0ace02c127879", 1, 7),
+        ("bp-89b0ace02c127879", 1, 8),
         ("bp-55f74a52cc0c5217", 1, 8),
         ("bp-f017f86d53ae4242", 1, 3),
         ("bp-9a0020b7d77b76ad", 1, 1),
