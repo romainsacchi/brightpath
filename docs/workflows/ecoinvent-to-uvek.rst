@@ -15047,7 +15047,7 @@ rows. The current ecoinvent and native 2026 representations retain a
 separate chromium III release. Changing only the suspect species labels
 lowers the screened native plant cancer-toxicity score by about 97%.
 The product grade and the archived purchases in CLIC records 1417 and
-3655 are unchanged. The shipment still needs a valid target.
+3655 are unchanged. The original link to the uncorrected plant is not approved.
 
 The follow-up inventory comparison narrows the ferrochromium correction
 to two exchange labels. UVEK 2026 moves the larger of the two chromium
@@ -15055,14 +15055,18 @@ releases to non-urban air and the sole chromium release to surface
 water from chromium VI to chromium III. It preserves the smaller air
 release as chromium VI. The signed chromium quantities still match
 exchange by exchange, as do all 12 technosphere exchanges, the other
-16 elementary exchanges and the production reference. No new smelting
-recipe is needed if a corrected native process can be supplied and
-verified. All 12 supplier links resolve in the packaged UVEK 2025
+16 elementary exchanges and the production reference. All 12 supplier
+links resolve in the packaged UVEK 2025
 technosphere, and all 19 elementary exchange rows have identities in
 the ecoinvent 3.10 biosphere used for this check. The uncorrected
-UVEK 2025 plant remains blocked. A run that
-targets UVEK 2026 through UVEK 2025 cannot bypass that block just
-because the later inventory has the corrected flow names.
+UVEK 2025 plant remains blocked. A single helper supplies the corrected
+plant for the two reviewed CLIC purchases (1417 and 3655), without
+changing their amounts. It keeps the older native ore, power and
+smelting model and does not add customer delivery. The same approval
+applies on the UVEK 2025 step when a conversion continues to UVEK 2026.
+Other uses still fail rather than quietly using the uncorrected plant.
+The derived inventory is separately attributed and documented in
+``brightpath/data/migrations/uvek/ferrochromium-correction.md``.
 `UVEK 2026 release description <https://www.openlca.org/bafu2026-version-1-is-now-available-on-nexus/>`_.
 
 For drilling waste and pure wood ash landfarming, the original waste

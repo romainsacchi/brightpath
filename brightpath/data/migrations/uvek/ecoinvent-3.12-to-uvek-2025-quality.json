@@ -77797,8 +77797,8 @@
       }
     },
     "bp-20d6cc6fceb46d84": {
-      "disposition": "reject",
-      "family": "manufactured stock and separate freight",
+      "disposition": "keep",
+      "family": "scoped high-carbon ferrochromium with corrected chromium labels",
       "fingerprint": "e6b38a8715f628442d410cc67940384ac52a5f77db8ebcd3351a5fac1f71c67c",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 3655, published material purchase)",
@@ -77807,18 +77807,387 @@
         "https://zenodo.org/records/24278693 (record 1417, scaled alloy purchase)"
       ],
       "foregrounds_previously_reviewed": [
-        {"code": "clic-5e28ebd189984b358337878625a6f31a","identity": ["ferritic steel production, grade 430, charger enclosure","ferritic steel, grade 430, charger enclosure","GLO","kilogram"]
+        {
+          "code": "clic-5e28ebd189984b358337878625a6f31a",
+          "identity": [
+            "ferritic steel production, grade 430, charger enclosure",
+            "ferritic steel, grade 430, charger enclosure",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]
+        {
+          "code": "7e96da2b80521f2dace4460c79f852ec",
+          "identity": [
+            "vanadium slag production",
+            "vanadium slag",
+            "ZA",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "The native UVEK 2025 workbook labels the main chromium release to air as chromium VI and puts it beside a much smaller separate chromium VI release. The exact older ecoinvent precursor inventories distinguish those two releases, and ecoinvent 3.12 and the UVEK 2026 representation distinguish chromium III from chromium VI. The 2025 workbook assigns the same receiving compartment and mass to the main release as the chromium III row in the later native inventory. Switching only the suspect flow labels in a sensitivity screen lowers the native plant EF 3.1 cancer-toxicity score by about 97 percent. Do not use this 2025 endpoint until the two chromium releases can be preserved independently. This does not reject the alloy grade or authorize changing the source foreground mass. Evidence: https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=58 (updated ferrochromium inventories), https://doi.org/10.1016/j.jclepro.2026.148276 (separate chromium III and chromium VI in a measured ferrochrome inventory), and exact local cut-off, UVEK 2025 workbook and UVEK 2026 comparisons. Follow-up on the exact local native inventories: the 2026 representation preserves every signed quantity and all non-chromium exchanges. The only flow changes are from chromium VI to chromium III for the larger non-urban air release and the surface-water release. The smaller non-urban air release remains chromium VI. The 2025 target remains blocked for this route, including when a later UVEK bridge is requested. Prior supplier review: The archived grade-430 mass balance requires high-carbon ferrochrome at 68% chromium. UVEK supplies the specified alloy by product mass and includes chromite beneficiation upstream of smelting. The native plant uses its older process, power and ore mix and omits market delivery. Retain the selected chromium, carbon and silicon assumptions of the foreground and its own refining emissions. The alloy is an engineering feedstock proxy for this enclosure. The vanadium-slag inventory also buys the same high-carbon, 68%-chromium alloy. Keep positive kilograms of alloy and its existing co-product allocation. The plant's own ore, electricity and smelting assumptions apply, and it omits market delivery.",
+      "reason": "Modified UVEK 2025 high-carbon 68% chromium ferrochromium production, per positive kilogram at the plant gate. Label the larger chromium release to non-urban air and the chromium release to surface water as chromium III; keep the smaller air release as chromium VI. Preserve the UVEK quantities, modelled uncertainty, receiving compartments, energy, materials, and other elementary exchanges. Do not add an ecoinvent coefficient, market delivery, or new smelting step. The older UVEK global plant serves only as an alloy feedstock proxy for the two scoped foregrounds.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ferrochromium, high-carbon, 68% Cr","ferrochromium, high-carbon, 68% Cr","GLO","kilogram"],"inventory_sha256": "c75b45dacc69422c73496a29033b8b0a05ce094eebe4cb272f103476b8f306e0","metadata_sha256": "85d0603c815afaf3c2028658694f6d4918905d508d10913b9933cff00ba3683a","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for ferrochromium, high-carbon, 68% Cr",
+            "ferrochromium, high-carbon, 68% Cr",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c75b45dacc69422c73496a29033b8b0a05ce094eebe4cb272f103476b8f306e0",
+          "metadata_sha256": "85d0603c815afaf3c2028658694f6d4918905d508d10913b9933cff00ba3683a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Ferrochromium, high-carbon, 68% Cr, at plant","Ferrochromium, high-carbon, 68% Cr, at plant","GLO","kilogram"],"inventory_sha256": "89615aff9f64aab2443177d4b343ab3ba18998328d5de287579bde371c21fcc7","metadata_sha256": "1c52d4d1a2e62ae29857442c06d60c2d8742bbb2da4fed76a99c89ee895f40cf","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 19,
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "Ferrochromium, high-carbon, 68% Cr, at plant",
+            "Ferrochromium, high-carbon, 68% Cr, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "89615aff9f64aab2443177d4b343ab3ba18998328d5de287579bde371c21fcc7",
+          "metadata_sha256": "1c52d4d1a2e62ae29857442c06d60c2d8742bbb2da4fed76a99c89ee895f40cf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
-      }
+      },
+      "historical_rejection": "The native UVEK 2025 workbook labels the main chromium release to air as chromium VI and puts it beside a much smaller separate chromium VI release. The exact older ecoinvent precursor inventories distinguish those two releases, and ecoinvent 3.12 and the UVEK 2026 representation distinguish chromium III from chromium VI. The 2025 workbook assigns the same receiving compartment and mass to the main release as the chromium III row in the later native inventory. Switching only the suspect flow labels in a sensitivity screen lowers the native plant EF 3.1 cancer-toxicity score by about 97 percent. Do not use this 2025 endpoint until the two chromium releases can be preserved independently. This does not reject the alloy grade or authorize changing the source foreground mass. Evidence: https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=58 (updated ferrochromium inventories), https://doi.org/10.1016/j.jclepro.2026.148276 (separate chromium III and chromium VI in a measured ferrochrome inventory), and exact local cut-off, UVEK 2025 workbook and UVEK 2026 comparisons. Follow-up on the exact local native inventories: the 2026 representation preserves every signed quantity and all non-chromium exchanges. The only flow changes are from chromium VI to chromium III for the larger non-urban air release and the surface-water release. The smaller non-urban air release remains chromium VI. The 2025 target remains blocked for this route, including when a later UVEK bridge is requested. Prior supplier review: The archived grade-430 mass balance requires high-carbon ferrochrome at 68% chromium. UVEK supplies the specified alloy by product mass and includes chromite beneficiation upstream of smelting. The native plant uses its older process, power and ore mix and omits market delivery. Retain the selected chromium, carbon and silicon assumptions of the foreground and its own refining emissions. The alloy is an engineering feedstock proxy for this enclosure. The vanadium-slag inventory also buys the same high-carbon, 68%-chromium alloy. Keep positive kilograms of alloy and its existing co-product allocation. The plant's own ore, electricity and smelting assumptions apply, and it omits market delivery.",
+      "confidence": "medium",
+      "recipe_alternative": [
+        {
+          "recipe_id": "uvek-ferrochromium-68-chromium-speciation-correction",
+          "fingerprint": "91bed56d473f1c6521585a3d023ab92332c87e66c886034ab48a4cf46c06c832",
+          "foregrounds": [
+            {
+              "code": "7e96da2b80521f2dace4460c79f852ec",
+              "identity": [
+                "vanadium slag production",
+                "vanadium slag",
+                "ZA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Modified UVEK 2025 high-carbon 68% chromium ferrochromium production, per positive kilogram at the plant gate. Label the larger chromium release to non-urban air and the chromium release to surface water as chromium III; keep the smaller air release as chromium VI. Preserve the UVEK quantities, modelled uncertainty, receiving compartments, energy, materials, and other elementary exchanges. Do not add an ecoinvent coefficient, market delivery, or new smelting step. The older UVEK global plant serves only as an alloy feedstock proxy for the two scoped foregrounds. Keep the recorded alloy mass and the foreground’s separate refining operations and allocation. Only this reviewed purchase is approved.",
+          "evidence": [
+            "Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2025 (modified dataset; reuse terms and change record in uvek/ferrochromium-correction.md).",
+            "https://nexus.openlca.org/ws/files/39051 (UVEK 2025 Terms of Use, sections 2 and 3).",
+            "https://www.openlca.org/bafu2026-version-1-is-now-available-on-nexus/ (later native reference used to verify the two corrected flow labels).",
+            "https://zenodo.org/records/24278693 (original foreground exchanges 1417 and 3655)."
+          ],
+          "exchange_match": {
+            "comment": "Weighted average of amounts in regional datasets.\nPremise 2.5.4: Original amount 0.00011; scale 8.156606851549755.",
+            "amount": 0.0008972267536704731
+          }
+        },
+        {
+          "recipe_id": "uvek-ferrochromium-68-chromium-speciation-correction",
+          "fingerprint": "91bed56d473f1c6521585a3d023ab92332c87e66c886034ab48a4cf46c06c832",
+          "foregrounds": [
+            {
+              "code": "clic-5e28ebd189984b358337878625a6f31a",
+              "identity": [
+                "ferritic steel production, grade 430, charger enclosure",
+                "ferritic steel, grade 430, charger enclosure",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Modified UVEK 2025 high-carbon 68% chromium ferrochromium production, per positive kilogram at the plant gate. Label the larger chromium release to non-urban air and the chromium release to surface water as chromium III; keep the smaller air release as chromium VI. Preserve the UVEK quantities, modelled uncertainty, receiving compartments, energy, materials, and other elementary exchanges. Do not add an ecoinvent coefficient, market delivery, or new smelting step. The older UVEK global plant serves only as an alloy feedstock proxy for the two scoped foregrounds. Keep the recorded alloy mass and the foreground’s separate refining operations and allocation. Only this reviewed purchase is approved.",
+          "evidence": [
+            "Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2025 (modified dataset; reuse terms and change record in uvek/ferrochromium-correction.md).",
+            "https://nexus.openlca.org/ws/files/39051 (UVEK 2025 Terms of Use, sections 2 and 3).",
+            "https://www.openlca.org/bafu2026-version-1-is-now-available-on-nexus/ (later native reference used to verify the two corrected flow labels).",
+            "https://zenodo.org/records/24278693 (original foreground exchanges 1417 and 3655)."
+          ],
+          "exchange_match": {
+            "comment": null,
+            "amount": 0.25773195876288657
+          }
+        }
+      ],
+      "dependency_witnesses": [
+        {
+          "role": "target",
+          "identity": [
+            "Anode, aluminium electrolysis",
+            "Anode, aluminium electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b923abdfaa470977ebf6d0441954b0d85690a81e4491fa38ff2e61f2263638be",
+          "metadata_sha256": "fce96ce2a4d66a3209c47899e60160ed8444203e9a4a98656dc2560cbf66c798",
+          "exchange_counts": {
+            "biosphere": 15,
+            "production": 1,
+            "technosphere": 16
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Bauxite, at mine",
+            "Bauxite, at mine",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "a196271ead55e993e23158ac788c1e9fcf3c43649950196ec923802a5d654dc2",
+          "metadata_sha256": "b3838f03a4914fe3564a8b5ddd3debebaa593bb2a449151285b1dcfa363c5396",
+          "exchange_counts": {
+            "biosphere": 14,
+            "production": 1,
+            "technosphere": 7
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Chromite, ore concentrate, at beneficiation",
+            "Chromite, ore concentrate, at beneficiation",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "3bd670328deb6d2b0e6eb3f36285e6d2cddac0d1ec7b689856df6f2ca91e7417",
+          "metadata_sha256": "7e710eaacfcbef15d0f5e96785e3c19c54710c7dd6da3456b5567dafe711070a",
+          "exchange_counts": {
+            "biosphere": 24,
+            "production": 1,
+            "technosphere": 11
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Disposal, inert waste, 5% water, to construction waste landfill",
+            "Disposal, inert waste, 5% water, to construction waste landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a",
+          "metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb",
+          "exchange_counts": {
+            "biosphere": 61,
+            "production": 1,
+            "technosphere": 18
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Electricity, hydropower, at run-of-river power plant",
+            "Electricity, hydropower, at run-of-river power plant",
+            "RER",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "11f38adb400cf64abdad6536397a2fe94e4e59556e3674a7a40adbf6619c03c0",
+          "metadata_sha256": "831044bf5782394a067a8016140eb727e36a34fd41682a4d43be8d6f4d767ef1",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Electricity, medium voltage, production ENTSO-E, at grid",
+            "Electricity, medium voltage, production ENTSO-E, at grid",
+            "ENTSO-E",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108",
+          "metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e",
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Hard coal, burned in industrial furnace 1-10MW",
+            "Hard coal, burned in industrial furnace 1-10MW",
+            "RER",
+            "megajoule"
+          ],
+          "inventory_sha256": "ee9e6fd3ef92d1406b0cdcd1dc74005c0b7fdcd66164e6bc003ba78213334654",
+          "metadata_sha256": "f1db1c27acf0dcaf3399648e9910660f3efe3613dfd0cac4d7e204a8a2ead61e",
+          "exchange_counts": {
+            "biosphere": 69,
+            "production": 1,
+            "technosphere": 6
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Non-ferrous metal smelter",
+            "Non-ferrous metal smelter",
+            "GLO",
+            "unit"
+          ],
+          "inventory_sha256": "61add01cec1be7467ca7e659eed08c158922103bdec5f3fa6df64e29ce28e0fd",
+          "metadata_sha256": "ac6ec92488ca0ad79530ca4c884efbe3b25a1a278a89d8fdfd6828785a9566c5",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Silica sand, at plant",
+            "Silica sand, at plant",
+            "DE",
+            "kilogram"
+          ],
+          "inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40",
+          "metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Transport, freight, lorry, fleet average",
+            "Transport, freight, lorry, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
+          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Transport, transoceanic tanker",
+            "Transport, transoceanic tanker",
+            "OCE",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97",
+          "metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63",
+          "exchange_counts": {
+            "biosphere": 33,
+            "production": 1,
+            "technosphere": 7
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "target",
+          "identity": [
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7",
+          "metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070",
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 8
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      ]
     },
     "bp-20d7ff46b545a81d": {
       "dependency_witnesses": [

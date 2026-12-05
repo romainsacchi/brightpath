@@ -429,8 +429,53 @@ def test_ferrochromium_does_not_use_relabelled_chromium(target_version):
     assert not result.succeeded and result.value is original and not result.report.changes
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert {issue.details["rule_id"] for issue in blocked} == set(metal)
-    assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == {
+        metal[0]: "outside_foreground_scope",
+        metal[1]: "reject",
+        metal[2]: "reject",
+    }
+
+
+@pytest.mark.parametrize("owner_index", [0, 1])
+def test_reviewed_ferrochromium_purchases_use_only_the_corrected_plant(owner_index):
+    market = "bp-20d6cc6fceb46d84"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][market]
+    approval = uvek_quality.reviewed_recipe_alternatives(decision)[owner_index]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchange = {**rule(market)["source"], "type": "technosphere", **approval["exchange_match"]}
+    document = foreground().replace(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        ]
+    )
+    before = deepcopy(document.data)
+    policy = MigrationPolicy.permissive()
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    product, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == approval["recipe_id"]
+    assert product["exchanges"][1]["name"] == helper["name"]
+    assert product["exchanges"][1]["amount"] == exchange["amount"]
+    chromium = [e for e in helper["exchanges"] if e["name"].startswith("Chromium")]
+    assert Counter((e["name"], e["categories"][0]) for e in chromium) == {
+        ("Chromium III", "air"): 1,
+        ("Chromium VI", "air"): 1,
+        ("Chromium III", "water"): 1,
+    }
+    assert Counter(e["type"] for e in helper["exchanges"]) == {"production": 1, "technosphere": 12, "biosphere": 19}
+    assert document.data == before
+
+    changed = deepcopy(before)
+    changed[0]["exchanges"][1]["amount"] *= 2
+    result = execute_background_migration(document.replace(data=changed), TARGET, provider, policy)
+    assert not result.succeeded and not result.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
 
 
 def test_public_landfarming_recipes_keep_the_waste_amount_and_distinct_soils():
