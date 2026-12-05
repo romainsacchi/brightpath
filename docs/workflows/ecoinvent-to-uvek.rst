@@ -16684,6 +16684,17 @@ their recorded kilograms. The shifts were below 5.5% and 5.9%,
 respectively, in the matched positive-input screen. No new helper is
 needed. The strontium carbonate link still needs its own supplier.
 
+The two oxide purchases also reuse existing native suppliers without
+changing their amounts. The old chromium oxide flakes market supplies
+the same dark red chromium trioxide represented by the native European
+plant. The original zirconium oxide row specifies Australia, so the
+matching Australian plant is used instead of the global market helper.
+Neither plant includes final market delivery. The zirconium oxide model
+does not verify a specific particle size or grade. Among the 16 screened
+positive-input indicators, the largest changes were 0.11% for chromium
+trioxide (carcinogenic toxicity) and 4.92% for zirconium oxide (land use).
+These approvals cover only the two original display-glass purchases.
+
 The author explicitly identifies the positive cullet exchange as a
 glassmaking feed, not as disposal. Its packaging-glass label does not
 establish its composition. None of the mixed, panel or funnel CRT

@@ -2391,6 +2391,54 @@ def test_display_glass_restores_barium_and_dry_sodium_carbonate():
     assert document.data == [activity]
 
 
+def test_display_glass_restores_exact_oxide_purchases_without_helpers():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    entries = (
+        ("bp-cc41565f947b6558", "Chromium oxide, flakes, at plant", "RER", 1.082e-05),
+        ("bp-746b4e34afee8858", "Zirconium oxide, at plant", "AU", 0.0096298),
+    )
+    resource = audit.load_uvek_technosphere_resource()
+    rules = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)
+    purchases = []
+    for rule_id, _, _, amount in entries:
+        decision = decisions[rule_id]
+        assert decision["confidence"] == "medium"
+        identity = decision["witnesses"]["source"]["identity"]
+        (scope,) = [
+            choice
+            for choice in audit.reviewed_native_alternatives(decision)
+            if choice.get("exchange_match", {}).get("amount") == amount
+        ]
+        (owner,) = scope["foregrounds"]
+        activity = dict(zip(audit.FIELDS, owner["identity"], strict=True), code=owner["code"])
+        exchange = {
+            **dict(zip(audit.FIELDS, identity, strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        assert audit.screen_uvek_supplier(
+            resource,
+            rules[tuple(identity)],
+            decisions,
+            set(),
+            foreground=activity,
+            exchange={**exchange, "amount": 2 * amount},
+        ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
+        purchases.append(exchange)
+    activity["exchanges"] = [{**activity, "type": "production", "amount": 1}, *purchases]
+    profile = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    document = audit.document([activity], profile)
+    result = audit.execute_background_migration(
+        document, audit.TARGET, audit.PackageCatalogProvider(), audit.MigrationPolicy.permissive()
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(ex["name"], ex["location"], ex["amount"]) for ex in converted["exchanges"][1:]] == [
+        (name, location, amount) for _, name, location, amount in entries
+    ]
+    assert document.data == [activity]
+
+
 def test_display_glass_keeps_the_seven_reviewed_ammonia_purchases():
     from scripts.review_clic_supplier_endpoints import DISPLAY_GLASS_AMMONIA_RULES
 
