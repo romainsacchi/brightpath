@@ -21751,6 +21751,9 @@ Adjusting for the modeled moisture difference does not close the gap.
 Chromium VI and arsenic releases to surface water explain essentially
 all of the carcinogenic shift. Arsenic explains the non-carcinogenic
 shift. The difference is not primarily a change in freight.
+The UVEK report explains that its chromium VI update uses a value
+from modelling steel slag. That is not a measurement of the coating
+inventory's furnace dust.
 The published source has no residue or leachate assay, so this exact
 use remains blocked pending evidence for the treatment proxy.
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
@@ -21958,6 +21961,20 @@ demand and avoided-treatment credits.
 The review also blocks helpers that reuse a rejected dependency, including a
 scrap-supply helper that uses concrete disposal in place of aluminium scrap and
 four waste-treatment helpers with the rejected Australian low-voltage grid link.
+The exact Australian source supplies about 23.4% of its low-voltage
+electricity from photovoltaic installations before delivery losses,
+mainly small rooftop systems. The native model sends all low-voltage
+electricity through the medium-voltage step, and its upstream national
+mix already includes both rooftop and utility solar. Adding a separate
+PV branch without changing that upstream mix would count some generation
+twice. Removing an estimated rooftop share does not verify the remaining
+grid mix. That sensitivity still gives roughly 2.24 times the source
+water use and 4.78 times its ionising radiation per delivered kilowatt
+hour. Do not substitute the whole native grid, or approve the sensitivity
+as a replacement recipe, without an independently supported split.
+`Australian Energy Regulator, low-voltage network visibility <https://www.aer.gov.au/system/files/2025-03/Low-voltage%20Network%20Visibility%20-%20Phase%203%20Final%20Report.pdf>`_,
+`Australian Energy Statistics, Table O <https://www.energy.gov.au/publications/australian-energy-statistics-table-o-electricity-generation-fuel-type-2022-23-and-2023>`_.
+
 Three more helpers repeat rejected substitutions. They use building-board
 incineration for sewage sludge from board production, a reference for a
 separated aluminium fraction for mechanical printer treatment, or the
