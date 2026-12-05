@@ -8897,6 +8897,18 @@ and counts the acid without the water. The conversion preserves the
 archived mass and keeps the borohydride and process water separate.
 `BAT4EVER precursor workbook, 0.Precursors rows 41–50 <https://zenodo.org/records/12724733>`_.
 
+Thirteen unscoped glacial acetic acid candidates do not use this
+commercial-grade approval. The native inventory counts active acid
+but describes a 98% product, while the source producer references
+specify glacial purity above 99.5%. A mass adjustment does not verify
+the final grade. The naphtha oxidation and high-pressure carbonylation
+variants would also change the production route. The low-pressure
+variants share the reaction family but still lack a verified glacial
+UVEK output. These candidates stay blocked. Foreground-specific
+approvals for explicitly declared commercial acid are unchanged.
+`Legacy production reference, Chapter 2 and Table 2.2 <https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93>`_,
+`ecoinvent naphtha-route documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation>`_.
+
 The high lithium acetate scenario uses the same recorded ultrapure
 water dose as the baseline and low scenarios. Its water link and four
 more process-water purchases reuse the native UVEK plant. The native

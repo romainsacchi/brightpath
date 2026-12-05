@@ -43,6 +43,24 @@ def foreground(*exchanges):
     )
 
 
+def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    family = "glacial acetic acid not established by native 98-percent inventory"
+    rejected = {key for key, entry in decisions.items() if entry.get("family") == family}
+    assert len(rejected) == 13
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 0.05} for key in sorted(rejected))
+    )
+    before = deepcopy(original.data)
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    found = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in found} == rejected
+    assert all(issue.details["disposition"] == "reject" for issue in found)
+    assert original.data == before
+    assert all(decisions[key]["disposition"] == "keep" for key in ("bp-1001fdf1a6a2bcf1", "bp-389dc186ea4ec558"))
+
+
 def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     carbide = "Calcium carbide, technical grade, at plant"
     cases = (

@@ -59085,10 +59085,10 @@
       }
     },
     "bp-1983a816385584ae": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "a180adcf47f09b2f32454e0a79433cfcdc1f9ba798792e99bc3ed8901243c33e",
-      "reason": "The source supplies glacial acetic acid from high-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly requires high-pressure methanol carbonylation. The UVEK inventory describes the low-pressure Monsanto family, with its own coproduct and energy treatment. It does not document a matching high-pressure route or glacial product. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["acetic acid production, from high-pressure methanol carbonylation","acetic acid","US","kilogram"],"inventory_sha256": "0f38e171a3e61fcd772800bb92f508897d7fa86127b8b91d389186aa3193b51a","metadata_sha256": "bb843e8c83ef7c74b0b8449bdf76a92e7fd305a6990fdd8446471cca8479c01d","reference_outputs": [[1.0,true]]
         },
@@ -126768,10 +126768,10 @@
       }
     },
     "bp-365c6fd78b077409": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "55cdb9a612a2e50af496b3cff67629104a71a1bd46d95f4bc743894af9935498",
-      "reason": "The source supplies glacial acetic acid from low-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The low-pressure reaction family matches. There is no validated glacial output in the native inventory or way to infer the additional separation and grade from its reference title alone. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 51},"identity": ["acetic acid production, from low-pressure methanol carbonylation","acetic acid","RoW","kilogram"],"inventory_sha256": "431c8feceeeff8862c919fc1af385f1c5376094d85c93e835e8e9a182f534adf","metadata_sha256": "6d8bb8cbef267bd1b1184386a1d1169738c2921189ea8c140a6549c360c73253","reference_outputs": [[1.0,true]]
         },
@@ -133834,10 +133834,10 @@
       }
     },
     "bp-399ba3193583e561": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "e6885a48b635d2ed8c3ab8b439a8ee89b616b913b37e645f4d2e961c1a6831bd",
-      "reason": "The source supplies glacial acetic acid from low-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The low-pressure reaction family matches. There is no validated glacial output in the native inventory or way to infer the additional separation and grade from its reference title alone. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 6},"identity": ["acetic acid production, from low-pressure methanol carbonylation","acetic acid","US","kilogram"],"inventory_sha256": "82670a68168fe3f595119061e92dcebf8149128570facd48136798bee9234477","metadata_sha256": "e49eaf59bd5cefcd258c2907e57cde999a45a70dcbad7820ed19d1a29f56ed77","reference_outputs": [[1.0,true]]
         },
@@ -151245,10 +151245,10 @@
       }
     },
     "bp-40ac6a12762e621e": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "173ccbec9443c794820b4f17491ac176d664a668ae03d61e2f89d0566375a94b",
-      "reason": "The source supplies glacial acetic acid from naphtha oxidation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly uses liquid-phase naphtha oxidation, while UVEK uses rhodium-catalysed methanol carbonylation. The proposed substitution changes the feedstock and pathway as well as omitting the verified glacial grade. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from naphtha oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "ed020355046d4ae176e844fe2302f653cc78b6c5be7804a0cc0a6a4eeeb98914","metadata_sha256": "f4289180e1619aa619791e15ccd10bc4753c2578d8440ae10bd5e51f4af3a45b","reference_outputs": [[1.0,true]]
         },
@@ -178426,10 +178426,10 @@
       }
     },
     "bp-4c434a98d7a9e2e9": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "a4f47c61471da94288d5869d6b29f6d8c7cae436d19e54119044ee35ee96b4fa",
-      "reason": "The source supplies glacial acetic acid from low-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The low-pressure reaction family matches. There is no validated glacial output in the native inventory or way to infer the additional separation and grade from its reference title alone. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 12},"identity": ["acetic acid production, from low-pressure methanol carbonylation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "e1c41846e67f5428516bc451ab86effca6f86eb8b5f521cd3cecc4377d2305ab","metadata_sha256": "bfafd431ffd8d338286527adce0f4e5cec513e49866670dcd8419ec92fd48a68","reference_outputs": [[1.0,true]]
         },
@@ -185053,10 +185053,10 @@
       }
     },
     "bp-4f5e228969d446d9": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "712bbad08c1c3862cc76aed6527af211f0123cba18974dca89c795902bd8dac3",
-      "reason": "The source supplies glacial acetic acid from naphtha oxidation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly uses liquid-phase naphtha oxidation, while UVEK uses rhodium-catalysed methanol carbonylation. The proposed substitution changes the feedstock and pathway as well as omitting the verified glacial grade. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["acetic acid production, from naphtha oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "1165b3edd55df42d7592a6b7addc862d293ee1f5cb71b848306e5ab67e42cfd3","metadata_sha256": "f9dec75e4acb4426f9163538e40e8b40027123d074051785e5e0db76d0aa8b1f","reference_outputs": [[1.0,true]]
         },
@@ -296570,10 +296570,10 @@
       }
     },
     "bp-7de4589b50118177": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "ad989b06bcc8762031b5d482f8153adcb8f0ca04556c43854554b7eaffdd928b",
-      "reason": "The source supplies glacial acetic acid from high-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly requires high-pressure methanol carbonylation. The UVEK inventory describes the low-pressure Monsanto family, with its own coproduct and energy treatment. It does not document a matching high-pressure route or glacial product. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 12},"identity": ["acetic acid production, from high-pressure methanol carbonylation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "e1f3ce9bd1d4369466513ad391b5471a67672b4fd5d98b640836bbfbb1dd564b","metadata_sha256": "50634a895293e4be61d7a758afc1d71623d09290a492201191abf4b24dcfb1ff","reference_outputs": [[1.0,true]]
         },
@@ -418076,10 +418076,10 @@
       }
     },
     "bp-b4095ee86f374073": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "48de7b1a5cd111ee418e05da57ce3121c3a3ba24e7803e2add85d305e26ba5a3",
-      "reason": "The source supplies glacial acetic acid from low-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The low-pressure reaction family matches. There is no validated glacial output in the native inventory or way to infer the additional separation and grade from its reference title alone. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 6},"identity": ["acetic acid production, from low-pressure methanol carbonylation","acetic acid","IN","kilogram"],"inventory_sha256": "0524af43d512fa6445bdd03359fdf0f622f9599a2a947ec4e84d5f5083081c3a","metadata_sha256": "c3bbe8a82fc4d8dfd76ae6ab432f26cb9d61d65a91e37f9bf1d3b27b9588f233","reference_outputs": [[1.0,true]]
         },
@@ -447912,10 +447912,10 @@
       }
     },
     "bp-c08ec32749e78403": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "53c1921fd9aafd95b2dafed25e92bab5a5edf60342ccdd20af0e8af586df8ae9",
-      "reason": "The source supplies glacial acetic acid from naphtha oxidation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly uses liquid-phase naphtha oxidation, while UVEK uses rhodium-catalysed methanol carbonylation. The proposed substitution changes the feedstock and pathway as well as omitting the verified glacial grade. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from naphtha oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "1b402bb040d5a17258e0250f6a6bf5a0485f238b6cf6e9cc0986542dc7e3cce9","metadata_sha256": "069429f51c433f45d09efd632b8b9e83816e2bac1f7fde004d5d32ae191fc042","reference_outputs": [[1.0,true]]
         },
@@ -452469,10 +452469,10 @@
       }
     },
     "bp-c2778f6f79679b18": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "a848af7ce193bc1da613378f671163e3526bf47f12cdd7ce88564e85e7eaf168",
-      "reason": "The source supplies glacial acetic acid from high-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly requires high-pressure methanol carbonylation. The UVEK inventory describes the low-pressure Monsanto family, with its own coproduct and energy treatment. It does not document a matching high-pressure route or glacial product. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["acetic acid production, from high-pressure methanol carbonylation","acetic acid","IN","kilogram"],"inventory_sha256": "6903ecb838ffccabbc664ca2def541cafdf98171c633ae61bf0334253a66989c","metadata_sha256": "634df4a155c5104ca73001192adefee26cdf517ac7758bc8ed050d3dee7f4c47","reference_outputs": [[1.0,true]]
         },
@@ -458988,10 +458988,10 @@
       }
     },
     "bp-c58f335e1671b2ca": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "cf948ce2422f5c6aaab28011d7878b9912b1d2dbfde80757acb4b9fc2d1b704e",
-      "reason": "The source supplies glacial acetic acid from naphtha oxidation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly uses liquid-phase naphtha oxidation, while UVEK uses rhodium-catalysed methanol carbonylation. The proposed substitution changes the feedstock and pathway as well as omitting the verified glacial grade. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from naphtha oxidation","acetic acid","US","kilogram"],"inventory_sha256": "782f52db3b89f4bf5144a92962700e707ef29a793920f8a75906de60e5c0e442","metadata_sha256": "adf1a5a535533607f32d08eea9c8dc7afb0cb653e695d9bbd9b87947ab3d202a","reference_outputs": [[1.0,true]]
         },
@@ -492508,10 +492508,10 @@
       }
     },
     "bp-d4bd90d4831fb36e": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "56e1e579ce3091a50eee6c0b04cf4c2e9034eb59e649693572c6ccb06e534248",
-      "reason": "The source supplies glacial acetic acid from high-pressure methanol carbonylation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly requires high-pressure methanol carbonylation. The UVEK inventory describes the low-pressure Monsanto family, with its own coproduct and energy treatment. It does not document a matching high-pressure route or glacial product. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 51},"identity": ["acetic acid production, from high-pressure methanol carbonylation","acetic acid","RoW","kilogram"],"inventory_sha256": "a455dad636bf07f929d35534ca9d9b431b44ef328ab40e68861cdc48f9e0ac0f","metadata_sha256": "c5e4a2a0d2d7526a4447af0e31636430864204b5a2922b6276d443305d0d3692","reference_outputs": [[1.0,true]]
         },
@@ -513308,10 +513308,10 @@
       }
     },
     "bp-ddabf804ad814594": {
-      "disposition": "pending",
-      "family": "glacial and 98-percent acetic acid",
+      "disposition": "reject",
+      "family": "glacial acetic acid not established by native 98-percent inventory",
       "fingerprint": "bc521138a25288b931f3c73d459d8b958cb3a89be0915acf3dc205a2e370c313",
-      "reason": "The source supplies glacial acetic acid from naphtha oxidation. UVEK models methanol carbonylation and labels its product 98%. The target product grade and active versus solution mass convention need confirmation before a one-to-one substitution.",
+      "reason": "The source explicitly uses liquid-phase naphtha oxidation, while UVEK uses rhodium-catalysed methanol carbonylation. The proposed substitution changes the feedstock and pathway as well as omitting the verified glacial grade. The source represents glacial acid above 99.5 percent. The native reference physically describes 98-percent commercial acid, although its reaction inventory is expressed per kilogram of active acid. Matching active kilograms does not prove the grade, and a blanket mass factor or water relabelling would not resolve it. Existing exact approvals for foregrounds that actually specify commercial 98-percent acid are unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Chapter 2, sections 2.3–2.4 and Table 2.2, Monsanto conditions and reference product); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/94272/documentation (example documented glacial naphtha route); https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf (grade and concentration specifications); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 46},"identity": ["acetic acid production, from naphtha oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "2671a85389d4d07a06cafb024a22b5ce13006f75062baa04a5677cd876c90dc1","metadata_sha256": "859c62454d4badeb6c213f73fe633454998f854c0181d6c73bf39046b03497c5","reference_outputs": [[1.0,true]]
         },
