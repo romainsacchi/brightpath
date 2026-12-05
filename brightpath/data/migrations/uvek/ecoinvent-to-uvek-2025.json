@@ -12,7 +12,7 @@
     "mapping_methods": {
       "curated_legacy": 249,
       "followup_review": 163,
-      "heuristic_similarity": 26279,
+      "heuristic_similarity": 26278,
       "named_native_teos_proxy": 1,
       "pairwise_review": 2222,
       "product_checked": 35,
@@ -251,9 +251,9 @@
       "reviewed_urea_nitrogen_equivalent_supply": 2,
       "reviewed_venting_recipe": 5,
       "reviewed_waste_concrete_inert_reconstruction": 2,
-      "uvek_inventory_review": 62
+      "uvek_inventory_review": 63
     },
-    "mean_confidence": 0.445368,
+    "mean_confidence": 0.445355,
     "omitted_identities": 257,
     "source_identities": 30732,
     "target_identities": 11747,
@@ -27269,7 +27269,7 @@
     {"confidence":0.699388,"conversion_factor":1.0,"id":"bp-81893e83cad5e500","mapping_method":"heuristic_similarity","source":{"location":"GLO","name":"transport, passengers, passenger aircraft, very short haul","reference product":"transport, passengers, aircraft, very short haul","unit":"person kilometer"},"target":{"location":"RER","name":"Transport, aircraft, passenger, short-haul","reference product":"Transport, aircraft, passenger, short-haul","unit":"person-kilometer"}},
     {"confidence":0.911837,"id":"bp-d9a35d9082ae161e","mapping_method":"heuristic_similarity","source":{"location":"DE","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"DE","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
     {"confidence":0.911837,"id":"bp-c15f3fe3de732138","mapping_method":"heuristic_similarity","source":{"location":"NL","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"NL","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
-    {"confidence":0.831837,"id":"bp-4fd882396f980397","mapping_method":"heuristic_similarity","source":{"location":"RER w/o DE+NL+RU","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"DE","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
+    {"id":"bp-4fd882396f980397","mapping_method":"uvek_inventory_review","reference_flow_sign_review":{"evidence":["Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory references and infrastructure inputs.","https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf#page=23 (country scope and long-distance transport model)."],"profiles":[{"conversion_factor":1,"review":{"evidence":["Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory references and infrastructure inputs.","https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf#page=23 (country scope and long-distance transport model)."],"reason":"Use the European mixed pipeline instead of the original German onshore candidate. The native European process and the source transport from Germany to other European countries use the same low-capacity onshore and high-capacity offshore infrastructure per tonne-kilometre. Both account for compressor fuel and methane leakage. The native reference uses a wider European origin mix, about 15% less compressor demand, and about 8% more direct fossil methane. These are disclosed regional differences, not a change in transport mode, pipeline capacity or signed reference demand.","source_sign":1,"status":"verified","target_sign":1},"source_profile":{"family":"ecoinvent","system_model":"cutoff","version":"3.12"}}],"reason":"Only the exact cut-off 3.12 reference was reviewed.","status":"unresolved"},"source":{"location":"RER w/o DE+NL+RU","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"RER","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
     {"confidence":0.911837,"id":"bp-6effef872649ce27","mapping_method":"heuristic_similarity","source":{"location":"RU","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"RU","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
     {"confidence":0.831837,"id":"bp-de7ee89fabca73b3","mapping_method":"heuristic_similarity","source":{"location":"RoW","name":"transport, pipeline, long distance, natural gas","reference product":"transport, pipeline, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"DE","name":"Transport, natural gas, pipeline, long distance","reference product":"Transport, natural gas, pipeline, long distance","unit":"ton kilometer"}},
     {"confidence":0.902373,"id":"bp-433d5d621702a858","mapping_method":"heuristic_similarity","source":{"location":"AZ","name":"transport, pipeline, offshore, long distance, natural gas","reference product":"transport, pipeline, offshore, long distance, natural gas","unit":"ton kilometer"},"target":{"location":"AZ","name":"Transport, natural gas, offshore pipeline, long distance","reference product":"Transport, natural gas, offshore pipeline, long distance","unit":"ton kilometer"}},

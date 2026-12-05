@@ -28,7 +28,6 @@ SOURCE = BackgroundContext(UVEK_IMPORT_SOURCE, BIOSPHERE)
 TARGET = BackgroundContext(UVEK_IMPORT_TARGET, BIOSPHERE)
 REVIEWED = "bp-fe65c4020c8f8f4b"
 REJECTED = "bp-1b4b649bc04e45db"
-PENDING = "bp-6acf6b0fbbacc946"
 
 
 def rule(rule_id):
@@ -3359,11 +3358,29 @@ def test_reviewed_supplier_reaches_both_uvek_releases(release):
     assert finding.details["confidence"] == "medium"
 
 
+def test_european_pipeline_preserves_mixed_infrastructure_and_transport_amount():
+    selected = rule("bp-4fd882396f980397")
+    original = foreground({**selected["source"], "amount": 17, "type": "technosphere"})
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    exchanged = result.value.data[0]["exchanges"][1]
+    assert (exchanged["name"], exchanged["location"], exchanged["unit"], exchanged["amount"]) == (
+        "Transport, natural gas, pipeline, long distance",
+        "RER",
+        "ton kilometer",
+        17,
+    )
+    assert original.data[0]["exchanges"][1]["location"] == "RER w/o DE+NL+RU"
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [
         (REJECTED, "reject"),
-        (PENDING, "pending"),
+        pytest.param("bp-6acf6b0fbbacc946", "reject", id="row-pipeline-market-loses-capacity-and-route"),
+        pytest.param("bp-de7ee89fabca73b3", "reject", id="row-pipeline-process-loses-capacity-and-route"),
         pytest.param("bp-cd2f21b6b5c0bb59", "reject", id="ferronickel-mine-tailings-omitted"),
         pytest.param("bp-f62dd92ab7b297c6", "outside_foreground_scope", id="normal-strength-concrete-unreviewed-use"),
         pytest.param("bp-45b288aaf76baa5a", "pending", id="molten-aluminium-inert-waste-scope"),

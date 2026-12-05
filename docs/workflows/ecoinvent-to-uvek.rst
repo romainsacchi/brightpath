@@ -23924,8 +23924,15 @@ are checked for grade and process coverage.
 
 The fuels review retains the steam-cracker aromatics stream called
 pyrolysis gasoline in UVEK, and matching long-distance gas pipelines
-with differences in regional inputs and waste treatment. The gas
-distribution network candidates omit material recovery routes for removed
+with differences in regional inputs and waste treatment. The European
+transport process from Germany to other European countries now uses the
+native European pipeline, which includes the same low-capacity onshore and
+high-capacity offshore infrastructure per tonne-kilometre. Compressor use,
+leakage and upstream gas origins differ. The German pipeline candidate does
+not match either rest-of-world link because it supplies only low-capacity
+onshore transport. The separate CLIC Xinjiang case still needs a gas material
+supplier rather than a pipeline service.
+The gas distribution network candidates omit material recovery routes for removed
 steel and concrete. The lignite flue-gas treatment candidate omits active
 treatment of the resulting gypsum.
 `Ecoinvent 3.12 change report, section 5.1

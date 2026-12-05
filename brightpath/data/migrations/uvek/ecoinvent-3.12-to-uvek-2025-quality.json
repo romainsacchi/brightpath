@@ -186476,14 +186476,77 @@
       }
     },
     "bp-4fd882396f980397": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Transport, natural gas, pipeline, long distance",
+            "Transport, natural gas, pipeline, long distance",
+            "DE",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6",
+          "metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
       "family": "pipeline transport, mode and regional infrastructure",
-      "fingerprint": "f23fb598f7087016e1b2e2d0244f4afe3cf6f32e561849527dfd687fd5feac16",
-      "reason": "The source models carryover from German exports, using both low-capacity onshore and offshore pipe assets. The UVEK German pipeline model uses only onshore assets. The regional scope and asset mix need verification.",
+      "fingerprint": "cfa95eca801ddd8042be61302e4e52ad5f8bf962d28196ac4c5e1a9511ecac97",
+      "reason": "Use the European mixed pipeline instead of the original German onshore candidate. The native European process and the source transport from Germany to other European countries use the same low-capacity onshore and high-capacity offshore infrastructure per tonne-kilometre. Both account for compressor fuel and methane leakage. The native reference uses a wider European origin mix, about 15% less compressor demand, and about 8% more direct fossil methane. These are disclosed regional differences, not a change in transport mode, pipeline capacity or signed reference demand. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory references and infrastructure inputs. | https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf#page=23 (country scope and long-distance transport model).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 23},"identity": ["transport, pipeline, long distance, natural gas","transport, pipeline, long distance, natural gas","RER w/o DE+NL+RU","ton kilometer"],"inventory_sha256": "5194c4a26828c29248265f3e9d632c206ad6377524fef344945c331b74795ddc","metadata_sha256": "554ba8e5ec9c8c43ea1effab2507004ebe420dc8bc189c6e9979a095f6481025","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 23
+          },
+          "identity": [
+            "transport, pipeline, long distance, natural gas",
+            "transport, pipeline, long distance, natural gas",
+            "RER w/o DE+NL+RU",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "5194c4a26828c29248265f3e9d632c206ad6377524fef344945c331b74795ddc",
+          "metadata_sha256": "554ba8e5ec9c8c43ea1effab2507004ebe420dc8bc189c6e9979a095f6481025",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["Transport, natural gas, pipeline, long distance","Transport, natural gas, pipeline, long distance","DE","ton kilometer"],"inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6","metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Transport, natural gas, pipeline, long distance",
+            "Transport, natural gas, pipeline, long distance",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "5212ba865f7f1174dbad38eb3b466a3d933ba1c7dd6121a1c2606bbdcc69ae32",
+          "metadata_sha256": "f777a3f0d2a27cc8293e9bb05edd3b38c0541c33c1dda17ddbbd366ad1598788",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -250993,17 +251056,74 @@
     },
     "bp-6acf6b0fbbacc946": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 43},"identity": ["transport, pipeline, long distance, natural gas","transport, pipeline, long distance, natural gas","RoW","ton kilometer"],"inventory_sha256": "d04c8a32504d5845ec0aa5368310abe4c61eb10a97cb19f38dcbf56c7377f157","metadata_sha256": "5e853e491c21244d604ae5dd6ec59675b1b5f9c56bff478c3a617e9890d66e19","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 43
+          },
+          "identity": [
+            "transport, pipeline, long distance, natural gas",
+            "transport, pipeline, long distance, natural gas",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d04c8a32504d5845ec0aa5368310abe4c61eb10a97cb19f38dcbf56c7377f157",
+          "metadata_sha256": "5e853e491c21244d604ae5dd6ec59675b1b5f9c56bff478c3a617e9890d66e19",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "pipeline transport, mode and regional infrastructure",
       "fingerprint": "25bb329fa1631321c1f0765a09d0de2bf2b797af13a8ee2b5921f65ccd9d244e",
-      "reason": "The source transports gas using a mix of global onshore and offshore assets. The German model uses a low-capacity onshore pipeline. Evidence is needed for the route and capacity mix.",
+      "reason": "The rest-of-world market exclusively buys its regional transport process with no added transport or losses. That process uses high-capacity offshore and onshore pipe as well as low-capacity onshore pipe. The largest installed pipe-infrastructure input by length is high-capacity onshore. The German candidate instead uses only low-capacity onshore pipe with a German compressor and gas leakage model. No native rest-of-world mixed service with these three infrastructure classes was found. Reject the German candidate without assuming a different regional route. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory references and infrastructure inputs. | https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf#page=23 (country scope and long-distance transport model).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, long distance, natural gas","transport, pipeline, long distance, natural gas","RoW","ton kilometer"],"inventory_sha256": "c162cbc99d54207cf4453944edae2ef6d1ff442e7bb373af3c30728d6a26eb33","metadata_sha256": "404c16805ed1175ed73ebebbba71c979fc991b4828b78ad9e701cc6406a28123","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, pipeline, long distance, natural gas",
+            "transport, pipeline, long distance, natural gas",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "c162cbc99d54207cf4453944edae2ef6d1ff442e7bb373af3c30728d6a26eb33",
+          "metadata_sha256": "404c16805ed1175ed73ebebbba71c979fc991b4828b78ad9e701cc6406a28123",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["Transport, natural gas, pipeline, long distance","Transport, natural gas, pipeline, long distance","DE","ton kilometer"],"inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6","metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Transport, natural gas, pipeline, long distance",
+            "Transport, natural gas, pipeline, long distance",
+            "DE",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6",
+          "metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -515579,14 +515699,52 @@
       }
     },
     "bp-de7ee89fabca73b3": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "pipeline transport, mode and regional infrastructure",
       "fingerprint": "68c6e2141addda1aa4e00f74ec87bd69c68180d34cc47d3b597dcfda5d966a52",
-      "reason": "The source transports gas using a mix of global onshore and offshore assets. The German model uses a low-capacity onshore pipeline. Evidence is needed for the route and capacity mix.",
+      "reason": "The rest-of-world transport process uses high-capacity offshore and onshore pipe as well as low-capacity onshore pipe. The largest installed pipe-infrastructure input by length is high-capacity onshore. The German candidate instead uses only low-capacity onshore pipe with a German compressor and gas leakage model. No native rest-of-world mixed service with these three infrastructure classes was found. Reject the German candidate without assuming a different regional route. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory references and infrastructure inputs. | https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf#page=23 (country scope and long-distance transport model).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 43},"identity": ["transport, pipeline, long distance, natural gas","transport, pipeline, long distance, natural gas","RoW","ton kilometer"],"inventory_sha256": "d04c8a32504d5845ec0aa5368310abe4c61eb10a97cb19f38dcbf56c7377f157","metadata_sha256": "5e853e491c21244d604ae5dd6ec59675b1b5f9c56bff478c3a617e9890d66e19","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 43
+          },
+          "identity": [
+            "transport, pipeline, long distance, natural gas",
+            "transport, pipeline, long distance, natural gas",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d04c8a32504d5845ec0aa5368310abe4c61eb10a97cb19f38dcbf56c7377f157",
+          "metadata_sha256": "5e853e491c21244d604ae5dd6ec59675b1b5f9c56bff478c3a617e9890d66e19",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["Transport, natural gas, pipeline, long distance","Transport, natural gas, pipeline, long distance","DE","ton kilometer"],"inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6","metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Transport, natural gas, pipeline, long distance",
+            "Transport, natural gas, pipeline, long distance",
+            "DE",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "9923abbe0578859795b48c8d1b3b7d5413c357134c57ecf4185e151c1a34c6f6",
+          "metadata_sha256": "647707138c3f649f5c4d549b22ddb9bd7370c0b524c9a1d98dc3eb8a4a1a060d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
