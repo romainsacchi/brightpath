@@ -465586,7 +465586,8 @@
           "Bussa et al. (2021), table 4.13 and six country tables, sodium hypochlorite solution row",
           "LNG shipping and evaporation: archived quantities match the two published solution columns.",
           "French and European EPR (CLIC 2157 and 2158): archived original SimaPro exchange labels identify 15% solution.",
-          "Swiss EPR (CLIC 2156, exchange 34): the dose is extrapolated from another plant type. It scales like fifteen other inherited Swiss PWR operating inputs, and the native Swiss PWR records the original dose as 15% solution."
+          "Swiss EPR (CLIC 2156, exchange 34): the dose is extrapolated from another plant type. It scales like fifteen other inherited Swiss PWR operating inputs, and the native Swiss PWR records the original dose as 15% solution.",
+          "Published CLIC archive record 2251 version 1.0.1 and exact local Swiss PWR inventories. Both PWRs retain the same hypochlorite dose; the native purchase is 15% solution. The SMR proxy applies the same factor of 1.36 to hypochlorite and 21 other matched positive inputs."
         ],
         "recorded": "kilogram of commercial 15% aqueous sodium hypochlorite solution"
       },
@@ -465595,7 +465596,8 @@
         "https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)",
         "https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr/versions/1.0.1/ (Swiss EPR record 2156, exchange 34 is extrapolated from another plant type)",
         "https://doi.org/10.1177/0957650912440549 (Table 1 and section 3, older PWR and ecoinvent 2.2 basis)",
-        "Exact read-only Swiss PWR ecoinvent 3.12 and UVEK 2025 cross-check. The legacy 15% solution line survives at the same purchase mass despite the newer ecoinvent active-ingredient label. Sixteen independently matched positive operating purchases in the Swiss EPR, including hypochlorite, share one approximately 3% uplift from the Swiss PWR."
+        "Exact read-only Swiss PWR ecoinvent 3.12 and UVEK 2025 cross-check. The legacy 15% solution line survives at the same purchase mass despite the newer ecoinvent active-ingredient label. Sixteen independently matched positive operating purchases in the Swiss EPR, including hypochlorite, share one approximately 3% uplift from the Swiss PWR.",
+        "Published CLIC archive record 2251 version 1.0.1 and exact local Swiss PWR inventories. Both PWRs retain the same hypochlorite dose; the native purchase is 15% solution. The SMR proxy applies the same factor of 1.36 to hypochlorite and 21 other matched positive inputs."
       ],
       "foregrounds": [
         {
@@ -465728,6 +465730,24 @@
           "code": "b78f720b6d8222955814e636b57e5c3a",
           "identity": [
             "electricity production, nuclear, evolutionary power reactor (EPR)",
+            "electricity, high voltage",
+            "CH",
+            "kilowatt hour"
+          ]
+        },
+        {
+          "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+          "identity": [
+            "electricity production, nuclear, small modular reactor (SMR)",
+            "electricity, high voltage",
+            "CH",
+            "kilowatt hour"
+          ]
+        },
+        {
+          "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+          "identity": [
+            "electricity production, nuclear, small modular reactor (SMR)",
             "electricity, high voltage",
             "CH",
             "kilowatt hour"
@@ -465931,7 +465951,7 @@
           }
         }
       ],
-      "reason": "The original LNG shipping and evaporation inventories specify European 15% aqueous sodium hypochlorite at the plant. The archived quantities match the published solution masses. The later ecoinvent supplier label is on an active-ingredient basis. Preserve the recorded solution mass using the original native supplier. Its production uses captured chlorine and aqueous sodium hydroxide and models supply up to the plant. The French and European EPR inventories record Sodium hypochlorite, 15% in H2O, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The original 15 percent solution reference fixes the archived mass on the solution basis. The Swiss EPR records that its dose was extrapolated from another plant type. Against the Swiss PWR, the hypochlorite dose scales like fifteen other operating purchases. The native Swiss PWR retains the inherited dose on the documented 15% solution basis. Keep the Swiss EPR recorded mass at the same 15% plant-gate reference. This is an extrapolated operating purchase, not a measured EPR dose.",
+      "reason": "The original LNG shipping and evaporation inventories specify European 15% aqueous sodium hypochlorite at the plant. The archived quantities match the published solution masses. The later ecoinvent supplier label is on an active-ingredient basis. Preserve the recorded solution mass using the original native supplier. Its production uses captured chlorine and aqueous sodium hydroxide and models supply up to the plant. The French and European EPR inventories record Sodium hypochlorite, 15% in H2O, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The original 15 percent solution reference fixes the archived mass on the solution basis. The Swiss EPR records that its dose was extrapolated from another plant type. Against the Swiss PWR, the hypochlorite dose scales like fifteen other operating purchases. The native Swiss PWR retains the inherited dose on the documented 15% solution basis. Keep the Swiss EPR recorded mass at the same 15% plant-gate reference. This is an extrapolated operating purchase, not a measured EPR dose. The Swiss SMR proxy likewise retains the Swiss PWR operating purchase on the original 15% solution basis. The archived hypochlorite mass scales by 1.36 like 21 other independently matched positive inputs. Use the same European plant-gate solution and preserve its recorded mass per kWh. This is an inherited PWR proxy, not a measured SMR dose or an approval of other SMR assumptions.",
       "witnesses": {
         "source": {
           "exchange_counts": {

@@ -8275,6 +8275,15 @@ Keep the published kilograms per kilowatt-hour and convert the waste
 sign once. This establishes the two inherited supplier links.
 `Published CLIC archive, record 2251 <https://zenodo.org/records/24278693>`_.
 
+The same small modular reactor proxy inherits the Swiss pressurized-water
+reactor's sodium hypochlorite purchase. In both local backgrounds, the
+Swiss reactor uses the same dose. The native UVEK supplier records it as
+15% solution. The archived SMR scales this purchase by 1.36, like 21
+other matched positive inputs. Reuse the European plant-gate solution and
+keep the archived kilograms per kilowatt-hour without scaling for active
+ingredient. This clears one inherited input only. It does not validate
+the rest of the small modular reactor model.
+
 The same reactor inventory also retains the Swiss pressure water
 reactor's cast iron dose, scaled by 1.36. The exact ecoinvent and UVEK
 reactors use the same base mass, and the UVEK reactor buys native

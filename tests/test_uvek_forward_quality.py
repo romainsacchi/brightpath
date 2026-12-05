@@ -6982,7 +6982,19 @@ def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
         for scope in decision["foregrounds"]
         if scope["code"] == "b78f720b6d8222955814e636b57e5c3a"
     ]
-    cases = ((decision["foregrounds"][0], 0.15), (swiss_scope, 1.78e-5), *((scope, 0.15) for scope in active_scopes))
+    (smr_scope,) = [scope for scope in decision["foregrounds"] if scope["code"] == "c89e7f8a766d1fec87a635bd8cdcd7af"]
+    (smr_runtime_scope,) = [
+        scope for scope in decision["foregrounds"] if scope["code"] == "clic-367ec7625ad940059c0d9952fee9b14c"
+    ]
+    assert smr_scope["identity"] == smr_runtime_scope["identity"]
+    smr_amount = 1.36 * 1.73e-5
+    cases = (
+        (decision["foregrounds"][0], 0.15),
+        (swiss_scope, 1.78e-5),
+        (smr_scope, smr_amount),
+        (smr_runtime_scope, smr_amount),
+        *((scope, 0.15) for scope in active_scopes),
+    )
     source = rule(rule_id)["source"]
     demands = []
     for scope, amount in cases:
@@ -7002,10 +7014,12 @@ def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
         document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     )
     assert result.succeeded, result.report.to_json()
-    solution, swiss_solution, *active = [dataset["exchanges"][1] for dataset in result.value.data]
-    assert all(link["name"] == "Sodium hypochlorite, 15% in H2O, at plant" for link in [solution, swiss_solution, *active])
+    links = [dataset["exchanges"][1] for dataset in result.value.data]
+    solution, swiss_solution, smr_solution, smr_runtime_solution, *active = links
+    assert all(link["name"] == "Sodium hypochlorite, 15% in H2O, at plant" for link in links)
     assert solution["amount"] == 0.15 and all(link["amount"] == pytest.approx(1) for link in active)
     assert swiss_solution["amount"] == 1.78e-5
+    assert smr_solution["amount"] == smr_runtime_solution["amount"] == smr_amount
     approved = {
         path: issue.details
         for issue in result.report.issues
@@ -7018,7 +7032,9 @@ def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
     swiss_basis = approved["datasets[1].exchanges[1]"]["foreground_quantity_basis"]
     assert swiss_basis["recorded"] == decision["foreground_quantity_basis"]["recorded"]
     assert any("Swiss EPR (CLIC 2156, exchange 34)" in entry for entry in swiss_basis["evidence"])
-    for index in range(2, len(demands)):
+    assert approved["datasets[2].exchanges[1]"]["foreground_quantity_basis"] == swiss_basis
+    assert approved["datasets[3].exchanges[1]"]["foreground_quantity_basis"] == swiss_basis
+    for index in range(4, len(demands)):
         assert "foreground_quantity_basis" not in approved[f"datasets[{index}].exchanges[1]"]
     changes = [item for item in result.report.changes if item.code == "migration.uvek_native_alternative"]
     assert len(changes) == len(active_scopes)
