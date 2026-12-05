@@ -3484,6 +3484,25 @@ def test_acrylic_acid_preserves_mass_and_requires_a_comparable_propylene_route()
     } == {(key, "reject") for key in blocked}
 
 
+def test_legacy_styrene_mix_does_not_replace_either_named_production_route():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    ids = sorted(
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "mixed styrene inventory does not retain named production route"
+    )
+    assert len(ids) == 12
+    assert sum("PO/SM" in rule(key)["source"]["name"] for key in ids) == 6
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in ids))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in ids}
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

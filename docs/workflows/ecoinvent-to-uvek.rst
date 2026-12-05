@@ -21813,6 +21813,14 @@ propylene made mainly by coal conversion, methanol-based production or propane
 dehydrogenation. The four mixed or ethane-based cases remain open.
 `Ecoinvent 3.12 change report, regional acrylic acid model <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59>`_.
 
+The legacy European styrene inventory combines direct ethylbenzene
+dehydrogenation and joint styrene and propylene oxide production. It does
+not identify the separate route weights. BrightPath rejects using this mix
+for twelve exact producer links that specify one route or the other.
+Generic delivered styrene markets are a separate case and still need their
+delivery accounted for.
+`Plastindustrien LCA database report, legacy styrene profile <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46>`_.
+
 For mixed butenes, the native European inventory represents an older
 industry average for naphtha steam cracking. The source reference properties
 define a dry kilogram of C4H8, and the native description lists the butene

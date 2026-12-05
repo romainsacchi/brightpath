@@ -41242,10 +41242,10 @@
       }
     },
     "bp-1235e520fe681774": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "a9fb49f96c3b48391968ee20267207a98ce1837e859a17efd2a8c92fc7c78fc4",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 116% of the source climate-change score and 17% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 51},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","RoW","kilogram"],"inventory_sha256": "b58f3efb1fd25b47a402e98e5c507528c8de975b703099f95a374aebc5a34a0b","metadata_sha256": "a8f22e544fa486f1ea63e921c150054c9cf36799040ee6a08c2a804886400397","reference_outputs": [[1.0,true]]
         },
@@ -59793,10 +59793,10 @@
       }
     },
     "bp-19e2fc31bc646d98": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "8eb267b810127cf1c7e05829f073c7dda938e3a2dc181a47d508dabf19355652",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 170% of the source climate-change score and 28% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","US","kilogram"],"inventory_sha256": "f6028aae0f25afede6e818a732e45707adf0770d78fb80f32ffb461fbbe45803","metadata_sha256": "c3136a2209e5ff41cd24391b4d38ccdddc3c395c4e5b293b04d5a3cbde1b90f0","reference_outputs": [[1.0,true]]
         },
@@ -211614,10 +211614,10 @@
       }
     },
     "bp-5ab8f941729b050c": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "9dbcaef4df82a28fc2032f8a24ad03923c2a5fa5017af762cc50add7aab2c033",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 161% of the source climate-change score and 26% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","KR","kilogram"],"inventory_sha256": "8520659b89afae4a119ad869fb6fc0090e5e3f61479e7dd8d95d9d8caf658e45","metadata_sha256": "243fa5a750689dcd46f47cadb74c358f2cb4b90ccfb08345f49bd1c87e34df42","reference_outputs": [[1.0,true]]
         },
@@ -216860,10 +216860,10 @@
       }
     },
     "bp-5c6b0663ef738e45": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "29a965f8dbf4e23d6c806069043dd6506c390d9179ba0fd40ceaacf020c97f5b",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 121% of the source climate-change score and 18% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","RER","kilogram"],"inventory_sha256": "5febaf9c21be06fb5fed7d20fc1b1f61bbeaae7bf2814281ef6da5648c685feb","metadata_sha256": "4927cfa4152db8e3abd1d6c5f9d63f7b578ce050da833e551c62b5907d89dcc7","reference_outputs": [[1.0,true]]
         },
@@ -225699,10 +225699,10 @@
       }
     },
     "bp-606a1079e333a984": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "c86926247bf5f3b4eb13bbb9358307af49f60a49e4e3d43dd0d6279074f7eeda",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 123% of the source climate-change score and 19% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","JP","kilogram"],"inventory_sha256": "1d5a03bbd73f98b39aae9a140b2b0c595a4897494e9e12a5eeadfabefe4c1265","metadata_sha256": "31aa3fe73e4ee2a8482cb2a31bf90ea19b995fb9e97ca80f65e0157f048c6d91","reference_outputs": [[1.0,true]]
         },
@@ -244508,10 +244508,10 @@
       }
     },
     "bp-6815286db6f35b2f": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "c2d71389faf90f54577642c820a568d632080533b98ae44d6ee87ae0271c68ac",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 152% of the source climate-change score and 24% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 64},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","RoW","kilogram"],"inventory_sha256": "bf95b72f53f92f3c0f7c6ccdcd8a6c318fc08e6141519c58d5760c3eff79b7e5","metadata_sha256": "fd88f6f78e48313cda9a55aee39c44e65de6835160d215d09d2ddfb449b611f4","reference_outputs": [[1.0,true]]
         },
@@ -262705,10 +262705,10 @@
       }
     },
     "bp-6f68331d464e7eae": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "dc39f5433f926916c5f03a32eec9e583c5c01850afacfe35fcd75db5ad8d3a43",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 116% of the source climate-change score and 17% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","CN","kilogram"],"inventory_sha256": "a752ee9d908ec40334cbe263e3d35d4f9970b0fe537ebb1642cbac12f2641a8a","metadata_sha256": "380a36672908b30374cc0bd9744ee94e8049006805e2281da0e43d1ea7664e3d","reference_outputs": [[1.0,true]]
         },
@@ -281729,10 +281729,10 @@
       }
     },
     "bp-77065cf880862c9f": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "12643edbb3823b6e3d4a52917003e2e10bce1cb3dc87037390da26bb6a79adaa",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 116% of the source climate-change score and 17% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","KR","kilogram"],"inventory_sha256": "d291aaeac4e054940afc1b4c3f7b46a7267a0199fa31ac5c0f5a99a3c4d4a326","metadata_sha256": "4a161f94f80f159b725b93450ee54af52a1487594dbf87c8913168b90ec86d80","reference_outputs": [[1.0,true]]
         },
@@ -544820,10 +544820,10 @@
       }
     },
     "bp-ebae4d2207dd2de5": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "36b799c8dc2670c0dfe6f3a7ddfa65b605c33e2cbca6fef5e4b2f96ef4432840",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 170% of the source climate-change score and 27% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","RER","kilogram"],"inventory_sha256": "197b54b9b74924b5a6d06d9adcd8e1ebbe1b4d0f36f0e00dda5a89231f1e2d94","metadata_sha256": "4d666e65db5459845005ea98a0b2a6f4ed91bc2836020230064f69542a1e7d9d","reference_outputs": [[1.0,true]]
         },
@@ -552865,10 +552865,10 @@
       }
     },
     "bp-ef082c62dc92af41": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "d43f273c3e6a1a4d09bb772ca9fadd088adf65226e5dc36cfc71fbde7567292e",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 167% of the source climate-change score and 29% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","JP","kilogram"],"inventory_sha256": "c01a6e1b4552e0e80931b236c985823812a1741800d2bcc19df8c25dc892a905","metadata_sha256": "a5e7f20c80a7d666ce2274dc8c4786a64d1eb36c42bf390eb0f3014e18e0581d","reference_outputs": [[1.0,true]]
         },
@@ -566689,10 +566689,10 @@
       }
     },
     "bp-f477008834071f79": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "62c811283b093ed0e7b7a302a71dcfcc299bb29fabdede432f45e6f67af6c329",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents the joint propylene oxide and styrene process. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source is the joint propylene oxide and styrene route. Its styrene output inherits allocated propylene, ethylbenzene and operating burdens from that co-production. The native average also includes direct dehydrogenation and cannot preserve the independently allocated PO/SM route. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 136% of the source climate-change score and 23% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["styrene production, from ethyl benzene, PO/SM process","styrene","CN","kilogram"],"inventory_sha256": "bc6d96365e8caa2015bd573ae122de3a8eea665ff030fdc0018339002345609f","metadata_sha256": "dd69ed036a0cf257152b50a329455ed8353656f03526300cedb03c3ae1fddc47","reference_outputs": [[1.0,true]]
         },
@@ -576638,10 +576638,10 @@
       }
     },
     "bp-f8f09371816eaa78": {
-      "disposition": "pending",
-      "family": "styrene production route hidden in an aggregated native inventory",
+      "disposition": "reject",
+      "family": "mixed styrene inventory does not retain named production route",
       "fingerprint": "4dfadfae84dac7a93bf4cd4731ac57765a3363344026b08551731c50c778af4e",
-      "reason": "Both references supply a kilogram of styrene at the plant gate. The ecoinvent entry explicitly represents ethylbenzene dehydrogenation. The older aggregated native eco-profile does not expose its share for this technology or the allocation of coproduct burdens. The modern European industry mix cannot establish the technology share in the older inventory.",
+      "reason": "Both references supply styrene at the plant by positive kilogram. The source makes styrene through direct ethylbenzene dehydrogenation without the propylene oxide route. The native average also includes the joint Oxirane process, whose styrene share includes different feedstocks and coproduct allocation. The legacy European aggregate represents both routes and no verified weights are available for deconvolution. Reject the route-specific replacement, not the use of a generic styrene supply as such. The native supplier gives 125% of the source climate-change score and 19% of its water-use score. Similar styrene chemistry or GWP does not recover the separate route. Evidence: https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46 (legacy PlasticsEurope styrene at plant, both routes and aggregated mass allocation); https://ecoinvent.org/ecoinvent-v3-12/ (separated styrene and propylene oxide activity routes); exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","styrene","US","kilogram"],"inventory_sha256": "8939941697e5d4fbb114eba7507dc7ec200d4028a4dc690d32368242c48345bc","metadata_sha256": "a9572c339242c0b0355032cd12907cadf405ac58d49a2192b4e6ce74c9a0ed38","reference_outputs": [[1.0,true]]
         },
