@@ -24853,20 +24853,131 @@
         "https://doi.org/10.1039/D4EB00027G (section 2.3, adopted generic precursor-production inventory)"
       ],
       "foregrounds": [
-        {"code": "65be9a1524279f2af34afb025b8a686c","identity": ["1,2-dichloro-1,1-difluoroethane (R-132b) production","R-132b","RER","kilogram"]
+        {
+          "code": "65be9a1524279f2af34afb025b8a686c",
+          "identity": [
+            "1,2-dichloro-1,1-difluoroethane (R-132b) production",
+            "R-132b",
+            "RER",
+            "kilogram"
+          ]
         },
-        {"code": "758dd8748d67407588765f9b05389dc0","identity": ["sodium hexafluorophosphate production","sodium hexafluorophosphate","RER","kilogram"]
+        {
+          "code": "758dd8748d67407588765f9b05389dc0",
+          "identity": [
+            "sodium hexafluorophosphate production",
+            "sodium hexafluorophosphate",
+            "RER",
+            "kilogram"
+          ]
         },
-        {"code": "1f9fab0e4b0d5e21a8652021268001b3","identity": ["fluorination of dichlorosulfonimide","difluorosulfimide","GLO","kilogram"]
+        {
+          "code": "1f9fab0e4b0d5e21a8652021268001b3",
+          "identity": [
+            "fluorination of dichlorosulfonimide",
+            "difluorosulfimide",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "ca174ed8046f82fddbfdd432475a73b0","identity": ["methyl viologen (MV) production, negolyte active material, for RFB","electroactive material, MV","RER","kilogram"]
+        {
+          "code": "ca174ed8046f82fddbfdd432475a73b0",
+          "identity": [
+            "methyl viologen (MV) production, negolyte active material, for RFB",
+            "electroactive material, MV",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 13)",
+            "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 12)",
+            "Exact source and native supplier witnesses and matched positive-input EF 3.1 screening."
+          ],
+          "exchange_match": {
+            "amount": 0.0043073376649714,
+            "comment": "Mapping disposition: exact. Source provider: market for hydrogen fluoride | hydrogen fluoride | RER; target ecoinvent 3.12: market for hydrogen fluoride | hydrogen fluoride | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+              "identity": [
+                "glass supply",
+                "glass",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The SHIFT6m author inventory buys hydrogen fluoride twice by kilogram, from European and rest-of-world markets. The published rows match the active HF supplier identities and quantities in CLIC. Reuse the native global plant-gate HF inventory for both exact purchases. Preserve the two active masses and any separately modelled water and other treatments. The native fluorspar and sulfuric acid route uses European utilities rather than the original mixes, omits finished delivery and does not reproduce recovered HF. The combined replacement changes the matched positive-input scores by less than 5.8 percent across 16 screened indicators, excluding direct releases and wastes.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 7
+            },
+            "identity": [
+              "Hydrogen fluoride, at plant",
+              "Hydrogen fluoride, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5",
+            "metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The sodium-ion R-132b and sodium hexafluorophosphate inventories model purchased hydrogen fluoride as a reagent by mass. The original workbook lists R-132b process water separately and explicitly names the hydrogen fluoride market for the salt. Its inherited lithium-salt recipe counts hydrogen fluoride at the plant on the same basis. The BAT4EVER fluorination workbook calculates the demand from the molecular mass of HF and its reaction yield. Use the native active-mass HF supply for these foregrounds and retain their recorded reagent amounts and separate water, freight and waste flows. The native model uses primary European fluorspar production, its own utilities and treatment, and ends at the factory gate. The model represents the reagent mass and does not establish the assay of any particular bath. The published methyl viologen inventory uses a generic precursor-production proxy and buys hydrogen fluoride on the represented reagent mass basis by mass. Carry forward the represented material basis and positive purchase. Native production and allocation assumptions apply. Finished-market delivery is outside plant-gate references. The generic precursor proxy names hydrogen fluoride without a separate solution-mass correction.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for hydrogen fluoride","hydrogen fluoride","RER","kilogram"],"inventory_sha256": "9fed6039f08dd4872bc3768d6dc153177881cb699760f2c81ae8f19e9dd44273","metadata_sha256": "db39fbd42634e00aef645a55db6748b8c8396d926315e274ee9091ecbb798a47","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for hydrogen fluoride",
+            "hydrogen fluoride",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "9fed6039f08dd4872bc3768d6dc153177881cb699760f2c81ae8f19e9dd44273",
+          "metadata_sha256": "db39fbd42634e00aef645a55db6748b8c8396d926315e274ee9091ecbb798a47",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Hydrogen fluoride, at plant","Hydrogen fluoride, at plant","GLO","kilogram"],"inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5","metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Hydrogen fluoride, at plant",
+            "Hydrogen fluoride, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5",
+          "metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -228609,6 +228720,52 @@
             "Europe without Switzerland",
             "kilogram"
           ]
+        }
+      ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 68)",
+            "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 50)",
+            "Exact source and native supplier witnesses and matched positive-input EF 3.1 screening."
+          ],
+          "exchange_match": {
+            "amount": 0.0126366623350286,
+            "comment": "Mapping disposition: exact. Source provider: market for hydrogen fluoride | hydrogen fluoride | RoW; target ecoinvent 3.12: market for hydrogen fluoride | hydrogen fluoride | RoW."
+          },
+          "foregrounds": [
+            {
+              "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+              "identity": [
+                "glass supply",
+                "glass",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The SHIFT6m author inventory buys hydrogen fluoride twice by kilogram, from European and rest-of-world markets. The published rows match the active HF supplier identities and quantities in CLIC. Reuse the native global plant-gate HF inventory for both exact purchases. Preserve the two active masses and any separately modelled water and other treatments. The native fluorspar and sulfuric acid route uses European utilities rather than the original mixes, omits finished delivery and does not reproduce recovered HF. The combined replacement changes the matched positive-input scores by less than 5.8 percent across 16 screened indicators, excluding direct releases and wastes.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 7
+            },
+            "identity": [
+              "Hydrogen fluoride, at plant",
+              "Hydrogen fluoride, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "3fee1c7006caa7aa55fb27f7c64e76923684552ce521676cd3cfc5305c0d43c5",
+            "metadata_sha256": "4c7e39dd422c2dccef623323e7f952f9c24a1bb7b2e6be50168cb9629e22ef92",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The five reviewed rare-earth metal recipes use dry HF for preparing their fluoride inputs. The published model supporting the native supply makes HF from fluorspar and sulfuric acid and condenses the product after removing water from the gas. Use the native kilogram of HF and retain the separate water, heat and scrubbing exchanges. The plant model uses European utilities and estimated manufacturing emissions. Its inbound materials are included. Finished product delivery and the source mix's recovered HF are outside the native supply. The BAT4EVER sodium hydrogen fluoride and two lithium fluoride recipes buy HF for preparing their salts. Their recorded masses agree with the active HF required for the sodium bifluoride and lithium fluoride reaction balances. Reuse the native active-mass production supply with its European inputs and factory-gate boundary. Preserve separate dilution water, heat, wastewater and the regional lithium carbonate feedstock. The records do not specify individual routes for finished HF delivery. Both BAT4EVER lithium hexafluorophosphate cases match the active hydrogen fluoride input for fluorination in Notter et al. Table S10, including the published excess. Reuse the same native European plant-gate supply per kilogram. Keep the neutralisation exchanges and product basis. Finished reagent delivery falls outside the native plant. Wickerts et al. specify anhydrous hydrogen fluoride for electrochemical fluorination. Apply the existing dry-HF plant-gate mapping per kilogram to the recorded reagent. The native plant differs in feedstock, utilities and emissions and omits finished-product delivery. The foreground retains the separate electrolysis and solvent treatment. Wickerts lists hydrogen fluoride for removing the SBA-15 silica template from CMK-3. The archive's adjusted mass agrees with six moles of active HF per mole of silica plus the recorded five percent excess. Reuse the active-mass HF plant per kilogram with its own process assumptions. Keep separate water and utilities. This approval covers the HF mass; solution-water accounting and fluorine-bearing outputs require foreground evidence. The RAWCLIC magnetic-separation and flotation workbooks explicitly select the pure-HF market by kilogram. Preserve the recorded active-HF purchase and use the existing native plant-gate model with its own production inputs and geography. The source study reports aqueous acid, and the magnetic-separation dose in the workbook differs substantially from the study figure. This supplier approval keeps the workbook mass, without validating the original dose or adding dilution water. The U.S. beryllium refining inventory buys hydrogen fluoride for its fluorination stage. Supporting Table S3 identifies the HF demand by chemical mass and lists ammonia and water separately. The workbook and archive preserve that HF quantity. Use the native active-HF supply with its European production model. The plant-gate link omits final delivery and recovered supply from the rest-of-world market. The BAT4EVER organometallic PVDF route uses HF for the R-132b precursor step. The acid-to-trichloroethylene ratio matches the published separate R-132b precursor inventory; process water is listed separately. Use the same global native plant supply on the active HF basis without adding finished-acid delivery. The native production mix differs.",

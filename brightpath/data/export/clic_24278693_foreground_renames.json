@@ -2729,6 +2729,138 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for heat, district or industrial, other than natural gas",
+        "heat, district or industrial, other than natural gas",
+        "RoW",
+        "megajoule"
+      ],
+      "archived_amount": 10.611,
+      "archived_amount_sign": 1,
+      "basis": "The author file calls the non-gas heat entry a proxy and says a natural-gas heat value was used for lack of combustion information. It does not establish whether natural gas describes the reference energy demand or the intended fuel and emissions. Replacing the market with native gas-fired useful heat changes the screened particulate matter formation score by about 60% and ozone depletion by about 45% relative to matched positive background demands. Confirm the intended useful-heat supplier and combustion boundary before approving this exact exchange. Keep the recorded 10.611 MJ.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 43)",
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 33)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 33,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+            "identity": [
+              "glass supply",
+              "glass",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for barite",
+        "barite",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.052585,
+      "archived_amount_sign": 1,
+      "basis": "The SHIFT6m author file explicitly uses barite as a proxy for barium carbonate. Barium sulfate does not supply the requested carbonate. The estimate uses CRT glass composition, but the note does not say whether the recorded mass refers to the carbonate, an oxide equivalent, or the barite proxy. Verify the glass recipe basis before applying a barium carbonate supplier. Keep the original amount.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 17)",
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 15)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+            "identity": [
+              "glass supply",
+              "glass",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper carbonate",
+        "copper carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.058753,
+      "archived_amount_sign": 1,
+      "basis": "The SHIFT6m author file explicitly uses copper carbonate as a proxy for strontium carbonate. A copper supply does not provide the strontium constituent. The estimate uses CRT glass composition without a confirmed carbonate or oxide mass basis. Verify the original glass recipe and a strontium carbonate supply before changing the exact exchange. Keep the original amount.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 62)",
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 47)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 47,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+            "identity": [
+              "glass supply",
+              "glass",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for soda ash, light",
+        "soda ash, light",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.086668,
+      "archived_amount_sign": 1,
+      "basis": "The SHIFT6m author file names soda ash heptahydrate, but the CLIC archive uses a dry soda ash proxy on the same recorded mass. The CRT glass composition estimate does not establish whether this is hydrated product mass or a dry soda equivalent. A dry sodium carbonate supply at the archived dose would overstate active soda if the dose refers to heptahydrate. Confirm the basis before converting it. Keep the original amount.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 65)",
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 48)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 48,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+            "identity": [
+              "glass supply",
+              "glass",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ammonia, anhydrous, liquid",
         "ammonia, anhydrous, liquid",
         "RoW",

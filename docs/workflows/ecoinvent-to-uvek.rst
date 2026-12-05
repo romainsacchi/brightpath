@@ -16668,8 +16668,30 @@ The native supply includes conventional production and distribution,
 with its own feedstocks and geography. It is a supply proxy, not a claim
 about the glass plant's actual suppliers. The combined seven changes
 shifted each of the 16 screened positive-input scores by less than 0.32%.
-Direct releases and waste were excluded. Other glass links remain open.
-`SHIFT6m original inventory, LP:Glass <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_.
+Direct releases and waste were excluded. Two hydrogen fluoride purchases
+also preserve their separate active masses and use the native plant-gate
+supply. The native route uses its own utilities and excludes final
+delivery and recovered HF. The combined HF replacement changed the
+matched positive-input scores by less than 5.8% in the same screen.
+
+The author file uses barite for barium carbonate and copper carbonate
+for strontium carbonate. It does not establish whether the reported CRT
+glass estimates are carbonate masses or oxide equivalents. There is a
+strong lead on the basis. The archived barium, strontium, potassium and
+sodium entries are all between 17.7% and 17.8% of the corresponding
+carbonate masses in the U.S. EPA CRT glass and frit inventory. That
+pattern supports a shared carbonate basis, but the original source
+normalization is not stated. The soda ash
+row also needs a mass-basis check because the author file names a
+heptahydrate and the archived link supplies dry soda ash. Finally, the
+10.611 MJ heat row names a non-gas market but says the estimate used a
+natural-gas heat value. That does not resolve the combustion boundary.
+Replacing it with gas-fired useful heat would lower the screened
+positive-input particulate matter score by about 60% and raise ozone
+depletion by about 45%. Keep these four links blocked at the recorded
+amounts pending clarification.
+`SHIFT6m original inventory, LP:Glass <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`U.S. EPA desktop display inventories, Table 2-36 <https://19january2021snapshot.epa.gov/sites/static/files/2015-04/documents/ch2.pdf#page=70>`_.
 
 Ten further inventories reuse recovered elemental sulfur for 12 purchases,
 including three separate input rows for the same solid-state battery. The

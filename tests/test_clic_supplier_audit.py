@@ -1956,6 +1956,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4406, 6607, [1], ["nonionic polyacrylamide"]),
         (4409, 6610, [1], ["nonionic polyacrylamide"]),
         (4447, 6648, [7, 11, 21], ["28% solution", "natural gas by mass", "butyl xanthate"]),
+        (
+            4101,
+            6302,
+            [15, 33, 47, 48],
+            ["barium carbonate", "natural-gas heat value", "strontium carbonate", "heptahydrate"],
+        ),
         (4599, 6800, [11], ["fill a quarry"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
@@ -2308,6 +2314,8 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
         ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
+        ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
+        ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
         ("bp-48df3f130afafd5c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "rawclic-reviewed-0411", "rawclic-reviewed-0412"]),
         ("bp-9de0ca70214f2aa1", ["0933486119345c949bf7e8aa44b7815e"]),
         (
