@@ -21723,11 +21723,36 @@ The separate collection freight accounted for less than 0.6% of each screened
 foreground indicator. These comparisons omit direct foreground emissions and
 are not full impact results. Both treatment choices remain open.
 
-The zinc-coating study also identifies unalloyed EAF dust for landfill. Its
-archived ecoinvent 3.7 market includes a clinker co-processing branch as well
-as landfill. The landfill branch's dust is nearly dry. The existing direct
-UVEK mapping is therefore not extended to this use without reconciling the
-archived treatment mix and moisture assumption.
+The zinc-coating study records 1 kg of light soda ash per kilogram of
+coating. The old ecoinvent market name says heptahydrate, but the
+release change report renames it to light soda ash without an amount
+change, and the producer documents anhydrous sodium carbonate.
+Both regional successors use the Solvay process. They reuse native
+Solvay powder by kilogram, retaining the published dose and its
+uncertainty without a hydration correction. The high dose is an
+unresolved limitation of the original coating inventory. At that dose
+the native European model reduces screened climate change by 3.6%
+and water use by 78%, and raises ionising radiation by about 208%.
+The screen covers the matched background demands and excludes direct
+foreground releases. The supplier approval does not validate the dose.
+`Ecoinvent 3.9 change report, product and activity name changes <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=14>`_,
+`Solvay process product reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/4718/documentation>`_,
+`CLIC zinc-coating revision 1.0.1 <https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/>`_.
+
+The zinc-coating study explicitly sends unalloyed EAF dust to landfill.
+The older ecoinvent market had a co-processing route, but the exact
+migrated 3.12 European market now sends the full mass to a nearly dry
+residual-material landfill with separate truck, rail and barge collection.
+The Swiss supplier treats the same dust category but assumes 15.4%
+water and uses different waste-specific releases. At the corrected
+quantity, using that supplier would raise the screened carcinogenic
+and non-carcinogenic toxicity scores by about 167% and 151%.
+Adjusting for the modeled moisture difference does not close the gap.
+Chromium VI and arsenic releases to surface water explain essentially
+all of the carcinogenic shift. Arsenic explains the non-carcinogenic
+shift. The difference is not primarily a change in freight.
+The published source has no residue or leachate assay, so this exact
+use remains blocked pending evidence for the treatment proxy.
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
 `Blume et al., Table S2-3 <https://doi.org/10.1111/jiec.13328>`_,
 `RAWCLIC vanadium workbook, Mapochs sheet row 126 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,

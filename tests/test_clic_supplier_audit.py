@@ -2360,8 +2360,8 @@ def test_display_glass_restores_barium_and_dry_sodium_carbonate():
     barium = decisions["bp-bf25b1ee28b51441"]
     sodium = decisions["bp-bdd23386b11f2233"]
     (barium_scope,) = audit.reviewed_recipe_alternatives(barium)
-    (sodium_scope,) = audit.reviewed_native_alternatives(sodium)
     (owner,) = barium_scope["foregrounds"]
+    (sodium_scope,) = [entry for entry in audit.reviewed_native_alternatives(sodium) if owner in entry["foregrounds"]]
     assert sodium_scope["foregrounds"] == [owner]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     purchases = [
@@ -2551,6 +2551,56 @@ def test_zinc_coating_sludge_keeps_regional_treatment_and_freight_uncertainty():
     outside = document.replace(data=[{**activity, "code": "different-owner"}])
     blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is outside
+
+
+def test_zinc_coating_soda_ash_keeps_the_published_mass_and_uncertainty():
+    from brightpath.core.policies import PolicyAction
+
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    (scope,) = [
+        entry
+        for entry in audit.reviewed_native_alternatives(decisions["bp-b5f918f3f46c2bf1"])
+        if entry["foregrounds"][0]["identity"][0] == "zinc coating for hydrogen pipeline"
+    ]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    salt = "soda ash, light, crystalline, heptahydrate"
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {
+                "name": f"market for {salt}",
+                "reference product": salt,
+                "location": "GLO",
+                "unit": "kilogram",
+                "type": "technosphere",
+                "amount": 1,
+                "uncertainty type": 2,
+                "loc": 0,
+                "scale": 0.47,
+            },
+        ],
+    }
+    profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.7", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    document = audit.document([activity], profile)
+    provider = audit.PackageCatalogProvider()
+    policy = audit.MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    purchases = converted["exchanges"][1:]
+    assert len(purchases) == 2
+    assert sum(ex["amount"] for ex in purchases) == pytest.approx(1)
+    assert {audit._identity(ex) for ex in purchases} == {
+        ("Soda, powder, at plant", "Soda, powder, at plant", "RER", "kilogram")
+    }
+    assert all(ex["uncertainty type"] == 2 and ex["scale"] == 0.47 for ex in purchases)
+    assert document.data == [activity]
+    unrelated = document.replace(data=[{**activity, "code": "different-owner"}])
+    rejected = audit.execute_background_migration(unrelated, audit.TARGET, provider, audit.MigrationPolicy.permissive())
+    assert not rejected.succeeded and rejected.value is unrelated
 
 
 def test_display_glass_keeps_the_seven_reviewed_ammonia_purchases():

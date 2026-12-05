@@ -25,6 +25,15 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    ("bp-434f170fb4106a3a", 2041): (
+        "Wulf Table S3 explicitly sends unalloyed electric-steel dust to landfill, and the exact migrated "
+        "3.12 market now uses landfill only. The published waste has no measured moisture or metal content. "
+        "Switching to the native Swiss 15.4%-water dust treatment at the recorded mass more than doubles "
+        "the screened carcinogenic and non-carcinogenic toxicity scores, driven by chromium VI and arsenic "
+        "releases to surface water. Normalising the dry mass does not close the gap. Review the waste-specific "
+        "release assumptions and separate collection before reusing "
+        "the available landfill approval."
+    ),
     ("bp-656e502f8a1766b9", 3885): (
         "The BAT4EVER wastewater workbook specifies a polyacrylamide flocculant but not concentration, "
         "charge or commercial grade. Reusing the existing dry anionic tailings helper changes the matched "
