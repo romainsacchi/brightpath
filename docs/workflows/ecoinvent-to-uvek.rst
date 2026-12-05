@@ -8284,6 +8284,14 @@ keep the archived kilograms per kilowatt-hour without scaling for active
 ingredient. This clears one inherited input only. It does not validate
 the rest of the small modular reactor model.
 
+The same check covers acetylene, anionic and cationic resin, boric acid,
+liquid carbon dioxide and coated woodfree paper. Both background reactors
+buy each material at the same mass per kilowatt-hour. The archived SMR uses
+1.36 times each of those masses. Restore the existing native suppliers and
+retain those published quantities. These approvals cover the exact archived
+record in the audit and in Premise. They do not extend to the two cement
+inputs, the generic chemical purchases, nuclear fuel or wastes.
+
 The same reactor inventory also retains the Swiss pressure water
 reactor's cast iron dose, scaled by 1.36. The exact ecoinvent and UVEK
 reactors use the same base mass, and the UVEK reactor buys native

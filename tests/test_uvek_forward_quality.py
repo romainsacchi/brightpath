@@ -6968,6 +6968,45 @@ def test_recorded_positive_waste_demand_requires_scope_and_waste_category(rule_i
         assert all(change.code != "migration.uvek_native_alternative" for change in blocked.report.changes)
 
 
+def test_swiss_smr_reuses_native_reactor_operating_purchases_on_original_mass_basis():
+    suppliers = {
+        "bp-8c6775e26e569761": "Acetylene, at regional storehouse",
+        "bp-7c111e39dcbb9e0d": "Anionic resin, at plant",
+        "bp-0796f98112cdcbb6": "Boric acid, anhydrous, powder, at plant",
+        "bp-881ae008b85dd540": "Carbon dioxide liquid, at plant",
+        "bp-87b6d29e36b3fb39": "Cationic resin, at plant",
+        "bp-d8817f735332be46": "Paper, woodfree, coated, at integrated mill",
+    }
+    identity = {
+        "name": "electricity production, nuclear, small modular reactor (SMR)",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour",
+    }
+    exchanges = [{**identity, "type": "production", "amount": 1}]
+    for index, key in enumerate(suppliers, start=1):
+        exchanges.append({**rule(key)["source"], "type": "technosphere", "amount": index * 1e-7})
+    provider = PackageCatalogProvider()
+
+    def run(code):
+        doc = InventoryDocument(
+            data=[{**identity, "code": code, "exchanges": exchanges}],
+            context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+        )
+        return execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+
+    for code in ("c89e7f8a766d1fec87a635bd8cdcd7af", "clic-367ec7625ad940059c0d9952fee9b14c"):
+        result = run(code)
+        assert result.succeeded, result.report.to_json()
+        purchases = result.value.data[0]["exchanges"][1:]
+        assert [e["name"] for e in purchases] == list(suppliers.values())
+        assert [e["amount"] for e in purchases] == [e["amount"] for e in exchanges[1:]]
+
+    unreviewed = run("unreviewed-reactor-owner")
+    assert not unreviewed.succeeded and not unreviewed.report.changes
+    assert any(issue.code == "migration.uvek_supplier_quality_blocked" for issue in unreviewed.report.issues)
+
+
 def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
     rule_id = "bp-c7c88174c5f11ce8"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

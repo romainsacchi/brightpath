@@ -15330,7 +15330,8 @@
         "https://zenodo.org/records/24278693 (published CLIC 1567/4623 exchange 18 and 4721/6922 exchange 43)",
         "https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/ (eucalyptus forestry background demand)",
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6_Ni_CN_GFEM, exchange row 111 in activity starting at row 97)",
-        "Read-only exact source market and target producer comparison and a screen of matched direct background demands across 16 EF 3.1 categories. Neither screen represents the full foreground."
+        "Read-only exact source market and target producer comparison and a screen of matched direct background demands across 16 EF 3.1 categories. Neither screen represents the full foreground.",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {
@@ -15350,9 +15351,11 @@
             "CN-GS",
             "kilogram"
           ]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "Both datasets supply the same solid H3BO3 product on a one-kilogram reference basis. The CLIC eucalyptus and Gansu nickel inventories buy ordinary powdered boric acid with no stated specialty grade. Use the already reviewed native European industrial boric acid producer and retain the published kilograms. Its mineral feedstock freight is upstream of manufacture, not a replacement for the omitted market delivery. Final delivery is up to 11.8% of the source market result, but below 0.012% of either foreground screen. The change in supplier, including the different production mix, is below 0.8% of the matched background-demand screen in each of the 16 indicators for both foregrounds. This approval does not cover other uses, including the small modular reactor foreground.",
+      "reason": "Both datasets supply the same solid H3BO3 product on a one-kilogram reference basis. The CLIC eucalyptus and Gansu nickel inventories buy ordinary powdered boric acid with no stated specialty grade. Use the already reviewed native European industrial boric acid producer and retain the published kilograms. Its mineral feedstock freight is upstream of manufacture, not a replacement for the omitted market delivery. Final delivery is up to 11.8% of the source market result, but below 0.012% of either foreground screen. The change in supplier, including the different production mix, is below 0.8% of the matched background-demand screen in each of the 16 indicators for both foregrounds. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -293708,7 +293711,8 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (records 2156–2158, original reference labels and common exchange basis)",
         "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, EPR life-cycle inventories)",
-        "Exact UVEK 2025 reference products, signs and inventory descriptions"
+        "Exact UVEK 2025 reference products, signs and inventory descriptions",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]
@@ -293716,9 +293720,11 @@
         {"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]
         },
         {"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "Restore the original plant-gate anionic ion-exchange resin. The named native reference supplies moist resin on the original mass basis. Its production inputs and freight follow UVEK.",
+      "reason": "Restore the original plant-gate anionic ion-exchange resin. The named native reference supplies moist resin on the original mass basis. Its production inputs and freight follow UVEK. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for anionic resin","anionic resin","RER","kilogram"],"inventory_sha256": "74673759a285893de19b045c7c6d75ecd456a9efc505d244313f4bdd1b55a84a","metadata_sha256": "b1ae514dad85b6fd1d2f1d8ddebe6bab8836ec607a231adac395365c04569c85","reference_outputs": [[1.0,true]]
         },
@@ -318896,7 +318902,8 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (records 2156–2158, original reference labels and common exchange basis)",
         "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, EPR life-cycle inventories)",
-        "Exact UVEK 2025 reference products, signs and inventory descriptions"
+        "Exact UVEK 2025 reference products, signs and inventory descriptions",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]
@@ -318904,9 +318911,11 @@
         {"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]
         },
         {"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "Restore the original plant-gate cationic ion-exchange resin. The named native reference supplies moist resin on the original mass basis. Its production inputs and freight follow UVEK.",
+      "reason": "Restore the original plant-gate cationic ion-exchange resin. The named native reference supplies moist resin on the original mass basis. Its production inputs and freight follow UVEK. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for cationic resin","cationic resin","RER","kilogram"],"inventory_sha256": "4c679fe305cb084992661f320a807c70dc5ed87f69a42e67b815713d0e68b857","metadata_sha256": "bf939616a144ce8feaf79eb38ff17468f966a3dd50346813af031b34de76886b","reference_outputs": [[1.0,true]]
         },
@@ -320095,7 +320104,8 @@
         "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)",
         "https://zenodo.org/records/24278693 (records 1362, 3916, 3917, named material purchases)",
         "https://doi.org/10.1039/D4EB00027G (section 2.3, adopted generic precursor-production inventory)",
-        "https://doi.org/10.1016/j.jclepro.2024.144645 (supporting inventory, 3.Anode materials rows 271 and 295)"
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (supporting inventory, 3.Anode materials rows 271 and 295)",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {"code": "clic-96a99b15e0a1547796195324ff8d8319","identity": ["cabin, for lorry","cabin, for lorry","RER","kilogram"]
@@ -320115,9 +320125,11 @@
         {"code": "06e16dbc5ddb556bb68c9315abde2e54","identity": ["silicon nanoparticle production, sulfur hexafluoride photosensitiser","silicon nanoparticle","GLO","kilogram"]
         },
         {"code": "2cf51e9443ea515f8758cde281dd3e73","identity": ["silicon nanoparticle production, ethylene photosensitiser","silicon nanoparticle","GLO","kilogram"]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "The original Wolff cabin and tyre inventories use European factory-gate liquid carbon dioxide. Keep the recorded positive liquid gas masses. The native plant covers liquid carbon dioxide production and inbound supply, while the ecoinvent market adds finished-product distribution. The native recovery, energy and freight assumptions apply to these two uses. The bicarbonate inventory also buys European liquid carbon dioxide as the carbonation reagent per kilogram. It keeps its separate potassium carbonate, water and process plant. Use the native European liquid carbon dioxide production model and retain the recorded gas mass. The native recovery and energy assumptions apply at the factory gate, with finished-gas distribution outside that boundary. The French and European EPR inventories record Carbon dioxide liquid, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Carbon dioxide liquid, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. The published methyl viologen inventory uses a generic precursor-production proxy and buys liquid carbon dioxide by mass. Carry forward the represented material basis and positive purchase. Native production and allocation assumptions apply. Finished-market delivery is outside plant-gate references. Both silicon nanoparticle variants also use the same liquid carbon dioxide source. Keep their separate photosensitisers and each kilogram amount. Native production and recovery describe a European proxy.",
+      "reason": "The original Wolff cabin and tyre inventories use European factory-gate liquid carbon dioxide. Keep the recorded positive liquid gas masses. The native plant covers liquid carbon dioxide production and inbound supply, while the ecoinvent market adds finished-product distribution. The native recovery, energy and freight assumptions apply to these two uses. The bicarbonate inventory also buys European liquid carbon dioxide as the carbonation reagent per kilogram. It keeps its separate potassium carbonate, water and process plant. Use the native European liquid carbon dioxide production model and retain the recorded gas mass. The native recovery and energy assumptions apply at the factory gate, with finished-gas distribution outside that boundary. The French and European EPR inventories record Carbon dioxide liquid, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Carbon dioxide liquid, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. The published methyl viologen inventory uses a generic precursor-production proxy and buys liquid carbon dioxide by mass. Carry forward the represented material basis and positive purchase. Native production and allocation assumptions apply. Finished-market delivery is outside plant-gate references. Both silicon nanoparticle variants also use the same liquid carbon dioxide source. Keep their separate photosensitisers and each kilogram amount. Native production and recovery describe a European proxy. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for carbon dioxide, liquid","carbon dioxide, liquid","RER","kilogram"],"inventory_sha256": "86e8ff5cea2580a70d27016f52eb0fa545f9247ec4f617f589a5ac0a0da9de2c","metadata_sha256": "f8dceb1b3fce3b0dfa687a9089eff0822bf4fe435862e8389a95ced59c93eef3","reference_outputs": [[1.0,true]]
         },
@@ -329566,7 +329578,8 @@
         "https://zenodo.org/records/24278693 (published records 2246 and 2247)",
         "https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/ (reference-flow revision and normalization)",
         "https://doi.org/10.1177/0957650912440549 (source publication)",
-        "Exact UVEK 2025 counterpart, Uranium, enriched 4.75%, at URENCO enrichment plant (RER), named material and waste exchanges"
+        "Exact UVEK 2025 counterpart, Uranium, enriched 4.75%, at URENCO enrichment plant (RER), named material and waste exchanges",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {"code": "b22815351063ec25242521ecc014b1c3","identity": ["tires and wheels, for lorry","tires and wheels, for lorry","RER","kilogram"]
@@ -329586,9 +329599,11 @@
         {"code": "bf53ba184e572c2f093bbb704db52055","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]
         },
         {"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "The published Wolff cabin and tyre models use the same positive acetylene masses as the corresponding UVEK inventories. Restore their documented acetylene at Swiss regional storage. Both supply acetylene made from natural gas and include supply logistics. The native model uses its own process, freight and regional supply choices for this industrial gas. BAT4EVER uses the same chemical as a positive mass of acetylene feed for N-vinylpyrrolidone. The French and European EPR inventories record Acetylene, at regional storehouse as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Acetylene, at regional storehouse reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. The published methyl viologen inventory uses a generic precursor-production proxy and buys acetylene by mass. Carry forward the represented material basis and positive purchase. Native production and allocation assumptions apply. Finished-market delivery is outside plant-gate references. The Swiss storehouse supplies the same industrial gas by mass, with Swiss sourcing and freight. Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases.",
+      "reason": "The published Wolff cabin and tyre models use the same positive acetylene masses as the corresponding UVEK inventories. Restore their documented acetylene at Swiss regional storage. Both supply acetylene made from natural gas and include supply logistics. The native model uses its own process, freight and regional supply choices for this industrial gas. BAT4EVER uses the same chemical as a positive mass of acetylene feed for N-vinylpyrrolidone. The French and European EPR inventories record Acetylene, at regional storehouse as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The EPR study's three variants use the same Acetylene, at regional storehouse reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. The published methyl viologen inventory uses a generic precursor-production proxy and buys acetylene by mass. Carry forward the represented material basis and positive purchase. Native production and allocation assumptions apply. Finished-market delivery is outside plant-gate references. The Swiss storehouse supplies the same industrial gas by mass, with Swiss sourcing and freight. Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for acetylene","acetylene","RER","kilogram"],"inventory_sha256": "e9ad1b8ddff81900604e07e40119794aaec3068bbf54603f9a86c2e160976881","metadata_sha256": "bed94f3d107b5bdda3c39304da5d6002285593a2c857fcb7493bff6dcd215597","reference_outputs": [[1.0,true]]
         },
@@ -502257,7 +502272,8 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (records 2156–2158, original reference labels and common exchange basis)",
         "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, EPR life-cycle inventories)",
-        "Exact UVEK 2025 reference products, signs and inventory descriptions"
+        "Exact UVEK 2025 reference products, signs and inventory descriptions",
+        "https://zenodo.org/records/24278693 (CLIC 2251 v1.0.1). The exact Swiss PWRs in both backgrounds buy this material at the same mass per kWh. The published SMR uses 1.36 times that mass in both the archive audit and Premise preparation."
       ],
       "foregrounds": [
         {"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]
@@ -502265,9 +502281,11 @@
         {"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]
         },
         {"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]
-        }
+        },
+        {"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code": "clic-367ec7625ad940059c0d9952fee9b14c","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
       ],
-      "reason": "Restore the original coated woodfree paper from the integrated European mill. Preserve the recorded purchase mass and the named mill-gate boundary. The native mill uses its own inputs.",
+      "reason": "Restore the original coated woodfree paper from the integrated European mill. Preserve the recorded purchase mass and the named mill-gate boundary. The native mill uses its own inputs. For the published Swiss small modular reactor proxy only, restore the same native supplier used by the Swiss pressurized-water reactor. Both exact PWR inventories use the same purchase mass. Keep the archived 1.36-scaled dose as recorded. This approval retains the native supplier boundary and does not validate the reactor model as a whole.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for paper, woodfree, coated","paper, woodfree, coated","RER","kilogram"],"inventory_sha256": "f936b09bbf2433b5fc53bd89a977c3f096d687fbd7400f57c41ed238ebe1a251","metadata_sha256": "e80d9b364ead28215b933fa50e35233674656ff797030849018838ea47de8337","reference_outputs": [[1.0,true]]
         },
