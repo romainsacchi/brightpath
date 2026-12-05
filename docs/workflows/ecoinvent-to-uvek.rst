@@ -23896,6 +23896,18 @@ distribution or electricity stays in the foreground. The review does not
 extend the scoped North American proxy to other users.
 `UVEK solid fossil fuel inventory, Annexes 5.13 and 5.14 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107>`_.
 
+The gas electricity review replaces the generic Swiss proxy with a
+same-country cogeneration supplier in Bulgaria, Croatia, Portugal and
+Slovenia. It preserves the kilowatt-hours at the generator before grid
+distribution. Fuel use, cooling and allocation differ. The legacy 400 MW
+combined-cycle candidate assumes optimal electricity-only operation and
+does not represent heat coproduct allocation. Fifteen proposed uses of
+that candidate for regional cogeneration are rejected. The separately
+reviewed German plant proxy is unchanged. Seven conventional gas links
+still lack an approved regional supplier.
+`UVEK natural gas electricity inventory, Table A2 <https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46>`_,
+`Legacy combined-cycle plant documentation, section 2.3 <https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9>`_.
+
 The storage review retains the same drinking-water reservoir, solid
 chemical storage halls and 10,000-litre cogeneration tank. The 3,000-litre
 oil tank candidate adds delivery of the assembled tank. The multi-storey

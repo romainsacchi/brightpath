@@ -3526,6 +3526,42 @@ def test_coal_cogeneration_uses_same_country_heat_and_preserves_useful_megajoule
     ]
 
 
+def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_only_proxy():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    approved_ids = sorted(
+        key
+        for key, v in decisions.items()
+        if v.get("family") == "same-country electricity from conventional gas cogeneration"
+    )
+    rejected_ids = sorted(
+        key
+        for key, v in decisions.items()
+        if v.get("family") == "combined-cycle CHP cannot use legacy electricity-only plant"
+    )
+    assert (len(approved_ids), len(rejected_ids)) == (4, 15)
+    sources = [rule(key)["source"] for key in approved_ids]
+    original = foreground(*({**s, "type": "technosphere", "amount": 3} for s in sources))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    observed = [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]]
+    assert observed == [
+        ("Electricity, natural gas, at CHP power plant", s["location"], "kilowatt hour", 3) for s in sources
+    ]
+
+    unmatched = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in rejected_ids))
+    refused = execute_background_migration(unmatched, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not refused.succeeded and refused.value is unmatched and not refused.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in refused.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in rejected_ids}
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

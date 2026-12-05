@@ -22196,10 +22196,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "489cadeb2ec007f3d45b629e4b606d9c342e7970057dd5a459d0c429130ed3e4",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 110% of source climate change and 262% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","NL","kilowatt hour"],"inventory_sha256": "9de3cabb4bb54513965266f3ddb294c3be9bd023435a9b8357d06034fb6fe393","metadata_sha256": "d731a8da4b615fb4e5748cef6adf6b57a1704e5e71295ab185299b733dcd3fcb","reference_outputs": [[1.0,true]]
         },
@@ -49830,10 +49830,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "352446a2df29665c796ceab844065cedce3fd83def862d1718f06c4cfd2defcf",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 146% of source climate change and 385% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","PT","kilowatt hour"],"inventory_sha256": "8422b0cd966d8d48114dd167cfb2bf9c8bd83a815a140f7bf7cd3c7859b3f2c2","metadata_sha256": "a94e827dfe1cafb34fbc78a33cac74f9d3fdca243a068362b4c6dbfd50e45e55","reference_outputs": [[1.0,true]]
         },
@@ -53934,10 +53934,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "3c60d90aa24c94f8bcd64d46208df391a3e8d8637818b3b04d9ac3db419067c9",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 115% of source climate change and 280% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","GB","kilowatt hour"],"inventory_sha256": "6d6dd70655de2095dff9538cea10b207e147178d13d3d8103c87c7ab8bcad049","metadata_sha256": "1061967b63d7898655ceda84fdfd92202b017fb4273d87c45b57d6371daa20a2","reference_outputs": [[1.0,true]]
         },
@@ -54231,10 +54231,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "515f3a970b0535233fdaa00b3318314a6feaa446070a94ba5a827685604a4b5d",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 73% of source climate change and 196% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","SK","kilowatt hour"],"inventory_sha256": "318be30e20d9b3291d7f7ff866ff4b7190adbeb2f52307cfe53b6624dff925c1","metadata_sha256": "c75bb65f0ccb0f977242a0d0b6a01b75b588589e0f83d0ae8ef7579e7347b47d","reference_outputs": [[1.0,true]]
         },
@@ -73956,10 +73956,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "488f0fb027ce66905f7519ad66855fce9bc83d40eb91b45b0e9e9450fd456d9e",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 72% of source climate change and 190% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "6d77ada1105e7500f7897e1c101d935b6b81e1f236151ed25818eda2b573c560","metadata_sha256": "68dbb010ee8ca9da815157ec33de4c37c79267af069e0476ca6094a7e1352501","reference_outputs": [[1.0,true]]
         },
@@ -85036,10 +85036,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "3212f1cf3ed7b7b35dc2c616a0947f614496ed36e9c187a94a83936253ead8bf",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 100% of source climate change and 287% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","GR","kilowatt hour"],"inventory_sha256": "b0e0c930347319e8c4f66854bcc14e696436e9a6950c8804bacf0c8226580abf","metadata_sha256": "150d65a5b82de1c03dfd88d9228c307aad11bcd063d0bc1e456b91172ccf5352","reference_outputs": [[1.0,true]]
         },
@@ -97828,10 +97828,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "fcedde6a48a5a30bb57c80cce38410381dfdaa083470b172a35d83e181f8f6ab",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 77% of source climate change and 181% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","KR","kilowatt hour"],"inventory_sha256": "31752ba98a8dfd80c025888d1dd7708094736da41b0f683d4999ffe36f49d834","metadata_sha256": "75205569c47e435e738d6ed04cdf7dc8ebaa91b19f5fb90bb72697ebe56e13e5","reference_outputs": [[1.0,true]]
         },
@@ -98395,10 +98395,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "c29bb7712b32bed47aa7488bddebfce2c1c78359bdae130a767df22a22625a1e",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 88% of source climate change and 223% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","AT","kilowatt hour"],"inventory_sha256": "eec937279cdfb0a7e1c1c98714c25e806e4102dcfe6144df6ed09cffbe076f62","metadata_sha256": "a29f32223d08e013e7a495a000fdd328193e154d5f8d7aab4151e0882e8e751d","reference_outputs": [[1.0,true]]
         },
@@ -110406,18 +110406,21 @@
       }
     },
     "bp-301f7e32ea3bd10b": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","SI","megajoule"],"inventory_sha256": "3d2ea7a3662035b921e5b9458df34ad0f328c3f368fd5b27f4c1a3cec9f74f66","metadata_sha256": "0f9804c90816f2cb8a60c3f456de746e3ccf396e8c81fc3805870824f273776b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
-      "fingerprint": "c93040a77c39181032a0dd736c55202cd8fd8431388b52206360c8f011b8f43c",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "e3fe942173ed4d1238590f2f89ce3684adf96b1355e32337002d50b867d41ac9",
+      "reason": "Use the native SI gas cogeneration electricity instead of the Swiss proxy. Both models supply one positive kilowatt-hour of electricity at the generator busbar, use a 100 MW infrastructure reference and take high-pressure gas. The native model uses its own gas supply and cooling inventory. The native record uses its own regional net electrical efficiency and heat allocation. On a common gas-energy basis the native model assigns about 72% of the source fuel per kilowatt-hour. The native supplier gives 68% of source climate change and 148% of water use in the EF 3.1 screen. These are not impact-equivalent results. This is not delivered grid electricity and does not authorize a change to any separate heat or grid exchange. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","SI","kilowatt hour"],"inventory_sha256": "0e5f777f5be2a88d648ae5364f53e5fb11d17458b624e8faba11252cd03d27f0","metadata_sha256": "98019939144019d3dfe8a0ec4e3356b5a740aa4c96fa72623d0870d5661979b8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","SI","kilowatt hour"],"inventory_sha256": "7340d00fd11bb97381a8fe852193dd9caa901d06dde99ebde6af56b90752505a","metadata_sha256": "44b19ae5afd5885ef578bf87c25c1024f5980f33418714a8ed7c5e47a7336866","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -118128,10 +118131,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "fb3508f24ba2b4f7603587925765979eca3d9f3e7c9ca65848a71d290281f615",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 93% of source climate change and 256% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","RO","kilowatt hour"],"inventory_sha256": "d4cc4994745f8b5f7c6a8ee01fb72f342f2a52c30542c9e5158126771d478baf","metadata_sha256": "deb60a996dc4986ba6dd22939f536203cc09860904f63ca8a10169a35c102f0d","reference_outputs": [[1.0,true]]
         },
@@ -131339,10 +131342,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "06f3d3e331c95cb7896a42084a7fdc73699996d5fb3c9a01f64a1fc3e6ef80bb",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 65% of source climate change and 170% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","BG","kilowatt hour"],"inventory_sha256": "42bb177961dd6a7fb33d44dc817480142ce5af6010341727d94ffb12425dc7c5","metadata_sha256": "a5276686540036311f65e76f1f3300b83beec74ca4875280e93903e0da9e4143","reference_outputs": [[1.0,true]]
         },
@@ -263938,9 +263941,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "fae6dc98e6b0552a4093e57cbdb9868dadf85510a1d8d069c08287f3aabb9ee4",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 72% of source climate change and 184% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 36},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "74e5a688d39cc587bc3b6a4919770a5035b066f658a60e64b7b17e66af7b1f9d","metadata_sha256": "fee0ac126aeb96b740b0f67a25c79eba74a39423dda3d8db5c4706fa46179142","reference_outputs": [[1.0,true]]
         },
@@ -313482,10 +313485,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "1befe98ac1b57faa6ba9662f570fd24c7b413b2365c442d80be9a29acfad66e8",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 90% of source climate change and 249% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","IT","kilowatt hour"],"inventory_sha256": "1109f941ebf8f3facad09265ed331f85a7daeff40ab739af99d33f47e20aacfa","metadata_sha256": "78fd9ee035b17afb2be8f3f7266bd5113b4e2f9802ed4ff44b2b21cba9d15419","reference_outputs": [[1.0,true]]
         },
@@ -340078,9 +340081,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "781b4d3dbd681c0c12012b97de2a14f717f3aef3afd383d43f71b294b553417a",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 60% of source climate change and 166% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","MK","kilowatt hour"],"inventory_sha256": "f42729ad7cc3b5a424066f09a42bae6f9d12174751cfd91db2a0c2f0a2804e60","metadata_sha256": "76c8c95f07eb4c8acfd5a81450cde3f99b64d45fdbca4431a1bd23b09f4630c5","reference_outputs": [[1.0,true]]
         },
@@ -358775,18 +358778,21 @@
       }
     },
     "bp-99c1a21c3ea63992": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","BG","megajoule"],"inventory_sha256": "71b636cb27c8b925ef223d6007dc8911e61111ec64bd38e51134932075d8984b","metadata_sha256": "4025a369f15a6b90f74f876c74791631ef536acae7746dc69d11fc19cbe26c53","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
-      "fingerprint": "1c97f838047656d2bf616d118c6a521605bca5f457c4bdeec7c3ec3fffacec35",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "4129f40b6c35f6a054d69562895433b87863a35068957b69c3a22dbea59feda8",
+      "reason": "Use the native BG gas cogeneration electricity instead of the Swiss proxy. Both models supply one positive kilowatt-hour of electricity at the generator busbar, use a 100 MW infrastructure reference and take high-pressure gas. The native model uses its own gas supply and cooling inventory. The native record uses its own regional net electrical efficiency and heat allocation. On a common gas-energy basis the native model assigns about 57% of the source fuel per kilowatt-hour. The native supplier gives 52% of source climate change and 90% of water use in the EF 3.1 screen. These are not impact-equivalent results. This is not delivered grid electricity and does not authorize a change to any separate heat or grid exchange. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","BG","kilowatt hour"],"inventory_sha256": "52f30676b214ab31bdf81f045eb4129db764865c072635a230496b76818627a1","metadata_sha256": "59d6b5faf11eaf64cff9b96e13a6fe8587e5ad44e95ae296c30c967b0ed12d41","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","BG","kilowatt hour"],"inventory_sha256": "c3c68b50415d8d056a7ddaaa47a35ac4b539b739ba28009ca026122230b77227","metadata_sha256": "928fd156ab61ae11c5132e3b0b07c7596d7d123f74cbd0c9e5509e7bebfb99e8","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -393219,9 +393225,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "b7cd4960b3b575a973e53137308b3378214a86ec5aad8c4cba48aee46c7632d7",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 87% of source climate change and 181% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","NO","kilowatt hour"],"inventory_sha256": "9c7435952e2c8fec2a76074c66864bb7b2c449d10fa559e1d3299ae912468300","metadata_sha256": "115172e333c2329c90f98c6af902021ce379cb6df95485b2286d2959fac50510","reference_outputs": [[1.0,true]]
         },
@@ -434542,10 +434548,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "c11cc4ec42e1f56d682737dc1ed65301b4e0fcfafd2055f36de0ca0c0d7ff8a8",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 96% of source climate change and 253% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","ES","kilowatt hour"],"inventory_sha256": "bd98566ac88bca3ca35c4c5a5a48a6b97dff286151031bb39ad257a13ca4dd24","metadata_sha256": "0bf9e3e661d8891e286df0b0b0628c352ce7c7cbdbf4742507f729bd782de10f","reference_outputs": [[1.0,true]]
         },
@@ -442396,9 +442402,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "ceff8147c1133abe1d918f9a128a9dddc00f2ce98e75afaf9f00c98e35b80a66",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 50% of source climate change and 138% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RS","kilowatt hour"],"inventory_sha256": "04b4608d7165186110e262b2b4e20d5663c87c72c54767221948706e800daa75","metadata_sha256": "348fd8ed9038be6a384d4cac290331dc611895d37056436c28caf47f73766077","reference_outputs": [[1.0,true]]
         },
@@ -443483,10 +443489,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "f98255b6bc08dca3614feb8d8b7739bc6899d9a468422f0410e18c9d1d0dbd69",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 76% of source climate change and 198% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","HU","kilowatt hour"],"inventory_sha256": "e6d7e1256e864de2a7451c80b25e72075799e545e7c0ce30fa25fd608e3b851f","metadata_sha256": "7fb0344af40be3d39b1047a32578d2d372ea2d13476cf86c34497b766b01b72c","reference_outputs": [[1.0,true]]
         },
@@ -476577,10 +476583,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "ce3d914f3bc02f5c931289ec5450f3f3c883961c0e7d9a3f207869774f038a23",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 109% of source climate change and 260% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","BE","kilowatt hour"],"inventory_sha256": "7b521a8cf87a5a110574ad0e6aa88c4ac4d6e97c5cca10e20cc7d4b0f751f4ce","metadata_sha256": "1f20b59014cc60a644f4d54d6a1d32f886690580f244b60b9dc6e69bf0c52b35","reference_outputs": [[1.0,true]]
         },
@@ -492918,10 +492924,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["Natural gas, burned in combined cycle plant, best technology","Natural gas, burned in combined cycle plant, best technology","RER","megajoule"],"inventory_sha256": "ccbd405f21c9bbe2391001efc097907c63a63e265671058510d918e2b5168402","metadata_sha256": "b60e650f18f090e073a7599f519612a661f4ae7b30e7ebf8e01352a80485cf77","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "disposition": "reject",
+      "family": "combined-cycle CHP cannot use legacy electricity-only plant",
       "fingerprint": "bd313b721a17b8b60aa93f9620b8570b6abeb01a2376764434520e0cc2e534e5",
-      "reason": "Both references supply electricity from a 400 MW combined-cycle gas plant. The source uses regional CHP and fuel supply. Evidence is still needed for using the German best-technology UVEK power plant for the source region and heat allocation.",
+      "reason": "The source provides high-voltage busbar power from a 400 MW combined-cycle plant with useful heat as a coproduct. The UVEK best-technology model is based on a German station but assumes optimal generation of electricity and does not represent combined heat and power operation. It substitutes the legacy plant and gas supply for the named regional CHP, even though the reference still measures a kilowatt-hour. Reject the legacy candidate. The newer regional CHP aggregates do not isolate the 400 MW combined-cycle class. The native supplier gives 89% of source climate change and 197% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9 (legacy 400 MW case assumes optimal electricity production and excludes the different operating modes). | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 6},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","RU","kilowatt hour"],"inventory_sha256": "c4d8247286f65ad0915ef7f9b080b508aa74379f118c6162ee0de04975b359ac","metadata_sha256": "a7d254e1bfc2f6b9b18b896a50d91ebfef60d9b77b9fc0f2e2e9fb307abdbe84","reference_outputs": [[1.0,true]]
         },
@@ -496346,9 +496352,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "b3ab16268c02542710f4242edfff670eb26f29293279b1bb6d3ad3610402f5c5",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 92% of source climate change and 226% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","CO","kilowatt hour"],"inventory_sha256": "d4056c81c803fe8f41101da8094d6e86cf422f86ba1c194167774f8a80bc3bd3","metadata_sha256": "b5be0e1de723a646313ae592213156135d43753fe410cb7f7f1bf8d088e1f8d2","reference_outputs": [[1.0,true]]
         },
@@ -515928,9 +515934,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "41d5d3be5570d41d6cfe5b4008d8a4a897fbd619b0149d4cc12d84ca8433652f",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 42% of source climate change and 116% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","UA","kilowatt hour"],"inventory_sha256": "d8cb84cca20f9d656cbfa13898395a4892f492a4c20e417d8a60bc166c26d1e7","metadata_sha256": "221123647656a9e507a7d26993ba495c0cdea4c4d2570e9060c5df541f136525","reference_outputs": [[1.0,true]]
         },
@@ -550021,18 +550027,21 @@
       }
     },
     "bp-edd2354baacf32f6": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","PT","megajoule"],"inventory_sha256": "46fef397bbd4341ef4c44894b20db65bca4288b4a1110d8a43ff70caf8a590c1","metadata_sha256": "950228aa1ea83fe6e0f7113f2da5e5d21e74c4f63d77a8a5ac3dcc5887b37db3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
-      "fingerprint": "27aee31a0e1214c9887ccdd1bca19f35390367f18c18b742f2140c46d77495b3",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "1f6b0d6ce5ba7d77502c7110476dae60b4b1fecf956d2695d1fda3f6b0c50de6",
+      "reason": "Use the native PT gas cogeneration electricity instead of the Swiss proxy. Both models supply one positive kilowatt-hour of electricity at the generator busbar, use a 100 MW infrastructure reference and take high-pressure gas. The native model uses its own gas supply and cooling inventory. The native record uses its own regional net electrical efficiency and heat allocation. On a common gas-energy basis the native model assigns about 76% of the source fuel per kilowatt-hour. The native supplier gives 72% of source climate change and 141% of water use in the EF 3.1 screen. These are not impact-equivalent results. This is not delivered grid electricity and does not authorize a change to any separate heat or grid exchange. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","PT","kilowatt hour"],"inventory_sha256": "ea9de52b25b90462aac3bc57406c906c8a05e02077825e75a573699f17520d2c","metadata_sha256": "a20389211546f928be66508dca31badf7eb55eda78e393c304c0df295405f1b2","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","PT","kilowatt hour"],"inventory_sha256": "e48cdada38eb0135c1bdc36fb1ccba5bdda7a8ccbfec68ada9e268b7e844abd4","metadata_sha256": "2273281692d22aca3850f14f891eb8ceab21c03fb1cd029499fe1e9be386e9c4","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -561206,9 +561215,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
+      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
       "fingerprint": "916029364f07cd8eba9e332c5870bc6f071c7045a6221bf90dd83c08cc815b92",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 60% of source climate change and 163% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","BA","kilowatt hour"],"inventory_sha256": "d31b5d84b879feaa15bd4f63ef7e287c8efbe6c3de8f376f99cd101ff74a9f55","metadata_sha256": "34e49f791c1572e8ca9644ced4e013c5e37907e36263d818b1ca624336e8f0f1","reference_outputs": [[1.0,true]]
         },
@@ -586320,18 +586329,21 @@
       }
     },
     "bp-fd9eba724ca8bed6": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","HR","megajoule"],"inventory_sha256": "6fab3a366fb1fdcd01561648960fb17cd6b794eb888a308c08c5cf945701465f","metadata_sha256": "1d34ad4ef6081aa322814147c383b06b64b77a7bcbd7f07125f7eee1bdf0c71c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "cogeneration electricity voltage and plant",
-      "fingerprint": "5cccdac306b64a3831cd94cd96e95ef22534c6949835fa63f391b9f633d5ee8d",
-      "reason": "Both references supply electricity from conventional natural gas cogeneration. The native Swiss plant uses its own efficiency and high-pressure gas supply. Evidence is needed for using it as a proxy for the source generating region and gas network.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "91aaff76ed58c2d2beae5608db8d1dc1c77da00c009a7c749b05693d578c3a3e",
+      "reason": "Use the native HR gas cogeneration electricity instead of the Swiss proxy. Both models supply one positive kilowatt-hour of electricity at the generator busbar, use a 100 MW infrastructure reference and take high-pressure gas. The native model uses its own gas supply and cooling inventory. The Croatian native record gives a regional net electrical efficiency without stating a separate exergy adjustment. On a common gas-energy basis the native model assigns about 73% of the source fuel per kilowatt-hour. The native supplier gives 77% of source climate change and 387% of water use in the EF 3.1 screen. These are not impact-equivalent results. This is not delivered grid electricity and does not authorize a change to any separate heat or grid exchange. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "732f267c009f3c804912cb7222672dfb190b8123e5cfbcadafaa32fe3305bb27","metadata_sha256": "007a9e73b0b34ada6e26d0e68093995c15ccf8fc4317d9d2e4cb88716ca4593a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","HR","kilowatt hour"],"inventory_sha256": "63ee3f2f9f5f3e66a68755c85a124c0a7b864c47251f0559a596b93f193d11b6","metadata_sha256": "192e30d20056ba2f1896b105047d21259d106868461d1f5f76904e672d8546d8","reference_outputs": [[1.0,true]]
         }
       }
     },
