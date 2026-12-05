@@ -90,6 +90,41 @@ def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_
     assert archived["technosphere_information_loss"]
 
 
+def test_sichuan_calcium_chloride_purchase_does_not_approve_the_fluoride_credit():
+    key = "bp-0cbbd373574b3465"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (approval,) = [
+        alternative
+        for alternative in decision["native_alternative"]
+        if any(owner["code"] == "rawclic-reviewed-0457" for owner in alternative["foregrounds"])
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(key)["source"], "type": "technosphere", **approval["exchange_match"]}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+
+    def run(*exchanges):
+        original = InventoryDocument(
+            data=[{**identity, "code": owner["code"], "exchanges": [production, *exchanges]}],
+            context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+        )
+        return original, execute_background_migration(original, TARGET, provider, policy)
+
+    original, result = run(purchase)
+    assert result.succeeded, result.report.to_json()
+    exchange = result.value.data[0]["exchanges"][1]
+    assert exchange["name"] == "Calcium chloride, CaCl2, at regional storage"
+    assert exchange["amount"] == original.data[0]["exchanges"][1]["amount"]
+
+    credit = {**purchase, "amount": -purchase["amount"], "comment": "Calcium fluoride coproduct credit"}
+    original, refused = run(purchase, credit)
+    assert not refused.succeeded and refused.value is original and not refused.report.changes
+    (finding,) = [i for i in refused.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["rule_id"] == key and finding.details["disposition"] == "outside_foreground_scope"
+
+
 def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     family = "glacial acetic acid not established by native 98-percent inventory"
