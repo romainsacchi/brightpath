@@ -157326,21 +157326,10 @@
       }
     },
     "bp-434f170fb4106a3a": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wet waste treatment",
       "fingerprint": "f41eaa50936911fec35f494eb6919eec1c38f128a74c41678f7466586d2cba75",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (record 1407, negative electric arc furnace dust)",
-        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., cast iron foreground)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (residual-material landfill)",
-        "Exact ecoinvent 3.12 landfill branches and UVEK 2025 waste-specific landfill."
-      ],
-      "foregrounds": [
-        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
-        }
-      ],
-      "reason": "The vanadium-bearing cast iron inventory sends electric arc furnace dust to disposal by kilogram. Both migrated markets send their waste to residual-material landfill. Use native disposal of unalloyed electric arc furnace dust at the landfill gate. Preserve the recorded waste mass and convert it to positive treatment demand. Moisture, leachate and landfill operations follow the native proxy. Market collection and freight are outside the plant-gate treatment.",
+      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The former scope covered the Highveld cast-iron foreground only. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for electric arc furnace dust","electric arc furnace dust","Europe without Switzerland","kilogram"],"inventory_sha256": "9d254b0c755caa0c39cafafc4b7e355713fae92fc0f84233316819351405eae6","metadata_sha256": "a78c37a6b744aa8ad68a5594a194d93e474aa142d8f092b6cad726429f2d2666","reference_outputs": [[-1.0,true]]
         },
@@ -169487,21 +169476,10 @@
       }
     },
     "bp-48a25254b225ab37": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wet waste treatment",
       "fingerprint": "c8338ce54547a3884292cdb6d4b24fcb100c229080c12507807d033d0a6674b5",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (record 1407, negative electric arc furnace dust)",
-        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., cast iron foreground)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (residual-material landfill)",
-        "Exact ecoinvent 3.12 landfill branches and UVEK 2025 waste-specific landfill."
-      ],
-      "foregrounds": [
-        {"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]
-        }
-      ],
-      "reason": "The vanadium-bearing cast iron inventory sends electric arc furnace dust to disposal by kilogram. Both migrated markets send their waste to residual-material landfill. Use native disposal of unalloyed electric arc furnace dust at the landfill gate. Preserve the recorded waste mass and convert it to positive treatment demand. Moisture, leachate and landfill operations follow the native proxy. Market collection and freight are outside the plant-gate treatment.",
+      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The former scope covered the Highveld cast-iron foreground only. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for electric arc furnace dust","electric arc furnace dust","RoW","kilogram"],"inventory_sha256": "286fcdc06f28f7bf060d1ea49d8d893c615c6eca1c636e4f4c81dcf33fa511c6","metadata_sha256": "f89b8e178b6f06969e8f570a1a03af79d2864f94b780d388790b10abb28eff36","reference_outputs": [[-1.0,true]]
         },
@@ -205871,7 +205849,6 @@
       }
     },
     "bp-585d406274212d17": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -205964,21 +205941,13 @@
         {"exchange_counts": {"biosphere": 55,"production": 1,"technosphere": 9},"identity": ["Transport, freight, rail, diesel, with particle filter","Transport, freight, rail, diesel, with particle filter","CH","ton kilometer"],"inventory_sha256": "3c110f682596bb23b0f791828599db67f3892e852c35030250816ac722f5bb87","metadata_sha256": "3391881600fc99131cad955d6c666745ea40352b2f3b88ea2d6d947faaf76d36","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts":{"biosphere":51,"production":1,"technosphere":2},"identity":["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256":"2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "residue collection and treatment",
       "fingerprint": "c6ae3c7b15a4c3b3261b63a37f615db7de6ff2f6743d145e608549f4c6c4ba27",
-      "native_alternative": {
-        "evidence": ["https://zenodo.org/records/24278693 (record 1407, dust from the cast-iron operation)","https://doi.org/10.1021/acs.est.8b02073 (cast iron process and dust)","Exact ecoinvent 3.12 Swiss dust landfill branch and UVEK 2025 waste-specific landfill."
-        ],
-        "foregrounds": [{"code": "7fbfb934cfe474030f109b470e2a7971","identity": ["vanadium pentoxide bearing cast iron, production","vanadium pentoxide bearing cast iron","ZA","kilogram"]}
-        ],
-        "reason": "The Swiss market share of the reviewed cast-iron dust follows the same residual-landfill treatment as the other migrated shares. Use native unalloyed electric arc furnace dust landfill at the archived wet-mass basis. Keep the archived kilogram demand with the treatment sign and use the native moisture and leachate model. The native gate-to-disposal service omits the source market freight.",
-        "target_witness": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]]
-        }
-      },
-      "reason": "The exact market retains the reviewed residue treatment and freight. All nested operating, landfill and release dependencies are included. The native transport and landfill components retain their reviewed geographic and technology choices. The Swiss quarry supplies the same small sand input used in landfill construction. Its supply model replaces the source market’s road and rail delivery for that input.",
+      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The older helper stays archived and lacks verified public-only recipe provenance. Do not fall back to it when removing the native alternative. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for electric arc furnace dust","electric arc furnace dust","CH","kilogram"],"inventory_sha256": "db0d4c81385f30591fc2cb0df6e1dc8bddf2319b4abd5c231e8c827230c1b261","metadata_sha256": "0b138d6ca47a8688a7bbb29bd347d4f8871d92d9607e0e82428ae691ce9e1273","reference_outputs": [[-1.0,true]]
         }
@@ -450541,7 +450510,6 @@
       }
     },
     "bp-c18ecb96190b0d92": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -450622,16 +450590,13 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","CH","kilogram"],"inventory_sha256": "e82e54cf92490c82a2cb0618b651b268abe22657daf0ca724799b6040e6cc011","metadata_sha256": "2df6257a30aae3002588c798b2fb2382dd30e1da0bf8a670a2127c56fff98dae","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts":{"biosphere":51,"production":1,"technosphere":2},"identity":["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256":"2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "source-specific residue landfill",
       "fingerprint": "1a1781aa5dc1ab8104683dba030f5d21bd851f8cdc958ab981a0d4ea5aba38af",
-      "native_alternative": [
-        {"evidence": ["https://zenodo.org/records/24278693 (records 1407 and 1417)","https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S12, common cast iron and vanadium slag process)","https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf (section 4.20.2, unalloyed furnace dust)"],"foregrounds": [{"code": "7e96da2b80521f2dace4460c79f852ec","identity": ["vanadium slag production","vanadium slag","ZA","kilogram"]}],"reason": "Use native Swiss residual landfill for the unalloyed furnace dust in the archived Highveld vanadium slag process, consistent with the reviewed dust market for its cast-iron coproduction. Keep the recorded waste mass and express it as positive treatment demand. The native inventory includes landfill operation, infrastructure and releases. Its specified water content, dust composition and release assumptions represent the treatment model. The foreground provides no measured moisture basis, so apply no dry-mass adjustment.","target_witness": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]]}
-        }
-      ],
-      "reason": "The helper treats the named residue after it has been generated. It preserves the source-specific releases and reviewed quantities of operating services. The native landfill operation and infrastructure use their own geographical assumptions. The Swiss quarry supplies the same small sand input used in landfill construction. Its supply model replaces the source market’s road and rail delivery for that input.",
+      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The older helper stays archived and lacks verified public-only recipe provenance. Do not fall back to it when removing the native alternative. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 77,"production": 1,"technosphere": 20},"identity": ["treatment of electric arc furnace dust, residual material landfill","electric arc furnace dust","CH","kilogram"],"inventory_sha256": "9e69bc3d81e821caa3e1f929c95522fe6e9240fcb888c294b17e20701f6a4751","metadata_sha256": "f1400a5291f415f1a176b1bcc4c274a6d2d77b91215e2bdc6f8c3d4cc2ca390c","reference_outputs": [[-1.0,true]]
         }

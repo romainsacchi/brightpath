@@ -2,13 +2,13 @@
 
 import hashlib
 import json
-from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
 from brightpath import TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.migrations.schema import intern_review
+from scripts.archive_uvek_unreferenced_reviews import refresh_forward_coverage
 from scripts.review_clic_supplier_endpoints import _reviewed_premise_cast_iron_waste, apply_clic_supplier_endpoints
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,17 +59,4 @@ def apply_eaf_dust_market_39_review(resource, root=ROOT):
     for parent, compiled in pending:
         parent.clear()
         parent.update(deepcopy(compiled))
-    resource["coverage"]["mapping_methods"] = dict(
-        sorted(Counter(r["mapping_method"] for r in resource["replace"]).items())
-    )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(r["confidence"] for r in resource["replace"]) / len(resource["replace"]), 6
-    )
-    dispositions = Counter(
-        "recipe" if "recipe_ref" in r["target"] else r.get("classification", "unclassified")
-        for r in resource["replace"]
-    )
-    dispositions["omitted"] = sum(r.get("approved_omission", False) for r in resource["delete"])
-    if resource["coverage"].get("unresolved_identities"):
-        dispositions["unresolved"] = resource["coverage"]["unresolved_identities"]
-    resource["coverage"]["dispositions"] = dict(dispositions)
+    refresh_forward_coverage(resource)

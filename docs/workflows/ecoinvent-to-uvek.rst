@@ -17613,19 +17613,29 @@ The vanadium slag inventory's legacy coal market splits across several
 regions during version migration. Site records describe local South
 African kiln coal for the common cast-iron and slag process. Its scoped
 approval uses native South African regional-storage supplies and preserves
-the total coal mass. The cast-iron inventory sends all three migrated
-shares of its dust market to native residual landfill for unalloyed
-electric arc furnace dust. The magnetite record uses native hazardous
+the total coal mass. The magnetite record uses native hazardous
 incineration for its spent solvent and mineral oil at the recorded masses.
 The earlier review of the combined waste quantities remains open.
 `UNIDO, Highveld process and local coal <https://downloads.unido.org/ot/46/88/4688726/00001-10000_05284.pdf#page=23>`_,
 `Published CLIC archive, records 1407, 1415 and 1417 <https://zenodo.org/records/24278693>`_.
 
-The vanadium-slag inventory (1417) uses that same native facility for
-its direct furnace-dust disposal exchange. Keep the recorded mass as
-positive treatment demand. The native service uses its own landfill
-operation, dust moisture and release assumptions. The vanadium
-pentoxide inventory (1405) uses the complete European diesel lorry
+The author ILCD files give the cast-iron and vanadium-slag inventories
+(1407 and 1417) the same dust waste flow, negative input amount and
+default provider identifier. This confirms a waste-treatment demand
+without identifying a substitute landfill. The approved native landfill
+links for both inventories are withdrawn. The UVEK report introduces
+a 1 mg/kg chromium VI revision, but also prints much larger release
+terms. Only the larger surface-water and groundwater terms occur in
+the native UVEK 2025 inventory and the checked UVEK 2026 import.
+They account for about 63% of the screened carcinogenic toxicity
+and 44% of freshwater ecotoxicity of the landfill. Leave the recorded
+waste masses unchanged and require a verified treatment inventory.
+Do not silently reinstate older helper recipes that lack confirmed
+public-only provenance.
+`Weber et al., archived ILCD model and supporting information <https://zenodo.org/records/10589869>`_,
+`UVEK steel inventory, section 6.2 and Table 42 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79>`_.
+
+The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
 `Weber et al., Tables S12 and S14 <https://doi.org/10.1021/acs.est.8b02073>`_,

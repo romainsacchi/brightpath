@@ -43,6 +43,19 @@ def foreground(*exchanges):
     )
 
 
+def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
+    ids = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in ids))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    assert all("1 mg/kg chromium VI revision" in issue.message for issue in blocked)
+
+
 def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
     ids = (
         "bp-8dbc88c61473a21a",
@@ -2757,7 +2770,7 @@ def test_reviewed_supplier_reaches_both_uvek_releases(release):
         pytest.param("bp-10bc75f676e0a9b4", "reject", id="recycled-flakes-helper-to-fleece-energy"),
         pytest.param("bp-81a681f3cf44064c", "reject", id="polypropylene-mix-to-incineration"),
         pytest.param("bp-0329b6ad1f417fd3", "reject", id="pet-collection-container-to-construction-sorting"),
-        pytest.param("bp-434f170fb4106a3a", "outside_foreground_scope", id="residual-landfill-unreviewed-use"),
+        pytest.param("bp-434f170fb4106a3a", "reject", id="eaf-dust-landfill-chromium-balance"),
         pytest.param("bp-121a07b9bf0b887a", "pending", id="canadian-rolling-sludge-helper-loss"),
         pytest.param("bp-0c8337f4e655b1fc", "pending", id="row-rolling-sludge-helper-loss"),
         pytest.param("bp-f06cc703900ba298", "reject", id="mapochs-bof-landfill-chromium-balance"),
