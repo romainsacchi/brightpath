@@ -22056,6 +22056,37 @@ used by mass. It retains the fatty-acid input quantity but has its own
 feedstock, utility and ingredient-delivery assumptions. It is not a
 regional impact proxy or an approval for a delivered market.
 
+The lightweight coated and uncoated supercalendered paper links
+extend the existing European mill matches to the Québec and
+rest-of-world production copies. Their defining fillers and additives
+and their manufacturing electricity demand match the European source
+recipe. The native models use their own chemical pulp, virgin and
+recovered fibre mixes, energy, inbound freight and residue treatment.
+Four delivered paper markets are matched to those mill-gate suppliers
+as generic proxies. Their separate finished-paper delivery is omitted.
+It accounted for at most 4.7% of any screened EF 3.1 indicator for the
+European markets, and 9% for the rest-of-world markets. This does not
+approve a specific recycled-content grade or delivery route.
+
+The global stone groundwood pulp market buys from two versions of the
+same mechanical pulp recipe and has no separate delivery or release.
+Both it and the rest-of-world mill use the existing native European
+stone groundwood pulp by kilogram. The regional wood, electricity,
+inbound freight and waste-treatment chains still differ.
+
+The other two mechanical pulp routes are not interchangeable with
+their older native candidates. A separate, substantial untreated-wood
+treatment demand appears in both chemi-thermomechanical and
+thermomechanical pulp from ecoinvent 3.7 onward. The change report
+describes biogenic carbon balancing and papermill heat revisions. The
+direct comparison confirms the older native inputs do not include
+the same residue treatment. Reject the European and rest-of-world
+producer matches and the two global markets that inherit those
+producer recipes. Keep the pulp, waste and heat boundaries separate
+until a compatible model is verified.
+`Ecoinvent pulp and paper inventory scope <https://support.ecoinvent.org/pulp-and-paper>`_,
+`Ecoinvent 3.7.1 change report, sections 4.5 and 9.4 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf>`_.
+
 The wood-heat review separates ordinary boilers from the 2014
 forest-chip boilers with electrostatic particulate control. Five
 rest-of-world links can reuse native heat by useful megajoule. They

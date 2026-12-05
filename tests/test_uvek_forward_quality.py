@@ -43,6 +43,56 @@ def foreground(*exchanges):
     )
 
 
+def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
+    groups = {
+        "Paper, woodcontaining, LWC, at plant": (
+            "bp-18b3c63fd780a0fb",
+            "bp-74b8ebabc22a6d77",
+            "bp-051e4ca6fc5d9f6b",
+            "bp-de6fddfdfa8da2f1",
+        ),
+        "Paper, woodcontaining, supercalendred (SC), at plant": (
+            "bp-8bd5df117aac1074",
+            "bp-aec7baa508760161",
+            "bp-791a04ea55db4a54",
+            "bp-7f35c81858ea066d",
+        ),
+        "Stone groundwood pulp, SGW, at plant": ("bp-e0bc9ff1cae5d488", "bp-71107ba85407e898"),
+    }
+    cases = [(name, rule(key)) for name, ids in groups.items() for key in ids]
+    original = foreground(
+        *({**row["source"], "type": "technosphere", "amount": i + 0.5} for i, (_, row) in enumerate(cases))
+    )
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
+        (destination, "kilogram", i + 0.5) for i, (destination, _) in enumerate(cases)
+    ]
+    assert original.data == before
+
+
+def test_pulp_links_that_lose_the_residue_treatment_cannot_run():
+    ids = (
+        "bp-587a2796fdd68658",
+        "bp-5d5d3cc3ce9e9036",
+        "bp-179ac987680d246a",
+        "bp-56a8c7c55ee08190",
+        "bp-967675e971d76c0d",
+        "bp-38473562c786f0e4",
+    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in ids))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert all(
+        issue.details["disposition"] == "reject" and "untreated-wood treatment" in issue.message for issue in blocked
+    )
+
+
 def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     ids = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in ids))

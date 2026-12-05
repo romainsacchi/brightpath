@@ -10295,10 +10295,14 @@
       }
     },
     "bp-051e4ca6fc5d9f6b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":37},"identity":["paper production, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","RER","kilogram"],"inventory_sha256":"1b10ed1ae319aac7222a7331b0427ae428213b4469a63417559c2ba0df16a8cb","metadata_sha256":"fe9e793f9688b87cb938af0a5f975616ee4382d4d75fc928e3b6a50ad158f758","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "8183ddc894800ba1277e845f3e135cfa8f12275c055a4e83fd0daaea5208053f",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "fingerprint": "3d449df69dcbe046911a8d2f740089d486946f48962c714d1315f180eb281595",
+      "reason": "The market buys one kilogram of the named finished paper grade from the already reviewed regional copies of the same mill formulation. Use the corresponding native mill-gate paper. Omit separately modelled finished-product delivery, whose maximum share in the 16 screened EF 3.1 categories was 4.0 percent. Retain the native upstream freight, which is not equivalent to that delivery. This is a generic supply proxy, not a match for specified freight, local fibre sourcing, utility mix or recycled content. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for paper, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","RER","kilogram"],"inventory_sha256": "e995faa28e41f38989a32c8f7ffb8368a441bd8fb5261ccb56cd795895ef847c","metadata_sha256": "ed1b810cec9f33f0ba24918c0d57bc2e65c2c15b65e463d2444ea893b306f64c","reference_outputs": [[1.0,true]]
         },
@@ -53837,10 +53841,10 @@
       }
     },
     "bp-179ac987680d246a": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "930a313e2b87cf95a0cea0dc282aa6e9b992521b268b0088ccf591d898092f5c",
-      "reason": "The source market passes through a regional mix of pulp producers. The UVEK process supplies the named European pulp. Evidence that its fibre and energy model represents the observed production mix is needed.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The global market adds no separate delivery, but both producer branches use the updated residue treatment. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for chemi-thermomechanical pulp","chemi-thermomechanical pulp","GLO","kilogram"],"inventory_sha256": "d575c8bd319a32ab7da731257445e7a637969f3ecfd0458086f085f70f3c3557","metadata_sha256": "47305e0a8310139a7dc7d46c59fd30957f27f3fdf8319e74bcf0cef2e90a54a0","reference_outputs": [[1.0,true]]
         },
@@ -57216,10 +57220,11 @@
       }
     },
     "bp-18b3c63fd780a0fb": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "f5cb68a56040db80c1a7c3b5a7b1b9abf9105529173acd419af73187b2e2c369",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "33f042daa342b75dc395c30ad4fadbcd8db36758988eca0aff3ac47f4836d06a",
+      "reason": "The CA-QC source is a documented regional copy of the reviewed European lightweight coated paper production inventory. Exact comparisons confirm its defining kaolin, starch, latex and carboxymethyl cellulose inputs and mill electricity demand, with small differences in some filler quantities. Use the corresponding native finished paper at the mill by kilogram. The native model uses its own shares of chemical pulp, virgin fibre and recovered paper, utility supply, inbound freight and residue treatment. This preserves the paper grade, not the original mill furnish or regional impact profile. It does not cover a specified recycled-content grade or final delivery. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 32},"identity": ["paper production, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","CA-QC","kilogram"],"inventory_sha256": "e2974352284731d64aaaa3e0494fc203a9a11d81ca54504e9ad15cfb30d852fe","metadata_sha256": "1e452ac7a8389b9cf874ecf97cc3848e5ab1977aec4279f17b1839a0cf09c7c3","reference_outputs": [[1.0,true]]
         },
@@ -130711,10 +130716,10 @@
       }
     },
     "bp-38473562c786f0e4": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "8a395c51fd2c83d711ba907dbbac66b0c467f2e000c82a2c4a0c8c45b219510f",
-      "reason": "The source market passes through a regional mix of pulp producers. The UVEK process supplies the named European pulp. Evidence that its fibre and energy model represents the observed production mix is needed.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The global market adds no separate delivery, but both producer branches use the updated residue treatment. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for thermo-mechanical pulp","thermo-mechanical pulp","GLO","kilogram"],"inventory_sha256": "d4c386a42333616d2a2b7b99d0ceb4e3089fb73e99f841c947717cf9266a2e58","metadata_sha256": "e8c3e02d7e7cad5e4511b4e945ccd871b9b126e8cae79db19169113412dce54a","reference_outputs": [[1.0,true]]
         },
@@ -202260,11 +202265,10 @@
       }
     },
     "bp-56a8c7c55ee08190": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "479354c2dcb703dcd0e692777591f7931051769eaf542bd63b309075b978dc8e",
-      "reason": "Both references supply the same European mechanical-pulp process. The refining electricity and peroxide match. The UVEK model selects different wood suppliers, heat sources, and disposal routes for mill residues.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The separate untreated wood treatment reaches 7 percent of at least one screened source indicator. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["thermo-mechanical pulp production","thermo-mechanical pulp","RER","kilogram"],"inventory_sha256": "c1eeab17195552193394279ce6fbb585b22364ca7c3e529141c902304fb8b617","metadata_sha256": "b33db3d263e54e74f61bb4afc5b239d9b7a4ff5b124695e13b7e13701183f23f","reference_outputs": [[1.0,true]]
         },
@@ -206172,11 +206176,10 @@
       }
     },
     "bp-587a2796fdd68658": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "160373278ea30a92381878f39a622bec34f252b4de521be8bdf31f3fb15724d8",
-      "reason": "Both references supply the same European mechanical-pulp process. The refining electricity and peroxide match. The UVEK model selects different wood suppliers, heat sources, and disposal routes for mill residues.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The separate untreated wood treatment reaches 8 percent of at least one screened source indicator. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 19},"identity": ["chemi-thermomechanical pulp production","chemi-thermomechanical pulp","RER","kilogram"],"inventory_sha256": "40e70083f43895e95accb1a8cdd6df5143c500c2ca7417a715ca22e30ea54333","metadata_sha256": "5807801c3a4203f474ff86859065cdbda7a84dce77a83fb15adcd9add080ab3f","reference_outputs": [[1.0,true]]
         },
@@ -218598,10 +218601,10 @@
       }
     },
     "bp-5d5d3cc3ce9e9036": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "204c73695deb173c3dad0ea29b5bc749d35e20d8ec869166077618a60f0bdf43",
-      "reason": "The source and target supply pulp made by the same process. Evidence for using European wood suppliers and refining energy in place of the specified regional production model is still open.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The separate untreated wood treatment reaches 51 percent of at least one screened source indicator. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 50},"identity": ["chemi-thermomechanical pulp production","chemi-thermomechanical pulp","RoW","kilogram"],"inventory_sha256": "b6ac362eaf89da8337e89979f7fd8e296be5c2e31daf1048044ccccdb5143a73","metadata_sha256": "7b98cce02a7b3013fb1c4fb81352bb87b2e8808566e2368550fb04764bdc1ea0","reference_outputs": [[1.0,true]]
         },
@@ -266297,10 +266300,15 @@
       }
     },
     "bp-71107ba85407e898": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":11,"production":1,"technosphere":47},"identity":["stone groundwood pulp production","stone groundwood pulp","RoW","kilogram"],"inventory_sha256":"6ddfe15210bd35f46c69138cdd54263ef260bfb45587e9e692c2332fc2780b75","metadata_sha256":"be377c078da3aa5a794e0e23a1a2e29f774b6577f90c1399fe1486c9df5dcbfb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":11,"production":1,"technosphere":17},"identity":["stone groundwood pulp production","stone groundwood pulp","RER","kilogram"],"inventory_sha256":"420ad40883e7a613f9f36b0893e84c652a1f72b3a58e9beb7c114cdf50134fa9","metadata_sha256":"5fd1520b99cb2cfe188bb33f9b91961797ebbe6f9dacbba57aa329981a91564a","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "paper pulp",
-      "fingerprint": "87e22a384a4abb238af5cdec201af00deb927719b1b047c169f077b5a4b8b4da",
-      "reason": "The source market passes through a regional mix of pulp producers. The UVEK process supplies the named European pulp. Evidence that its fibre and energy model represents the observed production mix is needed.",
+      "fingerprint": "b791eeee02a5e095f206a1aa25c35f8499c99848c551c2439250514111a9f1cd",
+      "reason": "The global stone groundwood pulp market purchases one kilogram of the same reviewed RER and rest-of-world stone grinding inventories. It adds no separate delivery, losses or releases. Both producer grades use the same native European plant proxy. Preserve positive kilograms, without replacing this commodity with one of the other mechanical pulp routes. Native wood and electricity sourcing, inbound freight and waste treatment remain different. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for stone groundwood pulp","stone groundwood pulp","GLO","kilogram"],"inventory_sha256": "472f53f8ca25ced476a25f4283f2e4b00624ca8459da34bcd0f2d1d75731af9e","metadata_sha256": "b437f403e52506fb0c27c3aa71b2bdef7753f8dc4a77d9f25960c9ca42b053f6","reference_outputs": [[1.0,true]]
         },
@@ -274626,10 +274634,11 @@
       }
     },
     "bp-74b8ebabc22a6d77": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "33b790952ff29e7e87932a20b5dc317d4af835022154928727204a7e1de002af",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "e2281f8ba854e1b1eff8acfb5a46939b1e7c2cd6e4a01738a69aaeb5c18e7f4f",
+      "reason": "The RoW source is a documented regional copy of the reviewed European lightweight coated paper production inventory. Exact comparisons confirm its defining kaolin, starch, latex and carboxymethyl cellulose inputs and mill electricity demand, with small differences in some filler quantities. Use the corresponding native finished paper at the mill by kilogram. The native model uses its own shares of chemical pulp, virgin fibre and recovered paper, utility supply, inbound freight and residue treatment. This preserves the paper grade, not the original mill furnish or regional impact profile. It does not cover a specified recycled-content grade or final delivery. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 48},"identity": ["paper production, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","RoW","kilogram"],"inventory_sha256": "145d373496b969fbe2f53fac29493ca1b4f1e454c8f3ca1a575f80754627763f","metadata_sha256": "07d9924b89f7f574947cd79b83690090f9ef0baaa0b40408e2eeb6aad6f05301","reference_outputs": [[1.0,true]]
         },
@@ -286060,10 +286069,14 @@
       }
     },
     "bp-791a04ea55db4a54": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":35},"identity":["paper production, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","RER","kilogram"],"inventory_sha256":"82a18e04bf382804895f70952c9caab6aecfd682fedddda94f4a287ef4c3ccbe","metadata_sha256":"30b8a6ba85bd55d78c7d67f23176ccecedb5e5f7b78419dfa9ace2f9f78eaa3e","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "8bfbc6a3ebed5e14df88a679fefdcc4a6c58739872b0beb029199157934e54fe",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "fingerprint": "d751475982031ea361b9bcbb7b11f62114bd652ddf50d97d0396989b52da2cd2",
+      "reason": "The market buys one kilogram of the named finished paper grade from the already reviewed regional copies of the same mill formulation. Use the corresponding native mill-gate paper. Omit separately modelled finished-product delivery, whose maximum share in the 16 screened EF 3.1 categories was 4.6 percent. Retain the native upstream freight, which is not equivalent to that delivery. This is a generic supply proxy, not a match for specified freight, local fibre sourcing, utility mix or recycled content. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for paper, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","RER","kilogram"],"inventory_sha256": "2ce4f24cc4d79fa6294d83764a77d0a2f47c7941124095dcbffeab0caa95d841","metadata_sha256": "08dbe36657fde79fcba95d19f88056cc790b90d12e739cedca13ab8756d7e2f7","reference_outputs": [[1.0,true]]
         },
@@ -299477,10 +299490,15 @@
       }
     },
     "bp-7f35c81858ea066d": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":48},"identity":["paper production, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","RoW","kilogram"],"inventory_sha256":"9bcb47f2748397501a9b595519ff48bf94f9776cb80dfec7464008d6941dbb2b","metadata_sha256":"911325f01ed38ed29c85b800f94901b19a390546c63463bb6563d79d3a36eeef","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":32},"identity":["paper production, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","CA-QC","kilogram"],"inventory_sha256":"b64255913b3d3b26c152b98efb5364caf3911c68f8614b5cb5ff1f6e9f0f190a","metadata_sha256":"d856a0cbbe5b972032b10f8e0ab4205578e1bc91ccbde437ed4798f218b0fbd4","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "2e5ef8f9a8155f02ef45e52ac494e6df9eb269d21b20b0b50d50a818c17ccc01",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "fingerprint": "b710120fd732183a8b10bdd82d702b1d64d8970517486b2947c3f872ef754549",
+      "reason": "The market buys one kilogram of the named finished paper grade from the already reviewed regional copies of the same mill formulation. Use the corresponding native mill-gate paper. Omit separately modelled finished-product delivery, whose maximum share in the 16 screened EF 3.1 categories was 9.0 percent. Retain the native upstream freight, which is not equivalent to that delivery. This is a generic supply proxy, not a match for specified freight, local fibre sourcing, utility mix or recycled content. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for paper, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","RoW","kilogram"],"inventory_sha256": "ea617546cb0252eb65849cdad3da95c03c4e3fd57c85f5e8a8e096d4a69def6a","metadata_sha256": "09f1a906accae416378400eae257b13e46115f61d9bdec0410a55548f2d6ef51","reference_outputs": [[1.0,true]]
         },
@@ -327461,10 +327479,11 @@
       }
     },
     "bp-8bd5df117aac1074": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "7a04bc04cfcc89da672bfa430011ccc1d07fb4c7e9476ad7e6d24603eb5801a3",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "4cb8389145dc0139bb33448112550c7feae58579f30158326cf4889d242a75e1",
+      "reason": "The CA-QC source is a documented regional copy of the reviewed European uncoated supercalendered paper production inventory. Exact comparisons confirm its defining mineral fillers, starch and malusil inputs and mill electricity demand, with small differences in some filler quantities. Use the corresponding native finished paper at the mill by kilogram. The native model uses its own shares of chemical pulp, virgin fibre and recovered paper, utility supply, inbound freight and residue treatment. This preserves the paper grade, not the original mill furnish or regional impact profile. It does not cover a specified recycled-content grade or final delivery. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 32},"identity": ["paper production, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","CA-QC","kilogram"],"inventory_sha256": "b64255913b3d3b26c152b98efb5364caf3911c68f8614b5cb5ff1f6e9f0f190a","metadata_sha256": "d856a0cbbe5b972032b10f8e0ab4205578e1bc91ccbde437ed4798f218b0fbd4","reference_outputs": [[1.0,true]]
         },
@@ -350750,10 +350769,10 @@
       }
     },
     "bp-967675e971d76c0d": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "paper pulp",
       "fingerprint": "d898320f0aae35d09820e91b35f26bc0fecc6ceb7d98c1b2868c71c64a1d460b",
-      "reason": "The source and target supply pulp made by the same process. Evidence for using European wood suppliers and refining energy in place of the specified regional production model is still open.",
+      "reason": "The ecoinvent 3.7 and 3.7.1 changes rebalance biogenic carbon and update papermill heat in these pulp families. The separate untreated wood treatment reaches 55 percent of at least one screened source indicator. Exact read-only inventories show a large untreated-wood treatment demand from 3.7 onward which is absent from the corresponding native older model. They retain the pulp type but disagree on a material mill-residue exit. Do not assume the older native wood and heat inventories already cover that treatment. This candidate is rejected until the waste and energy balance is reconciled. This does not establish an error in either dataset or reject stone groundwood pulp. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=32 (section 4.5, biogenic carbon balancing) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=83 (section 9.4, mill heat and pulp updates) | Read-only comparison of exact ecoinvent 3.6, 3.7, 3.7.1 and 3.12 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 50},"identity": ["thermo-mechanical pulp production","thermo-mechanical pulp","RoW","kilogram"],"inventory_sha256": "443bbf27fa591e9f6a0c5454cf2c790862638a3379373edf3e17f4e9eda8f19a","metadata_sha256": "d9a2ba9ca9d952ab760c66fc1a6bb56cd78fca21055ea9137746440405f64f3f","reference_outputs": [[1.0,true]]
         },
@@ -406847,10 +406866,11 @@
       }
     },
     "bp-aec7baa508760161": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "3e685fbf69b32941f0f01fcbf0ba8177738d16a57d8ee7cdbd3708b8e1734224",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "62e71c5159e7b7023dbf0212d2c4d642fd6511a48ecf325264671b3230dce401",
+      "reason": "The RoW source is a documented regional copy of the reviewed European uncoated supercalendered paper production inventory. Exact comparisons confirm its defining mineral fillers, starch and malusil inputs and mill electricity demand, with small differences in some filler quantities. Use the corresponding native finished paper at the mill by kilogram. The native model uses its own shares of chemical pulp, virgin fibre and recovered paper, utility supply, inbound freight and residue treatment. This preserves the paper grade, not the original mill furnish or regional impact profile. It does not cover a specified recycled-content grade or final delivery. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 48},"identity": ["paper production, woodcontaining, supercalendered","paper, woodcontaining, supercalendered","RoW","kilogram"],"inventory_sha256": "9bcb47f2748397501a9b595519ff48bf94f9776cb80dfec7464008d6941dbb2b","metadata_sha256": "911325f01ed38ed29c85b800f94901b19a390546c63463bb6563d79d3a36eeef","reference_outputs": [[1.0,true]]
         },
@@ -515037,10 +515057,15 @@
       }
     },
     "bp-de6fddfdfa8da2f1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":48},"identity":["paper production, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","RoW","kilogram"],"inventory_sha256":"145d373496b969fbe2f53fac29493ca1b4f1e454c8f3ca1a575f80754627763f","metadata_sha256":"07d9924b89f7f574947cd79b83690090f9ef0baaa0b40408e2eeb6aad6f05301","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":32},"identity":["paper production, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","CA-QC","kilogram"],"inventory_sha256":"e2974352284731d64aaaa3e0494fc203a9a11d81ca54504e9ad15cfb30d852fe","metadata_sha256":"1e452ac7a8389b9cf874ecf97cc3848e5ab1977aec4279f17b1839a0cf09c7c3","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "22cb9a6f0d159df099f0e34f8881f9d75241808c2f68db7c30a3a78ea4b003ab",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "fingerprint": "754e7b6ad8d4d01576e321e818c9f7006f960fa505f1a3a29199b128b74c9551",
+      "reason": "The market buys one kilogram of the named finished paper grade from the already reviewed regional copies of the same mill formulation. Use the corresponding native mill-gate paper. Omit separately modelled finished-product delivery, whose maximum share in the 16 screened EF 3.1 categories was 7.9 percent. Retain the native upstream freight, which is not equivalent to that delivery. This is a generic supply proxy, not a match for specified freight, local fibre sourcing, utility mix or recycled content. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for paper, woodcontaining, lightweight coated","paper, woodcontaining, lightweight coated","RoW","kilogram"],"inventory_sha256": "98e283427e514a074245cba3381b4e1024aae3934b5e2cd4ea4a83d0836887ff","metadata_sha256": "4a959fc1c224d640c8ea7591f95f1f16b273477195a67eb0632d218c830c943a","reference_outputs": [[1.0,true]]
         },
@@ -520046,10 +520071,11 @@
       }
     },
     "bp-e0bc9ff1cae5d488": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper pulp",
-      "fingerprint": "cf9ac04e58c0261a86311eb2fca9c2f05a6aeaa404eec1663a7a60213f5e196f",
-      "reason": "The source and target supply pulp made by the same process. Evidence for using European wood suppliers and refining energy in place of the specified regional production model is still open.",
+      "fingerprint": "5cd64c2f413e2c6078ac9fa1962618d08133b1752fe2ab458b918e3fb89df7d6",
+      "reason": "The rest-of-world stone groundwood pulp uses the same mechanical grinding recipe as the already reviewed European source. Inspection confirms the softwood input basis, electricity and pulp-brightening agents. Use the named native European pulp at the plant gate without scaling. Its pine and spruce supply, utility geography, input freight, wood volumes and residue handling differ. This match excludes thermomechanical or chemi-thermomechanical pulps, finished paper and finished product delivery. Evidence: https://support.ecoinvent.org/pulp-and-paper (ecoinvent report 11 lineage and distinct paper and pulp production grades) | https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=889 (classification of printing papers and mechanical pulping methods) | Exact local source and target signed references, linked producer or ingredient checks and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 47},"identity": ["stone groundwood pulp production","stone groundwood pulp","RoW","kilogram"],"inventory_sha256": "6ddfe15210bd35f46c69138cdd54263ef260bfb45587e9e692c2332fc2780b75","metadata_sha256": "be377c078da3aa5a794e0e23a1a2e29f774b6577f90c1399fe1486c9df5dcbfb","reference_outputs": [[1.0,true]]
         },
