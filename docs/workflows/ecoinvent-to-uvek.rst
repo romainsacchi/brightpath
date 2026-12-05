@@ -22385,7 +22385,12 @@ compartment demand and any collection freight. They use reported Swiss proxies
 for landfill operation and construction.
 
 The review also retains matching Swiss planting seed, dry-matter grass
-silage and milled feed. It blocks links that replace sweet corn with mature
+silage and milled feed. The Swiss meadow silage is not approved as a substitute
+for alfalfa-grass or for ryegrass and clover grown as catch crops. The catch
+crop links lose the rotation and growing schedule even when both references
+are on a dry-matter basis. The South African alfalfa-grass producer also uses
+a fresh-mass reference, unlike the native dry-matter reference.
+It blocks links that replace sweet corn with mature
 grain or add milling to a raw crop. The Swiss maize link remains pending
 because a kilogram at 16% moisture contains less grain dry matter than a
 kilogram at 14% moisture. The Spanish unheated strawberry link is also

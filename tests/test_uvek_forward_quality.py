@@ -501,6 +501,41 @@ def test_mixed_fibre_kraft_plant_does_not_supply_a_named_fibre_grade():
     assert all(issue.details["disposition"] == "reject" for issue in blocked)
 
 
+def test_meadow_silage_cannot_replace_alfalfa_or_catch_crop_silage():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    families = {
+        "alfalfa-grass silage crop or mass basis not retained": 3,
+        "catch crop silage production system not retained": 15,
+    }
+    ids = set()
+    for family, expected in families.items():
+        selected = {key for key, decision in decisions.items() if decision.get("family") == family}
+        assert len(selected) == expected
+        ids.update(selected)
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in sorted(ids)))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == ids
+    assert all(issue.details["disposition"] == "reject" for issue in blocked)
+
+
+def test_native_swiss_grass_silage_still_preserves_the_dry_mass():
+    ids = ("bp-11deac7301f78ec0", "bp-3e68bd541ea3eaeb")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in ids))
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(ex["name"], ex["amount"]) for ex in converted["exchanges"][1:]] == [
+        ("xx Grass silage IP, at farm", 1.25),
+        ("xx Grass silage organic, at farm", 1.25),
+    ]
+
+
 def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     landfill_links = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
     row_treatment = "bp-74f6b87ceceb64ff"

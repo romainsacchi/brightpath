@@ -122576,10 +122576,10 @@
       }
     },
     "bp-34bc356b245b56a3": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "alfalfa-grass silage crop or mass basis not retained",
       "fingerprint": "6333f34256b343d4b871b7cd435a8584c757dbe18dde8ee40cc57df528b05b7e",
-      "reason": "The source supplies alfalfa and grass silage from a specific region. The native grass silage composition and treatment of dry matter need evidence before applying a Swiss proxy.",
+      "reason": "This RoW producer supplies alfalfa-grass silage on a dry-matter basis. The native Swiss intensive meadow silage also uses a dry-matter basis, but does not separately represent the alfalfa mixture or its legume cultivation. A mass conversion cannot address that difference. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 102},"identity": ["alfalfa/grass silage production","alfalfa-grass silage","RoW","kilogram"],"inventory_sha256": "6e4fb4e9b7564704173f7a3028ce7eb997fe4828c5ed4bc7d9ae1304ff143211","metadata_sha256": "b25bb9579ed38f9d5783f3672bdf9753c9b79257321731e2780e98502a1da9e6","reference_outputs": [[1.0,true]]
         },
@@ -177040,10 +177040,10 @@
       }
     },
     "bp-4b80fd024c8ed615": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "f27ef29d78bc669cdb48545913a5ca12a98e0094114157c69de190294eac89c7",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-red&Egyptian clover-mixture, August-April, organic fertiliser 80 kg N, three cuts","ryegrass-red&Egyptian clover-mixture silage","CH","kilogram"],"inventory_sha256": "47540d0a15b80709f61e689da285cdb55966b5d5f863973be1ab487d062cd4a2","metadata_sha256": "c0c3809c5c85ca5f00947e57685c2fb9c94d1661ece66e0d7b420ec9511c3d0c","reference_outputs": [[1.0,true]]
         },
@@ -180830,10 +180830,10 @@
       }
     },
     "bp-4d4787ef9b9ef333": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "63c32dc88bc8a5cbb2a025ee6055dc3e6a3d33e7991c25d02662808ac006b2db",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-Egyptian&Persian clover-mixture, August-October, organic fertiliser 60 kg N, two cuts","ryegrass-Egyptian&Persian clover-mixture silage","CH","kilogram"],"inventory_sha256": "690659635b35cd874e66a9ebfc3149d9e40237fa607483fb2eccd3f98a164942","metadata_sha256": "ee379435c8075b116381cb9fd3fcc0eaa5eee6e87b26c69e208fe6eeb5802b79","reference_outputs": [[1.0,true]]
         },
@@ -185141,10 +185141,10 @@
       }
     },
     "bp-4f45ad63b6f85082": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "da2a23fb2fddc04713734e5a578022bd1ded32809ecec78e72750122fc7552a4",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-red&Egyptian clover-mixture, September-April, organic fertiliser 60 kg N, one cut","ryegrass-red&Egyptian clover-mixture silage","CH","kilogram"],"inventory_sha256": "b15e5ea7c9a9cfe857ed2641de456cb1fa08aeef4db530e690e5f6b1d0484818","metadata_sha256": "dbaeab8f4c7781f661951fa2fa954e1ce5211294f65a3207822db324e801b06a","reference_outputs": [[1.0,true]]
         },
@@ -227147,10 +227147,10 @@
       }
     },
     "bp-613f9e23e6f06274": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "4e6a0d69686d27101f4ab2fad71f15b9484ae1d0bff2fbd0c2fe20f997f84349",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["catch crop growing, ryegrass, August-April, organic fertiliser 80 kg N, three cuts","ryegrass silage","CH","kilogram"],"inventory_sha256": "d36f5091256e611885758e87f2bbab93b4f4cc6ad1e1597d84aa773bd10831f5","metadata_sha256": "57d49616a859aee65d93e5f48e74774e9e5ee1f0efc0fad83388fa2c3b1547dc","reference_outputs": [[1.0,true]]
         },
@@ -245755,10 +245755,10 @@
       }
     },
     "bp-68828d5af797a807": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "alfalfa-grass silage crop or mass basis not retained",
       "fingerprint": "e835d2bd536ef77d3153a1086c92f366fbeac0a833562aa6a9beccf76fafa639",
-      "reason": "The source supplies alfalfa and grass silage from a specific region. The native grass silage composition and treatment of dry matter need evidence before applying a Swiss proxy.",
+      "reason": "This South African alfalfa-grass producer supplies a kilogram of fresh silage, with less than one kilogram of dry matter. The native reference is a kilogram of dry matter. Correcting the moisture basis would still not make ordinary Swiss meadow grass an evidenced replacement for alfalfa-grass cultivation. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 25},"identity": ["alfalfa/grass silage production","alfalfa-grass silage","ZA","kilogram"],"inventory_sha256": "8647c38dc8fc9cf07e71b679e174a281c8997437add9318af97cd8af1d3261c7","metadata_sha256": "339b55cebac928d86f7b4e530ff514be22d6f81f349973a0c6dc31796806c748","reference_outputs": [[1.0,true]]
         },
@@ -386164,10 +386164,10 @@
       }
     },
     "bp-a5760499725c4717": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "d98d93e37c90c9924e6165c3bb5215fe1668800f4072e46092ca80ff61c9fb56",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["catch crop growing, ryegrass, August-April, organic fertiliser 60 kg N, three cuts","ryegrass silage","CH","kilogram"],"inventory_sha256": "02dfce0d56f612976132cc19c546353a22a90b8cd0df606fa4e51a389d2a4bb6","metadata_sha256": "539e4ef0bcab19a13c9acc40ca96c250ea42b0d9dd8bca5ce705bc553e9dabf6","reference_outputs": [[1.0,true]]
         },
@@ -402397,10 +402397,10 @@
       }
     },
     "bp-ac78b94235dd0482": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "5b06f79c891e33a3cb0e72d6b2f47a65c78822a60d0d1473d9ee38a71cc22fcd",
-      "reason": "The source pools silage from named ryegrass or ryegrass-clover catch crops. The UVEK farm inventory describes general grass silage. The match needs evidence for the feed mixture and catch-crop supply.",
+      "reason": "This market buys dry-matter silage only from the named catch crop producers. It has no separate market freight. The native Swiss integrated meadow silage would replace the catch crop and its rotation, even though both outputs are measured in kilograms of dry matter. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for ryegrass-Egyptian&Persian clover-mixture silage","ryegrass-Egyptian&Persian clover-mixture silage","GLO","kilogram"],"inventory_sha256": "caf4d21cd42db1d6e25c190096930ae45bc0d86c6bb7ea3b7f2f250e53fdb49f","metadata_sha256": "a33a431a09392acf2d574a30f44bfc976c9ce5ac702d91be00660b453c3bb03c","reference_outputs": [[1.0,true]]
         },
@@ -415200,10 +415200,10 @@
       }
     },
     "bp-b2446f3d71323f51": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "fd62c924aa1a00704e398ee1137db9949f0537737cbc57aaab3c55be8e5d0734",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-red&Egyptian clover-mixture, August-April, organic fertiliser 60 kg N, three cuts","ryegrass-red&Egyptian clover-mixture silage","CH","kilogram"],"inventory_sha256": "347e1657c4ed6e84f9f997eda1de0f799d7ea5e5922a94b281a698f57eeba9f2","metadata_sha256": "e57699348fc836c8776598a94a81d1b05cf909b864f0a264424e2933c8340652","reference_outputs": [[1.0,true]]
         },
@@ -443979,10 +443979,10 @@
       }
     },
     "bp-bf13285f9b60fd96": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "d2499e69d33589f697921bf87884e520cd2d53741e1103249f35167fe20d396a",
-      "reason": "The source pools silage from named ryegrass or ryegrass-clover catch crops. The UVEK farm inventory describes general grass silage. The match needs evidence for the feed mixture and catch-crop supply.",
+      "reason": "This market buys dry-matter silage only from the named catch crop producers. It has no separate market freight. The native Swiss integrated meadow silage would replace the catch crop and its rotation, even though both outputs are measured in kilograms of dry matter. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for ryegrass-red&Egyptian clover-mixture silage","ryegrass-red&Egyptian clover-mixture silage","GLO","kilogram"],"inventory_sha256": "68c8bd67f001e336f97ac5d6bc18280c0ccb9414df9a22642c36b6ac8b64bbb5","metadata_sha256": "88afb4136587a3e1eeecaa0f5f194bdc1040e8ce1e309b636ca8913afcdc9b22","reference_outputs": [[1.0,true]]
         },
@@ -462871,10 +462871,10 @@
       }
     },
     "bp-c6e2cad21fc377e8": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "alfalfa-grass silage crop or mass basis not retained",
       "fingerprint": "f43e23a9f0305230a48eb75787c24197451a5fb28eb1e8bb8b76675756203444",
-      "reason": "The source supplies alfalfa and grass silage from a specific region. The native grass silage composition and treatment of dry matter need evidence before applying a Swiss proxy.",
+      "reason": "This CA-QC producer supplies alfalfa-grass silage on a dry-matter basis. The native Swiss intensive meadow silage also uses a dry-matter basis, but does not separately represent the alfalfa mixture or its legume cultivation. A mass conversion cannot address that difference. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 33},"identity": ["alfalfa/grass silage production","alfalfa-grass silage","CA-QC","kilogram"],"inventory_sha256": "d13851698ec1e2246904eddbb43e3cf4937bb708ca13e37ad3d0e5de2367b4e8","metadata_sha256": "2dfa2e21297f394def46bba0f8646f300c67466b1ae1fc05809cd59c18cd3cec","reference_outputs": [[1.0,true]]
         },
@@ -465164,10 +465164,10 @@
       }
     },
     "bp-c7bb4ef20d80afa2": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "b4d6d70b55eaeda9c4ce8f34d030737b9de518faefeb6d376e98f2ec6c20c61e",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["catch crop growing, ryegrass, September-April, organic fertiliser 60 kg N, one cut","ryegrass silage","CH","kilogram"],"inventory_sha256": "c8d68f406d3566fc6e23d4e539b4e74399bd7aebec016615221d20527cbc2a1e","metadata_sha256": "3c1ed8e5ae7eaf85ce1314636ea8f996c17db1a3cc698af6cdb3d06fa2a7e356","reference_outputs": [[1.0,true]]
         },
@@ -488359,10 +488359,10 @@
       }
     },
     "bp-d2bb16021a00f97d": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "fd87adf926d09584cafe73e558afaaa9c754562edf66deb27624279cb2fe5cf6",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["catch crop growing, ryegrass, September-April, organic fertiliser 40 kg N, one cut","ryegrass silage","CH","kilogram"],"inventory_sha256": "464cb812b9f0e3446d83ad8aeececb7584ffde6366913b0e72328fb4c9b7b3a9","metadata_sha256": "66c0f6e48786610d24456e15ce7ec0e99f1d24525664cee026b98272022f2d1d","reference_outputs": [[1.0,true]]
         },
@@ -507185,10 +507185,10 @@
       }
     },
     "bp-daf5dd20e8bf4926": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "5ff4e95f1db2dfdbb1035d73325bf1ac2b65993694df23aa38e7c05ac2ac5b23",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["catch crop growing, ryegrass-Egyptian&Persian clover-mixture, August-October, not fertilised, one cut","ryegrass-Egyptian&Persian clover-mixture silage","CH","kilogram"],"inventory_sha256": "d0e40d7f139bc30ac587055237902c886b476d0e37202a0ba6a1fb2a4ea3b8b0","metadata_sha256": "865d5be7ad2f8314e7a40129aeb0357743f71b0b23c84afd62062d7a7f67e289","reference_outputs": [[1.0,true]]
         },
@@ -510730,10 +510730,10 @@
       }
     },
     "bp-dcb5b9208ad04d6d": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "e3278987f12ca6881f0e43f669cd7f0ba85e8df67766defe4565743832a36d9a",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-Egyptian&Persian clover-mixture, August-October, organic fertiliser 30 kg N, two cuts","ryegrass-Egyptian&Persian clover-mixture silage","CH","kilogram"],"inventory_sha256": "a6cd5ffe9160004f97f5eac167424a4aca6700f8b3156ce2a9f6011d363b6853","metadata_sha256": "637ea966f15223725e0cec329cf57d65b078264d2a5a8a0f5452197c52ef0851","reference_outputs": [[1.0,true]]
         },
@@ -545122,10 +545122,10 @@
       }
     },
     "bp-ebfd0b5c70182f99": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "b7a6a5ff8e6e8c7ecf60a05429923377b9947134513595de974692c13aa79e44",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-Egyptian&Persian clover-mixture, August-October, organic fertiliser 30 kg N, one cut","ryegrass-Egyptian&Persian clover-mixture silage","CH","kilogram"],"inventory_sha256": "53177ea0db6fa94ba7f742dffc542c7eaf2076d5362a7901c114063ab1742e0f","metadata_sha256": "e5c1edac4d824e040eaf9aac1dfa39c8f15a7a0c5e0b9031984be96b1ffad971","reference_outputs": [[1.0,true]]
         },
@@ -547783,10 +547783,10 @@
       }
     },
     "bp-ed3fb8a71b0a9cf0": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "9ebc4b62f132b8d0a1348174bf9f4009d4ec7ce563f45829e230d5768a0e3f45",
-      "reason": "The source pools silage from named ryegrass or ryegrass-clover catch crops. The UVEK farm inventory describes general grass silage. The match needs evidence for the feed mixture and catch-crop supply.",
+      "reason": "This market buys dry-matter silage only from the named catch crop producers. It has no separate market freight. The native Swiss integrated meadow silage would replace the catch crop and its rotation, even though both outputs are measured in kilograms of dry matter. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for ryegrass silage","ryegrass silage","GLO","kilogram"],"inventory_sha256": "83975b7acdaa9807aca95dbb211a1e257b33b36978a420ebac6563f24acedab3","metadata_sha256": "fa53afc86fe368fda75873dad4615aa54693d2d944e6d73837be144b21ef6ab3","reference_outputs": [[1.0,true]]
         },
@@ -562883,10 +562883,10 @@
       }
     },
     "bp-f330776f93ea4011": {
-      "disposition": "pending",
-      "family": "silage crop, dry-matter basis and transport",
+      "disposition": "reject",
+      "family": "catch crop silage production system not retained",
       "fingerprint": "7c0c03c678153c08f237d5231b178b400380697301c85a6c42c4ffd0051f382f",
-      "reason": "The source specifically grows a catch crop and assigns the silage to a defined rotation, mixture and cut schedule. The proposed regular Swiss silage model needs evidence that it represents this crop origin and dry-matter supply.",
+      "reason": "The source supplies dry-matter silage from the named short-season catch crop, with a specified growing window, fertiliser regime and number of cuts. The native Swiss meadow is also measured in kilograms of dry matter, but does not represent that crop rotation or cultivation schedule. No dedicated native silage supplier for this crop was found. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and the UVEK grass silage producer documentation.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 13},"identity": ["catch crop growing, ryegrass-red&Egyptian clover-mixture, September-April, organic fertiliser 40 kg N, one cut","ryegrass-red&Egyptian clover-mixture silage","CH","kilogram"],"inventory_sha256": "dd9e8d6c512c1b6111255aba2fe6a2810ef421aee3727b829f6921e9571a2505","metadata_sha256": "7843b8e31c2a20076b75c4180cc762ebf6ba86fe8e47db6a7ae8945cd3f412a0","reference_outputs": [[1.0,true]]
         },
