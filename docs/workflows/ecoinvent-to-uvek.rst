@@ -15027,6 +15027,31 @@ It does not imply that 250 foreground scores change by 10%. Verify the
 original rows before changing a mapping or its target. Do not apply a
 blanket chromium VI to chromium III replacement.
 
+The next review rejects all eight direct candidates for three inspected
+2025 endpoints. The high-carbon 68% ferrochromium workbook folds its
+main air release into chromium VI although it also has a separate
+hexavalent air release. The old ecoinvent precursor preserves the two
+rows. The current ecoinvent and native 2026 representations retain a
+separate chromium III release. Changing only the suspect species labels
+lowers the screened native plant cancer-toxicity score by about 97%.
+The product grade and the archived purchases in CLIC records 1417 and
+3655 are unchanged. The shipment still needs a valid target.
+
+For drilling waste and pure wood ash landfarming, the original waste
+composition tables provide total chromium. The model sends that mass to
+soil. The local UVEK 2025 workbook treats all of it as chromium VI,
+whereas the exact ecoinvent cut-off and UVEK 2026 representations use
+chromium III. The native workbook cannot serve as a proxy on this
+basis, even though the spreading service is suitable. The review adds
+no replacement treatment and does not strengthen the original
+composition measurement into a claim about oxidation state.
+`ecoinvent 3.8 change report, ferrochromium updates
+<https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=58>`_,
+`Doka, waste composition Table A.9
+<https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=85>`_,
+`Doka, landfarming inventory section 11.2
+<https://www.doka.ch/13_III_Landfills.pdf#page=90>`_.
+
 The nickel sulfate wastewater inventory still needs a polyacrylamide
 flocculant. The same supplier gap appears in other BAT4EVER and RAWCLIC
 inventories. UVEK has the acrylonitrile and acrylic acid feedstocks but
@@ -21395,9 +21420,10 @@ processed bark chips.
 The wood panel review retains matching Swiss glued laminated timber by
 adhesive type and matching Swiss and European fibreboard grades. It blocks
 the link from a market that includes outdoor plywood to an indoor-only panel.
-It also retains the Swiss landfarming operation for pure wood ash. A market
-that sends some ash to landfill and incineration cannot use that single
-landfarming process.
+The Swiss landfarming operation has the right function for pure wood ash,
+but the 2025 workbook's chromium label blocks the link. A market that
+sends some ash to landfill and incineration cannot use a single
+landfarming process in any case.
 
 The paper review retains matching European paper and pulp grades. It also
 retains Swiss carton-box printing and converting services with board stock

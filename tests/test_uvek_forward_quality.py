@@ -140,6 +140,28 @@ def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
     assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
 
 
+def test_landfarming_and_ferrochromium_do_not_use_relabelled_chromium():
+    metal = ("bp-20d6cc6fceb46d84", "bp-2fc225951e454d7e", "bp-d41411d94bc7b3a1")
+    landfarming = (
+        "bp-74209bb3aff5ad90",
+        "bp-59a11c7a85ee3532",
+        "bp-263e52a8ecb636b1",
+        "bp-3fa9e166438f7344",
+        "bp-eff6b97ccd0a4c41",
+    )
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in metal),
+        *({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in landfarming),
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == {*metal, *landfarming}
+    assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
+
+
 def test_standalone_dichromate_residue_treatment_preserves_waste_mass():
     ids = ("bp-2eca6c7e519317e0", "bp-85a9c7de74f4f960")
     original = foreground(
