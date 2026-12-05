@@ -22032,6 +22032,29 @@ used by mass. It retains the fatty-acid input quantity but has its own
 feedstock, utility and ingredient-delivery assumptions. It is not a
 regional impact proxy or an approval for a delivered market.
 
+The wood-heat review separates ordinary boilers from the 2014
+forest-chip boilers with electrostatic particulate control. Five
+rest-of-world links can reuse native heat by useful megajoule. They
+cover ordinary 300 kW hardwood, ordinary 5 MW hardwood and softwood,
+and both 300 kW wood-pellet variants. The source boiler models are
+Swiss extrapolations, but the actual fuel supply chains in the two
+databases differ. Most of the screened land-use score in both
+databases comes from the fuel supply, not the boiler. The native links
+retain their own efficiency, ash handling and emissions and do not add
+a heat distribution network.
+
+Reject the proposed native replacements for the six 300 kW, 1 MW and
+5 MW hardwood and softwood chip boilers with electrostatic controls,
+in both Swiss and rest-of-world profiles. A matching fuel and boiler
+size are not enough here. The native combustion stages lack the
+documented control, and emit about 2.6 to 8.9 times as much fine
+particulate matter per useful megajoule in the rest-of-world
+comparison. The earlier Swiss approvals treated boiler size as a
+sufficient match and are withdrawn. The 50 kW and other boiler classes
+are not changed by this review.
+`UVEK heating inventory, Table 45 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161>`_,
+`Ecoinvent forestry and wood inventory references <https://support.ecoinvent.org/forestry-and-wood>`_.
+
 The crop review distinguishes cultivation, conditioning for sowing, and finished
 market delivery. It rejects farm links that drop irrigation even where reported
 yield and moisture agree. The German maize and potato starch links match on

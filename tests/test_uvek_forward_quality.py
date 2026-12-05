@@ -28,7 +28,7 @@ SOURCE = BackgroundContext(UVEK_IMPORT_SOURCE, BIOSPHERE)
 TARGET = BackgroundContext(UVEK_IMPORT_TARGET, BIOSPHERE)
 REVIEWED = "bp-fe65c4020c8f8f4b"
 REJECTED = "bp-1b4b649bc04e45db"
-PENDING = "bp-14b925da6faf6c2d"
+PENDING = "bp-6acf6b0fbbacc946"
 
 
 def rule(rule_id):
@@ -41,6 +41,55 @@ def foreground(*exchanges):
         data=[{**identity, "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges]}],
         context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
     )
+
+
+def test_reviewed_wood_heat_preserves_useful_megajoules():
+    ids = (
+        "bp-e9cc3bec0a9f1f11",
+        "bp-3e7f6bd0e201427c",
+        "bp-186003a975e10735",
+        "bp-21733edb08042137",
+        "bp-6bb625db6a780230",
+    )
+    rows = [rule(key) for key in ids]
+    document = foreground(
+        *({**row["source"], "type": "technosphere", "amount": i + 0.25} for i, row in enumerate(rows))
+    )
+    before = deepcopy(document.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    for i, (exc, row) in enumerate(zip(dataset["exchanges"][1:], rows, strict=True)):
+        assert exc["name"] == row["target"]["name"]
+        assert (exc["unit"], exc["amount"]) == ("megajoule", i + 0.25)
+    assert document.data == before
+
+
+def test_boiler_without_precipitator_cannot_replace_controlled_wood_heat():
+    ids = (
+        "bp-ddd772cec00486f0",
+        "bp-15701822947ae8a9",
+        "bp-0c6b770928deef0e",
+        "bp-acbcdeb2d9b7e570",
+        "bp-a0745763f26787b5",
+        "bp-677bba4c15b7d6ed",
+        "bp-4a4c63830d499a8f",
+        "bp-0ce551b12fdaee6e",
+        "bp-5655544f47302dbb",
+        "bp-db7e8f031567804c",
+        "bp-717ed5987ce94599",
+        "bp-c4cb292166fed02d",
+    )
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in ids))
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded
+    assert result.value is document and not result.report.changes and document.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert len(blocked) == len(ids)
+    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    assert all("electrostatic precipitator" in issue.message for issue in blocked)
 
 
 def test_reviewed_isover_and_akd_matches_preserve_mass_and_distinguish_binders():

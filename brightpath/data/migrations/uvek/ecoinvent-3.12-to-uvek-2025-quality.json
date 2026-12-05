@@ -26951,15 +26951,14 @@
       }
     },
     "bp-0c6b770928deef0e": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 300kW","Wood chips, from forest, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "d6e43fe593836bf78fe273b55dbfb5d254a566d0398e49b2a0e70648aaf28f51","metadata_sha256": "3e435e6acf4ba26fd2828f1ad3758af61872cafe89591698a59ecb7fa0a1e06f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "eecbef387675666648e6a07221cb4a4ee5e0fc68f53e132746a8e3b73caf6861",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["heat production, hardwood chips from forest, at furnace 300kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "d1e9da2e95961e584483fb5b2c30ba8e8999777621905a56e3bf81a49871051a","metadata_sha256": "4faa0605a39c36b74df313a975084969ac87c42d633bc66295e6d11e38df100f","reference_outputs": [[1.0,true]]
         },
@@ -28292,10 +28291,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 1000kW","Wood chips, from forest, softwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "f3376e42a197bf8a8df826fd3586121a01d5776f786ff598c44816e4eea8ca05","metadata_sha256": "3ed8c22aa13d3dc08a0bcf09c373de4c7f765159fb131298d20ef1b544c470d3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "2f34b606a8b29582e6d38e58f460c2ae47b0fecc975a0d6e827baf911cc81651",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 5.6 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 16},"identity": ["heat production, softwood chips from forest, at furnace 1000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "bb2d2911a4e8fc6f9a77609956993dd65e3d9ce46a70659a79f7e38172676ef2","metadata_sha256": "672f267ff37a49e27419cf1337d4088cc3e48be8a1410494ffbfc9822a1b5d18","reference_outputs": [[1.0,true]]
         },
@@ -48318,10 +48317,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 1000kW","Wood chips, from forest, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "580059ba6601fdd9200d012e513e7e465820124823adb231fb43c764e8696204","metadata_sha256": "16f697b1edc5b0d071447eacdd6cae20aa848de14fe1445184c98798cef9dd7c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "f9c813d1ebc1b647802754b3b3619241127eede4ce90cc9abac2f6fe67abe96b",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 5.6 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 16},"identity": ["heat production, hardwood chips from forest, at furnace 1000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "88b4006691bbd8b827cec31293cc8c8cb77afed4cb515fc9d0a9e53ff6d80ae2","metadata_sha256": "39b65da9ddacc1cb557aa27289bfc0a10f207543c30f5bc1717bcffbc7c15053","reference_outputs": [[1.0,true]]
         },
@@ -56341,10 +56340,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 5000kW","Wood chips, from forest, softwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "09587b3a0f0a651ea25f5c5bb3d4a9374d0dbc441074811aeb998cd00ef9731c","metadata_sha256": "095e1b823875b9e218bb64592f9845d7b576a1b272c44057f25da60b2291b41e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
-      "fingerprint": "2e4181057f24aa72f54e869583e44f61ade0184a62fbd0f4f09e11465de00baa",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "fingerprint": "6d08916ea8104332de172fa424c4394981c5044ef344b56b5df41e4a48d7ef3a",
+      "reason": "Both inventories supply one useful megajoule from softwood forest chips with a 5000 kW boiler. The source documents a Swiss stove or boiler model extrapolated to rest-of-world. The native heat explicitly converts gross fuel heat to useful heat and includes its own combustion emissions, ash handling and boiler infrastructure. The exact dry-fuel and stack comparison supports this boiler class. It uses Swiss forest chips or European pellets instead of the geographically broader source markets, and uses its own efficiency, vintage and ash disposal. The screened land-use score is about 93% lower per useful megajoule, chiefly from fuel supply rather than the boiler, and particulate results still differ. Both end at useful heat production, with no additional heat distribution modelled. The result is a boiler and useful-heat match, not a regional supply-chain or impact match. It cannot be reused for the dedicated electrostatic-precipitator chip boilers. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["heat production, softwood chips from forest, at furnace 5000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "7fefc1efd2c4e4da8cffa3f62ca64b61d8e29893d3be3361de6854ce47b100fa","metadata_sha256": "37e0bd60a2c386942eb59089941182bcea3e134f457e681e7d2046778781616b","reference_outputs": [[1.0,true]]
         },
@@ -79382,10 +79382,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Pellets, mixed, burned in furnace 300kW","Pellets, mixed, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "68230ed4d9eb8c962069d9de1037baf39c85d3527de440fb1b8f030cad45c95e","metadata_sha256": "ebd5b1d49a2cdf83d07eba4d3aa729ae1cf48a5ef8898512f6ba6cfe76c909ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
-      "fingerprint": "1c543492345afd7e5c30999b1aea6d1263d7f0272a095022e65e73a7d2051619",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "fingerprint": "d51c2e17ec26015168d99effe1feb0f37377eee6eb583009e17698625ca0e666",
+      "reason": "Both inventories supply one useful megajoule from pellets with a 300 kW boiler. The source documents a Swiss stove or boiler model extrapolated to rest-of-world. The native heat explicitly converts gross fuel heat to useful heat and includes its own combustion emissions, ash handling and boiler infrastructure. The exact dry-fuel and stack comparison supports this boiler class. It uses Swiss forest chips or European pellets instead of the geographically broader source markets, and uses its own efficiency, vintage and ash disposal. The screened land-use score is about 25% lower per useful megajoule, chiefly from fuel supply rather than the boiler, and particulate results still differ. Both end at useful heat production, with no additional heat distribution modelled. The result is a boiler and useful-heat match, not a regional supply-chain or impact match. It cannot be reused for the dedicated electrostatic-precipitator chip boilers. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood pellet, at furnace 300kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "c85f4ebab55069d08986366ffdc35cb570d4103367e0b591231c52f90d100c29","metadata_sha256": "6dfa461905b9467f6e3df0800343250bd70cf4853e522b12b896f0c0444e06f2","reference_outputs": [[1.0,true]]
         },
@@ -146213,10 +146214,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 5000kW","Wood chips, from forest, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "c2c8f938c091cace151590a69a373fdda54b791eb29ef081fec746e0ce707064","metadata_sha256": "457101e434439096f67e03aa6908ae9842cadcca405ef283694b2e14d0145d6c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
-      "fingerprint": "718e753eaa8ff03f3f7a0ad4173a657ce75317b015de46aefd7a12838c03d52f",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "fingerprint": "eb4b9564868348aa9dbaff68d92854c403f1e8f449d843d62b7ae3d3ff251341",
+      "reason": "Both inventories supply one useful megajoule from hardwood forest chips with a 5000 kW boiler. The source documents a Swiss stove or boiler model extrapolated to rest-of-world. The native heat explicitly converts gross fuel heat to useful heat and includes its own combustion emissions, ash handling and boiler infrastructure. The exact dry-fuel and stack comparison supports this boiler class. It uses Swiss forest chips or European pellets instead of the geographically broader source markets, and uses its own efficiency, vintage and ash disposal. The screened land-use score is about 94% lower per useful megajoule, chiefly from fuel supply rather than the boiler, and particulate results still differ. Both end at useful heat production, with no additional heat distribution modelled. The result is a boiler and useful-heat match, not a regional supply-chain or impact match. It cannot be reused for the dedicated electrostatic-precipitator chip boilers. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["heat production, hardwood chips from forest, at furnace 5000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "adf7719374442a696724cadc42eb11e4369a90410807213d5942283262f63a0d","metadata_sha256": "6963b09625a39844a634ce808f1f9f5d0858154c8f92cdad9fb61823e25ef4f4","reference_outputs": [[1.0,true]]
         },
@@ -173325,15 +173327,14 @@
       }
     },
     "bp-4a4c63830d499a8f": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 1000kW","Wood chips, from forest, softwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "f3376e42a197bf8a8df826fd3586121a01d5776f786ff598c44816e4eea8ca05","metadata_sha256": "3ed8c22aa13d3dc08a0bcf09c373de4c7f765159fb131298d20ef1b544c470d3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "72c2253f9b4b825bf1bbe87c3d8baadeec96a6016153a9834b1c784f74560638",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["heat production, softwood chips from forest, at furnace 1000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "77cbf698e3745b6dd3532efa7f88200ee5518f1ec67c0033dabdc472de681597","metadata_sha256": "b0ef0b6f5d8bbf1b6ef8262eb7220f2baa47a04c6bcbe76b051166c0bdce55a1","reference_outputs": [[1.0,true]]
         },
@@ -201066,15 +201067,14 @@
       }
     },
     "bp-5655544f47302dbb": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 300kW","Wood chips, from forest, softwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "77cb4f61780bf1ad54d92fe622d746e7f164c3fbbac8b8903e490d03601aaacb","metadata_sha256": "7f817644f679757964997679e4f559f61ab5947e74d13193b23ad64a4c76f286","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "a2185e7d871aa65d0362d986310b862d4db83407b613bc3b7bdc881c6e3afe17",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["heat production, softwood chips from forest, at furnace 300kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "219b666b50eab13edc091c0ae54117b3b4d01d4c893bba947429cb3d4e83020d","metadata_sha256": "4493e82bc4fbb35c0a68e5e1387966361540ca4c41383dfa379c0b70c5fd84e2","reference_outputs": [[1.0,true]]
         },
@@ -242364,10 +242364,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 5000kW","Wood chips, from forest, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "c2c8f938c091cace151590a69a373fdda54b791eb29ef081fec746e0ce707064","metadata_sha256": "457101e434439096f67e03aa6908ae9842cadcca405ef283694b2e14d0145d6c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "affb3c6919e563e0229d6b66055d9dbbc199f9e40bf7fad402b09a4e52b4a433",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 8.9 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 17},"identity": ["heat production, hardwood chips from forest, at furnace 5000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "ff103efd87238834f18ef1145f938f1bfbd5f752146aeb121fd66793d3c3afa1","metadata_sha256": "402a7b726566ba18f9c6fe427e45cfc4b321877ad98b84a3027d6aa694ed7a1e","reference_outputs": [[1.0,true]]
         },
@@ -252658,10 +252658,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Pellets, mixed, burned in furnace 300kW","Pellets, mixed, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "68230ed4d9eb8c962069d9de1037baf39c85d3527de440fb1b8f030cad45c95e","metadata_sha256": "ebd5b1d49a2cdf83d07eba4d3aa729ae1cf48a5ef8898512f6ba6cfe76c909ee","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
-      "fingerprint": "41d67fcc5ba4ddb4c8f51611c0de98691c9dc1c2236e95d192968197268d8dc1",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "fingerprint": "18c8ad45f1bda2b807bcaeff1ec5c0179e425f3808c4ac12463ca51424d89ed0",
+      "reason": "Both inventories supply one useful megajoule from pellets with a 300 kW boiler. The source documents a Swiss stove or boiler model extrapolated to rest-of-world. The native heat explicitly converts gross fuel heat to useful heat and includes its own combustion emissions, ash handling and boiler infrastructure. The exact dry-fuel and stack comparison supports this boiler class. It uses Swiss forest chips or European pellets instead of the geographically broader source markets, and uses its own efficiency, vintage and ash disposal. The screened land-use score is about 20% lower per useful megajoule, chiefly from fuel supply rather than the boiler, and particulate results still differ. Both end at useful heat production, with no additional heat distribution modelled. The result is a boiler and useful-heat match, not a regional supply-chain or impact match. It cannot be reused for the dedicated electrostatic-precipitator chip boilers. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood pellet, at furnace 300kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "52c9784007ba9d2caa9dde72ee1971a141598f9a7b63ba9dd986d4dcde3b9d8b","metadata_sha256": "51c0e5447f620d03df8ea6663b89a73c255c1d05f4c6f2538d0c1d955d818fda","reference_outputs": [[1.0,true]]
         },
@@ -267012,15 +267013,14 @@
       }
     },
     "bp-717ed5987ce94599": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 5000kW","Wood chips, from forest, softwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "09587b3a0f0a651ea25f5c5bb3d4a9374d0dbc441074811aeb998cd00ef9731c","metadata_sha256": "095e1b823875b9e218bb64592f9845d7b576a1b272c44057f25da60b2291b41e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "5d3d5b70cf0eb5a9b5e34d25b12ecca46fedc14bef470304528543e0873e28ae",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 6},"identity": ["heat production, softwood chips from forest, at furnace 5000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "39adb08ad4d49a98405fb4ace54751b91ca2c885aaad6b035deefbb55f7c64e6","metadata_sha256": "abb5131a00de15be6407ec17e89d7783169c2a25ad0f9e52aadee9eb3b32a96a","reference_outputs": [[1.0,true]]
         },
@@ -372808,15 +372808,14 @@
       }
     },
     "bp-a0745763f26787b5": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 5000kW","Wood chips, from forest, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "c2c8f938c091cace151590a69a373fdda54b791eb29ef081fec746e0ce707064","metadata_sha256": "457101e434439096f67e03aa6908ae9842cadcca405ef283694b2e14d0145d6c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "0b586d63d77712590f12386c2b85817ceb6d66d57bc7514f084d720315e688f7",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 6},"identity": ["heat production, hardwood chips from forest, at furnace 5000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "ac3c5de78259915b93ef2ec0a3299c56ff1320f739ba933c3b1fd8ead08df937","metadata_sha256": "6be473ad034873206d8a90132e4d1cd66ead3ce1cfd5a6c38a48c611899af688","reference_outputs": [[1.0,true]]
         },
@@ -402339,10 +402338,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 300kW","Wood chips, from forest, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "d6e43fe593836bf78fe273b55dbfb5d254a566d0398e49b2a0e70648aaf28f51","metadata_sha256": "3e435e6acf4ba26fd2828f1ad3758af61872cafe89591698a59ecb7fa0a1e06f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "343f4b0695364a86f51d0fcfacd60f61c0b0fc32c3b9cafbc1de5cb9a15d0b9b",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 2.6 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 16},"identity": ["heat production, hardwood chips from forest, at furnace 300kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "0cae32336d16daa25bdecb1f74e62392b2e3e7c1e9ec477f8c17803484329875","metadata_sha256": "58e9051093926f37a9983020affa2e4d452cc3a857dccd80a16f0af4f39981d7","reference_outputs": [[1.0,true]]
         },
@@ -456544,10 +456543,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 5000kW","Wood chips, from forest, softwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "09587b3a0f0a651ea25f5c5bb3d4a9374d0dbc441074811aeb998cd00ef9731c","metadata_sha256": "095e1b823875b9e218bb64592f9845d7b576a1b272c44057f25da60b2291b41e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "a8f3a0c84113896be23d0a334029c250b8f8341bcbf664b2383765bc4acf5a3a",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 8.9 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 17},"identity": ["heat production, softwood chips from forest, at furnace 5000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "f2dfaa936cb8f1f9d085589b3387ad1dc0a7768ecb174d96e39cbfdca9b1e19a","metadata_sha256": "191c12be103fe2ee5516e31f3a2882cd2a91ae340e815fa567244c6e67997821","reference_outputs": [[1.0,true]]
         },
@@ -507526,10 +507525,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, softwood, burned in furnace 300kW","Wood chips, from forest, softwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "77cb4f61780bf1ad54d92fe622d746e7f164c3fbbac8b8903e490d03601aaacb","metadata_sha256": "7f817644f679757964997679e4f559f61ab5947e74d13193b23ad64a4c76f286","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "woody heat regional fuel supply",
       "fingerprint": "3d87667f3a788bc7737c920417152fbac833cb1cf414af407cfb1d3f53fb9683",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The native stack inventory emits about 2.6 times as much fine particulate matter per useful megajoule as this source. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 16},"identity": ["heat production, softwood chips from forest, at furnace 300kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "e8f0b32c285c10c1016c1b46487d9a46003776ce6a119dff230efd414660c2b1","metadata_sha256": "25d6980385b4b943d7330bd85c9fb6994397932f065f878c9253a64fe66c7e84","reference_outputs": [[1.0,true]]
         },
@@ -513375,15 +513374,14 @@
       }
     },
     "bp-ddd772cec00486f0": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 1000kW","Wood chips, from forest, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "580059ba6601fdd9200d012e513e7e465820124823adb231fb43c764e8696204","metadata_sha256": "16f697b1edc5b0d071447eacdd6cae20aa848de14fe1445184c98798cef9dd7c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "wood heat per megajoule at furnace outlet",
       "fingerprint": "0575bcaf0caf1d446c1a575335c06cad3a96af797729be42c6af3353f9ad5955",
-      "reason": "Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management.",
+      "reason": "The source uses an industrial electrostatic precipitator. The proposed UVEK boiler matches useful heat, fuel class and rated power, but the linked combustion model does not represent that control. The paired rest-of-world extrapolation confirms materially higher direct fine particulates from this native combustion model. The Swiss activity documentation independently specifies the precipitator. Reject this candidate until a control-specific useful-heat inventory is verified. Prior review: Both deliver useful heat from the same forest-chip type and the same rated furnace. The underlying combustion model checks out. UVEK uses its own annual efficiency, field emissions and wood ash management. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["heat production, hardwood chips from forest, at furnace 1000kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "c0acb7196b3e523ab257c0dae5889a18468be1fb1214cc088a96d99b0efc1c77","metadata_sha256": "e80348629a39218c0289a001b93fef37dba98fbde4eff8352bde46e7b1db1d66","reference_outputs": [[1.0,true]]
         },
@@ -538984,10 +538982,11 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from forest, hardwood, burned in furnace 300kW","Wood chips, from forest, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "d6e43fe593836bf78fe273b55dbfb5d254a566d0398e49b2a0e70648aaf28f51","metadata_sha256": "3e435e6acf4ba26fd2828f1ad3758af61872cafe89591698a59ecb7fa0a1e06f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "woody heat regional fuel supply",
-      "fingerprint": "f02c6b36911177b7db6938481fb432ac558a97bdc9e485faae3382aa1fafd811",
-      "reason": "The native Swiss boiler uses the same fuel class and suitable heat output. The source regionalises its upstream fuel and auxiliary supply. The representativeness of Swiss fuel sourcing and ash treatment for those markets remains open.",
+      "fingerprint": "5991fd072c48baed87e87eb8568f4b7d1de115ee0efbc9596f804eaaf26a4aa3",
+      "reason": "Both inventories supply one useful megajoule from hardwood forest chips with a 300 kW boiler. The source documents a Swiss stove or boiler model extrapolated to rest-of-world. The native heat explicitly converts gross fuel heat to useful heat and includes its own combustion emissions, ash handling and boiler infrastructure. The exact dry-fuel and stack comparison supports this boiler class. It uses Swiss forest chips or European pellets instead of the geographically broader source markets, and uses its own efficiency, vintage and ash disposal. The screened land-use score is about 95% lower per useful megajoule, chiefly from fuel supply rather than the boiler, and particulate results still differ. Both end at useful heat production, with no additional heat distribution modelled. The result is a boiler and useful-heat match, not a regional supply-chain or impact match. It cannot be reused for the dedicated electrostatic-precipitator chip boilers. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161 (Table 45, wood boilers and corresponding older UVEK heat models) | https://support.ecoinvent.org/forestry-and-wood (Werner et al. 2014 source inventory lineage) | Exact local signed heat and combustion references, supplier inputs and read-only comparison of fuel use and boiler emissions.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, hardwood chips from forest, at furnace 300kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "e949c8b11c54f28b7481125fd036111e2c683f217c6da12f32dbd22295030688","metadata_sha256": "7d338813b547a587bc03a77fc39c3a7a79a5878da50d72c7cdb75361cc2fe06a","reference_outputs": [[1.0,true]]
         },
