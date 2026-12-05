@@ -2502,6 +2502,57 @@ def test_display_glass_reuses_native_solvents_cullet_and_factory_at_recorded_amo
     assert document.data == [activity]
 
 
+def test_zinc_coating_sludge_keeps_regional_treatment_and_freight_uncertainty():
+    import math
+
+    from brightpath.core.policies import PolicyAction
+
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    (owner,) = decisions["bp-121a07b9bf0b887a"]["foregrounds"]
+    assert decisions["bp-0c8337f4e655b1fc"]["foregrounds"] == [owner]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {
+                "name": "market for sludge from steel rolling",
+                "reference product": "sludge from steel rolling",
+                "location": "GLO",
+                "unit": "kilogram",
+                "type": "technosphere",
+                "amount": -9.06e-5,
+            },
+        ],
+    }
+    source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.7", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    document = audit.document([activity], source)
+    provider = audit.PackageCatalogProvider()
+    policy = audit.MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, *helpers = result.value.data
+    assert {helper["location"] for helper in helpers} == {"CA", "RER", "RoW"}
+    assert sum(exchange["amount"] for exchange in foreground["exchanges"][1:]) == pytest.approx(9.06e-5)
+    assert all(exchange["amount"] > 0 for exchange in foreground["exchanges"][1:])
+    for helper in helpers:
+        _, treatment, *collection = helper["exchanges"]
+        assert "20% water" in treatment["name"]
+        assert treatment["amount"] == pytest.approx(1)
+        assert len(collection) == (3 if helper["location"] == "RoW" else 1)
+        for leg in collection:
+            assert leg["unit"] == "ton kilometer"
+            assert leg["uncertainty type"] == 2
+            assert leg["negative"] is False
+            assert leg["loc"] == pytest.approx(math.log(leg["amount"]))
+            assert leg["scale"] ** 2 == pytest.approx(0.17)
+    assert document.data == [activity]
+    outside = document.replace(data=[{**activity, "code": "different-owner"}])
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_display_glass_keeps_the_seven_reviewed_ammonia_purchases():
     from scripts.review_clic_supplier_endpoints import DISPLAY_GLASS_AMMONIA_RULES
 

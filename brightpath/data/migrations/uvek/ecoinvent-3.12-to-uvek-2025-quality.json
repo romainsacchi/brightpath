@@ -27159,6 +27159,7 @@
       }
     },
     "bp-0c8337f4e655b1fc": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {
           "exchange_counts": {
@@ -27289,10 +27290,29 @@
           "role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "regional landfill market helper information loss",
-      "fingerprint": "0be4209bfc73cd37efc49c7a387b76cb45648c813cecf572776c5b61a23c50c0",
-      "reason": "The zinc-coating publication retains a steel-rolling sludge treatment charge by mass. The 3.7 market splits at the 3.12 hub. This rest-of-world branch uses the same modeled 20% water sludge and cement solidification service as the native Swiss residual-material landfill. Keep the applicable branch mass and separate market collection in the existing helper. Native Swiss landfill hydrology, upstream supplies and the chromium VI release revision differ. This is a proxy for the treatment selected in this publication, not a measured composition or local fate of the galvanizing site’s sludge. The material and service boundary match, but the existing composed helper does not retain the source collection exchanges’ lognormal uncertainty; the exact source market has no formulas. The CLIC audit and Premise reject its information-loss finding. Leave this rule pending rather than removing the warning or bypassing the policy. Evidence: https://zenodo.org/records/24278693 (2041, publication 4847, exchange 3) | https://doi.org/10.1016/j.jclepro.2018.07.180 (supporting Table S3, zinc coating) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=83 (section 6.4 and Table 46, 20% water sludge) | Exact archived global market migrated to its reviewed branches; local source and target inventories checked.",
+      "fingerprint": "87becd8d579a1ac98cf6fffa435398b83b797b006e9b9b0cb6cc0d404dbd2f45",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 2041, publication 4847, exchange 3)",
+        "https://doi.org/10.1016/j.jclepro.2018.07.180 (supporting Table S3, zinc coating)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=85 (Table 46, cement solidification, 20% water)",
+        "https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=83 (default transport variance, Table 10.3)",
+        "https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=85 (additional variances, Table 10.5)",
+        "Exact read-only source distribution and target reference checks. No source inventory data are distributed."
+      ],
+      "foregrounds": [
+        {
+          "code": "615f07da8db8000e45a05ed8c43d996d",
+          "identity": [
+            "zinc coating for hydrogen pipeline",
+            "zinc coating for hydrogen pipeline",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The RoW market branch and the Swiss treatment use the same wet steel rolling sludge and cement solidification before residual-material landfilling. The native model uses Swiss hydrology and revised chromium VI emissions. Preserve the treatment mass, separate haulage shares and their lognormal distributions. At the recorded zinc-coating doses, the linked regional treatment and freight together change less than 0.04 percent in all 16 screened EF 3.1 scores across the matched technosphere demands. The screen excludes direct process releases. This is a comparison of treatment models, not a claim about the manufacturer’s actual disposal location.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -40889,6 +40909,7 @@
       }
     },
     "bp-121a07b9bf0b887a": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {
           "exchange_counts": {
@@ -40977,10 +40998,29 @@
           "role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "regional landfill market helper information loss",
-      "fingerprint": "3b79e0c9f0650db8fbd8fc86f7024602eac5de934385d3249944c5dda3507c9f",
-      "reason": "The zinc-coating publication retains a steel-rolling sludge treatment charge by mass. The 3.7 market splits at the 3.12 hub. This Canadian branch uses the same modeled 20% water sludge and cement solidification service as the native Swiss residual-material landfill. Keep the applicable branch mass and separate market collection in the existing helper. Native Swiss landfill hydrology, upstream supplies and the chromium VI release revision differ. This is a proxy for the treatment selected in this publication, not a measured composition or local fate of the galvanizing site’s sludge. The material and service boundary match, but the existing composed helper does not retain the source collection exchanges’ lognormal uncertainty; the exact source market has no formulas. The CLIC audit and Premise reject its information-loss finding. Leave this rule pending rather than removing the warning or bypassing the policy. Evidence: https://zenodo.org/records/24278693 (2041, publication 4847, exchange 3) | https://doi.org/10.1016/j.jclepro.2018.07.180 (supporting Table S3, zinc coating) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=83 (section 6.4 and Table 46, 20% water sludge) | Exact archived global market migrated to its reviewed branches; local source and target inventories checked.",
+      "fingerprint": "aaaf73e63edd2bdaaf5d9a1764bd7503da1efeea31f134cccfc87f62389e5c05",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 2041, publication 4847, exchange 3)",
+        "https://doi.org/10.1016/j.jclepro.2018.07.180 (supporting Table S3, zinc coating)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=85 (Table 46, cement solidification, 20% water)",
+        "https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=83 (default transport variance, Table 10.3)",
+        "https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=85 (additional variances, Table 10.5)",
+        "Exact read-only source distribution and target reference checks. No source inventory data are distributed."
+      ],
+      "foregrounds": [
+        {
+          "code": "615f07da8db8000e45a05ed8c43d996d",
+          "identity": [
+            "zinc coating for hydrogen pipeline",
+            "zinc coating for hydrogen pipeline",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The CA market branch and the Swiss treatment use the same wet steel rolling sludge and cement solidification before residual-material landfilling. The native model uses Swiss hydrology and revised chromium VI emissions. Preserve the treatment mass, separate haulage shares and their lognormal distributions. At the recorded zinc-coating doses, the linked regional treatment and freight together change less than 0.04 percent in all 16 screened EF 3.1 scores across the matched technosphere demands. The screen excludes direct process releases. This is a comparison of treatment models, not a claim about the manufacturer’s actual disposal location.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -324830,21 +324870,117 @@
     "bp-8aef781a0a18a352": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 23},"identity": ["treatment of sludge from steel rolling, residual material landfill","sludge from steel rolling","RER","kilogram"],"inventory_sha256": "4c233913761a842d85eaeadf9786f8d74cf4c4f1eaa15e5469820412ebc9d20c","metadata_sha256": "4bf9960b4a768df0fddd0a429fba5d9c1d26657f876d077354d4c2b23b0873d1","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 47,
+            "production": 1,
+            "technosphere": 23
+          },
+          "identity": [
+            "treatment of sludge from steel rolling, residual material landfill",
+            "sludge from steel rolling",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "4c233913761a842d85eaeadf9786f8d74cf4c4f1eaa15e5469820412ebc9d20c",
+          "metadata_sha256": "4bf9960b4a768df0fddd0a429fba5d9c1d26657f876d077354d4c2b23b0873d1",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge from steel rolling, 20% water, to residual material landfill","Disposal, sludge from steel rolling, 20% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "d8426c48cbfc8172aaa32397af6b2c2da59a3c68057078c9ff728a884b3e34f0","metadata_sha256": "ce193666f6571cc468e8fe0ec91fce7a2e30c2845b45f8b2b9e865481cee3b12","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 30,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Disposal, sludge from steel rolling, 20% water, to residual material landfill",
+            "Disposal, sludge from steel rolling, 20% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "d8426c48cbfc8172aaa32397af6b2c2da59a3c68057078c9ff728a884b3e34f0",
+          "metadata_sha256": "ce193666f6571cc468e8fe0ec91fce7a2e30c2845b45f8b2b9e865481cee3b12",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, fleet average",
+            "Transport, freight, lorry, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
+          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
       "family": "residual landfill with distinct cement delivery and waste collection",
-      "fingerprint": "7e522441572da82f79d4c0cf810ab4cc34278f623f1c0df48c9b21298784486d",
-      "reason": "The helper preserves treatment of steel rolling sludge in a residual-material landfill and retains the separate source collection. The native freight quantities scale with the solidification cement dose. Its chromium VI revision changes release estimates.",
+      "fingerprint": "9250f3b6724747881428a11343da75824cddc6cf602cec4eb8c541afc0160342",
+      "reason": "The RER market branch and the Swiss treatment use the same wet steel rolling sludge and cement solidification before residual-material landfilling. The native model uses Swiss hydrology and revised chromium VI emissions. Preserve the treatment mass, separate haulage shares and their lognormal distributions. At the recorded zinc-coating doses, the linked regional treatment and freight together change less than 0.04 percent in all 16 screened EF 3.1 scores across the matched technosphere demands. The screen excludes direct process releases. This is a comparison of treatment models, not a claim about the manufacturer’s actual disposal location.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sludge from steel rolling","sludge from steel rolling","RER","kilogram"],"inventory_sha256": "b956f0e67ceef13e4c96d1ce98a9a6dc18f3056d17750effd222b75714dc7746","metadata_sha256": "d33f132a59e0fd7fe0b580ff45eac9cba7b6a47107e7feb4920e52de59dd96cb","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for sludge from steel rolling",
+            "sludge from steel rolling",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b956f0e67ceef13e4c96d1ce98a9a6dc18f3056d17750effd222b75714dc7746",
+          "metadata_sha256": "d33f132a59e0fd7fe0b580ff45eac9cba7b6a47107e7feb4920e52de59dd96cb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

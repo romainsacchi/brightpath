@@ -88,7 +88,11 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Fluoropolymers: 41c223a, public manufacturing assessments and native supplies.
 # Dry cargo container: published material inventory and native steel, fabrication, and coating services.
 # Stationary batteries and tailings: d918242, 309abaf and 510e9ba, public designs and native inputs.
+# Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "regional-freight-market-composition-1d952e720b85db0ba6d9": "33cd97cee994efe518c92b1f8f1259116558e16b37fd4626adc0a71a65d999bb",
+    "regional-freight-market-composition-edf85ab6aca6761b28e7": "046209fb58b643f223f013cb8c2ea6c69ffb977f45bfcc8f32b9857257ec9b30",
+    "regional-freight-market-composition-fbbe64a75f01d08d2985": "7022c2c4bf141a09d99fa7ae7ffe302bda0c54c182ba9117a8fad69bd4e1618f",
     "clic-nf3-class-3-sewer-with-swiss-concrete-recovery": "d8f5e562149b5b2fec9dd3ef12d04701d776f8ec27418ec3e410088a8f5d087d",
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",

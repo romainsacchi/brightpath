@@ -21684,11 +21684,20 @@ modelling difference from those open questions.
 `Life Cycle Inventories of Steel and Iron Processes, sections 6.1 and 6.4 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-steel-and-iron-processes.pdf.download.pdf/Life_Cycle_Inventories_of_Steel_and_Iron_Processes_2021.pdf>`__
 
 The zinc-coating inventory (2041) specifies steel-rolling sludge as a
-waste stream. The Canadian and rest-of-world branches of its archived
-market use the same modeled 20% water content and cement solidification
-as the Swiss landfill. The existing candidate helpers carry the
-treatment mass and separate collection freight. The Swiss model
-uses its own precipitation, leaching and chromium VI assumptions.
+waste stream. The Canadian, European and rest-of-world branches of its
+archived market use the same modeled 20% water content and cement
+solidification as the Swiss landfill. Reuse the three existing helpers.
+They retain each treatment mass and separate lorry leg. Each freight
+leg now carries its lognormal uncertainty, calculated using the public
+default freight variance plus the temporal, geographic and technology
+adjustments and checked against the exact source. The Swiss model uses
+its own precipitation, leaching and chromium VI assumptions. At the
+published dose, the substitution changes all 16 screened scores by
+less than 0.04% of the matched background inputs, excluding direct
+foreground releases. This approval does not resolve the other
+zinc-coating supplier questions.
+`Swiss steel inventory, Table 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=85>`_,
+`Ecoinvent data quality guideline, Tables 10.3 and 10.5 <https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=83>`_.
 
 The Mapochs vanadium slag inventory (5017) uses the same approach for
 the dry oxygen-furnace waste in the original soft-blowing balance.
@@ -21697,11 +21706,10 @@ inert waste and electric arc furnace dust. The candidate retains the scaled mass
 The Swiss landfill is a treatment proxy, not evidence of the site's
 actual waste composition or disposal route.
 
-The physical treatment is comparable in both uses, but the markets remain
-blocked in the CLIC audit and Premise. Their composed helpers do not retain
-the source lorry exchanges' lognormal uncertainty. The inspected landfill
-markets do not have formulas. The review records the gap rather than removing
-the existing information-loss check.
+The Mapochs market remains blocked in the CLIC audit and Premise.
+Its composed helper does not yet retain the lorry exchanges' lognormal
+uncertainty. The source has no active formulas. The BOF waste toxicity
+question below is separate from freight uncertainty.
 
 For Mapochs, the direct Swiss landfill candidates were also screened against
 the exact ecoinvent markets. In the matched technosphere demands, substituting
