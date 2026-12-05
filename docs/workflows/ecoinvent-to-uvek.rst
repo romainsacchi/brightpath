@@ -23886,6 +23886,16 @@ material to the screened results. No other user inherits this approval.
 `RAWCLIC nickel workbook, PR11 rows 53 and 178 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `UVEK solid fossil fuel inventory, hard-coal heat and Annex 5.13 <https://digitalcollection.zhaw.ch/server/api/core/bitstreams/c63b348f-80ac-40c0-b5f1-d17f13bfead6/content#page=20>`_.
 
+The direct 3.12 route also uses same-country UVEK heat in thirteen cases
+that previously pointed to Austrian hard coal or Bosnian lignite. These
+links retain the fuel type and the useful megajoules at the plant gate.
+UVEK uses its own country fuel, cooling, stack controls and exergy
+allocation. The comparison found higher allocated stack CO₂ per megajoule
+in these cases. No amount adjustment is made, and any separate
+distribution or electricity stays in the foreground. The review does not
+extend the scoped North American proxy to other users.
+`UVEK solid fossil fuel inventory, Annexes 5.13 and 5.14 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107>`_.
+
 The storage review retains the same drinking-water reservoir, solid
 chemical storage halls and 10,000-litre cogeneration tank. The 3,000-litre
 oil tank candidate adds delivery of the assembled tank. The multi-storey

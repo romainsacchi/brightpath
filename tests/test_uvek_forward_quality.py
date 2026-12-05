@@ -3503,6 +3503,29 @@ def test_legacy_styrene_mix_does_not_replace_either_named_production_route():
     } == {(key, "reject") for key in ids}
 
 
+def test_coal_cogeneration_uses_same_country_heat_and_preserves_useful_megajoules():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    ids = sorted(
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "same-country allocated heat from coal cogeneration"
+    )
+    assert len(ids) == 13
+    sources = [rule(key)["source"] for key in ids]
+    original = foreground(*({**source, "type": "technosphere", "amount": 17} for source in sources))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    actual = result.value.data[0]["exchanges"][1:]
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in actual] == [
+        (f'Heat, {s["name"].rsplit(", ", 1)[-1]}, at cogen, allocation exergy', s["location"], "megajoule", 17)
+        for s in sources
+    ]
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

@@ -61830,14 +61830,21 @@
       }
     },
     "bp-1a9a9b96a59acf97": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "e329f3718d99ebb6c562045caa99a3bfa5e633a5facd7ad7e5ad3f32a64c8ac6",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","DE","megajoule"],"inventory_sha256": "1c7f862b0b9f32eddc5e1111faab71320ecec16a737f6b0880c0f8d887f71027","metadata_sha256": "7efb795b31540befa0e6af8c73b338319c04133fd6fa51b06acbcf04e2ac7d22","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "49f2b83ab8f5aa7db38e7014de68b8b64efdf037ebb1b36a4c4a55277ede7854",
+      "reason": "Use native DE cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 138% of the source. The EF 3.1 screen gives 138% of the source climate-change score, 61% of particulate-matter formation and 1% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","DE","megajoule"],"inventory_sha256": "8328977ade4b7a9cc3d72f83ea011b6fe6f84e7ec8a51c36afc35726ab090cea","metadata_sha256": "4eb70b5ce1ad1a6a99c3dac9d8d225856e485ceae0cd7010eee3f8d990f90dc5","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","DE","megajoule"],"inventory_sha256": "10f3ba33fb012e90d3d62606d6b08e73758836cd8c0c9b2344a92dd4d9f9838e","metadata_sha256": "8704c6e427bcc234dcab43827338ad3aadceccb44525e560293ff680e87c8b36","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -144195,14 +144202,21 @@
       }
     },
     "bp-3d5bdec62a71686e": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "7689f6fccf8c9479aa505c3f03105085701099eec63984fdb66346d4d7a20e61",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 11},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","IT","megajoule"],"inventory_sha256": "13007d435b9ccbf3e5b1a74e1a214ab07022e455b72d120ceddbd8cc869fe73d","metadata_sha256": "6442f207e78b813db87255996004e2c519cb88c228680915bb194753d9c8b376","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "2bd272c280e39cd2c5a4e924c5bf21d7153833d3e38bb1ee8999b7b863a8291a",
+      "reason": "Use native IT cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 155% of the source. The EF 3.1 screen gives 151% of the source climate-change score, 76% of particulate-matter formation and 50% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","IT","megajoule"],"inventory_sha256": "6ebc6233215a9e7879ce95665cf16a9adad3b9cf9d2a1472f357f7487017c468","metadata_sha256": "d1fa6086c801893363495fe5e3bd6539ab25fcfa64a57c485774e6d04e0089a8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","IT","megajoule"],"inventory_sha256": "e2f05d4c3a4af492de16b1401030d71201ea7eebe5a70ddb6af8b857e868d305","metadata_sha256": "ea18f388ba6ce6d734252538d44b120a4de9f03e048454fcbd46f68144af847b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -158717,14 +158731,21 @@
       }
     },
     "bp-43acbc52479c73a7": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "304c3ed64c361366fa63b7765426c19c0973bb8c9daa22dffc21a78beb29200c",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","SI","megajoule"],"inventory_sha256": "85f9c54979277cfe53b87b70c1c527ccd0844d197af38f227d9f4af1570aaca4","metadata_sha256": "9419314620efca6bd32cfe14fdf80edbc3ccadffd9c8b8325126d17a252fdcb8","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "13352231162b115e6bbe0034a4342059e71046b5d3530be7728d73691cdbda94",
+      "reason": "Use native SI cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 193% of the source. The EF 3.1 screen gives 195% of the source climate-change score, 9% of particulate-matter formation and 2% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 8},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","SI","megajoule"],"inventory_sha256": "ad1939777d87259ddfa1e5d410e0cf7e09dbb99e1a05cdc6148b4618ed6e17ce","metadata_sha256": "9a88ab4d31b4359d7718a831ea3c8438839a2e18faf78a7619fe6dd59788a278","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","SI","megajoule"],"inventory_sha256": "42f0f2de0a68c1ba85bcd67afcdb3e289f3673ad0688676c701fcf7e9e1a7f03","metadata_sha256": "01831340cbb66ae78036d0b7c188b914b324e02afc87526fed79795281df3ba5","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -225831,14 +225852,21 @@
       }
     },
     "bp-607b5b112ba350b9": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "fbc63e51dea40a6a8113f62dcf5045b9cd3a0f6dca1d2478410863c377137cf9",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","SK","megajoule"],"inventory_sha256": "1d0f88710fdd3498bd2ca2272156faf74b3319a9cf1d61fde2bbdd34011a167f","metadata_sha256": "33fcc4738d4b7ca78868310eb95eb78d4921cc107341ba778e1112f01d8372af","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "5229f0e3095b6cedaffec8f97fd128a44230f8029a59a4a9e6f238fa29c4e05d",
+      "reason": "Use native SK cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 146% of the source. The EF 3.1 screen gives 145% of the source climate-change score, 19% of particulate-matter formation and 1% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","SK","megajoule"],"inventory_sha256": "66a4ec4d36f6a80095ee12923d8b8dfd9297ce3ca380c7c0ded970d27764ff9b","metadata_sha256": "fb798b4a8f31eea0c0f69a074251b746c5c361f9da98a87c03c95617d824a872","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","SK","megajoule"],"inventory_sha256": "77b305d8b4a599d519700a99751cfde8a8bdfd89faa27db5388357a0e155e693","metadata_sha256": "45342cd6977914e251a5022f0612eb1b3dd8e9cb7e22353a8d51a3ead753cab6","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -262348,14 +262376,21 @@
       }
     },
     "bp-6f494190c693245e": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "e63df3319eb3f3af60aff095b4189343a280517c465f8c97a7d393e593fbf7b1",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","PL","megajoule"],"inventory_sha256": "4f6f7ba3fc94fe6a273a06a55da303af0926d1aa8cf5473d70334bcd23cb0489","metadata_sha256": "de4845c2e6e99abf79e12be0fb53db1551b8f93a8579995c686e5f67c0651c2d","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "7a95b1c67ea44ebc0ab21b78993a75fcd562cf03e5ba78d38a0b8ebbefb94cb6",
+      "reason": "Use native PL cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 159% of the source. The EF 3.1 screen gives 160% of the source climate-change score, 35% of particulate-matter formation and 2% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 8},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","PL","megajoule"],"inventory_sha256": "0ac204e864cca9b09e4d51f9c9d415741b24ee1191e0f82455e77c4708632430","metadata_sha256": "735fd1ccdf10cf31603fd0ca3fae4981277b98ff656c06479d44d635a9ef9df8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","PL","megajoule"],"inventory_sha256": "805f06b4eb587d1fa90aa9e198a841cb696b902966c1eb46ab837993f9017aa6","metadata_sha256": "a7ba7dce95242c85135b4fd6d478665681fc1dfca4e74404d405f2bb82057c42","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -281050,14 +281085,21 @@
       }
     },
     "bp-76c3643e43d47960": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "b04f4ca1be5ecdf42907fac8b891a54cdee68b889c59b6dfe9876893f8fbd21c",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 12},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","RU","megajoule"],"inventory_sha256": "95c227a695e1c0cbc3ca50ec9f21a46ea58ef226880c2d22dda56cd91481fbaf","metadata_sha256": "ed3fa67e9b2c0a61cbb0125e499043475a36f007770e246eaf37d0d553801dea","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "8bc6735f63c1f7b916ef969462b7911dfacee351258d6d4e5bf85a78a109fd56",
+      "reason": "Use native RU cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 116% of the source. The EF 3.1 screen gives 109% of the source climate-change score, 1031% of particulate-matter formation and 26% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","RU","megajoule"],"inventory_sha256": "006c301a3076f257ad6995a5e192d3d074f27a42e07022991ef1cf6681e786e5","metadata_sha256": "92ee6b2c7eafc10465111c5b611e7d7f3432b7d845949eb7d4f54ab44165c336","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","RU","megajoule"],"inventory_sha256": "1d7937ec3a9198211b4dba8ec9de197faf829a25bb52bfb6d04c74adb7df63df","metadata_sha256": "f36f86749e290ce97f3e7b2bcc43df77ebac97e86458b4e17af38ff107b11afd","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -362973,14 +363015,21 @@
       }
     },
     "bp-9b8e70b48260d5d0": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "8a928815d2bdd6685737235e22559b281bd7077817b856f22f427987f3fc40b9",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 11},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","DE","megajoule"],"inventory_sha256": "4c5312847330cfa1a9c23e2814815d4ea72cdbcce5d59c9bfd2c5b5d0c513532","metadata_sha256": "23ab777925347cdeb8be0ff041840b97b4b48095dc1f5352d6f8b4653f089dc9","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "cd5b24b6048486e35777889f04299a58bdd7b4710b0b5bdc47eedbf9db6b258c",
+      "reason": "Use native DE cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 148% of the source. The EF 3.1 screen gives 145% of the source climate-change score, 117% of particulate-matter formation and 64% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","DE","megajoule"],"inventory_sha256": "7f344cf2ce1ff8570e4a5f80263780fa0a833203314e85966e9b90f80876a9d9","metadata_sha256": "0ef27cf2816f074de7a9dabfda9992ec665a5cbf2a21258d7a7ddb32b45f5403","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","DE","megajoule"],"inventory_sha256": "86f94a9ed03f858ee4572336db374c6b0a5f6e41eb721f3ebaa4f64f4ffe94df","metadata_sha256": "dbd2dfd61f00eebd33b8697539cfc0c0da3ba9bf8bd63be179f0156e2397590c","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -366060,14 +366109,21 @@
       }
     },
     "bp-9cc751d05a9859ef": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "76536f0499691f055e2bf5e7e33eb43de7737491493ee3935d78d62c976d3b0f",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 12},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","CZ","megajoule"],"inventory_sha256": "9f82db22d90485d9a159095b8597f4b689d795cbd0170820c26e38f1dc28e22c","metadata_sha256": "b05a87863b44b6b01e970a59c5d0786ca8b64175ba348f1ee3aa32deae913d73","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "4bc956369cf30252bfcfb37f20dbdd2757ef2e749f28e1508ad8711548f96fe8",
+      "reason": "Use native CZ cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 141% of the source. The EF 3.1 screen gives 138% of the source climate-change score, 429% of particulate-matter formation and 34% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","CZ","megajoule"],"inventory_sha256": "fae553f0fd4be69d715b2befea0a22414d7baaa1e81e57d03d48e404e7583179","metadata_sha256": "c19e2d9100632a86adc0b178e8444a0425246cff75a14d68b76e61424de42031","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","CZ","megajoule"],"inventory_sha256": "eaf5a58c55de2dbdce1c23a6282c61e3303a0f93a6cc111da88dad571b262367","metadata_sha256": "40d889e1549c0df410a7d39a6e0c71654bf6bf80d52b300808fcf805e30293b0","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -368672,14 +368728,21 @@
       }
     },
     "bp-9de532addfc8872b": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "c33d2864b96badb40bb822b20fd0a699cb62eda4ace5e9fc7d6bdf4cc31a229a",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","CZ","megajoule"],"inventory_sha256": "ef05542d16de51eec609e0205332fac9ebfb5597e836059f004e8497cae4c5b3","metadata_sha256": "dfd36c8235187eec8546efa50964e89e3dd71882ea8b6ce6d71f3df55271c22c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "544cca02f3c3fb16d0cf945f89188ce94a5606534e3d6a4f44d002de178d7cf4",
+      "reason": "Use native CZ cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 115% of the source. The EF 3.1 screen gives 115% of the source climate-change score, 42% of particulate-matter formation and 1% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 8},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","CZ","megajoule"],"inventory_sha256": "0d9002ecae95643e3bc2e757cfbfb642cdcfa7ea13a85464b79cb968eaa0ea13","metadata_sha256": "55d54032594f62dbdf90ba15a71683005f98a439aecfa06b8ff1f9b9e3adbf2b","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","CZ","megajoule"],"inventory_sha256": "bb48f0920186a301a2e56fcf974ac780551d9a2daf92a04b74c369f24210ec08","metadata_sha256": "c4f8a99916dacb33f11e77b6692beb099723ca51a69b4f050fa96fe214b232f8","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -429296,14 +429359,21 @@
       }
     },
     "bp-b8ce6200f4aa9f38": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "1183f929d9bd61ec835c0b9778f4cc565319bcf6a2bc1d6e034fc259491453a9",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 11},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","NL","megajoule"],"inventory_sha256": "eaf9bdb79d28e906ea3f7658d650dadc27d4e22d6e0d790a9f5d7ec5e7aa4620","metadata_sha256": "f39a1e4350705ebd73728b51113f0f41b040f5f3cea3cfcc8bb6c7256818ad05","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "a6a6f76c20808fae691a241f0aa9139e5541ab4e388473cc177757dc56eeac55",
+      "reason": "Use native NL cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 165% of the source. The EF 3.1 screen gives 165% of the source climate-change score, 111% of particulate-matter formation and 81% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","NL","megajoule"],"inventory_sha256": "1bf98814bf0cf7883fab31b5de1ba4d739e51951bd62ac1a927342b288ccc634","metadata_sha256": "a055eed029a36c3e460e3bf1c76c9546f999e03afdd2c6fff57741bb909de098","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","NL","megajoule"],"inventory_sha256": "4de481e4bdaae437bc0b4dff85979781b578dc0e00fccbd4f500a398f7bc8412","metadata_sha256": "b4f7af6a74638f672c2c6a1a293582df2e6630b46265271056955c84763251ea","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -451902,14 +451972,21 @@
       }
     },
     "bp-c2053ee0ac21049a": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "f55a4b4ede8d7ca3199f0c8b96a40440033df41897f803e9203c3dc4c401789a",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 12},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","SK","megajoule"],"inventory_sha256": "62f4d16976935b57260f96d97c28a1198a68a563d75c7df5c816b30e2f8836e2","metadata_sha256": "16a593b48808afc19655bb320f53af0f977861efd61f6fef3cc3c7eefba48376","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "e77b741e9c59f70e9285771e22d6ead97d9f0c9067a17bc9dc8f915d0c83a6b4",
+      "reason": "Use native SK cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 144% of the source. The EF 3.1 screen gives 144% of the source climate-change score, 64% of particulate-matter formation and 58% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","SK","megajoule"],"inventory_sha256": "d43d67718d11bfb2a037fe85100df3c65471a293749610c40186c7d3a84ed4c1","metadata_sha256": "565b7ee6aac2851d12ed103971a1e448be4d81b92eb41b461dff29578f4c37d7","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","SK","megajoule"],"inventory_sha256": "b7ec5034b42bfbe59a167245302eaea9d466259e661f21fb978dab8b5c4a0882","metadata_sha256": "df432c5f8400c0dc56481d2e089d1417c180ca822b789657c3d4331fd5eac1c2","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -547997,14 +548074,21 @@
       }
     },
     "bp-ed223bafdfd6bd81": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "8002a9004de74019b8695cabb000e1b2f5ecce4b5a4d5483f68b0530715e7738",
-      "reason": "Both references supply lignite cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 9},"identity": ["Lignite, burned in power plant","Lignite, burned in power plant","GR","megajoule"],"inventory_sha256": "ff077c5c9b32cac7f7112e175d5465d56eacbdaedf4f652ba03c7aaef73511d5","metadata_sha256": "ffe3052d25f8206a9ee9fefa7c49437ff47193ebeed9bc78ce6e0b0fe233b411","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "ba083c112e1a78acc197a30727531b654c47da8949949428a4edcb4033978e5c",
+      "reason": "Use native GR cogeneration heat instead of the original BA geographic proxy. Both references supply one positive megajoule of useful heat from a lignite combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 137% of the source. The EF 3.1 screen gives 138% of the source climate-change score, 38% of particulate-matter formation and 2% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 8},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","GR","megajoule"],"inventory_sha256": "ade866c3c4af1bc4d6491c87e1b8a017deee0650e257b7ea260cfcb60e4cd5e0","metadata_sha256": "d008bd0649852c8c372e0f003c84287b71f04c34c9392fad292aaac3c7937c2b","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","BA","megajoule"],"inventory_sha256": "921cc8c08435c0e953c948e5878c671d720e7c569ed58bca435b87995aff829c","metadata_sha256": "57ddf8b0cfdaea240429192145d16753f523c392bd44fa7fd4b007e349a1b0b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, lignite, at cogen, allocation exergy","Heat, lignite, at cogen, allocation exergy","GR","megajoule"],"inventory_sha256": "4c7d1b3a2038fe7e236ecee9dfb032c529e7e72a48f94bf723c227d6775d5df0","metadata_sha256": "bbfcf92274714c5691f92c3ec59ead8f33e525f723fc9fc419b6af054ca5ee4b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -590051,14 +590135,21 @@
       }
     },
     "bp-ff6eaca77ae03604": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
-      "fingerprint": "ba9d50d6285ae4a61bed9231b301d38626098a48dc53327aa08af2060279f564",
-      "reason": "Both references supply hard coal cogeneration heat. The source specifies its own country or regional fleet and fuel supply. Evidence that the proposed national UVEK model represents that fleet and regional emissions is still open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 12},"identity": ["Hard coal, burned in power plant","Hard coal, burned in power plant","PL","megajoule"],"inventory_sha256": "e30e11e4e5b3edeb21f7d5a2cc8f9eb78347c45a9e994c9386c118677cc583be","metadata_sha256": "b3b7ccbb0277458da224ac48d6bc318b4878da877ffb2e300f803bd9d9e8de6d","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same-country allocated heat from coal cogeneration",
+      "fingerprint": "9f169020671cc8c32c42a280e19852eb15ca9f53b6008f7423bfed228e6e3fc8",
+      "reason": "Use native PL cogeneration heat instead of the original AT geographic proxy. Both references supply one positive megajoule of useful heat from a hard coal combined heat and power plant before district distribution. The native model assigns country-specific exergy-allocated combustion burdens to heat. It uses its own fuel, stack control, cooling and heat-to-power balance. At the recorded per-megajoule basis, native allocated stack fossil CO2 is 160% of the source. The EF 3.1 screen gives 158% of the source climate-change score, 252% of particulate-matter formation and 43% of water use. These are modeling differences, not a heat-unit correction. Preserve the caller quantity and any separate distribution or electricity inputs. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=51 (country energy balances and exergy allocation). | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annex 5.13 and 5.14 on hard-coal and lignite cogeneration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","PL","megajoule"],"inventory_sha256": "4a0219554328dae802ccb15ee008c4dac5f535372fab956b83f7b1c7587ea0b9","metadata_sha256": "1d9a7be24d3e073c376edc3aa19a15c025117077bf62e9be7096cc157eb279c5","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","AT","megajoule"],"inventory_sha256": "b8e71acdf5d83a0bacda0a852c7fae691d0a5bb918cfb2e7ac4011be8e82c673","metadata_sha256": "7f19552660196b41d17653a0dbf102192d4bdd7fc264d9f334702bbacc067514","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","PL","megajoule"],"inventory_sha256": "144217135043865b2c13543324bc4bec1f8c3e4d7cd7b31f60a040ceadc88391","metadata_sha256": "e908e3890a5a2d1b052561b51ea64ba25e64ebc94f5732d40f825c906ea0cf5a","reference_outputs": [[1.0,true]]
         }
       }
     },
