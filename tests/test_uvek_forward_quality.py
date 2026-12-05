@@ -42,6 +42,54 @@ def foreground(*exchanges):
     )
 
 
+def test_regional_nitric_acid_preserves_active_mass_without_solution_scaling():
+    keys = (
+        "bp-079121b1ee85aec3",
+        "bp-658de6f83ff68e98",
+        "bp-7a2585e638af322e",
+        "bp-805d8921d6ec785b",
+        "bp-9b36c42b0a91d733",
+        "bp-b6feb68228bea0f8",
+        "bp-ddb8bb53a6ce304a",
+        "bp-e1cd970dd810b8da",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in keys))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (mapped,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in mapped["exchanges"][1:]] == [
+        ("Nitric acid, 50% in H2O, at plant", "kilogram", 1.5)
+    ] * len(keys)
+
+
+def test_nanowire_nitric_acid_approval_does_not_cover_silver_nitrate_proxy():
+    key = "bp-15fd1f39ad026cbc"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    acid = {**rule(key)["source"], "type": "technosphere", **approval["exchange_match"]}
+    proxy = {**acid, "amount": 1.2275 * 63.012 / 169.87, "comment": "BAT4EVER row A223, silver nitrate proxy"}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+
+    for owner in approval["foregrounds"]:
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        doc = InventoryDocument(
+            data=[{**identity, "code": owner["code"], "exchanges": [production, acid]}],
+            context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+        )
+        mapped = execute_background_migration(doc, TARGET, provider, policy)
+        assert mapped.succeeded, mapped.report.to_json()
+        assert mapped.value.data[0]["exchanges"][1]["amount"] == acid["amount"]
+
+        combined = doc.replace(data=[{**doc.data[0], "exchanges": [production, acid, proxy]}])
+        blocked = execute_background_migration(combined, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is combined and not blocked.report.changes
+        (finding,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert finding.details["rule_id"] == key and finding.details["disposition"] == "outside_foreground_scope"
+        assert list(finding.details["matching_paths"]) == ["datasets[0].exchanges[2]"]
+
+
 def test_generic_edc_and_eva_reuse_reviewed_native_suppliers_without_mass_change():
     sources = (
         "bp-54292d31eb5b4bfc",

@@ -19167,9 +19167,13 @@ datasets count active acid in a 50 percent solution, and the conversion
 keeps the recorded mass, process water, separate freight and emissions.
 The two EPR service packages retain the archived bookkeeping basis.
 The native ammonia-oxidation model has different energy and emissions
-assumptions. The acid mapping for silicon nanowires remains open because
-one of its two acid inputs is a proxy for silver nitrate.
+assumptions. For silicon nanowires, the BAT4EVER workbook's row 221 buys
+nitric acid on the same active-mass basis. Only that exact purchase reuses
+the native plant. Row 223 instead uses the same database label as part of
+a silver nitrate proxy, based on molecular mass. It remains blocked, and
+the separate silver entry is not changed.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
+`BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
 Nine electrolyte and battery inventories use native ethylene carbonate.
 The target models production using Chinese electricity and European
@@ -21701,6 +21705,15 @@ acid production. The remaining acetic acid links need confirmation of the
 required grade and the basis of the recorded quantities. The historical
 mercury-cell share remains an open question for the general caustic-soda
 link.
+
+Eight more regional nitric-acid producers use ammonia oxidation and
+measure the reference kilogram as active acid in a 50% solution. They
+reuse the native weak-acid plant on that basis with no quantity scaling.
+The European proxy is not a regional ammonia or emissions model. Its
+direct nitrous oxide rate is about 1.5–2.2 times the source rates. The
+supplier-only EF 3.1 climate scores are about 28–51% higher and water-use
+scores about two-thirds lower. These mappings preserve the purchased
+chemical at the plant gate, not the original impacts or abatement level.
 
 The historical bromine and iodine inventories buy liquid chlorine at the
 plant. One scoped helper uses the three native European chlor-alkali

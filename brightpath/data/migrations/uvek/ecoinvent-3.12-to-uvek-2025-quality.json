@@ -15233,10 +15233,11 @@
       }
     },
     "bp-079121b1ee85aec3": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "1b0669b2a8cb47b042aeb05e3febc0f5713517826feb632a03f25c1ccafe9495",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "2fd8961fa37674d7dac85655bff9e93ff007c30df5d57358df597b432e9a7584",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.9 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 142% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RLA","kilogram"],"inventory_sha256": "053b483e0444b41b264b86dcaf3b03b6cefbfc8c96d8c0a9a52643030c30eb6b","metadata_sha256": "b3b09aef0deceb86cd615360635eb3187a246a5c52dc5effb79fa0b39ca63fe2","reference_outputs": [[1.0,true]]
         },
@@ -49580,7 +49581,10 @@
         {"code": "0dc63d0a6da628a280e6c94f42116920","identity": ["power electronics, for lorry","power electronics, for lorry","RER","kilogram"]
         }
       ],
-      "reason": "The five reviewed activities use nitric acid as a reagent or process chemical. Preserve the archived active mass, separate process water, freight and emissions. The two EPR service packages retain their bookkeeping normalization. The native ammonia oxidation route and historical process emissions can materially alter supplier results, including climate change. Source-market delivery contributes over 10 percent only in land use and at most 20 percent in the 16 midpoint categories. The native inventory ends at the factory gate. Keep the separate silicon-nanowire activity blocked because its second nitric acid exchange stands in for silver nitrate.",
+      "native_alternative": [
+        {"evidence": ["https://zenodo.org/records/12724733 (BAT4EVER workbook, 3.Anode materials rows 221–223).","https://zenodo.org/records/24278693 (CLIC record 3914 v1.0.0, preserved row identities and quantities).","Exact ecoinvent 3.12 cut-off market and UVEK 2025 plant prove the same active acid basis."],"exchange_match": {"amount": 3.7,"comment": "Source 3.Anode materials!A221; published amount 3.7 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."},"foregrounds": [{"code": "a47790168efb56f28fb08efbbb7e65ec","identity": ["silicon nanowire production","silicon nanowire","GLO","kilogram"]},{"code": "clic-30c84edbba984f73ab27dd90521294a3","identity": ["silicon nanowire production","silicon nanowire","GLO","kilogram"]}],"reason": "The BAT4EVER workbook orders nitric acid in row 221 and explicitly selects the source reference without water. Preserve the recorded active HNO3 mass, separate process water and other purchases. Use the existing European weak-acid plant as a plant-gate proxy. Its ammonia, emissions and supply modelling differ and it omits final delivery. Row 223 is a molecular-mass proxy for silver nitrate and is not approved. The separate silver entry is not changed.","target_witness": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256": "f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256": "3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs": [[1.0,true]]}}
+      ],
+      "reason": "The five reviewed activities use nitric acid as a reagent or process chemical. Preserve the archived active mass, separate process water, freight and emissions. The two EPR service packages retain their bookkeeping normalization. The native ammonia oxidation route and historical process emissions can materially alter supplier results, including climate change. Source-market delivery contributes over 10 percent only in land use and at most 20 percent in the 16 midpoint categories. The native inventory ends at the factory gate. The genuine acid exchange in the silicon-nanowire activity has a separate exact approval. Its silver-nitrate proxy remains blocked.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","RER w/o RU","kilogram"],"inventory_sha256": "1bae806ef81f0b1a89f9cdd1490f56204aac755064cb62e9f1740d07fe1cf74f","metadata_sha256": "59ad030dc1f01e4e32d03e67c1b12257678d70127f7620fee43503d143bd3508","reference_outputs": [[1.0,true]]
         },
@@ -237713,10 +237717,11 @@
       }
     },
     "bp-658de6f83ff68e98": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "615cc77184a02d13e9d22238e2179c11d5dd4adb8f6f09f6fefed66b2d69c4bc",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "ec0fd00ba0c2d98c6a4dc3994433742eb65b45f688a63997a7b4edc25df9727d",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.5 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 128% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 12},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","UN-SEASIA","kilogram"],"inventory_sha256": "956b7b1f5977229157f74f32039b70a4f5f8dabd483bf009c4696d6cf93de33e","metadata_sha256": "27d2bb96ef0e621d2295b81f5fe3eea12ff58da7d3d5bcb502c1c08b98f0e694","reference_outputs": [[1.0,true]]
         },
@@ -289282,10 +289287,11 @@
       }
     },
     "bp-7a2585e638af322e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "081c7e4fa42377744ba35ce0700f38321cd22d5ac83d615d23f82b00be505841",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "ce25a2eef85666c70bb31f5377363032bdec6f126762cfcad158d235a0d64556",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.6 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 139% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RNA","kilogram"],"inventory_sha256": "25cec58f5c19d818231b64edf97687d74654deec0c885c66e68131f3eeddc390","metadata_sha256": "5eeba51cd09e2a9e935b3cf726472d412e21b259449c2f3528f13c91fcb32f2c","reference_outputs": [[1.0,true]]
         },
@@ -302247,10 +302253,11 @@
       }
     },
     "bp-805d8921d6ec785b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "2155b92da58cc7329f3e8d263dc46f55e4a2e8bb1f672570324efc8a5e36d428",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "18676a17e1cb8a8cdd8257bf888b15e97a60e655d08e9e1cbbdbebadcfc608cc",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.6 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 130% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RU","kilogram"],"inventory_sha256": "572e077f727f0cea17aa0e559a406dff55d7de60b890e656f90a08b0600d5eea","metadata_sha256": "d14a419157b56d3f3628c31b0a5c1145cec387573f992bf035aa4feddc8e0a04","reference_outputs": [[1.0,true]]
         },
@@ -362095,10 +362102,11 @@
       }
     },
     "bp-9b36c42b0a91d733": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "4702d6460fd933eb5b226885ed024c4d98266cd8f487baff65f995ca2df95608",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "4f932fdb4cbabc4c1f0e5be426a659e81e22df76f2fbad76dea5eac0379db62c",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 2.0 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 143% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","SAS","kilogram"],"inventory_sha256": "8f29b5710d3ca1af95aefbdd5ca1a0e1da9837ddb57de537875669b27bdfda11","metadata_sha256": "3e7643bc49db60cb999bde2167fb26d8bc2b5e4566e908cdb6e2ed7abaad47cd","reference_outputs": [[1.0,true]]
         },
@@ -425054,10 +425062,11 @@
       }
     },
     "bp-b6feb68228bea0f8": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "967af17d88c87f8a52af7cfc8342d6c3df2c95247ae0b0b42a2296c614038fcd",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "13ca5e850139bafc544a18af7a9fbdee2203752453c8a86289094b8fc763627b",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 2.2 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 151% and 33% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 32},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "d91a9e37b1ba8514426f5f3d93cd416dea578ef0593f6fb1fc48ed08441e701f","metadata_sha256": "91f94dbe106df3aace3c99bf55816c02f6290a6ef83ab3bee49c0e68776f3eaa","reference_outputs": [[1.0,true]]
         },
@@ -514270,10 +514279,11 @@
       }
     },
     "bp-ddb8bb53a6ce304a": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "91d1cede1c552e713ad9905f8a1c2d1597e29f83f0c736c29ad30efcb06e15c8",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "93cc66b39c303cd30cb8de7ab2be2f374b78faef920729488ca13f918b165450",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.9 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 144% and 36% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RAF","kilogram"],"inventory_sha256": "0c9a7dcce77bff2dbabfa7352c46848dd0ef4e622f519c477f91f12fb3a8d2cf","metadata_sha256": "d07c681c1dc3a72a1f04a0d0bc124a7447f407a9ce9767b39dad14936be175b0","reference_outputs": [[1.0,true]]
         },
@@ -523252,10 +523262,11 @@
       }
     },
     "bp-e1cd970dd810b8da": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "nitric acid on an active mass basis",
-      "fingerprint": "d442da359144aa053f0ec2b2923f1f97b03b12e488aa5cac82b1fd401dd8ba96",
-      "reason": "Both references use an active nitric acid mass. Evidence for using European ammonia sourcing and the native emissions model for the named region and abatement profile is still open.",
+      "fingerprint": "26eb652febead3b682437f3dbe85f7fd041beba21efc0bfea069147f6fae3666",
+      "reason": "Both inventories supply nitric acid made by ammonia oxidation at the plant. Both count the active HNO3 in the 50% commercial solution. Keep one kilogram of active acid as one kilogram on the native reference, without doubling the recorded demand or adding downstream delivery. The native European plant supplies generic weak acid. Its ammonia origin, utilities, treatment, transport to the plant and emissions assumptions do not reproduce regional nitric-acid production or a specified abatement level. Native direct nitrous oxide is about 1.7 times the source rate. The supplier-only EF 3.1 climate and water-use scores are 147% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 comparison and exact read-only ammonia demand, reference quantity and direct emissions checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","UN-OCEANIA","kilogram"],"inventory_sha256": "5eba653a5001507f39d368ff0191b0d05d80632393b6560c864e44bd83e7c944","metadata_sha256": "3b1051d980cae9ffca76832619d9875213fff969651b2b21f2c3c63791523e56","reference_outputs": [[1.0,true]]
         },
