@@ -12844,6 +12844,22 @@ halocarbon. It supplies no evidence about the actual extinguisher charge.
 `UPM, uncoated woodfree paper for manuals and laser printing <https://prod-upmpaper.solitaonline.fi/siteassets/images/products--services/paper-catalog/public/upm_office_presentation_en_230906.pdf>`_,
 `Federal Office for the Environment, HFC-152a chemical identity <https://www.bafu.admin.ch/en/aerosol-dispensers>`_.
 
+Four Rest-of-World woodfree paper producers copy their corresponding
+European formulations. Keep coated and uncoated grades separate, and
+preserve whether the mill makes pulp on site or buys it. The exact
+inventories agree on the paper's sizing, filler and pulp inputs and on
+the mill's electricity demand. The melamine-impregnated paper producer
+likewise matches the two resins and utilities. Its market adds no separate
+delivery or losses, so it reuses the same plant-gate supplier.
+
+These six mappings preserve the product and manufacturing stage, not
+the local fibre, energy, water or waste model. In the supplier-only EF
+3.1 screen, native water-use scores were about 16–34% of source scores.
+The three Quebec grades with stated recycled content remain blocked.
+Their recovered pulp input cannot be replaced by generic kraft pulp.
+Other markets that mix mill types or add delivery were not approved by
+this review.
+
 The same AlMg3 stock supply covers the named alloy purchases in 17 more
 aircraft inventories and the Porsche Taycan and Mercedes EQS battery-pack
 inventories. The archive identifies the alloy grade and its use in each
@@ -21857,6 +21873,13 @@ for twelve exact producer links that specify one route or the other.
 Generic delivered styrene markets are a separate case and still need their
 delivery accounted for.
 `Plastindustrien LCA database report, legacy styrene profile <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46>`_.
+
+The same review distinguishes toluene made as a coproduct of direct
+ethylbenzene-to-styrene production. Six regional entries specify that
+route. The native European industry average supplies the same liquid
+toluene but does not retain the named route or its coproduct allocation.
+Those six links stay blocked. This does not change the separate generic
+toluene approvals.
 
 For mixed butenes, the native European inventory represents an older
 industry average for naphtha steam cracking. The source reference properties

@@ -947,10 +947,10 @@
       }
     },
     "bp-0065dc00a705b091": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "17f86f69f662671885f0aadcb31e62e8d5aefa990acabb782decfa0e5cce779d",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","KR","kilogram"],"inventory_sha256": "a08aaee88325041b92c872bdc62f0f0801547631ac7ba0c5f2a8b6f210cefdbf","metadata_sha256": "df2f25e51450e4aac57f82abd6d83f0797d2ef02a938e3a875beffd3f693c196","reference_outputs": [[1.0,true]]
         },
@@ -131591,10 +131591,10 @@
       }
     },
     "bp-3873ccb2d814eea8": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished paper by grade and mill type",
       "fingerprint": "30ad0f87c02e47c17143b0bc0a10460f33d00159a750d920e5c6cbecdcff6ab6",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "reason": "This source specifies recycled content and explicitly feeds deinked recovered pulp. The native paper does not specify that recycled share and supplies generic kraft pulp in place of the named recovered furnish. Coating, mill integration and kilograms do not establish a substitute for the recycled grade. Reject this candidate without rejecting the ordinary European woodfree grade. In the supplier-only EF 3.1 screen, native climate and water-use scores are 117% and 50% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 69,"production": 1,"technosphere": 44},"identity": ["paper production, woodfree, uncoated, 30% recycled content, at integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "59b7f3ac036f99e278424f034e2fce1d4468e47a8957e99c11fd6730a8d71dc3","metadata_sha256": "c03b0e6e4c5f648bd174adad3c122313f5a9ab48cfbd38853da7358c1cb5fb62","reference_outputs": [[1.0,true]]
         },
@@ -187508,10 +187508,10 @@
       }
     },
     "bp-501ef167a4e0acb0": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "3fd69b06a9e29921e3ae6235051c1b2b00e6efa78e4843ff4a80e41309a564ab",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","US","kilogram"],"inventory_sha256": "47411450ff3c946c14614c124bdb3da3c5e9bb20627263618df69d16416a07f0","metadata_sha256": "7a27d22f098e1b8610ebb30204024576e8977c5b39b8a69ece3a3561c9b1292b","reference_outputs": [[1.0,true]]
         },
@@ -197339,10 +197339,11 @@
       }
     },
     "bp-54a763d6abecdb09": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "2673f469bb2eab4443a2d7ff2d635ae5d05b7da7f9698129e038879b70d38bbf",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "f67c0fbf38d637fe8bccc315f1f2beb6389105fbf1359b725c7b2de4697d2865",
+      "reason": "The Rest-of-World reference makes paper, woodfree, uncoated at the plant and is a documented copy of the reviewed European formulation. Exact inventories agree on the defining resins and utilities for impregnation or the defining pulp, fillers, sizing and electricity for the named coated or uncoated mill grade. Map the positive kilogram at the same production stage. Native upstream inputs, heat and energy sourcing, inbound transport and waste treatment remain different. This is not a proxy for a specified recycled-content grade, local impacts or final customer delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 72% and 16% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 114},"identity": ["paper production, woodfree, uncoated, at integrated mill","paper, woodfree, uncoated","RoW","kilogram"],"inventory_sha256": "8d346524a28ae09d58a2b7262a83fb3cc26e9d4cfffa95157c7a25ac45585259","metadata_sha256": "af5c53192e66011a20782abdd12c42d8e8e326716ef41be15d70fb61ee5a9ef1","reference_outputs": [[1.0,true]]
         },
@@ -217598,10 +217599,11 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 35},"identity": ["melamine impregnated paper production","paper, melamine impregnated","RoW","kilogram"],"inventory_sha256": "3024c87365e7d50f9cdc2ba463661409d01b0a87547c7e41cefd4a9152f196af","metadata_sha256": "b5dc24129b765e8df7d1cbec96c525ed99cdd622179f0a1befe76c9ece69fbaa","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "50732f2f8fbe268098f6a6c3fd4d697dbe4643f48d81c6f97d29122cd90cda1a",
-      "reason": "The market passes through one regional melamine-impregnation producer. The European paper, resin and freight model needs evidence as a proxy.",
+      "fingerprint": "b88b662a9588eb034b9f2b313e6b694306b51146da8ff840f4fd915f18d5c15b",
+      "reason": "The Rest-of-World market buys one kilogram from the reviewed melamine paper producer. It adds no separate transport, loss or biosphere exchange. Reuse the same native positive kilogram of melamine-impregnated paper. European upstream material, energy and waste modelling still differ. In the supplier-only EF 3.1 screen, native climate and water-use scores are 82% and 28% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for paper, melamine impregnated","paper, melamine impregnated","RoW","kilogram"],"inventory_sha256": "7b499b4558a0f656c2e5bf359b9a78e6c34f7688b68791c9c486791881008472","metadata_sha256": "257aecef1a035900f2a3ba3671fdcb1d8c8b9517c2f32c04d9f6cb2b7134460e","reference_outputs": [[1.0,true]]
         },
@@ -270924,10 +270926,11 @@
       }
     },
     "bp-72ec0aa3ad51e2ae": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "4e8554c4fd7c6fadd17480dc90a856cccdeff52db7daf853cf7b494dbaa7b648",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "b3762dd4ef04d83d786a94483d225e991e84970bdd328d231c18f942389db493",
+      "reason": "The Rest-of-World reference makes paper, woodfree, coated at the plant and is a documented copy of the reviewed European formulation. Exact inventories agree on the defining resins and utilities for impregnation or the defining pulp, fillers, sizing and electricity for the named coated or uncoated mill grade. Map the positive kilogram at the same production stage. Native upstream inputs, heat and energy sourcing, inbound transport and waste treatment remain different. This is not a proxy for a specified recycled-content grade, local impacts or final customer delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 91% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 31},"identity": ["paper production, woodfree, coated, at non-integrated mill","paper, woodfree, coated","RoW","kilogram"],"inventory_sha256": "1ad536984eb4810c060c749b9cbeffe4c024fb8486afd5026351aa6d4ca2a2c0","metadata_sha256": "58c5d1bcd127f689f07f25b6b4be4f9271cb73e801313f04521d5743409e251d","reference_outputs": [[1.0,true]]
         },
@@ -342966,10 +342969,10 @@
       }
     },
     "bp-9268829344340d0d": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished paper by grade and mill type",
       "fingerprint": "0233cbbf6a588ebdd34040f815015f3fcf439fa01934cc38a6da4c35d9747cf5",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "reason": "This source specifies recycled content and explicitly feeds deinked recovered pulp. The native paper does not specify that recycled share and supplies generic kraft pulp in place of the named recovered furnish. Coating, mill integration and kilograms do not establish a substitute for the recycled grade. Reject this candidate without rejecting the ordinary European woodfree grade. In the supplier-only EF 3.1 screen, native climate and water-use scores are 169% and 43% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 20},"identity": ["paper production, woodfree, uncoated, 100% recycled content, at non-integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "53fc071729b1c08919c708ea6b685ea02781ccf4a8f7d9aa72997c1897b27423","metadata_sha256": "7c3e973026039651d1a55f0d3d9cca86c0051876ee6c85cefaffd656ecab14ab","reference_outputs": [[1.0,true]]
         },
@@ -349453,10 +349456,10 @@
       }
     },
     "bp-9583058174739f7e": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "e530115b00cd1b7bdfa1b48605f74e70d05fbc85b3e7b2f8d95a273dcc4866e1",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","CN","kilogram"],"inventory_sha256": "5ec281da3ddcb63389594fa4c7cd4cada9619473eb3dcac81abfb3cb0fa5a714","metadata_sha256": "ff8b64d254e8572a3a3949f539dfb603bbf932a710969a7b41bb83d8f8a63c37","reference_outputs": [[1.0,true]]
         },
@@ -352620,10 +352623,10 @@
       }
     },
     "bp-970bc2b9f1257b59": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "4e3b0887f699c21593ed86db855dd400e3ef356e0121d5cf4041a0996e9765b6",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 51},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","RoW","kilogram"],"inventory_sha256": "8a20145ccbf7b265c8800d71ad2429e3a3b4d2a08fe3bf9f8e2af3c2d4add2b8","metadata_sha256": "158eb9e0ddc1f83b7a1cd487565389b5812af27aa33c4f61fb77fd17c783de37","reference_outputs": [[1.0,true]]
         },
@@ -353207,10 +353210,11 @@
       }
     },
     "bp-97524ed8f1cbd8cb": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "f6e16b45e9bd3a8848c61d687bfe201504922e174464db37854ec34a589ff86f",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "887985c7181abb4641c7bbd212e3fa90a167a0d0a87d58171ed1b7b430cb782c",
+      "reason": "The Rest-of-World reference makes melamine-impregnated paper at the plant and is a documented copy of the reviewed European formulation. Exact inventories agree on the defining resins and utilities for impregnation or the defining pulp, fillers, sizing and electricity for the named coated or uncoated mill grade. Map the positive kilogram at the same production stage. Native upstream inputs, heat and energy sourcing, inbound transport and waste treatment remain different. This is not a proxy for a specified recycled-content grade, local impacts or final customer delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 82% and 28% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 35},"identity": ["melamine impregnated paper production","paper, melamine impregnated","RoW","kilogram"],"inventory_sha256": "3024c87365e7d50f9cdc2ba463661409d01b0a87547c7e41cefd4a9152f196af","metadata_sha256": "b5dc24129b765e8df7d1cbec96c525ed99cdd622179f0a1befe76c9ece69fbaa","reference_outputs": [[1.0,true]]
         },
@@ -389383,10 +389387,10 @@
       }
     },
     "bp-a66e75548a7e148b": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished paper by grade and mill type",
       "fingerprint": "df84bae51857c4162f95e9cca23f646a9689b14cec9debb9cf31409d468fa631",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "reason": "This source specifies recycled content and explicitly feeds deinked recovered pulp. The native paper does not specify that recycled share and supplies generic kraft pulp in place of the named recovered furnish. Coating, mill integration and kilograms do not establish a substitute for the recycled grade. Reject this candidate without rejecting the ordinary European woodfree grade. In the supplier-only EF 3.1 screen, native climate and water-use scores are 161% and 37% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 21},"identity": ["paper production, woodfree, uncoated, 50% recycled content, at non-integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "691e5bc9234afaeb573d0d14f42e763b29c6fd3e949575f841f0248c9b9a6a75","metadata_sha256": "61f637a3c2aa71c8ee6b80e3ba03c99408695b4725efbf36b62477fd65f5cf2d","reference_outputs": [[1.0,true]]
         },
@@ -469859,10 +469863,10 @@
       }
     },
     "bp-c9aa7d2c47ff4e52": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "1d5e7d6456ab4ca4960704ff537757e020e404498595df5c08ec1391d4d14936",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","JP","kilogram"],"inventory_sha256": "a060679ed245ffc57afd6c208cd110b9fc1c0393a3019fa45a103dccc238c779","metadata_sha256": "243ea4692f649cd8f457d51fde1b14d8a638126e12b10894c9ba858767787e1a","reference_outputs": [[1.0,true]]
         },
@@ -503940,10 +503944,10 @@
       }
     },
     "bp-d946747e45f0bb6d": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "liquid toluene production",
       "fingerprint": "bdb89aca4202ee5f5e5321084e73f7767dbe39167a1f9e398fe69159b099bde1",
-      "reason": "The source supplies liquid toluene as a co-product of styrene production. UVEK supplies an industry-average toluene profile. The applicability of the UVEK average to that specific co-product allocation remains open.",
+      "reason": "Both references supply liquid toluene at the plant by kilogram. The source is the allocated toluene coproduct from the named ethylbenzene-to-styrene process. The native European average does not identify that production route or preserve its coproduct allocation. A broader commodity substitute cannot represent this explicitly named route. Keep the separate generic toluene approvals unchanged. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["styrene production, from ethyl benzene dehydrogenation","toluene, liquid","RER","kilogram"],"inventory_sha256": "1e434d1778285e7751ab4d0011edc6330de952b9ca3f7dbf8aff902b98620756","metadata_sha256": "e9f9ba44869e1be86e73c1b6ba78dc27ff1d1bf8f096c2763119290ce308fe21","reference_outputs": [[1.0,true]]
         },
@@ -509673,10 +509677,11 @@
       }
     },
     "bp-dc041d66de8d5f1a": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "07e45d77b0ed9205028eda6862750a8f6f8a19f96055d387409da270c63062b8",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "415a40015a900fe68ae28d615b4b4afb2a2edabbcf099ec4902fd09f311b4e0f",
+      "reason": "The Rest-of-World reference makes paper, woodfree, uncoated at the plant and is a documented copy of the reviewed European formulation. Exact inventories agree on the defining resins and utilities for impregnation or the defining pulp, fillers, sizing and electricity for the named coated or uncoated mill grade. Map the positive kilogram at the same production stage. Native upstream inputs, heat and energy sourcing, inbound transport and waste treatment remain different. This is not a proxy for a specified recycled-content grade, local impacts or final customer delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 94% and 34% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 30},"identity": ["paper production, woodfree, uncoated, at non-integrated mill","paper, woodfree, uncoated","RoW","kilogram"],"inventory_sha256": "c7c1ea3a83010248957be108b1ba190e1bca62dc24984d6abe6e29aa47ff9fb3","metadata_sha256": "cc373ba8611774ba215eabeac4982c2c52bbb5328c7f7964654d7b8ad5aa999d","reference_outputs": [[1.0,true]]
         },
@@ -551808,10 +551813,11 @@
       }
     },
     "bp-ee773409b3670499": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished paper by grade and mill type",
-      "fingerprint": "e1745d56347846f983b0ef64e594c2b3feb80da52a5135fd17276b794318cf5b",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "fingerprint": "a92c98eefc4b6d7f5dd1407dead8ab2960c8e9c5e567479e79240b205163227b",
+      "reason": "The Rest-of-World reference makes paper, woodfree, coated at the plant and is a documented copy of the reviewed European formulation. Exact inventories agree on the defining resins and utilities for impregnation or the defining pulp, fillers, sizing and electricity for the named coated or uncoated mill grade. Map the positive kilogram at the same production stage. Native upstream inputs, heat and energy sourcing, inbound transport and waste treatment remain different. This is not a proxy for a specified recycled-content grade, local impacts or final customer delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 85% and 16% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 115},"identity": ["paper production, woodfree, coated, at integrated mill","paper, woodfree, coated","RoW","kilogram"],"inventory_sha256": "803bc47404e41a5462a69557e5947f4848dc938881273db557323c0f035ac2a9","metadata_sha256": "7a76ad81ea593acedbcc33ed7e531785db20e12d8aa3d0909beabd623d5e7d85","reference_outputs": [[1.0,true]]
         },

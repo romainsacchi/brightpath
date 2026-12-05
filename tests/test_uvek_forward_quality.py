@@ -42,6 +42,46 @@ def foreground(*exchanges):
     )
 
 
+def test_woodfree_and_melamine_paper_keep_grade_and_mill_boundary():
+    suppliers = {
+        "bp-54a763d6abecdb09": "Paper, woodfree, uncoated, at integrated mill",
+        "bp-72ec0aa3ad51e2ae": "Paper, woodfree, coated, at non-integrated mill",
+        "bp-dc041d66de8d5f1a": "Paper, woodfree, uncoated, at non-integrated mill",
+        "bp-ee773409b3670499": "Paper, woodfree, coated, at integrated mill",
+        "bp-97524ed8f1cbd8cb": "Paper, melamine impregnated, at plant",
+        "bp-5cc57f47bd5a3e4f": "Paper, melamine impregnated, at plant",
+    }
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": i} for i, key in enumerate(suppliers, 1))
+    )
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    mapped = result.value.data[0]["exchanges"][1:]
+    assert [exchange["name"] for exchange in mapped] == list(suppliers.values())
+    assert [exchange["amount"] for exchange in mapped] == list(range(1, len(suppliers) + 1))
+
+
+def test_generic_suppliers_do_not_replace_recycled_paper_or_styrene_route_toluene():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    keys = {"bp-3873ccb2d814eea8", "bp-9268829344340d0d", "bp-a66e75548a7e148b"}
+    coproducts = {
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "liquid toluene production"
+        and "ethyl benzene dehydrogenation" in decision["witnesses"]["source"]["identity"][0]
+    }
+    assert len(coproducts) == 6
+    keys.update(coproducts)
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(keys)))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    } == keys
+
+
 def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_mineral_purchases():
     from brightpath.background.reference_signs import select_profile_sign_rules
 
