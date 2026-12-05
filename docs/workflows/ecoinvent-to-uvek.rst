@@ -21626,6 +21626,24 @@ The kiln-dried Paraná pine link remains pending because the source specifies
 market helper is blocked because it would replace some unchipped bark with
 processed bark chips.
 
+The Rest-of-World pellet mill also supplies ordinary finished wood pellets
+by dry mass. The source uses the same sawmill-residue and chip formulation
+as the European source. Map it to the native pellet mill with unchanged
+kilograms. Fibre sourcing, drying heat, packaging and freight differ. This
+does not cover pellets allocated from window-frame manufacturing. It also
+does not cover the European delivered market, whose separate customer
+freight accounts for up to about 14% of a screened source indicator. Native
+mill freight is not evidence of that customer delivery.
+
+Ten proposed heat links match the useful megajoule and nameplate capacity
+but not the fuel. The source burns dry wood-manufacturing residues from
+several industries, including plywood and layered boards. The native
+boilers burn wet hardwood sawmill chips. They model different fuel supply,
+ash treatment and emissions. The two 2014 source cases also specify a
+modern installation rather than average boilers. The proposed wet-chip
+substitutions stay blocked. This does not affect heat that actually calls
+for wet sawmill chips.
+
 The wood panel review retains matching Swiss glued laminated timber by
 adhesive type and matching Swiss and European fibreboard grades. It blocks
 the link from a market that includes outdoor plywood to an indoor-only panel.

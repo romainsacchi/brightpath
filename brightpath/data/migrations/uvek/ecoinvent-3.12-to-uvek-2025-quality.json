@@ -71314,10 +71314,10 @@
       }
     },
     "bp-1dea30ad4d56105b": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "031ba0a0083da0d4a27ead36d8f9a45038be2373acea55ee2072acb58b36839d",
-      "reason": "Both references supply dry pellets. The source reports them as an allocated co-product of window-frame manufacture. The target operates a dedicated pellet mill. The wood fraction, pelletizing and burdens allocated to the source co-product need to be compared before applying that proxy.",
+      "reason": "The ecoinvent output is an allocated dry wood-pellet coproduct of window-frame manufacturing. The native plant produces pellets from sawmill residues and wood chips without the window-frame production burdens. The delivered dry pellet mass can agree but the named coproduct system and allocation are different. Reject this specific proxy without restricting ordinary pellet production. In the supplier-only EF 3.1 screen, native climate and land-use scores are 127% and 429% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 54},"identity": ["window frame production, wood, U=1.5 W/m2K","wood pellets, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256": "7b57c052dd24e9e86d62485caa187b8fdbcd4202e1f5aca9a483ae311320befd","metadata_sha256": "dddb368dd8088c0d7660f8d67b78918a89f792a8f31d9ef533ca1debc5ac2fae","reference_outputs": [[1.0,true]]
         },
@@ -155195,13 +155195,13 @@
     },
     "bp-424d749fe7f95d99": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256": "16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256":"16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256":"84655114be7b3f8d17517cb1be863947dea67de6849c972115d85193fbd170bc","metadata_sha256":"efd0e57d35b90372fcd04167298c0b2aebf52134ea2b1a7a4de2897db82b4e9f","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "73d33e632d0dca6e96c2aaf6aa084360d52dbde0b74483333ee8be9431d0af26",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 31% and 8% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood chips from industry, at furnace 50kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "425414bec7f08fb61682c020d6b71d11a83d7a79aad08f3d76bae5590206c67b","metadata_sha256": "6e7462cc04a3e8d4cf51b144cd661c4a425110e86dc1586c350358d2050a37ee","reference_outputs": [[1.0,true]]
         },
@@ -263942,13 +263942,13 @@
     },
     "bp-6fc96e2e0cafaf23": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 5000kW","Wood chips, from industry, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "6e5a037c648f92fa3e567150ab0f3a954ab8433a2f3ba4a6fa7e999642b87d29","metadata_sha256": "b1a1ade6fdaa6869650087606ed491fb55941c1433fee393cf132b2cb7963888","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 5000kW","Wood chips, from industry, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256":"6e5a037c648f92fa3e567150ab0f3a954ab8433a2f3ba4a6fa7e999642b87d29","metadata_sha256":"b1a1ade6fdaa6869650087606ed491fb55941c1433fee393cf132b2cb7963888","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"70dcfe7ccac77f820e87c5396ae17c3e44537a42f14104932ed4140d90c423f9","metadata_sha256":"f0cdbaf00f04fca2e31d29c159dace533fc1f5ba1d7be076436d3a3a376f78bf","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "7721a0e9dc1feba36147d4f241acc638df2b42a377383aad53ae8fcbc3623018",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 71% and 10% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 5},"identity": ["heat production, wood chips from industry, at furnace 5000kW","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "28ff185e3d9d2e9678613b6b7d9ce90457994c2c332a10b2979cd5dc49d7a5f7","metadata_sha256": "04df1ab348af627bf04a7ffed88f81b0b7f53163ec54daf12740a1f13392e1c4","reference_outputs": [[1.0,true]]
         },
@@ -267567,10 +267567,10 @@
       }
     },
     "bp-71535b04dff45bf9": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "f92d7db14982ede39324f974c93eb8f973a3d0253578c65fa6411ed5c46f910f",
-      "reason": "Both references supply dry pellets. The source reports them as an allocated co-product of window-frame manufacture. The target operates a dedicated pellet mill. The wood fraction, pelletizing and burdens allocated to the source co-product need to be compared before applying that proxy.",
+      "reason": "The ecoinvent output is an allocated dry wood-pellet coproduct of window-frame manufacturing. The native plant produces pellets from sawmill residues and wood chips without the window-frame production burdens. The delivered dry pellet mass can agree but the named coproduct system and allocation are different. Reject this specific proxy without restricting ordinary pellet production. In the supplier-only EF 3.1 screen, native climate and land-use scores are 66% and 430% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 57},"identity": ["window frame production, wood-metal, U=1.6 W/m2K","wood pellets, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256": "5859e4e70453f0261208adf96609bd21d72629c5d25c5457ca348c0f530806cb","metadata_sha256": "09baf2cb5c910b5e8212ff25e1af5d6796f331a03974c4e56c25d9721a425f0d","reference_outputs": [[1.0,true]]
         },
@@ -267716,13 +267716,13 @@
     },
     "bp-7169ce00fc8f6895": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256": "16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256":"16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"70dcfe7ccac77f820e87c5396ae17c3e44537a42f14104932ed4140d90c423f9","metadata_sha256":"f0cdbaf00f04fca2e31d29c159dace533fc1f5ba1d7be076436d3a3a376f78bf","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "60aff4b92409099aec660f38cc236baaa5feede58833357f879845bc33ae9f4e",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 83% and 12% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, wood chips from industry, at furnace 50kW","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "1ede1d80e3905add313cfd4b9e4d0fd1e845ac42fb063b907dc67e35246a78a5","metadata_sha256": "41db251365592dfdb7d94feb73e11e38051a18c13b4ce0dcf26217ea68e6e307","reference_outputs": [[1.0,true]]
         },
@@ -289303,10 +289303,11 @@
       }
     },
     "bp-7a29b5df17329fc6": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished wood pellets",
-      "fingerprint": "969d5b6dfef92fc946dfa7d288424ffd129f73fa36ca59e370c223b99c3ed4f0",
-      "reason": "Both references supply pellets from an equivalent mill process. The source region differs in wood residues and background energy supply. Evidence is needed that the European inventory is representative.",
+      "fingerprint": "e2c7d25fff64a2531352b41d74f760e3910227414d0169a19e4029c906a9b49e",
+      "reason": "The Rest-of-World pellet mill uses the same input formulation as the reviewed European producer. Both use sawmill residues and wood chips to make finished pellets on a dry-mass basis. Use the positive native kilogram at the plant without moisture conversion. The different wood and energy sourcing, pellet-drying heat, packaging and inbound freight remain. This does not cover delivered pellets, guarantee a certification grade or replace a named window-manufacturing coproduct. In the supplier-only EF 3.1 screen, native climate and land-use scores are 59% and 92% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 27},"identity": ["wood pellet production","wood pellets, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256": "eec2a5c409f26d1edeac666823b076adcf6a25a260d8f65efa0ec75ada60ed14","metadata_sha256": "14380014e37a638ef3ee22262bd051bf4f5f2b73a846030dd1020eb35718ec6d","reference_outputs": [[1.0,true]]
         },
@@ -333164,10 +333165,10 @@
       }
     },
     "bp-8dee0c25a0429e4f": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "f63dac9740fcbc04be43a6fa47cbfcd4f6d6971f113ba847d770ee858110ef16",
-      "reason": "Both references supply dry pellets. The source reports them as an allocated co-product of window-frame manufacture. The target operates a dedicated pellet mill. The wood fraction, pelletizing and burdens allocated to the source co-product need to be compared before applying that proxy.",
+      "reason": "The ecoinvent output is an allocated dry wood-pellet coproduct of window-frame manufacturing. The native plant produces pellets from sawmill residues and wood chips without the window-frame production burdens. The delivered dry pellet mass can agree but the named coproduct system and allocation are different. Reject this specific proxy without restricting ordinary pellet production. In the supplier-only EF 3.1 screen, native climate and land-use scores are 77% and 529% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 39},"identity": ["window frame production, wood-metal, U=1.6 W/m2K","wood pellets, dry, measured as dry mass","RER","kilogram"],"inventory_sha256": "5fcdcfb29e63f3d01970fae5e4be3cfc86aef9ff06df85be13e8577628eccb8b","metadata_sha256": "24d95d18a3371f2231fe567be9ffcfbe782a31852822897c4511e1a3589c43c0","reference_outputs": [[1.0,true]]
         },
@@ -364336,10 +364337,10 @@
       }
     },
     "bp-9c226408e4fe12af": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "9667a14873f354d2d85a6fc989f4fd8605b7cc3b2a3ddcf2664e2776439e366f",
-      "reason": "Both references supply dry pellets. The source reports them as an allocated co-product of window-frame manufacture. The target operates a dedicated pellet mill. The wood fraction, pelletizing and burdens allocated to the source co-product need to be compared before applying that proxy.",
+      "reason": "The ecoinvent output is an allocated dry wood-pellet coproduct of window-frame manufacturing. The native plant produces pellets from sawmill residues and wood chips without the window-frame production burdens. The delivered dry pellet mass can agree but the named coproduct system and allocation are different. Reject this specific proxy without restricting ordinary pellet production. In the supplier-only EF 3.1 screen, native climate and land-use scores are 168% and 434% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 35},"identity": ["window frame production, wood, U=1.5 W/m2K","wood pellets, dry, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "723509c543bcf492b308865274bf7223f0cb1f8bcc8a792e6c446723a9ec4a64","metadata_sha256": "232ff3e1ae6a213a1862b644e47cce01c18900d23d59c230fe2e3b8d8aa9418e","reference_outputs": [[1.0,true]]
         },
@@ -403947,13 +403948,13 @@
     },
     "bp-acf42b62b9a0b5a9": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 300kW","Wood chips, from industry, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "6bb6a64d8939bb1fd69de30a63530a7c776867fd1856717df0e11eec2fcbdc25","metadata_sha256": "5b11d3251094722148de725dada92db214d477fab10a8fd3e5b00ec7d04110dc","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 300kW","Wood chips, from industry, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256":"6bb6a64d8939bb1fd69de30a63530a7c776867fd1856717df0e11eec2fcbdc25","metadata_sha256":"5b11d3251094722148de725dada92db214d477fab10a8fd3e5b00ec7d04110dc","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256":"84655114be7b3f8d17517cb1be863947dea67de6849c972115d85193fbd170bc","metadata_sha256":"efd0e57d35b90372fcd04167298c0b2aebf52134ea2b1a7a4de2897db82b4e9f","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "3804f92e3819145a8e42a73838a636b879fe5d6bc3f6e55557597b867c63a52f",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 24% and 7% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood chips from industry, at furnace 300kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "f5e88c0d8eb8daf578fee772370c0eb6c28aa08f60640a01095ebcf6df8cd684","metadata_sha256": "d2170114b2bee1c772b7b9c1f36d23abafef2fe85b3ef8cc0bfc6fb388362397","reference_outputs": [[1.0,true]]
         },
@@ -425508,10 +425509,13 @@
       }
     },
     "bp-b724fe3a4f854450": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":3,"production":1,"technosphere":22},"identity":["wood pellet production","wood pellets, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"bdba364401425f8e9c5fe52881f52315f12fca39daeaf070a1549890e16ff8a7","metadata_sha256":"33121feecbc9d94835e295a0cff1e8704275838d1b6911a27ed5a0d4b4211d41","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "15572ec9276866083ec8ece9929969dc2b5430a6dada9fb36801b8b025fe39bf",
-      "reason": "The source supplies pellets from the pellet plant and models onward freight. UVEK models pellet production and includes a freight input. The purpose of the UVEK freight must be confirmed before using it to proxy market delivery.",
+      "reason": "The European market buys nearly all finished pellets from the European mill and adds separate lorry delivery to the customer. This leg contributes up to 13.8% of a screened source indicator. The native mill is a plant-gate reference. Its own freight cannot be counted as customer delivery. Reject the plant-only substitution for the delivered market. The separately reviewed BAT4EVER use and the mill-gate links are unchanged. In the supplier-only EF 3.1 screen, native climate and land-use scores are 57% and 80% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for wood pellets, dry, measured as dry mass","wood pellets, dry, measured as dry mass","RER","kilogram"],"inventory_sha256": "a4afeff1b9633784e00c168448045b635638ce9815547ed4eb68173493dd4baa","metadata_sha256": "3800896ee02ea8de671256bf5d74bf30720a1abd0405ed6c296b19b4c1361db4","reference_outputs": [[1.0,true]]
         },
@@ -427113,10 +427117,10 @@
       }
     },
     "bp-b7b43991b31f6ec1": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "finished wood pellets",
       "fingerprint": "39816132b993920a4bddaf605d73edaa94e61c1ba2fa3b4ab9366940609c21ac",
-      "reason": "Both references supply dry pellets. The source reports them as an allocated co-product of window-frame manufacture. The target operates a dedicated pellet mill. The wood fraction, pelletizing and burdens allocated to the source co-product need to be compared before applying that proxy.",
+      "reason": "The ecoinvent output is an allocated dry wood-pellet coproduct of window-frame manufacturing. The native plant produces pellets from sawmill residues and wood chips without the window-frame production burdens. The delivered dry pellet mass can agree but the named coproduct system and allocation are different. Reject this specific proxy without restricting ordinary pellet production. In the supplier-only EF 3.1 screen, native climate and land-use scores are 162% and 531% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 37},"identity": ["window frame production, wood, U=1.5 W/m2K","wood pellets, dry, measured as dry mass","RER","kilogram"],"inventory_sha256": "4f98276aa3e8866ad006ef097df003f13f37141947fe3736e2987acde673e337","metadata_sha256": "ab6e9c6d507b938e30e04820b3844c9b1b2b10df3b42c06b8526c13d03b64b4c","reference_outputs": [[1.0,true]]
         },
@@ -432540,13 +432544,13 @@
     },
     "bp-ba16756e299cccde": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 300kW","Wood chips, from industry, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256": "6bb6a64d8939bb1fd69de30a63530a7c776867fd1856717df0e11eec2fcbdc25","metadata_sha256": "5b11d3251094722148de725dada92db214d477fab10a8fd3e5b00ec7d04110dc","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 300kW","Wood chips, from industry, hardwood, burned in furnace 300kW","CH","megajoule"],"inventory_sha256":"6bb6a64d8939bb1fd69de30a63530a7c776867fd1856717df0e11eec2fcbdc25","metadata_sha256":"5b11d3251094722148de725dada92db214d477fab10a8fd3e5b00ec7d04110dc","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"70dcfe7ccac77f820e87c5396ae17c3e44537a42f14104932ed4140d90c423f9","metadata_sha256":"f0cdbaf00f04fca2e31d29c159dace533fc1f5ba1d7be076436d3a3a376f78bf","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "7d5c2e1b063808832701e3eec24633e1d5d8cbf93b476534bd7abf148fab9922",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 67% and 10% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, wood chips from industry, at furnace 300kW","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "daaec5690277ea1008659a478e02332e266764530c81e075a1aa367c3a9325df","metadata_sha256": "4dafdc31c9d10e4e16d35011fa14b2b7eb626410df7b454beab42918819b6f1e","reference_outputs": [[1.0,true]]
         },
@@ -440608,13 +440612,13 @@
     },
     "bp-bda24e41b10ff63c": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256": "16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256":"16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256":"84655114be7b3f8d17517cb1be863947dea67de6849c972115d85193fbd170bc","metadata_sha256":"efd0e57d35b90372fcd04167298c0b2aebf52134ea2b1a7a4de2897db82b4e9f","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "fc2d9512826dc78620851fee003ee1d5b6d454b0783974fec41bf7ce3e2a5f25",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. The source also specifies the new-burner 2014 scenario; the target uses averaged automatic boilers. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 34% and 9% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood chips from industry, at furnace 50kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "25ee963d9cdfd3a846a4859aa63e174bafe26603413f83065bc6adaaa260f429","metadata_sha256": "69a30562bf7f60d19a65d1cb78d63f14de3b65f71eb6c61a0f34d4ed1c67f949","reference_outputs": [[1.0,true]]
         },
@@ -480542,13 +480546,13 @@
     },
     "bp-ce8f280e7577f361": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 1000kW","Wood chips, from industry, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "b432c536d6613bbc42fafbb8e900ca4a0a23719799b3431043bf1190d3b4b7b8","metadata_sha256": "8e95cc256821268de50fa050ec8248ce4a826a5aa392584d9e18f7dc8d9b59fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 1000kW","Wood chips, from industry, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256":"b432c536d6613bbc42fafbb8e900ca4a0a23719799b3431043bf1190d3b4b7b8","metadata_sha256":"8e95cc256821268de50fa050ec8248ce4a826a5aa392584d9e18f7dc8d9b59fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256":"84655114be7b3f8d17517cb1be863947dea67de6849c972115d85193fbd170bc","metadata_sha256":"efd0e57d35b90372fcd04167298c0b2aebf52134ea2b1a7a4de2897db82b4e9f","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "7a1be53e09b55095e7cce8e6d7cbdd8b036b4073ef59939ebdfbe6ce60fd16b0",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 28% and 7% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat production, wood chips from industry, at furnace 1000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "39e3c0aaddc63f3c7ff903e6124843643a4b93a47bf9c97f30a742c1935e2d1c","metadata_sha256": "5e953bac612ee911273f58a8e075f2d1e2b6c208da69a9a28900d2c05900c8e5","reference_outputs": [[1.0,true]]
         },
@@ -487418,13 +487422,13 @@
     },
     "bp-d1f9f512f631f73e": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256": "16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 50kW","Wood chips, from industry, hardwood, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"7ea43887b959e4043b4d2643f4f6289ef338d680fd2a2debdc91d1e97466dcc8","metadata_sha256":"16714bf6b5a8853b46c111dfcc038f066fa962e8e5c89f0feea22699806c58fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"70dcfe7ccac77f820e87c5396ae17c3e44537a42f14104932ed4140d90c423f9","metadata_sha256":"f0cdbaf00f04fca2e31d29c159dace533fc1f5ba1d7be076436d3a3a376f78bf","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "487025575b1aa0093bec6b1fe98d1172fc1509307991f783952ccdde1430596f",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. The source also specifies the new-burner 2014 scenario; the target uses averaged automatic boilers. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 89% and 12% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, wood chips from industry, at furnace 50kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "fce34d27c02e5c8cb6ad85fb5f939e9ec7e28c55d621494893c2138a38150e46","metadata_sha256": "0eb43d1f4ee854f0f2013d9e7cf7594f8e4055e925d4a87a5ef334aa20d6073f","reference_outputs": [[1.0,true]]
         },
@@ -516352,13 +516356,13 @@
     },
     "bp-de953520fc9e419b": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 1000kW","Wood chips, from industry, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256": "b432c536d6613bbc42fafbb8e900ca4a0a23719799b3431043bf1190d3b4b7b8","metadata_sha256": "8e95cc256821268de50fa050ec8248ce4a826a5aa392584d9e18f7dc8d9b59fd","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 1000kW","Wood chips, from industry, hardwood, burned in furnace 1000kW","CH","megajoule"],"inventory_sha256":"b432c536d6613bbc42fafbb8e900ca4a0a23719799b3431043bf1190d3b4b7b8","metadata_sha256":"8e95cc256821268de50fa050ec8248ce4a826a5aa392584d9e18f7dc8d9b59fd","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RER","kilogram"],"inventory_sha256":"70dcfe7ccac77f820e87c5396ae17c3e44537a42f14104932ed4140d90c423f9","metadata_sha256":"f0cdbaf00f04fca2e31d29c159dace533fc1f5ba1d7be076436d3a3a376f78bf","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "a39eb7c7f35977b1ecb54a33b2b69452a63d47239f02fb499614575bfeb68d79",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 76% and 10% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, wood chips from industry, at furnace 1000kW","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "ddfc6cb2779061278f4924e8d519034aa98a133882859dbf137a09c1819cc4b7","metadata_sha256": "bcd089b9d87a08226eb9cc9c89fe5ae2c628dc1ec58bb0e7d924c04e97a5cc6d","reference_outputs": [[1.0,true]]
         },
@@ -550291,13 +550295,13 @@
     },
     "bp-eddfc53ef348b123": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Wood chips, from industry, hardwood, burned in furnace 5000kW","Wood chips, from industry, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256": "6e5a037c648f92fa3e567150ab0f3a954ab8433a2f3ba4a6fa7e999642b87d29","metadata_sha256": "b1a1ade6fdaa6869650087606ed491fb55941c1433fee393cf132b2cb7963888","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Wood chips, from industry, hardwood, burned in furnace 5000kW","Wood chips, from industry, hardwood, burned in furnace 5000kW","CH","megajoule"],"inventory_sha256":"6e5a037c648f92fa3e567150ab0f3a954ab8433a2f3ba4a6fa7e999642b87d29","metadata_sha256":"b1a1ade6fdaa6869650087606ed491fb55941c1433fee393cf132b2cb7963888","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for wood chips, dry, measured as dry mass","wood chips, dry, measured as dry mass","RoW","kilogram"],"inventory_sha256":"84655114be7b3f8d17517cb1be863947dea67de6849c972115d85193fbd170bc","metadata_sha256":"efd0e57d35b90372fcd04167298c0b2aebf52134ea2b1a7a4de2897db82b4e9f","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "industrial-residue chip preparation and fuel mix",
       "fingerprint": "e7ea3a3ccf148e41e3d94ef5fc31f0fc716314fc46ffb0b98dcfd53c7e57574c",
-      "reason": "Both supply useful heat from sawmill chips at the rated capacity. The source uses dry industrial residual chips and UVEK uses wet hardwood chips. The suitability of that fuel model across the source dry-chip mix remains open.",
+      "reason": "Both references supply useful heat at the same nominal furnace class. The source burns dry wood-manufacturing residues, including coproducts of plywood and layered-board production. The native furnace burns wet hardwood chips from a sawmill. The products share an energy unit but not the prepared fuel, upstream allocation or ash handling. Do not replace the dry-residue heat link with the wet-sawmill-chip service. This does not reject native sawmill-chip heat for a foreground that actually specifies that fuel. In the supplier-only EF 3.1 screen, native climate and land-use scores are 25% and 7% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only producer, reference basis, fuel or finishing boundary and supplier-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 14},"identity": ["heat production, wood chips from industry, at furnace 5000kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "da6582f873715ece9a323411b109b6571328e26759b769cffc89ea03cda28707","metadata_sha256": "72f7c9863373b805a1d01f2e9a8606fd4453b24ccfdfe867461f48aa394e6ff7","reference_outputs": [[1.0,true]]
         },

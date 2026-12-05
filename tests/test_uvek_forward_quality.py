@@ -42,6 +42,44 @@ def foreground(*exchanges):
     )
 
 
+def test_finished_row_pellets_preserve_dry_mass_at_the_mill():
+    supplier = rule("bp-7a29b5df17329fc6")
+    doc = foreground({**supplier["source"], "type": "technosphere", "amount": 2.5})
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    exchange = result.value.data[0]["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["amount"]) == (
+        "Wood pellet, measured as dry mass, at plant",
+        "kilogram",
+        2.5,
+    )
+
+
+def test_wood_fuel_blocks_wrong_fuel_supply_delivery_and_pellet_allocation():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    heat = {
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "industrial-residue chip preparation and fuel mix"
+    }
+    window = {
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "finished wood pellets"
+        and decision["witnesses"]["source"]["identity"][0].startswith("window frame production")
+    }
+    assert (len(heat), len(window)) == (10, 5)
+    keys = heat | window | {"bp-b724fe3a4f854450"}
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(keys)))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    } == keys
+
+
 def test_reviewed_chlor_alkali_links_preserve_cell_type_phase_and_active_mass():
     suppliers = {
         "bp-2a95aab178d50db0": "Chlorine, gaseous, membrane cell, at plant",
