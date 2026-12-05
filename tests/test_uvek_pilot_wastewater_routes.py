@@ -6,12 +6,11 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from uvek_review_helpers import before_fuels_312_review, reviewed_fuels_312_record
+from uvek_review_helpers import compiled_authoring_stage_resource, reviewed_fuels_312_record
 
 from brightpath import DATA_DIR, BrightwayInventory
 from brightpath.core.policies import MigrationPolicy
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_pilot_wastewater_routes import apply_pilot_wastewater_routes_review
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_pilot_wastewater_routes_review.json").read_text())
@@ -109,7 +108,9 @@ def test_wastewater_refuses_uninspected_source_versions(row, version):
 
 @pytest.mark.parametrize("change", ["none", "late_parent", "new_helper", "component"])
 def test_wastewater_authoring_replay_is_atomic_and_freezes_all_helpers(change):
-    resource = before_fuels_312_review(deepcopy(load_uvek_technosphere_resource()), before_wastewater=True)
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pilot_wastewater_routes", "apply_pilot_wastewater_routes_review"
+    )
     if change == "late_parent":
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][-1]["rule_id"])["confidence"] = 0.123
     elif change == "new_helper":
