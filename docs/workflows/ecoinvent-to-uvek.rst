@@ -6096,6 +6096,16 @@ choosing a specific grade.
 `European Solvents Industry Group, product categories and inventory data <https://www.esig.org/life-cycle-inventory-datasets/>`_,
 `European Solvents Industry Group, category 3 process description <https://data.esig.org/datasetdetail/process.xhtml?lang=en&uuid=ee50754e-6383-4415-a069-5fa5e2353669&version=01.02.000>`_.
 
+Seven separate white-spirit links name the product allocated from crude
+oil refining. The native plant instead starts with purchased refinery
+naphtha and adds a separate finishing step. The exact source inventories
+do not document a solvent grade or finishing basis to justify that
+substitution. In the supplier-only EF 3.1 screen, native climate scores
+were about 1.5–2.9 times the source scores and water-use scores about
+16–42 times higher. The refinery-specific links are rejected. The
+dedicated solvent-production mappings and reviewed Gebeng use remain
+unchanged.
+
 The Gebeng assessment describes imported solid oxalic acid for rare-earth
 precipitation. It and the source workbook leave the hydration basis of the
 purchased mass unspecified. The Derabassi plant design provides a closed
@@ -21646,6 +21656,19 @@ suppliers, production models, energy and freight. It rejects links that would
 substitute different reference substances, such as ethylene carbonate for
 diethyl carbonate. Four ethylene glycol monoethyl ether links remain pending
 because the UVEK label and process description name different chemicals.
+
+The Rest-of-World solid ethylene vinyl acetate (EVA) producer keeps the
+same resin formulation as the reviewed European producer. Three more
+regional ethylene dichloride (EDC) producers use the same main reactant
+quantities as the European source. The native EDC model pools direct and
+oxychlorination survey data. Use it for generic liquid EDC at the plant,
+not for an isolated direct-only route. The European and Rest-of-World
+markets also reuse it as a generic plant-gate supplier. The omitted
+finished-product delivery contributes up to about 3% of a screened
+source indicator. The Rest-of-World market has a trace contribution from
+ethephon production. That branch is not represented separately, and
+standalone EDC specifically from ethephon production stays blocked because
+the native chlorine route does not preserve its feedstocks or allocation.
 
 The two CLIC inventories labelled vinyl carbonate (1229 and 1274)
 purchase vinylene carbonate (CAS 872-36-6), an electrolyte additive.

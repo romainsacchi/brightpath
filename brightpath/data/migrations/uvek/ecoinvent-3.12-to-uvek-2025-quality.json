@@ -2352,10 +2352,10 @@
       }
     },
     "bp-014218d2d43afc3c": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "41f63cf5cad9ecae91fd10444db5c42d7e8a86f0febdfdf6c218812b93d62eb5",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 259% and 2367% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["white spirit production, petroleum refinery operation","white spirit","CO","kilogram"],"inventory_sha256": "cc1d8c6968c9c1e7e852e4962d58f7deaa48cd98139e1028358159996d33a3a4","metadata_sha256": "ebf1ccc7f3088590b2442d130c1d6fd434c4628502fbac5d9393b87ee978701a","reference_outputs": [[1.0,true]]
         },
@@ -65632,10 +65632,11 @@
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["ethylene dichloride production, from ethylene chlorination","ethylene dichloride","JP","kilogram"],"inventory_sha256": "512e2a5a69c2471b027ffa5c026098c3cb3a36ce6681d35fc3a16d6cd6f5a2f1","metadata_sha256": "19a4ee8957ba4cd08324d2f1e2a916e26dd30e720bfffbb7f722fc9bf6d253c6","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "58db83782882cf733d8156858c8f068e6d51d5277e8627217a1088370fa61f09",
-      "reason": "The source market includes delivery from its producers. The UVEK chemical inventory has standard road and rail exchanges. It still needs evidence that the UVEK freight covers the source’s finished-product delivery leg.",
+      "fingerprint": "da457387210d839a513f80e30567f5360f5651ae3852079773940696f46d5a30",
+      "reason": "The market supplies generic liquid ethylene dichloride predominantly from the reviewed chlorination producers. Use the native plant-gate proxy at the original positive mass. It does not reproduce finished-product delivery, which contributes up to 2.9% of a screened source indicator. Its standard road and rail exchanges cannot be assumed to cover that delivery. The Rest-of-World market includes a trace ethephon coproduct branch that is not represented separately. This is not a geographically representative market or an approval for a named coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 62% and 51% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for ethylene dichloride","ethylene dichloride","RoW","kilogram"],"inventory_sha256": "cc02e78e153b3effa3b4dd67bb2a7e581a5a8ae841bf0cbe1cc20420fd42fb8f","metadata_sha256": "c0fc55650b7da379eb5e36a15b63d977a665f3f11e2df5222f984918ced89f8e","reference_outputs": [[1.0,true]]
         },
@@ -106312,10 +106313,11 @@
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 16},"identity": ["ethylene dichloride production, from ethylene chlorination","ethylene dichloride","RER","kilogram"],"inventory_sha256": "dfce41ab3904fa9840462eed680d119661c8b8bbeee64f3dadb51e4d88d09c4e","metadata_sha256": "fb005da949032863539e9dcf87eb7d116e076ce5f2ac8081dd72412643a197da","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "ce5774ca23ecb08fa6f4856ddbf7505a4749d34282a6d300ea23f3091fddeea1",
-      "reason": "The source market includes delivery from its producers. The UVEK chemical inventory has standard road and rail exchanges. It still needs evidence that the UVEK freight covers the source’s finished-product delivery leg.",
+      "fingerprint": "66cc61cb13f5d71147e57170304a25c21fdfa64073e3c8432e513d0735eda85b",
+      "reason": "The market supplies generic liquid ethylene dichloride predominantly from the reviewed chlorination producers. Use the native plant-gate proxy at the original positive mass. It does not reproduce finished-product delivery, which contributes up to 2.2% of a screened source indicator. Its standard road and rail exchanges cannot be assumed to cover that delivery. This is not a geographically representative market or an approval for a named coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 78% and 78% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for ethylene dichloride","ethylene dichloride","RER","kilogram"],"inventory_sha256": "c82a0023ae32a9b99cde1a47782b050150a5651311c3de48a3d6e25d3255b9de","metadata_sha256": "15634079c12dfe4be24c39e6643729471e261cf531eb10da74085b32a6eb7b11","reference_outputs": [[1.0,true]]
         },
@@ -170690,10 +170692,10 @@
       }
     },
     "bp-4902f9e09c403b0a": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "b08196e2489df7f95dd630ddea96b50449d1c854998c6b0115467e866e936129",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 199% and 1782% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 91,"production": 1,"technosphere": 19},"identity": ["white spirit production, petroleum refinery operation","white spirit","PE","kilogram"],"inventory_sha256": "4058159b703f97836a3d5853d0c74c26d025407579cafa802653eea6cf2ea8df","metadata_sha256": "dfcf2d9c92227eb37c2d5df4b0cde10fee3705c879961b6feb493583a3749eca","reference_outputs": [[1.0,true]]
         },
@@ -185063,10 +185065,10 @@
       }
     },
     "bp-4f1a60752cfb7092": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "9731d2ba9fac90b5708dc98cb61ea11bbc7901f91d188bd23cd059ab8a36e2a9",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 185% and 2360% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["white spirit production, petroleum refinery operation","white spirit","ZA","kilogram"],"inventory_sha256": "4c4828c1ca28114647b89a96e96737ab0989d6869bce483a9a3ef7a9637b4748","metadata_sha256": "93ac2fb8fdc1ba6a9f833b8bc335817bdcaf83e7a99f4ca9f167273cfc45f438","reference_outputs": [[1.0,true]]
         },
@@ -195858,10 +195860,11 @@
       }
     },
     "bp-54292d31eb5b4bfc": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "594dcca5824544b4afede9caa9055d3c3478e9cdd6afc1b2bd83cf1111dc0b56",
-      "reason": "Both references supply the named chemical at the plant. UVEK represents European production and related freight. The suitability of its production mix, feedstock and utilities for the source region remains open.",
+      "fingerprint": "981d2e7ecd3e0dc9cddadf39dd0f31b151144332b19d949f6dc5b30af8ffdd29",
+      "reason": "The rest-of-world inventory uses the same solid EVA formulation as the reviewed European producer. The exact native model agrees on ethylene, vinyl acetate and starch quantities. Map the same positive kilogram at the plant. Its feedstock origin, electricity, heat and standard road and rail terms differ. This is not approval for a particular resin grade or downstream encapsulation service. In the supplier-only EF 3.1 screen, native climate and water-use scores are 74% and 40% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 35},"identity": ["ethylene vinyl acetate copolymer production","ethylene vinyl acetate copolymer","RoW","kilogram"],"inventory_sha256": "9a1aa70a279813f5fc3f90c162198a6306fd64e7b99f2f6889dfc4c53423edfa","metadata_sha256": "5945cc527e0f457d825b98dca8b8ff8da792c8613d316428f1db42b5c95384b9","reference_outputs": [[1.0,true]]
         },
@@ -241829,10 +241832,11 @@
       }
     },
     "bp-66de10db1e81ac8a": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "ed5a775a96006adcf205376f2b7411e0e29dcbceeffbefd08b15b5013aa424fd",
-      "reason": "Both references supply the named chemical at the plant. UVEK represents European production and related freight. The suitability of its production mix, feedstock and utilities for the source region remains open.",
+      "fingerprint": "6ee5a66feea2420a916a36f87107e6d3eebe21e6c3a465aaaeff268a591c956f",
+      "reason": "The regional ethylene dichloride producer uses the same main reactant quantities as the European source for liquid EDC from ethylene and chlorine. The native European inventory uses nearly the same quantities of those two feedstocks. It pools direct chlorination and oxychlorination survey data without exposing their shares. Use it as a generic liquid EDC plant-gate proxy, not as an isolated direct-only process or regional emission, utility or delivery model. In the supplier-only EF 3.1 screen, native climate and water-use scores are 58% and 58% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 81},"identity": ["ethylene dichloride production, from ethylene chlorination","ethylene dichloride","RoW","kilogram"],"inventory_sha256": "e5ffb5492de6bd4d26845ec1b7e1da9c7cc7fac74f8f418a32bb076ef07c7dfa","metadata_sha256": "a954f223dc2ca2eca6aa0f018ffd7802a5e0d0b5ff2fa81272602bd2bdc8c543","reference_outputs": [[1.0,true]]
         },
@@ -269424,10 +269428,10 @@
       }
     },
     "bp-723bb397b3404206": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "08a150b1e713f0acf39d5adf80f2e85b31ce33f72bf0e668139977f901ee98c0",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 196% and 1640% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["white spirit production, petroleum refinery operation","white spirit","RoW","kilogram"],"inventory_sha256": "0d171f7adefb1bab123c0757c8cd66e513fe1ec970e9bec08bbda52da72fe9cd","metadata_sha256": "dae47a4b5736ded439ca92aea9ea048c4df54660d91decb8196f5b07af009f7e","reference_outputs": [[1.0,true]]
         },
@@ -282219,10 +282223,10 @@
       }
     },
     "bp-7737480d06a6ec69": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chemical production versus delivery",
       "fingerprint": "7fc98371b1b71ab72fc146a54140a783b72eb3e6562b4806c15decbde8b7ced4",
-      "reason": "The source allocates ethylene dichloride as an ethephon by-product. The UVEK dataset describes European chlorination and oxychlorination. The basis for replacing this specific by-product with the industry model still needs evidence.",
+      "reason": "The source explicitly supplies an allocated EDC coproduct of ethephon production. The target models merchant EDC made from ethylene and chlorine, with a different set of feedstocks and no ethephon allocation. The reference chemical is the same but the named coproduct route is not. Reject the standalone substitution without rejecting generic EDC market use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 250% and 225% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 32},"identity": ["ethephon production","ethylene dichloride","GLO","kilogram"],"inventory_sha256": "4e2a2b4f94e9e5768ce934dd2261ef1a6a1589e3d22e3b1917c327d4bde6e0d8","metadata_sha256": "e213e53e0a7e40490624e70b21f515c1fb64b0069a35c216b8f40e37d5709d60","reference_outputs": [[1.0,true]]
         },
@@ -283873,10 +283877,11 @@
       }
     },
     "bp-77f7eb3ec38bb18f": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "dcfcc296e24fc151c4aeb84cd7ff88880585a8ce548a06f2f0080369a447ed9d",
-      "reason": "Both references supply the named chemical at the plant. UVEK represents European production and related freight. The suitability of its production mix, feedstock and utilities for the source region remains open.",
+      "fingerprint": "f21758d1f38d1d07577ad9baeeae57a1c88040242d83e6c4a789ecddf1a0efad",
+      "reason": "The regional ethylene dichloride producer uses the same main reactant quantities as the European source for liquid EDC from ethylene and chlorine. The native European inventory uses nearly the same quantities of those two feedstocks. It pools direct chlorination and oxychlorination survey data without exposing their shares. Use it as a generic liquid EDC plant-gate proxy, not as an isolated direct-only process or regional emission, utility or delivery model. In the supplier-only EF 3.1 screen, native climate and water-use scores are 64% and 63% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["ethylene dichloride production, from ethylene chlorination","ethylene dichloride","JP","kilogram"],"inventory_sha256": "512e2a5a69c2471b027ffa5c026098c3cb3a36ce6681d35fc3a16d6cd6f5a2f1","metadata_sha256": "19a4ee8957ba4cd08324d2f1e2a916e26dd30e720bfffbb7f722fc9bf6d253c6","reference_outputs": [[1.0,true]]
         },
@@ -357033,10 +357038,11 @@
       }
     },
     "bp-9900213f8ca8a88f": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production versus delivery",
-      "fingerprint": "b43ff6f3459859f54e9d233681fea5dc8043bca384a17b460edc16898b37d5ce",
-      "reason": "Both references supply the named chemical at the plant. UVEK represents European production and related freight. The suitability of its production mix, feedstock and utilities for the source region remains open.",
+      "fingerprint": "efbb441d4e3d060ac4fb8c19bf44442206333523ba7527ffc21209b8705dac8f",
+      "reason": "The regional ethylene dichloride producer uses the same main reactant quantities as the European source for liquid EDC from ethylene and chlorine. The native European inventory uses nearly the same quantities of those two feedstocks. It pools direct chlorination and oxychlorination survey data without exposing their shares. Use it as a generic liquid EDC plant-gate proxy, not as an isolated direct-only process or regional emission, utility or delivery model. In the supplier-only EF 3.1 screen, native climate and water-use scores are 80% and 36% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["ethylene dichloride production, from ethylene chlorination","ethylene dichloride","US","kilogram"],"inventory_sha256": "416710af4b1e65fef54fe237ec4127e24c87229d29c5d35b457088c39b5af691","metadata_sha256": "6ff6452b48cc876bffb602dd39407f69cf5965b5b5c0cce13069d858ecafb4b5","reference_outputs": [[1.0,true]]
         },
@@ -391407,10 +391413,10 @@
       }
     },
     "bp-a74d5888f9f141de": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "72a0715c703949c9ac4e21a00997a96756b35bf101b874c888d8def87ae82175",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 152% and 1691% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["white spirit production, petroleum refinery operation","white spirit","IN","kilogram"],"inventory_sha256": "93e887591441eb3b6f17cb8faf6239e85648fcc71184cd6d922b7c6cfffd3287","metadata_sha256": "c841392267fb03e2f61525e634e43a1499e6ca6eb3afcb9adb579dda91232bf5","reference_outputs": [[1.0,true]]
         },
@@ -505483,10 +505489,10 @@
       }
     },
     "bp-da0be18d83a1f807": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "d01359425876354f333c6249f387d93a725da0ec216b76f06bb38c6228f1564a",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 292% and 4196% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 91,"production": 1,"technosphere": 19},"identity": ["white spirit production, petroleum refinery operation","white spirit","BR","kilogram"],"inventory_sha256": "49f35aa4997790d496a1d97a67113ae8260bbf99caefa241de6ff858b1fc5dc2","metadata_sha256": "15cccdb0ef615870e6a8adbc10ea886f13bc3c01776beae5af13d00607499a0a","reference_outputs": [[1.0,true]]
         },
@@ -591448,10 +591454,10 @@
       }
     },
     "bp-ffe533c2dfc8a661": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "white-spirit purity and production scope",
       "fingerprint": "310180f5dd345336dbe3df2a7df79ea7ef3c8f42f04b6fe9b25fc726537a1e03",
-      "reason": "The source supplies white spirit as an allocated refinery product. The native dataset produces a pure solvent from naphtha in a separate plant. Product grade and finishing scope need verification.",
+      "reason": "The source supplies an allocated white-spirit cut from crude petroleum refining. The native dataset uses a separate chemical plant and makes pure white spirit from purchased refinery naphtha, with additional finishing utilities. The source does not identify a grade or finishing basis that makes these routes equivalent. Reject the refinery-route substitution without changing the reviewed dedicated white-spirit plants or the separately documented CLIC solvent use. In the supplier-only EF 3.1 screen, native climate and water-use scores are 187% and 1721% of source, respectively. These are not foreground scores. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Supplier-only EF 3.1 screen of one kilogram against the exact local reference activities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 20},"identity": ["white spirit production, petroleum refinery operation","white spirit","Europe without Switzerland","kilogram"],"inventory_sha256": "f010c22cfd26993d6ab26aa771b5fac4314b975bf1e0b07e56fa3579054b3bbe","metadata_sha256": "4a0c36f75dea048f800b3285a87972dbc501772eee8a2bf4ace085b4bc1bf709","reference_outputs": [[1.0,true]]
         },

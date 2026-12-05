@@ -42,6 +42,45 @@ def foreground(*exchanges):
     )
 
 
+def test_generic_edc_and_eva_reuse_reviewed_native_suppliers_without_mass_change():
+    sources = (
+        "bp-54292d31eb5b4bfc",
+        "bp-66de10db1e81ac8a",
+        "bp-77f7eb3ec38bb18f",
+        "bp-9900213f8ca8a88f",
+        "bp-1bed82a9bf32ac41",
+        "bp-2e7b0183104a8751",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in sources))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    mapped = result.value.data[0]["exchanges"][1:]
+    assert [e["name"] for e in mapped] == ["Ethylene vinyl acetate copolymer, at plant"] + [
+        "Ethylene dichloride, at plant"
+    ] * 5
+    assert [e["amount"] for e in mapped] == [1.25] * 6
+
+
+def test_standalone_edc_coproduct_and_allocated_white_spirit_remain_blocked():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    refinery = {
+        key
+        for key, d in decisions.items()
+        if d.get("family") == "white-spirit purity and production scope"
+        and d["witnesses"]["source"]["identity"][0] == "white spirit production, petroleum refinery operation"
+    }
+    assert len(refinery) == 7
+    rejected = refinery | {"bp-7737480d06a6ec69"}
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in sorted(rejected)))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    } == rejected
+
+
 def test_woodfree_and_melamine_paper_keep_grade_and_mill_boundary():
     suppliers = {
         "bp-54a763d6abecdb09": "Paper, woodfree, uncoated, at integrated mill",
