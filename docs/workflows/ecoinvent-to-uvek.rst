@@ -17760,6 +17760,24 @@ public-only provenance.
 `Weber et al., archived ILCD model and supporting information <https://zenodo.org/records/10589869>`_,
 `UVEK steel inventory, section 6.2 and Table 42 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79>`_.
 
+The cited 1 mg/kg figure is for chromium VI in solid furnace slag.
+It is not a measured release from cement-stabilized furnace dust.
+Doka's earlier method assumes that mobile chromium in landfill
+leachate is chromium VI, based on ash leachate observations. That
+explains the naming convention without establishing an amount for
+the Highveld dust. The exact ecoinvent 3.12 Swiss and rest-of-world
+treatments also distinguish surface-water and long-term groundwater
+releases. On a kilogram of waste as received, the UVEK surface-water
+term is about 8–10 times those source terms even though its total
+chromium VI release is about 23% of either source total. The two
+models also use different moisture and stabilization inventories.
+Neither a relabeling nor a uniform scale factor would reconcile them.
+The Indian dust market's archived helper depends on the same
+rejected rest-of-world treatment recipe, so it is also rejected.
+`Cheremisina and Schenk, Table 1 <https://www.stahleisen.de/wp-content/uploads/2020/03/Chromium-stability-in-steel-slags_stahl-und-eisen-2017.pdf#page=1>`_,
+`Doka, sections 7.1.3 and 8.1.3 <https://www.doka.ch/13_III_Landfills.pdf>`_,
+`ecoinvent, Swiss residual landfill for furnace dust <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22621>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.

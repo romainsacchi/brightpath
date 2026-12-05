@@ -395,7 +395,10 @@ def test_pulp_links_that_lose_the_residue_treatment_cannot_run():
 
 
 def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
-    ids = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
+    landfill_links = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
+    row_treatment = "bp-74f6b87ceceb64ff"
+    indian_market = "bp-931ffdf3eed25136"
+    ids = (*landfill_links, row_treatment, indian_market)
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in ids))
     before = deepcopy(original.data)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
@@ -404,7 +407,9 @@ def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert {issue.details["rule_id"] for issue in blocked} == set(ids)
     assert {issue.details["disposition"] for issue in blocked} == {"reject"}
-    assert all("1 mg/kg chromium VI revision" in issue.message for issue in blocked)
+    reasons = {issue.details["rule_id"]: issue.message for issue in blocked}
+    assert all("solid furnace slag" in reasons[key] for key in landfill_links)
+    assert "same rejected" in reasons[indian_market] and "rest-of-world treatment" in reasons[indian_market]
 
 
 def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
