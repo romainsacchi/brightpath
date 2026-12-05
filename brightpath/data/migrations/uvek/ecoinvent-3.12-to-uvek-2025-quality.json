@@ -46639,10 +46639,11 @@
       }
     },
     "bp-14b925da6faf6c2d": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "producer-specific aggregated glass wool inventory",
-      "fingerprint": "1d065b7a4673baa73c857e76ba7ae94c0bd4ff3e8cc7470bbd73b026630386f8",
-      "reason": "The labelled producer and binder class agree. The native import has only aggregated emissions and no production documentation for binder formulation, renewable electricity, or density. The actual underlying inventory needs confirmation.",
+      "fingerprint": "1651e19289c21f3b6b21c5356894cf9f238aa03da1e8f9068706bf4da8f27cb9",
+      "reason": "The Swiss KBOB entry 10.001.01 identifies this exact native producer and binder-specific plant-gate system process; end-of-life is a separate entry. The corresponding ecoinvent process covers uncoated ISOVER glass wool of the same binder class made at Lucens. Its metadata specifies nominal 25 kg/m3 and excludes packaging. The manufacturer confirms the corresponding 25 kg/m3 product family. Its newer environmental declaration counts packaging in production, and the native aggregate inventory does not expose its separate contribution or all allocation and utility details. Do not assume process identity, identical packaging or equal impacts. Preserve the one-kilogram positive flow and keep the two binder grades separate. The native system has an approximately 109-fold greater water-use score in the comparison, almost entirely from aggregate water emitted to air. That is a scored elementary flow, not reported direct plant water consumption. Neither score comparison nor this producer link applies to the blended glass-wool market or ceramic-fibre insulation. Evidence: https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=19 (section 3.13, glass wool inventory lineage) | https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=29 (Appendix A.1, entry 10.001.01, exact plant-gate system and separate disposal) | https://www.isover.ch/de/documents/umweltproduktdeklaration/epd-isover-2025-de-phenolharz.pdf#page=5 (declared product and production boundary) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22906 (ecoinvent ISOVER documentation, including packaging exclusion) | Exact local signed references and investigation of EF 3.1 water-use drivers.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 29},"identity": ["glass wool mat production, with phenolic binder, uncoated, Saint-Gobain ISOVER SA","glass wool mat, uncoated, Saint-Gobain ISOVER SA","CH","kilogram"],"inventory_sha256": "955bf375d596616f107b733dcee575a35e2b28d2f99e96a64bb0ef3007610ac7","metadata_sha256": "7c94e5737e46867f71c77ec81a099e42efdf7a36ea19a37539154801470b8a97","reference_outputs": [[1.0,true]]
         },
@@ -294544,10 +294545,11 @@
       }
     },
     "bp-7cdd220dd3d38ee8": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "producer-specific aggregated glass wool inventory",
-      "fingerprint": "6b54083665c7ced3d460ba31f497525036ddd9a9e00cf10c6817b965b7ceed6c",
-      "reason": "The labelled producer and binder class agree. The native import has only aggregated emissions and no production documentation for binder formulation, renewable electricity, or density. The actual underlying inventory needs confirmation.",
+      "fingerprint": "3f03bc2f6d966f5cf0bd4b3213a7f571d9412ff802f59d0c4de9fc5f2352e491",
+      "reason": "The Swiss KBOB entry 10.001.03 identifies this exact native producer and binder-specific plant-gate system process; end-of-life is a separate entry. The corresponding ecoinvent process covers uncoated ISOVER glass wool of the same binder class made at Lucens. Its metadata specifies nominal 25 kg/m3 and excludes packaging. The manufacturer confirms the corresponding 25 kg/m3 product family. Its newer environmental declaration counts packaging in production, and the native aggregate inventory does not expose its separate contribution or all allocation and utility details. Do not assume process identity, identical packaging or equal impacts. Preserve the one-kilogram positive flow and keep the two binder grades separate. The native system has an approximately 83-fold greater water-use score in the comparison, almost entirely from aggregate water emitted to air. That is a scored elementary flow, not reported direct plant water consumption. Neither score comparison nor this producer link applies to the blended glass-wool market or ceramic-fibre insulation. Evidence: https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=19 (section 3.13, glass wool inventory lineage) | https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=29 (Appendix A.1, entry 10.001.03, exact plant-gate system and separate disposal) | https://www.isover.ch/de/documents/environmental-product-declarations-epd/epd-isover-2025-de-pflanzlich.pdf#page=5 (declared product and production boundary) | Exact ecoinvent plant-based process metadata (Lucens, plant-based binder, uncoated, pre-packaging) | Exact local signed references and investigation of EF 3.1 water-use drivers.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 31},"identity": ["glass wool mat production, with plant-based binder, uncoated, Saint-Gobain ISOVER SA","glass wool mat, uncoated, Saint-Gobain ISOVER SA","CH","kilogram"],"inventory_sha256": "295b10fe639893e3c6a27b3b957f75b2892638882da53ea85c5e3cdf5009ce53","metadata_sha256": "274eb380f57c29afa14c3818e6c394cde8bcd0efd64205664488905949a44fed","reference_outputs": [[1.0,true]]
         },
@@ -305559,10 +305561,11 @@
       }
     },
     "bp-8233aa611a97d849": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper production additives",
-      "fingerprint": "7d03253f32408e350214a4210390820bc47ed876c4e8cf5783bf805d457dfc9c",
-      "reason": "Both references supply the named additive. The source uses separate regional background suppliers. Evidence is needed to apply the European production inventory to that region.",
+      "fingerprint": "0d2761fd6b7f1472799c5c8923e118d8d4ee51a5a485da8f90aa5665ae37d6e7",
+      "reason": "The rest-of-world alkylketene dimer sizer reuses the European source recipe. Aggregating the different regional electricity, gas heat, steam, wastewater and fatty-acid suppliers reproduces the European recipe quantities. The already reviewed native European formulation supplies the same kilogram of paper sizer with the same fatty-acid input mass, but uses its own oil-based fatty-acid supply, regional electricity and industrial gas heat, includes ingredient freight and does not separately list source wastewater. There is no finished product delivery in either production link. This is a European process proxy for a generic rest-of-world recipe, not a regional electricity, heat or environmental proxy. The original production description reports large uncertainty. The per-kilogram read-only screen shows substantial changes in water use, land use and ionising radiation. Evidence: https://support.ecoinvent.org/pulp-and-paper (pulp and paper inventory lineage) | Exact local inspection of both source regions, unchanged aggregate production recipe, signed references and EF 3.1 screen; reuse of reviewed European AKD target.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["alkylketene dimer sizing agent production, for paper production","alkylketene dimer sizing agent, for paper production","RoW","kilogram"],"inventory_sha256": "2425d895eb31f843f2a23317e16a6b469a6ed5e8bc9293df37f59b5521fdcb87","metadata_sha256": "6f76f9420a2b8346aad0a07b4081cd10655de9116e83553e01fecb5356bd7699","reference_outputs": [[1.0,true]]
         },

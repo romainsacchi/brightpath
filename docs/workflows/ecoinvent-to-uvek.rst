@@ -22010,6 +22010,28 @@ neither adds a separate mixing or final delivery service. This match
 does not cover other retention aids or raw tall-oil rosin.
 `European reference for pulp and paper manufacturing, chapter 6 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=607>`_.
 
+The two Swiss ISOVER matches preserve the binder grade. The KBOB
+inventory report identifies the exact aggregate production references
+for the phenolic and plant-based grades and lists disposal separately.
+The manufacturer describes corresponding uncoated mats from Lucens
+with an average density of 25 kg/m³. The ecoinvent inventories exclude
+packaging. The newer declarations include it in production, while the
+UVEK system inventories do not show packaging separately. The screened
+UVEK water-use scores are about 83–109 times the ecoinvent scores and
+are driven by aggregate water emissions to air. This does not measure
+direct water consumption at the factory. These approvals do not cover
+mixed glass wool supplies or alumina-silica insulation.
+`KBOB, Appendix A.1 <https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=29>`_,
+`ISOVER phenolic declaration <https://www.isover.ch/de/documents/umweltproduktdeklaration/epd-isover-2025-de-phenolharz.pdf#page=5>`_,
+`ISOVER plant-based declaration <https://www.isover.ch/de/documents/environmental-product-declarations-epd/epd-isover-2025-de-pflanzlich.pdf#page=5>`_.
+
+The rest-of-world AKD paper-sizing agent uses the same production
+recipe as the European ecoinvent inventory when regional suppliers
+are summed. The same native European replacement can therefore be
+used by mass. It retains the fatty-acid input quantity but has its own
+feedstock, utility and ingredient-delivery assumptions. It is not a
+regional impact proxy or an approval for a delivered market.
+
 The crop review distinguishes cultivation, conditioning for sowing, and finished
 market delivery. It rejects farm links that drop irrigation even where reported
 yield and moisture agree. The German maize and potato starch links match on

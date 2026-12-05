@@ -43,6 +43,26 @@ def foreground(*exchanges):
     )
 
 
+def test_reviewed_isover_and_akd_matches_preserve_mass_and_distinguish_binders():
+    ids = ("bp-14b925da6faf6c2d", "bp-7cdd220dd3d38ee8", "bp-8233aa611a97d849")
+    rows = [rule(key) for key in ids]
+    doc = foreground(
+        *({**row["source"], "type": "technosphere", "amount": index + 0.25} for index, row in enumerate(rows))
+    )
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    supplied = dataset["exchanges"][1:]
+    assert [exc["amount"] for exc in supplied] == [0.25, 1.25, 2.25]
+    assert [exc["name"] for exc in supplied] == [
+        "Glass wool mat, phenolic binder ISOVER, at plant",
+        "Glass wool mat, bio-based binder ISOVER, at plant",
+        "AKD sizer, in paper production, at plant",
+    ]
+    assert {exc["unit"] for exc in supplied} == {"kilogram"}
+
+
 def test_reviewed_board_and_paper_additive_proxies_preserve_mass_and_grade():
     board_ids = (
         "bp-08043008a05a79c7",
