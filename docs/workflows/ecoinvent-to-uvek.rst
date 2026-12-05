@@ -22491,6 +22491,22 @@ equivalents. Named producer regions, including India, the United States
 and East Asia, remain pending.
 `ecoinvent 3.11 change report, organic chemicals <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106>`_.
 
+Eight rest-of-world naphtha coproducts use the existing European UVEK
+molecular-sieve separation process. These are hexane, heptane,
+2,3-dimethylbutane, the two reviewed cyclopentanes, and fractions 1, 7
+and 8. The ecoinvent European and rest-of-world versions have the same
+plant-level quantities and direct releases. The native plant uses a
+different refinery and utility supply, feed and heat quantities, and
+its own incoming freight. The supplier-only EF 3.1 screen gives about
+3% higher climate change scores for six products, 43% for heptane and
+64% for hexane. Particulate matter scores are 35–59% lower. The links
+preserve the named plant-gate output, not the supply geography or its
+impact scores. Isohexane and methylcyclohexane from this process are
+not included in the rest-of-world approval because their native
+candidates use chemical synthesis.
+`ecoinvent molecular-sieve separation inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export>`_,
+`Capello et al., petrochemical solvent routes <https://doi.org/10.1007/s11367-009-0094-4>`_.
+
 Formula, process inputs and the product name support the UVEK butyl acetate
 and methyl formate identities despite conflicting identifiers in their notes.
 The GENESIS electronics and Nordelöf inverter approvals cover the reviewed

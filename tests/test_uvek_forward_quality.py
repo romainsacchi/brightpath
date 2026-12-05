@@ -119,6 +119,40 @@ def test_row_solvent_review_does_not_approve_named_producer_regions():
     assert all(issue.details["disposition"] == "pending" for issue in findings)
 
 
+def test_row_naphtha_coproducts_preserve_the_named_plant_gate_output():
+    cases = {
+        "bp-0fc39ac0f49383fa": "bp-81d3cbdf40b2d867",
+        "bp-12184cfb11ae1aed": "bp-621b1bddee8ce954",
+        "bp-3455eece66053e7e": "bp-c9e84bd4b6aa4d32",
+        "bp-362af6f508e3bc24": "bp-a9b60131caecd5b0",
+        "bp-a6a9e7399a7e5851": "bp-86fb69cfbd25ff7a",
+        "bp-ae6126cb365c5b1b": "bp-ae9dbbd5fa36c5e6",
+        "bp-ba1f39e2b644dc64": "bp-015788f67d5a6a49",
+        "bp-f4593a1da7596d2e": "bp-2ff44cfbf9622d26",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in cases))
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    moved = execute_background_migration(original, TARGET, provider, policy)
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    for key, converted in zip(cases.values(), out["exchanges"][1:], strict=True):
+        assert {field: converted[field] for field in rule(key)["target"]} == rule(key)["target"]
+        assert converted["amount"] == 1.25
+    assert original.data == before
+
+    other = ("bp-5c638625e0bad2bf", "bp-8b66306bcbbdf1f8")
+    unsupported = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in other))
+    blocked = execute_background_migration(unsupported, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unsupported and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == set(other)
+
+
 def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     carbide = "Calcium carbide, technical grade, at plant"
     cases = (

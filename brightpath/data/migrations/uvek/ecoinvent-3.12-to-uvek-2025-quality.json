@@ -33594,10 +33594,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "39bb7c45558f531df607052af23f1de445295e65786229f67f73702d4782736e",
-      "reason": "Both references use the same naphtha separation process and specify fraction 7 from naphtha separation. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "954e57eb36950ffe48320d23030eb9d6c08fb8587646bd2c2cd1fe28d5ed62b0",
+      "reason": "The named output, fraction 7 from naphtha separation, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","fraction 7 from naphtha separation","RoW","kilogram"],"inventory_sha256": "8197adf1f24653454b2d15708526fcb0cd707b0c94d1cc45c1ae36d601564b54","metadata_sha256": "abea5ac3f76d931841484d50e7a223be095d9b43c04b11194d7c301c86f79b59","reference_outputs": [[1.0,true]]
         },
@@ -40798,10 +40799,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "88410bbef0339a251ce80a91f98e7f1fbbaf2a62b338375ff59ab5ac64444f3e",
-      "reason": "Both references use the same naphtha separation process and specify heptane. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "c2d59ee48ed02429cea8e286d3b4ea8176b268f3b7740911c8f48efc03dd03ca",
+      "reason": "The named output, heptane, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 143% of the RoW climate change result and 57% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","heptane","RoW","kilogram"],"inventory_sha256": "c05094b2d893fb3df82a3026cf1242d55bf25ef3aea0199f6a136f787c87ea43","metadata_sha256": "77e441805a00a73c5b4c314b7416f869834770485aa329ee837f8222b1c89492","reference_outputs": [[1.0,true]]
         },
@@ -121447,10 +121449,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "94d9f8efe4170904c037acc1c57fd95ae4d293555bf9533fb50b1c93548eb808",
-      "reason": "Both references use the same naphtha separation process and specify 2,3-dimethylbutane. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "13ed57f5b797aac05c19c430db592285814a78b52b19b0998b7dc0129269078e",
+      "reason": "The named output, 2,3-dimethylbutane, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","2,3-dimethylbutane","RoW","kilogram"],"inventory_sha256": "141eb8d0e97de7a4b404a536bc69d14322b6ae4e185fae05ce9991398e511d11","metadata_sha256": "25ad4ae1d12e5b2052e7292238bf2fa92a2e22745b1b3599ee46eac30beb6c80","reference_outputs": [[1.0,true]]
         },
@@ -126252,10 +126255,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "7168d3653219b1ae98d3bb6e064b9a0d92c979b63e4dd292c842ba5907507b25",
-      "reason": "Both references use the same naphtha separation process and specify hexane. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "14d4a9275edbee49fce6728ab54917ae908e3b4b7c7dea93d10318c00daa1a0f",
+      "reason": "The named output, hexane, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 164% of the RoW climate change result and 65% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","hexane","RoW","kilogram"],"inventory_sha256": "66f2c96c27fd86fc86b96c3ba8b3dbf75d2e840d2068be92ec1b6489010cece0","metadata_sha256": "9e5b76b11ab94222433c09d05976b625147331baa62a26cd5ddc7ae03414e908","reference_outputs": [[1.0,true]]
         },
@@ -389588,10 +389592,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "9f4084841aafa377042e5f52025f123d0ad4857f60c5b4b25e5d91387d5e2243",
-      "reason": "Both references use the same naphtha separation process and specify fraction 1 from naphtha separation. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "e579e1cb4ba0a1c4efd582e7a40fcdf44984b8ead14a406eec262822294e0dd0",
+      "reason": "The named output, fraction 1 from naphtha separation, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","fraction 1 from naphtha separation","RoW","kilogram"],"inventory_sha256": "60e3b7186bb97a80ca80153b614a3e2ad2e7984e648e3c6b6fe22cc905d5b9c0","metadata_sha256": "f13c0027f21813407dbf6d55af1c12fcb2a7b06b093cb0ef99549e200aa33916","reference_outputs": [[1.0,true]]
         },
@@ -406480,10 +406485,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "4ef638581467366cf880b201a87178f4515a541f6d87102b20b5b006828e4ed9",
-      "reason": "Both references use the same naphtha separation process and specify 1,1-dimethylcyclopentane. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "273091681720c3f79ad305d68a4ad323c3fa72b3baf4fa97970e055eb34e14c0",
+      "reason": "The named output, 1,1-dimethylcyclopentane, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","1,1-dimethylcyclopentane","RoW","kilogram"],"inventory_sha256": "0c04f74190bfdf9de53ce56be7b74734fabc7adc3412164ff330aadbc0df60dd","metadata_sha256": "4f1461db33e90aaa6861edaefd8d781a61b0e33cb8198744d7657eb5e337ac1d","reference_outputs": [[1.0,true]]
         },
@@ -432752,10 +432758,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "1174fdf1a925c535a78155b9a724ce4cc7969f38baed0dd00eaed8229f02a488",
-      "reason": "Both references use the same naphtha separation process and specify fraction 8 from naphtha separation. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "e23bf9e70c5f7417ca55a6c0239cc722438122a77e9e602ce91707aa5790eafc",
+      "reason": "The named output, fraction 8 from naphtha separation, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","fraction 8 from naphtha separation","RoW","kilogram"],"inventory_sha256": "65aae189794d8e16e5cb2c42c758617d050166d52266ba837f04ed53bc853271","metadata_sha256": "8e35a1c38485a6b392d1195408323c46f4d68833e9a7b2896c4c6c0ce00bbac2","reference_outputs": [[1.0,true]]
         },
@@ -566176,10 +566183,11 @@
         {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 33},"identity": ["Naphtha, at refinery","Naphtha, at refinery","RER","kilogram"],"inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd","metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "naphtha molecular-sieve coproduct",
-      "fingerprint": "c9d48246e2379c8a5d3c1d3943c993f36ba7e8cc28d9cb86969115281a0e6060",
-      "reason": "Both references use the same naphtha separation process and specify methylcyclopentane. The source draws on Rest-of-World naphtha. Verify whether the European material supply represents the same production boundary for this region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "RoW naphtha molecular-sieve production proxy",
+      "fingerprint": "f37509a38ca568e8a36657caf51dd9467197917ccafc1e36f47d254ae849e326",
+      "reason": "The named output, methylcyclopentane, is a positive kilogram at the gate of the same mass-allocated naphtha molecular-sieve separation process as the verified European variant. The RoW and European ecoinvent models have the same plant-level naphtha, electricity, heat and infrastructure quantities and direct releases. The UVEK European producer models the same separated output but uses European naphtha from the refinery, European utilities and separate incoming freight instead of the multi-origin feedstock and utility supply. Per-kilogram feed and heat quantities also differ between the two databases. The UVEK supplier scores 103% of the RoW climate change result and 41% of its particulate matter result in the EF 3.1 screen. This is a plant-gate production proxy. It is not a delivered market, a match for an independently specified mixture, or a match of geographic impact results. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export (rest-of-world separation, coproduct identities and mass allocation). | https://doi.org/10.1007/s11367-009-0094-4 (Capello et al., molecular-sieve solvent production compared with synthesis routes). | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","methylcyclopentane","RoW","kilogram"],"inventory_sha256": "998f83cebfb6a7f00eba0d01d02094674496ab38c400615d8f28e23b21807263","metadata_sha256": "a841a3ca6eaaeab0ea74a1505799761a3b6d369687c01905971384b05d0f9ecd","reference_outputs": [[1.0,true]]
         },
