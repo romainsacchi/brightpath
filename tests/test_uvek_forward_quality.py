@@ -3422,6 +3422,41 @@ def test_mixed_butene_approvals_preserve_mass_for_naphtha_routes_only():
     }
 
 
+def test_recovered_technical_hydrochloric_acid_links_preserve_active_mass_and_sign():
+    ids = ("bp-6ed7ba3b3d3bb081", "bp-7518114f4cfffdc3", "bp-8c55d7a2705c240d")
+    amounts = (0.4, -0.8, 1.2)
+    original = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": value}
+            for key, value in zip(ids, amounts, strict=True)
+        )
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Hydrochloric acid, 30% in H2O, at plant", "kilogram", value) for value in amounts
+    ]
+
+
+def test_finished_acid_does_not_replace_titanium_chlorination_or_unreviewed_chlor_alkali_acid():
+    rejected = ("bp-61eeb7e02a1e37d3", "bp-96b8f4c1359e89b0", "bp-f4b3e25a04c5cb89")
+    pending = "bp-cc501fc4fdbc0940"
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in (*rejected, pending))
+    )
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    findings = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in findings} == {
+        **dict.fromkeys(rejected, "reject"),
+        pending: "pending",
+    }
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

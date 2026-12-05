@@ -18079,6 +18079,17 @@ represents a material share of the published chloride results.
 `ecoinvent Code of Practice, section 5.1.11, active chemical mass <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/code%20of%20practice_ecoinvent%20version%202.pdf>`_,
 `CLIC rare earth chloride inventory <https://clic.psi.ch/datasets/rare-earth-chloride-production/versions/1.0.0/>`_.
 
+The direct 3.12 mapping also retains three documented technical-acid
+coproduct supplies from hexamethylene diisocyanate and trichloroethylene.
+The native plant-gate mix supplies the same active HCl mass but does not
+reproduce the source allocation. No dilution factor or delivery helper is
+applied. Three titanium tetrachloride links cannot use the finished-acid
+proxy without evidence of the recovered grade. Chlor-alkali inventories
+that both buy and report an acid output remain open until those two roles
+can be distinguished.
+`Commercial HDI acid recovery <https://cdn.intratec.us/docs/reports/previews/hdi-e11a-b.pdf#page=14>`_,
+`US EPA chloride-process acid recovery <https://archive.epa.gov/epawaste/hazard/web/pdf/titanium.pdf#page=19>`_.
+
 The same European nitric acid supply covers the separately recorded
 demands in the Chinese crude lead, two Gansu nickel and BAT4EVER nanotube
 inventories. The nanotube inventory also uses native hydrochloric acid,

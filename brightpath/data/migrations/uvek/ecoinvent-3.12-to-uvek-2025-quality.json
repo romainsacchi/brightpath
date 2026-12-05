@@ -16173,9 +16173,9 @@
     },
     "bp-0802d7d467d2c49a": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "fluorochemical acid recovery or allocation unresolved",
       "fingerprint": "8d487f5935f9dcc7960686628b10651f61d4ca316408677f58d40af2e3e0445d",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 75% of the source climate-change score, 88% of acidification and 163% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 10},"identity": ["vinylidene fluoride production, 1-chloro-1,1-difluoroethane dehydrochlorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "d7f3df8f76112705ef6cec0fd7ad86ec5e9e2665eaa79799d60abab650e130fe","metadata_sha256": "52a9d468c806387604d3515675f63e4ede3fc46af6951ff202a1066265fcbb50","reference_outputs": [[1.0,true]]
         },
@@ -20058,9 +20058,9 @@
     },
     "bp-0980fc986d364643": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "chlor-alkali acid input and output roles",
       "fingerprint": "72e3e821886357821c9144cc1a7dad602607960dd57ef8e79374496f1a73c20e",
-      "reason": "The source declares an active hydrochloric-acid coproduct of chlor-alkali production. The UVEK production mix represents separate dedicated routes. The source acid recovery stage and allocation need further verification.",
+      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 56% of the source climate-change score, 42% of acidification and 130% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "af9a40b12694b7bf04eb22cc01af8eb17e934ffaa62a1cd3d639b58a97dae6c4","metadata_sha256": "2ce2aa4f933382cc15a0e89df7a3addf9ca77157ee6ed0e0d2aa2d2e151cd94b","reference_outputs": [[1.0,true]]
         },
@@ -21716,9 +21716,9 @@
     },
     "bp-0a6306fc72d4b965": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "phosgenation acid recovery or allocation unresolved",
       "fingerprint": "97494341e6d4e8b23c3ff5a7eab7bfc73123f877b525edbb4d7a2e51a9688827",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The source reaction produces hydrogen chloride, but its inventory does not establish the absorbed product quality or its merchant recovery boundary. Phosgenation HCl can be recovered for sale, recycled or further purified. Confirm which is represented before adopting the finished acid candidate. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 195% of the source climate-change score, 202% of acidification and 250% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 6},"identity": ["phenyl isocyanate production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "2d9fcebf3de71708d7c62ac80a4e4c7004df39dfd6d21333f5379aa565c9515e","metadata_sha256": "5062cb442926ec400529770b4edcf0188b7d123dc2ebd7edf3d8f6ef2d54ce80","reference_outputs": [[1.0,true]]
         },
@@ -55071,9 +55071,9 @@
     },
     "bp-17f078c50d73f3eb": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "fluorochemical acid recovery or allocation unresolved",
       "fingerprint": "37a5e6925ea5d7dc4f20c5231e7c04dcdbdb7f321e8dc723ec73c85c2d458319",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 122% of the source climate-change score, 81% of acidification and 147% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 12},"identity": ["1-chloro-1,1-difluoroethane production, vinylidene chloride fluorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "67f368e8dcc204c9d2a69a5b3ab48b88b4e49327fadd3926c52c2f036d632065","metadata_sha256": "4a991738c13e2ed633a8921d351e09de6aa2b832ce262457bc1113d3ae1fa3ab","reference_outputs": [[1.0,true]]
         },
@@ -132717,9 +132717,9 @@
     },
     "bp-390b85989699dcf7": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "fluorochemical acid recovery or allocation unresolved",
       "fingerprint": "239e888fcb459fcadcf85c6fb01f5aa509f01dbbe3828b8ab67ed0ed8b2bbc08",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 150% of the source climate-change score, 97% of acidification and 177% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 12},"identity": ["1-chloro-1,1-difluoroethane production, 1,1,1-trichloroethane fluorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "44955cd93342f2736751492256679641c5ca12f5172ce538cff2396768809033","metadata_sha256": "31cf587642c9ea69bd718835ce95bc14ec19520eaf12726ae1c2101cf7d08cad","reference_outputs": [[1.0,true]]
         },
@@ -175740,9 +175740,9 @@
     },
     "bp-4af2eb9c651a3a5f": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "phosgenation acid recovery or allocation unresolved",
       "fingerprint": "9c63e3407980212ab9174c48d399a194ec678b247059a11cfcd5469491784239",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The source reaction produces hydrogen chloride, but its inventory does not establish the absorbed product quality or its merchant recovery boundary. Phosgenation HCl can be recovered for sale, recycled or further purified. Confirm which is represented before adopting the finished acid candidate. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 146% of the source climate-change score, 154% of acidification and 286% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 14},"identity": ["phenyl isocyanate production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "ee4af37903b697f1d689ba997f6dd559f8c16373cb8f675316ffb503f8fc72e2","metadata_sha256": "9c8e4b7a6aaede61d23c89fbd9957efbdb4501b7c277fd39277a1123ac3c90d8","reference_outputs": [[1.0,true]]
         },
@@ -228432,10 +228432,10 @@
       }
     },
     "bp-61eeb7e02a1e37d3": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "disposition": "reject",
+      "family": "titanium chloride process acid grade not established",
       "fingerprint": "91db7def2ea4a8acc7ebf7025a2b5c1024de3301567d662649f2c10cdee41372",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The chlorination-and-refining source model includes treatment of process wastewater. Its acid output is not documented as purified technical acid at the plant gate. Industrial chloride-process scrubber acid may be treated, recycled or made saleable after recovery. The native candidate is finished industrial acid and does not retain that distinction. Reject this candidate without assuming that the modeled acid is waste or that it can be used directly. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 39% of the source climate-change score, 23% of acidification and 102% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://archive.epa.gov/epawaste/hazard/web/pdf/titanium.pdf#page=19 (distinct fates for recovery and treatment of chloride-process scrubber acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 64},"identity": ["titanium tetrachloride production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "6f4a2f9ca5115918325b6e4dd1310dffb4310a31822e1dac646b8c59dd2d774b","metadata_sha256": "0f66d69fed84613cf4673637d609c2ecd81cec28b5379e5ad108e2fbb85fa660","reference_outputs": [[1.0,true]]
         },
@@ -261707,10 +261707,17 @@
       }
     },
     "bp-6ed7ba3b3d3bb081": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
-      "fingerprint": "de259b277f6fea43951e0dc6b6664646e2e8a966ce6c4af1f06f6a4ebe973d1a",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["Hydrochloric acid, from Mannheim process, at plant","Hydrochloric acid, from Mannheim process, at plant","RER","kilogram"],"inventory_sha256": "7dc6371cae90165b1374f4cecc6a1cbec046a4a2e202a0da6436d2078c43215a","metadata_sha256": "718c7278d0c8a1c8906d4fa0eb8e0b48a509b2dfdf2dd617fc9f7f1a437c9cd3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","RER","kilogram"],"inventory_sha256": "2ea60c5f875d543204a4929d9a404ef7051756f390d6cc2648c050bf9eb90282","metadata_sha256": "eeff7ca9b58611c4fa993cd5467ca6b0302582f5fa2cad2169b651ab86069c13","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "recovered technical hydrochloric acid at plant",
+      "fingerprint": "95e5dfda09cc2f566578975bd65d586f4a9fdc50c9e9db1362e52bff82e13ed4",
+      "reason": "The source explicitly allocates acid from hexamethylenediamine phosgenation. Published HDI recovery produces commercial-strength aqueous acid, supporting a generic technical-acid proxy, not a certified purity grade or internal recycle. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. Preserve the active kilograms and the separate caller freight and dilution. The UVEK supplier screen gives 170% of the source climate-change score, 165% of acidification and 346% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse). | https://cdn.intratec.us/docs/reports/previews/hdi-e11a-b.pdf#page=14 (commercial HDI route and recovered acid concentration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 14},"identity": ["hexamethylene-1,6-diisocyanate production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "f3a4cb7d19812b55bf73750df902121fe1f9d9b5453ac32714c1cc919779e455","metadata_sha256": "42b2e026ebe884f7d27f1dcacfff86a280d081cf9373c15cf1a4c57247ffa8be","reference_outputs": [[1.0,true]]
         },
@@ -275571,10 +275578,17 @@
       }
     },
     "bp-7518114f4cfffdc3": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
-      "fingerprint": "4a02d00cc54b88d355b7406b0273b81e42c320dac017e4fe64c14d7b8e719be3",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["Hydrochloric acid, from Mannheim process, at plant","Hydrochloric acid, from Mannheim process, at plant","RER","kilogram"],"inventory_sha256": "7dc6371cae90165b1374f4cecc6a1cbec046a4a2e202a0da6436d2078c43215a","metadata_sha256": "718c7278d0c8a1c8906d4fa0eb8e0b48a509b2dfdf2dd617fc9f7f1a437c9cd3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","RER","kilogram"],"inventory_sha256": "2ea60c5f875d543204a4929d9a404ef7051756f390d6cc2648c050bf9eb90282","metadata_sha256": "eeff7ca9b58611c4fa993cd5467ca6b0302582f5fa2cad2169b651ab86069c13","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "recovered technical hydrochloric acid at plant",
+      "fingerprint": "6db8e9759573bbce0841fab90ef2514743d8cb234e296df6186b9306704cc6f4",
+      "reason": "The source explicitly allocates acid from hexamethylenediamine phosgenation. Published HDI recovery produces commercial-strength aqueous acid, supporting a generic technical-acid proxy, not a certified purity grade or internal recycle. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. Preserve the active kilograms and the separate caller freight and dilution. The UVEK supplier screen gives 209% of the source climate-change score, 236% of acidification and 363% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse). | https://cdn.intratec.us/docs/reports/previews/hdi-e11a-b.pdf#page=14 (commercial HDI route and recovered acid concentration).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 6},"identity": ["hexamethylene-1,6-diisocyanate production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "1e257af28a55feda954d7709aab2e9e6bd21122d1cf6268f73be9b3243442b38","metadata_sha256": "38376610c47ffe8bd6024a90387fa9b5ca1da27bf34a9fe440ad6cf9ea31935b","reference_outputs": [[1.0,true]]
         },
@@ -311427,9 +311441,9 @@
     },
     "bp-8464df3dd6bc05e8": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "chlor-alkali acid input and output roles",
       "fingerprint": "d4e3201d05c19d2d1f47bbe8f33efe9dbc1a1abf6ea17fc285b2506c8651ec5b",
-      "reason": "The source declares an active hydrochloric-acid coproduct of chlor-alkali production. The UVEK production mix represents separate dedicated routes. The source acid recovery stage and allocation need further verification.",
+      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 82% of the source climate-change score, 83% of acidification and 173% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","US","kilogram"],"inventory_sha256": "37701809cc49163b0c2c93019a8a40889963ccfbbd170f6cada3565dc54b12d7","metadata_sha256": "25c60a485c50480708e99e135442b1dd8aab70373f63c08319e58cfb044dc716","reference_outputs": [[1.0,true]]
         },
@@ -329267,10 +329281,19 @@
       }
     },
     "bp-8c55d7a2705c240d": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
-      "fingerprint": "c2f71042e926e5f19ed25fe7d92e5e05182c8b74a5d369c29673fa06a371e5c4",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["trichloroethylene production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "abcb9aa84302ca4d0d647a7ac6ebc48c7251375a4cfd199214036afa692270d9","metadata_sha256": "427b77002548fd1c2209a1d205189170a75f7f17909b43771d1946fe1ab90c12","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["Hydrochloric acid, from Mannheim process, at plant","Hydrochloric acid, from Mannheim process, at plant","RER","kilogram"],"inventory_sha256": "7dc6371cae90165b1374f4cecc6a1cbec046a4a2e202a0da6436d2078c43215a","metadata_sha256": "718c7278d0c8a1c8906d4fa0eb8e0b48a509b2dfdf2dd617fc9f7f1a437c9cd3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant","RER","kilogram"],"inventory_sha256": "2ea60c5f875d543204a4929d9a404ef7051756f390d6cc2648c050bf9eb90282","metadata_sha256": "eeff7ca9b58611c4fa993cd5467ca6b0302582f5fa2cad2169b651ab86069c13","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "recovered technical hydrochloric acid at plant",
+      "fingerprint": "cd9e3d8ff489df57331b082602ef4043e4d456f9c1538e19aa8f20bc64823378",
+      "reason": "The source explicitly describes technically useful hydrochloric acid from the same trichloroethylene chlorination route as the reviewed European producer. The European generic acid is a plant-gate proxy for the rest-of-world product, not a reproduction of its regional supplier mix. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. Preserve the active kilograms and the separate caller freight and dilution. The UVEK supplier screen gives 155% of the source climate-change score, 196% of acidification and 337% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 46},"identity": ["trichloroethylene production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "55e958b032cf6d5541ebca5130665fbe31b4ef66ff8ed11c2bbe2ea44694f28e","metadata_sha256": "938ef13fbdf1d8d203dcf9bccc165882f21949cf6145269f3ea33642555605ac","reference_outputs": [[1.0,true]]
         },
@@ -351767,10 +351790,10 @@
       }
     },
     "bp-96b8f4c1359e89b0": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "disposition": "reject",
+      "family": "titanium chloride process acid grade not established",
       "fingerprint": "9c99f47e7c9f058099ba25323c5a3e3f8fd5c3fcbdb77716a0248a1bacb04b54",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The chlorination-and-refining source model includes treatment of process wastewater. Its acid output is not documented as purified technical acid at the plant gate. Industrial chloride-process scrubber acid may be treated, recycled or made saleable after recovery. The native candidate is finished industrial acid and does not retain that distinction. Reject this candidate without assuming that the modeled acid is waste or that it can be used directly. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 37% of the source climate-change score, 22% of acidification and 125% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://archive.epa.gov/epawaste/hazard/web/pdf/titanium.pdf#page=19 (distinct fates for recovery and treatment of chloride-process scrubber acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["titanium tetrachloride production","hydrochloric acid, without water, in 30% solution state","CN","kilogram"],"inventory_sha256": "0586025f7313a27fef660ef3c79a0dacf9997ff32cab9d967d747ace10431c96","metadata_sha256": "7d5a041fe719bf20be737463d4dff815870d94262ecaa16e340e07caf3b39dd9","reference_outputs": [[1.0,true]]
         },
@@ -365413,9 +365436,9 @@
     },
     "bp-9c81f373f5a46f9e": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "phosgenation acid recovery or allocation unresolved",
       "fingerprint": "2769ca069ac4a8a9b7a650e67f50beee21b31466ce6a6562d83f9811e6cdefe6",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The source explicitly describes a saleable acid coproduct, but the native proxy would replace the very low allocated source burdens. Confirm the regional finishing and allocation before adopting it. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 524% of the source climate-change score, 369% of acidification and 1158% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 27},"identity": ["isophorondiisocyanate production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "e16601081a9945ed6e8b1b7b9daec29e483799f58799ef7e0c6150f3c080afbb","metadata_sha256": "e642b8d54f0d61d7983b4910bac17c2cedd0ad71ad065c49cd8c05220cfa99df","reference_outputs": [[1.0,true]]
         },
@@ -475464,9 +475487,9 @@
     },
     "bp-cc501fc4fdbc0940": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "chlor-alkali acid input and output roles",
       "fingerprint": "cf72c4f10b4bc9835db9107259552ce72e8ab01e2ca2b2ee921bb5482cc0782a",
-      "reason": "The source declares an active hydrochloric-acid coproduct of chlor-alkali production. The UVEK production mix represents separate dedicated routes. The source acid recovery stage and allocation need further verification.",
+      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 90% of the source climate-change score, 84% of acidification and 138% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "4ba7de3555c7d0074b97c5daaa743f7490518dd4cdcaa66a0343da22bc3453da","metadata_sha256": "ac31795908babe700f8ccd990dfdb47a6fc633f96c17ea5ce897d47b00f398ee","reference_outputs": [[1.0,true]]
         },
@@ -533671,9 +533694,9 @@
     },
     "bp-e6a7aae4500ae1a0": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "chlor-alkali acid input and output roles",
       "fingerprint": "7e7d16a4d0f0904bee4ed85a0fdf13069583f94d32971d0757c5d7758b3a8525",
-      "reason": "The source declares an active hydrochloric-acid coproduct of chlor-alkali production. The UVEK production mix represents separate dedicated routes. The source acid recovery stage and allocation need further verification.",
+      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 85% of the source climate-change score, 80% of acidification and 133% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 56},"identity": ["chlor-alkali electrolysis, average production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "cf2465e957f0deb0c46e1b331810b7ff5c4106eff1b554eef5308115ebfe23ad","metadata_sha256": "2632501dba213f7a4313a29d04a4d650e640c395be4047bbdb8b9f7e565643bd","reference_outputs": [[1.0,true]]
         },
@@ -567142,10 +567165,10 @@
       }
     },
     "bp-f4b3e25a04c5cb89": {
-      "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "disposition": "reject",
+      "family": "titanium chloride process acid grade not established",
       "fingerprint": "212ad6ddeaaf682ba635910d91d4db9fe7913daa56e22bcf713c0118c8a595d5",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The chlorination-and-refining source model includes treatment of process wastewater. Its acid output is not documented as purified technical acid at the plant gate. Industrial chloride-process scrubber acid may be treated, recycled or made saleable after recovery. The native candidate is finished industrial acid and does not retain that distinction. Reject this candidate without assuming that the modeled acid is waste or that it can be used directly. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 38% of the source climate-change score, 23% of acidification and 114% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://archive.epa.gov/epawaste/hazard/web/pdf/titanium.pdf#page=19 (distinct fates for recovery and treatment of chloride-process scrubber acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["titanium tetrachloride production","hydrochloric acid, without water, in 30% solution state","JP","kilogram"],"inventory_sha256": "6a604bb630e5023d03643dd5a190d505ec534006f2e8e93c986f8600cd8b6e4a","metadata_sha256": "7f0ef6cfd6c95f5041d8ff7ffb136ee22c85c18158b47c0a9bc9736db3139f64","reference_outputs": [[1.0,true]]
         },
@@ -572067,9 +572090,9 @@
     },
     "bp-f6cd236a45bc3568": {
       "disposition": "pending",
-      "family": "hydrochloric acid coproduct and native supply mix",
+      "family": "fluorochemical acid recovery or allocation unresolved",
       "fingerprint": "89b3a346431969b18bbddda4ec0932edf87a87332538a155bfb50834beeff47f",
-      "reason": "The source reports an active hydrochloric-acid coproduct. UVEK supplies the acid through Mannheim and direct synthesis. The source’s recovered acid quality and the regional production and allocation proxy still need evidence.",
+      "reason": "The source explicitly records a sold 30% acid coproduct. Confirm the regional recovery and allocation before using the native mix given the large and opposing changes in the supplier scores. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 36% of the source climate-change score, 314% of acidification and 791% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["tetrafluoroethylene production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "08291fa63a5a7132c77057bc96da45dff56bdf0aa66515dc01de9d6a8fc6e261","metadata_sha256": "a4d74875a4f92719c8f30cce8f49a62a13e57b5d8e0633956caa1cdf37981ff2","reference_outputs": [[1.0,true]]
         },
