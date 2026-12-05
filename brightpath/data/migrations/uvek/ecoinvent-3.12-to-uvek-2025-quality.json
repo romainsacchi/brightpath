@@ -16171,10 +16171,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["printed wiring board production, for power supply unit, desktop computer, Pb containing","printed wiring board, for power supply unit, desktop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "da985a15f68bc68c102cc0bb7b838ac6b71d7d99419d7cbca7264d72a78ca1ee","metadata_sha256": "ca80a3b35405f55074d92e42170d7e495cde57c888dadd695a3c7b53f0e0d1d6","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "95ef1bed73c8297cef73cc1a35429c89f0a41baa48e9cac6ca467832cad41c71",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "e6cd7de76203c6847b1d77f884ac340e35d6de3c448a1fc6bf5ce0860017a0b8",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 22.5 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, for power supply unit, desktop computer, Pb containing","printed wiring board, for power supply unit, desktop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "9609134589ad5c2266c9a529be8e56caae70d72f7f5bc12e86662443087d3f15","metadata_sha256": "38119a562fe1b17c9e8601a828baf33db46044634b05d7b4ef0414b5cb49ab84","reference_outputs": [[1.0,true]]
         },
@@ -214990,10 +214991,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["printed wiring board production, mounted mainboard, laptop computer, Pb containing","printed wiring board, mounted mainboard, laptop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "dc8fbc15ca6199150d116f3a61e5a28f787af9860f9572dab410a732f77dfe12","metadata_sha256": "0438526105db9dcbeb2bce1a6a6a91f9394cc6b001d6f7407660a40f1ae8d40e","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "4b38bae74c4cf5e0f09dbc5c719caab8453351037a6108c909a4a0a4cead07de",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "e08ea8bf72cffa716adacaf0c3660e5d5a648ffd1cf599161076295e958f360b",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 4.4 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, mounted mainboard, laptop computer, Pb containing","printed wiring board, mounted mainboard, laptop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "86d78ead5f556b1f6866b3c3acf1980b1d3b004276346132c2aff6cbd2ee9a46","metadata_sha256": "c1ead8bfeb36ab1f28da8ed7a0dd621a4ad341be7c5a4d807498afaec4432560","reference_outputs": [[1.0,true]]
         },
@@ -313543,10 +313545,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["printed wiring board production, for power supply unit, desktop computer, Pb free","printed wiring board, for power supply unit, desktop computer, Pb free","GLO","kilogram"],"inventory_sha256": "18f6cefda550a9ecf73a6e723cce8595385c2ca9616b616a94b44e4015eb410c","metadata_sha256": "36dacdc05eb321c1d663f6d0a31cbc532a8a38ffe1f62d803ffecc4a53722334","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "c4f8376f040195808541b802b0cc6280dfed9ff6aef297f41c1ae177b3f331e6",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "fc32b193db5148733825c70aadf43743330aef2d373a420fe52c1baeb7ac465b",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 27.8 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, for power supply unit, desktop computer, Pb free","printed wiring board, for power supply unit, desktop computer, Pb free","GLO","kilogram"],"inventory_sha256": "cec4f8635780babc909110ba98299b29d8e6889b05adefc52a42d335c52f092b","metadata_sha256": "22ec33d375423251b36745e85b1fa51c65f1044bca5748507c3000b78a600360","reference_outputs": [[1.0,true]]
         },
@@ -397146,10 +397149,19 @@
       }
     },
     "bp-aaa359a9c88eb15b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":11},"identity":["market for aluminium sulfate, powder","aluminium sulfate, powder","RoW","kilogram"],"inventory_sha256":"662e7f0cf3c0ff6819c121adb82985811059c3148fa533bdcb5c1006263f15bb","metadata_sha256":"19fcf8b6879c6e40ba8e69db476647e5dd20741504dd6b1715014a93b0ff5f9e","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"identity":["Aluminium sulphate, powder, at plant","Aluminium sulphate, powder, at plant","RER","kilogram"],"inventory_sha256":"fd12138e1b6845f3c3aeee267823bd98477721fd0309c36bf799e89b6fd04290","metadata_sha256":"348d9327395f3fc6ba7b6a2c20c804b9fc34a6693a7e92ee261b413f8f35b482","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":10},"identity":["market for latex","latex","RoW","kilogram"],"inventory_sha256":"43562060b4a38764dd6a0a8dba84bb435538dbe9e75c37c77577c87b3fe6be43","metadata_sha256":"87c167f5cd149e2671f4234c3a6ccfe80ce06f7975b1ff0f4e4e44fcb1c53709","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":1281,"production":1},"identity":["Latex, at plant","Latex, at plant","RER","kilogram"],"inventory_sha256":"0a41aed8715bc44a97aa8ad71c06f4728931c47136d81c06501bf33d41272d22","metadata_sha256":"9f57a37c3d7f42b6c9114926e0356604740b1c7b46bb11ea299befaaaab5ae0a","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for malusil","malusil","GLO","kilogram"],"inventory_sha256":"fd5f7372bd4edf87ff32e27107de093255bbd0a2099877a207866d55164e0387","metadata_sha256":"999d55a5f6aad27154baf532449d8717a29b77a0a530e96745a8a7b1f7f3be65","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":9},"identity":["Malusil, at plant","Malusil, at plant","RER","kilogram"],"inventory_sha256":"7a049f58a280456649231c543fb61022b749e96be5e8203c0be9ebfe30909e35","metadata_sha256":"933467e5e886f2eefe89107c3729a5b5f3ec3103d3638cf887cf220285990610","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "keep",
       "family": "paper production additives",
-      "fingerprint": "4d503789731e7996e2df8028afe1aee6968aed7c3e539b00ff2ff48ed12ad7e2",
-      "reason": "Both references supply the named additive. The source uses separate regional background suppliers. Evidence is needed to apply the European production inventory to that region.",
+      "fingerprint": "2904bd29e14f4712588fab554cbe0af05cdbc99653f313ae92fe2d706f703081",
+      "reason": "Both inventories supply one kilogram of the same generic papermaking pitch-control blend at the production stage. Each uses the same nearly equal proportions of powdered aluminium sulfate, styrene-butadiene latex and malusil. Neither adds a separate mixing operation or finished-product market delivery. Use the native European blend without scaling. Its upstream chemicals and their geography, manufacturing models and ingredient delivery differ from the source and substantially change the screened water, ionising radiation and resource scores. This does not identify the composition or efficacy of a named commercial formulation. Evidence: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=607 (pitch control among paper additives) | https://support.ecoinvent.org/pulp-and-paper (Hischier 2007 pulp and paper inventory lineage) | Exact source and native input names, formulations, signed references, and read-only EF 3.1 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["pitch despergents production, in paper production","pitch despergents, in paper production","RoW","kilogram"],"inventory_sha256": "71690321fa55e047be5146e85859bffbeacf0493349c9a8720d62997065a6add","metadata_sha256": "a83acef58da458b3e6f273043eb2e995f87ae12a3ea08c5303eda8fc98a4a2d6","reference_outputs": [[1.0,true]]
         },
@@ -425923,10 +425935,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["printed wiring board production, mounted mainboard, desktop computer, Pb free","printed wiring board, mounted mainboard, desktop computer, Pb free","GLO","kilogram"],"inventory_sha256": "39bd2f38eb7ab460c0a065fd718bfb5405ff5b8b18ded2187d95dd6b39b7b652","metadata_sha256": "445d29baa4b19fe955f160ed52f2bbacfd7d0e3374b13cfac5c1c50dea0773d2","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "4462bf67965b2201e068fda35b10c58ec18653b5f8e03166de5129c1fc8a701e",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "d6d028bf48dde9d7d458a849bc6f576765fa10ce2c45f09538d1f7ebedbccc9c",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 12.5 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, mounted mainboard, desktop computer, Pb free","printed wiring board, mounted mainboard, desktop computer, Pb free","GLO","kilogram"],"inventory_sha256": "8005a3089df4a522367e00cd85c698047c9c827a86ef8f81391b887998dbd5c8","metadata_sha256": "c7f243a3122ae75271f0a641fa4be789c6231216a116c23a7607e132c7f6ae3a","reference_outputs": [[1.0,true]]
         },
@@ -452807,10 +452820,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["printed wiring board production, mounted mainboard, laptop computer, Pb free","printed wiring board, mounted mainboard, laptop computer, Pb free","GLO","kilogram"],"inventory_sha256": "d1772aea18216ab5c9416899ade2411a20fdcb378473b5c324851d9d2c28e170","metadata_sha256": "a527b3c3a2efd7bc5604493483e325095e66c3e6962c6b0c2769377f682487ff","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "6f9b3c0ec0d819d4090ebf10d90e0b928c65214931810ec8f59dc52d8a42611d",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "37457ec30936f975e1a7738162d3b71dd56997e72101788b2d6cb754bc552fec",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 8.8 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, mounted mainboard, laptop computer, Pb free","printed wiring board, mounted mainboard, laptop computer, Pb free","GLO","kilogram"],"inventory_sha256": "5409c0e53e45efb6965459ceb5a3851858fc3edafa0844d19ebf8a1dced4f807","metadata_sha256": "8cfba8befbda479eb6b39f1d2e63bffbcf209dbc30d98b2200d4fe616496c27a","reference_outputs": [[1.0,true]]
         },
@@ -503515,10 +503529,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["printed wiring board production, mounted mainboard, desktop computer, Pb containing","printed wiring board, mounted mainboard, desktop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "c581329ea4187ec70fab305e5f434d188ae9cb1cc7d3364abd1a0eb7665ed96e","metadata_sha256": "04a1b92db56be045994737a7949b42c768a7c3c179d4802011a596842617d0b3","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "8d1fc29594521e5595f7191a41a3e89e97c51a3298cfe9778831377b2ad031f0",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "ee92c53d2c9be41d582e165db7c589948fa0e6ed22593c5a8d20ff1a95d6030a",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 8.2 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, mounted mainboard, desktop computer, Pb containing","printed wiring board, mounted mainboard, desktop computer, Pb containing","GLO","kilogram"],"inventory_sha256": "2bacf9e1ff53a6a85187e9779d7dfb42145d0961513f2cfc21793a15fc284a08","metadata_sha256": "07ee59516533e54a0ccd026fd3b52ff4cea34e62766ff88c2286070344782642","reference_outputs": [[1.0,true]]
         },
@@ -580134,10 +580149,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["printed wiring board production, through-hole mounted, unspecified, Pb containing","printed wiring board, through-hole mounted, unspecified, Pb containing","GLO","kilogram"],"inventory_sha256": "7bee9a2ddb19e7b6f32657b69f7741169a4f3cc65e992e9e2c532d924257ede5","metadata_sha256": "faafefea9618c6144f27185156c1e3cbf0e7b061f65b0f3a97012815385cc880","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "printed board market delivery scope",
-      "fingerprint": "22156e8c9027f3756cfe6fec2341be362cebf4bcb44ea4e48a2a6b5dc56d96b0",
-      "reason": "The native board matches the market’s one producer. The source market adds delivery to its customer. The target records freight within its at-plant inventory. The evidence does not establish whether that freight covers delivery to the market customer.",
+      "fingerprint": "a5c08e4dfd038c0e731511bd2fa9230802ae06940e9957fe5ec057385ac613d4",
+      "reason": "The global market supplies one kilogram from the matching board producer and adds generic road and rail delivery. The independently inspected native reference preserves the board application, mounting and solder/surface grade. Directly matched mounting and board inputs have the same quantities. Use the native board with its own global upstream components and built-in standard road, rail and sea transport. These do not reproduce the separately modeled final market route. The two additional source freight links account for less than 0.015 percent across 16 exact-source EF 3.1 results. No extra helper is justified for those generic freight legs. The native manufacturing and upstream supplier models differ, including updated electronics and electricity inputs, and water use in the per-kg screen is about 17.3 times the source result. This is an engineering product correspondence, not score equivalence or an approval for different solder or board designs. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122 (sections 8.3.10–8.3.16, mounted board inventories and standard distances) | Exact local ecoinvent market and factory, native board, and EF 3.1 comparison separating final freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, through-hole mounted, unspecified, Pb containing","printed wiring board, through-hole mounted, unspecified, Pb containing","GLO","kilogram"],"inventory_sha256": "4a9089dd93552cd3c19039401ef42a49f8d65bf33af4ec5c2dce134dfe9339bf","metadata_sha256": "d21dffb7bce118becd6a396295969afd5ab98940cfac11b1b64f66cc8b717dfa","reference_outputs": [[1.0,true]]
         },

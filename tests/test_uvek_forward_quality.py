@@ -43,6 +43,34 @@ def foreground(*exchanges):
     )
 
 
+def test_reviewed_board_and_paper_additive_proxies_preserve_mass_and_grade():
+    board_ids = (
+        "bp-08043008a05a79c7",
+        "bp-858345f412d2dd73",
+        "bp-d9a707bf6ede3339",
+        "bp-b7ae8f277ffd17e2",
+        "bp-5beeefadae0e52a7",
+        "bp-c2c1839f6202c0db",
+        "bp-fb4b72487aeb4aeb",
+    )
+    rows = [rule(key) for key in (*board_ids, "bp-aaa359a9c88eb15b")]
+    exchanges = [{**row["source"], "type": "technosphere", "amount": index + 0.5} for index, row in enumerate(rows)]
+    document = foreground(*exchanges)
+    before = deepcopy(document.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (converted,) = result.value.data
+    fields = ("name", "reference product", "location", "unit")
+    for source, row, target in zip(exchanges, rows, converted["exchanges"][1:], strict=True):
+        assert all(target[field] == row["target"][field] for field in fields)
+        assert target["unit"] == "kilogram" and target["amount"] == source["amount"]
+        if row["id"] in board_ids:
+            assert ("Pb free" in source["name"]) == ("Pb free" in target["name"])
+            assert ("Pb containing" in source["name"]) == ("Pb containing" in target["name"])
+    assert document.data == before
+
+
 @pytest.mark.parametrize("location", ["CA-QC", "RoW"])
 def test_sawmill_matches_keep_product_moisture_and_quantity(location):
     exchanges = []

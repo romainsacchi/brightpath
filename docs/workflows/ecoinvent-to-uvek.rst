@@ -21990,6 +21990,26 @@ links preserve the rolled metal and four freight coefficients, and record an
 additional native air-freight input. The retained spent lead-battery market
 contains one allocated scrap stock and no further treatment or transport.
 
+Seven mounted printed-board markets use the corresponding native boards
+by kilogram. The inspected parts lists retain the device application,
+mounting process and lead-containing or lead-free solder and board
+surface. The native boards include their own standard road, rail and
+sea transport. They do not reproduce the source markets' separate
+final road and rail legs. Those legs contribute less than 0.015% of
+each linked source board's 16 screened EF 3.1 scores. The databases
+still differ substantially in upstream component manufacture and
+water-use scores. The review verifies the product correspondence,
+not equal impact scores.
+`UVEK ICT inventory, sections 8.3.10–8.3.16 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=122>`_.
+
+The generic pitch-control dispersant for papermaking reuses the native
+European formulation. Both inventories use the same proportions of
+powdered aluminium sulfate, styrene-butadiene latex and malusil per
+kilogram of blend. They have different upstream ingredient models and
+neither adds a separate mixing or final delivery service. This match
+does not cover other retention aids or raw tall-oil rosin.
+`European reference for pulp and paper manufacturing, chapter 6 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf#page=607>`_.
+
 The crop review distinguishes cultivation, conditioning for sowing, and finished
 market delivery. It rejects farm links that drop irrigation even where reported
 yield and moisture agree. The German maize and potato starch links match on
