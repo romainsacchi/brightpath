@@ -205,6 +205,22 @@ def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     assert original.data == before
 
 
+def test_twenty_megawatt_solar_towers_do_not_fall_back_to_delivered_electricity():
+    ids = (
+        "bp-2ce51f3e91e5f2ba",
+        "bp-3e3137f54c466879",
+        "bp-47f77c72f3193d2d",
+        "bp-5a92c0a88988337a",
+        "bp-837fcbc178fc5848",
+    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in ids))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert all(issue.details["disposition"] == "reject" and "Upington" in issue.message for issue in blocked)
+
+
 @pytest.mark.parametrize("rule_id", ["bp-d4aedff52556584b", "bp-8e95d70b22a728c6"])
 def test_packaging_rosin_approval_does_not_extend_to_solder_flux(rule_id):
     (scope,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

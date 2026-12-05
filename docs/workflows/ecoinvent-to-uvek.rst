@@ -18555,6 +18555,21 @@ boundary. A Spanish grid mix does not supply the specified generation service.
 `CLIC 110 MW tower inventory <https://clic.psi.ch/datasets/electricity-production-at-110-mw-concentrating-solar-power-plant-with-thermal-energy-storage/>`_,
 `Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`_.
 
+The exact Spanish ecoinvent record is an extrapolation of Telsnig's
+air-cooled, 20 MW Upington tower, not a model of Spain's Gemasolar or
+PS20 plants. Its construction keeps the South African design. The
+linked operation uses natural-gas heat and deionized water, although
+the original study describes diesel co-firing. Table 4-4 gives the
+440 MWh thermal storage design, annual output assumptions and diesel
+use. Normalizing those published totals does not reproduce the
+database's construction or backup-heat coefficients per kWh. The
+same distinction applies to the Australian, South African, US Western
+grid and rest-of-world variants. A new helper would need an explicit
+choice of plant, fuel and net output. Do not use a Spanish project
+name to infer those quantities from the location code.
+`ecoinvent Spanish 20 MW tower documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/18395>`_,
+`Telsnig, Table 4-4 <https://elib.uni-stuttgart.de/server/api/core/bitstreams/6329ede0-62fa-4173-917a-ab9ed48e2269/content#page=154>`_.
+
 The existing transoceanic freight ship covers the generic construction
 input in nine alternative-fuel ship records (2688–2696). The records retain
 their published vessel shares, separate operation and propulsion equipment.
@@ -23733,6 +23748,18 @@ score by about 77%. The largest change in the matched direct-background
 packaging comparison is about 3.2%. A better match should represent the
 remaining heat sources without replacing the separate natural gas demand.
 `Exact source heat market documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8048>`_.
+
+The China-adapted cardboard record (4084) instead links a rest-of-world
+market. Its largest individual input is industrial coal heat and it
+also includes wood, heavy oil and bagasse heat. It does not reproduce
+the Swiss waste-heat mix in the paper record (4121). Chinese mill
+reports cover paper production, not necessarily cardboard conversion.
+They also combine self-generated steam, purchased steam and power.
+Those totals do not establish the composition of the separate non-gas
+heat purchase in this inventory. Do not reuse the Swiss waste-heat
+proxy or the oil furnace approved for the historical drivetrain.
+`SHIFT6m packaging inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`APP China mill energy disclosure, 2023 <https://www.app.com.cn/en/upload/develop/1728947659024230670.pdf#page=27>`_.
 
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a
