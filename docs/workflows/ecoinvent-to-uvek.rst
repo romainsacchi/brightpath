@@ -16695,12 +16695,29 @@ positive-input indicators, the largest changes were 0.11% for chromium
 trioxide (carcinogenic toxicity) and 4.92% for zirconium oxide (land use).
 These approvals cover only the two original display-glass purchases.
 
-The author explicitly identifies the positive cullet exchange as a
-glassmaking feed, not as disposal. Its packaging-glass label does not
-establish its composition. None of the mixed, panel or funnel CRT
-stocks accounts for finished delivery. The exact cullet exchange
-remains blocked, independently of the waste-glass outputs. The 10.611
-MJ heat row also remains blocked. The author used a natural-gas heat
+The matching native LCD glass inventory uses the same doses of
+unspecified organic chemicals, organic solvent and unsorted cullet.
+Reuse those three positive supplies without claiming a particular
+solvent formula or cullet grade. The cullet is a feedstock, not a waste
+output. Its European supply uses cut-off recovered stock and includes
+road and rail freight, with different distances from the original.
+The native glass production site also matches the packaging-glass
+factory proxy's reference capacity and recorded plant fraction.
+It replaces the rejected photovoltaic-factory match for this use only.
+The site replacement changes screened water use by about 10.55% of
+the original positive-input score. The plant fraction stays the same.
+
+The three spent-solvent outputs use the native hazardous incinerator.
+Both treatment branches of each original regional market are hazardous
+incineration. The native process uses its own transport and heat-recovery
+assumptions. It treats the same total kilograms as three separate demands.
+The Swiss inert waste output goes to native inert landfill, while the
+rest-of-world inert row keeps its separate reviewed disposal model.
+Do not infer Swiss waste handling from the old descriptions alone.
+The original provider locations for waste glass and mixed municipal waste
+are regional, and their treatment destinations still need separate review.
+
+The 10.611 MJ heat row remains blocked. The author used a natural-gas heat
 value but names a non-gas market, and the historical EPA LCD glass
 model uses mostly LPG. This does not establish the SHIFT6m fuel or
 combustion boundary. Replacing the archived link with gas-fired useful

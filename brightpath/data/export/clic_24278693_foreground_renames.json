@@ -2729,40 +2729,6 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
-        "market for waste packaging glass, unsorted",
-        "waste packaging glass, unsorted",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount": 0.0087642,
-      "archived_amount_sign": 1,
-      "basis": "The author calls this positive exchange an input of glass cullet from outside the display-glass plant. It is not a waste-disposal demand. Generic unsorted packaging glass does not establish the quality of the glassmaking feed. The native CRT cullets allocate treatment entirely to disposal and do not include supplier delivery. The original note does not establish whether packaging-grade cullet, panel glass or a specific display-glass blend is appropriate. Confirm feed composition and the recycling and delivery boundary before replacing the purchase. Keep separate waste outputs and the archived amount.",
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange 51)",
-        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange 40)",
-        "https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185 (Table 2-56, LCD glass recipe)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4101,
-          "consumer_publication": 6302,
-          "exchange_index": 40,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
-            "identity": [
-              "glass supply",
-              "glass",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for heat, district or industrial, other than natural gas",
         "heat, district or industrial, other than natural gas",
         "RoW",
@@ -7790,6 +7756,30 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for waste packaging glass, unsorted",
+        "waste packaging glass, unsorted",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0087642,
+      "archived_amount_sign": 1,
+      "basis": "The author calls this positive exchange outside cullet feed. The matching native LCD glass inventory buys the same amount of unsorted public-collection glass. Both supply models use cut-off recovered stock and road and rail freight. The native European route has its own freight and no grade or sorting claim. Preserve the positive mass and the distinct waste outputs.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange 51)",
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange 40)",
+        "https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185 (Table 2-56, LCD glass recipe)",
+        "Exact native UVEK 2025 LCD glass and unsorted public-collection glass reference checks and matched positive-input EF 3.1 screening."
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 40
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for barite",

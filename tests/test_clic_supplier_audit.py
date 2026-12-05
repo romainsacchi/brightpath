@@ -1959,8 +1959,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4101,
             6302,
-            [33, 40, 47],
-            ["natural-gas heat value", "input of glass cullet", "strontium carbonate"],
+            [33, 47],
+            ["natural-gas heat value", "strontium carbonate"],
         ),
         (4599, 6800, [11], ["fill a quarry"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
@@ -2436,6 +2436,69 @@ def test_display_glass_restores_exact_oxide_purchases_without_helpers():
     assert [(ex["name"], ex["location"], ex["amount"]) for ex in converted["exchanges"][1:]] == [
         (name, location, amount) for _, name, location, amount in entries
     ]
+    assert document.data == [activity]
+
+
+def test_display_glass_reuses_native_solvents_cullet_and_factory_at_recorded_amounts():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_ids = (
+        "bp-a008009b852d2901",
+        "bp-6e3f61d03dd09ea6",
+        "bp-bce58f1fed0f56b1",
+        "bp-35868c077b69df9f",
+        "bp-2d9efe8f54fd84e5",
+        "bp-6ddc2da5f6b3acb3",
+        "bp-8be1ae15c0ed8dc7",
+        "bp-58981d0406fe685b",
+    )
+    purchases = []
+    expected = []
+    resource = audit.load_uvek_technosphere_resource()
+    rules = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)
+    for rule_id in rule_ids:
+        decision = decisions[rule_id]
+        source = decision["witnesses"]["source"]["identity"]
+        (scope,) = [
+            entry
+            for entry in audit.reviewed_native_alternatives(decision)
+            if entry["foregrounds"][0]["identity"][0] == "glass supply"
+        ]
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        exchange = {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        altered = {**exchange, "amount": 2 * exchange["amount"]}
+        unrelated = {**identity, "code": owner["code"], "exchanges": [altered]}
+        assert audit.screen_uvek_supplier(
+            resource,
+            rules[tuple(source)],
+            decisions,
+            set(),
+            foreground=unrelated,
+            exchange=altered,
+        ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
+        target = tuple(scope["target_witness"]["identity"])
+        purchases.append(exchange)
+        expected.append((target, abs(exchange["amount"])))
+    assert expected[3][0][0] == "Glass production site"
+    assert expected[5][0][0] == "Glass, from public collection, unsorted"
+    assert expected[5][1] == 0.0087642
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "amount": 1, "type": "production"}, *purchases],
+    }
+    profile = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    document = audit.document([activity], profile)
+    result = audit.execute_background_migration(
+        document, audit.TARGET, audit.PackageCatalogProvider(), audit.MigrationPolicy.permissive()
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(audit._identity(ex), ex["amount"]) for ex in converted["exchanges"][1:]] == expected
     assert document.data == [activity]
 
 
