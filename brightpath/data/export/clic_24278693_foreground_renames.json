@@ -2728,6 +2728,106 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "basis": "The separate organic input at RAWCLIC row 56 points to gelatin in the source copper inventory. The published mass agrees after the same scaling used for neighboring refining inputs. Do not use the generic commodity-organics basket or combine this input with thiourea. A supply still needs a documented technical gelatin grade, feedstock, coproduct handling and wastewater model.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro rows 48, 52–57)",
+        "https://www.tiangong.earth/en/process/47377856-2d3c-422f-8395-e401be885247@01.01.001/exchanges (named refining inputs and quantities)",
+        "https://www.konyadayatirim.gov.tr/assets/upload/dosyalarENG/konya-province-gelatin-production-pre-feasibility-report-with-appendix.pdf#page=50 (candidate bovine-bone gelatin design and coproduct balance, not a technical grade confirmation)"
+      ],
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 4.646360351058338e-05,
+      "links": [
+        {
+          "consumer_id": 4512,
+          "consumer_publication": 6713,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0188",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "basis": "The separate organic input at RAWCLIC row 57 points to thiourea in the source copper inventory. Its mass agrees after the same scaling used for neighboring refining inputs. Do not use a generic organics basket or combine this input with gelatin. A production proxy still needs consistent treatment of its hydrogen sulfide, sulfur-bearing waste, and calcium-containing residues.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro rows 48, 52–57)",
+        "https://www.tiangong.earth/en/process/47377856-2d3c-422f-8395-e401be885247@01.01.001/exchanges (named refining inputs and quantities)"
+      ],
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 7.743933918430562e-05,
+      "links": [
+        {
+          "consumer_id": 4512,
+          "consumer_publication": 6713,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0188",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "basis": "The BAT4EVER workbook uses p-phenylene diamine as a proxy for an organometallic reagent. The scoped aniline correction covers a different foreground where the published additive is phenylamine. Neither that aniline supply nor the generic commodity-organics basket represents this reagent. Retain the published dose and require evidence for the intended reagent or a validated proxy.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 3.Anode materials, row 191 and its proxy comment)",
+        "https://clic.psi.ch/datasets/3-aminophenylboronic-acid-production/ (published CLIC record 3913)"
+      ],
+      "archived_identity": [
+        "market for p-phenylene diamine",
+        "p-phenylene diamine",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.813837113402062,
+      "links": [
+        {
+          "consumer_id": 3913,
+          "consumer_publication": 6114,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "6dce8f9f884553e3a929e6df6d50ed17",
+            "identity": [
+              "3-aminophenylboronic acid production",
+              "3-aminophenylboronic acid",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "archived_identity": [
         "market for heat, district or industrial, other than natural gas",
         "heat, district or industrial, other than natural gas",

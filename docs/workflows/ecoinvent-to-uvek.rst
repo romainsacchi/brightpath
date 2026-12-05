@@ -16479,8 +16479,17 @@ For gelatin, the EU reference's published energy and wastewater ranges
 apply specifically to plants using pig skin and are expressed per tonne
 of raw feed. Those figures cannot be used directly per kilogram of dry
 industrial gelatin, or for the separate Rönnskär bone-glue purchases.
+The Konya design gives a useful bovine-bone balance, including the
+powder yield, bone oil, meal and dicalcium phosphate. The forecast
+gelatin revenue is about 72% of total product revenue, versus about
+21% of the output mass. The choice of allocation would therefore
+matter. The design gives input costs and utility estimates, but not a
+quantified wastewater outlet or a confirmed technical grade. Use it to
+guide the supplier review, not as an executable recipe. The audit and
+runtime flag gelatin and thiourea as separate gaps in record 4512.
 `Photovoltaic LCA inventory, Martulli appendix Tables 40–41 <https://documentserver.uhasselt.be/bitstream/1942/42084/1/PhD%20Thesis_AlessandroMartulli_final.pdf#page=186>`_,
-`EU animal by-product BAT conclusions, Tables 5.8–5.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=460>`_.
+`EU animal by-product BAT conclusions, Tables 5.8–5.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=460>`_,
+`Konya gelatin feasibility report, Tables 28 and 39 <https://www.konyadayatirim.gov.tr/assets/upload/dosyalarENG/konya-province-gelatin-production-pre-feasibility-report-with-appendix.pdf#page=50>`_.
 
 For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as

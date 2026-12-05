@@ -1953,6 +1953,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4406, 6607, [1], ["nonionic polyacrylamide"]),
         (4409, 6610, [1], ["nonionic polyacrylamide"]),
         (4447, 6648, [7, 11, 21], ["28% solution", "natural gas by mass", "butyl xanthate"]),
+        (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (
             4101,
             6302,
