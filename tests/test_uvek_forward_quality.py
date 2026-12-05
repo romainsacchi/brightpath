@@ -100,6 +100,38 @@ def test_packaging_rosin_approval_does_not_extend_to_solder_flux(rule_id):
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+@pytest.mark.parametrize("index", [0, 1])
+def test_packaging_waste_preserves_treatment_and_wet_mass(index):
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    rosin = ("bp-8e95d70b22a728c6", "bp-d4aedff52556584b")[index]
+    (scope,) = decisions[rosin]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    cases = (
+        ("bp-67e4b56aa18d513b", 0.00016, "Disposal, bilge oil, 90% water, to hazardous waste incineration"),
+        ("bp-86d40fed1e499150", 0.00105, "Disposal, hazardous waste, 0% water, to underground deposit"),
+    )
+    exchanges = [
+        {**identity, "type": "production", "amount": 1},
+        *({**rule(key)["source"], "type": "technosphere", "amount": -mass} for key, mass, _ in cases),
+    ]
+    owner = {**identity, "code": scope["code"], "exchanges": exchanges}
+    original = foreground().replace(data=[owner])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    migrated = execute_background_migration(original, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    (converted,) = migrated.value.data
+    assert [(exchange["name"], exchange["amount"]) for exchange in converted["exchanges"][1:]] == [
+        (name, mass) for _, mass, name in cases
+    ]
+    assert original.data == before
+    outside = original.replace(data=[{**owner, "code": "unreviewed-printing-plant"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
     groups = {
         "Paper, woodcontaining, LWC, at plant": (

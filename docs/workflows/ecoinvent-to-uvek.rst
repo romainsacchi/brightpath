@@ -23523,6 +23523,22 @@ soap supply. The approvals do not apply to the solder-paste case (4142),
 where paper sizing is used as a proxy for a different function.
 `Original SHIFT6m deposit, LP:Paper packaging, LP:Cardboard packaging and LP:Solder paste <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
+The same two packaging records explicitly send bilge oil and hazardous
+waste to treatment. The original waste outputs become negative
+technosphere demands in CLIC. The native UVEK services use positive
+treatment demands, so the conversion preserves the absolute quantities.
+Use the Swiss 90%-water bilge oil incinerator, not the 10%-water mineral
+oil service used in the EPR cases, and the German underground deposit
+for the already-modelled dry hazardous waste. The native services begin
+at their facility gates. In the EF 3.1 screen, omitted collection is at
+most 2.7% of the bilge oil supplier score and 12.4% of the underground
+deposit supplier score. For either packaging inventory each omission is
+below 0.02% of the matched direct-background score. Those figures do not
+describe the full system or differences between the databases' treatment
+inventories. The source also includes a mix of municipal waste treatment
+routes. That separate exchange stays blocked.
+`Original SHIFT6m packaging inventories, waste output rows <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a
 component of plate developer, not a finished developer formulation.
