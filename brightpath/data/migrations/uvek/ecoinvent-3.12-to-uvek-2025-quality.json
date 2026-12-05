@@ -107171,17 +107171,205 @@
     "bp-2ec37c8c43061630": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "Cogen unit ORC 1400kWth, wood burning, common components for heat+electricity",
+            "Cogen unit ORC 1400kWth, wood burning, common components for heat+electricity",
+            "CH",
+            "unit"
+          ],
+          "inventory_sha256": "c695ccf6bb69e2c068a27442ac64369ee71f8c7b8191e36b169ecb72f362e10c",
+          "metadata_sha256": "1f998b3729583d0d2ab1f6a06fe3e5d660bb1e0c40030c0499bd68c5a7103fb5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 23,
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to landfarming",
+            "Disposal, wood ash mixture, pure, 0% water, to landfarming",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "66fafdea6f715971411c81be155da5071715cb5dc1c49e79a1be2135c52eb138",
+          "metadata_sha256": "e8fcb3ebb487cbdcdd2f0d1bee83c68e4174b40a560e7d1467a0a3ad10eb5797",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 66,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to municipal incineration",
+            "Disposal, wood ash mixture, pure, 0% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "58233222bdc1e415441843558dae5c8665963e988c84dae6aeeee3c7947ab1cb",
+          "metadata_sha256": "6bc5edaccc4fd8868c2f950cb351a4ceeea1b75378367cae34fc9ce8b908d784",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 29
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to sanitary landfill",
+            "Disposal, wood ash mixture, pure, 0% water, to sanitary landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "442b82b5c6e6a070289bafab8c6cd15dc727611761446a49d6eeccf02c157453",
+          "metadata_sha256": "433b27f923ebb04b99b6e02bcdfa93b26c880bd76107df2a79df665b60efa5a3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 33
+          },
+          "identity": [
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "CH",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1",
+          "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 8,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Urea, as N, at regional storehouse",
+            "Urea, as N, at regional storehouse",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "8c9fb5d496053e8f3da2c39cec5aef5d1d1997d7fd44a38184a71a99caca3007",
+          "metadata_sha256": "88b4048461682b66db1447aa2b105abe870d4c7f65df383274d0c285040f6cd2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+            "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "3dd6e448da4bdb0d68ffcf249d1c4dd0dc1e0b4fb56dde6a0f4be118f5232a27",
+          "metadata_sha256": "4d048a424b2dbf10690a61761b1aceeb7a15b0ef79dfc25067cff38b76edc3ff",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
       "family": "wood chip cogeneration heat at the plant",
-      "fingerprint": "74b9790fa3fa92c6e45fd895f2d909241c810f6130bcc8d38d9b8e6f10822acc",
-      "reason": "Both deliver useful heat from a Swiss wood-chip unit rated at 1 MW thermal output. The ecoinvent capacity in the name is fuel input. UVEK supplies a coproduct on an exergy basis and uses a different fuel supply, ash treatment and construction model.",
+      "fingerprint": "6cb03e97e77aa5b6e304803a122ad756f97fb879eabd93a5124200a79ec31d6d",
+      "reason": "Use the original Swiss 1.4 MW organic Rankine cycle heat model with air-emission controls, by one positive useful megajoule at the plant. The exact source has 2 MW fuel input, 1 MW thermal and 200 kW electrical output, and explicitly uses the controlled 1.4 MW model for supporting exchanges. The former 1 MW native target has a very different electricity-to-heat efficiency split and no explicit equivalent dust collector. The selected legacy inventory keeps wood-chip cogeneration, controlled stack emissions and exergy allocation, but implements a particulate filter and selective non-catalytic nitrogen-oxide reduction instead of the source electrostatic precipitator. It uses its own heat and power efficiencies, assumed control performance, mix of forest and sawmill chips, transport, and ash handling. It is marked for updating by the publisher. The rest-of-world source extrapolates the same Swiss boiler with different upstream supply. The selected inventory gives about 33% higher climate and 38% higher particulate scores per megajoule in the read-only screen. Land use is lower, and results are not equivalent. This approval does not cover electricity, pure fuel input, or district heat delivery. Previous target: Heat, at cogen 1MWth, wood chips, allocation exergy. Previous decision: Both deliver useful heat from a Swiss wood-chip unit rated at 1 MW thermal output. The ecoinvent capacity in the name is fuel input. UVEK supplies a coproduct on an exergy basis and uses a different fuel supply, ash treatment and construction model. Evidence: https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (Swiss ORC plant design and original air controls) | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132 (ecoinvent v2.2 wood cogeneration and exergy allocation) | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (modernized UVEK cogeneration, sections 2.6.3–2.6.5) | https://esu-services.ch/bafu2025/ (xx and xxx entries remain available but are identified for updating) | Exact local ecoinvent technology lineage and signed UVEK references with a read-only EF 3.1 comparison.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 14},"identity": ["heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "c224ac8899abf2fb218f3876974fb04e72dd070e268d75b6a80feb4d8cf946fd","metadata_sha256": "64ad219c6b39237fa6928781999495fde34748bdbeadb3a48e3249460c1327e9","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 42,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014",
+            "heat, district or industrial, other than natural gas",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "c224ac8899abf2fb218f3876974fb04e72dd070e268d75b6a80feb4d8cf946fd",
+          "metadata_sha256": "64ad219c6b39237fa6928781999495fde34748bdbeadb3a48e3249460c1327e9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, at cogen 1MWth, wood chips, allocation exergy","Heat, at cogen 1MWth, wood chips, allocation exergy","CH","megajoule"],"inventory_sha256": "39dbf1cbcdea6c542a5010c091a825cd391a4b65dc435996b6b964e018b75d2c","metadata_sha256": "df0a1ba0abd88198a950a3463865fbd66a4edac394301d3b0f1be8696df17bf0","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "xx Heat, at cogen ORC 1400kWth, wood, emission control, allocation exergy",
+            "xx Heat, at cogen ORC 1400kWth, wood, emission control, allocation exergy",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "6c978d6c5a9fe37efa01ae2aba8d2a852ceec715f2b9caf976b926bc7c0f15bd",
+          "metadata_sha256": "aca57246614b47911e96aaf6de65e770312fdb7e209fef3e0248ffe257a4eb29",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -183762,18 +183950,207 @@
       }
     },
     "bp-4ec308ff3576966c": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "Cogen unit ORC 1400kWth, wood burning, common components for heat+electricity",
+            "Cogen unit ORC 1400kWth, wood burning, common components for heat+electricity",
+            "CH",
+            "unit"
+          ],
+          "inventory_sha256": "c695ccf6bb69e2c068a27442ac64369ee71f8c7b8191e36b169ecb72f362e10c",
+          "metadata_sha256": "1f998b3729583d0d2ab1f6a06fe3e5d660bb1e0c40030c0499bd68c5a7103fb5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 23,
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to landfarming",
+            "Disposal, wood ash mixture, pure, 0% water, to landfarming",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "66fafdea6f715971411c81be155da5071715cb5dc1c49e79a1be2135c52eb138",
+          "metadata_sha256": "e8fcb3ebb487cbdcdd2f0d1bee83c68e4174b40a560e7d1467a0a3ad10eb5797",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 66,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to municipal incineration",
+            "Disposal, wood ash mixture, pure, 0% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "58233222bdc1e415441843558dae5c8665963e988c84dae6aeeee3c7947ab1cb",
+          "metadata_sha256": "6bc5edaccc4fd8868c2f950cb351a4ceeea1b75378367cae34fc9ce8b908d784",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 29
+          },
+          "identity": [
+            "Disposal, wood ash mixture, pure, 0% water, to sanitary landfill",
+            "Disposal, wood ash mixture, pure, 0% water, to sanitary landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "442b82b5c6e6a070289bafab8c6cd15dc727611761446a49d6eeccf02c157453",
+          "metadata_sha256": "433b27f923ebb04b99b6e02bcdfa93b26c880bd76107df2a79df665b60efa5a3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 33
+          },
+          "identity": [
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "CH",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1",
+          "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 8,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Urea, as N, at regional storehouse",
+            "Urea, as N, at regional storehouse",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "8c9fb5d496053e8f3da2c39cec5aef5d1d1997d7fd44a38184a71a99caca3007",
+          "metadata_sha256": "88b4048461682b66db1447aa2b105abe870d4c7f65df383274d0c285040f6cd2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+            "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "3dd6e448da4bdb0d68ffcf249d1c4dd0dc1e0b4fb56dde6a0f4be118f5232a27",
+          "metadata_sha256": "4d048a424b2dbf10690a61761b1aceeb7a15b0ef79dfc25067cff38b76edc3ff",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "wood chip cogeneration electricity or regional supply",
-      "fingerprint": "ad35b07e2b047db6f7901efa3f821dca4a3c24bf66aab1b19e143a37f0446d46",
-      "reason": "Both describe the same plant class and use wood chips. The native has a Swiss forest/sawmill fuel mix and the suitability for the regionalised source fuel mix remains open.",
+      "fingerprint": "36d186a19962cb63c35838b39db6c1a0e88fcfe5b4a26b7e4bef078ba64ab4e8",
+      "reason": "Use the original Swiss 1.4 MW organic Rankine cycle heat model with air-emission controls, by one positive useful megajoule at the plant. The exact source has 2 MW fuel input, 1 MW thermal and 200 kW electrical output, and explicitly uses the controlled 1.4 MW model for supporting exchanges. The former 1 MW native target has a very different electricity-to-heat efficiency split and no explicit equivalent dust collector. The selected legacy inventory keeps wood-chip cogeneration, controlled stack emissions and exergy allocation, but implements a particulate filter and selective non-catalytic nitrogen-oxide reduction instead of the source electrostatic precipitator. It uses its own heat and power efficiencies, assumed control performance, mix of forest and sawmill chips, transport, and ash handling. It is marked for updating by the publisher. The rest-of-world source extrapolates the same Swiss boiler with different upstream supply. The selected inventory gives about 25% higher climate and 37% higher particulate scores per megajoule in the read-only screen. Land use is lower, and results are not equivalent. This approval does not cover electricity, pure fuel input, or district heat delivery. Previous target: Heat, at cogen 1MWth, wood chips, allocation exergy. Previous decision: Both describe the same plant class and use wood chips. The native has a Swiss forest/sawmill fuel mix and the suitability for the regionalised source fuel mix remains open. Evidence: https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (Swiss ORC plant design and original air controls) | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132 (ecoinvent v2.2 wood cogeneration and exergy allocation) | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (modernized UVEK cogeneration, sections 2.6.3–2.6.5) | https://esu-services.ch/bafu2025/ (xx and xxx entries remain available but are identified for updating) | Exact local ecoinvent technology lineage and signed UVEK references with a read-only EF 3.1 comparison.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 48},"identity": ["heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "6128beed3d7b4337bd2d18bb5a6300673a22eea45dd46edc64811821579eb9ff","metadata_sha256": "dbee5e27568e2f4a1ab7375954f063b1da98591622ff12b2cacb1ed1fdbdbe1d","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 42,
+            "production": 1,
+            "technosphere": 48
+          },
+          "identity": [
+            "heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014",
+            "heat, district or industrial, other than natural gas",
+            "RoW",
+            "megajoule"
+          ],
+          "inventory_sha256": "6128beed3d7b4337bd2d18bb5a6300673a22eea45dd46edc64811821579eb9ff",
+          "metadata_sha256": "dbee5e27568e2f4a1ab7375954f063b1da98591622ff12b2cacb1ed1fdbdbe1d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, at cogen 1MWth, wood chips, allocation exergy","Heat, at cogen 1MWth, wood chips, allocation exergy","CH","megajoule"],"inventory_sha256": "39dbf1cbcdea6c542a5010c091a825cd391a4b65dc435996b6b964e018b75d2c","metadata_sha256": "df0a1ba0abd88198a950a3463865fbd66a4edac394301d3b0f1be8696df17bf0","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "xx Heat, at cogen ORC 1400kWth, wood, emission control, allocation exergy",
+            "xx Heat, at cogen ORC 1400kWth, wood, emission control, allocation exergy",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "6c978d6c5a9fe37efa01ae2aba8d2a852ceec715f2b9caf976b926bc7c0f15bd",
+          "metadata_sha256": "aca57246614b47911e96aaf6de65e770312fdb7e209fef3e0248ffe257a4eb29",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -408942,17 +409319,74 @@
     },
     "bp-b00463aef12202fd": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Wood chips, burned in cogen 1MWth",
+            "Wood chips, burned in cogen 1MWth",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa",
+          "metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "pending",
       "family": "wood chip cogeneration electricity or regional supply",
       "fingerprint": "6c57035f14e46f97b78c654296d8f2cdd1bfb00d05d1e37e1f6a2e976e44ada8",
-      "reason": "Both describe the same plant class and use wood chips. The reference is high-voltage electricity and the native voltage or transformer boundary needs verification.",
+      "reason": "The controlled Swiss 1.4 MW model is documented as a predecessor of the source organic Rankine cycle technology, but its signed electricity output does not identify voltage or transformer scope. Both the 1 MW native target and the legacy controlled alternative are generation inventories. Do not infer high voltage or introduce grid delivery. Await the electrical boundary before changing the candidate. Previous question: Both describe the same plant class and use wood chips. The reference is high-voltage electricity and the native voltage or transformer boundary needs verification. Evidence: https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (Swiss ORC plant design and original air controls) | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132 (ecoinvent v2.2 wood cogeneration and exergy allocation) | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (modernized UVEK cogeneration, sections 2.6.3–2.6.5) | https://esu-services.ch/bafu2025/ (xx and xxx entries remain available but are identified for updating) | Exact local ecoinvent technology lineage and signed UVEK references with a read-only EF 3.1 comparison.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 48},"identity": ["heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "efb7e0693a59993abd8f54db9f09159b30417b964b171b10120640c59a4d804e","metadata_sha256": "e47a46c1815199730e5f8593f740894eae50f1d966cb8cfcee7f5a8828983748","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 42,
+            "production": 1,
+            "technosphere": 48
+          },
+          "identity": [
+            "heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014",
+            "electricity, high voltage",
+            "RoW",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "efb7e0693a59993abd8f54db9f09159b30417b964b171b10120640c59a4d804e",
+          "metadata_sha256": "e47a46c1815199730e5f8593f740894eae50f1d966cb8cfcee7f5a8828983748",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, at cogen 1MWth, wood chips, allocation exergy","Electricity, at cogen 1MWth, wood chips, allocation exergy","CH","kilowatt hour"],"inventory_sha256": "fba486f4fb13fd7bf70df4a10342335a6efaa5667b97f4b4a43af3c79c9c7e39","metadata_sha256": "56463a193c5cc5582804c3254fa99f6f83bc19832383eb339efdcf85ce1ab282","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Electricity, at cogen 1MWth, wood chips, allocation exergy",
+            "Electricity, at cogen 1MWth, wood chips, allocation exergy",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "fba486f4fb13fd7bf70df4a10342335a6efaa5667b97f4b4a43af3c79c9c7e39",
+          "metadata_sha256": "56463a193c5cc5582804c3254fa99f6f83bc19832383eb339efdcf85ce1ab282",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -519662,17 +520096,74 @@
     },
     "bp-e0c011935cb7eed3": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Wood chips, burned in cogen 1MWth",
+            "Wood chips, burned in cogen 1MWth",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa",
+          "metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "wood chip cogeneration capacity and allocation",
       "fingerprint": "6b419246aad8fe9013783dbfb55bcf0721b228139f387ec9ec991f486fb12638",
-      "reason": "The source heat comes from the larger plant with certified electricity as a coproduct. The native link uses heat allocated at a 1 MW thermal design. The effect of the different technology and coproduct arrangement is unresolved.",
+      "reason": "Do not replace heat from the 6.667 MW fuel-input source with 1 MW thermal native useful heat. The source uses a larger controlled cogeneration plant with explicit selective catalytic nitrogen-oxide reduction and a separately modelled renewable electricity coproduct. The 1 MW native process does not reproduce that equipment and uses a different heat-to-power split. The separate legacy 6.4 MW alternative models hypothetical particulate filtration and selective non-catalytic reduction rather than the installed catalytic control and uses a sawmill chip mix. It is closer in scale but is not an approved match. This does not alter a separate reviewed use of combustion per megajoule of fuel burned in the capture foreground. Previous decision: The source heat comes from the larger plant with certified electricity as a coproduct. The native link uses heat allocated at a 1 MW thermal design. The effect of the different technology and coproduct arrangement is unresolved. Evidence: https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (Swiss ORC plant design and original air controls) | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132 (ecoinvent v2.2 wood cogeneration and exergy allocation) | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (modernized UVEK cogeneration, sections 2.6.3–2.6.5) | https://esu-services.ch/bafu2025/ (xx and xxx entries remain available but are identified for updating) | Exact local ecoinvent technology lineage and signed UVEK references with a read-only EF 3.1 comparison.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 15},"identity": ["heat and power co-generation, wood chips, 6667 kW, state-of-the-art 2014, renewable energy products","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "79ac6d0fb89b5357db9b061611102c41b5dce1371f2ee6a9f86e23f6a59a7cab","metadata_sha256": "4fe3e159a452d73f3fedcdb44dfb5a7c8d0e9a3be3c35a7777e2a9eeaead9394","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "heat and power co-generation, wood chips, 6667 kW, state-of-the-art 2014, renewable energy products",
+            "heat, district or industrial, other than natural gas",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "79ac6d0fb89b5357db9b061611102c41b5dce1371f2ee6a9f86e23f6a59a7cab",
+          "metadata_sha256": "4fe3e159a452d73f3fedcdb44dfb5a7c8d0e9a3be3c35a7777e2a9eeaead9394",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, at cogen 1MWth, wood chips, allocation exergy","Heat, at cogen 1MWth, wood chips, allocation exergy","CH","megajoule"],"inventory_sha256": "39dbf1cbcdea6c542a5010c091a825cd391a4b65dc435996b6b964e018b75d2c","metadata_sha256": "df0a1ba0abd88198a950a3463865fbd66a4edac394301d3b0f1be8696df17bf0","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Heat, at cogen 1MWth, wood chips, allocation exergy",
+            "Heat, at cogen 1MWth, wood chips, allocation exergy",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "39dbf1cbcdea6c542a5010c091a825cd391a4b65dc435996b6b964e018b75d2c",
+          "metadata_sha256": "df0a1ba0abd88198a950a3463865fbd66a4edac394301d3b0f1be8696df17bf0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

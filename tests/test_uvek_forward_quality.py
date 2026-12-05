@@ -43,6 +43,35 @@ def foreground(*exchanges):
     )
 
 
+def test_controlled_wood_cogeneration_selects_allocated_plant_gate_heat():
+    rows = [rule(key) for key in ("bp-2ec37c8c43061630", "bp-4ec308ff3576966c")]
+    original = foreground(*({**row["source"], "type": "technosphere", "amount": i + 2} for i, row in enumerate(rows)))
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    both = converted["exchanges"][1:]
+    assert {exc["name"] for exc in both} == {
+        "xx Heat, at cogen ORC 1400kWth, wood, emission control, allocation exergy"
+    }
+    assert [(exc["unit"], exc["amount"]) for exc in both] == [("megajoule", 2), ("megajoule", 3)]
+    assert original.data == before
+
+
+def test_controlled_wood_cogeneration_does_not_infer_voltage_or_larger_plant_heat():
+    ids = ("bp-b00463aef12202fd", "bp-e0c011935cb7eed3")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in ids))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    blocked = {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert blocked == dict(zip(ids, ("pending", "reject"), strict=True))
+
+
 def test_reviewed_wood_heat_preserves_useful_megajoules():
     ids = (
         "bp-e9cc3bec0a9f1f11",

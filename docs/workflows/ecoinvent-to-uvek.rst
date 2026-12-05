@@ -22055,6 +22055,31 @@ are not changed by this review.
 `UVEK heating inventory, Table 45 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161>`_,
 `Ecoinvent forestry and wood inventory references <https://support.ecoinvent.org/forestry-and-wood>`_.
 
+For the controlled wood-chip cogeneration plant with 2 MW of fuel input,
+the source documentation specifically identifies the older 1.4 MW ORC
+inventory with emissions controls as the basis for supporting exchanges.
+Use the native version of that model for useful heat from the Swiss
+plant and its rest-of-world extrapolation. Both links preserve useful
+megajoules at the plant. The older UVEK model uses its own particulate
+filter and non-catalytic nitrogen-oxide reduction, allocates by exergy,
+and uses a different fuel mix and heat-to-power split. The publisher
+flags it for updating. It is a better match for controlled heat than the
+current 1 MW native candidate, whose electricity efficiency and
+particulate control differ. Across the two source regions, the selected
+model increases the screened climate score by about 25–33% and the
+particulate score by 37–38% per useful megajoule. It does not establish
+the voltage of electricity at the generator or cover district heat.
+
+For the larger source plant with 6.667 MW fuel input, leave the proposed
+1 MW useful-heat replacement blocked. The older 6.4 MW native alternative
+includes a filter and hypothetical non-catalytic control, not the
+source's catalytic treatment. This decision does not change the scoped
+unallocated fuel-burned link used by CLIC 1796.
+`Swiss cogeneration design report, Table 2 <https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21>`_,
+`Wood cogeneration allocation, section 9.4.7 <https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132>`_,
+`UVEK heating inventory, section 2.6 <https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99>`_,
+`UVEK 2025 update labels <https://esu-services.ch/bafu2025/>`_.
+
 The crop review distinguishes cultivation, conditioning for sowing, and finished
 market delivery. It rejects farm links that drop irrigation even where reported
 yield and moisture agree. The German maize and potato starch links match on
