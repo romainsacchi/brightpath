@@ -474,6 +474,33 @@ def test_pulp_links_that_lose_the_residue_treatment_cannot_run():
     )
 
 
+def test_bleached_sulfite_mill_and_global_market_keep_pulp_mass():
+    ids = ("bp-39e81545a0a8aa1e", "bp-499f7f014472e00e")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in ids))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("xx Sulphite pulp, bleached, at plant", "kilogram", 1.25)
+    ] * 2
+    assert original.data == before
+
+
+def test_mixed_fibre_kraft_plant_does_not_supply_a_named_fibre_grade():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    ids = sorted(k for k, d in decisions.items() if d.get("family") == "kraft pulp fibre grade not retained")
+    assert len(ids) == 13
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in ids))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert all(issue.details["disposition"] == "reject" for issue in blocked)
+
+
 def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     landfill_links = ("bp-434f170fb4106a3a", "bp-48a25254b225ab37", "bp-585d406274212d17", "bp-c18ecb96190b0d92")
     row_treatment = "bp-74f6b87ceceb64ff"

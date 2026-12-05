@@ -6317,10 +6317,10 @@
       }
     },
     "bp-0324a8da4bc26765": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "db5ac3b67f0985b0b202c489a687c6bf5edfabcf2658e2ec963fe7453d0ec70d",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies eucalyptus kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 124},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "389e6da076df11c8c4e5b075709d84b97010d9bc2fca1da6dbed70127f29f7b8","metadata_sha256": "e002ab2b5033c431d263819c901006fa56520d4e6ebcecdf6ae5c358181341d2","reference_outputs": [[1.0,true]]
         },
@@ -7302,10 +7302,10 @@
       }
     },
     "bp-03a2982b8e76bdfe": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "e715221e32280377829a1eb425314289fe3e47acc6b49a409d0562d01f803cd0",
-      "reason": "The source supplies pulp through a delivered market, possibly from several mills or fibre grades. The proposed UVEK inventory models one at-plant reference grade. The specific grade mix and use of its freight are open.",
+      "reason": "The exact market purchases only unbleached softwood kraft pulp and also adds finished-pulp freight. The native plant replaces part of that fibre and omits that delivery. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for sulfate pulp, unbleached","sulfate pulp, unbleached","RoW","kilogram"],"inventory_sha256": "ee891cee1919f248208537b7e80941019cd5fb534b25e61c6f28b56aca9c9174","metadata_sha256": "e76e417b31646e638aab916619d3d8bddc11ac5a4d14fdd54a10ad8858daad30","reference_outputs": [[1.0,true]]
         },
@@ -56268,10 +56268,10 @@
       }
     },
     "bp-186137f35078956c": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "60e131f3b81074c8e4a3de18a45c4fad16774797941385e9dc09cd5b0badbd0d",
-      "reason": "The source represents bleached hardwood kraft pulp. UVEK supplies ECF kraft pulp that includes softwood. There is insufficient evidence that the fibre specification is interchangeable for this regional producer.",
+      "reason": "This producer explicitly supplies hardwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 49},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","CA-QC","kilogram"],"inventory_sha256": "bb4c3c3c14c76313a36da87535a5be9098a27738fda7849140e5ad1e36323371","metadata_sha256": "5a939c3fba5de5d00cee34f55b1e5d17f1a20a3df7fcab0e9ecd959346050796","reference_outputs": [[1.0,true]]
         },
@@ -86181,10 +86181,10 @@
       }
     },
     "bp-2459eedad7b423da": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "d7732352c4b1783997eaf2ee4ac9bbe2b4475801653140f6348cbf2dc7cbd65d",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies hardwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 58},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "06e2a04e9b85825ec42f050b73f79403f9c6170b027a73e75234a583b0c58fc4","metadata_sha256": "f01ecae03ae4b183e37da7c352680770d9a6181b27db98e1c5e885b7f336b5a3","reference_outputs": [[1.0,true]]
         },
@@ -134899,10 +134899,14 @@
       }
     },
     "bp-39e81545a0a8aa1e": {
-      "disposition": "pending",
-      "family": "paper pulp",
-      "fingerprint": "1079d12fb136b538957b188d31fb6ae4897e1bbf4dc2642372ef52181eeaeb90",
-      "reason": "The source and UVEK both supply bleached sulfite pulp. The wood and heat supplies for the different source region remain to be reconciled.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":15,"production":1,"technosphere":32},"identity":["sulfite pulp production, bleached","sulfite pulp, bleached","RER","kilogram"],"inventory_sha256":"2f6d1260a6c056020911f65f8b3e73b0ef56eca1dbe438bf4338d85ee0363963","metadata_sha256":"5e64c9eecd764c2b01c37e61614e12064acfcbb68d08165afb2b16ae219c2100","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
+      "family": "commercial bleached sulfite pulp at plant",
+      "fingerprint": "60dac9b89d1185b3ce39a6f4e52c26008b4a4095ba6e0cd8d939136304a99d90",
+      "reason": "The rest-of-world plant is an adapted copy of the reviewed European acidic sulfite producer. The two use the same mill-level input and direct-release totals, with different regional supply. Keep one kilogram of dried bleached sulfite pulp at the plant gate as a commercial pulp proxy. The source reference is air-dried (90% solids). The native documentation covers dried pulp but does not independently specify its exact moisture, so no moisture correction is inferred. This does not certify a named fibre grade or bleaching sequence. The native European plant uses a different wood mix and utility and residue-treatment models. The UVEK supplier gives 29% of the source climate-change score and 90% of its particulate-matter score in the EF 3.1 screen, not impact equivalence. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6525/documentation (acidic sulfite pulp, plant boundary and bleaching). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=135 (legacy European model, dried acidic sulfite pulp at the plant gate). | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0331-20240101 (commercial sulfite-pulp convention of 90% dry solids). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 69},"identity": ["sulfite pulp production, bleached","sulfite pulp, bleached","RoW","kilogram"],"inventory_sha256": "468328e657c9b03664611ddf91a9eca4a644db384bfbb011d3eb4f3ed90921c9","metadata_sha256": "ad269fb7796b5e039e2c756106d37b4bb74201a8512859bb414f46ddaa23edc0","reference_outputs": [[1.0,true]]
         },
@@ -144659,10 +144663,10 @@
       }
     },
     "bp-3d94bf6dd62d8f21": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "89dfcc37fe50553f85b71a9f18512a6a163116474a3c93d845d7298a7272d6c6",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies softwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 63},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "cb6f97a892c033923720d6667c87bd14a6c5e838ff4b463e9c0baa15e92eceab","metadata_sha256": "eb08917583668313b34ad7d58b7fef786b5502bfb0fdd03a2f79829ec3609588","reference_outputs": [[1.0,true]]
         },
@@ -172166,10 +172170,15 @@
       }
     },
     "bp-499f7f014472e00e": {
-      "disposition": "pending",
-      "family": "paper pulp",
-      "fingerprint": "e37e6e8a53f36c3b596c080d74ac840a9a836a26110be8b2758838acfabb0a1f",
-      "reason": "The source market passes through a regional mix of pulp producers. The UVEK process supplies the named European pulp. Evidence that its fibre and energy model represents the observed production mix is needed.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":15,"production":1,"technosphere":69},"identity":["sulfite pulp production, bleached","sulfite pulp, bleached","RoW","kilogram"],"inventory_sha256":"468328e657c9b03664611ddf91a9eca4a644db384bfbb011d3eb4f3ed90921c9","metadata_sha256":"ad269fb7796b5e039e2c756106d37b4bb74201a8512859bb414f46ddaa23edc0","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":15,"production":1,"technosphere":32},"identity":["sulfite pulp production, bleached","sulfite pulp, bleached","RER","kilogram"],"inventory_sha256":"2f6d1260a6c056020911f65f8b3e73b0ef56eca1dbe438bf4338d85ee0363963","metadata_sha256":"5e64c9eecd764c2b01c37e61614e12064acfcbb68d08165afb2b16ae219c2100","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
+      "family": "commercial bleached sulfite pulp at plant",
+      "fingerprint": "226736a860f52da67ba31e7d7ff77c9d39b524d2372d4ae9499f118895fe170d",
+      "reason": "The global market buys only the reviewed European and rest-of-world variants of the same bleached acidic sulfite producer, totaling one kilogram. This exact market has no separate delivery exchanges or losses to carry forward. Keep one kilogram of dried bleached sulfite pulp at the plant gate as a commercial pulp proxy. The source reference is air-dried (90% solids). The native documentation covers dried pulp but does not independently specify its exact moisture, so no moisture correction is inferred. This does not certify a named fibre grade or bleaching sequence. The native European plant uses a different wood mix and utility and residue-treatment models. The UVEK supplier gives 36% of the source climate-change score and 146% of its particulate-matter score in the EF 3.1 screen, not impact equivalence. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6525/documentation (acidic sulfite pulp, plant boundary and bleaching). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=135 (legacy European model, dried acidic sulfite pulp at the plant gate). | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0331-20240101 (commercial sulfite-pulp convention of 90% dry solids). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and supplier EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sulfite pulp, bleached","sulfite pulp, bleached","GLO","kilogram"],"inventory_sha256": "14004e6d9f4a741c79db36268603f1206b2f94f85d238e9ff3122ffdc069f65a","metadata_sha256": "12d6d971f33ed9e279ee52ecbc5a89bfdedc19b5b84c82ed6ee16fd616347470","reference_outputs": [[1.0,true]]
         },
@@ -189534,10 +189543,10 @@
       }
     },
     "bp-512ea3a69a210fa1": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "9d0ff36c9dd5d5706ef20c785a82c2be3e92a04cc6a54aa865d56ce071ed514b",
-      "reason": "Both references supply unbleached kraft pulp. The source specifies softwood pulp. The UVEK reference includes both softwood and hardwood; the suitability of its mixed fibre grades for softwood pulp remains open.",
+      "reason": "This producer explicitly supplies softwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 38},"identity": ["sulfate pulp production, from softwood, unbleached","sulfate pulp, unbleached","RoW","kilogram"],"inventory_sha256": "258a3c947e0a72f6856fba6a67bb6f598f6303a47d574c569ffefad69b3bf42b","metadata_sha256": "f06640a498040380823ee7326d47aaded15748ea15eedfbbb251521894095d07","reference_outputs": [[1.0,true]]
         },
@@ -213345,10 +213354,10 @@
       }
     },
     "bp-5afc749453297338": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "ad0fc3a3a5680897e69f40b8f04c2a01adc124a91b26ec871edbcf6b6aed89e9",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies softwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 148},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "002a1d31e22803d1679202b6c33504beab4c8c1604d3f9e5b70a20892aab61d0","metadata_sha256": "ac4332e5186d756ddb301548c07365063de98a1c0062d356f77ed539cb980167","reference_outputs": [[1.0,true]]
         },
@@ -356464,10 +356473,10 @@
       }
     },
     "bp-98f3877a460b96a2": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "e286f19eaff4b41bba8ef21df4eb65df4a11f65835e2f4ff239ec6d7e1bebcc4",
-      "reason": "Both references supply unbleached kraft pulp. The source specifies softwood pulp. The UVEK reference includes both softwood and hardwood; the suitability of its mixed fibre grades for softwood pulp remains open.",
+      "reason": "This producer explicitly supplies softwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 21},"identity": ["sulfate pulp production, from softwood, unbleached","sulfate pulp, unbleached","RER","kilogram"],"inventory_sha256": "e0a5c42a20a6d4e80f442da07768cce4bfe9048ea0c05a3b84cab5d76f292277","metadata_sha256": "53f56432497b49e2c29be48f920fa6c6420be580b95d26c711f1f736c2e44eba","reference_outputs": [[1.0,true]]
         },
@@ -362674,10 +362683,10 @@
       }
     },
     "bp-9b90252d12e40ec4": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "9f811299555ef6924e37d812da0234058096784f2c5bf02e8689bfecefbc8b34",
-      "reason": "The source represents bleached hardwood kraft pulp. UVEK supplies ECF kraft pulp that includes softwood. There is insufficient evidence that the fibre specification is interchangeable for this regional producer.",
+      "reason": "This producer explicitly supplies hardwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 186,"production": 1,"technosphere": 175},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "f8ed2a6b8f4fc55d36cb7933f4a4284d99bf3526b8a07291be8b70676f6742f6","metadata_sha256": "0d4fa98cd3e97ae5b893125a8981997556a3bb6da22c7cf7b025e05ad5abd277","reference_outputs": [[1.0,true]]
         },
@@ -375756,10 +375765,10 @@
       }
     },
     "bp-a11c21162db3ce5f": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "a886ea0b2be90f6d7b9b0ce56b925759dbf4f2660db6565a75561809e1b0bfcf",
-      "reason": "The source supplies pulp through a delivered market, possibly from several mills or fibre grades. The proposed UVEK inventory models one at-plant reference grade. The specific grade mix and use of its freight are open.",
+      "reason": "The exact market purchases only unbleached softwood kraft pulp and also adds finished-pulp freight. The native plant replaces part of that fibre and omits that delivery. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for sulfate pulp, unbleached","sulfate pulp, unbleached","RER","kilogram"],"inventory_sha256": "d9896aa6053653a8c44394f56f2ed48b388afdecf048382d48b8366e28401630","metadata_sha256": "58df93434447ce7b41d5531bffa6923ce70eb2a72d697eb9587b33d943d164cd","reference_outputs": [[1.0,true]]
         },
@@ -405245,10 +405254,10 @@
       }
     },
     "bp-adea1844af25b82a": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "a19976ddd82d659ec8ad78f45bdb9a85a9e3a26d05ce53f120a003245d8008aa",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies eucalyptus kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 47},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "99db84db4337172427869ee939f3e6bed63f22b937f5f9fc2a5b560c60e551c6","metadata_sha256": "56a045a4c84db2a648dfeeca24114e38e96bcf25646f402f7d3379c87d52e28c","reference_outputs": [[1.0,true]]
         },
@@ -490953,10 +490962,10 @@
       }
     },
     "bp-d3e3e0280f1fac4e": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "8265bdc583dbf5645bd682be13584eb9e75b56717d254819d90fe9f7b198a846",
-      "reason": "The source aggregates ECF and TCF bleached kraft pulp from a specified wood type. UVEK supplies ECF pulp from its own hardwood and softwood blend. The bleaching share and wood grade represented by the proxy still need evidence.",
+      "reason": "This producer explicitly supplies eucalyptus kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 55},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RLA","kilogram"],"inventory_sha256": "72651293fc430f1ff0eb986b551c3ada64a062c3a5aec50fa0ed9f17da9416a1","metadata_sha256": "d20a6cb5a4c1efdec74995ce8278147074dd12aafa81b4ec6333fde44e9077d4","reference_outputs": [[1.0,true]]
         },
@@ -561746,10 +561755,10 @@
       }
     },
     "bp-f287c4cd0fc783ee": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "disposition": "reject",
+      "family": "kraft pulp fibre grade not retained",
       "fingerprint": "6946af89438aef370aaebbbbdeaf8815f24f614d4ac3e8e5ec3ba8d43b0a387c",
-      "reason": "Both references supply unbleached kraft pulp. The source specifies softwood pulp. The UVEK reference includes both softwood and hardwood; the suitability of its mixed fibre grades for softwood pulp remains open.",
+      "reason": "This producer explicitly supplies softwood kraft pulp. The native mill is a mixed-fibre supplier and is not a grade-specific proxy. About 41% of the native forest-road pulpwood volume is beech or birch, with pine and spruce in the remainder. This is a measure of identified log inputs, not a finished-pulp recipe or a drying correction. The different fibre grade matters for pulp and paper properties. Do not use the generic native mill for the specifically named feedstock merely because the reference is in kilograms. Evidence: https://support.ecoinvent.org/pulp-and-paper (separate feedstock-specific inventories), https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39 (pulp inventories by wood type), and exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 55,"production": 1,"technosphere": 18},"identity": ["sulfate pulp production, from softwood, unbleached","sulfate pulp, unbleached","RLA","kilogram"],"inventory_sha256": "9654aded0863e80ab5b8f7c5bb15dc52ae37380b442b692e55d1853f7d0d0d6a","metadata_sha256": "12794d1f250ff4c55098ccb62a1d2c0e1823f51bac5d7eb05faf2cc499b31693","reference_outputs": [[1.0,true]]
         },

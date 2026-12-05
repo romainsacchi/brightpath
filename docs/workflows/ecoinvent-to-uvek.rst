@@ -22273,6 +22273,29 @@ Both it and the rest-of-world mill use the existing native European
 stone groundwood pulp by kilogram. The regional wood, electricity,
 inbound freight and waste-treatment chains still differ.
 
+The rest-of-world bleached sulfite producer uses the same acidic
+pulping model as the European counterpart. Its global market buys
+only from those two producers and adds no separate delivery. Both
+links reuse the dried European UVEK sulfite pulp. The source uses
+the standard air-dried kilogram (90% solids). The native model
+describes dried pulp but does not confirm that percentage, so the
+approval is for generic commercial pulp and applies no moisture
+correction. The native supplier changes wood, energy and residue
+treatment. Its screened climate change scores are 64–71% lower
+than the two source scores, and water use is about 76% lower.
+
+Do not reuse that approval for kraft pulp. Thirteen kraft candidates
+lose a specified softwood, hardwood or eucalyptus feed basis.
+About 41% of the forest-road log volume in the proposed native
+kraft models is beech or birch, and the rest is pine or spruce.
+This is not a finished-fibre percentage. The two unbleached source
+markets also include separate customer freight and buy only
+unbleached softwood pulp. Both generic bleached kraft markets
+remain open while fibre sourcing, bleaching and freight are checked.
+`ecoinvent pulp and paper inventory scope <https://support.ecoinvent.org/pulp-and-paper>`_,
+`Commercial sulfite pulp reference basis <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0331-20240101>`_,
+`German Environment Agency, fibre-specific pulp inventories <https://www.umweltbundesamt.de/sites/default/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_background_report.pdf#page=39>`_.
+
 The other two mechanical pulp routes are not interchangeable with
 their older native candidates. A separate, substantial untreated-wood
 treatment demand appears in both chemi-thermomechanical and
