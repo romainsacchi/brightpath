@@ -3375,6 +3375,24 @@ def test_european_pipeline_preserves_mixed_infrastructure_and_transport_amount()
     assert original.data[0]["exchanges"][1]["location"] == "RER w/o DE+NL+RU"
 
 
+def test_global_coke_oven_gas_proxy_is_blocked_without_disabling_german_supply():
+    global_gas = rule("bp-83be8adf0e2ea901")
+    original = foreground({**global_gas["source"], "amount": 3, "type": "technosphere"})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["rule_id"] == global_gas["id"] and finding.details["disposition"] == "reject"
+
+    german_gas = rule("bp-9f2cb86c249c2a56")
+    matched = foreground({**german_gas["source"], "amount": 3, "type": "technosphere"})
+    converted = execute_background_migration(
+        matched, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert converted.succeeded, converted.report.to_json()
+    exchange = converted.value.data[0]["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["amount"]) == ("xx Coke oven gas, at plant", "megajoule", 3)
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

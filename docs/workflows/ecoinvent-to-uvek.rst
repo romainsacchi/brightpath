@@ -10040,6 +10040,14 @@ dependent inventory (4676) until the full fuel balance is resolved.
 `Ehrenberger et al., Pidgeon process, section 3.2.2 and Table 4, fuel heating values <https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf#page=30>`_,
 `RAWCLIC magnesium workbook, PR1_Mg_CN_Dolomite_Pidgeon <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_.
 
+The generic global coke-oven gas mapping also stays blocked for a separate
+reason. Chinese wet- and dry-quench coke ovens dominate the source market.
+The old helper only passed the same megajoules to one legacy UVEK supplier,
+which uses German operating assumptions and European coal and electricity.
+The helper retained the unit and the unburned-gas boundary, but not the producer
+mix. Separately reviewed producer links are unchanged.
+`Ecoinvent 3.10 change report, Table 24 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=43>`_.
+
 The nickel-on-alumina hydrogenation catalyst uses existing UVEK-based
 suppliers for active caustic soda and merchant hydrogen. The caustic
 serves the nitrogen-oxide scrubber. The hydrogen reduces nickel oxide,
