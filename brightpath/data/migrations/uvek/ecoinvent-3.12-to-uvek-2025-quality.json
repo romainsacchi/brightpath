@@ -132997,6 +132997,38 @@
         }
       }
     },
+    "bp-391c1f3aaffca472": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 5},"identity": ["Lime, hydrated, loose, at plant","Lime, hydrated, loose, at plant","CH","kilogram"],"inventory_sha256": "d3f44e7c9bd355dc2910973147707a85311a06da504edfafcdefca03bfec07ca","metadata_sha256": "5075eb5bc09e57cccd0a71f1129d67117112e1c6ddc711f310c894b1b42581d5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 7},"identity": ["Carbon dioxide liquid, at plant","Carbon dioxide liquid, at plant","RER","kilogram"],"inventory_sha256": "7155bff8e4ae15b15995dae7f3fced0daa7100fa7dccc49344352469c39242ea","metadata_sha256": "afcc43e5ccf87556b6c86df2492bd48704e13beb2aecd20da9a52bf1b0dcd6b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b","metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "precipitated calcium carbonate for named mineral reagents",
+      "fingerprint": "4ab06cf0c87c8b2674fc26b911426de163706cee18ed06401d08fc252c5f2089",
+      "foregrounds": [{"code":"rawclic-reviewed-0358","identity":["mining, concentration, production and refining of manganese, metal","manganese, metal","CN","kilogram"]},{"code":"rawclic-reviewed-0659","identity":["tungsten carbide production and refining, powder","tungsten carbide powder","CN","kilogram"]}],
+      "reason": "The original Chinese manganese and tungsten carbide workbooks name precipitated calcium carbonate as a positive reagent purchase. This is a kilogram of dry PCC, not ground limestone, recovered waste or carbonate solution. Reuse the existing independently derived dry PCC helper for these exact foregrounds. It represents conventional precipitation, dewatering, drying and a European bulk delivery scenario. This substitutes European lime, carbon dioxide, utilities and freight for the Rest-of-World market. The actual Chinese supplier, powder characteristics and delivery are not reported. Keep the archived kilograms, original uncertainty and separate reagents. The proxy does not establish tighter particle-size or purity specifications. It does not approve spodumene refining or other users, and it does not carry the historical 3.9 reconstruction forward. Evidence: https://zenodo.org/records/24278693 (exact CLIC records 4682 and 4983). | https://zenodo.org/records/15075067 (Mn_LCIs_BW_Final_v1.xlsx, PR1_Mn_CN row 21, and W_LCIs_BW_Final_v2.xlsx, PR1_WC_CN row 58). | https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 (large-volume solid inorganic chemicals report section 7.12 and Table 7.77). | https://downloads.unido.org/ot/48/19/4819516/15001-20000_17160.pdf (Annex A15, dry filter-cake energy and water removal).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for calcium carbonate, precipitated","calcium carbonate, precipitated","RoW","kilogram"],"inventory_sha256": "6f37a8c065d2efbfbd868573b5f94127dd55b4c3151654d4a6121b82334bf701","metadata_sha256": "b3cb718491ae950cd95d58fbec63cf361dbe15bac89a9bc823bb9784621c7c18","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-3922adb07223cbb9": {
       "disposition": "reject",
       "fingerprint": "46adfd6f10ba2e9055b88a0c0d35648c5e3394b83bfba3dd3332664c03841d9f",

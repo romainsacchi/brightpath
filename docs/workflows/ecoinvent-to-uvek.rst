@@ -2381,6 +2381,14 @@ positive treatment demand.
 `JRC inorganic chemicals reference, section 7.12 and Table 7.77 <https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42>`_,
 `UNIDO industrial opportunity study, Annex A15 <https://downloads.unido.org/ot/48/19/4819516/15001-20000_17160.pdf>`_.
 
+The Chinese manganese and tungsten carbide inventories (4682 and 4983)
+reuse that same dry precipitated calcium carbonate helper. Their original
+workbooks both specify this reagent. The mapping retains the purchased
+kilograms and uses European production and bulk delivery as a proxy.
+It does not apply to the spodumene cases with a separate purity question,
+and it does not change the historical ecoinvent 3.9 recipe.
+`RAWCLIC manganese and tungsten workbooks, PR1_Mn_CN row 21 and PR1_WC_CN row 58 <https://zenodo.org/records/15075067>`_.
+
 The lithium–oxygen battery recycling inventory uses the native global
 average inorganic chemical supply for its generic hydrometallurgical
 auxiliary. The inventory specifies sulfuric acid and hydrated lime

@@ -42,6 +42,54 @@ def foreground(*exchanges):
     )
 
 
+def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_mineral_purchases():
+    from brightpath.background.reference_signs import select_profile_sign_rules
+
+    key = "bp-391c1f3aaffca472"
+    recipe_id = "clic-delivered-dry-precipitated-calcium-carbonate"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owners = decisions[key]["foregrounds"]
+    assert {owner["code"] for owner in owners} == {"rawclic-reviewed-0358", "rawclic-reviewed-0659"}
+    exchange = {**rule(key)["source"], "type": "technosphere", "amount": 0.03, "custom": "keep"}
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for owner in owners:
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, deepcopy(exchange)],
+            }
+        )
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(original.data)
+    policy = replace(MigrationPolicy.permissive(), on_information_loss=PolicyAction.ERROR)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    assert len(result.value.data) == 3
+    helper = result.value.data[2]
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for dataset in result.value.data[:2]:
+        linked = dataset["exchanges"][1]
+        assert tuple(linked[f] for f in fields) == tuple(helper[f] for f in fields)
+        assert (linked["amount"], linked["custom"]) == (0.03, "keep")
+
+    unreviewed = foreground(exchange)
+    stopped = execute_background_migration(unreviewed, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not stopped.succeeded and stopped.value is unreviewed and not stopped.report.changes
+    (finding,) = [i for i in stopped.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "outside_foreground_scope"
+
+    legacy = select_profile_sign_rules(
+        load_uvek_technosphere_resource(), TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    )
+    (archived,) = [r for r in legacy["replace"] if r["id"] == key]
+    assert archived["target"] == {"recipe_ref": "pcc-39-precipitated-carbonate-row-market"}
+    assert archived["technosphere_information_loss"]
+
+
 def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     family = "glacial acetic acid not established by native 98-percent inventory"
