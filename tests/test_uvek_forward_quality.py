@@ -42,6 +42,50 @@ def foreground(*exchanges):
     )
 
 
+def test_reviewed_chlor_alkali_links_preserve_cell_type_phase_and_active_mass():
+    suppliers = {
+        "bp-2a95aab178d50db0": "Chlorine, gaseous, membrane cell, at plant",
+        "bp-ddbbd8892962547b": "Chlorine, gaseous, membrane cell, at plant",
+        "bp-e9e5e3396d31c410": "Chlorine, gaseous, membrane cell, at plant",
+        "bp-3fa540ec6ba1109c": "Chlorine, gaseous, diaphragm cell, at plant",
+        "bp-b720e650abe5b466": "Chlorine, gaseous, diaphragm cell, at plant",
+        "bp-6e588b9c29a14387": "Chlorine, gaseous, mercury cell, at plant",
+        "bp-bc1b2170a0be7e21": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+        "bp-dbf232a286e4578b": "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+        "bp-e23019acf94c71b7": "Sodium hydroxide, 50% in H2O, diaphragm cell, at plant",
+        "bp-e480940d35804f11": "Sodium hydroxide, 50% in H2O, diaphragm cell, at plant",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.1} for key in suppliers))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (mapped,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in mapped["exchanges"][1:]] == [
+        (name, "kilogram", 2.1) for name in suppliers.values()
+    ]
+
+
+def test_chlor_alkali_rejects_unmatched_coproducts_and_mercury_only_neutraliser():
+    rejected = {
+        "bp-20bf4c7835f64a24",
+        "bp-ea09e1950f906fb3",
+        "bp-6c071fc314e0d1c1",
+        "bp-6e853a0bdab1b7f5",
+        "bp-0980fc986d364643",
+        "bp-8464df3dd6bc05e8",
+        "bp-cc501fc4fdbc0940",
+        "bp-e6a7aae4500ae1a0",
+        "bp-a14b1972a60d7e8d",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in sorted(rejected)))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    } == rejected
+
+
 def test_regional_nitric_acid_preserves_active_mass_without_solution_scaling():
     keys = (
         "bp-079121b1ee85aec3",

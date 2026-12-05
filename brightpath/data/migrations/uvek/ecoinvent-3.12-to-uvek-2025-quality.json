@@ -20061,10 +20061,10 @@
       }
     },
     "bp-0980fc986d364643": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali acid input and output roles",
       "fingerprint": "72e3e821886357821c9144cc1a7dad602607960dd57ef8e79374496f1a73c20e",
-      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 56% of the source climate-change score, 42% of acidification and 130% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
+      "reason": "The ecoinvent activity supplies an allocated hydrochloric acid output associated with chlor-alkali electrolysis and also purchases acid as a separate input. The native supply combines the Mannheim process and synthesis from chlorine and hydrogen. It is not an allocation of the named electrolyser output. Do not use the acid input as evidence for replacing this specific coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 56% and 130% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "af9a40b12694b7bf04eb22cc01af8eb17e934ffaa62a1cd3d639b58a97dae6c4","metadata_sha256": "2ce2aa4f933382cc15a0e89df7a3addf9ca77157ee6ed0e0d2aa2d2e151cd94b","reference_outputs": [[1.0,true]]
         },
@@ -77681,10 +77681,10 @@
       }
     },
     "bp-20bf4c7835f64a24": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali cell product and active mass",
       "fingerprint": "b80fce81c1beab46f9b66b7c3fa021f805a0065915a4608a25f09dc65b578034",
-      "reason": "The ecoinvent reference is chlorine from potassium hydroxide production. UVEK makes chlorine by sodium chlor-alkali electrolysis. The supplied gas is the same chemical. Evidence for substituting the production and allocation model remains open.",
+      "reason": "The source explicitly allocates gaseous chlorine from potassium-hydroxide production using potassium chloride brine. The native sodium-brine membrane cell allocates chlorine with sodium hydroxide and hydrogen. It cannot represent the named potassium coproduct route. This does not reject generic chlorine. In the supplier-only EF 3.1 screen, native climate and water-use scores are 223% and 301% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["potassium hydroxide production","chlorine, gaseous","RER","kilogram"],"inventory_sha256": "4b9892ff2120073804756b7f48bfec7414a16b815cf94a30c7fb9f7b25e0c974","metadata_sha256": "8fcef1cfe059ca00f6ad55ff4946f2fedd6eadeda75d90b301ca989814fda0f8","reference_outputs": [[1.0,true]]
         },
@@ -99278,10 +99278,11 @@
       }
     },
     "bp-2a95aab178d50db0": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "cfc8aa52074e1666cdd593cfe0cb2f3eefa2d51b0893f0fd84b44f5ccc7e8acb",
-      "reason": "Both references supply the named product from membrane electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "274469dbea445eb40515c82bb6432fd464533ee4146aae0d6a80639f7640c137",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a membrane cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 72% and 148% of source. The ozone-depletion score is about 190 times the source score. The material mapping does not establish impact equivalence. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","chlorine, gaseous","US","kilogram"],"inventory_sha256": "500708193c1bf45a25cdbb2fb0d722708bfceee257bb30d73465a615f84548ee","metadata_sha256": "c1da0b326a48e44a46b1773dbb9b6750467c07512a9e7139869cffe0b4503191","reference_outputs": [[1.0,true]]
         },
@@ -149292,10 +149293,11 @@
       }
     },
     "bp-3fa540ec6ba1109c": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "25973f625da5077329ead07b66272453928c7fa4ad7f0717cee065385e2659e8",
-      "reason": "Both references supply the named product from diaphragm electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "a3088aed27d1548d78f1cb82e1475bef2d15a4a5c7b3626c8654087828a20ac3",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a diaphragm cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 48% and 15% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 32},"identity": ["chlor-alkali electrolysis, diaphragm cell","chlorine, gaseous","RoW","kilogram"],"inventory_sha256": "b59d45d48a02d24c4c0da1f69ced4350a584240479ea23f9e7971947bd594765","metadata_sha256": "a7b9d44064f9ade99a0bc5abf24d31efbf2076f990c323daddcb86a1fea73d4d","reference_outputs": [[1.0,true]]
         },
@@ -254201,10 +254203,10 @@
       }
     },
     "bp-6c071fc314e0d1c1": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali cell product and active mass",
       "fingerprint": "1ddb01cd13b7f158f084bdc27091cbe47c5beae35af0c31965a8b27c4bf2a9ec",
-      "reason": "The source supplies gaseous chlorine from molten-salt electrolysis. UVEK supplies chlorine from membrane electrolysis of aqueous brine. The route and coproduct burdens need a reviewed proxy decision.",
+      "reason": "The source is the chlorine coproduct from molten-salt electrolysis for metallic sodium. The native aqueous membrane cell makes sodium hydroxide instead of sodium metal, so its allocation and utility model cannot stand in for the named molten-salt route. No existing mapping for the sodium metal reference product is changed. In the supplier-only EF 3.1 screen, native climate and water-use scores are 144% and 153% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["sodium production, sodium chloride electrolysis, molten salt cell","chlorine, gaseous","RER","kilogram"],"inventory_sha256": "0c1de8c0327d83d290c9472eef6b71a0fba7cc05d2a31ace2725aa4fbca2951d","metadata_sha256": "77dd790cc1884ab404c0831be71852bafaaa02b83321c58fd9680518528f99e0","reference_outputs": [[1.0,true]]
         },
@@ -260657,10 +260659,11 @@
       }
     },
     "bp-6e588b9c29a14387": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "c3a3017a47b359413c7c7d69356265e2eb3cae6acb25cbd2accf0c03012deabe",
-      "reason": "Both references supply the named product from mercury electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "eca870316fb749d990756d9065c16b1b42c67ad92b1c33b11b3bbf2088f1981a",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a mercury cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Both inventories include a mercury input and mercury-bearing spent carbon treatment. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 57% and 37% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 23},"identity": ["chlor-alkali electrolysis, mercury cell","chlorine, gaseous","GLO","kilogram"],"inventory_sha256": "c5cad02a411fd4f03c84813a4b3b56dbe101091409b2e551dd37cb5da13fc662","metadata_sha256": "0b12015d13beed2bf7fe1b143ce96180a5dc844eddd484e02e2be777f2ab9cae","reference_outputs": [[1.0,true]]
         },
@@ -261028,10 +261031,10 @@
       }
     },
     "bp-6e853a0bdab1b7f5": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali cell product and active mass",
       "fingerprint": "14660934a2e5e33a88fd4825007e5ebce28b77fe9a136cb7ad0b51d9c113cbed",
-      "reason": "The source supplies gaseous chlorine from molten-salt electrolysis. UVEK supplies chlorine from membrane electrolysis of aqueous brine. The route and coproduct burdens need a reviewed proxy decision.",
+      "reason": "The source is the chlorine coproduct from molten-salt electrolysis for metallic sodium. The native aqueous membrane cell makes sodium hydroxide instead of sodium metal, so its allocation and utility model cannot stand in for the named molten-salt route. No existing mapping for the sodium metal reference product is changed. In the supplier-only EF 3.1 screen, native climate and water-use scores are 80% and 174% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 10},"identity": ["sodium production, sodium chloride electrolysis, molten salt cell","chlorine, gaseous","RoW","kilogram"],"inventory_sha256": "cffc1084563db95740608e12b7f9955003fd61fa9a051195f9e2f17ae36f4326","metadata_sha256": "c1cc058d955cc80c3538a9baac8269614b901f88fb8a0dc22b475cdebae0ccf1","reference_outputs": [[1.0,true]]
         },
@@ -311605,10 +311608,10 @@
       }
     },
     "bp-8464df3dd6bc05e8": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali acid input and output roles",
       "fingerprint": "d4e3201d05c19d2d1f47bbe8f33efe9dbc1a1abf6ea17fc285b2506c8651ec5b",
-      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 82% of the source climate-change score, 83% of acidification and 173% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
+      "reason": "The ecoinvent activity supplies an allocated hydrochloric acid output associated with chlor-alkali electrolysis and also purchases acid as a separate input. The native supply combines the Mannheim process and synthesis from chlorine and hydrogen. It is not an allocation of the named electrolyser output. Do not use the acid input as evidence for replacing this specific coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 82% and 173% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","US","kilogram"],"inventory_sha256": "37701809cc49163b0c2c93019a8a40889963ccfbbd170f6cada3565dc54b12d7","metadata_sha256": "25c60a485c50480708e99e135442b1dd8aab70373f63c08319e58cfb044dc716","reference_outputs": [[1.0,true]]
         },
@@ -376519,10 +376522,10 @@
       }
     },
     "bp-a14b1972a60d7e8d": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali cell product and active mass",
       "fingerprint": "5bceae44978fa88873881e51916edd193212850d89f8d0b2c7066165ab68fb1c",
-      "reason": "The source represents neutralising capacity supplied via a foreground-market conversion or mix. To use this caustic soda inventory, the supplied composition and technology weights must be established.",
+      "reason": "The source expresses neutralising capacity through a generic sodium hydroxide market. The proposed native output comes specifically from a mercury cell. Equal active mass does not justify choosing that one technology for the generic market. Reject the mercury-only candidate; this does not rule out an evidenced native market mix on the same neutralising basis. In the supplier-only EF 3.1 screen, native climate and water-use scores are 62% and 91% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["sodium hydroxide to generic market for neutralising agent","neutralising agent, sodium hydroxide-equivalent","RER","kilogram"],"inventory_sha256": "56aa21210834c204fdfd0081cc31286515425b5c04c590b9f88abe21863e739c","metadata_sha256": "a777ffa445e7ef6ad6626691553bfc088c7dcccc6ad301978e20748595e7f67e","reference_outputs": [[1.0,true]]
         },
@@ -425492,10 +425495,11 @@
       }
     },
     "bp-b720e650abe5b466": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "61ee8c023b741da93d32e41977c6b653241d37616d30d0d8d1b0a3818f98ab50",
-      "reason": "Both references supply the named product from diaphragm electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "8ebb9178107d78a38828be8a6c610e22d384d0bf8f898755f95e8f5ce7a1d578",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a diaphragm cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 70% and 16% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 14},"identity": ["chlor-alkali electrolysis, diaphragm cell","chlorine, gaseous","US","kilogram"],"inventory_sha256": "8da8265ae89b124222f1e9867cfa90329edc38b036a6f3a2b28384c11873e24d","metadata_sha256": "9f12992d648025e3099c0358bf0994359e7f3fa940648beafba7c16935851cf6","reference_outputs": [[1.0,true]]
         },
@@ -437917,10 +437921,11 @@
       }
     },
     "bp-bc1b2170a0be7e21": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "b49a4f65bc84b85cb1083c38cd006bbc3d6a0c0fe18acd1eea890fddf121f438",
-      "reason": "Both references supply the named product from membrane electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "c3063a9f486ceac5872a70c95aecab8a3ca46b456d875b9053f05ea410a4f8c0",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a membrane cell. The reference quantity is active sodium hydroxide in the stated 50% solution. The native mass allocation and brine demand are on the comparable active product basis. Do not double the exchange for solution mass. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 56% and 115% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hydroxide, without water, in 50% solution state","US","kilogram"],"inventory_sha256": "bac51eb642453d9636280646838bd1e2dea04d40cb8e7441e63d6d9dc7de6e81","metadata_sha256": "c38f5aae4a7e22f12b2a4f8eac4293e970bb84893ef2807ad2eee4b11d678a45","reference_outputs": [[1.0,true]]
         },
@@ -475669,10 +475674,10 @@
       }
     },
     "bp-cc501fc4fdbc0940": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali acid input and output roles",
       "fingerprint": "cf72c4f10b4bc9835db9107259552ce72e8ab01e2ca2b2ee921bb5482cc0782a",
-      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 90% of the source climate-change score, 84% of acidification and 138% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
+      "reason": "The ecoinvent activity supplies an allocated hydrochloric acid output associated with chlor-alkali electrolysis and also purchases acid as a separate input. The native supply combines the Mannheim process and synthesis from chlorine and hydrogen. It is not an allocation of the named electrolyser output. Do not use the acid input as evidence for replacing this specific coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 90% and 138% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "4ba7de3555c7d0074b97c5daaa743f7490518dd4cdcaa66a0343da22bc3453da","metadata_sha256": "ac31795908babe700f8ccd990dfdb47a6fc633f96c17ea5ce897d47b00f398ee","reference_outputs": [[1.0,true]]
         },
@@ -509593,10 +509598,11 @@
       }
     },
     "bp-dbf232a286e4578b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "007154abd4ac5f82eb37c76e7a546b4bc6318557194741a0a7756a03869f4ed5",
-      "reason": "Both references supply the named product from membrane electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "dc9b86572b14b4f52ddc235f88c9e2bb67cfbf8e9f9294619e1ce5bd7ea7e7cf",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a membrane cell. The reference quantity is active sodium hydroxide in the stated 50% solution. The native mass allocation and brine demand are on the comparable active product basis. Do not double the exchange for solution mass. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 162% and 15% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hydroxide, without water, in 50% solution state","CA-QC","kilogram"],"inventory_sha256": "6f031a37645e1865b71d3dbcbb165e1a727d14d58bb3e460e25b876e1924edb5","metadata_sha256": "49dd122e07cc8e19f2f2e38f7b1c4ccdf9d46abb6064d48680ccedd92e3e6252","reference_outputs": [[1.0,true]]
         },
@@ -514292,10 +514298,11 @@
       }
     },
     "bp-ddbbd8892962547b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "fa949f9f9dfd5d3f04ea746667d8dda0d57eb65398df4314a54af24ee357f121",
-      "reason": "Both references supply the named product from membrane electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "539cf41b773c0ffa612eb1567bf73731d7f2a5d08888ef441407e28fbe1f7f15",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a membrane cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 205% and 20% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["chlor-alkali electrolysis, membrane cell","chlorine, gaseous","CA-QC","kilogram"],"inventory_sha256": "7d0a8e27b24ffad87cb9d77b9f9f5e78c69650e96aec9acd8271233ea424cf9f","metadata_sha256": "7df12e0dacec720ebaf2e44631cd5018b55cc24ca221dc51e7124bc9710c66f2","reference_outputs": [[1.0,true]]
         },
@@ -524103,10 +524110,11 @@
       }
     },
     "bp-e23019acf94c71b7": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "c3321ea11c6df85ef3471cf7f62f8293dc43feadb74e457ea5ef79bf57adab7d",
-      "reason": "Both references supply the named product from diaphragm electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "204e3bb8c0fe5a43614c9c9e7d2559dd434e8f05dfafe5858ee71c7942d56017",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a diaphragm cell. The reference quantity is active sodium hydroxide in the stated 50% solution. The native mass allocation and brine demand are on the comparable active product basis. Do not double the exchange for solution mass. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 65% and 14% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 14},"identity": ["chlor-alkali electrolysis, diaphragm cell","sodium hydroxide, without water, in 50% solution state","US","kilogram"],"inventory_sha256": "0080fa69dc49645a994d48845f214e1558aae155be69376291ea4980b87fc13d","metadata_sha256": "d634f0932625abddcaf436f8733fc5c50989e40b2e1cf63f0daeeb9c9c2a7e89","reference_outputs": [[1.0,true]]
         },
@@ -529141,10 +529149,11 @@
       }
     },
     "bp-e480940d35804f11": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "a2dc62429dcd5170cced0711bb31c96e3787bc771acc38122c99af482d467d14",
-      "reason": "Both references supply the named product from diaphragm electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "9d60e5f1ab572c1a93d40f5e0871abc56645e325f496487e1d819242f2724719",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a diaphragm cell. The reference quantity is active sodium hydroxide in the stated 50% solution. The native mass allocation and brine demand are on the comparable active product basis. Do not double the exchange for solution mass. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 44% and 13% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 32},"identity": ["chlor-alkali electrolysis, diaphragm cell","sodium hydroxide, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "f89d0ea583e56d814f8b648c94fbe48b3a50fd729c131eb40e49e27ff3b1badd","metadata_sha256": "198351af212a640874d621073c7e329e939bb6ec6184dcd11ffc340307033a11","reference_outputs": [[1.0,true]]
         },
@@ -533903,10 +533912,10 @@
       }
     },
     "bp-e6a7aae4500ae1a0": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali acid input and output roles",
       "fingerprint": "7e7d16a4d0f0904bee4ed85a0fdf13069583f94d32971d0757c5d7758b3a8525",
-      "reason": "The chlor-alkali inventory both buys acid and reports an acid output. The acid input can serve brine acidification, but does not prove how the outgoing acid was made or that it is a saleable product rather than a site stream. Verify product quality and whether the output is related to on-site synthesis before choosing the direct-synthesis or mixed supplier. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 85% of the source climate-change score, 80% of acidification and 133% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf#page=252 (purchased and on-site chlor-alkali brine acid).",
+      "reason": "The ecoinvent activity supplies an allocated hydrochloric acid output associated with chlor-alkali electrolysis and also purchases acid as a separate input. The native supply combines the Mannheim process and synthesis from chlorine and hydrogen. It is not an allocation of the named electrolyser output. Do not use the acid input as evidence for replacing this specific coproduct. In the supplier-only EF 3.1 screen, native climate and water-use scores are 85% and 133% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 56},"identity": ["chlor-alkali electrolysis, average production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "cf2465e957f0deb0c46e1b331810b7ff5c4106eff1b554eef5308115ebfe23ad","metadata_sha256": "2632501dba213f7a4313a29d04a4d650e640c395be4047bbdb8b9f7e565643bd","reference_outputs": [[1.0,true]]
         },
@@ -540693,10 +540702,11 @@
       }
     },
     "bp-e9e5e3396d31c410": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chlor-alkali cell product and active mass",
-      "fingerprint": "4694c7b402096eddb0a78e1561bfc0d142a4228f65e0bdd01897e929df73ed4f",
-      "reason": "Both references supply the named product from membrane electrolysis. The source has a separate regional electricity, salt and emissions model. Evidence for using the European proxy remains open.",
+      "fingerprint": "5af2c267ed86016ed6d86b15702d4df722f2bbe9897a7bf43ee6c8fd719c4c40",
+      "reason": "The source and native European plant both supply the stated product from sodium brine in a membrane cell. Both references are gaseous chlorine by kilogram, not liquefied chlorine or a delivered market. Use the native plant by kilogram without changing cell type. Its European electricity and salt, auxiliaries, direct releases, residue handling and coproduct allocation differ. It does not represent regional impacts, a different cell technology or final delivery. In the supplier-only EF 3.1 screen, native climate and water-use scores are 49% and 111% of source. The ozone-depletion score is about 146 times the source score. The material mapping does not establish impact equivalence. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","chlorine, gaseous","RoW","kilogram"],"inventory_sha256": "d0df4783bc279284aae53e7fae05f65cc4a559046dbe925d9f491a1db8944a8d","metadata_sha256": "d303404335bf1a023189b234c0041ba43f47241d299fc6be57d4456d0958c09f","reference_outputs": [[1.0,true]]
         },
@@ -541025,10 +541035,10 @@
       }
     },
     "bp-ea09e1950f906fb3": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chlor-alkali cell product and active mass",
       "fingerprint": "ffc12960030d12d56adb3d7cc5f644ebf014c7f2465f081f23a4b344ed498a44",
-      "reason": "The ecoinvent reference is chlorine from potassium hydroxide production. UVEK makes chlorine by sodium chlor-alkali electrolysis. The supplied gas is the same chemical. Evidence for substituting the production and allocation model remains open.",
+      "reason": "The source explicitly allocates gaseous chlorine from potassium-hydroxide production using potassium chloride brine. The native sodium-brine membrane cell allocates chlorine with sodium hydroxide and hydrogen. It cannot represent the named potassium coproduct route. This does not reject generic chlorine. In the supplier-only EF 3.1 screen, native climate and water-use scores are 181% and 306% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only reference, cell technology, brine, electricity and allocation metadata checks, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 19},"identity": ["potassium hydroxide production","chlorine, gaseous","RoW","kilogram"],"inventory_sha256": "c964bef4d79e1381000ca894172e02bd302411cf0f0a170220fa7fda5c8e18cb","metadata_sha256": "ed160d063b4975d362d9b5bea35c3d36b78b894b1b0308142d14dc29437d5517","reference_outputs": [[1.0,true]]
         },

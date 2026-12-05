@@ -21715,6 +21715,23 @@ supplier-only EF 3.1 climate scores are about 28–51% higher and water-use
 scores about two-thirds lower. These mappings preserve the purchased
 chemical at the plant gate, not the original impacts or abatement level.
 
+Ten additional chlor-alkali suppliers preserve the named membrane,
+diaphragm or mercury cell. They supply gaseous chlorine or a kilogram of
+active sodium hydroxide in 50% solution, at the plant. The conversion
+does not add liquefaction or double the sodium hydroxide quantity. The
+native European models use their own brine, electricity, emissions,
+residue treatment and coproduct allocation. The supplier-only EF 3.1
+climate scores range from about 44% to 205% of the source values. Some
+ozone-depletion scores differ by much more. These are product matches,
+not regional impact matches.
+
+Nine other candidates stay blocked. The chlorine coproducts of potassium
+hydroxide and molten-salt sodium production do not come from the same
+aqueous sodium-brine process. A chlor-alkali activity can buy hydrochloric
+acid and also report an acid coproduct. The native acid mix does not
+represent that allocated output. A separate generic neutralising-agent
+link does not justify choosing a single mercury-cell supplier.
+
 The historical bromine and iodine inventories buy liquid chlorine at the
 plant. One scoped helper uses the three native European chlor-alkali
 technologies. It uses the 2016 installed capacities as a proxy for
