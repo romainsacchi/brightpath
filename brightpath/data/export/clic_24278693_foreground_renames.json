@@ -2900,140 +2900,6 @@
     },
     {
       "archived_identity": [
-        "market for magnesium",
-        "magnesium",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount": 0.0001307,
-      "archived_amount_sign": 1,
-      "basis": "The two equal workbook entries are labelled as bed material and do not establish separate purchases of magnesium metal and prepared iron scrap. The documented Güssing steam gasification route uses an olivine mineral bed. The related wood-to-SNG inventory reports an olivine quantity per megajoule of finished gas, not on the CARMA syngas basis, and does not establish how the two proxy rows were scaled. The native UVEK quarry supplies mined rock and the native comminution model grinds to 10 micrometres for coastal weathering, not fluidised-bed granules. Confirm the syngas-basis mineral dose and find a suitable sizing boundary before replacing the paired entries.",
-      "evidence": [
-        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
-        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
-        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
-        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
-      ],
-      "links": [
-        {
-          "consumer_id": 69,
-          "consumer_publication": 4216,
-          "exchange_index": 9,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "a10213c33c164ef7c676d7785fbdb381",
-            "identity": [
-              "syngas, from biomass gasification",
-              "Syngas, from biomass gasification",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        },
-        {
-          "consumer_id": 70,
-          "consumer_publication": 4217,
-          "exchange_index": 10,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "e72d1893057cd3a803bdbbc382f7df7e",
-            "identity": [
-              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
-              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        },
-        {
-          "consumer_id": 71,
-          "consumer_publication": 4218,
-          "exchange_index": 10,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
-            "identity": [
-              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
-              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for iron scrap, sorted, pressed",
-        "iron scrap, sorted, pressed",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount": 0.0001307,
-      "archived_amount_sign": 1,
-      "basis": "The two equal workbook entries are labelled as bed material and do not establish separate purchases of magnesium metal and prepared iron scrap. The documented Güssing steam gasification route uses an olivine mineral bed. The related wood-to-SNG inventory reports an olivine quantity per megajoule of finished gas, not on the CARMA syngas basis, and does not establish how the two proxy rows were scaled. The native UVEK quarry supplies mined rock and the native comminution model grinds to 10 micrometres for coastal weathering, not fluidised-bed granules. Confirm the syngas-basis mineral dose and find a suitable sizing boundary before replacing the paired entries.",
-      "evidence": [
-        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
-        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
-        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
-        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
-      ],
-      "links": [
-        {
-          "consumer_id": 69,
-          "consumer_publication": 4216,
-          "exchange_index": 14,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "a10213c33c164ef7c676d7785fbdb381",
-            "identity": [
-              "syngas, from biomass gasification",
-              "Syngas, from biomass gasification",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        },
-        {
-          "consumer_id": 70,
-          "consumer_publication": 4217,
-          "exchange_index": 15,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "e72d1893057cd3a803bdbbc382f7df7e",
-            "identity": [
-              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
-              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        },
-        {
-          "consumer_id": 71,
-          "consumer_publication": 4218,
-          "exchange_index": 15,
-          "archived_database": null,
-          "runtime_owner": {
-            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
-            "identity": [
-              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
-              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
-              "RER",
-              "megajoule"
-            ],
-            "source_version": "3.6"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for butane",
         "butane",
         "RoW",
@@ -7756,6 +7622,150 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for iron scrap, sorted, pressed",
+        "iron scrap, sorted, pressed",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0001307,
+      "archived_amount_sign": 1,
+      "basis": "For the three specified CARMA syngas inventories, the two equal Bed material rows model one olivine mineral bed, not pure magnesium plus iron scrap. A companion inventory publishes both rows per MJ of syngas; the CARMA amounts retain their 1:1 split and use the same approximate scaling as its water, lime, charcoal, tar-removal ester, plant share and electricity. Preserve both original model amounts, together 0.0002614 kg per MJ. This is the existing model dose, not an independently measured consumption rate. Use the native olivine quarry plus the public coarse-comminution electricity model. Keep the three migrated portions separate and preserve their total. This approval applies only to the archived bed-material demands and does not transfer to other metal uses.",
+      "evidence": [
+        "https://thesis.unipd.it/retrieve/2fa6ceb7-4b20-466d-84ac-e310c2712b19/Calabretta_Saverio_tesi.pdf#page=43 (Table 14, companion syngas inventory and shared scaling of both bed rows and auxiliary inputs)",
+        "https://doi.org/10.1016/j.ijggc.2013.03.003 (section 2.2.1, origin of the CARMA wood gasification model)",
+        "https://repositum.tuwien.at/handle/20.500.12708/9964 (Kirnbauer et al., reprinted Fuel 95 Table 4, fresh olivine particle-size distribution)",
+        "https://dspace.library.uu.nl/bitstream/1874/35846/1/hangx.pdf#page=180 (Table 6.2, published 8.17 kWh/t at 300 micrometres)",
+        "https://zenodo.org/records/24278693 (exact archived fixed-amount paired Bed material exchanges in CLIC 69, 70 and 71)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
+        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
+        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
+        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
+      ],
+      "links": [
+        {
+          "consumer_id": 69,
+          "consumer_publication": 4216,
+          "exchange_index": 14,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "a10213c33c164ef7c676d7785fbdb381",
+            "identity": [
+              "syngas, from biomass gasification",
+              "Syngas, from biomass gasification",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 70,
+          "consumer_publication": 4217,
+          "exchange_index": 15,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "e72d1893057cd3a803bdbbc382f7df7e",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 71,
+          "consumer_publication": 4218,
+          "exchange_index": 15,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for magnesium",
+        "magnesium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0001307,
+      "archived_amount_sign": 1,
+      "basis": "For the three specified CARMA syngas inventories, the two equal Bed material rows model one olivine mineral bed, not pure magnesium plus iron scrap. A companion inventory publishes both rows per MJ of syngas; the CARMA amounts retain their 1:1 split and use the same approximate scaling as its water, lime, charcoal, tar-removal ester, plant share and electricity. Preserve both original model amounts, together 0.0002614 kg per MJ. This is the existing model dose, not an independently measured consumption rate. Use the native olivine quarry plus the public coarse-comminution electricity model. Keep the three migrated portions separate and preserve their total. This approval applies only to the archived bed-material demands and does not transfer to other metal uses.",
+      "evidence": [
+        "https://thesis.unipd.it/retrieve/2fa6ceb7-4b20-466d-84ac-e310c2712b19/Calabretta_Saverio_tesi.pdf#page=43 (Table 14, companion syngas inventory and shared scaling of both bed rows and auxiliary inputs)",
+        "https://doi.org/10.1016/j.ijggc.2013.03.003 (section 2.2.1, origin of the CARMA wood gasification model)",
+        "https://repositum.tuwien.at/handle/20.500.12708/9964 (Kirnbauer et al., reprinted Fuel 95 Table 4, fresh olivine particle-size distribution)",
+        "https://dspace.library.uu.nl/bitstream/1874/35846/1/hangx.pdf#page=180 (Table 6.2, published 8.17 kWh/t at 300 micrometres)",
+        "https://zenodo.org/records/24278693 (exact archived fixed-amount paired Bed material exchanges in CLIC 69, 70 and 71)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
+        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
+        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
+        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
+      ],
+      "links": [
+        {
+          "consumer_id": 69,
+          "consumer_publication": 4216,
+          "exchange_index": 9,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "a10213c33c164ef7c676d7785fbdb381",
+            "identity": [
+              "syngas, from biomass gasification",
+              "Syngas, from biomass gasification",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 70,
+          "consumer_publication": 4217,
+          "exchange_index": 10,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "e72d1893057cd3a803bdbbc382f7df7e",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 71,
+          "consumer_publication": 4218,
+          "exchange_index": 10,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for waste packaging glass, unsorted",

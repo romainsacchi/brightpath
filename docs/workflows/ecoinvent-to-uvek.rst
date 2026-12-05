@@ -20561,6 +20561,26 @@ three exchanges only. The supply models generic powder at the plant
 gate, not a particular sorbent grade, pellet manufacture, final
 delivery, or spent-media treatment. Other zinc concentrate uses are
 not covered by this correction.
+For the three CARMA syngas records (69, 70 and 71), the equal magnesium
+and pressed iron scrap rows both represent the olivine bed. A companion
+inventory reports the same pair per megajoule of syngas. The ratios of
+the CARMA quantities to that table are about 0.859 for both rows and
+for several independent plant inputs. This supports keeping the two
+recorded amounts, together 0.2614 grams per megajoule, as the modelled
+bed demand. It does not establish actual plant consumption.
+
+One helper supplies the olivine. It uses the native quarry and
+published sizing electricity for a coarse grade, using 300 micrometres
+as a conservative proxy for fresh olivine with a median size of about
+0.5 mm. It does not use the native 10-micrometre weathering inventory,
+add final delivery, assume a fines yield or claim a carbon credit.
+The two regional splits of the iron scrap row and the magnesium row
+all point to that helper with their original quantities. Only the
+three archived owners and those exact bed-material demands qualify.
+`Calabretta, biomass gasification LCI, Table 14 <https://thesis.unipd.it/retrieve/2fa6ceb7-4b20-466d-84ac-e310c2712b19/Calabretta_Saverio_tesi.pdf#page=43>`_,
+`Kirnbauer, appendix paper in Fuel 95, Table 4 <https://repositum.tuwien.at/handle/20.500.12708/9964>`_,
+`Hangx, olivine sizing energy, Table 6.2 <https://dspace.library.uu.nl/bitstream/1874/35846/1/hangx.pdf#page=180>`_.
+
 The three syngas variants send their separately reported inert waste
 to the existing native Swiss mineral-waste landfill. Keep the
 recorded mass and convert the negative waste reference to positive

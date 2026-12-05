@@ -1926,9 +1926,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
-        (69, 4216, [9, 14], ["olivine mineral bed"] * 2),
-        (70, 4217, [10, 15], ["olivine mineral bed"] * 2),
-        (71, 4218, [10, 15], ["olivine mineral bed"] * 2),
         (3871, 6072, [4, 5], ["96% sodium hydroxide", "98% calcium carbonate"]),
         (3875, 6076, [4, 5], ["96% sodium hydroxide", "98% calcium carbonate"]),
         (3997, 6198, [6], ["end-of-life reactivation"]),

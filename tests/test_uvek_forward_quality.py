@@ -206,6 +206,54 @@ def test_standalone_dichromate_residue_treatment_preserves_waste_mass():
     ]
 
 
+def test_carma_olivine_preserves_both_bed_material_rows_and_checks_intent():
+    review = uvek_quality.load_uvek_quality_review()["decisions"]["bp-2c31977a8dd582df"]["recipe_alternative"]
+    owner, *_ = review["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    markets = (
+        ("market for magnesium", "magnesium", "GLO"),
+        ("market for iron scrap, sorted, pressed", "iron scrap, sorted, pressed", "GLO"),
+    )
+    exchanges = [
+        {
+            **dict(zip(("name", "reference product", "location"), coords, strict=True)),
+            "amount": 0.0001307,
+            "type": "technosphere",
+            "unit": "kilogram",
+            "comment": "Bed material",
+        }
+        for coords in markets
+    ]
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.6", "cutoff"), BIOSPHERE)
+    ctx = InventoryContext(FormatProfile("brightway_excel"), source)
+    original = InventoryDocument(data=[activity], context=ctx)
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    uses = converted["exchanges"][1:]
+    assert len(uses) == 3
+    assert all(e["name"] == helper["name"] for e in uses)
+    assert sum(e["amount"] for e in uses) == pytest.approx(0.0002614)
+    assert original.data == before
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "Quarrying of olivine": 1,
+        "Electricity, medium voltage, at grid": 0.00817,
+    }
+    changed = deepcopy(before)
+    changed[0]["exchanges"][1]["comment"] = "Metal purchase"
+    changed_doc = InventoryDocument(data=changed, context=ctx)
+    blocked = execute_background_migration(changed_doc, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is changed_doc and not blocked.report.changes
+
+
 def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
     ids = (
         "bp-8dbc88c61473a21a",
