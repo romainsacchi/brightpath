@@ -238510,10 +238510,11 @@
           "role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical supply and customer delivery",
-      "fingerprint": "b604dfc3f5b59f63a50e4254fcf6b25e1c2a8aee4896df72b622ab33b02f70eb",
-      "reason": "The fresh technical-grade carbide market and the native European carbide producer refer to the same commercial product, but market delivery and the geographic production mix differ. The RAWCLIC Chinese alumina archive labels this demand as technical calcium carbide. Yang et al. Figure 1 identifies it instead as spent carbide slag, 25 kg per tonne of alumina. That exact foreground exchange is blocked and cannot justify this fresh-material mapping. The earlier score screen compared fresh carbide suppliers, not the intended recovered material. Review genuine technical-carbide uses independently.",
+      "fingerprint": "4814b755d2035946eaad3c4956546faa84f9b438739ee837013096baf736e78d",
+      "reason": "This RoW market buys one kilogram of fresh commercial technical-grade calcium carbide from its reviewed regional producer. Use the corresponding native European technical-grade product at the plant on the same positive mass basis. Separately modelled customer freight is omitted and reached at most 5.1 percent of the source score across the 16 screened EF 3.1 categories. The native plant retains its incoming feedstock freight and uses its own electricity, feedstock and wastewater geography. This is not a match for spent carbide slag, specified final freight, or region-specific impact estimates. Evidence: https://support.ecoinvent.org/market-activities (delivery versus production boundary) | Exact local signed reference outputs, direct supplier and freight checks, and read-only EF 3.1 screen. | https://pubchem.ncbi.nlm.nih.gov/compound/Calcium-Carbide (technical-grade quicklime and coke route) | https://doi.org/10.1016/S1003-6326(19)65086-7 (Figure 1, distinguishes the blocked recovered slag use)",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -248499,10 +248500,11 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "delivered commodity market replaced by manufacture only",
-      "fingerprint": "d748af952663b5ca852d6a791a5a15de346505764a02f4cd50e5f976a0db9cb8",
-      "reason": "The source market includes freight from the producing plant to its customers. The selected native supply stops at production. Where native freight is present, it covers the incoming raw materials or another upstream stage and does not preserve customer delivery.",
+      "fingerprint": "3e9bffa41306c2a80ee736219e1a23ff0e13742475f9d6a740b72b8e4cf8976f",
+      "reason": "This RER market buys one kilogram of fresh commercial technical-grade calcium carbide from its reviewed regional producer. Use the corresponding native European technical-grade product at the plant on the same positive mass basis. Separately modelled customer freight is omitted and reached at most 3.7 percent of the source score across the 16 screened EF 3.1 categories. The native plant retains its incoming feedstock freight and uses its own electricity, feedstock and wastewater geography. This is not a match for spent carbide slag, specified final freight, or region-specific impact estimates. Evidence: https://support.ecoinvent.org/market-activities (delivery versus production boundary) | Exact local signed reference outputs, direct supplier and freight checks, and read-only EF 3.1 screen. | https://pubchem.ncbi.nlm.nih.gov/compound/Calcium-Carbide (technical-grade quicklime and coke route) | https://doi.org/10.1016/S1003-6326(19)65086-7 (Figure 1, distinguishes the blocked recovered slag use)",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for calcium carbide, technical grade","calcium carbide, technical grade","RER","kilogram"],"inventory_sha256": "9dfa58e149b770744d68feea070d026a1475c0dad3398a7f0214ccbb3164066b","metadata_sha256": "f246d3968e99890d4ba8c322f76730bbbf3156c851e3d522016cd09203f9b29d","reference_outputs": [[1.0,true]]
         },
@@ -346569,10 +346571,11 @@
           "role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "glass wool market mixes cullet-free and conventional producers",
-      "fingerprint": "51f80f483c2941fbb344de8c608a564cf1b3d06e548f4309c9dd5fc373147ef1",
-      "reason": "The source delivered market includes conventional and cullet-free glass-wool production. The Swiss generic 40 kg/m3 mat uses cullet and ends at the plant. Source final delivery accounts for at most 1.6% of the source market in the read-only EF 3.1 screen. Most of the source ozone-depletion result comes from carbon tetrachloride; different halogenated substances drive the UVEK score. Those comparisons do not establish service suitability. GENESIS 4314 uses glass wool to represent specified alumina-silica insulation, as shown by Engineering Table 10 and the assembled workbook. BrightPath blocks that exact case separately. The generic market decision remains open only for verified glass-wool demand, to be assessed against the required grade, the source production mix and the factory-gate boundary. Evidence: https://zenodo.org/records/8155003 (Manufacturing row 406), https://zenodo.org/records/8250228 (SOFC rows 187 and 195), and exact ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "fingerprint": "033a5ad88cb8a024bbb760aba2ecd71d63fc1489f3b5619ec08f52c9ac487916",
+      "reason": "The global market buys the same general-purpose glass wool mat by mass from four previously reviewed routes. Both the conventional and the cullet-free producer inventories meet the generic mat specification. The Swiss native mat is the same model density, 40 kg/m3, but uses cullet and a different regional energy and emissions model. The native match ends at the plant, omitting separate customer freight which reached at most 1.5 percent of the source score across the 16 screened EF 3.1 categories. Do not use this approximation to preserve a specified virgin or recycled content, an application requiring a particular thermal grade, or alumina-silica fibre insulation. Evidence: https://support.ecoinvent.org/market-activities (delivery versus production boundary) | Exact local signed reference outputs, direct supplier and freight checks, and read-only EF 3.1 screen. | https://zenodo.org/records/8250228 (SOFC rows 187 and 195, distinguishes the blocked alumina-silica insulation use)",
       "witnesses": {
         "source": {
           "exchange_counts": {

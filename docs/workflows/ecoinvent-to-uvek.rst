@@ -15993,6 +15993,20 @@ or other users of the technical carbide market.
 `Liu et al., Chinese red mud disposal survey <https://doi.org/10.1016/j.jclepro.2014.06.080>`_,
 `Bayer carbide slag preparation, claims 1 and 2 <https://patents.google.com/patent/CN101708859B/zh>`_.
 
+For actual fresh technical-grade carbide purchases, the European and
+rest-of-world cut-off markets each buy from an already reviewed producer.
+Both can use the native European plant on the same kilogram basis. Its
+incoming freight stays in place. The omitted customer freight reached
+at most 3.7% and 5.1%, respectively, across the 16 screened EF 3.1
+categories. This generic match does not preserve regional impacts or
+specified delivery and does not unblock the Chinese alumina exchange.
+The global glass wool mat market likewise uses the native Swiss mat
+for generic mass-based purchases only. Its four producers were checked
+against the same generic mat grade. The native plant uses cullet and a
+different energy and emissions model, and omits customer freight that
+reached at most 1.5% in the source screen. The separate GENESIS
+alumina-silica insulation exchange (4314) remains blocked.
+
 The Qinghai gold and Chinese sulfate-route titanium dioxide inventories
 also use the native Chinese steam-coal mix. The gold study reports coal
 alongside electricity and other energy inputs. Its gold yield reconciles

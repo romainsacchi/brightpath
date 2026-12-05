@@ -43,6 +43,28 @@ def foreground(*exchanges):
     )
 
 
+def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
+    carbide = "Calcium carbide, technical grade, at plant"
+    cases = (
+        ("bp-69d04a1f1a0d77d2", carbide, "RER"),
+        ("bp-6607eedf24c54885", carbide, "RER"),
+        ("bp-948e02ed859796d6", "Glass wool mat, at plant", "CH"),
+    )
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": i + 0.025} for i, (key, _, _) in enumerate(cases))
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
+        (name, location, "kilogram", i + 0.025) for i, (_, name, location) in enumerate(cases)
+    ]
+    assert original.data == before
+
+
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
     groups = {
         "Paper, woodcontaining, LWC, at plant": (
