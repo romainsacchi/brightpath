@@ -5520,10 +5520,17 @@
       }
     },
     "bp-02b6b89348b4f482": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "a29dac04d34a33868037281cb560e59241827abb4e1deae148e160e3c21c7d36",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","RER w/o RU","kilogram"],"inventory_sha256": "33b43efa53c2f000769ac3195a996fec70568d5098d19c732906045d355c6e7e","metadata_sha256": "9b7feb6ac92c741a8158b226619e44bd31451b2e259535c918e6cb421e261fff","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","RER w/o RU","kilogram"],"inventory_sha256": "454bfc6fce9676d4f5264cd9d27788ec6ba08fb1d660c265f0184be3632acbff","metadata_sha256": "c3bcc58b1a8e0cdb4ced5325b5f41769e28746ef5529fb866fb296f249ba8b32","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "bcaad0e0341a52a62346dacbb914eb486e798eab0e95b618f95142b90960e636",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 84% of the source climate-change score, 171% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","RER w/o RU","kilogram"],"inventory_sha256": "78a0920e92d943bbbba90707226c0503db6160536da5c3c9381acd7f7cf16dd7","metadata_sha256": "c2e46d487ec1fce0984a43fa9512e95bc2280aadc75fdf46a3dc7bd51ffd7621","reference_outputs": [[1.0,true]]
         },
@@ -12825,10 +12832,16 @@
       }
     },
     "bp-0649940e98f42d5f": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","CA","kilogram"],"inventory_sha256": "d40fbfcafc03827134d5de94df2c22a537acf3157fec1b95d62423850eae77b5","metadata_sha256": "462bf89db4ab9f90337dddac61025ea8c8225d891f4e599a88b8f683b033b092","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","CA","kilogram"],"inventory_sha256": "8314fb8500552f7b35588240100fb52dc155404909486089a4fbbba6e76fd059","metadata_sha256": "0a33f646301f189c794733ca0ad55885f95733a301ef9ee39c23ca416d8df0f0","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "ead257db272ddf9bdec487e00700bb94924236e6f10623cd23da538898ab2f5f",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 93% of the source climate-change score, 234% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","CA","kilogram"],"inventory_sha256": "9100c16686ef00f7d5f2cfa1f50de52850ab7bd5b440ca05919b6472a6816a22","metadata_sha256": "0451a2d5329cf8bf7d1c2d7d151843866428b9215f863dd449eda4bbee125ab7","reference_outputs": [[1.0,true]]
         },
@@ -42723,10 +42736,16 @@
       }
     },
     "bp-12ed6446ed553740": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","QA","kilogram"],"inventory_sha256": "9c93de59d19c10c36f02baf09c67adea194fd7eb365d3a583ed28d50105eefaa","metadata_sha256": "aa5ced623acdcaef8fb1d4652e924436074351d13ade6989f63a17adf60e329e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","QA","kilogram"],"inventory_sha256": "6dcf925c1a0049d5e8f49028160867a8ab30d21a10b06a88c63d552edbbe4ecd","metadata_sha256": "937eec067c182c8acd4d457ac4eb26d47a035b7d2ff213e5f5d0001e73cba0f1","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "b8d563bf86c23c49c64230edb0337cf09ada5ae959166553c7e2e8a94599cc69",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 112% of the source climate-change score, 278% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","QA","kilogram"],"inventory_sha256": "cd35910825c4b53a9ef26c4f6d5f7860448007ee9594c663befb7afd55ecd0b0","metadata_sha256": "ba82945a9b0aa46c5ee39e9b5531bafe927355ad19830004ccbe58d0a19b3e0c","reference_outputs": [[1.0,true]]
         },
@@ -83328,10 +83347,17 @@
       }
     },
     "bp-2319c6693559c05c": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "77a85c84bf1e53391dae4d4e35a42fe4e52118328d874f5bc7265c8900f178f9",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","PH","kilogram"],"inventory_sha256": "f09375269b90cfb9c12e7eb77c1bdab4955c3cd847107adf7f17db4ac495d614","metadata_sha256": "c29e23b14b31cb6a1b0a6d02617288425e25e0bafa0cf8b31f4a97e38312795d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","PH","kilogram"],"inventory_sha256": "9866d976776a1fb1201385051d2d4609e0e4364237e55ed235633f98acb3e0c1","metadata_sha256": "f94aedd5e5fc9d95edd50ca8cbce45e1ac38b27e6bc4e199c06ad6dcd1f9071d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "e4514bec5a0c2bbe46792abb06ae4528b6b8ee78876226b98bf07424f3fed662",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 93% of the source climate-change score, 173% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","PH","kilogram"],"inventory_sha256": "3985e2b3bb1c5dd3953cf90f83bd77ed499266ad9b240b96d1f82decbdc09654","metadata_sha256": "d8c4f83dafbd0890ee926f5f3a95dd73e555b0aa8e7d1187ed5799621290f9f5","reference_outputs": [[1.0,true]]
         },
@@ -173534,10 +173560,17 @@
       }
     },
     "bp-4a3bf237b391e441": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "d59369e0af3f573ec112e262b748a72069d163573d46d56bedbb78fb300f3e83",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","SG","kilogram"],"inventory_sha256": "e896e309a6c6ccafb118c4070939632d01da9acdcbe35bc6379e944d733fd1ca","metadata_sha256": "2d08deb17cf1ee833fc6792ff05b138b3d726dfb32a255bc2c4e89c23dec2917","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","SG","kilogram"],"inventory_sha256": "c105047887f1aa4a1ae1a6ae2ac649be9c00baffff741d040cc5d421a859ec46","metadata_sha256": "ccd2abf4e8c6a54e9457e16225f216a18c95a72b205d67d53c7a3137851b3837","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "deb37a8f87b0dd4df8af022d1e541216bac5a4a1ab1069c878e87e0a641a6f60",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 91% of the source climate-change score, 161% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","SG","kilogram"],"inventory_sha256": "2dd9dc338a7a54fd4fe366765390163dc022d833deb5fc39d2a67b62e28aa303","metadata_sha256": "1c1ea115e0e2e9a05b19f345137015489e5633c560907f74449402a405613aac","reference_outputs": [[1.0,true]]
         },
@@ -185873,10 +185906,16 @@
       }
     },
     "bp-4f83caeb5eaab2bf": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","AR","kilogram"],"inventory_sha256": "6cc738b0779417c373b18e92337e0a488a4c9af3a161193828c180c1c048e395","metadata_sha256": "b7cb5116f458084f8db4d19fd48e558eefd863f63efa98f830816dc69030834d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","AR","kilogram"],"inventory_sha256": "b3c3a27fddcf9d62967c7a36a9319195f1da7e7b35108071211b7dbdb54e109d","metadata_sha256": "c481946f202bbf44a9e473d6f77e6a9d312cdff2d2a4e0780e7d076abf2f67a6","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "863a42b213ef5ab9fbf871b1ea36624ab41288557cf9a4fba0c748523b748839",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 96% of the source climate-change score, 238% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","AR","kilogram"],"inventory_sha256": "3be9a7834422359b3a096be8df5a3453d0b797c57908b4e753f2a140c974643f","metadata_sha256": "2d6725d607f71c17e085da0f24270ffc1fe2f0e8827c29d26d2979919a4f460b","reference_outputs": [[1.0,true]]
         },
@@ -202595,10 +202634,17 @@
       }
     },
     "bp-56b01b2346e0e783": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "f39d7a1b91e6bdc6a766d6124b8592af8ec9e8f3af243ee42f9e46634367e0de",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","IN","kilogram"],"inventory_sha256": "f6e1a6b6d26221aa88ec26126473401533482048e5ece4d20e8eabe105f9c305","metadata_sha256": "46a8fd312829361387aad373f90addec4fa8be1489ea010543173fa48e467557","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","IN","kilogram"],"inventory_sha256": "6a8df1d2b7d2b32d54b11b9dcc4a00ae4255a1986c8ed61972f9f3cafd8e747e","metadata_sha256": "1ba336797bbd263b9c818198bfe9a8bb67db48b1263b0f862300cffbede9ea6a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "a4e29475c8c9c23effe88f2e40ae59da826c54976480a21458526ff3584e4322",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 77% of the source climate-change score, 164% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","IN","kilogram"],"inventory_sha256": "3e465e5c935f969b5a9cd002f1de5bd338c6fdaa93c0a7678c52609e41adcdc3","metadata_sha256": "83e40877da41775f3a58a4acc13e77702d2b9bcd6ca025635ea0108ec12ec620","reference_outputs": [[1.0,true]]
         },
@@ -226320,10 +226366,17 @@
       }
     },
     "bp-60d583151d51527f": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "fbe3d04583e9253f1a3e239c9d06abbd77003c03990dcb3c5e80679af204999b",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","JP","kilogram"],"inventory_sha256": "7ade864cd16763f475b09ffe428ef9a7bacb275f3f0b0247bd8630aecb0e9317","metadata_sha256": "cf560db423a38f0b2b66138d7e9523ee2a8602e3d09507f46f8d579b185741fc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","JP","kilogram"],"inventory_sha256": "0d59960c5cd469d9cfa6614e62fe7b7106dad773acca20722af3160cd152f825","metadata_sha256": "27c066a44678f0d449e0f7cc978d3c91bb12e4a12c63f1b54ab78d187092fabd","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "d68a0e813583f22ffd9b4bdb84838ec1fb882aa4d1eee7d736ef2269aa9257b1",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 93% of the source climate-change score, 179% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","JP","kilogram"],"inventory_sha256": "21f4ca3d17fc0e9987efe7a2f449f6c6c491997a80276ad858addfbc600eac1a","metadata_sha256": "26c3dbdda41d0827309f3bde819684809e44205c9588fa3c4c46e8a288f200e9","reference_outputs": [[1.0,true]]
         },
@@ -251921,10 +251974,16 @@
       }
     },
     "bp-6b0fa150b81ad943": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","KW","kilogram"],"inventory_sha256": "14b2976f96f1adf9c4d871753a1fbcc3a9ee9dc3227cb5e1b04dc2a0c22fd1b3","metadata_sha256": "715e5309e09fb70a1f3b7649bbbc6d389bb80821cd6f6408b497de39fe06f432","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","KW","kilogram"],"inventory_sha256": "84a3542628e1161d55ea3f06464130d4a3ed264d18366d407be98abf4d5d58b7","metadata_sha256": "e0a6f40ae691d32f14a0c88b5e91fdf2a04bb838b27a707fb90fa3023b944eee","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "d6e1c4de6778db42c91a0c36b78d50de6df90038ffcd85ea37228120b5f39a4c",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 97% of the source climate-change score, 158% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","KW","kilogram"],"inventory_sha256": "f06fc89b0998775121c8261279bfd9c0d9999baf00f6ecec3121f37de412e784","metadata_sha256": "b6bba9fe629f3768e0d4186ce518d5fed38979b7dbd955318bd80cf5d0805972","reference_outputs": [[1.0,true]]
         },
@@ -290127,10 +290186,16 @@
       }
     },
     "bp-7aa0443de4daa337": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","CO","kilogram"],"inventory_sha256": "9cda988cedde605e8159fa3f4f0cd4bddf718b3f07efbc518a61bd6ccb5cfc3e","metadata_sha256": "7ffec03d8f6bcc7b970ceb3af16ae651f8442d5f023f6fc96248ba3fad060c63","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","CO","kilogram"],"inventory_sha256": "438e5ee26e5c7108a45ddf0802f41b1abf2b15ef8be751925aa30a66ea900e51","metadata_sha256": "13ac7ff4de06c5af9d18542053f824211cf7a64a0c674265a4151d5cb0f798cf","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "b71d2cfe54bd71f09cf83cf93c32d1fe53dd410a92011db6f7adfbd433bfdfbc",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 76% of the source climate-change score, 138% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","CO","kilogram"],"inventory_sha256": "7963031e8db9b66f20d89fb563009da58ec827385a3e378dea64f2feda2e7dd3","metadata_sha256": "953e16b822428488764145b87235cbe89fecad8a81fa891d8f1e1923f0094984","reference_outputs": [[1.0,true]]
         },
@@ -295212,10 +295277,17 @@
       }
     },
     "bp-7cdaec14fd1df27f": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "c714fe3eb5de75c8ec797b727de3adaf29636888f7782249528c1d4a360a98f8",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","TR","kilogram"],"inventory_sha256": "80eecf529375fd6f9e3a0f7439468e610e642ce420cffd8d9a059a9abcada84e","metadata_sha256": "335de7ac94f6bd12503b1f46ac202bc57980abaced558aa82e238ea1915e1993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","TR","kilogram"],"inventory_sha256": "e2e599a269f017ffa5cb272d8e55cb4d576cd3c203a7d577ae1e1d964b177376","metadata_sha256": "5ae80e937d0c48c2e53732b4e04fccf6b6c5bca940a243d64f8cf2155a24e4a1","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "d9bf8d8ec90cbc3ea4533cb10823607bf7995c81be0ebdbedb75ea9420985ee6",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 96% of the source climate-change score, 178% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","TR","kilogram"],"inventory_sha256": "c7d6c0f747bd712a29b4bcd48f1a70ad5caf9d9ccbd8d7339a3da564317b1a10","metadata_sha256": "d2ff83c1ed482a82ca3eabf9b0bf5a476e42b2318f11946a7c18196f7e528d33","reference_outputs": [[1.0,true]]
         },
@@ -314552,10 +314624,16 @@
       }
     },
     "bp-85c0255d442f7c13": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","VE","kilogram"],"inventory_sha256": "d19f0253c364d80e415e2812294843dd980246981d1336782db039f032cd2b51","metadata_sha256": "362fe25e37cbffe86632457f3ecca48cfd29cac84cdfe2a5c7b9e93e13b44f3e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","VE","kilogram"],"inventory_sha256": "637cdfddce23d7c7f2d2dc70a2eba3a8695ecaaa12612bcc99bd21338e39296c","metadata_sha256": "03ee66581a51d84d6af8da4bad2e71471aee1f9aa04209917937120f184392de","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "8bf76ec12270fc4e7599f0835f3cbe25999a746e47afeddfb445b8f72e55e463",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 76% of the source climate-change score, 136% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","VE","kilogram"],"inventory_sha256": "812a05441f59495a94607790b885efafc553eb2fcd7ed573120de36d5e77f615","metadata_sha256": "47c88ff4d48ebfa0229d96201f6726d41125026181c5ffb6b31fdd50ef390b45","reference_outputs": [[1.0,true]]
         },
@@ -327342,10 +327420,16 @@
       }
     },
     "bp-8bae3bb161739e44": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","AE","kilogram"],"inventory_sha256": "b7b56ab8c1ec261fb6e60b46c756603285a36fcb33c9f73cf7529e5f1b78858f","metadata_sha256": "08d365ef84840b06c0db09e3fe7694749c7bbf39780da6869d486b2cbaf1460b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","AE","kilogram"],"inventory_sha256": "c4b7eeffb8681f72290280bef9518f8614596121d10cf7686289220833da2248","metadata_sha256": "9c016b7a9a8392af7f1a0c0c170ef8b75471b32959e708e1cef8ed91419662aa","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "c2dcb527094acb9ebd3c3a7cd323798cd06ea326154b9564d6f459b614165b94",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 114% of the source climate-change score, 273% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","AE","kilogram"],"inventory_sha256": "06c27f588b0f798c4f8544f40ce6c0563a96a8b5a3258d05c92e2f73a2081cfc","metadata_sha256": "78aa7d67ae4158e5dc03fb26cebe47b5031834aca3d4d6134f0e9282a53fb514","reference_outputs": [[1.0,true]]
         },
@@ -341651,10 +341735,17 @@
       }
     },
     "bp-91d3f37dfd1d77d5": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "feb763e64fc8a489bbc9f066a97b8d6ad6aa3aea6d0ffae378da64fd22809afa",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","CN","kilogram"],"inventory_sha256": "7ece99349c3fdb8f20bf812cbd0816ff50bba70d3fa61be9577138a3e85c09f3","metadata_sha256": "78d03813da9a696b70817ca55434d29688f2ddad09236e8b377fa4373dbf8472","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","CN","kilogram"],"inventory_sha256": "f22f74f191686537aa6b5516390dd228e9b8d6731c20777e30752c5576c19488","metadata_sha256": "9b251c08b8f88afc4d91da4a7802334ff5893dbb27bd0d930e55d15a70782d72","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "143c532ab72ece47d6e2128c4c41760e7ca28d94e2b712da632d083495a5ad35",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 89% of the source climate-change score, 130% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","CN","kilogram"],"inventory_sha256": "48ce6e8377a1743c8f1441d39fcc1a9fc0edbd4bbc082fd33e54fb495a1fb1fa","metadata_sha256": "09b954a55d93a60bcc1a231b35eece92a81405f6dd202c4a46711128d94dad27","reference_outputs": [[1.0,true]]
         },
@@ -353218,10 +353309,16 @@
       }
     },
     "bp-97743daaef6db540": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","AU","kilogram"],"inventory_sha256": "9fdac9a88c01ab1dbce1bf2245e6ce8a4ae2d054ffae19fbcc77da4f691b52f3","metadata_sha256": "b4cbf0ddc9e33ddc52423d62997df6c86387c0a390d875d506eb106ee21cde4c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 20},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","AU","kilogram"],"inventory_sha256": "65ac0f3c66a76121d1e133353619a44137889083b140755fec9db03c39938a8d","metadata_sha256": "c021fe36cce567fac13ead9415ea74616004512a2e53a5279ff21fa78f503ef9","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "1e4f55ef26c59d15b5713246a1750c0b5e593ff8cb1388696dfd621442d5c1a3",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 101% of the source climate-change score, 268% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","AU","kilogram"],"inventory_sha256": "6449cfc19a6a4b02d0999309ae91916313b1de7b4106078635efb54b18de1a4f","metadata_sha256": "d7f7a9cbc23ed2cf6a9ebcb5afb9a7cbd1e7a31f2927516b8f450506bfbc7e67","reference_outputs": [[1.0,true]]
         },
@@ -393282,10 +393379,17 @@
       }
     },
     "bp-a87e0b978932a8c4": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "9e42050ac6cc9111a334387efe5465ae74649573a191a76141a2ea2a5b236d26",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","BR","kilogram"],"inventory_sha256": "efe5334b520da6640f5d012020f12254b0d9e57f944856a58dee9597c16268ee","metadata_sha256": "1c0677296aa3ad89c3523246b9caa7c32d81d713b70129c9f49c7422ad1441b0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","BR","kilogram"],"inventory_sha256": "0298b5bc2d0c3be0f3abcfc2e860733e80a4699ff07c864c2fd7e2e552cd4b2d","metadata_sha256": "fc7f1c8be8292cc803cbbe5082aa2046998088548a23d2c9ef05038c2eacbe73","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "ca7036a8d3e3c0f5909a0656670306e6af853a269abd3ffcf61f1095aad7d603",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 121% of the source climate-change score, 280% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","BR","kilogram"],"inventory_sha256": "1cd9fc6590d12bb3cb7724fd99cc3def268e095b47a66531f6707ade2792a342","metadata_sha256": "8df92b4bc6e74ac3ecf6f8d132d0b0f4ae900424d35e4efe32a8fc0b554a8061","reference_outputs": [[1.0,true]]
         },
@@ -440617,10 +440721,17 @@
       }
     },
     "bp-bdcb061d9e79cab6": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "9dc0c507852cdc523bab82561f5d3b49c76299d7aa0980c387eea6f3e15489b1",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","KR","kilogram"],"inventory_sha256": "448f5a63060ea174d5758d6e62cd9cbadf2be3937505d0a70b3d919a3369e847","metadata_sha256": "8c38a81437afa8739f5edc683bd01c30a204b8e4d72f91037c915ab0de3dff35","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","KR","kilogram"],"inventory_sha256": "618642c4c71fee2a0436cbb21bdfbbb2d13bfa052b099876dde41a3fd1a98bfb","metadata_sha256": "118a8d28fb37054c5229b2efadd40b8afd593b4bb31937adb47ca7aede0e6700","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "7e95aa6c6790d0d6119338d84fe1dff80aec1b3c4ad226615cd3e5af6184b8b4",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 95% of the source climate-change score, 184% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","KR","kilogram"],"inventory_sha256": "2c9dd0fcaf63a53836222c954dff3ffd24d02f382493dc6d2a0be9f911c4e8c1","metadata_sha256": "179dd200f7ab698c27c52b2ecdb0942f85bd30cda946ffd8ff9448b63f0a5b0f","reference_outputs": [[1.0,true]]
         },
@@ -450402,10 +450513,17 @@
       }
     },
     "bp-c154999f8f0f11d8": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "a74db53f8f740f33786a056a940823199250b32ebd1cfdb00beb8f01a8f15e4c",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","TW","kilogram"],"inventory_sha256": "268abef42e474d0856a44a077d5a34ff11b045d316fe6d57c38664cfbd1e7d7a","metadata_sha256": "6fe3000d52bc9241c1fd6db6622ab41a2f599ba8c94f17ec1e2bf1fb89c2a331","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","TW","kilogram"],"inventory_sha256": "a5a7973c586b205e6f81c2dd14c2f8be5b8e1c63de2b24e694028970187607a3","metadata_sha256": "fc7585893b0386f9af3233c91609d01cc4cc79411fc2274ae07edcb3a84c5bc8","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "06b5974695d3b76d174699a10f809a69c4098ca0c0ce1ae7b11acf76d94a6dd9",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 93% of the source climate-change score, 180% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","TW","kilogram"],"inventory_sha256": "8ed1b01f3574a8b23fb0f6aa0ff46bc14339491c249fe552fb743e9690132e35","metadata_sha256": "cbff437cccd8d5fb9f73f2aad54cd999da0a3a7171cf83900baedb4db10025cb","reference_outputs": [[1.0,true]]
         },
@@ -455937,10 +456055,16 @@
       }
     },
     "bp-c3f0c44cb5ba2e2c": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","MY","kilogram"],"inventory_sha256": "c2c0e8a3904a2f59ddb65d9d497f27ba55d4c1ef612c95453d4bd7ad20f795f0","metadata_sha256": "095d9050b6e98c2eac36a9011dbe66e0c478c01fb7a5af682e04b94dca6a5fe3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","MY","kilogram"],"inventory_sha256": "e186a14bb9a38d0608fe922f5aa269321381153f38879bdc8bb4e7cf826875f6","metadata_sha256": "158070547756442ff20fc8ea89a12e8cefe782b2cce51b85eba8e34731abc282","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "2186b463ac4f53abf9f6465a0a33727259dc032eb16e4a25ee6c16437b494f93",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 80% of the source climate-change score, 147% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","MY","kilogram"],"inventory_sha256": "7fff85c7f42dcdf60429bbe7002fae578d7a8639193aa4dc880562f55db12e27","metadata_sha256": "9f704965e1d644a1d615bdeeaa97f39455899dbc0d8090fd599589a691a560c4","reference_outputs": [[1.0,true]]
         },
@@ -482894,10 +483018,16 @@
       }
     },
     "bp-cfdb004f4cbee281": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","TH","kilogram"],"inventory_sha256": "9e9e8526032ccfdd05842608da7e218c00d0f3ba2ef9d5e705a40eb1ede8cbc9","metadata_sha256": "4a0cce299e9ac708afbef35e3887a91bf547cedb9b0f4b1263b6a1a593a39f7b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","TH","kilogram"],"inventory_sha256": "f21748ac10042231c3309d358f2a164e1d43764b29c12f1ddb881a4e2ff2d0bb","metadata_sha256": "2d64b5c8f89e5530588980a244f0162e1c3835ec22da9a40ed72662d223dd849","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "family": "mixed butenes from a mixed cracker feed",
       "fingerprint": "c0a76c1e4e19362b4c78cb15463abb1fffbc34a3571cad6b15ebf1a1fc34e348",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate needs further evidence of the allocated C4 burden for this mixed case. The EF 3.1 screen gives 96% of the source climate-change score, 232% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","TH","kilogram"],"inventory_sha256": "96cd14326a59abde349cf41790a6310783b406e7381ac086903fa3e986cb7850","metadata_sha256": "96d453b241bd455077a17a894d33fe7fb90fd2e241489992daa5adcfc9d9c8d2","reference_outputs": [[1.0,true]]
         },
@@ -496901,10 +497031,17 @@
       }
     },
     "bp-d66aae2b4fbd5843": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "d0bf92c607d9f6d8d273d49862534613b33c03c75ad51721d6efd31c5fd16d63",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","IL","kilogram"],"inventory_sha256": "e17d51a9ee18e2d416006485b8923e5b03cea2107da2abbd94d226773e722e5b","metadata_sha256": "fd45dfa693f2efa226b600dab04caa8b53941f1d16604b2c8d9d41397b05fcea","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","IL","kilogram"],"inventory_sha256": "681a76dd4ad575bfaf85e76d35b6394df7e8dd4667ffb8336fe4c742a663eca7","metadata_sha256": "6cbd0f6b05908106dfab740f877fa6cc5db8759f264302df926e3ce7560083a8","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "772b21424b225d19360a6c36888ce0fb19a606645fc32179d6c9682775c238fe",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 87% of the source climate-change score, 169% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","IL","kilogram"],"inventory_sha256": "764b1f5638e25f01dff62b83b8b0e2dc3f03e1dc76bda1fcc40664474ff31340","metadata_sha256": "b0c95e1189f15b58a92f014492ada86162824d8baaf9c99da50ecc0002e8521c","reference_outputs": [[1.0,true]]
         },
@@ -505771,10 +505908,16 @@
       }
     },
     "bp-da481cc30f938abe": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","ZA","kilogram"],"inventory_sha256": "178ba279b4a6ecbf83b09ebd5f4d9bfedb9156319616d7a83bb26758adfa85dc","metadata_sha256": "5276ddf7d86ff67bb92dcf1a1cba2cb818584434b45152895b638e11ac09d84d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","ZA","kilogram"],"inventory_sha256": "907b405571926a05a7722af55b4ed31746c05d182b7aa98539ac1f57d9326511","metadata_sha256": "892974fcf8b20beb67e329dab264a6832a079594fa7563e49cccfb2b7224dba5","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "d3026b8cbb7bcf513bb1b802dc2eeea16d09103445416ab756e3725bcbc3bf7f",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 75% of the source climate-change score, 141% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","ZA","kilogram"],"inventory_sha256": "89b64f8fbafa4c7f7c42344c1baaab364e9d1c6fa9e33635741473fa34f6ccd7","metadata_sha256": "507244ac7efa8c665ff6c9777850b8589bf1ac035034e0fd87749a1b672769cc","reference_outputs": [[1.0,true]]
         },
@@ -506599,10 +506742,16 @@
       }
     },
     "bp-dab6f48ea4087805": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","SA","kilogram"],"inventory_sha256": "bbe801c3d5451ddbb14f1b3a9df34272fa327c85637d4ccdd1a5c62704886503","metadata_sha256": "f75f41cd6e47d204ff4585b6dc16b7d3c6bfccdbaabb0fb60048e472a86d42cd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","SA","kilogram"],"inventory_sha256": "ce91269080d6e73c24e09372db86defaa870651b71443b9de29973a2527885c8","metadata_sha256": "efd6a32b93d82736ede3107147e935d6aa5e6a252f1f666c65aba598c0969663","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "72edada1c29fe7b380a8b385cde24a81f6dc14f8ffe58756cdaf7cee36db39ff",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 99% of the source climate-change score, 149% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","SA","kilogram"],"inventory_sha256": "c713726ab7c47a1f50d4f8169ae4b55f395e912733ac71d2b3a644518c1f8b09","metadata_sha256": "aa5dfc9bc9d9b30ced3b20b3a9f378c20e41ace71735bdad561149231ff5cd9d","reference_outputs": [[1.0,true]]
         },
@@ -510632,10 +510781,16 @@
       }
     },
     "bp-dc9d19172eb6e0cf": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","MX","kilogram"],"inventory_sha256": "767d931e7853b468859dfe779a3a6159c3e92fd3b4739d54c2462b3e1c71702e","metadata_sha256": "fa3378c30a3501c39f62ee63512a188425f2f3f0f5cd6b9c26313560c8a5d638","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","MX","kilogram"],"inventory_sha256": "c48f01ddf4cba7d76c615110eb74458e7363170da48c8632a76417a623d553b5","metadata_sha256": "aac13fd460ada14e6cdaab8818073d49e9b0269682a5eb0e0972ad239d01500b","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed butenes from ethane-dominant cracking",
       "fingerprint": "8028fa5b64896d5491eab94ed392a34ccaef49468648aeb7cd69d48bd1fabf8b",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional C4 market buys from the local ethane-dominant cracker, while the native European inventory represents naphtha-dominant cracking. That changes the underlying feedstock route and treatment of its coproduct burdens. Do not apply the naphtha proxy to this exact producer. The EF 3.1 screen gives 97% of the source climate-change score, 228% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","MX","kilogram"],"inventory_sha256": "51da8e7e682da72971354c2aa71d59aaab3b63cf66b8591a71eb2544e14d2642","metadata_sha256": "fbcc87fe8e9ce933e65a2b78e393a047b522522f4f28550e3012be425fcabd3d","reference_outputs": [[1.0,true]]
         },
@@ -513697,10 +513852,17 @@
       }
     },
     "bp-ddaa38ad46cadbd8": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
-      "fingerprint": "9903180f66d8c175de1ea5962eb261fafcf066e665298114729f6f5d442c8f77",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","RU","kilogram"],"inventory_sha256": "9c9cbcbf60e3046b5157effd1e063f632e9f5c58bb1327af0b342471ca94478a","metadata_sha256": "50bb7e7103f3a5ed898bf4c0aa816b452d7be0452df72ecacde765a0c827788d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 23},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","RU","kilogram"],"inventory_sha256": "2245dd76c7e28f7e79432ba798b9345d6e5f8cb0b05d61acc6400ddc5a4a95cf","metadata_sha256": "45269074decd17105d2947a3651ef73a22a086087e44f0d2ef159f3547e07a94","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "mixed butenes from naphtha-dominant cracking",
+      "fingerprint": "a7aab9b2c5dedf4b3ddaed0d88036c8b1060dd8c366d029558cf760d970acb51",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. Both chains obtain generic mixed butenes at the production gate from naphtha-dominant steam cracking. The source attributes only its allocated C4 feed to this coproduct, with purification utilities on the butadiene output. The native profile is an older European aggregate without the same explicit split, and substitutes European feedstock and utilities for the source region. Keep the named mixed-butene kilogram, not a specified isomer grade, whole C4 raffinate or delivered market. The EF 3.1 screen gives 94% of the source climate-change score, 186% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","RU","kilogram"],"inventory_sha256": "583793432890f0985aa0477307a7c82579e766473846806b1fd1ba6e05526b9e","metadata_sha256": "668bf64721b37505d7d7c2729fb646a6b3c2f6bb970e43667aaadacbbd9fdf51","reference_outputs": [[1.0,true]]
         },
@@ -584949,10 +585111,16 @@
       }
     },
     "bp-fd18240ed27fd435": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for C4 hydrocarbon mixture","C4 hydrocarbon mixture","US","kilogram"],"inventory_sha256": "d83b878073d9f70a71f24c34cecc2bb14d58155dda7a24a83db3cf90428a7565","metadata_sha256": "0258477dbf7fa3c8c0d6bb58fd17588a056ad80741b0afd5a170d040a24aaeb0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 19},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","US","kilogram"],"inventory_sha256": "08befff1a7c5fc49e79c2181f1d8c1668f2a09f8f03deb86f6295acc8f32840d","metadata_sha256": "a6aaf7f97853cdffa722cb670072174491036c49c53b14063dbdc219a45e54cd","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "family": "mixed butenes from a mixed cracker feed",
       "fingerprint": "188e34f4abe39e0119815c62f2681ec5989a683452f87f012484e9a89cd51930",
-      "reason": "The source supplies mixed butenes from the separation of a C4 stream in butadiene production. The UVEK reference names mixed butene isomers. The mixture specification and how the industry average represents this allocated stream still need verification.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate needs further evidence of the allocated C4 burden for this mixed case. The EF 3.1 screen gives 97% of the source climate-change score, 204% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","US","kilogram"],"inventory_sha256": "54a7d74620d5e261be37a20daad1ef509dba51f9bb1ce10d6dba52d4380ff881","metadata_sha256": "a38b3cf495eac177a12afc2428044e36a1a7768aa5be767eb7c4a73dac9d8efb","reference_outputs": [[1.0,true]]
         },

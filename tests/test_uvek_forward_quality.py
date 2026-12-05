@@ -3393,6 +3393,35 @@ def test_global_coke_oven_gas_proxy_is_blocked_without_disabling_german_supply()
     assert (exchange["name"], exchange["unit"], exchange["amount"]) == ("xx Coke oven gas, at plant", "megajoule", 3)
 
 
+def test_mixed_butene_approvals_preserve_mass_for_naphtha_routes_only():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    ids = sorted(
+        key for key, row in decisions.items() if row.get("family") == "mixed butenes from naphtha-dominant cracking"
+    )
+    assert len(ids) == 12 and all(decisions[key]["confidence"] == "medium" for key in ids)
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in ids))
+    before = deepcopy(original.data)
+    converted = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert converted.succeeded, converted.report.to_json()
+    assert original.data == before
+    assert [(e["name"], e["unit"], e["amount"]) for e in converted.value.data[0]["exchanges"][1:]] == [
+        ("Butene, mixed, at plant", "kilogram", 1.5)
+    ] * 12
+    blocked = sorted(
+        key for key, row in decisions.items() if row.get("family") == "mixed butenes from ethane-dominant cracking"
+    )
+    assert len(blocked) == 12
+    ethane = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in blocked))
+    rejected = execute_background_migration(ethane, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not rejected.succeeded and rejected.value is ethane and not rejected.report.changes
+    findings = [issue for issue in rejected.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {(issue.details["rule_id"], issue.details["disposition"]) for issue in findings} == {
+        (key, "reject") for key in blocked
+    }
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [
@@ -3469,7 +3498,7 @@ def test_global_coke_oven_gas_proxy_is_blocked_without_disabling_german_supply()
         pytest.param("bp-a43a93d9866cf2e7", "pending", id="unverified-low-sulfur-diesel-grade"),
         pytest.param("bp-e70a2abd7edfb165", "reject", id="ethane-dominant-cracker-to-naphtha-average"),
         pytest.param("bp-6e77604ebec532a8", "outside_foreground_scope", id="copolymer-market-unreviewed-use"),
-        pytest.param("bp-02b6b89348b4f482", "pending", id="mixed-butene-specification"),
+        pytest.param("bp-cfdb004f4cbee281", "pending", id="mixed-butene-thai-mixed-feed"),
         pytest.param("bp-fcefb8952c7fb2fb", "reject", id="resin-transfer-to-injection-moulding"),
         pytest.param("bp-96c94a550f560a56", "reject", id="recycled-foam-to-primary-foam"),
         pytest.param("bp-24d4ba4786e139de", "reject", id="sbr-grade-and-wastewater-unit"),

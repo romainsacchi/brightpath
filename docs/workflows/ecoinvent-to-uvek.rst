@@ -21790,19 +21790,23 @@ based mainly on naphtha and condensates, making it a poor proxy for the
 reviewed ethane-dominant steam crackers.
 
 For mixed butenes, the native European inventory represents an older
-industry average for naphtha steam cracking. Its description lists the
-butene isomers but does not give their proportions or a saturated-butane
-fraction. The 26 pending butadiene-purification links share one source
-description. They model extractive separation of a C4 stream, but do not
-say whether the kilogram of mixed butenes counts only the olefins or the
-whole residual stream. Actual post-extraction streams can contain
-substantial butanes. This leaves a product-basis question even for the
-European match. Verify the reported mass basis on both sides before
-reusing the candidate. Three propane-dehydrogenation links and one
+industry average for naphtha steam cracking. The source reference properties
+define a dry kilogram of C4H8, and the native description lists the butene
+isomers. Neither specifies their proportions. The review accepts twelve
+naphtha-dominant links for that generic modeled product at the plant gate,
+not for a specified isomer grade or the whole post-extraction raffinate.
+The newer source attributes only the allocated C4 feed to this coproduct.
+The legacy European model does not expose the same allocation split. Its
+water-use score is less than 1% of the source score across the screened
+suppliers. This is not impact equivalence.
+Twelve ethane-dominant links are rejected because the native naphtha model
+does not retain their main feedstock route. The US and Thai mixed-feed cases
+remain open. Three propane-dehydrogenation links and one
 coal-methanol-to-olefins link are rejected because the native steam-cracker
 inventory does not preserve those specified production routes. The
 existing scoped PVDF approvals are for unspecified mixed-butene market
 purchases and do not establish these producer-level matches.
+`Ecoinvent 3.12 change report, section 5.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55>`_,
 `European cracking outputs, Table 4.13 <https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72>`_,
 `Raffinate-1 commercial specification <https://hip-petrohemija.com/wp-content/uploads/2025/10/Rafinat-1-tehnicke-informacije-eng.pdf#page=1>`_.
 
