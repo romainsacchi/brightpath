@@ -22439,6 +22439,20 @@ materials only.
 `Sutter's petrochemical solvent inventories, section 6.5 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
 `UVEK plastics inventory report, table 2.1 <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_.
 
+The rest-of-world production links for acetone, ethyl acetate, methyl
+acetate and methyl ethyl ketone now use the same route-specific UVEK
+plants. The exact ecoinvent rest-of-world and European versions have the
+same signed plant-level totals for butane, electricity, steam and
+wastewater. The UVEK plants replace the global feed mix with a European
+supply chain and Swiss refinery feed and do not represent wastewater
+with the same standalone treatment exchange. No helper is needed.
+A supplier-only EF 3.1 check gave 40–67% lower climate change scores
+and 73–85% lower particulate matter scores for the UVEK plants. These
+are production-route proxies, not geographic or environmental
+equivalents. Named producer regions, including India, the United States
+and East Asia, remain pending.
+`ecoinvent 3.11 change report, organic chemicals <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106>`_.
+
 Formula, process inputs and the product name support the UVEK butyl acetate
 and methyl formate identities despite conflicting identifiers in their notes.
 The GENESIS electronics and Nordelöf inverter approvals cover the reviewed

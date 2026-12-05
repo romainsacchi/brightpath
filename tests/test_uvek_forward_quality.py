@@ -89,6 +89,36 @@ def test_mixed_butene_does_not_substitute_a_different_producer_route():
     assert all(issue.details["disposition"] == "reject" for issue in findings)
 
 
+def test_row_solvent_coproducts_match_reviewed_production_gates():
+    cases = {
+        "bp-08b664a9c4e129c3": "bp-bfe00070034b0d6e",
+        "bp-6cdac4fe4e49a70a": "bp-65865ad23a1175ab",
+        "bp-490d6b36f97fa8cd": "bp-7729fce0e403e30b",
+        "bp-5f2084978ba8bdfb": "bp-d9e8efac18f61577",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in cases))
+    before = deepcopy(original.data)
+    moved = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    for key, converted in zip(cases.values(), out["exchanges"][1:], strict=True):
+        assert {field: converted[field] for field in rule(key)["target"]} == rule(key)["target"]
+        assert converted["amount"] == 1.25
+    assert original.data == before
+
+
+def test_row_solvent_review_does_not_approve_named_producer_regions():
+    pending = ("bp-788cdab19546201d", "bp-cbe6f3ebe9e6559f", "bp-346e59d2eaa6a83a")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in pending))
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    findings = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in findings} == set(pending)
+    assert all(issue.details["disposition"] == "pending" for issue in findings)
+
+
 def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     carbide = "Calcium carbide, technical grade, at plant"
     cases = (
