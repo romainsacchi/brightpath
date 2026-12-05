@@ -73581,10 +73581,19 @@
       }
     },
     "bp-1ed9695a69c46d7a": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "1b159d09cb9ac0ac62d87f30d48145bfc13b9c72d3de32264bb733f0f4bf6634",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","SG","kilogram"],"inventory_sha256": "844a0cd817321c15675df4002c767058a24f5099e6d3af13e051c8e4f7cfca46","metadata_sha256": "070f384f07f206f690f0f8a799f2f72a1fe8736cc21c59d019e4e78969c71295","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","SG","kilogram"],"inventory_sha256": "cc52112545d88daf9aa54ff0be3fe19cede6a4fd667513c3240cc2fc25687c78","metadata_sha256": "abaa7583447331dafc11d4b5258ad2a540bca5fb4385fcd67a7dd3014a3476ae","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "00582185c04ba64f64e7658b400961eee61c2bca710a582afaf2dd785050bc77",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 81% of the source climate-change score and 53% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","SG","kilogram"],"inventory_sha256": "e15b06999d5fe4ae71c4687e86972e9bb7c997e80cee591c6a4427f37084f16d","metadata_sha256": "b5315237eca091ce72acc6c78dd267f2db1d28c3f9ebe6e94beaf74722ca3d97","reference_outputs": [[1.0,true]]
         },
@@ -161261,10 +161270,26 @@
       }
     },
     "bp-44ae086ccb33a9c5": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for propylene","propylene","CN","kilogram"],"inventory_sha256": "cdb0113fca5be28c6487d1dde2a2e18052f6301a69deac146741f575ec16432e","metadata_sha256": "92d161a2e5a0fb0b02c9ed1b2c9d335849105668baef4d53eb14d5400b769eb8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 10},"identity": ["light olefins production, from methanol-to-olefins conversion, ethylene-to-propylene ratio of 0.67","propylene","CN","kilogram"],"inventory_sha256": "f4a389323e209133516995e66aafa5bff23c80ced6abf61de8f53e0af5ac85b3","metadata_sha256": "e8d8759226b9d67c09583c9dc5c2f90d83fd557c7bf749cd390d71cc655063ff","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["propylene production, from methanol-to-propylene conversion","propylene","CN","kilogram"],"inventory_sha256": "b8e80ee47b8bafc17e3bdb3963776d3e9cfa759ca77a51e873fe88d9a8f8bd3e","metadata_sha256": "24647290bea310c3791a912c02aa3c0c0868d8746306b1232c10a201a0853591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","CN","kilogram"],"inventory_sha256": "a7dfeda158e7e0ebd077010f6a20c5d26478febfe55648a054d83c55ba1d9b52","metadata_sha256": "c226f30ed9a4626a029fa9f4b0e42e56ab10216cf96c870876bd7694ad514bd7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["propylene production, from propane dehydrogenation","propylene","CN","kilogram"],"inventory_sha256": "c52b768306ced444f4e5b392594fe9f38636b0fc99a08289b4e626c54a55b94c","metadata_sha256": "11fd0264809ab670efec5c47bfe82a74e5d80df28d3fea4fbedcfac6e67e67ec","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 9},"identity": ["light olefins production, from methanol-to-olefins conversion, ethylene-to-propylene ratio of 1.51","propylene","CN","kilogram"],"inventory_sha256": "0463cff995440eedd0c26f62068e472645fbfa2a219999c7d2f466cd4f3b1247","metadata_sha256": "8c32f42da42190c98f09963ec589b4cbce71cff2d263357eb5fd913bebaaf0b1","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "bb7bac95c2d8a5a477b972d1c9344eda94a31274480dcbcd1d29bd553c8f3d24",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on methanol-derived propylene and propane dehydrogenation alongside steam cracking. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 52% of the source climate-change score and 27% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","CN","kilogram"],"inventory_sha256": "9b05f96dabfe6ae5342d20bc4e20befe67ff2a53ba691b04a2a277794e8225b9","metadata_sha256": "fe3a1997d2b4991ebc36a71b41d096e15fcfffd901d42ce7ce1dbbe543a11fdd","reference_outputs": [[1.0,true]]
         },
@@ -194808,10 +194833,28 @@
       }
     },
     "bp-53ae77d3efa2598c": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for propylene","propylene","RoW","kilogram"],"inventory_sha256": "24614380429b4d07cc1d0cf468436259c6d5945e18ad8b450eedbcb1541d9ced","metadata_sha256": "2ac04743580fd1305511b6d42fd3b4091bbb818db379d4f21a3e92ac692ae4f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","CO","kilogram"],"inventory_sha256": "d568e4c12284ca55ed37409a30e7dadfe7009224cc6855bdac8590f036623897","metadata_sha256": "5c9d0f98db165dcb48840d79ad08f39e60dadccd744ea50cad759c9d8144b88f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 116},"identity": ["propylene production, from propane dehydrogenation","propylene","RoW","kilogram"],"inventory_sha256": "41a53f25de9a208fad12ac371518dcc6dd5428b5feed73f27255435c27e945f8","metadata_sha256": "2d34bd59fecdbbbac1b2af4a30a6870f8c3915e4a40e770d7b51cb40ce26ad0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","MX","kilogram"],"inventory_sha256": "c23571201d2540b7607df41f7803a0d0116c12517574541ef87a236101401388","metadata_sha256": "39410b08ec9ec12c69f5edb8e0782a8cac4736f398d581144478bf2cdbb270fb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","BR","kilogram"],"inventory_sha256": "8973db430ad0422ab76f25ef217b9cfb7daa546b3c78748cbab74f777c9360b0","metadata_sha256": "389a454c49a16ef4460ec00d6b23d20dc83cb5cb65ed7fedd3921642492418c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","KW","kilogram"],"inventory_sha256": "e7b12004903e71d8164577dc45619966502ee577767c01ec3993892c38a596b0","metadata_sha256": "aff2c8052c031b3a34af5774b07ce4d2500b8326ed95be31af5ee92abde7075f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","PH","kilogram"],"inventory_sha256": "0bc1d43237c63960feca3b8c23ced85c8732cc71e82aee5746857077dfc70371","metadata_sha256": "8abea7e8200e813b7d0818a24479293104c9f046238d89e6103b7e0b1fb3cf7d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "37def165ac14783b853eebd7e88f84949f3a15159f3eba3bfcfdcbcaa0d8a940",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on propane dehydrogenation as the dominant route in the regional input market. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 71% of the source climate-change score and 34% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","ID","kilogram"],"inventory_sha256": "2d64b743a270244ed2892dba3b4751d3c6fa2dd2d21894745960265c61d6042b","metadata_sha256": "ef72ae95335238b2aa7b46846cfc8c0189a3308a0d33cbfbeb72e27865388c97","reference_outputs": [[1.0,true]]
         },
@@ -243234,10 +243277,28 @@
       }
     },
     "bp-6793c0535ce306e8": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for propylene","propylene","RoW","kilogram"],"inventory_sha256": "24614380429b4d07cc1d0cf468436259c6d5945e18ad8b450eedbcb1541d9ced","metadata_sha256": "2ac04743580fd1305511b6d42fd3b4091bbb818db379d4f21a3e92ac692ae4f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","CO","kilogram"],"inventory_sha256": "d568e4c12284ca55ed37409a30e7dadfe7009224cc6855bdac8590f036623897","metadata_sha256": "5c9d0f98db165dcb48840d79ad08f39e60dadccd744ea50cad759c9d8144b88f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 116},"identity": ["propylene production, from propane dehydrogenation","propylene","RoW","kilogram"],"inventory_sha256": "41a53f25de9a208fad12ac371518dcc6dd5428b5feed73f27255435c27e945f8","metadata_sha256": "2d34bd59fecdbbbac1b2af4a30a6870f8c3915e4a40e770d7b51cb40ce26ad0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","MX","kilogram"],"inventory_sha256": "c23571201d2540b7607df41f7803a0d0116c12517574541ef87a236101401388","metadata_sha256": "39410b08ec9ec12c69f5edb8e0782a8cac4736f398d581144478bf2cdbb270fb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","BR","kilogram"],"inventory_sha256": "8973db430ad0422ab76f25ef217b9cfb7daa546b3c78748cbab74f777c9360b0","metadata_sha256": "389a454c49a16ef4460ec00d6b23d20dc83cb5cb65ed7fedd3921642492418c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","KW","kilogram"],"inventory_sha256": "e7b12004903e71d8164577dc45619966502ee577767c01ec3993892c38a596b0","metadata_sha256": "aff2c8052c031b3a34af5774b07ce4d2500b8326ed95be31af5ee92abde7075f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","PH","kilogram"],"inventory_sha256": "0bc1d43237c63960feca3b8c23ced85c8732cc71e82aee5746857077dfc70371","metadata_sha256": "8abea7e8200e813b7d0818a24479293104c9f046238d89e6103b7e0b1fb3cf7d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "e76a1f155fc5ed85b12a762fbf157990b3c22667d42f27d366cfeae2981a32a1",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on propane dehydrogenation as the dominant route in the regional input market. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 87% of the source climate-change score and 38% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","CO","kilogram"],"inventory_sha256": "826d0921469b3a136850f6336a642ecce3fdf1c60c339c4a34ab2f24d7552024","metadata_sha256": "957cf25c5ef31bf222bdb3529c2b69820654887f87ee1dec3e07083308d66ef5","reference_outputs": [[1.0,true]]
         },
@@ -342251,10 +342312,19 @@
       }
     },
     "bp-920f36a771383e6b": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "7c580bb822a2c50c7d6b27062bcff6b279d9ea4ea77f5234498911bfbd01de4a",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","JP","kilogram"],"inventory_sha256": "5913ce072ecdbf0e34389ebc2180514e070c65182f51546a369711ec62b2a0d6","metadata_sha256": "6cb098a92d15808931c6ad984aa069b799fc32224a24901117db64837863ed7b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","JP","kilogram"],"inventory_sha256": "c7f7fac2c81d7b8e4b2c4e5f6d1e671f346c9ec9a5544c1c30d8e09283a864f1","metadata_sha256": "45c3b2cfe62429b80f38b9e17afcf973f74a5a83a5bcfbfccb0a901fb4a1c926","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "98b81fb17d56d6d2298c60218d0a8b31f0a328b6bd50220cba7369dcee66e3e2",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 80% of the source climate-change score and 48% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","JP","kilogram"],"inventory_sha256": "6fee8679111e0cb37351ec6672f668f0397973937e03f9d4a8a10a99e09e7122","metadata_sha256": "ffe2d87bb52c875f8e20cf243e51764b7ab9b9389e41fc6c568839c065d2b11f","reference_outputs": [[1.0,true]]
         },
@@ -347324,10 +347394,18 @@
       }
     },
     "bp-94a0ab2b5637b29b": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","AR","kilogram"],"inventory_sha256": "b16d36da6d12529b7287218dfc2e03217e7bf3801ef49b2f374d9ef97cf837a6","metadata_sha256": "94d1b4b703ca9c1b1e425bd62fe71c1898ee916d8b2fcc0be01033e9f902b2be","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","AR","kilogram"],"inventory_sha256": "6c3aaa211f5630e1bae51dac9d4cd3efa2e4ef9017eb44893ee0c4ccb57062d1","metadata_sha256": "d6488cb97881588cc6e17c4b93a54ef5b8032be95c3dc0176b3f4aa047f128fb","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "acrylic acid supply",
+      "family": "acrylic acid from unresolved mixed or ethane-based propylene",
       "fingerprint": "3265f84b78076a0d818c3f4866735e90c7612dc3aa2fbe20612b9cb93c4201c7",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The underlying propylene supply uses a different or mixed feedstock and route. Confirm a suitable regional supply proxy before substituting the European result. The native EF 3.1 supplier screen gives 84% of the source climate-change score and 27% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","AR","kilogram"],"inventory_sha256": "79c6a58399381ba3caed0dc48467da9ab4304d67e340c638c7574982dc1244fc","metadata_sha256": "d7f35a0ba10aee1dfc35e5b02390a5c1ce6c85b4500734fb7efb0e8c7673e60d","reference_outputs": [[1.0,true]]
         },
@@ -383653,10 +383731,19 @@
       }
     },
     "bp-a47da43603f4d640": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "71cb75507c130558c3a6ee35ab0144914fd01175a88f41b8cd2b18bce5821bc1",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","TH","kilogram"],"inventory_sha256": "8796dc6b85fcd4f6e8e9a90c86b62755777364d091ef90e5321a5d44e5c8d753","metadata_sha256": "f695b917757167757f66904386b4b54bc6288445c3232eca77a28089646592aa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","TH","kilogram"],"inventory_sha256": "2ac1832c366507371a44c9426361805e5d680949d78c08602256c5ee7de95a85","metadata_sha256": "1fc016f0be6f94bddd0915d14e5c1e2d9004cfd2c37b6e978a72df510d0a15c5","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "e7a2932ce8c01b4dcf3e20e61e2e24c20e7c55472c9eae6ccde9a5f8d993ef5e",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 79% of the source climate-change score and 45% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","TH","kilogram"],"inventory_sha256": "e05974aeeadb707a7b817c8daa64c0676834fac257cb432cdf139e54524b2a41","metadata_sha256": "bbfda63a745fbe82c4d523a75f30105fce1e21cd9e2bd19a610bb270b857a032","reference_outputs": [[1.0,true]]
         },
@@ -387789,10 +387876,19 @@
       }
     },
     "bp-a5db53d55bc5df5a": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "1f8246dc04be8dddb869b4b57dd0c03cabd55542d855bc50371c443773ebe9d1",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","TW","kilogram"],"inventory_sha256": "3940fba1d73d51c28e01538dd03910fa6e43ad0eff64ee032e48c99024907826","metadata_sha256": "bbf4f7bfe34477edb58dcd97f5888781e0d209cd1c868265c66b2c90990835fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","TW","kilogram"],"inventory_sha256": "32c35f75273d0251e013dcaf3d0c6e498eee5604c07f3482366bab821159c773","metadata_sha256": "23631cefd6c790a5b4f65d8fac98e6a43ea8f4a7866c15c7eb1ef611e14b516f","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "aff89506d180de745a04808f968938c8359ceb9824f8368ae7cbfe21ebe4c36d",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 78% of the source climate-change score and 49% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","TW","kilogram"],"inventory_sha256": "e4719c894d1604f5ebe18518fde8ce65c285465fb343fb0d017636aff508dc93","metadata_sha256": "da31206ed7a8c7934a0f03937dcb256e69006f02a9b93331dd52e270861e976e","reference_outputs": [[1.0,true]]
         },
@@ -397622,159 +397718,25 @@
     },
     "bp-aa8b741825dce67b": {
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "biosphere": 3,
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "electrorefining of copper, anode",
-            "anode slime from electrorefining of copper, anode",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "3cba1e34f137c25fff9cbdafb91cfe6c8fa6c3759ce8a70714aa60bdbbb2d0a7",
-          "metadata_sha256": "a653d11b69f006fa53be896f5fee753e301478fc6efe94fb6a24bcf1ce4f042f",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["electrorefining of copper, anode","anode slime from electrorefining of copper, anode","GLO","kilogram"],"inventory_sha256": "3cba1e34f137c25fff9cbdafb91cfe6c8fa6c3759ce8a70714aa60bdbbb2d0a7","metadata_sha256": "a653d11b69f006fa53be896f5fee753e301478fc6efe94fb6a24bcf1ce4f042f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 11
-          },
-          "identity": [
-            "market for copper, anode",
-            "copper, anode",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "43deaf01884065ab2711f071ce1060bc0e7dd1694c35c76a148bca4cb3f6def1",
-          "metadata_sha256": "d16de68e24c4422926630c9e4c83c5b9cc52dfed4348707f22ede4f165cf3950",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for copper, anode","copper, anode","GLO","kilogram"],"inventory_sha256": "43deaf01884065ab2711f071ce1060bc0e7dd1694c35c76a148bca4cb3f6def1","metadata_sha256": "d16de68e24c4422926630c9e4c83c5b9cc52dfed4348707f22ede4f165cf3950","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 5
-          },
-          "identity": [
-            "market for electrolyte, copper-rich",
-            "electrolyte, copper-rich",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "6002a022a7179721ae0f66bf51369d2aedbbac0e4ed183afb9490e8f2cd8f09e",
-          "metadata_sha256": "abbed26da6e39a6f12cbeac4469389aff2642ebde3576b84f92e0b5cd5a7e1ed",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electrolyte, copper-rich","electrolyte, copper-rich","GLO","kilogram"],"inventory_sha256": "6002a022a7179721ae0f66bf51369d2aedbbac0e4ed183afb9490e8f2cd8f09e","metadata_sha256": "abbed26da6e39a6f12cbeac4469389aff2642ebde3576b84f92e0b5cd5a7e1ed","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "biosphere": 33,
-            "production": 1,
-            "technosphere": 14
-          },
-          "identity": [
-            "Copper, primary, at refinery",
-            "Copper, primary, at refinery",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "4302ff288c1f634897a7d1858705d24c229afdf2e4984d138061557869904232",
-          "metadata_sha256": "2d7356e9356e1fea76a43de7fec75ca4b5f6861ef09a0672cffcf3112147598c",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["Copper, primary, at refinery","Copper, primary, at refinery","GLO","kilogram"],"inventory_sha256": "4302ff288c1f634897a7d1858705d24c229afdf2e4984d138061557869904232","metadata_sha256": "2d7356e9356e1fea76a43de7fec75ca4b5f6861ef09a0672cffcf3112147598c","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {
-          "exchange_counts": {
-            "biosphere": 1,
-            "production": 1
-          },
-          "identity": [
-            "Resource correction, CuMo, copper, negative",
-            "Resource correction, CuMo, copper, negative",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "cf2cf8acaf6b50ce52676ae7afecdfc2c6b745bf43dcd46e285fc92395416b3c",
-          "metadata_sha256": "35d5b78b2fc0f5b9589e7c025e95295b197a8cfe52fdb9111c2bee9426bc6ac9",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"biosphere": 1,"production": 1},"identity": ["Resource correction, CuMo, copper, negative","Resource correction, CuMo, copper, negative","GLO","kilogram"],"inventory_sha256": "cf2cf8acaf6b50ce52676ae7afecdfc2c6b745bf43dcd46e285fc92395416b3c","metadata_sha256": "35d5b78b2fc0f5b9589e7c025e95295b197a8cfe52fdb9111c2bee9426bc6ac9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "pending",
       "family": "primary copper anode slime composition needs confirmation",
       "fingerprint": "c248f7c3d0288b79192ed81a088794ec8975d8b9cece821735500bb24d02ca38",
-      "reason": "Both suppliers provide raw anode slime from primary copper electrorefining on a positive kilogram basis. The source global market takes one producer at its gate and adds no delivery, so transport is not the gap. The exact source producer states the mass fractions of copper, gold, silver, selenium and tellurium. UVEK uses a different allocated copper chain and corrects a tellurium resource flow using silver ore. This is not a physical assay; downstream allocated slime inputs do not establish the grade either. The five RAWCLIC records use already allocated slime masses and keep their Chinese refining stage separate. The indicative substitution in the matched technosphere demand reduces climate change by about 39%, raises the metal/mineral resource score to about forty times the original, and raises freshwater eutrophication nearly sixfold. This is not a full foreground calculation: direct refining emissions are excluded. Silver and tellurium resource flows account for over 99% of the replacement supplier metal/mineral score. Resolve the physical grade, moisture basis and the treatment of those metal resource flows under the respective allocations before approving a replacement. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23565 (source producer documentation); https://zenodo.org/records/15075067 (Au, Se, Ag and Te copper-anode-slime sheets); https://iea-pvps.org/wp-content/uploads/2022/03/Report_IEA_PVPS_T12-22-2022-ResourceUseFootprintsResidentialPV.pdf (Appendix A, allocation of tellurium resource extraction); exact ecoinvent 3.12 cut-off and UVEK 2025 read-only EF 3.1 comparison.",
+      "reason": "Both suppliers provide raw anode slime from primary copper electrorefining on a positive kilogram basis. The source global market takes one producer at its gate and adds no delivery, so transport is not the gap. The exact source producer states the mass fractions of copper, gold, silver, selenium and tellurium. UVEK uses a different allocated copper chain and corrects a tellurium resource flow using silver ore. This is not a physical assay; downstream allocated slime inputs do not establish the grade either. The five RAWCLIC records use already allocated slime masses and keep their Chinese refining stage separate. The indicative substitution in the matched technosphere demand reduces climate change by about 39%, raises the metal/mineral resource score to about forty times the original, and raises freshwater eutrophication nearly sixfold. This is not a full foreground calculation: direct refining emissions are excluded. Silver and tellurium resource flows account for over 99% of the replacement supplier metal/mineral score. Resolve the physical grade, moisture basis and the treatment of those metal resource flows under the respective allocations before approving a replacement. The native supplier records the two resource flows directly on the raw slime process: around 57% of its characterized metals-and-minerals score comes from silver and 43% from tellurium. The ecoinvent market records neither flow directly; they enter through its upstream chain. This isolates the resource-accounting difference but does not establish equivalent raw-slime assays or justify removing those resource flows. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23565 (source producer documentation); https://zenodo.org/records/15075067 (Au, Se, Ag and Te copper-anode-slime sheets); https://iea-pvps.org/wp-content/uploads/2022/03/Report_IEA_PVPS_T12-22-2022-ResourceUseFootprintsResidentialPV.pdf (Appendix A, allocation of tellurium resource extraction); exact ecoinvent 3.12 cut-off and UVEK 2025 read-only EF 3.1 comparison.",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 1
-          },
-          "identity": [
-            "market for anode slime from electrorefining of copper, anode",
-            "anode slime from electrorefining of copper, anode",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "4f68e27da44e14943d013d5ea88fddc46f0ef5ec76a88fdf9dda56e65120fbfe",
-          "metadata_sha256": "951ca346a0300b0cbe49c5b2a23a26ca316e493306240458ab146f1acc8ab029",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for anode slime from electrorefining of copper, anode","anode slime from electrorefining of copper, anode","GLO","kilogram"],"inventory_sha256": "4f68e27da44e14943d013d5ea88fddc46f0ef5ec76a88fdf9dda56e65120fbfe","metadata_sha256": "951ca346a0300b0cbe49c5b2a23a26ca316e493306240458ab146f1acc8ab029","reference_outputs": [[1.0,true]]
         },
-        "target": {
-          "exchange_counts": {
-            "biosphere": 2,
-            "production": 1,
-            "technosphere": 2
-          },
-          "identity": [
-            "Anode slime, silver and tellurium containing, primary copper production",
-            "Anode slime, silver and tellurium containing, primary copper production",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "eb152407725b0664e58b55314124c8b9a6a47fce3dde718ead6053a5b7162b7c",
-          "metadata_sha256": "c3badd20e0012ba026186b83c0b63f0a8422e5d20f06cacacea531f13d975b18",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 2},"identity": ["Anode slime, silver and tellurium containing, primary copper production","Anode slime, silver and tellurium containing, primary copper production","GLO","kilogram"],"inventory_sha256": "eb152407725b0664e58b55314124c8b9a6a47fce3dde718ead6053a5b7162b7c","metadata_sha256": "c3badd20e0012ba026186b83c0b63f0a8422e5d20f06cacacea531f13d975b18","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -410114,10 +410076,19 @@
       }
     },
     "bp-b01cfeff22f0eed7": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "2a1fef1e2e5a67c239e4022f53d1a5cd361481efd392b6ee487d43278fe67835",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","IN","kilogram"],"inventory_sha256": "6f5dff57aab631437aefc5d93225a315dbd3aeccdaf05c692d7bf5fa6a2879b7","metadata_sha256": "51a6633d6cf35a6f5f0a8c2126e9d826bf1ac1c26ea0bfae89ff954f748562f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","IN","kilogram"],"inventory_sha256": "1d3b1d7b402afc571d83b112439990973742d31a79ef49c5afd9ae604838b356","metadata_sha256": "51d3d8d053fe12d49620be891d5a24912e24c4b2ef0760c0f4a45d08a1edf704","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "a31728a70f78ffe37cdbf3c4d4d90776d2e001214e83dd75e452e02905f5e591",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 65% of the source climate-change score and 36% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","IN","kilogram"],"inventory_sha256": "d49a3585e6510cfa233cef716319e07354cb1b957e431e0e7d3324f61581875f","metadata_sha256": "5d02a351db8d4633478e7c33192b81976e01221fb1678974ca6f790fcad63818","reference_outputs": [[1.0,true]]
         },
@@ -438044,10 +438015,18 @@
       }
     },
     "bp-bc4e90f95e986387": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","SA","kilogram"],"inventory_sha256": "7a9bb69f4829992aa77fe414d2a2a0df9ae1435145ae013e3e792dec6e670793","metadata_sha256": "df59041a39ad7bfc4cc89474408c39524fa1ef609460db111a8fe0fcf21db661","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","SA","kilogram"],"inventory_sha256": "2c6e70aa81a31a9cbe3c8d13d9de2920daa29a21d70c88d33b3b11c6eb1d59ed","metadata_sha256": "ae9df292427bda0cba7dfdd4e40df00344ee0b1884ee7920459aad36910df06d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "acrylic acid supply",
+      "family": "acrylic acid from unresolved mixed or ethane-based propylene",
       "fingerprint": "e7d972a7d5a8867a73b564df958d92789b242209baf0a05a2f5ac62cc4235a4f",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The underlying propylene supply uses a different or mixed feedstock and route. Confirm a suitable regional supply proxy before substituting the European result. The native EF 3.1 supplier screen gives 76% of the source climate-change score and 49% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","SA","kilogram"],"inventory_sha256": "734453895ab7c4d3fd86b7845b76244096dbc0a3f957e4d2612fa06172f70794","metadata_sha256": "53db308b130f8247c868d9211ab882a482d6d7fc1292713678d7e2b2ae330764","reference_outputs": [[1.0,true]]
         },
@@ -439828,10 +439807,28 @@
       }
     },
     "bp-bd64955b18653cf9": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for propylene","propylene","RoW","kilogram"],"inventory_sha256": "24614380429b4d07cc1d0cf468436259c6d5945e18ad8b450eedbcb1541d9ced","metadata_sha256": "2ac04743580fd1305511b6d42fd3b4091bbb818db379d4f21a3e92ac692ae4f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","CO","kilogram"],"inventory_sha256": "d568e4c12284ca55ed37409a30e7dadfe7009224cc6855bdac8590f036623897","metadata_sha256": "5c9d0f98db165dcb48840d79ad08f39e60dadccd744ea50cad759c9d8144b88f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 116},"identity": ["propylene production, from propane dehydrogenation","propylene","RoW","kilogram"],"inventory_sha256": "41a53f25de9a208fad12ac371518dcc6dd5428b5feed73f27255435c27e945f8","metadata_sha256": "2d34bd59fecdbbbac1b2af4a30a6870f8c3915e4a40e770d7b51cb40ce26ad0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","MX","kilogram"],"inventory_sha256": "c23571201d2540b7607df41f7803a0d0116c12517574541ef87a236101401388","metadata_sha256": "39410b08ec9ec12c69f5edb8e0782a8cac4736f398d581144478bf2cdbb270fb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","BR","kilogram"],"inventory_sha256": "8973db430ad0422ab76f25ef217b9cfb7daa546b3c78748cbab74f777c9360b0","metadata_sha256": "389a454c49a16ef4460ec00d6b23d20dc83cb5cb65ed7fedd3921642492418c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","KW","kilogram"],"inventory_sha256": "e7b12004903e71d8164577dc45619966502ee577767c01ec3993892c38a596b0","metadata_sha256": "aff2c8052c031b3a34af5774b07ce4d2500b8326ed95be31af5ee92abde7075f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","PH","kilogram"],"inventory_sha256": "0bc1d43237c63960feca3b8c23ced85c8732cc71e82aee5746857077dfc70371","metadata_sha256": "8abea7e8200e813b7d0818a24479293104c9f046238d89e6103b7e0b1fb3cf7d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "2267827e06d80d866e880cd7df82d295bbe66a03f6838dda0ef46e64f76969a6",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on propane dehydrogenation as the dominant route in the regional input market. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 88% of the source climate-change score and 19% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","BR","kilogram"],"inventory_sha256": "0a2becd321bf749c86c1dc3e95e04ec1fd33f457397397fda5915c91f20fd31f","metadata_sha256": "f28a85e018a4a94abd3957781412fc8273ace4d7b46e68e6282ac21c8e72a1d2","reference_outputs": [[1.0,true]]
         },
@@ -468171,10 +468168,20 @@
       }
     },
     "bp-c8fd5f148ed7fdc3": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for propylene","propylene","ZA","kilogram"],"inventory_sha256": "19d1a895808b16fcc621de583a29bf166e5f55953f2e35b95996c086cf6c6374","metadata_sha256": "ed5faedd4e9e25652868bb9a40bf6482d78cd69c32b974ea6880f9ab7054b1b0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","ZA","kilogram"],"inventory_sha256": "bfb3098f32055c2330cfa31247acb93b01f734c04497765dfce6e230bcde9d9d","metadata_sha256": "0365bd9e126b6af5b3ad9e3f64e6b37630eb8d00bd26bb4f665c494ef72fcfb4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 7},"identity": ["synthetic fuel production, from coal, high temperature Fischer-Tropsch operations","propylene","ZA","kilogram"],"inventory_sha256": "cb9874e9aba64c5da4d0c236c8e8c5abd137b3a4702a964e251adc34b3432cfc","metadata_sha256": "0ce4d92fe0aa352ac5d3b8d57129b61b5449058c877b0a9d9d31a015c7290960","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "a41b99c4a879277cb2da2aae1c4f0f9a0703644fa466297642fd841701f092eb",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on coal-to-liquids propylene. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 22% of the source climate-change score and 12% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","ZA","kilogram"],"inventory_sha256": "b83f33ea8b9c2a84a85106dc0d8cfed80857be97a90b353ae7c051bbd9ef5faf","metadata_sha256": "41676cb74dcee7e13477eb900ac7ec3c99aa8a4824e61254c8ffd579dfdc067c","reference_outputs": [[1.0,true]]
         },
@@ -524529,10 +524536,28 @@
       }
     },
     "bp-e2666bfc7aeeb841": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for propylene","propylene","RoW","kilogram"],"inventory_sha256": "24614380429b4d07cc1d0cf468436259c6d5945e18ad8b450eedbcb1541d9ced","metadata_sha256": "2ac04743580fd1305511b6d42fd3b4091bbb818db379d4f21a3e92ac692ae4f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","CO","kilogram"],"inventory_sha256": "d568e4c12284ca55ed37409a30e7dadfe7009224cc6855bdac8590f036623897","metadata_sha256": "5c9d0f98db165dcb48840d79ad08f39e60dadccd744ea50cad759c9d8144b88f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 116},"identity": ["propylene production, from propane dehydrogenation","propylene","RoW","kilogram"],"inventory_sha256": "41a53f25de9a208fad12ac371518dcc6dd5428b5feed73f27255435c27e945f8","metadata_sha256": "2d34bd59fecdbbbac1b2af4a30a6870f8c3915e4a40e770d7b51cb40ce26ad0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","MX","kilogram"],"inventory_sha256": "c23571201d2540b7607df41f7803a0d0116c12517574541ef87a236101401388","metadata_sha256": "39410b08ec9ec12c69f5edb8e0782a8cac4736f398d581144478bf2cdbb270fb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","BR","kilogram"],"inventory_sha256": "8973db430ad0422ab76f25ef217b9cfb7daa546b3c78748cbab74f777c9360b0","metadata_sha256": "389a454c49a16ef4460ec00d6b23d20dc83cb5cb65ed7fedd3921642492418c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","KW","kilogram"],"inventory_sha256": "e7b12004903e71d8164577dc45619966502ee577767c01ec3993892c38a596b0","metadata_sha256": "aff2c8052c031b3a34af5774b07ce4d2500b8326ed95be31af5ee92abde7075f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","PH","kilogram"],"inventory_sha256": "0bc1d43237c63960feca3b8c23ced85c8732cc71e82aee5746857077dfc70371","metadata_sha256": "8abea7e8200e813b7d0818a24479293104c9f046238d89e6103b7e0b1fb3cf7d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "acrylic acid loses principal propylene supply route",
       "fingerprint": "e0b6d8ff0d7e955201484b4100e398832a731c9aeead229834bacec31359930a",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The source market relies on propane dehydrogenation as the dominant route in the regional input market. The native proxy uses European steam-cracker propylene and would change the principal upstream production route. The native EF 3.1 supplier screen gives 79% of the source climate-change score and 44% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","MX","kilogram"],"inventory_sha256": "be551978e5f4b33da03aeb3d3d5e6568a974af6ab638467dcec33cb7aeba220b","metadata_sha256": "b1f14be6403c5708b807f63c2c4f457b0d20d51b11f5ceefab2d29b8b4ef9e40","reference_outputs": [[1.0,true]]
         },
@@ -538060,10 +538085,20 @@
       }
     },
     "bp-e8f0adc7240a1189": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for propylene","propylene","US","kilogram"],"inventory_sha256": "ab2f8e3c64c1b792c7d7b01c72598bdfabe91b8a72e8e313b778a65f204e5a35","metadata_sha256": "ee441b9668ddba026a5a4094da80184f579d5446b298eb2243d49d324f364551","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 19},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","US","kilogram"],"inventory_sha256": "29a09d8694dac5666a5b9dc44ef959856eee7710c8028a5e32cd8c86f8b3da2d","metadata_sha256": "1ad290d23fafdf4a2aa89ea3f9be22ddf5d9cd12db0c4345a41b773288ee8143","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["propylene production, from propane dehydrogenation","propylene","US","kilogram"],"inventory_sha256": "f734204401bdb87f8b7e016571fa0cf9f98e83003b5345d82defd5600265749e","metadata_sha256": "b501a0040baa7252684dd478595f47b4292d5e89198c3f75906c4ea2686281f3","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "acrylic acid supply",
+      "family": "acrylic acid from unresolved mixed or ethane-based propylene",
       "fingerprint": "83a02c060fc81c9520846ce8003337c56e3cf22fe64535452282be74b0c94aff",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The underlying propylene supply uses a different or mixed feedstock and route. Confirm a suitable regional supply proxy before substituting the European result. The native EF 3.1 supplier screen gives 83% of the source climate-change score and 43% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","US","kilogram"],"inventory_sha256": "ae35105259209079394bf2f7ee8483b61f9d26cb4c567b470ee13ffafd054c48","metadata_sha256": "a40b2480f32d5b1eeb218c58c376d7c4480662f9e0b7913fbfae801eb7746ef9","reference_outputs": [[1.0,true]]
         },
@@ -544343,10 +544378,18 @@
       }
     },
     "bp-eb784e5f1e1ded88": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","MY","kilogram"],"inventory_sha256": "9e3553e8209601bc6ea7eafaa9bebf1c1f07b081c900925475caf911bca0032f","metadata_sha256": "d043942a4b6a78c0a4bcf0d40229ec6116ec518ddde1d2739ea19fa80c276744","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","MY","kilogram"],"inventory_sha256": "91df9b9f61d651f78119cd3ddaba725019685c6bf2b5cd824d9f72fe2885e2a3","metadata_sha256": "cb10cf6fe5af763ffb473373dc548304e6310096b05301f23e30163c585d8c05","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
-      "family": "acrylic acid supply",
+      "family": "acrylic acid from unresolved mixed or ethane-based propylene",
       "fingerprint": "62d8e493a871edc3577e27a6af2709e343f108655c1847006c285a4f84933a34",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. The underlying propylene supply uses a different or mixed feedstock and route. Confirm a suitable regional supply proxy before substituting the European result. The native EF 3.1 supplier screen gives 72% of the source climate-change score and 31% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","MY","kilogram"],"inventory_sha256": "d561424641d2a03dd13abe9203bb52b65fc57d28cc4370f8910575e43de00642","metadata_sha256": "1bd315cc05e1f2218ce4e00b7e258c7b2c92f0aaba726b2b1e246d58ebde01d2","reference_outputs": [[1.0,true]]
         },
@@ -570352,10 +570395,19 @@
       }
     },
     "bp-f63b70378c646af0": {
-      "disposition": "pending",
-      "family": "acrylic acid supply",
-      "fingerprint": "b79cd69945ed0404a1819a924734b5186bc663534be24d3b0cdf00943a3d4875",
-      "reason": "Both references supply liquid acrylic acid at the plant. The source uses propylene oxidation with regional energy and feedstock. The European UVEK average still needs evidence of representativeness for that source production.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 44},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","RoE","kilogram"],"inventory_sha256": "55df6849bac19b94c3f2fcf960da2c402be0fd9562d176d85a90b435a087e327","metadata_sha256": "96e181d3cea440c82be1be5d0055cf7894ea0dce8a5076733672db2aff50bf95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for propylene","propylene","KR","kilogram"],"inventory_sha256": "9b514c1afd895c0170b7dde41aba147e6eddee2e675d4380b703201e65826d82","metadata_sha256": "275a40e795a982bce754aff61ec3cdcaacdbcaa1844663d70cb8c427d9312635","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","propylene","KR","kilogram"],"inventory_sha256": "499031757b3d509741ac3962ea936f4e3f1dea822db00edfa8dc2f026677b8b9","metadata_sha256": "418efb9e0bc300f4b11956d4d8eddc9923f52d1d376666c8c7ec61599f69908f","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "acrylic acid from naphtha-based propylene",
+      "fingerprint": "e9d18dbf1aea06feedf20f3747ad89c84fbfa7a523424ddf0f807a4ad8b74208",
+      "reason": "Both references supply one kilogram of liquid acrylic acid from propylene oxidation at the plant gate. The source foreground exchanges match the reviewed European model by product and amount, with different local upstream suppliers. UVEK uses its own European operating assumptions and has incomplete direct-emission data. Both propylene supplies come from principally naphtha-fed steam-cracking inventories. Use the European proxy without changing the kilogram or adding final-product freight. It does not reproduce the original local electricity or cracker feed mix. The native EF 3.1 supplier screen gives 80% of the source climate-change score and 42% of its water-use score. It is not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59 (regional acrylic acid model). | https://hamac-paris.fr/imgfck/142/File/ACV_GP_2013_ISO_14040_14044_couches_lavables_Hamac_vs__couches_jetables.pdf#page=136 (earlier European acrylic acid oxidation model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European propylene steam cracking profile).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["acrylic acid production, propylene oxidation","acrylic acid","KR","kilogram"],"inventory_sha256": "32b4afc276683f8ff369722bf5732bd20bdb7e1386cc5fedba7187eb328c0879","metadata_sha256": "7fe2440a1ca5e9209c46058a47c639176bb1c9e5fb068022de1a1d7c2819f207","reference_outputs": [[1.0,true]]
         },

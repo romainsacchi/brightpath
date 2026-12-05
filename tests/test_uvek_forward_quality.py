@@ -3457,6 +3457,33 @@ def test_finished_acid_does_not_replace_titanium_chlorination_or_unreviewed_chlo
     }
 
 
+def test_acrylic_acid_preserves_mass_and_requires_a_comparable_propylene_route():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    approved = sorted(
+        key for key, v in decisions.items() if v.get("family") == "acrylic acid from naphtha-based propylene"
+    )
+    blocked = sorted(
+        key for key, v in decisions.items() if v.get("family") == "acrylic acid loses principal propylene supply route"
+    )
+    assert len(approved) == len(blocked) == 6
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in approved))
+    converted = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert converted.succeeded, converted.report.to_json()
+    assert [(e["name"], e["unit"], e["amount"]) for e in converted.value.data[0]["exchanges"][1:]] == [
+        ("Acrylic acid, at plant", "kilogram", 2)
+    ] * 6
+    other = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in blocked))
+    refused = execute_background_migration(other, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not refused.succeeded and refused.value is other and not refused.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in refused.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in blocked}
+
+
 @pytest.mark.parametrize(
     "rule_id,disposition",
     [

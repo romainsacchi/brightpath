@@ -16987,9 +16987,13 @@ demands, substituting the UVEK supplier at the recorded slime mass
 lowers climate change by about 39%, raises freshwater eutrophication
 nearly sixfold and raises the metal and mineral resource score about
 fortyfold. The screen excludes direct refining emissions and is not
-a full comparison of the five inventories. Silver and tellurium
-resource flows account for over 99% of the native supplier's metal
-and mineral resource result. Treatment of the resource flows,
+a full comparison of the five inventories. The native slime process
+records two resource flows directly that account for nearly all its
+metal and mineral resource score, about 57% from silver and 43% from
+tellurium. The ecoinvent market has neither direct term and draws on
+upstream extraction instead. This is a difference in how the two
+models account for resources, not evidence of the slime's physical
+grade. Treatment of the resource flows,
 allocation and the physical grade need to be reconciled before
 approving the substitution. The five downstream records also depend
 on the refining stage and its shared slag question.
@@ -21799,6 +21803,15 @@ acrylic acid, liquid toluene and toluene diisocyanate links where the reference
 product and production stage agree. The European UVEK ethylene inventory is
 based mainly on naphtha and condensates, making it a poor proxy for the
 reviewed ethane-dominant steam crackers.
+
+Six more liquid acrylic acid producers can use the European plant as a
+medium-confidence proxy. They use the same propylene oxidation process as
+the reviewed European suppliers, with naphtha as the largest feed at the
+upstream steam cracker. The native inventory changes the local utilities
+and has incomplete direct-emission data. Six other candidates would replace
+propylene made mainly by coal conversion, methanol-based production or propane
+dehydrogenation. The four mixed or ethane-based cases remain open.
+`Ecoinvent 3.12 change report, regional acrylic acid model <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59>`_.
 
 For mixed butenes, the native European inventory represents an older
 industry average for naphtha steam cracking. The source reference properties
