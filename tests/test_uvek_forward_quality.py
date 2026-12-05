@@ -42,6 +42,40 @@ def foreground(*exchanges):
     )
 
 
+def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound_mixtures():
+    approved = ("bp-0324b1030351d676", "bp-9f8b61ef7c85b56a")
+    rejected = (
+        "bp-0df32055aff1afa9",
+        "bp-1c770d69481d53c0",
+        "bp-2007081f5443ef18",
+        "bp-246afd17aadf7b4e",
+        "bp-30f8886f43f2d173",
+        "bp-428885e31ee9f115",
+        "bp-993679aa85601eed",
+        "bp-ce71d020471db047",
+    )
+    pending = ("bp-16c147abe22b322b", "bp-48cf1ddbc15bef79", "bp-98273ea5ce2b8f5c")
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Average mineral fertiliser, as K2O, at regional storehouse", "kilogram", 1.25)
+    ] * len(approved)
+    assert doc.data == original
+
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in rejected + pending))
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert {
+        i.details["rule_id"]: i.details["disposition"]
+        for i in blocked.report.issues
+        if i.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject") | dict.fromkeys(pending, "pending")
+
+
 def test_naphtha_dominant_ethylene_converts_without_approving_thailands_mixed_feed():
     approved = (
         "bp-0654190b673a4b34",

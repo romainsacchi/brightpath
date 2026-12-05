@@ -21884,6 +21884,18 @@ markets and the UVEK mix. The conversion preserves the kilograms of K2O
 and keeps field application separate. UVEK uses more potassium sulfate
 and its own fertiliser sourcing and transport.
 
+Ecuador and Malaysia also use this mix for generic pre-application
+potassium supply. Chloride dominates their source inventories, but
+some potassium comes from nitrate and compound fertilisers that the
+native mix does not represent. In both cases, the native supplier's
+climate and freshwater eutrophication scores are lower than the
+source's. This is not a substitute for a specified fertiliser grade.
+Eight other country markets do not use this proxy because a larger
+share of their potassium comes from nitrate or compound fertilisers
+with different production and nutrient allocation. Australia, the
+Netherlands and Peru remain open. These decisions change neither the
+amount of K2O requested nor the foreground field application.
+
 The global 1 MW and 5 MW wood-chip furnace markets and their Swiss and
 rest-of-world producers use the matching Swiss UVEK equipment inventories.
 Both models include storage, fuel feed, the chimney and disposal.
@@ -22030,8 +22042,8 @@ The product review retains matching ammonium chloride and sulfuric acid from
 viscose, documenting differences in inputs, allocation and geography. It
 rejects mappings that substitute vegetables for coffee beans, preservative
 production for wood-treatment operations, and bundled internet use for
-laptop-only operation. The European potassium fertiliser proxy still needs
-evidence for regional nutrient-carrier mixes. The deep geothermal drilling
+laptop-only operation. The remaining regional potassium fertiliser mixes
+still need evidence that the European proxy preserves their intended use. The deep geothermal drilling
 links still need evidence that the UVEK borehole inventory from a carbon
 storage study represents the depth and design of the source wells.
 `Volkart, Bauer and Boulet (2013) <https://doi.org/10.1016/j.ijggc.2013.03.003>`__.

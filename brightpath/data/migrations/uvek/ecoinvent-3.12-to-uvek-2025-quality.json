@@ -6336,10 +6336,18 @@
       }
     },
     "bp-0324b1030351d676": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df","metadata_sha256":"47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
-      "fingerprint": "499138ab08bcbb859a18f39a8fa584f62f06d45d870f21083bdde0f523a61cea",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "fingerprint": "b27be37b7af7da8fde42a91cc7ef06210b88a9d3ada845c489142959ad5e0ed4",
+      "reason": "Both inventories supply generic potassium fertiliser by kilogram of K2O, before field application. Potassium chloride dominates the source and native European storehouse mix. The source also contains smaller nutrient allocations from nitrate or NPK, which the European chloride and sulfate mix does not model separately. Use it only as a generic K2O supply, keeping the rest of the foreground fertiliser recipe and application separate. It does not preserve local salts, chloride tolerance, procurement or the burdens of a specified NPK or nitrate fertiliser. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 42% and 37% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","EC","kilogram"],"inventory_sha256": "d3aed4f10e17e97a30a662f8f6c2798a5f876427493f5758fe6c2e4f4cd81a09","metadata_sha256": "d0a0e5476b5bb2ff18137af85907dee06ac7f1dffd9a1564fb35e3dd1f3bb257","reference_outputs": [[1.0,true]]
         },
@@ -30055,10 +30063,16 @@
       }
     },
     "bp-0df32055aff1afa9": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "220f23e90436826f8f7267bb7057e1114527665fceed06d37fec120d6c78db04",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 25% and 27% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","PH","kilogram"],"inventory_sha256": "a12f362447711348c1e5ebe4d8c1888ba28a2c90fe68d19a8562e1a38c956f30","metadata_sha256": "e81b3b1e5153fe68304a3c6ce525b7253701df401ffd7fc96d748cec4d7b291b","reference_outputs": [[1.0,true]]
         },
@@ -51558,10 +51572,16 @@
       }
     },
     "bp-16c147abe22b322b": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
       "disposition": "pending",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "15f29ef894183ea8a539579e5cf36b3575c5478b277b033f9b79dbe1eed1b9c4",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The native and source inventories count one kilogram of K2O before application. The source has a mixed carrier profile with a notable contribution from nitrate and NPK alongside chloride and sulfate. Keep the generic European proxy pending until those carrier burdens and the compound fertiliser allocation can be represented or the intended use excludes that distinction. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 33% and 35% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","AU","kilogram"],"inventory_sha256": "5a6ea5a3157eb930ee42f32c0530df909257bf0ec5842754805e8509c3d9f1a0","metadata_sha256": "4123853de60a537952b569cf501d4187bc3da2912b4aec711f8765d014ba6704","reference_outputs": [[1.0,true]]
         },
@@ -66771,10 +66791,15 @@
       }
     },
     "bp-1c770d69481d53c0": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "539b6e15e8ce64a91a8d74bba9ed3f998c3fe2b5ae24843a1c709af8a2675cec",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 34% and 39% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","CL","kilogram"],"inventory_sha256": "61ddea7ea55325f745da55f61b0001572816debfcd322b83ee89eb91328b4588","metadata_sha256": "1d9c52a104d1b39d3760a7546b2f0f2d8de9c83985ed12ce7fc14f891b59290c","reference_outputs": [[1.0,true]]
         },
@@ -76193,10 +76218,17 @@
       }
     },
     "bp-2007081f5443ef18": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df","metadata_sha256":"47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "41f59d7704df22064e6169e6fa245c736f3d1b2f40f802f1bb4155810140c9af",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 28% and 30% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","MX","kilogram"],"inventory_sha256": "3b65a2baea805ca919932b056ddca4b1d7c95d40ac119221ccc7e62773cfc674","metadata_sha256": "870b464f88b9662f672645ee7fd3d9f45186beaa18e63903ed9cba3d363f4e04","reference_outputs": [[1.0,true]]
         },
@@ -86363,10 +86395,17 @@
       }
     },
     "bp-246afd17aadf7b4e": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"aa1bc1b47550bd0756a7a924328ece42b9cc4814ad3994a856590baf975f3217","metadata_sha256":"ce547c03eeefec18ae79c8c3a859d60a57c19b45a7b4008c5a6e861c1ecb15b6","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"37800ddbff45d85b9169b28c3c1f1e84dcb270c467376cce165bbe64feba935f","metadata_sha256":"9b917b6226cebff0dc622f59af31e280de93853b7cb16a93cf033c5c846b6a99","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"413cf3cd5fc5e24e7334e47db6d92e7d7ee8c137f896fa0616496d07a28eda2a","metadata_sha256":"8ea1f2d90f23b2eb6206147bf4934f53e76e33568169d04d236fc3b1a5e99a07","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"a343cb12e9d031a6821ee8eb5519f3a2427c59111e62dee255e16b497e5e8ee9","metadata_sha256":"246a76666f3151e01f3ea3561037207aa0ec0fec09f6673eef6d68e1e504c251","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"20e414221790c1e5c90fb58add2f987cf7c7361374f60ccdcdf3f7a735108967","metadata_sha256":"cc02a5e572544b81aba132f359d86e9b6ad834d27f75060245d48fd16346dee1","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "ac676fb2b11824bf947db1211a889631a941f7421c7f0b9f4b59f9dd92508f32",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 27% and 36% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","FR","kilogram"],"inventory_sha256": "2545511d1ddcc8d0a4cf532bebb8f84c5755a3d000e7d27132a0fcff3b0f6d2a","metadata_sha256": "6c341b81a264dd4aaa3dbf77d8a7937005a2f37c6076d5048bd64c12412249f7","reference_outputs": [[1.0,true]]
         },
@@ -113268,10 +113307,14 @@
       }
     },
     "bp-30f8886f43f2d173": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "12e50adf18dd7e1a2e145f5bbf6cfd1cb004b887a732538ffa95ef713a12e266",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 33% and 43% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","IL","kilogram"],"inventory_sha256": "d646f8867002874ac29504eaf7896539a4e274519f4515da7d6ce663ba455b2f","metadata_sha256": "4422769f33c6b9e756523d6a2412140dbc400983a460dc388a299beb7f34617f","reference_outputs": [[1.0,true]]
         },
@@ -155599,10 +155642,16 @@
       }
     },
     "bp-428885e31ee9f115": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df","metadata_sha256":"47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "b4719a0b1160c6e68c8a89fc282f3a14a1a20e68229436d801404832cca610c1",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 23% and 25% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","CO","kilogram"],"inventory_sha256": "56b2f35051e96dee5e314085cb84f1d75f10fbda06ecc0297107e6b6492291a3","metadata_sha256": "aa91e7d7e56289de9425ab378c15c623e188ad66e245babfa45ecd944d04518f","reference_outputs": [[1.0,true]]
         },
@@ -170085,10 +170134,16 @@
       }
     },
     "bp-48cf1ddbc15bef79": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"37800ddbff45d85b9169b28c3c1f1e84dcb270c467376cce165bbe64feba935f","metadata_sha256":"9b917b6226cebff0dc622f59af31e280de93853b7cb16a93cf033c5c846b6a99","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"413cf3cd5fc5e24e7334e47db6d92e7d7ee8c137f896fa0616496d07a28eda2a","metadata_sha256":"8ea1f2d90f23b2eb6206147bf4934f53e76e33568169d04d236fc3b1a5e99a07","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"a343cb12e9d031a6821ee8eb5519f3a2427c59111e62dee255e16b497e5e8ee9","metadata_sha256":"246a76666f3151e01f3ea3561037207aa0ec0fec09f6673eef6d68e1e504c251","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RER","kilogram"],"inventory_sha256":"20e414221790c1e5c90fb58add2f987cf7c7361374f60ccdcdf3f7a735108967","metadata_sha256":"cc02a5e572544b81aba132f359d86e9b6ad834d27f75060245d48fd16346dee1","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
       "disposition": "pending",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "09824f1f9b16b0998ccd60f0c307389d231b35e4b7a26ae16b6b48be3b1efe57",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The native and source inventories count one kilogram of K2O before application. The source has a mixed carrier profile with a notable contribution from nitrate and NPK alongside chloride and sulfate. Keep the generic European proxy pending until those carrier burdens and the compound fertiliser allocation can be represented or the intended use excludes that distinction. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 31% and 38% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","NL","kilogram"],"inventory_sha256": "ab4c824423974734c37b9f6e05249457e329cf25eaad35a824cc834e2b7c68c1","metadata_sha256": "55101bbb59c7947409625d6c994ed5bed6fef8fdd1197e701e363f3d742b5772","reference_outputs": [[1.0,true]]
         },
@@ -355104,10 +355159,17 @@
       }
     },
     "bp-98273ea5ce2b8f5c": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df","metadata_sha256":"47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
       "disposition": "pending",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "d7aa30255af1c80de07ece24c87d018ce79a011aef2f17e5ca388e241e47b86d",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The native and source inventories count one kilogram of K2O before application. The source has a mixed carrier profile with a notable contribution from nitrate and NPK alongside chloride and sulfate. Keep the generic European proxy pending until those carrier burdens and the compound fertiliser allocation can be represented or the intended use excludes that distinction. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 34% and 32% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","PE","kilogram"],"inventory_sha256": "eb71c9f75d402c9958d304c97f355b49acbbcb797148956e5febde7450ff602c","metadata_sha256": "2a4af2fec3519445b398dc6f26f12fb7aac264e5b1416fa88cc6873ca6f85b6d","reference_outputs": [[1.0,true]]
         },
@@ -357643,10 +357705,16 @@
       }
     },
     "bp-993679aa85601eed": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "847d677e4946bd640f28a949921a3dbbb9a3096f7ee1b935f9d1380b3b417d53",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 21% and 24% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","VN","kilogram"],"inventory_sha256": "3c089ab60521a2116ea67d6cff25fc59c936fdb80958fce74536ecf5017b1adf","metadata_sha256": "c8c3a65d49c24719a4728f427a3f6081a6fa636588fc92803789f87f3c59b69b","reference_outputs": [[1.0,true]]
         },
@@ -372119,10 +372187,17 @@
       }
     },
     "bp-9f8b61ef7c85b56a": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium nitrate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e0a29db8644f278fa8354adf44c99e8223cac363e95fd69d58a44980de71dfba","metadata_sha256":"9410a9db0dc1ff15c2e3dc41355ea9dac1979323d7aa519188fe59eb8dd1cebb","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potash salt","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"438aa905c0d0d945d9c3463bafc406106fcfc5587822cf7e50ba0cab63d747df","metadata_sha256":"47a9e18e8938dba55fc87402b2c3e175d14442d37e241df99bd3b5361e6dba60","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
       "family": "potassium fertiliser nutrient mix",
-      "fingerprint": "1597b2927fb20331b580ca240690024e45294c14403eeded2e4fe40dd5e1b986",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence.",
+      "fingerprint": "a607ab918c1233bfec25362f069cef88987ac64baecc5da9e2288fc6a75c4f5d",
+      "reason": "Both inventories supply generic potassium fertiliser by kilogram of K2O, before field application. Potassium chloride dominates the source and native European storehouse mix. The source also contains smaller nutrient allocations from nitrate or NPK, which the European chloride and sulfate mix does not model separately. Use it only as a generic K2O supply, keeping the rest of the foreground fertiliser recipe and application separate. It does not preserve local salts, chloride tolerance, procurement or the burdens of a specified NPK or nitrate fertiliser. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 38% and 40% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","MY","kilogram"],"inventory_sha256": "71380270abd285a492cceb0ad4ca8271c76ed8dc596d41a61434fe8b22bdfba1","metadata_sha256": "bc838a345c46d60777cc468688a7cbd6df909963eab1060dedbc653afd31f0cd","reference_outputs": [[1.0,true]]
         },
@@ -480321,10 +480396,15 @@
       }
     },
     "bp-ce71d020471db047": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium chloride","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"e93a13fcc22558c77e805660bde7e43a9b8180b8b645c03b33c14ac9f1ecba67","metadata_sha256":"fb415e90b46e098f640d42d5e30ed29e8f4de37476309b9a0c02232fdbda7bf1","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from potassium sulfate","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"c28c92dccadbb1d1552855f05a8854ff4cbc38e24d2e4a0732364240d1387add","metadata_sha256":"ec688dcc13c976f3ee68699b94210c904d0b19a37233f6045b6b65b4336987de","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["nutrient supply from NPK (15-15-15) fertiliser","inorganic potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256":"b7a1b03de4bcd63153ad3d34a93f1e298904e9d6756b4da0b41b75ef539b7d62","metadata_sha256":"ff756a95e5bc687d93538a5358c4559d74901e5cb683812fcfd73e0bd892b994","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "potassium fertiliser nutrient mix",
       "fingerprint": "8750b6569d520f5ae6fa927e2460486f496415106aad41fb950f6f63267025ae",
-      "reason": "Both references deliver mineral potassium on the same K2O basis. The UVEK inventory uses a European chloride and sulfate mix. The suitability of this proxy for the source’s regional fertiliser mix and storehouse supply still needs evidence. The source assigns a material share to other carriers such as nitrate or NPK fertiliser.",
+      "reason": "The source counts potassium on the same K2O basis, but a material share comes from nitrate or compound NPK production with shared nutrient allocation. The native mix uses chloride and sulfate only. A match on potassium mass does not replace the omitted carrier and co-nutrient burdens. Reject the direct substitute for this regional mix, not generic potassium or separate field application. The native supplier-only EF 3.1 climate and freshwater eutrophication scores are 19% and 22% of source. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact nutrient-carrier supplier and regional storehouse inventory checks with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inorganic potassium fertiliser, as K2O","inorganic potassium fertiliser, as K2O","IN","kilogram"],"inventory_sha256": "ee6ec52180117c43b3c78137102edff06eea0ee226ab3e49c6a4a4788bb1ff77","metadata_sha256": "43d063fd4b46ab7474d7a744783388997d706780576a958c821d266b37b055c2","reference_outputs": [[1.0,true]]
         },
