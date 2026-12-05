@@ -439617,33 +439617,301 @@
     "bp-bdd23386b11f2233": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38",
+          "metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, sea, container ship, heavy fuel oil",
+            "transport, freight, sea, container ship, heavy fuel oil",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
+          "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "CN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a",
+          "metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "IN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce",
+          "metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd",
+          "metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "US",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb",
+          "metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638",
+          "metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 21},"identity": ["soda production, solvay process","soda ash, light","RoW","kilogram"],"inventory_sha256": "47a6ca80a4d50c828995f69de711c9250cc4c946e1941a545c77e5123c352695","metadata_sha256": "cd711737e9aeb687409cedbba215e98dcf234e2fb8b84c89bb7f520e7069be5a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 15,
+            "production": 1,
+            "technosphere": 21
+          },
+          "identity": [
+            "soda production, solvay process",
+            "soda ash, light",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "47a6ca80a4d50c828995f69de711c9250cc4c946e1941a545c77e5123c352695",
+          "metadata_sha256": "cd711737e9aeb687409cedbba215e98dcf234e2fb8b84c89bb7f520e7069be5a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Limestone, milled, packed, at plant","Limestone, milled, packed, at plant","CH","kilogram"],"inventory_sha256": "d381dc76e58a201b9f78ccce842636929ee34a733ee5c7333b84e490b13be82e","metadata_sha256": "747611fa8a2da0c29f785c5cff90fa3c8e8acdbe342d6a0691d35de707be99fe","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Limestone, milled, packed, at plant",
+            "Limestone, milled, packed, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "d381dc76e58a201b9f78ccce842636929ee34a733ee5c7333b84e490b13be82e",
+          "metadata_sha256": "747611fa8a2da0c29f785c5cff90fa3c8e8acdbe342d6a0691d35de707be99fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Sodium chloride, powder, at plant","Sodium chloride, powder, at plant","RER","kilogram"],"inventory_sha256": "61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9","metadata_sha256": "15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Sodium chloride, powder, at plant",
+            "Sodium chloride, powder, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9",
+          "metadata_sha256": "15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, fleet average",
+            "Transport, freight, lorry, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
+          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -439651,7 +439919,18 @@
       "fingerprint": "69b8fb17f4976011ff040d6ed07db923c1572f4293ddbf067259052541c026fe",
       "foreground_quantity_basis": {
         "catalog": "kilograms of light soda ash whose catalog text names the heptahydrate but lists the anhydrous CAS",
-        "evidence": ["https://www.research-collection.ethz.ch/server/api/core/bitstreams/e07754a3-4edc-4dd1-a75b-7b54caaa1d8b/content","Schenker, Table A.1, first lithium carbonate precipitation and deionized water demand","https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx","Workbook sheet PR8_Li2CO3_CN_Chaerhan_Brines, row 46","https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/4718/documentation","https://www.merckmillipore.com/INTL/en/product/Sodium-carbonate%2CMDA_CHEM-137014","https://www.sec.gov/Archives/edgar/data/1977303/000114036123053422/ny20009544x11_ex96-2.htm","Olaroz technical report sections 14.2.4 and 14.4","https://minedocs.com/20/Hombre_Muerto_North-PEA-06032019.pdf","Knight Piésold and JDS Energy & Mining, Hombre Muerto North, sections 13.2.2.3 and 17.3.3","https://www.argentina.gob.ar/sites/default/files/soda_ash_serie_de_estudios_para_el_desarrollo_minero_carbonato_de_sodio_soda_ash_caracteristicas_usos_y_demanda_2.pdf"
+        "evidence": [
+          "https://www.research-collection.ethz.ch/server/api/core/bitstreams/e07754a3-4edc-4dd1-a75b-7b54caaa1d8b/content",
+          "Schenker, Table A.1, first lithium carbonate precipitation and deionized water demand",
+          "https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx",
+          "Workbook sheet PR8_Li2CO3_CN_Chaerhan_Brines, row 46",
+          "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/4718/documentation",
+          "https://www.merckmillipore.com/INTL/en/product/Sodium-carbonate%2CMDA_CHEM-137014",
+          "https://www.sec.gov/Archives/edgar/data/1977303/000114036123053422/ny20009544x11_ex96-2.htm",
+          "Olaroz technical report sections 14.2.4 and 14.4",
+          "https://minedocs.com/20/Hombre_Muerto_North-PEA-06032019.pdf",
+          "Knight Piésold and JDS Energy & Mining, Hombre Muerto North, sections 13.2.2.3 and 17.3.3",
+          "https://www.argentina.gob.ar/sites/default/files/soda_ash_serie_de_estudios_para_el_desarrollo_minero_carbonato_de_sodio_soda_ash_caracteristicas_usos_y_demanda_2.pdf"
         ],
         "recorded": "kilograms of dry sodium carbonate before adding process water"
       },
@@ -439675,42 +439954,231 @@
         "https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf (commercial light soda ash specification)"
       ],
       "foregrounds": [
-        {"code": "rawclic-reviewed-0339","identity": ["lithium carbonate production, battery grade","lithium carbonate, battery grade","CN","kilogram"]
+        {
+          "code": "rawclic-reviewed-0339",
+          "identity": [
+            "lithium carbonate production, battery grade",
+            "lithium carbonate, battery grade",
+            "CN",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0334","identity": ["lithium carbonate production, battery grade, salar de olaroz","lithium carbonate, battery grade","AR","kilogram"]
+        {
+          "code": "rawclic-reviewed-0334",
+          "identity": [
+            "lithium carbonate production, battery grade, salar de olaroz",
+            "lithium carbonate, battery grade",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0344","identity": ["lithium carbonate production, battery grade, salar del hombre muerto","lithium carbonate, battery grade","AR","kilogram"]
+        {
+          "code": "rawclic-reviewed-0344",
+          "identity": [
+            "lithium carbonate production, battery grade, salar del hombre muerto",
+            "lithium carbonate, battery grade",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "6a4cb9bc95c9ea5023ca029c0bcecaf4","identity": ["lithium carbonate precipitation 1","lithium carbonate, precipitated","CN","kilogram"]
+        {
+          "code": "6a4cb9bc95c9ea5023ca029c0bcecaf4",
+          "identity": [
+            "lithium carbonate precipitation 1",
+            "lithium carbonate, precipitated",
+            "CN",
+            "kilogram"
+          ]
         },
-        {"code": "250aa2ebaf04853e1374253360657e69","identity": ["lithium carbonate precipitation 1, from salar de olaroz","lithium carbonate, precipitated","AR","kilogram"]
+        {
+          "code": "250aa2ebaf04853e1374253360657e69",
+          "identity": [
+            "lithium carbonate precipitation 1, from salar de olaroz",
+            "lithium carbonate, precipitated",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "153af7e3537787cad44ea4e1710f2300","identity": ["lithium brine production, manganese removal","lithium brine, manganese-free","CL","kilogram"]
+        {
+          "code": "153af7e3537787cad44ea4e1710f2300",
+          "identity": [
+            "lithium brine production, manganese removal",
+            "lithium brine, manganese-free",
+            "CL",
+            "kilogram"
+          ]
         },
-        {"code": "d067886f60a1d3f7645c012954fae1c8","identity": ["lithium carbonate precipitation 1","lithium carbonate, precipitated","CL","kilogram"]
+        {
+          "code": "d067886f60a1d3f7645c012954fae1c8",
+          "identity": [
+            "lithium carbonate precipitation 1",
+            "lithium carbonate, precipitated",
+            "CL",
+            "kilogram"
+          ]
         },
-        {"code": "d0ac640a258c723c3c22cc06d5a49ecb","identity": ["lithium brine production, manganese removal, from salar de cauchari-olaroz","lithium brine, manganese-free","AR","kilogram"]
+        {
+          "code": "d0ac640a258c723c3c22cc06d5a49ecb",
+          "identity": [
+            "lithium brine production, manganese removal, from salar de cauchari-olaroz",
+            "lithium brine, manganese-free",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "efea0e0b37bf86b81111ffab63fe2107","identity": ["lithium carbonate precipitation 1, from salar de cauchari-olaroz","lithium carbonate, precipitated","AR","kilogram"]
+        {
+          "code": "efea0e0b37bf86b81111ffab63fe2107",
+          "identity": [
+            "lithium carbonate precipitation 1, from salar de cauchari-olaroz",
+            "lithium carbonate, precipitated",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "f5c4ee098edb5bda1cd80128d8226836","identity": ["lithium brine production, manganese removal, from salar del hombre muerto","lithium brine, manganese-free","AR","kilogram"]
+        {
+          "code": "f5c4ee098edb5bda1cd80128d8226836",
+          "identity": [
+            "lithium brine production, manganese removal, from salar del hombre muerto",
+            "lithium brine, manganese-free",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "5e52cceab2555f1ca40171d726f5041c","identity": ["lithium carbonate precipitation 1, from salar del hombre muerto","lithium carbonate, precipitated","AR","kilogram"]
+        {
+          "code": "5e52cceab2555f1ca40171d726f5041c",
+          "identity": [
+            "lithium carbonate precipitation 1, from salar del hombre muerto",
+            "lithium carbonate, precipitated",
+            "AR",
+            "kilogram"
+          ]
         },
-        {"code": "66adfd71206e5821bace788e446b26f5","identity": ["nickel sulfate production, supply sensitivity, low case","nickel sulfate","CA","kilogram"]
+        {
+          "code": "66adfd71206e5821bace788e446b26f5",
+          "identity": [
+            "nickel sulfate production, supply sensitivity, low case",
+            "nickel sulfate",
+            "CA",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0410","identity": ["concentration of nickel concentrate","nickel concentrate","GLO","kilogram"]
+        {
+          "code": "rawclic-reviewed-0410",
+          "identity": [
+            "concentration of nickel concentrate",
+            "nickel concentrate",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0411","identity": ["nickel production, matte","nickel, matte","GLO","kilogram"]
+        {
+          "code": "rawclic-reviewed-0411",
+          "identity": [
+            "nickel production, matte",
+            "nickel, matte",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0412","identity": ["nickel sulfate production, multiproduct hydrometallurgical route","nickel sulfate","GLO","kilogram"]
+        {
+          "code": "rawclic-reviewed-0412",
+          "identity": [
+            "nickel sulfate production, multiproduct hydrometallurgical route",
+            "nickel sulfate",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass exchange index 65)",
+            "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 48)",
+            "https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185 (Table 2-56, LCD glass manufacturing)",
+            "Exact supplier witnesses and matched positive-input EF 3.1 screening."
+          ],
+          "exchange_match": {
+            "amount": 0.086668,
+            "comment": "Mapping disposition: proxy. Source provider: market for soda ash, light, crystalline, heptahydrate | soda ash, light, crystalline, heptahydrate | GLO; target ecoinvent 3.12: market for soda ash, light | soda ash, light | RoW."
+          },
+          "foregrounds": [
+            {
+              "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+              "identity": [
+                "glass supply",
+                "glass",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The author names soda ash heptahydrate, but the amount follows the dry sodium carbonate share alongside the other carbonate ingredients in EPA LCD glass Table 2-56. Keep the original modelled dry sodium carbonate dose without a hydration multiplier. The native plant represents European Solvay powder production and its own utilities, coproduct allocation and plant-gate boundary. The substitution changes the matched positive background input scores by less than 5.9 percent across 16 screened indicators, excluding direct releases and wastes.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 14,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Soda, powder, at plant",
+              "Soda, powder, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228",
+            "metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The Chaerhan workbook uses dry sodium carbonate for lithium carbonate precipitation. The study calculates the dry mass from the reaction and adds water separately. Use the European UVEK Solvay powder on that dry basis. The original study did not identify a soda ash supplier or delivery route. The native factory-gate dataset omits the generic market's finished-product transport and uses its own regional inputs and calcium chloride allocation. Preserve the reagent mass and the foreground's water use. The Olaroz and Hombre Muerto North workbooks use dry carbonate dissolved separately for precipitation and, at Hombre Muerto North, brine polishing. Their plant reports document solid soda ash feeding solution preparation. Argentina also makes soda ash with the Solvay process. The approved links keep all original powder and water amounts. The native production model uses European inputs and ends at the factory gate. The original Chaerhan precipitation inventory calculates dry sodium carbonate and adds water separately. Its global soda ash supplier splits into regional light soda ash markets during release migration. The native Solvay powder provides the same carbonate reagent on the dry basis. Preserve the combined reagent mass and the recorded water demand. The original study gives no supplier or delivery route. The native European model ends at the plant and uses its own inputs and calcium chloride allocation. The Olaroz first-precipitation workbook uses the same dry sodium carbonate calculation and records the reverse-osmosis water separately. Table A.1 describes dry solid sodium carbonate before dilution. The Olaroz operating description likewise documents preparing the solution from stored solid soda ash. Keep the archived reagent mass and water in their separate exchanges. The reviewed Atacama, Cauchari-Olaroz and Hombre Muerto workbooks use the same sodium carbonate reaction basis for magnesium and lithium carbonate precipitation. The study calculates solid sodium carbonate and accounts for process water separately. Keep the combined mass of the two successor supplies and any recorded dissolution water. The Canadian BAT4EVER low-case nickel sulfate recipe specifies light soda ash by kilogram. Preserve the dry carbonate dose with the existing European Solvay powder. Its process inputs and coproduct allocation differ and its inventory ends at the plant gate. The RAWCLIC global nickel sulfate route names commercial light soda ash in the concentration, matte and refining stages. Light soda ash is anhydrous sodium carbonate powder on the trade specification. Preserve each recorded dry kilogram and the separately listed water and reagents. The European Solvay model has its own feedstocks and coproduct allocation and ends at the plant gate.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for soda ash, light","soda ash, light","RoW","kilogram"],"inventory_sha256": "7690a51e86ca91579735b086d30f4b532bbaf56aba1e184a5f80c8a2ff27dca5","metadata_sha256": "ef16da6e31bc1388812407f33d51b8b1d705eb0f347ae7ec2da23ee007cdc4d9","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "market for soda ash, light",
+            "soda ash, light",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "7690a51e86ca91579735b086d30f4b532bbaf56aba1e184a5f80c8a2ff27dca5",
+          "metadata_sha256": "ef16da6e31bc1388812407f33d51b8b1d705eb0f347ae7ec2da23ee007cdc4d9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 14,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Soda, powder, at plant",
+            "Soda, powder, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228",
+          "metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -442695,51 +443163,601 @@
     "bp-bf25b1ee28b51441": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["barite production","barite","CA-QC","kilogram"],"inventory_sha256": "10c9f63337e40eec8e8adafe809a742f92201d285155093c835f9d7df86ece76","metadata_sha256": "47afacc4160a7c1a367cfff99e3eb2580b79d6cc0391217384f89233ea3d75a2","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "barite production",
+            "barite",
+            "CA-QC",
+            "kilogram"
+          ],
+          "inventory_sha256": "10c9f63337e40eec8e8adafe809a742f92201d285155093c835f9d7df86ece76",
+          "metadata_sha256": "47afacc4160a7c1a367cfff99e3eb2580b79d6cc0391217384f89233ea3d75a2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["barite production","barite","RER","kilogram"],"inventory_sha256": "b839c2da61a6baae7f9e3fae65b107698846dd8a9ebaf6c6b51280b33fdf82bd","metadata_sha256": "28ba4f7285c3610ab32dd21e24415d83443f81fe2246572e03c834abc54ebc64","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "barite production",
+            "barite",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b839c2da61a6baae7f9e3fae65b107698846dd8a9ebaf6c6b51280b33fdf82bd",
+          "metadata_sha256": "28ba4f7285c3610ab32dd21e24415d83443f81fe2246572e03c834abc54ebc64",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["barite production","barite","RoW","kilogram"],"inventory_sha256": "21d550379bf940fe515de7f0ecd981ea4a64daa38344257782862b2161b9a1db","metadata_sha256": "885d8531f6ed585b5e36d4aaccf0c4569589ee8051d0faedbc519c5c4218fd77","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "barite production",
+            "barite",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "21d550379bf940fe515de7f0ecd981ea4a64daa38344257782862b2161b9a1db",
+          "metadata_sha256": "885d8531f6ed585b5e36d4aaccf0c4569589ee8051d0faedbc519c5c4218fd77",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3",
+          "metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38",
+          "metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","BR","ton kilometer"],"inventory_sha256": "d2d9a254cbb411883d2e004215723f43183eec590d7f851d7be145fde12737e8","metadata_sha256": "43aa4122a6d2d46bc28c2e743f5e52232fd8fbf774fd35c49bfb2312ce72169b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d2d9a254cbb411883d2e004215723f43183eec590d7f851d7be145fde12737e8",
+          "metadata_sha256": "43aa4122a6d2d46bc28c2e743f5e52232fd8fbf774fd35c49bfb2312ce72169b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","RER","ton kilometer"],"inventory_sha256": "2d4ac3ab757fcfc31d6620bd9df7b792ac463d9c91629c9c281a366559a7fcef","metadata_sha256": "3e1aea1d480d34a19d8313e338de7c5ceef73472de876cfc95b5e4bacc46b24b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "2d4ac3ab757fcfc31d6620bd9df7b792ac463d9c91629c9c281a366559a7fcef",
+          "metadata_sha256": "3e1aea1d480d34a19d8313e338de7c5ceef73472de876cfc95b5e4bacc46b24b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","RoW","ton kilometer"],"inventory_sha256": "0f5fafc0301f073309243cd76e6b5481f35db04bf0121df866003d5eaf39cccc","metadata_sha256": "f61fd038e8a28818a5b817c8a72e5297df85fbf7048db57a98218b2a89aa4e36","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "0f5fafc0301f073309243cd76e6b5481f35db04bf0121df866003d5eaf39cccc",
+          "metadata_sha256": "f61fd038e8a28818a5b817c8a72e5297df85fbf7048db57a98218b2a89aa4e36",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, sea, container ship, heavy fuel oil",
+            "transport, freight, sea, container ship, heavy fuel oil",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
+          "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "CN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a",
+          "metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "IN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce",
+          "metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd",
+          "metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "US",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb",
+          "metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638",
+          "metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
+          "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market group for transport, freight, lorry, diesel, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
+          "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb",
+          "metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004",
+          "metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "Transport, freight, lorry, 7.5t-16t gross weight, fleet average",
+            "Transport, freight, lorry, 7.5t-16t gross weight, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478",
+          "metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Barite, at plant",
+            "Barite, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "4ac83ede0155a567ff569938d59f628f537d6a5e6957ba92e55c64d41d668478",
+          "metadata_sha256": "0d97478d7f3c0a4dc5925be86edf7a7ba1f06ed493cb30c09229ec58e9d33669",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "Petroleum coke, at refinery",
+            "Petroleum coke, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5",
+          "metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Sodium carbonate from ammonium chloride production, at plant",
+            "Sodium carbonate from ammonium chloride production, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d",
+          "metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 24,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Natural gas, burned in industrial furnace 1MWth",
+            "Natural gas, burned in industrial furnace 1MWth",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5",
+          "metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, production CN, at grid",
+            "Electricity, medium voltage, production CN, at grid",
+            "CN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "86c267381670cbfe975b5e41490b1912c3f2c81bb289b09ea7b3dd1cbaa74e7b",
+          "metadata_sha256": "b5503f21f7871fc581af6dd960d68f4d69112ddbfc52b73402a0ad96abb7f3c2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -442755,64 +443773,311 @@
         "Premise premise-CLIC-UVEK, lci-geothermal.xlsx sha256 48e303e16bf9d1a1efce0bcf2762c860481f05908f75a343fb97dc585b7a37fe"
       ],
       "foregrounds": [
-        {"code": "329d399cb0d3b42e549d9ae674fedabd","identity": ["well for exploration and production, offshore","well for exploration and production, offshore","OCE","meter"]
+        {
+          "code": "329d399cb0d3b42e549d9ae674fedabd",
+          "identity": [
+            "well for exploration and production, offshore",
+            "well for exploration and production, offshore",
+            "OCE",
+            "meter"
+          ]
         },
-        {"code": "11df20e23018d5fe2deb2f9165aed5b0","identity": ["well for exploration and production, onshore","well for exploration and production, onshore","GLO","meter"]
+        {
+          "code": "11df20e23018d5fe2deb2f9165aed5b0",
+          "identity": [
+            "well for exploration and production, onshore",
+            "well for exploration and production, onshore",
+            "GLO",
+            "meter"
+          ]
         },
-        {"code": "329bd75dcf39586ca5c9332534dd621a","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 1","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "329bd75dcf39586ca5c9332534dd621a",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 1",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "1549d608b68754a59e2e3fb5c8e5bdfb","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 2","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "1549d608b68754a59e2e3fb5c8e5bdfb",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 2",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "1dfec70876125e8abde3bac8c86cbd3c","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 3","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "1dfec70876125e8abde3bac8c86cbd3c",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 3",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "c92b146db228511f876c00115700436e","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 4","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "c92b146db228511f876c00115700436e",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 4",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "340940f4b669536a9d92383de286c36d","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 5","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "340940f4b669536a9d92383de286c36d",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 5",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "49c2b5c1cf575ead93f4b60dce6c35d9","identity": ["capacitor production, for surface-mounting, for SHIFT6m mainboard component 6","capacitor, for surface-mounting","GLO","kilogram"]
+        {
+          "code": "49c2b5c1cf575ead93f4b60dce6c35d9",
+          "identity": [
+            "capacitor production, for surface-mounting, for SHIFT6m mainboard component 6",
+            "capacitor, for surface-mounting",
+            "GLO",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0181","identity": ["copper cathode production and refining, pyrometallurgical","copper, cathode","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0181",
+          "identity": [
+            "copper cathode production and refining, pyrometallurgical",
+            "copper, cathode",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0308","identity": ["lead production and refining, pyrometallurgical","lead, refined","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0308",
+          "identity": [
+            "lead production and refining, pyrometallurgical",
+            "lead, refined",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0599","identity": ["selenium production and refining, pyrometallurgical","selenium, refined","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0599",
+          "identity": [
+            "selenium production and refining, pyrometallurgical",
+            "selenium, refined",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0620","identity": ["silver production and refining, pyrometallurgical","silver, refined","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0620",
+          "identity": [
+            "silver production and refining, pyrometallurgical",
+            "silver, refined",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0635","identity": ["copper telluride production and refining, pyrometallurgical","copper telluride","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0635",
+          "identity": [
+            "copper telluride production and refining, pyrometallurgical",
+            "copper telluride",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"]
+        {
+          "code": "rawclic-reviewed-0708",
+          "identity": [
+            "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+            "zinc clinker",
+            "SE",
+            "kilogram"
+          ]
         },
-        {"code": "e2caafaf11cbc3ffaea09d0264db014f50aafc206c0f3f398dece33254a3ae0b","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RAS","meter"]
+        {
+          "code": "e2caafaf11cbc3ffaea09d0264db014f50aafc206c0f3f398dece33254a3ae0b",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RAS",
+            "meter"
+          ]
         },
-        {"code": "858b00b93d7e7ac0506941573cb34caed21c3fa2c24ea04a9b1cfb23ce328a02","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","GLO","meter"]
+        {
+          "code": "858b00b93d7e7ac0506941573cb34caed21c3fa2c24ea04a9b1cfb23ce328a02",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "GLO",
+            "meter"
+          ]
         },
-        {"code": "0d87b8983394b333eb1bfeb05d70847fc6b90b884340d50e183cb0ddadb13aa9","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RAF","meter"]
+        {
+          "code": "0d87b8983394b333eb1bfeb05d70847fc6b90b884340d50e183cb0ddadb13aa9",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RAF",
+            "meter"
+          ]
         },
-        {"code": "f4d06f7d7a66faadb72a33ea984767fcf5406a7fcb01a8e1918826f1f02f256d","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RME","meter"]
+        {
+          "code": "f4d06f7d7a66faadb72a33ea984767fcf5406a7fcb01a8e1918826f1f02f256d",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RME",
+            "meter"
+          ]
         },
-        {"code": "696272f2cee159e7a4d48d090a3c6e7decf69c3bdccdde06173cb48717457411","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RLA","meter"]
+        {
+          "code": "696272f2cee159e7a4d48d090a3c6e7decf69c3bdccdde06173cb48717457411",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RLA",
+            "meter"
+          ]
         },
-        {"code": "245fb852bd62e476421c7cac42f41d7f9b7c0bfe3d53c500c741e25e1eedeb99","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RU","meter"]
+        {
+          "code": "245fb852bd62e476421c7cac42f41d7f9b7c0bfe3d53c500c741e25e1eedeb99",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RU",
+            "meter"
+          ]
         },
-        {"code": "da33c0d1fa6cb36de753c70414e8bbc78d9841e91b93f8ea42cc052d05547eec","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","CA","meter"]
+        {
+          "code": "da33c0d1fa6cb36de753c70414e8bbc78d9841e91b93f8ea42cc052d05547eec",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "CA",
+            "meter"
+          ]
         },
-        {"code": "df8043537f82f734acb13e3ab932b52e513f49d5c7a700f9644003cb5f98999c","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","JP","meter"]
+        {
+          "code": "df8043537f82f734acb13e3ab932b52e513f49d5c7a700f9644003cb5f98999c",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "JP",
+            "meter"
+          ]
         },
-        {"code": "2c6ee1e39f0d88be0d66e29472bb402d89289ed09ebba9cdc7902f60a52ee192","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","US","meter"]
+        {
+          "code": "2c6ee1e39f0d88be0d66e29472bb402d89289ed09ebba9cdc7902f60a52ee192",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "US",
+            "meter"
+          ]
         },
-        {"code": "0e88721b8686886223739cbbf2b881152e50211f564ccdc4feccc9cd6186df68","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","IN","meter"]
+        {
+          "code": "0e88721b8686886223739cbbf2b881152e50211f564ccdc4feccc9cd6186df68",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "IN",
+            "meter"
+          ]
         },
-        {"code": "2d526c38aafcbd6b58242d8c03536b37d65008c7ffcdbc64c6fb327301e61f0e","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","CN","meter"]
+        {
+          "code": "2d526c38aafcbd6b58242d8c03536b37d65008c7ffcdbc64c6fb327301e61f0e",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "CN",
+            "meter"
+          ]
         },
-        {"code": "812259463f140a95cacd70a290b10eec569fdaab3bb4f6b2fc54322069958912","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RER","meter"]
+        {
+          "code": "812259463f140a95cacd70a290b10eec569fdaab3bb4f6b2fc54322069958912",
+          "identity": [
+            "deep well drilling, for deep geothermal heat",
+            "deep well, drilled, for geothermal heat",
+            "RER",
+            "meter"
+          ]
         }
       ],
       "reason": "The native European plant supplies processed barium sulfate for the drilling-mud weighting input. Tables 6.2 and 6.3 name the native supplier and record bulk drilling freight separately. Restore the study's original material supply and retain its quantities and freight. The native inventories use their own production mixes, utilities and modelling assumptions. The six SHIFT6m SMD capacitor recipes buy barite as a ceramic precursor, using the same bulk barium sulfate supply as the native capacitor inventory. Its mine model uses a generic excavation proxy and does not resolve the same beneficiation or finished-product freight as the global market. The six Rönnskär product inventories buy the solid barium sulfate named Baryt in the original study. The native European barite inventory supplies the same mineral at the plant gate with its own mining, preparation and sourcing assumptions. Keep each positive reagent mass. Finished-product delivery is outside the native gate and the study leaves any dedicated supply route unspecified. The retained wells purchase barite by mass as the standard drilling-mud weighting material. Reuse the reviewed native material and retain the other mud inputs separately.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass exchange index 17)",
+            "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 15)",
+            "https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185 (Table 2-56, LCD glass manufacturing)",
+            "Exact supplier witnesses and matched positive-input EF 3.1 screening."
+          ],
+          "exchange_match": {
+            "amount": 0.052585,
+            "comment": "Mapping disposition: exact. Source provider: market for barite | barite | GLO; target ecoinvent 3.12: market for barite | barite | GLO."
+          },
+          "fingerprint": "246f2f417a80f9d9138ca0fab416966b63ded567c1cd67c6baeff5d84be49291",
+          "foregrounds": [
+            {
+              "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+              "identity": [
+                "glass supply",
+                "glass",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The author says barite is a proxy for barium carbonate. Four recorded carbonate quantities and zircon sand reproduce the relative proportions in EPA LCD glass Table 2-56 with a common scaling. The archived dose therefore represents carbonate, not sulfate or an oxide-equivalent mass. Reuse the existing dry barium carbonate recipe for just this exchange. Its Chinese benchmark utilities, assumed conversion, retained coproduct without credit, and lack of finished delivery are modelling differences. The substitution changes the matched positive background input scores by less than 5.5 percent across 16 screened indicators, excluding direct releases and wastes.",
+          "recipe_id": "clic-capacitor-barium-carbonate"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for barite","barite","GLO","kilogram"],"inventory_sha256": "283d08d65663aab360a83bc6a62868232dfd78f4aa290ca7412f507d913ff515","metadata_sha256": "da50b4a0a71d537719494805c33c3f57269ffa72af3132ea10f938c490601785","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for barite",
+            "barite",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "283d08d65663aab360a83bc6a62868232dfd78f4aa290ca7412f507d913ff515",
+          "metadata_sha256": "da50b4a0a71d537719494805c33c3f57269ffa72af3132ea10f938c490601785",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Barite, at plant","Barite, at plant","RER","kilogram"],"inventory_sha256": "4ac83ede0155a567ff569938d59f628f537d6a5e6957ba92e55c64d41d668478","metadata_sha256": "0d97478d7f3c0a4dc5925be86edf7a7ba1f06ed493cb30c09229ec58e9d33669","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Barite, at plant",
+            "Barite, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "4ac83ede0155a567ff569938d59f628f537d6a5e6957ba92e55c64d41d668478",
+          "metadata_sha256": "0d97478d7f3c0a4dc5925be86edf7a7ba1f06ed493cb30c09229ec58e9d33669",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

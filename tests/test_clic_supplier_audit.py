@@ -1959,8 +1959,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4101,
             6302,
-            [15, 33, 47, 48],
-            ["barium carbonate", "natural-gas heat value", "strontium carbonate", "heptahydrate"],
+            [33, 40, 47],
+            ["natural-gas heat value", "input of glass cullet", "strontium carbonate"],
         ),
         (4599, 6800, [11], ["fill a quarry"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
@@ -2353,6 +2353,42 @@ def test_supplier_reuse_keeps_amount_and_requires_the_exact_purchase(rule_id, co
             exchange=reagent,
         ) == ("outside_foreground_scope", rule_id)
         assert native_alternative_factor(entry, candidates[0][1], 1) == 1
+
+
+def test_display_glass_restores_barium_and_dry_sodium_carbonate():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    barium = decisions["bp-bf25b1ee28b51441"]
+    sodium = decisions["bp-bdd23386b11f2233"]
+    (barium_scope,) = audit.reviewed_recipe_alternatives(barium)
+    (sodium_scope,) = audit.reviewed_native_alternatives(sodium)
+    (owner,) = barium_scope["foregrounds"]
+    assert sodium_scope["foregrounds"] == [owner]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    purchases = [
+        {
+            **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        for decision, scope in ((barium, barium_scope), (sodium, sodium_scope))
+    ]
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+    }
+    profile = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    document = audit.document([activity], profile)
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    ba, na = converted["exchanges"][1:]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-capacitor-barium-carbonate"
+    assert tuple(ba["input"]) == (helper["database"], helper["code"])
+    assert ba["amount"] == 0.052585
+    assert na["name"] == "Soda, powder, at plant" and na["amount"] == 0.086668
+    assert document.data == [activity]
 
 
 def test_display_glass_keeps_the_seven_reviewed_ammonia_purchases():

@@ -16674,24 +16674,29 @@ supply. The native route uses its own utilities and excludes final
 delivery and recovered HF. The combined HF replacement changed the
 matched positive-input scores by less than 5.8% in the same screen.
 
-The author file uses barite for barium carbonate and copper carbonate
-for strontium carbonate. It does not establish whether the reported CRT
-glass estimates are carbonate masses or oxide equivalents. There is a
-strong lead on the basis. The archived barium, strontium, potassium and
-sodium entries are all between 17.7% and 17.8% of the corresponding
-carbonate masses in the U.S. EPA CRT glass and frit inventory. That
-pattern supports a shared carbonate basis, but the original source
-normalization is not stated. The soda ash
-row also needs a mass-basis check because the author file names a
-heptahydrate and the archived link supplies dry soda ash. Finally, the
-10.611 MJ heat row names a non-gas market but says the estimate used a
-natural-gas heat value. That does not resolve the combustion boundary.
-Replacing it with gas-fired useful heat would lower the screened
-positive-input particulate matter score by about 60% and raise ozone
-depletion by about 45%. Keep these four links blocked at the recorded
-amounts pending clarification.
+The U.S. EPA LCD glass recipe clarifies the basis of the carbonate
+purchases. The archived barium, strontium, potassium and sodium
+carbonates and zircon sand reproduce the five ingredient proportions
+in Table 2-56 with a common scale of about 1.07–1.08. For these exact
+purchases, restore the named barium carbonate with the existing helper
+and use native dry soda ash without a hydration correction. Both keep
+their recorded kilograms. The shifts were below 5.5% and 5.9%,
+respectively, in the matched positive-input screen. No new helper is
+needed. The strontium carbonate link still needs its own supplier.
+
+The author explicitly identifies the positive cullet exchange as a
+glassmaking feed, not as disposal. Its packaging-glass label does not
+establish its composition. None of the mixed, panel or funnel CRT
+stocks accounts for finished delivery. The exact cullet exchange
+remains blocked, independently of the waste-glass outputs. The 10.611
+MJ heat row also remains blocked. The author used a natural-gas heat
+value but names a non-gas market, and the historical EPA LCD glass
+model uses mostly LPG. This does not establish the SHIFT6m fuel or
+combustion boundary. Replacing the archived link with gas-fired useful
+heat would lower the screened positive-input particulate matter score
+by about 60% and raise ozone depletion by about 45%.
 `SHIFT6m original inventory, LP:Glass <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
-`U.S. EPA desktop display inventories, Table 2-36 <https://19january2021snapshot.epa.gov/sites/static/files/2015-04/documents/ch2.pdf#page=70>`_.
+`U.S. EPA desktop display inventories, Tables 2-56 and 2-58 <https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185>`_.
 
 Ten further inventories reuse recovered elemental sulfur for 12 purchases,
 including three separate input rows for the same solid-state battery. The
