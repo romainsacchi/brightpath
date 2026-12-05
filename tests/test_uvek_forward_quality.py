@@ -419,11 +419,13 @@ def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
     assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
 
 
-def test_ferrochromium_does_not_use_relabelled_chromium():
+@pytest.mark.parametrize("target_version", ["2025", "2026"])
+def test_ferrochromium_does_not_use_relabelled_chromium(target_version):
     metal = ("bp-20d6cc6fceb46d84", "bp-2fc225951e454d7e", "bp-d41411d94bc7b3a1")
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in metal))
     before = deepcopy(original.data)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    target = replace(TARGET, technosphere=replace(TARGET.technosphere, version=target_version))
+    result = execute_background_migration(original, target, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
