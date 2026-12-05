@@ -43,6 +43,26 @@ def foreground(*exchanges):
     )
 
 
+def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
+    ids = (
+        "bp-8dbc88c61473a21a",
+        "bp-2970ebacb54711eb",
+        "bp-f66297b7077d7dc3",
+        "bp-f06cc703900ba298",
+        "bp-3df20fd7ff691da9",
+        "bp-c07001b67e6f2758",
+    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1} for key in ids))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    assert all("additional 240 mg per kg to surface water" in issue.message for issue in blocked)
+
+
 def test_controlled_wood_cogeneration_selects_allocated_plant_gate_heat():
     rows = [rule(key) for key in ("bp-2ec37c8c43061630", "bp-4ec308ff3576966c")]
     original = foreground(*({**row["source"], "type": "technosphere", "amount": i + 2} for i, row in enumerate(rows)))
@@ -2691,7 +2711,7 @@ def test_reviewed_supplier_reaches_both_uvek_releases(release):
         pytest.param("bp-71904dcfa254a7fe", "reject", id="rest-of-world-electric-warming"),
         pytest.param("bp-fd1205b7caae07b4", "reject", id="global-market-for-electric-warming"),
         pytest.param("bp-5521d1157c05c79b", "reject", id="helper-switches-from-sea-to-air"),
-        pytest.param("bp-f66297b7077d7dc3", "pending", id="landfill-regional-waste-composition"),
+        pytest.param("bp-f66297b7077d7dc3", "reject", id="indian-bof-landfill-chromium-balance"),
         pytest.param("bp-0d24d3bfb5b8395c", "reject", id="tram-track-concrete-recycling-omitted"),
         pytest.param("bp-2d2b80140d7f768a", "outside_foreground_scope", id="liquid-ammonia-unreviewed-use"),
         pytest.param("bp-b740cb9f662ab94f", "outside_foreground_scope", id="protein-credit-unreviewed-use"),
@@ -2740,7 +2760,7 @@ def test_reviewed_supplier_reaches_both_uvek_releases(release):
         pytest.param("bp-434f170fb4106a3a", "outside_foreground_scope", id="residual-landfill-unreviewed-use"),
         pytest.param("bp-121a07b9bf0b887a", "pending", id="canadian-rolling-sludge-helper-loss"),
         pytest.param("bp-0c8337f4e655b1fc", "pending", id="row-rolling-sludge-helper-loss"),
-        pytest.param("bp-f06cc703900ba298", "pending", id="bof-landfill-helper-loss"),
+        pytest.param("bp-f06cc703900ba298", "reject", id="mapochs-bof-landfill-chromium-balance"),
         pytest.param("bp-7ec4c65942aab8ac", "reject", id="coffee-beans-to-green-beans"),
         pytest.param("bp-873a146cd1f1cff2", "reject", id="geothermal-well-design"),
         pytest.param("bp-4628371ce4d1d61f", "reject", id="steel-market-drops-recovery-routing"),
@@ -4347,12 +4367,6 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
     "rule_id,amount,name,model_difference",
     [
         ("bp-247c70a55da93ad5", 2, "Lime, hydraulic, at plant", "about half the hard coal"),
-        (
-            "bp-8dbc88c61473a21a",
-            -2,
-            "Disposal, basic oxygen furnace wastes, 0% water, to residual material landfill",
-            "documented revision of chromium VI releases",
-        ),
         (
             "bp-3c693b16f61820c4",
             -2,
@@ -9143,6 +9157,9 @@ def test_clic_hot_rolling_keeps_existing_steel_and_uses_the_global_grid():
     (steel,) = [edge for edge in inputs if edge["name"].startswith("Steel,")]
     assert steel["amount"] == pytest.approx(0.05)
     assert len([edge for edge in helper["exchanges"] if edge["type"] == "biosphere"]) == 33
+    assert any("basic oxygen furnace wastes" in edge["name"].lower() for edge in inputs)
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert "unexplained row" in finding.message
 
 
 def test_clic_plant_gate_shredding_removes_native_incoming_freight():

@@ -21674,14 +21674,27 @@ electricity requirement per cubic metre. The ecoinvent model represents
 the same service with lower electricity demand at the pump.
 `Life cycle assessment of tomatoes and green beans production, figures 13 and 14 <https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf>`__
 
-The European landfill treatments for basic oxygen furnace waste and steel
-rolling sludge retain direct links to the Swiss UVEK model. Both inventories
-use the same dose of cement for solidification. UVEK's documented chromium VI
-modelling revision can materially change toxicity results. Some market helpers
-for these wastes still need review of the treatment geography or of the freight
-already included in the UVEK landfill. The report distinguishes the documented
-modelling difference from those open questions.
+The European landfill treatment for steel rolling sludge retains a direct
+link to the Swiss UVEK model. Its two chromium VI releases sum to the
+documented 1 mg per kilogram of waste. The basic oxygen furnace waste
+landfill has a different problem. The published table and the exact
+UVEK 2025 inventory both contain the two documented releases, plus an
+unexplained additional river release of about 240 mg per kilogram of
+waste. That extra row accounts for over 98% of the landfill's screened
+EF 3.1 carcinogenic toxicity. It cannot be explained by the documented
+split between river and groundwater. Withdraw the two former European
+approvals and reject the four open Indian and rest-of-world links to
+that disposal model. This is a background inventory inconsistency,
+not a conversion or import error. BrightPath does not remove, reclassify,
+or offset the release.
 `Life Cycle Inventories of Steel and Iron Processes, sections 6.1 and 6.4 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-steel-and-iron-processes.pdf.download.pdf/Life_Cycle_Inventories_of_Steel_and_Iron_Processes_2021.pdf>`__
+
+The hot-rolling helper still retains the actual native rolling process
+waste stream. Its smaller use of the landfill means the unexplained
+release accounts for about 5% of the helper's screened carcinogenic
+toxicity and less than 0.2% of its freshwater ecotoxicity. The helper
+preserves the rolling service and carries this known background
+limitation. This is not an approval for standalone disposal.
 
 The zinc-coating inventory (2041) specifies steel-rolling sludge as a
 waste stream. The Canadian, European and rest-of-world branches of its
@@ -21707,9 +21720,9 @@ The Swiss landfill is a treatment proxy, not evidence of the site's
 actual waste composition or disposal route.
 
 The Mapochs market remains blocked in the CLIC audit and Premise.
-Its composed helper does not yet retain the lorry exchanges' lognormal
-uncertainty. The source has no active formulas. The BOF waste toxicity
-question below is separate from freight uncertainty.
+Retaining lognormal uncertainty on the lorry exchanges would address
+one information-loss finding, but would not resolve the landfill's
+unexplained chromium release. No helper or UVEK exchange is changed.
 
 For Mapochs, the direct Swiss landfill candidates were also screened against
 the exact ecoinvent markets. In the matched technosphere demands, substituting
@@ -21721,7 +21734,8 @@ score to about seven times the source result and raised freshwater ecotoxicity
 by about 50%, driven by chromium to surface water and aluminium to groundwater.
 The separate collection freight accounted for less than 0.6% of each screened
 foreground indicator. These comparisons omit direct foreground emissions and
-are not full impact results. Both treatment choices remain open.
+are not full impact results. The BOF disposal proxy is rejected. The EAF
+dust treatment remains a separate blocker.
 
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
