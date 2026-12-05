@@ -110,10 +110,13 @@ def test_packaging_waste_preserves_treatment_and_wet_mass(index):
     cases = (
         ("bp-67e4b56aa18d513b", 0.00016, "Disposal, bilge oil, 90% water, to hazardous waste incineration"),
         ("bp-86d40fed1e499150", 0.00105, "Disposal, hazardous waste, 0% water, to underground deposit"),
+        ("bp-090187e1cd9f8fc7", 0.038, "Disposal, municipal solid waste, 22.9% water, to municipal incineration"),
     )
+    solvent = {**rule("bp-2d9efe8f54fd84e5")["source"], "type": "technosphere", "amount": 0.0022}
     exchanges = [
         {**identity, "type": "production", "amount": 1},
         *({**rule(key)["source"], "type": "technosphere", "amount": -mass} for key, mass, _ in cases),
+        solvent,
     ]
     owner = {**identity, "code": scope["code"], "exchanges": exchanges}
     original = foreground().replace(data=[owner])
@@ -124,7 +127,8 @@ def test_packaging_waste_preserves_treatment_and_wet_mass(index):
     assert migrated.succeeded, migrated.report.to_json()
     (converted,) = migrated.value.data
     assert [(exchange["name"], exchange["amount"]) for exchange in converted["exchanges"][1:]] == [
-        (name, mass) for _, mass, name in cases
+        *((name, mass) for _, mass, name in cases),
+        ("Solvents, organic, unspecified, at plant", 0.0022),
     ]
     assert original.data == before
     outside = original.replace(data=[{**owner, "code": "unreviewed-printing-plant"}])
@@ -166,6 +170,40 @@ def test_packaging_ink_helper_preserves_dry_mass_without_adding_diluent(rule_id)
     assert original.data == before
 
     outside = original.replace(data=[{**owner, "exchanges": [owner["exchanges"][0], {**ink, "amount": 0.0366}]}])
+    blocked = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_cardboard_packaging_keeps_southern_china_medium_voltage():
+    rule_id = "bp-989cfdaa7a5b22b0"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    owner = {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+    original = foreground().replace(data=[owner])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    migrated = execute_background_migration(original, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    converted, helper = migrated.value.data
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == 0.325
+    assert helper["location"] == "CN-CSG" and helper["unit"] == "kilowatt hour"
+    recipes = load_uvek_technosphere_resource()["recipes"]
+    actual = recipes["clic-southern-china-medium-voltage-electricity"]["inputs"]
+    southwest = recipes["clic-southwest-china-medium-voltage-electricity"]["inputs"]
+    assert [e for e in actual if e["unit"] != "kilowatt hour"] == [e for e in southwest if e["unit"] != "kilowatt hour"]
+    mix = [e["amount"] for e in actual if e["unit"] == "kilowatt hour"]
+    southwest_mix = [e["amount"] for e in southwest if e["unit"] == "kilowatt hour"]
+    assert len(mix) == 9 and sum(mix) == pytest.approx(sum(southwest_mix))
+    assert mix != southwest_mix
+    assert original.data == before
+    outside = original.replace(data=[{**owner, "code": "not-the-reviewed-cardboard-owner"}])
     blocked = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is outside
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)

@@ -18570,181 +18570,103 @@
       "fingerprint": "c037679851f38d46b433b196c5e919057eb8679e5d6dc4d5dcb1a1ac317de71d",
       "foreground_scope_evidence": [
         "CLIC published fuel-at-station foregrounds in Zenodo archive 24278693, https://zenodo.org/records/24278693",
-        "Jungbluth and Meili (2018), mineral-oil distribution, tables 9.3 and 9.4, https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf"
+        "Jungbluth and Meili (2018), mineral-oil distribution, tables 9.3 and 9.4, https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Cardboard packaging and LP:Paper packaging inputs and waste outputs)",
+        "https://zenodo.org/records/24278693 (exact archived packaging exchanges in CLIC 4084 and 4121)",
+        "https://www.bafu.admin.ch/en/municipal-waste-incineration-plants-mwi (controlled Swiss incineration of unrecyclable combustible business waste)"
       ],
       "foregrounds": [
-        {"code": "61b73ccb61b75cde18417fd50a934586","identity": ["ethanol, from forest residues, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "a0e189ff47592d01ac95c6c5c6850985","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "f57ad7d9b9796d5b45a6fcb3af9d723b","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "52d579e7aaf54eaa86be469ca67dc7af","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "34a935f81d157ea55f5263d68f37a356","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "9333b766fed18f246cbcbb9cc9be7cbf","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "627fa98a400c401d70fc618d1875e262","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "0f0f0558b6ea7739ad357a8540a8906d","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "2fb87fa3d9d9e986a5fff6fc15543f76","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "842c487732f6d04c9fe8f94111544948","identity": ["kerosene production, synthetic, from fischer tropsch process, market-average hydrogen, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "b2ba9bee1add720e9d4a31c63d114924","identity": ["diesel production, synthetic, from fischer tropsch process, market-average hydrogen, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "1df362f54e83e599dd09210083981dc2","identity": ["kerosene production, synthetic, from fischer tropsch process, market-average hydrogen, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "3ae338220a653057833b242d24bc8c0c","identity": ["diesel production, synthetic, from fischer tropsch process, market-average hydrogen, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "b8ebf022e2f301c12934bb620ed1f5fb","identity": ["liquefied petroleum gas production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "49661d03f1327650893958e016c5dd76","identity": ["kerosene production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "8d60cf9d401322bb04ffd79f99bb9a89","identity": ["diesel production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "0312f3162c0effec9f04e5986162c437","identity": ["gasoline production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "7ccd125b2e5e028252d6e623d5e14437","identity": ["liquefied petroleum gas production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "39f1b4a230b90a64a7944af5a1ec0389","identity": ["kerosene production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "06f40a3d6506a0e49c20f71eb18ac44b","identity": ["diesel production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "aa68c49a24b479804ae160a4b5952c0e","identity": ["gasoline production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "c4260222dd70a68e4284b4d165b40bcb","identity": ["ethanol, from wheat grains, energy allocation, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "4d92bbd1cca347a1395d81a8c1657e4e","identity": ["ethanol, from wheat grains, with carbon capture and storage, energy allocation, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "3a940aaa42ee1413c522e68d48beae6a","identity": ["ethanol, from wheat straw, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "ad314601e0c1de590fbb7dea2ac38538","identity": ["ethanol, from corn starch, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "76d32c2381a3aabc31684d6dd21bde36","identity": ["ethanol, from sugarbeet, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "3c31d133aacee16386e3aeabe3cc2d21","identity": ["ethanol, from sugarbeet, with carbon capture and storage, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]
-        },
-        {"code": "2bb07debf7251a9da3b93840e62ab2fe","identity": ["biodiesel, from used cooking oil, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]
-        },
-        {"code": "2b949e4aa88520a308e116c537636bdf","identity": ["biodiesel, from rapeseed oil, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]
-        },
-        {"code": "33b8df9df47c0b34459f945c741d07b8","identity": ["biodiesel, from palm oil, at fuelling station","biodiesel, vehicle grade","ID","kilogram"]
-        },
-        {"code": "68d1694aa0bd2e9b3e13cbf2c6b2a6df","identity": ["biodiesel, from algae, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]
-        },
-        {"code": "1e179b3c81b878092e9f95e0f8e73cdf","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "e80effa995484acd6db35f1056abf1d6","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "f937e0b287a2e93e7c9c939b01334848","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "583ee641187ab7f18b5a006164aa6317","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "1ece427ee500b0049e352a4233d571fa","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "e885d915d7aaa976714b8d70f6177b84","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "6a71d3700cf538b831a0620dbabc0e0d","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "ce7fe7cb6530f1bcd116e0f7ec9c9124","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "7d2ff3b463e68e2dcce2353b92a7b61d","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from electrolysis, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "dde2ef610420e302f75fd5d1bb8a88e2","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from electrolysis, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "49f22a8d16bf4d37683c387f7c9ac295","identity": ["kerosene production, synthetic, from fischer tropsch process, hydrogen from electrolysis, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]
-        },
-        {"code": "c23de92e92742a788c2bcb4c73b1379d","identity": ["diesel production, synthetic, from fischer tropsch process, hydrogen from electrolysis, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "8f608ee41a06e3d933c4da025911d99b","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "82b2906cad8bd643d8b8d7dbefeb8438","identity": ["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "f7d244ecf8e91031a81e8e11a082e497","identity": ["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "8fbd3a819962b357fd07a2ef589ccfeb","identity": ["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "e3b47b223166ced44425b55e72675837","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "321b3da57610daedb95af2fcb3c154c8","identity": ["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "a4aa09d6c1d1a2353c6614e10a127fc7","identity": ["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "cb2c278059496e1f93900a9c8d3dffc0","identity": ["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "4cc1a5bbdf655b7ef0b75a2db7a66b36","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "737814d2ec01649cff0c0f028ef21a0b","identity": ["kerosene production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "623300747df584cb8e27400788444131","identity": ["diesel production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "afd10f6bffca6519509d3f019f56b31d","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "a0abc8aaac5588ad420f4d412994f248","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "77d6bf1609629e6e6d2280bffd0357a1","identity": ["kerosene production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "a81dfad2f45b8ff93693dcc8cf5f5b61","identity": ["diesel production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "ae237e4028d3158b9836f27e0748fdc1","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "d149169f4f504bca43d81646391db41e","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "b4a3130bbbc0d9a14de7989b5ec43439","identity": ["kerosene production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "d85c8d01da10cab0e9972ba0c0d7067b","identity": ["diesel production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "02a786f5081746ecdd00101f080bd33b","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "b12adbd8ebc8f85f0e8b953e88d4847e","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "726396ef25dddf6129865227e82ea1d1","identity": ["kerosene production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "397fe8be00b68cbcc009148a0a04e91a","identity": ["diesel production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "a54cf6e6bf2cb8789be998da2ef2a197","identity": ["gasoline production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "c9f54e240d08d1c689095950a2b6914e","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "2c69e38e78461c4cdd3d1492a4683ca7","identity": ["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "e3e34dc96ba06ce552d11932e0828f07","identity": ["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "87ffc49b16808a306cb9c236aca59e74","identity": ["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "d6d9db59f05c50bf2bf5c88473a69644","identity": ["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "e68f8ff9a5eab7c395ce9d659eba4bc6","identity": ["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "9ccf7a329e954baa7613a51451655103","identity": ["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "5fba59f169f17de472f9c4c8049d60c8","identity": ["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "ce099155e6d224bd383449398b7a41d1","identity": ["liquefied petroleum gas production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "8f949e1fd5038ae675f921a9098cc009","identity": ["kerosene production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "ff8e2cecb396be3706f4eec0f7f64ddb","identity": ["diesel production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "4c767ec82c0cc208124a6b6ba227a070","identity": ["gasoline production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "534416f68127f40694f157cae435e04e","identity": ["liquefied petroleum gas production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "4fd10f910e0f21513be1405ff97b276e","identity": ["kerosene production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "7dee372a307803e80306833485184b6d","identity": ["diesel production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]
-        },
-        {"code": "bfa2f27b612d8c5c5f7918297ebc064b","identity": ["gasoline production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]
-        }
+        {"code":"61b73ccb61b75cde18417fd50a934586","identity":["ethanol, from forest residues, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"a0e189ff47592d01ac95c6c5c6850985","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"f57ad7d9b9796d5b45a6fcb3af9d723b","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"52d579e7aaf54eaa86be469ca67dc7af","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"34a935f81d157ea55f5263d68f37a356","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"9333b766fed18f246cbcbb9cc9be7cbf","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"627fa98a400c401d70fc618d1875e262","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"0f0f0558b6ea7739ad357a8540a8906d","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from wood gasification, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"2fb87fa3d9d9e986a5fff6fc15543f76","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from wood gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"842c487732f6d04c9fe8f94111544948","identity":["kerosene production, synthetic, from fischer tropsch process, market-average hydrogen, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"b2ba9bee1add720e9d4a31c63d114924","identity":["diesel production, synthetic, from fischer tropsch process, market-average hydrogen, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"1df362f54e83e599dd09210083981dc2","identity":["kerosene production, synthetic, from fischer tropsch process, market-average hydrogen, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"3ae338220a653057833b242d24bc8c0c","identity":["diesel production, synthetic, from fischer tropsch process, market-average hydrogen, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"b8ebf022e2f301c12934bb620ed1f5fb","identity":["liquefied petroleum gas production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"49661d03f1327650893958e016c5dd76","identity":["kerosene production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"8d60cf9d401322bb04ffd79f99bb9a89","identity":["diesel production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"0312f3162c0effec9f04e5986162c437","identity":["gasoline production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"7ccd125b2e5e028252d6e623d5e14437","identity":["liquefied petroleum gas production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"39f1b4a230b90a64a7944af5a1ec0389","identity":["kerosene production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"06f40a3d6506a0e49c20f71eb18ac44b","identity":["diesel production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"aa68c49a24b479804ae160a4b5952c0e","identity":["gasoline production, synthetic, from methanol, market-average hydrogen, CO2 from DAC, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"c4260222dd70a68e4284b4d165b40bcb","identity":["ethanol, from wheat grains, energy allocation, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"4d92bbd1cca347a1395d81a8c1657e4e","identity":["ethanol, from wheat grains, with carbon capture and storage, energy allocation, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"3a940aaa42ee1413c522e68d48beae6a","identity":["ethanol, from wheat straw, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"ad314601e0c1de590fbb7dea2ac38538","identity":["ethanol, from corn starch, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"76d32c2381a3aabc31684d6dd21bde36","identity":["ethanol, from sugarbeet, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"3c31d133aacee16386e3aeabe3cc2d21","identity":["ethanol, from sugarbeet, with carbon capture and storage, at fuelling station","ethanol, without water, in 99.7% solution state, vehicle grade","RER","kilogram"]},
+        {"code":"2bb07debf7251a9da3b93840e62ab2fe","identity":["biodiesel, from used cooking oil, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]},
+        {"code":"2b949e4aa88520a308e116c537636bdf","identity":["biodiesel, from rapeseed oil, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]},
+        {"code":"33b8df9df47c0b34459f945c741d07b8","identity":["biodiesel, from palm oil, at fuelling station","biodiesel, vehicle grade","ID","kilogram"]},
+        {"code":"68d1694aa0bd2e9b3e13cbf2c6b2a6df","identity":["biodiesel, from algae, at fuelling station","biodiesel, vehicle grade","RER","kilogram"]},
+        {"code":"1e179b3c81b878092e9f95e0f8e73cdf","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"e80effa995484acd6db35f1056abf1d6","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"f937e0b287a2e93e7c9c939b01334848","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"583ee641187ab7f18b5a006164aa6317","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"1ece427ee500b0049e352a4233d571fa","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"e885d915d7aaa976714b8d70f6177b84","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"6a71d3700cf538b831a0620dbabc0e0d","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from coal gasification, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"ce7fe7cb6530f1bcd116e0f7ec9c9124","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from coal gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"7d2ff3b463e68e2dcce2353b92a7b61d","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from electrolysis, economic allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"dde2ef610420e302f75fd5d1bb8a88e2","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from electrolysis, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"49f22a8d16bf4d37683c387f7c9ac295","identity":["kerosene production, synthetic, from fischer tropsch process, hydrogen from electrolysis, energy allocation, at fuelling station","kerosene, synthetic","RER","kilogram"]},
+        {"code":"c23de92e92742a788c2bcb4c73b1379d","identity":["diesel production, synthetic, from fischer tropsch process, hydrogen from electrolysis, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"8f608ee41a06e3d933c4da025911d99b","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"82b2906cad8bd643d8b8d7dbefeb8438","identity":["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"f7d244ecf8e91031a81e8e11a082e497","identity":["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"8fbd3a819962b357fd07a2ef589ccfeb","identity":["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"e3b47b223166ced44425b55e72675837","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"321b3da57610daedb95af2fcb3c154c8","identity":["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"a4aa09d6c1d1a2353c6614e10a127fc7","identity":["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"cb2c278059496e1f93900a9c8d3dffc0","identity":["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from cement plant, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"4cc1a5bbdf655b7ef0b75a2db7a66b36","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"737814d2ec01649cff0c0f028ef21a0b","identity":["kerosene production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"623300747df584cb8e27400788444131","identity":["diesel production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"afd10f6bffca6519509d3f019f56b31d","identity":["gasoline production, synthetic, from methanol, hydrogen from coal gasification, with CCS, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"a0abc8aaac5588ad420f4d412994f248","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"77d6bf1609629e6e6d2280bffd0357a1","identity":["kerosene production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"a81dfad2f45b8ff93693dcc8cf5f5b61","identity":["diesel production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"ae237e4028d3158b9836f27e0748fdc1","identity":["gasoline production, synthetic, from methanol, hydrogen from coal gasification, with CCS, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"d149169f4f504bca43d81646391db41e","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"b4a3130bbbc0d9a14de7989b5ec43439","identity":["kerosene production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"d85c8d01da10cab0e9972ba0c0d7067b","identity":["diesel production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"02a786f5081746ecdd00101f080bd33b","identity":["gasoline production, synthetic, from methanol, hydrogen from coal gasification, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"b12adbd8ebc8f85f0e8b953e88d4847e","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"726396ef25dddf6129865227e82ea1d1","identity":["kerosene production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"397fe8be00b68cbcc009148a0a04e91a","identity":["diesel production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"a54cf6e6bf2cb8789be998da2ef2a197","identity":["gasoline production, synthetic, from methanol, hydrogen from coal gasification, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"c9f54e240d08d1c689095950a2b6914e","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"2c69e38e78461c4cdd3d1492a4683ca7","identity":["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"e3e34dc96ba06ce552d11932e0828f07","identity":["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"87ffc49b16808a306cb9c236aca59e74","identity":["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"d6d9db59f05c50bf2bf5c88473a69644","identity":["liquefied petroleum gas production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"e68f8ff9a5eab7c395ce9d659eba4bc6","identity":["kerosene production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"9ccf7a329e954baa7613a51451655103","identity":["diesel production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"5fba59f169f17de472f9c4c8049d60c8","identity":["gasoline production, synthetic, from methanol, hydrogen from electrolysis, CO2 from DAC, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"ce099155e6d224bd383449398b7a41d1","identity":["liquefied petroleum gas production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"8f949e1fd5038ae675f921a9098cc009","identity":["kerosene production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"ff8e2cecb396be3706f4eec0f7f64ddb","identity":["diesel production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"4c767ec82c0cc208124a6b6ba227a070","identity":["gasoline production, synthetic, from methanol, from wood, with CCS, economic allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"534416f68127f40694f157cae435e04e","identity":["liquefied petroleum gas production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","liquefied petroleum gas, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"4fd10f910e0f21513be1405ff97b276e","identity":["kerosene production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","kerosene, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"7dee372a307803e80306833485184b6d","identity":["diesel production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","diesel, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"bfa2f27b612d8c5c5f7918297ebc064b","identity":["gasoline production, synthetic, from methanol, from wood, with CCS, energy allocation, at fuelling station","gasoline, synthetic, vehicle grade","RER","kilogram"]},
+        {"code":"d700993a39415db591fee0aa63a87383","identity":["cardboard packaging supply","cardboard packaging","GLO","kilogram"]},
+        {"code":"80984e8973395f30bfea86286662d984","identity":["paper packaging supply","paper packaging","GLO","kilogram"]}
       ],
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (published records 2246 and 2247)","https://clic.psi.ch/datasets/uranium-enriched-48-at-urenco-enrichment-plant/versions/1.0.1/ (reference-flow revision and normalization)","https://doi.org/10.1177/0957650912440549 (source publication)","Exact UVEK 2025 counterpart, Uranium, enriched 4.75%, at URENCO enrichment plant (RER), named material and waste exchanges"],"foregrounds": [{"code": "bf53ba184e572c2f093bbb704db52055","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]},{"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]}],"reason": "Both published EPR service packages inherit a separate input that agrees, after reversing the archive's bookkeeping normalization for comparison, with the named UVEK counterpart exchange. Restore that direct native supply for the recorded quantity. Preserve the published service reference, foreground normalization and separate supplies and releases. Restore the specifically documented landfill fate. Convert the archive's negative waste sign once.","target_witness": {"exchange_counts": {"biosphere": 153,"production": 1,"technosphere": 33},"identity": ["Disposal, municipal solid waste, 22.9% water, to sanitary landfill","Disposal, municipal solid waste, 22.9% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "ad98718bddc3a863aedefcb5986040dde7d84aeb6922f878425bc0dab27718c8","metadata_sha256": "6d36d1a622abcd71db9d381a959e357f5c3ae456e5427e27a166ff3d71c1466a","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The reviewed fuel-at-station models send mixed station waste to the Swiss municipal solid waste market. The distribution study distinguishes it from sanitary used water, oily runoff and separator sludge. Controlled incineration dominates the archived Swiss supplier. The native incinerator covers the same mixed waste from the receiving gate, with its domestic controls, ash handling and recovery assumptions. It omits market freight and the small alternate routes, including the legacy distribution study's landfill pathway. Local checks found less freight influence on climate and acidification than on fossil energy and particulate matter. Keep the recorded mass as a treatment demand and retain all foreground transport.",
+      "reason": "The reviewed fuel-at-station models send mixed station waste to the Swiss municipal solid waste market. The distribution study distinguishes it from sanitary used water, oily runoff and separator sludge. Controlled incineration dominates the archived Swiss supplier. The native incinerator covers the same mixed waste from the receiving gate, with its domestic controls, ash handling and recovery assumptions. It omits market freight and the small alternate routes, including the legacy distribution study's landfill pathway. Local checks found less freight influence on climate and acidification than on fossil energy and particulate matter. Keep the recorded mass as a treatment demand and retain all foreground transport. The SHIFT6m packaging records separately output mixed municipal solid waste and named hazardous waste, not a paper-only waste stream. Both records use the Swiss waste treatment market retained from the original six-producer foreground, including the China-adapted cardboard model. The native Swiss incineration service models mixed waste on a wet-mass basis. It approximates the dominant controlled incineration route and does not retain the roughly two-percent aggregate of other routes. Keep the original waste mass as positive treatment demand. The plant gate excludes separate collection, which contributed at most 17.1 percent of the source supplier score and below 0.22 percent of the matched direct-background packaging score in the 16-category EF 3.1 screen. Waste composition, recovery and residues follow the native service. This preserves the archived Swiss modelling choice and is not a Chinese waste mix.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for municipal solid waste","municipal solid waste","CH","kilogram"],"inventory_sha256": "3041905049cba81fb88f59912d436d569ccbc022e02807ecefd0d4da7ab7bf60","metadata_sha256": "281e0f8f2b829c6650a0033f8ae3aad34d54b5eb704cfc66c911d11287466809","reference_outputs": [[-1.0,true]]
         },
@@ -104474,18 +104396,20 @@
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 1415, corrected generic solvent allowance)",
         "https://doi.org/10.1021/acs.est.8b02073 (supporting Table S10, row 8)",
-        "Exact UVEK 2025 unspecified organic solvent mixture, positive kilogram at plant."
+        "Exact UVEK 2025 unspecified organic solvent mixture, positive kilogram at plant.",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Cardboard packaging and LP:Paper packaging inputs and waste outputs)",
+        "https://zenodo.org/records/24278693 (exact archived packaging exchanges in CLIC 4084 and 4121)"
       ],
       "foregrounds": [
-        {"code": "d9f63ff2dd4841d668233a7612032b3c","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
-        },
-        {"code": "clic-7748df99536946ec8fe5bef887cb4d9e","identity": ["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]
-        }
+        {"code":"d9f63ff2dd4841d668233a7612032b3c","identity":["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]},
+        {"code":"clic-7748df99536946ec8fe5bef887cb4d9e","identity":["pre-reduced vanadium pentoxide bearing magnetite production","pre-reduced vanadium pentoxide bearing magnetite","ZA","kilogram"]},
+        {"code":"d700993a39415db591fee0aa63a87383","identity":["cardboard packaging supply","cardboard packaging","GLO","kilogram"]},
+        {"code":"80984e8973395f30bfea86286662d984","identity":["paper packaging supply","paper packaging","GLO","kilogram"]}
       ],
       "native_alternative": [
         {"evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Glass exchange index 48)","https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 37)","Exact UVEK 2025 LCD glass inventory consumes the same material or service at the same aggregate amount. Exact supplier reference witnesses and EF 3.1 screening."],"exchange_match": {"amount": 0.00021,"comment": "Mapping disposition: exact. Source provider: market for solvent, organic | solvent, organic | GLO; target ecoinvent 3.12: market for solvent, organic | solvent, organic | GLO."},"foregrounds": [{"code": "1e2bfd8ca8755fa8abdeb44100d2b3ad","identity": ["glass supply","glass","GLO","kilogram"]}],"reason": "The author separately estimates unspecified organic solvent from a CRT panel-glass recipe. The native LCD glass inventory uses the same generic solvent allowance and dose. Keep its positive mass and do not merge it with the other organic chemicals or the outgoing spent solvent. Use the native unspecified blend and plant-gate boundary, not a specific solvent or an assumed groundwater release. The solvent replacement changes the original positive-input scores by less than 4.13 percent across 16 screened indicators, with direct releases and unrelated wastes excluded.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Solvents, organic, unspecified, at plant","Solvents, organic, unspecified, at plant","GLO","kilogram"],"inventory_sha256": "b9d4915117fa25bae5fe2c8e6c0a422b0045c27343afe2afd70ec2a0fb13360a","metadata_sha256": "e0fdf4d528732a0d0b3061c2c42d726ed5e1e33d4837bfa624fd0bdab5a5a38b","reference_outputs": [[1.0,true]]}}
       ],
-      "reason": "Weber Table S10 specifies an unspecified organic solvent allowance for magnetite feed preparation by mass. The published model inherits a generic proxy from pellet production and gives no solvent specification. Use the native unspecified solvent mixture for this allowance and preserve the archived mass and the separate waste flows. The native model uses a different solvent blend and stops at plant; its use is limited to this generic allowance.",
+      "reason": "Weber Table S10 specifies an unspecified organic solvent allowance for magnetite feed preparation by mass. The published model inherits a generic proxy from pellet production and gives no solvent specification. Use the native unspecified solvent mixture for this allowance and preserve the archived mass and the separate waste flows. The native model uses a different solvent blend and stops at plant; its use is limited to this generic allowance. Both SHIFT6m packaging models buy unspecified organic solvent independently of their dry offset ink. The author file reports a Swiss producer average but does not specify a chemical, blend or cleaning solvent performance. The global source and native European plant both represent an unspecified mixture of common liquid organic solvents, not a named single chemical. The UVEK plant uses its own ingredient production and removes the source mix’s upstream distribution basis. Preserve the recorded mass and keep the ink, chemical and waste rows separate. Do not use this as an approved substitute for a named diluent.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for solvent, organic","solvent, organic","GLO","kilogram"],"inventory_sha256": "2405487bce376230f4a8639b2b1d18e0be6912a351e2727c6598d265a92f475e","metadata_sha256": "e0b74def0adc25a5d2d1c521ff6b50c55760c2dfb12e1ca4352d0f2825f443fc","reference_outputs": [[1.0,true]]
         },
@@ -355502,17 +355426,30 @@
     },
     "bp-989cfdaa7a5b22b0": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from high to medium voltage","electricity, medium voltage","CN-CSG","kilowatt hour"],"inventory_sha256": "718e9e7d1b8051812d353a6a0295b44cfa59ca9d4bd8164b007e2542a8dbbb67","metadata_sha256": "ff6e838d9b40b5e799df4f7cf7dd9cfcfc154a35a06655c408272d569e618356","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 25},"identity": ["Transmission network, electricity, medium voltage","Transmission network, electricity, medium voltage","CH","kilometer"],"inventory_sha256": "f7b934f9a54c83a9974ba919e17bf5467cfd1cf3fb02c50f18e62ff4a83b3b4f","metadata_sha256": "567143f2b39f387a7d61054e754bf47ec81ce2c54cd04050fe4bfc76749b5660","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["electricity voltage transformation from high to medium voltage","electricity, medium voltage","CN-CSG","kilowatt hour"],"inventory_sha256":"718e9e7d1b8051812d353a6a0295b44cfa59ca9d4bd8164b007e2542a8dbbb67","metadata_sha256":"ff6e838d9b40b5e799df4f7cf7dd9cfcfc154a35a06655c408272d569e618356","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":4,"production":1,"technosphere":2},"identity":["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256":"431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256":"843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":11,"production":1,"technosphere":25},"identity":["Transmission network, electricity, medium voltage","Transmission network, electricity, medium voltage","CH","kilometer"],"inventory_sha256":"f7b934f9a54c83a9974ba919e17bf5467cfd1cf3fb02c50f18e62ff4a83b3b4f","metadata_sha256":"567143f2b39f387a7d61054e754bf47ec81ce2c54cd04050fe4bfc76749b5660","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":14},"identity":["Electricity mix","Electricity mix","CN","kilowatt hour"],"inventory_sha256":"0f8f0b1e7433739c37af05095fe2704851622434740913f26eacd4852696b3a6","metadata_sha256":"900c406c5241401a87a5268071811957b04de031298e74011ae7e68530d934fa","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["Electricity, at wind farm","Electricity, at wind farm","RER","kilowatt hour"],"inventory_sha256":"04713ec0b89423a005e0e9a1967eb8a4899d79fb2ecfe81d912b366a07b481b6","metadata_sha256":"b46e34dcdc0c545e76bfafad49199acf8912423aad6718ae518ce7cabc7d998f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["Electricity, from natural gas","Electricity, from natural gas","JP","kilowatt hour"],"inventory_sha256":"79bda59f054ea8cef87ed3faf46ea96a832c9f2deb8292ed2a9a03978d51be46","metadata_sha256":"26bc971214e70871321b59a0fc0225f18cc01ce5283a189d5d95d82fb8ac9669","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["Electricity, hard coal, at power plant","Electricity, hard coal, at power plant","CN","kilowatt hour"],"inventory_sha256":"9e6cbbae73ef76f08196bad7f4985c64bb610997615897e4a51cf85644f947c8","metadata_sha256":"15e49a584d1bd434c37d8654c407e945111ebdb9a2be784567444e10da1ec3c5","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":4,"production":1,"technosphere":2},"identity":["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CN","kilowatt hour"],"inventory_sha256":"a143c8f5e1b2944abdd06efe9fedb31bece18af3babd2c614c28e65e9f3fc458","metadata_sha256":"bd775b63eb564f53044d14aa4b30452b4217dfcc3746ac20c4a29d194d3002c7","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":16,"production":1,"technosphere":4},"identity":["Electricity, hydropower, at pumped storage power plant","Electricity, hydropower, at pumped storage power plant","CN","kilowatt hour"],"inventory_sha256":"cb30d8dba39a59424e8cf0bb497f8e1bc22f4003cfed7ba9f80643b6670b44c5","metadata_sha256":"ed2024f81361a4b218616b15ef7a400f9ab9c8afd407d8b09ba2bef951134e6b","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant","Electricity, hydropower, at reservoir power plant","FI","kilowatt hour"],"inventory_sha256":"75f67d1aa60f011608e5a5f929a09f2a305efc3d5c347a657b0a1840b4903b93","metadata_sha256":"906a227a508cba79ac9337f3da3d1e7cb50b5d2f85b06526eb5dc59967ca0a44","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":2},"identity":["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","RER","kilowatt hour"],"inventory_sha256":"11f38adb400cf64abdad6536397a2fe94e4e59556e3674a7a40adbf6619c03c0","metadata_sha256":"831044bf5782394a067a8016140eb727e36a34fd41682a4d43be8d6f4d767ef1","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256":"cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256":"45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":8,"production":1,"technosphere":34},"identity":["Electricity, nuclear, at power plant pressure water reactor","Electricity, nuclear, at power plant pressure water reactor","CN","kilowatt hour"],"inventory_sha256":"98857b5d421b5991363b854e68c14221b3ba62fdc0a683015125db09633456a7","metadata_sha256":"c173748aff1928635054afff8d2a6c3a8f68d40305d9a81e95115e03989b7220","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["Electricity, oil, at power plant","Electricity, oil, at power plant","FI","kilowatt hour"],"inventory_sha256":"9f08261a03f271231193ac28a5385e039db61b53cbc238d57ed76e5779d3a816","metadata_sha256":"57ad5178cfefe6831ce46f4272e3f1f12749a86bca4751eea860b1a7eb7394c5","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":3,"production":1,"technosphere":29},"identity":["Electricity, production mix photovoltaic, at plant","Electricity, production mix photovoltaic, at plant","CN","kilowatt hour"],"inventory_sha256":"93ea721398b179fe93c93123752ee0c078a210ba9b5c517980b259ac35eedcd0","metadata_sha256":"4c0a80cb48ba210d6ad325326c1ae0b56e244395c6270d8fd7e3b8a820c36dec","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":2,"production":1,"technosphere":5},"identity":["Sulphur hexafluoride, liquid, at plant","Sulphur hexafluoride, liquid, at plant","RER","kilogram"],"inventory_sha256":"082f56cf3266712bc2fd9bfa408a09666aabb32f749ce92f5de2eb26c93b3279","metadata_sha256":"0a4dac59b502598f9844aa6b854583654c14a6c6d50036d8a13a9ce6cee595b7","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":20},"identity":["Transmission network, electricity, high voltage","Transmission network, electricity, high voltage","CH","kilometer"],"inventory_sha256":"71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54","metadata_sha256":"96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "reject",
-      "family": "delivered electricity grid geography",
-      "fingerprint": "ad252c9f1989842b2e3ef09b4804d9bf236a61ecfb626255c0ed40bab26014e5",
-      "reason": "The ecoinvent market uses the specified local electricity supply or market. The UVEK candidate draws its power from a differently scoped grid mix. The proposal would replace the location-specific generation and delivery basis.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Southern China medium-voltage electricity for packaging",
+      "fingerprint": "e393e9bb1b46b15b22face6fc2e1d999fc24c1de8950aeafcbeacd36356ae62e",
+      "recipe_alternative": {"evidence":["https://doi.org/10.17632/w3gyzc4x5s.1 (SHIFT6m LP:Cardboard packaging electrical demand and China adaptation)","https://zenodo.org/records/24278693 (CLIC 4084 exact Southern China supplier)","https://obor.nea.gov.cn/v_country/getData.html?id=1124&status=2&webSiteId=2 (the five China Southern Power Grid areas)","https://zenodo.org/records/20344652 (Xiong et al., 2023 provincial generation and transfers, workbooks 3 and 5)","https://support.ecoinvent.org/ecoinvent-version-3.12 (2023 regional electricity data update)","Exact UVEK 2025 Chinese high- and medium-voltage network inventories and native generation proxies. Read-only EF 3.1 supplier screen."],"exchange_match":{"amount":0.325,"comment":"Mapping disposition: exact. Source provider: market for electricity, medium voltage | electricity, medium voltage | CN-CSG; target ecoinvent 3.12: market for electricity, medium voltage | electricity, medium voltage | CN-CSG."},"fingerprint":"fd46b69e39c25059b8a3cf939ffea28b1673ff79a1cc697d5c3347097cb439f9","foregrounds":[{"code":"d700993a39415db591fee0aa63a87383","identity":["cardboard packaging supply","cardboard packaging","GLO","kilogram"]}],"reason":"The original SHIFT6m electricity requirement is a positive medium-voltage demand. The China-adapted cardboard inventory expressly changes its supplier from Switzerland to the China Southern Grid. Keep the recorded kilowatt-hours. Use the public five-province regional consumption mix with native Chinese delivery and documented generation proxies. The stand-alone supplier climate score is about five percent lower than the exact ecoinvent reference, but other indicators differ materially, especially particulates, acidification and human toxicity. The approval preserves the specified region and voltage, not equivalent indicator scores or a site-specific power contract.","recipe_id":"clic-southern-china-medium-voltage-electricity"},
+      "reason": "The original SHIFT6m electricity requirement is a positive medium-voltage demand. The China-adapted cardboard inventory expressly changes its supplier from Switzerland to the China Southern Grid. Keep the recorded kilowatt-hours. Use the public five-province regional consumption mix with native Chinese delivery and documented generation proxies. The stand-alone supplier climate score is about five percent lower than the exact ecoinvent reference, but other indicators differ materially, especially particulates, acidification and human toxicity. The approval preserves the specified region and voltage, not equivalent indicator scores or a site-specific power contract.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CN-CSG","kilowatt hour"],"inventory_sha256": "7deb39405d1941f3f3149cf21aaeaa430f0e63f605f4a241ab702cec308ddce9","metadata_sha256": "6791134e3912c4d51cdf2b7fc8d42fcd8fa0b2dcf481e2c82946adbb9863b060","reference_outputs": [[1.0,true]]
         },

@@ -23535,9 +23535,23 @@ most 2.7% of the bilge oil supplier score and 12.4% of the underground
 deposit supplier score. For either packaging inventory each omission is
 below 0.02% of the matched direct-background score. Those figures do not
 describe the full system or differences between the databases' treatment
-inventories. The source also includes a mix of municipal waste treatment
-routes. That separate exchange stays blocked.
+inventories.
 `Original SHIFT6m packaging inventories, waste output rows <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+Both packaging records also buy unspecified organic solvent and send
+mixed municipal waste to Swiss treatment. The solvent is an independent
+foreground input, not a correction to the ink dose. The native generic
+mixture preserves the solvent mass and uses its own ingredient chains
+and plant-gate boundary. The native Swiss incinerator approximates the
+dominant municipal waste treatment. It omits collection and the roughly
+2% of the source waste mix sent to other treatment routes. In the EF 3.1
+screen, lost collection reached at most 17.1% of the source supplier
+score and less than 0.22% of the matched direct-background packaging
+score. The packaging inventories keep the Swiss municipal waste
+assumption, including the China-adapted cardboard case. This is not an
+approval for a Chinese waste mix or an isolated paper waste stream.
+`SHIFT6m packaging inventories, solvent and waste exchanges <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Swiss municipal waste incineration <https://www.bafu.admin.ch/en/municipal-waste-incineration-plants-mwi>`_.
 
 Both packaging models buy offset ink without its carrier and record
 organic solvent separately. The native UVEK ink includes its carrier,
@@ -23558,6 +23572,30 @@ inks or to a kilogram of ready-to-use diluted ink.
 `ecoinvent release 3.2, chemicals in solution <https://support.ecoinvent.org/ecoinvent-version-3.2>`_,
 `Legacy alkyd reference and solution masses, Tables 8.1–8.2 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_,
 `Original SHIFT6m packaging, ink and solvent rows <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The China-adapted cardboard record keeps the original medium-voltage
+kilowatt-hours but specifies the Southern China grid. A regional helper
+reuses the same UVEK generation models and Chinese delivery overheads
+as the Southwest China helper. It changes only the generation shares,
+using published provincial generation and 2023 interprovincial transfers
+for Guangdong, Guangxi, Guizhou, Yunnan and Hainan. The calculation pools
+local generation and imports per province and weights the mix by demand
+after exports. The supplier climate score is about 5% below the exact
+source reference. Other indicators, notably particulates, acidification
+and human toxicity, still differ substantially. The helper preserves
+the requested region and voltage without claiming equivalent impacts.
+`Original SHIFT6m electricity exchange <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`Xiong et al., provincial generation and transfer workbooks <https://zenodo.org/records/20344652>`_.
+
+The remaining Swiss non-gas heat link stays blocked. The source market
+description refers to a historical oil-heavy mix, but recovered heat
+from municipal waste incineration supplies more than 90% of its active
+inputs. Replacing the full market with the native recovered-heat service
+would remove the other heat supplies and reduce the supplier's climate
+score by about 77%. The largest change in the matched direct-background
+packaging comparison is about 3.2%. A better match should represent the
+remaining heat sources without replacing the separate natural gas demand.
+`Exact source heat market documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8048>`_.
 
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a
