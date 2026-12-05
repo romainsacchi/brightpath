@@ -65,6 +65,41 @@ def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     assert original.data == before
 
 
+@pytest.mark.parametrize("rule_id", ["bp-d4aedff52556584b", "bp-8e95d70b22a728c6"])
+def test_packaging_rosin_approval_does_not_extend_to_solder_flux(rule_id):
+    (scope,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    chemistry = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.0052}
+
+    def document(code, key):
+        identity = dict(zip(fields, key, strict=True))
+        owner = {
+            **identity,
+            "code": code,
+            "exchanges": [{**identity, "type": "production", "amount": 1}, chemistry],
+        }
+        return foreground().replace(data=[owner])
+
+    original = document(scope["code"], scope["identity"])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    migrated = execute_background_migration(original, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    (converted,) = migrated.value.data
+    assert converted["exchanges"][1]["name"] == "Rosin size, in paper production, at plant"
+    assert converted["exchanges"][1]["amount"] == 0.0052
+    assert original.data == before
+
+    solder = document(
+        "clic-74184dfcaf354b8da15aa0e85b339896",
+        ("solder paste supply", "solder paste", "GLO", "kilogram"),
+    )
+    blocked = execute_background_migration(solder, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is solder and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
     groups = {
         "Paper, woodcontaining, LWC, at plant": (

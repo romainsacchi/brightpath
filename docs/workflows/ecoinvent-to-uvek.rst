@@ -23497,9 +23497,31 @@ film extrusion supplier already approved for other finished-film
 purchases. Keep the positive kilograms. The native inventory omits
 delivery from the film factory to the casting plant. The existing
 screen puts finished-film freight below 10% of the source market
-score in each EF 3.1 category. The inventory's separate chrysotile
-exchange remains open.
-`RAWCLIC aluminium workbook, PR9_Al_CN Casting row 80 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+score in each EF 3.1 category. Chrysotile remains open for both the
+Chinese electrolytic refining and ingot casting inventories (4370 and
+4371). The original workbook records positive kilograms of the delivered
+mineral. The native quarry product is a match at the plant gate, but
+the source market has separate customer freight across five mode
+groups. Removing that freight accounts for up to 77% of the source
+supplier score in the EF 3.1 screen. This is a supplier comparison, not
+the effect on the full aluminium inventories. The public workbook
+does not give delivery routes, so the delivered link remains blocked.
+`RAWCLIC aluminium workbook, PR9_Al_CN rows 57 and 78 and the casting film row 80 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+SHIFT6m paper and cardboard packaging (4121 and 4084) use rosin for
+paper sizing. The original deposit specifies the European supplier and
+the same positive dose in both activities. The published cardboard
+record changes the supplier region to RoW for its Chinese variant.
+The native European plant retains the legacy formulation. The RoW
+market's dominant supplier uses the same aggregate recipe but different
+caustic sources, and the market also contains a small tall-oil coproduct
+share. The two approvals keep each recorded dose and omit separate
+finished-product freight. That freight reaches at most 3.2% of the
+European supplier score and 8.2% of the RoW supplier score in the EF 3.1
+screen. Supplier scores differ for other reasons, including the upstream
+soap supply. The approvals do not apply to the solder-paste case (4142),
+where paper sizing is used as a proxy for a different function.
+`Original SHIFT6m deposit, LP:Paper packaging, LP:Cardboard packaging and LP:Solder paste <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a

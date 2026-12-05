@@ -333992,16 +333992,115 @@
       }
     },
     "bp-8e95d70b22a728c6": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "f5a57e7122c58235fb2f2b5d78c9b924f23f72392c679ce81850105b12ebd202",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "disposition": "keep",
+      "family": "SHIFT6m packaging rosin sizing",
+      "fingerprint": "4934ae959082f6a63be56bcf7ac053c3c24bed002efe03d89cde40356ccb1345",
+      "reason": "This SHIFT6m packaging model buys paper-sizing rosin from an original European link by positive kilogram. The native European formulation uses the same legacy soap and caustic input model and preserves all recorded kilograms. The archive regionalises this purchase to RoW for China. The dominant RoW supplier retains the same aggregate soap and caustic recipe as Europe but changes the caustic supply geography. A small tall-oil coproduct share, regional supply and delivery do not carry over. The plant-gate match omits that finished-product freight, which contributes at most 8.2 percent of the source market score across the 16 EF 3.1 categories. The source and native models differ in upstream soap and caustic sourcing. Do not apply to solder flux, an identified tall-oil product or a specified customer delivery. Evidence: https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Paper packaging and LP:Cardboard packaging rosin sizing exchanges) | https://zenodo.org/records/24278693 (published CLIC packaging and solder-paste records) | https://patentimages.storage.googleapis.com/a5/90/c7/3adfc00fd349a6/EP0292124B1.pdf#page=2 (paper rosin soap compared with rosin dispersions) | Exact local inventory references, regional production mixes and read-only EF 3.1 delivery screen.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for rosin size, for paper production","rosin size, for paper production","RoW","kilogram"],"inventory_sha256": "f8a669e16ee5f48266740e543b11d6f9f4e2b01552737cbb6397597ad5cb1d4b","metadata_sha256": "fdf51bc1f6cbbd272ece9e4ee9ce535b226d7d11d41dbb94d07bf116e967ce07","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "market for rosin size, for paper production",
+            "rosin size, for paper production",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "f8a669e16ee5f48266740e543b11d6f9f4e2b01552737cbb6397597ad5cb1d4b",
+          "metadata_sha256": "fdf51bc1f6cbbd272ece9e4ee9ce535b226d7d11d41dbb94d07bf116e967ce07",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Rosin size, in paper production, at plant","Rosin size, in paper production, at plant","RER","kilogram"],"inventory_sha256": "a5d8d038d0b43155b71f34504cacf5cdd320260952a24bf245d33c24fd6fd486","metadata_sha256": "8a99ea13ce4b94b86ba8c9e52635ebe4448734cf1a2598613fd9d0e4d3b35855","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Rosin size, in paper production, at plant",
+            "Rosin size, in paper production, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "a5d8d038d0b43155b71f34504cacf5cdd320260952a24bf245d33c24fd6fd486",
+          "metadata_sha256": "8a99ea13ce4b94b86ba8c9e52635ebe4448734cf1a2598613fd9d0e4d3b35855",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
-      }
+      },
+      "confidence": "medium",
+      "foregrounds": [
+        {
+          "code": "d700993a39415db591fee0aa63a87383",
+          "identity": [
+            "cardboard packaging supply",
+            "cardboard packaging",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "foreground_scope_evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Paper packaging and LP:Cardboard packaging rosin sizing exchanges)",
+        "https://zenodo.org/records/24278693 (published CLIC packaging and solder-paste records)",
+        "https://patentimages.storage.googleapis.com/a5/90/c7/3adfc00fd349a6/EP0292124B1.pdf#page=2 (paper rosin soap compared with rosin dispersions)",
+        "Exact local inventory references, regional production mixes and read-only EF 3.1 delivery screen."
+      ],
+      "dependency_witnesses": [
+        {
+          "role": "source",
+          "identity": [
+            "tall oil refinery operation",
+            "rosin size, for paper production",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "164cf5ffb54dad7e2eda5340db063edb1dbea1b7ea8df14bed141d94196b4c4e",
+          "metadata_sha256": "25b35a20cb790f20f172438654ea9764cab36f43e74d17b6ff0231f8a52d9fd7",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 46,
+            "biosphere": 93
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        {
+          "role": "source",
+          "identity": [
+            "rosin size production, for paper production",
+            "rosin size, for paper production",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "9dac8db7edb23429d338b808bbd96fd26783c9605c43612d79aeabefe4d7a5ed",
+          "metadata_sha256": "9bd77b3dbcf6216a8b7abbd28e0c01907680f6b6a57c776fe7e3878dfc36311a",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      ]
     },
     "bp-8e9f00779494e75b": {
       "confidence": "medium",
@@ -492287,16 +492386,93 @@
       }
     },
     "bp-d4aedff52556584b": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "6c36ba99e758a71d6053a6d0f3b835e5d8154225e804e071cd6ce766ab9ce66b",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "disposition": "keep",
+      "family": "SHIFT6m packaging rosin sizing",
+      "fingerprint": "450056030f6e6789a6e553ca21d71784e86bc332e9e18a568c92097522a5297e",
+      "reason": "This SHIFT6m packaging model buys paper-sizing rosin from an original European link by positive kilogram. The native European formulation uses the same legacy soap and caustic input model and preserves all recorded kilograms. The source European market buys only from the equivalent European plant and adds customer freight. The plant-gate match omits that finished-product freight, which contributes at most 3.2 percent of the source market score across the 16 EF 3.1 categories. The source and native models differ in upstream soap and caustic sourcing. Do not apply to solder flux, an identified tall-oil product or a specified customer delivery. Evidence: https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Paper packaging and LP:Cardboard packaging rosin sizing exchanges) | https://zenodo.org/records/24278693 (published CLIC packaging and solder-paste records) | https://patentimages.storage.googleapis.com/a5/90/c7/3adfc00fd349a6/EP0292124B1.pdf#page=2 (paper rosin soap compared with rosin dispersions) | Exact local inventory references, regional production mixes and read-only EF 3.1 delivery screen.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for rosin size, for paper production","rosin size, for paper production","RER","kilogram"],"inventory_sha256": "23f6db3a3171fa60c36d7d76acec105da3c1fe820177d6eade2387cc17ae890c","metadata_sha256": "c5ba4137fe0ab76c876e88182d2e9beeeea5f1ce2183dd37a6693ced473953b8","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for rosin size, for paper production",
+            "rosin size, for paper production",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "23f6db3a3171fa60c36d7d76acec105da3c1fe820177d6eade2387cc17ae890c",
+          "metadata_sha256": "c5ba4137fe0ab76c876e88182d2e9beeeea5f1ce2183dd37a6693ced473953b8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Rosin size, in paper production, at plant","Rosin size, in paper production, at plant","RER","kilogram"],"inventory_sha256": "a5d8d038d0b43155b71f34504cacf5cdd320260952a24bf245d33c24fd6fd486","metadata_sha256": "8a99ea13ce4b94b86ba8c9e52635ebe4448734cf1a2598613fd9d0e4d3b35855","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Rosin size, in paper production, at plant",
+            "Rosin size, in paper production, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "a5d8d038d0b43155b71f34504cacf5cdd320260952a24bf245d33c24fd6fd486",
+          "metadata_sha256": "8a99ea13ce4b94b86ba8c9e52635ebe4448734cf1a2598613fd9d0e4d3b35855",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
-      }
+      },
+      "confidence": "medium",
+      "foregrounds": [
+        {
+          "code": "80984e8973395f30bfea86286662d984",
+          "identity": [
+            "paper packaging supply",
+            "paper packaging",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "foreground_scope_evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Paper packaging and LP:Cardboard packaging rosin sizing exchanges)",
+        "https://zenodo.org/records/24278693 (published CLIC packaging and solder-paste records)",
+        "https://patentimages.storage.googleapis.com/a5/90/c7/3adfc00fd349a6/EP0292124B1.pdf#page=2 (paper rosin soap compared with rosin dispersions)",
+        "Exact local inventory references, regional production mixes and read-only EF 3.1 delivery screen."
+      ],
+      "dependency_witnesses": [
+        {
+          "role": "source",
+          "identity": [
+            "rosin size production, for paper production",
+            "rosin size, for paper production",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "f7c82b5ee7f37d7f77a0885206ad79c3dfbe9cf9ed81d99bddb8e3f0e96367d1",
+          "metadata_sha256": "1ff8d55c5fe2f421127a1d02a8e87baccc6ab2ff48d22871aebcc2fe65b91470",
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      ]
     },
     "bp-d4b181a11b038446": {
       "confidence": "medium",
