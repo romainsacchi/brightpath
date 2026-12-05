@@ -61,6 +61,34 @@ def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
     assert all(decisions[key]["disposition"] == "keep" for key in ("bp-1001fdf1a6a2bcf1", "bp-389dc186ea4ec558"))
 
 
+def test_european_solvent_coproducts_keep_their_butane_oxidation_route():
+    cases = {
+        "bp-bfe00070034b0d6e": "xx Acetone from butane, at plant",
+        "bp-65865ad23a1175ab": "Ethyl acetate from butane, at plant",
+        "bp-d9e8efac18f61577": "Methyl ethyl ketone from butane, at plant",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in cases))
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    moved = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    assert [(e["name"], e["location"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, "RER", 1.25) for name in cases.values()
+    ]
+    assert original.data == before
+
+
+def test_mixed_butene_does_not_substitute_a_different_producer_route():
+    rejected = ("bp-d4f9fb364dce9075", "bp-bcac022364c22bf5", "bp-4ae660003ece6069", "bp-984cd9ea35fc90dd")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    findings = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in findings} == set(rejected)
+    assert all(issue.details["disposition"] == "reject" for issue in findings)
+
+
 def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     carbide = "Calcium carbide, technical grade, at plant"
     cases = (
@@ -3237,7 +3265,6 @@ def test_reviewed_supplier_reaches_both_uvek_releases(release):
         pytest.param("bp-a138001dc732d3fa", "reject", id="separative-work-to-facility-construction"),
         pytest.param("bp-fce1b7a9006ecb3c", "reject", id="single-xylene-isomer-to-mixed-xylenes"),
         pytest.param("bp-3791123404491680", "reject", id="calcium-nitrate-product-to-nitrogen-mass"),
-        pytest.param("bp-d9e8efac18f61577", "pending", id="ketone-coproduct-grade-unverified"),
         pytest.param("bp-1d4fe875f2a9680b", "reject", id="forestry-machine-to-telecom-equipment"),
         pytest.param("bp-18773e6a6e4e7a95", "reject", id="waterworks-construction-capacity"),
         pytest.param("bp-417260ee2d49fd3f", "reject", id="ip-core-videoconference-to-subscriber-access"),

@@ -175260,10 +175260,10 @@
       }
     },
     "bp-4ae660003ece6069": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "disposition": "reject",
+      "family": "mixed butenes from different specified production routes",
       "fingerprint": "1a159d45aecc4d4f66b0d374732e316ba0b463537667deb1937c60f1c815f181",
-      "reason": "The source supplies mixed butenes from a regional olefins or propylene plant. The European UVEK inventory lists butene isomers but does not give their compatible blend or the production route for this reference. Both the mixture and the proxy need checking.",
+      "reason": "The named propylene process uses propane dehydrogenation and assigns burden to its mixed-butene coproduct. The native European mixed-olefin inventory uses an older steam-cracker eco-profile and does not preserve the specified production route or coproduct allocation. Its mixed-isomer label alone does not establish the operated composition. Keep these producer links blocked. This does not reopen the unrelated extractive-distillation cases or change the scoped PVDF purchases. Evidence: https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (Table 4.13, contemporary PlasticsEurope cracking products) and exact local supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 116},"identity": ["propylene production, from propane dehydrogenation","butene, mixed","RoW","kilogram"],"inventory_sha256": "268b9448360c9c5404937782cf6ebe8b3ec81c6715aa7ab0e95da99adcb1fea3","metadata_sha256": "a84c19326978fa33737bb58d45571a9f96d64b2ce4714379f9feb7bc6094a6f2","reference_outputs": [[1.0,true]]
         },
@@ -236960,24 +236960,19 @@
     },
     "bp-65865ad23a1175ab": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for butane","butane","RU","kilogram"],"inventory_sha256": "b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256": "e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256": "9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256": "a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for butane","butane","RU","kilogram"],"inventory_sha256":"b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256":"e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "5b9f81890839ab87ff0a702d08b12e677f46354cb6361bb51b7983532775e333",
-      "reason": "UVEK supplies ethyl acetate from ethanol and acetic acid, while the source recovers it from butane oxidation. The source does not specify the recovered ester grade. The candidate's copied identifier also conflicts with its ethyl acetate formula.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "European n-butane oxidation solvent coproduct",
+      "fingerprint": "26183ccab35977e92591cbca53dddc31a17805c000261b057a6b0c49f98479a0",
+      "reason": "Match the positive kilogram of European ethyl acetate recovered at the gate from the n-butane oxidation coproduct route. Use the specific native endpoint Ethyl acetate from butane, at plant, whose upstream inputs and metadata identify butane oxidation rather than a generic solvent producer. The native model uses a propane–butane refinery feed proxy and mass-balance allocation. The source uses specifically supplied butane, its own coproduct allocation and a separate wastewater model. Inbound freight and energy use also differ. This is not a delivered market, a specified trace-impurity grade, or an approval for the old generic target. Evidence: https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (Section 6.5, separated coproducts and legacy process boundaries) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (contemporary n-butane oxidation inventory structure) | Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference flows, regional upstream chains and format catalog.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","ethyl acetate","RER","kilogram"],"inventory_sha256": "66a93656909aaf06d1b25d2e0bcd57ab4dff7d6bfb279c37567b948aeeca53c6","metadata_sha256": "02770785889d3f84aa16cd6338ec2dc419ff2b2c9941f3f41ccab3687329359c","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Ethyl acetate from butane, at plant","Ethyl acetate from butane, at plant","RER","kilogram"],"inventory_sha256":"1daa5bd7ae0110816be81338901aa5641f9869209261f700b83f29b910cbbe84","metadata_sha256":"a3d9c9ccf84e32b55489b90fe9859282895bb92542c487a0d98d42c3d9e02cb2","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-65870272d0634113": {
@@ -354798,10 +354793,10 @@
       }
     },
     "bp-984cd9ea35fc90dd": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "disposition": "reject",
+      "family": "mixed butenes from different specified production routes",
       "fingerprint": "d3dcb6b34645647e62a42907ff7c0588014982b908d3394362790f8d82cd7f4f",
-      "reason": "The source supplies mixed butenes from a regional olefins or propylene plant. The European UVEK inventory lists butene isomers but does not give their compatible blend or the production route for this reference. Both the mixture and the proxy need checking.",
+      "reason": "The named propylene process uses propane dehydrogenation and assigns burden to its mixed-butene coproduct. The native European mixed-olefin inventory uses an older steam-cracker eco-profile and does not preserve the specified production route or coproduct allocation. Its mixed-isomer label alone does not establish the operated composition. Keep these producer links blocked. This does not reopen the unrelated extractive-distillation cases or change the scoped PVDF purchases. Evidence: https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (Table 4.13, contemporary PlasticsEurope cracking products) and exact local supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["propylene production, from propane dehydrogenation","butene, mixed","US","kilogram"],"inventory_sha256": "fc99bf4ae3975bc2095ef12ed027628f5119bb795637526cabba53c6f81e17d5","metadata_sha256": "03d1ad32e299cd7f92f2fe794b38a8d77223c7aa4149079902a30338f24ef804","reference_outputs": [[1.0,true]]
         },
@@ -438195,10 +438190,10 @@
       }
     },
     "bp-bcac022364c22bf5": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "disposition": "reject",
+      "family": "mixed butenes from different specified production routes",
       "fingerprint": "02efe04152ec901bb0db0c1af37f970bafbf6e4a4e7e54d11c17b728ffd312bc",
-      "reason": "The source supplies mixed butenes from a regional olefins or propylene plant. The European UVEK inventory lists butene isomers but does not give their compatible blend or the production route for this reference. Both the mixture and the proxy need checking.",
+      "reason": "The named propylene process uses propane dehydrogenation and assigns burden to its mixed-butene coproduct. The native European mixed-olefin inventory uses an older steam-cracker eco-profile and does not preserve the specified production route or coproduct allocation. Its mixed-isomer label alone does not establish the operated composition. Keep these producer links blocked. This does not reopen the unrelated extractive-distillation cases or change the scoped PVDF purchases. Evidence: https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (Table 4.13, contemporary PlasticsEurope cracking products) and exact local supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["propylene production, from propane dehydrogenation","butene, mixed","CN","kilogram"],"inventory_sha256": "2f297fd2e2e8cf14efb62f955ec3801a43927024c54c98421dcd1f3c4ea536af","metadata_sha256": "45f6947dff0ec0320c51e5a8766b907eaeb0f7cd803a3ffe75ac518eaf92c72d","reference_outputs": [[1.0,true]]
         },
@@ -445967,20 +445962,19 @@
     },
     "bp-bfe00070034b0d6e": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for butane","butane","RU","kilogram"],"inventory_sha256": "b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256": "e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        }
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for butane","butane","RU","kilogram"],"inventory_sha256":"b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256":"e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "1efea5fa583ce0e7cd06438f728aa46e7a487973da34cc03607840a51561710f",
-      "reason": "The source allocates acetone to an oxidation coproduct. UVEK supplies a European aggregate acetone inventory. The source documentation does not establish the grade of the separated coproduct or the representativeness of the aggregate production route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "European n-butane oxidation solvent coproduct",
+      "fingerprint": "12a5f52991faaa236826cdbaf127884416c0388d2fed7e9f537d872ccf986882",
+      "reason": "Match the positive kilogram of European acetone, liquid recovered at the gate from the n-butane oxidation coproduct route. Use the specific native endpoint xx Acetone from butane, at plant, whose upstream inputs and metadata identify butane oxidation rather than a generic solvent producer. The native model uses a propane–butane refinery feed proxy and mass-balance allocation. The source uses specifically supplied butane, its own coproduct allocation and a separate wastewater model. Inbound freight and energy use also differ. This is not a delivered market, a specified trace-impurity grade, or an approval for the old generic target. Evidence: https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (Section 6.5, separated coproducts and legacy process boundaries) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (contemporary n-butane oxidation inventory structure) | Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference flows, regional upstream chains and format catalog.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","acetone, liquid","RER","kilogram"],"inventory_sha256": "29ac77283d40fca95d60a9249014848b36e288816b903ed5f048caa4f69a1afe","metadata_sha256": "3281713bdad8af34cc4d3366313cd3c5612e3cab2c1b5be4227e2c738f5e4d55","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256": "f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256": "74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetone from butane, at plant","xx Acetone from butane, at plant","RER","kilogram"],"inventory_sha256":"ac01aea8ed53c70e8960d60843b27728c58159485036443c2a77273b37c42784","metadata_sha256":"f97dd25e6046e7b5ce220953f28e52822a1d55f937de53dfecdf67d9a951bbd7","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-bfe1fb86257001f9": {
@@ -492854,10 +492848,10 @@
       }
     },
     "bp-d4f9fb364dce9075": {
-      "disposition": "pending",
-      "family": "composition of mixed butenes",
+      "disposition": "reject",
+      "family": "mixed butenes from different specified production routes",
       "fingerprint": "d64a2b8d2abfef56abb92d50784f55e127137bfb26aced381891305f7fb9d3dd",
-      "reason": "The source supplies mixed butenes from a regional olefins or propylene plant. The European UVEK inventory lists butene isomers but does not give their compatible blend or the production route for this reference. Both the mixture and the proxy need checking.",
+      "reason": "The Chinese methanol-to-olefins process includes a coal-derived methanol feed. The native European mixed-olefin inventory uses an older steam-cracker eco-profile and does not preserve the specified production route or coproduct allocation. Its mixed-isomer label alone does not establish the operated composition. Keep these producer links blocked. This does not reopen the unrelated extractive-distillation cases or change the scoped PVDF purchases. Evidence: https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (Table 4.13, contemporary PlasticsEurope cracking products) and exact local supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 9},"identity": ["light olefins production, from methanol-to-olefins conversion, ethylene-to-propylene ratio of 1.51","butene, mixed","CN","kilogram"],"inventory_sha256": "4864c7206f4bd73f99d8b0864f09759124a3cf851594fd081bcb326c1af0c6b7","metadata_sha256": "0a75d9f399f69b22a7b366bfb7ad9f154eec98802add783bb6be046c621e10bf","reference_outputs": [[1.0,true]]
         },
@@ -504474,22 +504468,19 @@
     },
     "bp-d9e8efac18f61577": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for butane","butane","RU","kilogram"],"inventory_sha256": "b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256": "e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256": "a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256": "a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for butane","butane","RU","kilogram"],"inventory_sha256":"b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256":"e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "4a2183a9cf1039ff937c5b348afc9f64b12faf98a5a55124607c31247c9711bb",
-      "reason": "Both records name methyl ethyl ketone. The source identifies it in the butane-oxidation stream and UVEK uses mixed butenes. The reference grade of the separately allocated source output needs confirmation before accepting the plant substitution.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "European n-butane oxidation solvent coproduct",
+      "fingerprint": "1e117c2ec9bcce14bed7c333479d41542ab172877151ff45273852872e336d52",
+      "reason": "Match the positive kilogram of European methyl ethyl ketone recovered at the gate from the n-butane oxidation coproduct route. Use the specific native endpoint Methyl ethyl ketone from butane, at plant, whose upstream inputs and metadata identify butane oxidation rather than a generic solvent producer. The native model uses a propane–butane refinery feed proxy and mass-balance allocation. The source uses specifically supplied butane, its own coproduct allocation and a separate wastewater model. Inbound freight and energy use also differ. This is not a delivered market, a specified trace-impurity grade, or an approval for the old generic target. Evidence: https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (Section 6.5, separated coproducts and legacy process boundaries) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (contemporary n-butane oxidation inventory structure) | Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference flows, regional upstream chains and format catalog.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","methyl ethyl ketone","RER","kilogram"],"inventory_sha256": "e40cf82b0667a119dac9e883e56c9cceaaa5ace5973923a7dcc67220dadcddbf","metadata_sha256": "7d4b121cecee5b487c9d2ef404d31913c1f25c0256aa1a59208806419f6fb593","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256": "3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256": "b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl ethyl ketone from butane, at plant","Methyl ethyl ketone from butane, at plant","RER","kilogram"],"inventory_sha256":"c1b78a3017ce688378d7e13ed13766c1972c62116ca4c88bbd3b24842aabeff3","metadata_sha256":"8c5a683cb2de465cc5273a3d57825e64e1db7fd1d4a796848130863a9dfde25c","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-d9e9a952cf20ce69": {

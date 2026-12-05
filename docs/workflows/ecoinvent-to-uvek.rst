@@ -21728,11 +21728,11 @@ say whether the kilogram of mixed butenes counts only the olefins or the
 whole residual stream. Actual post-extraction streams can contain
 substantial butanes. This leaves a product-basis question even for the
 European match. Verify the reported mass basis on both sides before
-reusing the candidate. The three propane-dehydrogenation links and one
-methanol-to-olefins link additionally need evidence that the native
-steam-cracker burdens represent those routes. The existing scoped PVDF
-approvals are for unspecified mixed-butene market purchases and do not
-establish these producer-level matches.
+reusing the candidate. Three propane-dehydrogenation links and one
+coal-methanol-to-olefins link are rejected because the native steam-cracker
+inventory does not preserve those specified production routes. The
+existing scoped PVDF approvals are for unspecified mixed-butene market
+purchases and do not establish these producer-level matches.
 `European cracking outputs, Table 4.13 <https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72>`_,
 `Raffinate-1 commercial specification <https://hip-petrohemija.com/wp-content/uploads/2025/10/Rafinat-1-tehnicke-informacije-eng.pdf#page=1>`_.
 
@@ -22427,8 +22427,16 @@ product. The review rejects links that replace a xylene isomer with mixed
 xylenes, or that keep a fertiliser's numeric quantity when the reference
 changes from product mass to nitrogen mass. It retains European methyl
 acetate from the same documented butane oxidation process and Swiss biomass
-methanol with delivery. Other market links remain pending where the UVEK
-plant's freight may represent incoming materials only.
+methanol with delivery. The European acetone, ethyl acetate and
+methyl ethyl ketone coproducts also use their specific native butane
+oxidation inventories. These preserve the positive solvent kilogram,
+process route and plant gate. The native process uses a refinery
+propane–butane proxy, mass allocation and different freight, utilities
+and wastewater treatment. The generic native solvent plants are not
+used for these route-specific outputs. Other market links remain
+pending where the UVEK plant's freight may represent incoming
+materials only.
+`Sutter's petrochemical solvent inventories, section 6.5 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
 `UVEK plastics inventory report, table 2.1 <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_.
 
 Formula, process inputs and the product name support the UVEK butyl acetate
