@@ -2644,7 +2644,7 @@
       "disposition": "pending",
       "family": "steam-cracked ethylene feedstock",
       "fingerprint": "d75836eadce34c38fb5687df9670d5468185aa255ba251e00ddbadb4824ae4af",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "reason": "The Thailand inventory uses a mixed cracker feed, with naphtha supplying roughly half of the feed and substantial ethane and natural gas liquids. The native European average is based on liquid feeds but does not disclose shares adequate to represent this mixed case. Keep the candidate pending. Neither matching ethylene output nor a similar climate score resolves the feedstock difference. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 115%, 40% and 24% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","TH","kilogram"],"inventory_sha256": "119825d969a654b1bde0c9a871ba6cda7e3cccac4000b070b1819394f12706aa","metadata_sha256": "e3019ffbb203c816c50cf35dbb2ac6c4c26a5bc677dd6510d0822caf5918720f","reference_outputs": [[1.0,true]]
         },
@@ -12930,10 +12930,11 @@
       }
     },
     "bp-0654190b673a4b34": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "40f0bae09b87163557add3ebfc2b2ee65161908b67387fd423638c5a502bbc52",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "68a844ceedeb5bd338a06d229c289ed9f51e3eab243ffad969d169e48c59536a",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 115%, 39% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","TR","kilogram"],"inventory_sha256": "401f97ff2b72ea7cda45634857ed595718344f6fc523765fc7f4d33065d2d862","metadata_sha256": "95325896075ed10d4bcd46020617bca67ce6fa6f5eccd8d1c9b2df2c262052a6","reference_outputs": [[1.0,true]]
         },
@@ -58603,10 +58604,11 @@
       }
     },
     "bp-192f9a7f66408344": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "81b99e3b842cad039341b22dca52935de2b1eaee8741a8d03375bbddb1381438",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "0b8d7cd2544a93a744588cb92e83ced89840039ce52b096689957b404874404e",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 93%, 35% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 15},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","IN","kilogram"],"inventory_sha256": "0f44b30de7cfa19558f2a80c8515bbf5bb7f336e772045ba92b5b8d648973047","metadata_sha256": "962b094ae4352bcfa4aa36adf562b745c1686b30caa867cfcf3b0a8728d14a18","reference_outputs": [[1.0,true]]
         },
@@ -67046,10 +67048,11 @@
       }
     },
     "bp-1ca48a7868a31297": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "d149cfb3552947fae8ead76ed5250d93f30212994c2f474250bae8b932c8ecc5",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "109e17f13dd004a7b4bd942fc1d1413234b299e87fcb1eeb7fd0d94e5cb24f18",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 114%, 40% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","KR","kilogram"],"inventory_sha256": "3d74d72c0466d811331aef85c53c05aa1557a3361ced15a9f803ff467f0fce93","metadata_sha256": "85dacaca3a0765e4de6cead6b67b4d0a31bae34f3906eaa6573a459430f2b3ba","reference_outputs": [[1.0,true]]
         },
@@ -92145,10 +92148,11 @@
       }
     },
     "bp-2775ee6da8bedf83": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "4a5c4cd7346965bb88c34c6ed64ebc47a9607686035fd12d56ad65be774befdd",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "6dfa5f706ed2a980cb7a102602bf2a347df151edc72a6ba51d322b3c2ca2f094",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 109%, 42% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 13},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","SG","kilogram"],"inventory_sha256": "9a674e21d63b6b6533458e0547cefd7756ea98e477c0b4cf90bed4c777f8a79f","metadata_sha256": "4af1dfa401ece44d41e019c78fded6232ad433b51d62d0c7967f2357bb0e0a3f","reference_outputs": [[1.0,true]]
         },
@@ -124233,10 +124237,11 @@
       }
     },
     "bp-356664c1db740786": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "499578494e96a805008834db7ce2be458cbdd6eb534cdd31f7bc4f4bde48d423",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "54a73e55b5087c747f4218cce014b558cfec1f0306aaf384cb25489d5abd4ad4",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 145%, 31% and 52% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","BR","kilogram"],"inventory_sha256": "8323088bc7003af4749986879d6ca8dd422dce95fe24314603d8b6e5c81d83b4","metadata_sha256": "d63a8a8fcbe78686b8f46eb0b753e7b098529158ce1c7cbd38b79d5fa2cfcbab","reference_outputs": [[1.0,true]]
         },
@@ -151850,10 +151855,11 @@
       }
     },
     "bp-40bfc5037b8d63f4": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "67b50b21dc5e1c48f6eb09506b748386ac064ebcd57cd61d249ee64a61b5cf6d",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "9294bf69a468e60cd8fc6778dd918975f72c0c1ceecf120a3cc9e1ab3d766880",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 105%, 38% and 16% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","IL","kilogram"],"inventory_sha256": "6dc7a57e799ac9f12c5fc8f99239f090d5f8643396dbcd4ee07c6413c4857330","metadata_sha256": "e5e6d4765e496c4cf369c3f8449bcc203886b42ef8df0be909f23271ae4517ca","reference_outputs": [[1.0,true]]
         },
@@ -158956,10 +158962,11 @@
       }
     },
     "bp-43ca8b392a209723": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "a464998d725ebbd35f7a7e1f05885cc4f8b6e7facb860578a7ddadb1a1244c96",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "154774fa1c1ee9b8cbd872382413ff4fbcdcacaf48952ad6abd988169b7d1d9a",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 111%, 40% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 16},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","JP","kilogram"],"inventory_sha256": "3de159c2b28e0d6fc77be2c27ebef8028f1c8097823aa2c5474b9595c843e733","metadata_sha256": "e4b1de0a55a3575cb9e6984f7efc12089ffba1716d5b4985ac09ed63f2e14c3b","reference_outputs": [[1.0,true]]
         },
@@ -302580,10 +302587,11 @@
       }
     },
     "bp-807fa282606262f9": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "79a36512f2f3bca2b28f581547fc26ae6374aa5efc30b3ee74de49ab66aa7d67",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "c376f6623c787b9b0910e4f46a599362bfbaff4368d86fb249f8ec48b3922b34",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 111%, 41% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 14},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","TW","kilogram"],"inventory_sha256": "47ba389c4e4bd22e7ac9a8ef0f2060553cad13f384f53ecf5f978fc2c1441633","metadata_sha256": "ee3dc214181f58072adbc921fbb1eaf1b1de1da604e983832abccb1e2231bbe3","reference_outputs": [[1.0,true]]
         },
@@ -384814,10 +384822,11 @@
       }
     },
     "bp-a4d55029109546b6": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "steam-cracked ethylene feedstock",
-      "fingerprint": "dbeff0d182ebdb37367ccd640b06d81e9436ff4abeaf5e2390fc6d04b24e7276",
-      "reason": "Both references supply steam-cracked ethylene. The regional source feedstock mix uses naphtha along with any other local petroleum fractions. Evidence is still needed to establish the European inventory as a proxy for this region’s feedstock and energy.",
+      "fingerprint": "77d2894d96577c6d391a078da9de8e81f04f6c7915ae38038437c919e3aedb79",
+      "reason": "Both inventories supply finished ethylene at the cracker gate from a naphtha-dominant feed. The native European industry average uses naphtha and condensates and includes smaller gas-feed routes. Use one positive kilogram of the same ethylene. It does not reproduce regional feedstock supply, utilities, emissions or the source allocation across other olefins. This is not a substitute for a specified ethane route, a particular cracker mix or delivered ethylene. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 112%, 42% and 15% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","PH","kilogram"],"inventory_sha256": "6ee459a1e136bffeadf158e3cef302539b7c25dc0abac28fa5bf07746f348e98","metadata_sha256": "113ac47ed4fff88f049d6c93ff353a23a802efe33f55d12afecbd762bffeec00","reference_outputs": [[1.0,true]]
         },

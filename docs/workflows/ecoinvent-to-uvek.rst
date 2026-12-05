@@ -21945,6 +21945,17 @@ Generic delivered styrene markets are a separate case and still need their
 delivery accounted for.
 `Plastindustrien LCA database report, legacy styrene profile <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46>`_.
 
+Nine more liquid-feed steam crackers supply the same plant-gate ethylene
+by kilogram. Their source inventories use predominantly naphtha, and the
+native European model describes a naphtha-and-condensate industry mix.
+The mapping does not preserve the regional feedstock shares, energy or
+coproduct allocation. In the supplier-only EF 3.1 screen, native climate
+scores ranged from about 93% to 145% of the sources. Native water use was
+about 31–42% and land use about 15–52% of the respective source scores.
+Thailand remains open because its mixed cracker feed includes substantial
+ethane and natural gas liquids. Its similar climate score is not evidence
+that the feedstocks match.
+
 The same review distinguishes toluene made as a coproduct of direct
 ethylbenzene-to-styrene production. Six regional entries specify that
 route. The native European industry average supplies the same liquid

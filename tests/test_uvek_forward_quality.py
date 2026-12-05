@@ -42,6 +42,37 @@ def foreground(*exchanges):
     )
 
 
+def test_naphtha_dominant_ethylene_converts_without_approving_thailands_mixed_feed():
+    approved = (
+        "bp-0654190b673a4b34",
+        "bp-192f9a7f66408344",
+        "bp-1ca48a7868a31297",
+        "bp-2775ee6da8bedf83",
+        "bp-356664c1db740786",
+        "bp-40bfc5037b8d63f4",
+        "bp-43ca8b392a209723",
+        "bp-807fa282606262f9",
+        "bp-a4d55029109546b6",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in approved))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        ("Ethylene, average, at plant", "kilogram", 1.25)
+    ] * len(approved)
+
+    mixed = "bp-0164819c1c332637"
+    doc = foreground({**rule(mixed)["source"], "type": "technosphere", "amount": 1.25})
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    (finding,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["rule_id"] == mixed and finding.details["disposition"] == "pending"
+    assert "substantial ethane" in finding.message
+
+
 def test_finished_row_pellets_preserve_dry_mass_at_the_mill():
     supplier = rule("bp-7a29b5df17329fc6")
     doc = foreground({**supplier["source"], "type": "technosphere", "amount": 2.5})
