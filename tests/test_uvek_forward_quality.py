@@ -153,6 +153,36 @@ def test_row_naphtha_coproducts_preserve_the_named_plant_gate_output():
     } == set(other)
 
 
+def test_row_chemical_producers_keep_product_mass_and_separate_formic_routes():
+    cases = {
+        "bp-190b0b6d9d680bf5": "Formic acid from butane, at plant",
+        "bp-26c32708224a1f95": "Formic acid from methyl formate, at plant",
+        "bp-49db98574684df9d": "Cumene, at plant",
+        "bp-afc9db4bfd12c8f8": "Cumene, at plant",
+        "bp-fb4dc496ccb25b9e": "xx N,N-dimethylformamide, at plant",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.75} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (name, "RER", "kilogram", 0.75) for name in cases.values()
+    ]
+    assert original.data == before
+
+    coproduct = "bp-8ab76070f8e30915"
+    unsupported = foreground({**rule(coproduct)["source"], "type": "technosphere", "amount": 0.75})
+    blocked = execute_background_migration(unsupported, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unsupported and not blocked.report.changes
+    assert any(
+        issue.details.get("rule_id") == coproduct and issue.details.get("disposition") == "reject"
+        for issue in blocked.report.issues
+    )
+
+
 def test_generic_carbide_and_glass_wool_markets_preserve_positive_mass():
     carbide = "Calcium carbide, technical grade, at plant"
     cases = (

@@ -22516,6 +22516,23 @@ candidates use chemical synthesis.
 `ecoinvent molecular-sieve separation inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export>`_,
 `Capello et al., petrochemical solvent routes <https://doi.org/10.1007/s11367-009-0094-4>`_.
 
+Five rest-of-world chemical producers reuse the reviewed UVEK
+plant-gate suppliers. The two formic-acid links keep the separate
+butane oxidation and methyl formate routes. The two cumene links
+use the native liquid product with the same alkylation feedstocks.
+They do not preserve a named catalyst, direct emissions, or the UOP
+coproduct. The dimethylformamide link preserves the main reactants
+and the plant-gate product. The rest-of-world and European ecoinvent
+variants have the same production input totals and direct releases,
+but use different suppliers. In the EF 3.1 screen the native
+climate scores range from 53% lower to 26% higher than the
+rest-of-world sources. None of these approvals covers a delivered
+market. The rest-of-world acetic-acid candidates still need
+independent confirmation of the native product grade and active-mass
+basis.
+`ecoinvent formic acid production <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6203/documentation>`_,
+`ecoinvent 3.11 change report, cumene technologies <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=91>`_.
+
 Formula, process inputs and the product name support the UVEK butyl acetate
 and methyl formate identities despite conflicting identifiers in their notes.
 The GENESIS electronics and Nordelöf inverter approvals cover the reviewed
