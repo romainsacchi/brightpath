@@ -107475,7 +107475,7 @@
       "disposition": "keep",
       "family": "same cement stabilisation and residual landfill for reduced dichromate residue",
       "fingerprint": "f6d9f5a9290eadce70aa6913da5830108f29732aa6ca303fe756ddb40f89285d",
-      "reason": "Both stabilise the same reduced residue with cement, dispose of the stabilised material and report chromium release to surface water and groundwater. The native freight is for stabilisation cement. Landfill infiltration, leachate and the size of chromium releases differ between the older Swiss model and the regional source inventories.",
+      "reason": "Both stabilise the same reduced residue with cement, dispose of the stabilised material and report chromium release to surface water and groundwater. The native freight is for stabilisation cement. Landfill infiltration, leachate and the size of chromium releases differ between the older Swiss model and the regional source inventories. The 2025 workbook retains the same two chromium VI discharge rows as the 2026 ecoSpold2 reference and the older cut-off 3.8 and 3.9.1 inventories. The cut-off data from 3.10 allocate markedly less to surface water and more to long-term groundwater. The UVEK treatment is a match for the service, not for regional chromium fate or a score-equivalent model. The sodium dichromate plant has a separate chromium speciation problem which does not apply to these two landfill flows. Evidence: https://www.doka.ch/13_III_Landfills.pdf#page=88 (section 8.1.3) | https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=38 (legacy residue and regional landfill assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 66,"production": 1,"technosphere": 23},"identity": ["treatment of residue from Na-dichromate production, residual material landfill","residue from Na-dichromate production","RER","kilogram"],"inventory_sha256": "ef46bd74ae16abacfe2ffe5f352eace992c2909989c7fb46162e80eed421ae22","metadata_sha256": "d3aa955cc690a699a395c2c4db9e4bcc95eeb709bd165c129f3192b987844633","reference_outputs": [[-1.0,true]]
         },
@@ -129694,7 +129694,6 @@
       }
     },
     "bp-37ac715ff7c29c1d": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chromite ore concentrate","chromite ore concentrate","GLO","kilogram"],"inventory_sha256": "bf3a9b54a22eb4e456af8a60b5b825ca71156d4ff5516cb0f132eadc59d61764","metadata_sha256": "b2415273d0af88afdb6860dab7abe2957b146a2c568ede9a569434ea3c9c2e9b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -129721,10 +129720,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "sulfuric-acid-route sodium dichromate at the factory",
       "fingerprint": "eff59bfefefe085e9b8ec98b2ad6038b6db0703f82edd07b16d96044639b67d5",
-      "reason": "Both supply the same sodium dichromate on a substance basis from the modeled sulfuric acid route. Native UVEK uses legacy European inputs and treatment of residues. The source uses newer regional waste, electricity and purchased inputs.",
+      "reason": "The native 2025 plant records both direct wastewater releases as chromium VI. One has the same measured inventory quantity as the chromium III row in both ecoinvent 3.12 producers and the UVEK 2026 ecoSpold2 representation. The hash-checked 2025 input workbook already has two chromium VI rows, so this was not introduced by BrightPath or the Brightway workbook import. Do not approve a production substitute that reclassifies the chromium III release. This does not reject the separate standalone reduced-residue treatment service. Evidence: exact local ecoinvent 3.12 cut-off, hash-checked UVEK 2025 workbook, and UVEK 2026 ecoSpold2 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 17},"identity": ["sodium dichromate production","sodium dichromate","RoW","kilogram"],"inventory_sha256": "f3f28f1c54bd7c9efcae85fc14185fe885be76a5220d5db26b5995509ebcccc9","metadata_sha256": "cc1d797cb4f5f0d871a17ecb09f3ded6448b78a8368d9442f8d4e359d0337649","reference_outputs": [[1.0,true]]
         },
@@ -301580,7 +301579,6 @@
       }
     },
     "bp-8055e0914e51068c": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chromite ore concentrate","chromite ore concentrate","GLO","kilogram"],"inventory_sha256": "bf3a9b54a22eb4e456af8a60b5b825ca71156d4ff5516cb0f132eadc59d61764","metadata_sha256": "b2415273d0af88afdb6860dab7abe2957b146a2c568ede9a569434ea3c9c2e9b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -301607,10 +301605,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "sulfuric-acid-route sodium dichromate at the factory",
       "fingerprint": "925ed011c8bcd510a0945c055d8841311f092dd1b258355c69d3db4486904497",
-      "reason": "Both supply the same sodium dichromate on a substance basis from the modeled sulfuric acid route. Native UVEK uses legacy European inputs and treatment of residues. The source uses newer regional waste, electricity and purchased inputs.",
+      "reason": "The native 2025 plant records both direct wastewater releases as chromium VI. One has the same measured inventory quantity as the chromium III row in both ecoinvent 3.12 producers and the UVEK 2026 ecoSpold2 representation. The hash-checked 2025 input workbook already has two chromium VI rows, so this was not introduced by BrightPath or the Brightway workbook import. Do not approve a production substitute that reclassifies the chromium III release. This does not reject the separate standalone reduced-residue treatment service. Evidence: exact local ecoinvent 3.12 cut-off, hash-checked UVEK 2025 workbook, and UVEK 2026 ecoSpold2 comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["sodium dichromate production","sodium dichromate","RER","kilogram"],"inventory_sha256": "b6c32e4befc38069f8767c6cade4357336aff8ec9af20fd13efda5e55e7b9d80","metadata_sha256": "2226b0f541596ed7fe1bd49f36a99c85a9f0a8eda55f1a8ae0117d659b9c78a0","reference_outputs": [[1.0,true]]
         },
@@ -314099,7 +314097,7 @@
       "disposition": "keep",
       "family": "same cement stabilisation and residual landfill for reduced dichromate residue",
       "fingerprint": "70ce8d347c14d6aa6423ad260cb095fc5217cac4a0141877e74ac2acfc9b0298",
-      "reason": "Both stabilise the same reduced residue with cement, dispose of the stabilised material and report chromium release to surface water and groundwater. The native freight is for stabilisation cement. Landfill infiltration, leachate and the size of chromium releases differ between the older Swiss model and the regional source inventories.",
+      "reason": "Both stabilise the same reduced residue with cement, dispose of the stabilised material and report chromium release to surface water and groundwater. The native freight is for stabilisation cement. Landfill infiltration, leachate and the size of chromium releases differ between the older Swiss model and the regional source inventories. The 2025 workbook retains the same two chromium VI discharge rows as the 2026 ecoSpold2 reference and the older cut-off 3.8 and 3.9.1 inventories. The cut-off data from 3.10 allocate markedly less to surface water and more to long-term groundwater. The UVEK treatment is a match for the service, not for regional chromium fate or a score-equivalent model. The sodium dichromate plant has a separate chromium speciation problem which does not apply to these two landfill flows. Evidence: https://www.doka.ch/13_III_Landfills.pdf#page=88 (section 8.1.3) | https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=38 (legacy residue and regional landfill assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 66,"production": 1,"technosphere": 61},"identity": ["treatment of residue from Na-dichromate production, residual material landfill","residue from Na-dichromate production","RoW","kilogram"],"inventory_sha256": "2a76efd83661341901aae53c53907017bda1580436a54d3f535a3c3442986860","metadata_sha256": "a2a51829c9d95d74049dd12f16e751cda25496a4412dfa7717b5d2112852291b","reference_outputs": [[-1.0,true]]
         },
@@ -481283,10 +481281,10 @@
           "role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "chemical supply and customer delivery",
       "fingerprint": "020102866095449546b044c1c54e8344f83363d2682f733a62637a708bf5dbb5",
-      "reason": "The published China manganese workbook buys sodium dichromate by mass. The European UVEK plant matches the substance on the same reference basis and uses the same sulfuric-acid production route as the source producers. The plant does not document final delivery. Source final freight accounts for up to 5.4% of the market score across 16 EF 3.1 indicators. The screened UVEK endpoint has about 12 times the source market’s cancer-toxicity score per kilogram. Chromium VI to surface water in the dichromate-residue landfill dominates both scores. Replacing the input changes cancer toxicity by about 11% for matched direct background demands. One unmatched input and foreground emissions are excluded. Check whether the waste treatment assumptions represent this China supply before allowing the plant proxy. Evidence: https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN, row 20), CLIC 4682 exchange 11, and a read-only EF 3.1 contribution screen of the exact local endpoint inventories.",
+      "reason": "The native 2025 plant records both direct wastewater releases as chromium VI. One has the same measured inventory quantity as the chromium III row in both ecoinvent 3.12 producers and the UVEK 2026 ecoSpold2 representation. The hash-checked 2025 input workbook already has two chromium VI rows, so this was not introduced by BrightPath or the Brightway workbook import. Do not approve a production substitute that reclassifies the chromium III release. The plant also drops separate market delivery and replaces the newer regional landfill fate assumptions with the legacy Swiss model. The plant candidate scores about 12 times the source market per kilogram for EF 3.1 cancer toxicity, mostly because of the landfill surface-water flow rather than the separate plant reporting issue. The tested substitution raises the China manganese foreground screened toxicity by about 11 percent over matched background inputs only, excluding foreground releases and one unmatched input. No evidence establishes the native plant as a valid proxy for that China supply. Evidence: https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN, row 20) | exact local witnesses and the hash-checked UVEK 2025 input workbook.",
       "witnesses": {
         "source": {
           "exchange_counts": {

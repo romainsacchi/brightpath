@@ -128,6 +128,33 @@ def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     assert all("1 mg/kg chromium VI revision" in issue.message for issue in blocked)
 
 
+def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
+    ids = ("bp-cf58139492981231", "bp-37ac715ff7c29c1d", "bp-8055e0914e51068c")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.01} for key in ids))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"] for issue in blocked} == set(ids)
+    assert all(issue.details["disposition"] == "reject" and "chromium III" in issue.message for issue in blocked)
+
+
+def test_standalone_dichromate_residue_treatment_preserves_waste_mass():
+    ids = ("bp-2eca6c7e519317e0", "bp-85a9c7de74f4f960")
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": -i - 0.5} for i, key in enumerate(ids))
+    )
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
+        (rule(key)["target"]["name"], "kilogram", i + 0.5) for i, key in enumerate(ids)
+    ]
+
+
 def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
     ids = (
         "bp-8dbc88c61473a21a",

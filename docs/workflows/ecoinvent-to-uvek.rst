@@ -14978,12 +14978,23 @@ sulfide input remains unresolved.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
 The Chinese manganese inventory (4682) still needs a sodium dichromate
-supplier. The candidate supplies the correct chemical, but the landfill
-for its production residues releases more hexavalent chromium to water
-than the source model. The substitution raises the screened cancer
-toxicity of matched background inputs by about 11%. The gap is in the
-waste treatment assumptions, not primarily in delivery. The comparison
-excludes one unmatched input and direct foreground emissions.
+supplier. The only native UVEK 2025 plant for the substance has two direct
+wastewater rows labelled chromium VI. Both ecoinvent producers and the
+UVEK 2026 ecoSpold2 file label one of those rows chromium III, at the same
+mass. The hash-checked 2025 input workbook already carries the two
+chromium VI labels. BrightPath did not introduce the difference.
+The global market candidate and both former plant approvals are blocked.
+
+The landfill is a separate issue. Its UVEK releases match older
+ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
+landfills put less chromium VI into surface water and more into long-term
+groundwater. The surface-water difference, rather than the plant's
+direct reporting issue, drives most of the screened cancer-toxicity gap.
+The candidate is about 12 times higher per kilogram. The substitution
+raises the screened indicator by about 11% for the CLIC record's matched
+background inputs, excluding one unmatched demand and direct foreground
+emissions. This does not establish how the actual Chinese supplier treats
+the residue.
 `RAWCLIC manganese workbook, PR1_Mn_CN row 20 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
 The nickel sulfate wastewater inventory still needs a polyacrylamide
@@ -23051,7 +23062,11 @@ distinct from waste-specific treatment.
 The residual landfill link for reduced dichromate residue preserves cement
 stabilisation and treatment at the gate. UVEK's freight in that inventory
 carries cement. The ecoinvent waste market adds a separate collection leg
-and stays blocked. The two spent-antifreeze incineration variants have the
+and stays blocked. The standalone treatment links stay at medium
+confidence for the treatment service and mass. They do not preserve the
+newer regional split of chromium discharge between surface water and
+long-term groundwater and do not approve the separate sodium dichromate
+plant. The two spent-antifreeze incineration variants have the
 same waste treatment in ecoinvent cut-off, including the same signed waste
 reference. Both match the native treatment with differences in fuel and
 auxiliary supply.
