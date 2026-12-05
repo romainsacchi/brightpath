@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 
+from brightpath.background import InMemoryCatalogProvider, PackageCatalogProvider
 from brightpath.background.execution import execute_background_migration
 from brightpath.background.migration import plan_background_migration
 from brightpath.background.reference_signs import select_profile_sign_rules
@@ -52,8 +53,6 @@ def test_cross_model_routes_are_unavailable_before_any_hub_or_resource_selection
 @pytest.mark.parametrize("source,target", PAIRS[:4])
 @pytest.mark.parametrize("validate_source", (True, False))
 def test_cross_model_execution_rolls_back_without_creating_helpers(source, target, validate_source):
-    from brightpath.background import InMemoryCatalogProvider
-
     class NoCatalogReads(InMemoryCatalogProvider):
         def load_technosphere(self, profile):
             raise AssertionError("An unsupported model route must not read catalogs.")
@@ -87,6 +86,66 @@ def test_compatible_cutoff_routes_remain_available(version, release, reverse):
     if reverse:
         source, target = target, source
     assert plan_background_migration(source, target, MigrationPolicy.permissive()).executable
+
+
+@pytest.mark.parametrize("patch,base", [("3.9.1", "3.9"), ("3.10.1", "3.10")])
+@pytest.mark.parametrize("release", ("2025", "2026"))
+def test_supported_patch_validates_the_exact_release_before_using_the_hub(patch, base, release):
+    source = context("ecoinvent", patch, "cutoff")
+    target = context("uvek", release, "cutoff")
+    plan = plan_background_migration(source, target, MigrationPolicy.permissive())
+    assert plan.executable and plan.source.technosphere.version == patch
+    legs = [(step.source_version, step.target_version) for step in plan.technosphere_steps]
+    assert legs[0] == (patch, base)
+    assert [leg for leg in legs if leg[1] == "2025"] == [("3.12", "2025")]
+    assert legs[-1] == (("3.12", "2025") if release == "2025" else ("2025", "2026"))
+
+
+@pytest.mark.parametrize("patch,release", [("3.9.1", "2025"), ("3.10.1", "2026")])
+def test_supported_patch_runtime_uses_the_reviewed_hub_supplier(patch, release):
+    source = context("ecoinvent", patch, "cutoff")
+    target = context("uvek", release, "cutoff")
+    identity = {"name": "Patch check", "reference product": "service", "location": "CH", "unit": "unit"}
+    demand = {
+        "name": "market for electricity, low voltage",
+        "reference product": "electricity, low voltage",
+        "location": "CH",
+        "unit": "kilowatt hour",
+        "amount": 1.25,
+        "type": "technosphere",
+    }
+    data = [{**identity, "exchanges": [{**identity, "amount": 1, "type": "production"}, demand]}]
+    document = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    original = deepcopy(document.data)
+    result = execute_background_migration(document, target, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    output = converted["exchanges"][1]
+    assert (output["name"], output["amount"], output["unit"]) == (
+        "Electricity, low voltage, at grid",
+        1.25,
+        "kilowatt hour",
+    )
+    assert any(
+        issue.code == "migration.uvek_supplier_quality_approved"
+        and issue.details.get("rule_id") == "bp-fe65c4020c8f8f4b"
+        for issue in result.report.issues
+    )
+    assert result.value.context.background == target and document.data == original
+
+
+@pytest.mark.parametrize("patch", ("3.9.2", "3.10.2", "3.12.1"))
+def test_unreviewed_patches_do_not_borrow_the_supported_uvek_route(patch):
+    source = context("ecoinvent", patch, "cutoff")
+    target = context("uvek", "2025", "cutoff")
+    document = InventoryDocument(data=[], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    policy = MigrationPolicy.permissive()
+    plan = plan_background_migration(source, target, policy)
+    assert not plan.executable and not plan.technosphere_steps
+    assert plan.source.technosphere.version == patch
+
+    result = execute_background_migration(document, target, InMemoryCatalogProvider(), policy)
+    assert not result.succeeded and result.value is document and not result.report.changes
 
 
 def test_packaged_forward_scope_and_capabilities_contain_only_cutoff_routes():
@@ -222,20 +281,16 @@ def test_retired_consequential_exchange_families_reject_conversion_without_omitt
     assert inventory.context.background.technosphere.system_model == "consequential"
 
 
-def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
+def test_exact_uvek_hub_replaces_retired_operating_cable_and_titanium_rules():
     from uvek_review_helpers import historical_forward_resource
 
     from brightpath import DATA_DIR
-    from brightpath.background.migration import UVEK_IMPORT_TARGET
-    from brightpath.background.rule_approvals import compatibility_rule_fingerprint
     from brightpath.background.uvek_quality import load_uvek_quality_review
     from scripts.archive_uvek_unreferenced_reviews import (
         LEGACY_TITANIUM_RULES,
         RETIRED_OPERATING_AND_CABLE_RULES,
-        SALT_POND_MACHINE_RULE,
         remove_retired_operating_and_cable_reviews,
         remove_retired_titanium_reconstruction,
-        salt_pond_machine_rule,
     )
     from scripts.generate_uvek_migration_resources import apply_pilot_reviews
     from scripts.review_clic_supplier_endpoints import (
@@ -292,49 +347,112 @@ def test_exact_uvek_hub_preserves_retained_rules_and_helper_coefficients():
     del regenerated["recipes"][cable_recipe]
     apply_electric_road_cable(regenerated)
     assert regenerated == active
-    for key, rule in new_rules.items():
-        if key == cable_rule_id or key in priority:
-            continue
-        if key == SALT_POND_MACHINE_RULE:
-            replacement = salt_pond_machine_rule(old_rules[key]["source"], {})
-            assert rule == select_profile_sign_rules({"replace": [replacement]}, context)["replace"][0]
-            continue
-        status = old_rules[key].get("reference_flow_sign_review", {}).get("status")
-        assert status == rule.get("reference_flow_sign_review", {}).get("status")
-        if status == "unresolved" or old_rules[key] == rule:
-            continue
-        if (
-            old_rules[key]["source"]["unit"] == rule["target"].get("unit")
-            and {"conversion_factor": 1, **old_rules[key]} == {"conversion_factor": 1, **rule}
-        ):
-            continue
-        old_sign = old_rules[key]["reference_flow_sign_review"]
-        new_sign = rule["reference_flow_sign_review"]
-        narrative_fields = {"evidence", "reason"}
-        assert {k: old_sign[k] for k in old_sign.keys() - narrative_fields} == {
-            k: new_sign[k] for k in new_sign.keys() - narrative_fields
-        }
-        assert {k: v for k, v in old_rules[key].items() if k != "review_ref"} == {
-            k: v for k, v in {**rule, "reference_flow_sign_review": old_sign}.items() if k != "review_ref"
-        }, key
-        decision = decisions[key]
-        assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}
-        assert decision["fingerprint"] == compatibility_rule_fingerprint(
-            active, "replace", rule, context, UVEK_IMPORT_TARGET
-        )
-    assert [r for r in before["delete"] if tuple(r["source"][f] for f in fields) in available] == [
-        r for r in after["delete"] if tuple(r["source"][f] for f in fields) in available
-    ]
     retired_cable = {key for key in historical["recipes"] if key.startswith("cable-39-")}
-    retired_ferrosilicon = {"ferrosilicon-39-final-0281677fb9d20241"}
     removed_recipes = compiled["recipes"].keys() - projected["recipes"].keys()
-    assert retired_ferrosilicon <= removed_recipes
-    retired_titanium = removed_recipes - retired_ferrosilicon
-    assert retired_cable and len(retired_titanium) == 34
-    assert historical["recipes"].keys() - active["recipes"].keys() == retired_cable | removed_recipes
-    added_recipes = {cable_recipe: cable["recipe"]}
-    added_recipes.update({review["target"]["recipe_ref"]: review["recipe"] for review in priority.values()})
-    assert active["recipes"].keys() - historical["recipes"].keys() == added_recipes.keys()
-    for recipe_id, recipe in active["recipes"].items():
-        expected = added_recipes if recipe_id in added_recipes else historical["recipes"]
-        assert recipe == expected[recipe_id]
+    assert "ferrosilicon-39-final-0281677fb9d20241" in removed_recipes
+    assert retired_cable and len(removed_recipes) == 35
+    assert not (retired_cable | removed_recipes) & active["recipes"].keys()
+
+
+def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
+    from brightpath.background.catalogs import PackageCatalogProvider
+    from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+    from brightpath.background.uvek_quality import (
+        load_uvek_quality_review,
+        reviewed_native_alternatives,
+        reviewed_recipe_alternatives,
+        supplier_review,
+    )
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+    from brightpath.migrations.schema import IDENTITY_FIELDS
+
+    archived, active = load_uvek_technosphere_history(), load_uvek_technosphere_resource()
+    source, target = UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+    available = PackageCatalogProvider().load_technosphere(source).identities
+    decisions = load_uvek_quality_review()["decisions"]
+    before, after = (select_profile_sign_rules(resource, source) for resource in (archived, active))
+
+    def exact_rules(resource, operation):
+        return {
+            rule["id"]: rule
+            for rule in resource[operation]
+            if tuple(rule["source"][field] for field in IDENTITY_FIELDS) in available
+        }
+
+    old_rules, new_rules = (exact_rules(resource, "replace") for resource in (before, after))
+    assert old_rules.keys() == new_rules.keys()
+    for operation in ("disaggregate", "delete"):
+        assert exact_rules(before, operation) == exact_rules(after, operation)
+
+    reviewed_recipes = set()
+    for rule_id, new_rule in new_rules.items():
+        old_rule = old_rules[rule_id]
+        decision = decisions.get(rule_id, {})
+        alternatives = [
+            item for item in reviewed_recipe_alternatives(decision) if item["recipe_id"] not in archived["recipes"]
+        ]
+        if old_rule == new_rule and not alternatives:
+            continue
+        assert new_rule["source"] == old_rule["source"], rule_id
+        disposition, _, reason = supplier_review(active, [("replace", new_rule)], decisions, source, target)
+        if decision["disposition"] == "reject":
+            assert disposition == "reject", (rule_id, reason)
+        else:
+            assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}, rule_id
+            assert disposition in {"keep", "outside_foreground_scope"}, (rule_id, reason)
+            if disposition == "outside_foreground_scope":
+                scope = decision.get("foregrounds")
+                exchange = None
+                if not scope:
+                    scoped_alternatives = (
+                        *reviewed_native_alternatives(decision),
+                        *reviewed_recipe_alternatives(decision),
+                    )
+                    assert scoped_alternatives and all(
+                        "exchange_match" in item for item in scoped_alternatives
+                    ), rule_id
+                    alternative = scoped_alternatives[0]
+                    scope = alternative["foregrounds"]
+                    exchange = {**new_rule["source"], **alternative["exchange_match"], "type": "technosphere"}
+                owner = scope[0]
+                foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
+                if exchange is not None:
+                    foreground["exchanges"] = [exchange]
+                assert (
+                    supplier_review(
+                        active,
+                        [("replace", new_rule)],
+                        decisions,
+                        source,
+                        target,
+                        foreground=foreground,
+                        exchange=exchange,
+                    )[0]
+                    == "keep"
+                ), rule_id
+            if recipe := new_rule["target"].get("recipe_ref"):
+                reviewed_recipes.add(recipe)
+            for alternative in alternatives:
+                owner = alternative["foregrounds"][0]
+                foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
+                exchange = {**new_rule["source"], **alternative.get("exchange_match", {}), "type": "technosphere"}
+                foreground["exchanges"] = [exchange]
+                assert (
+                    supplier_review(
+                        active,
+                        [("replace", new_rule)],
+                        decisions,
+                        source,
+                        target,
+                        foreground=foreground,
+                        exchange=exchange,
+                    )[0]
+                    == "keep"
+                ), rule_id
+                reviewed_recipes.add(alternative["recipe_id"])
+
+    assert active["recipes"].keys() - archived["recipes"].keys() <= reviewed_recipes
+    assert all(
+        active["recipes"][recipe] == archived["recipes"][recipe]
+        for recipe in active["recipes"].keys() & archived["recipes"].keys()
+    )

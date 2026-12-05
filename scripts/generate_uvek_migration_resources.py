@@ -1712,6 +1712,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
     """Generate executable mappings only between compatible system models."""
     if __package__:
         from scripts.archive_uvek_unreferenced_reviews import (
+            archive_unreferenced_recipes,
             remove_retired_operating_and_cable_reviews,
             remove_retired_titanium_reconstruction,
         )
@@ -1729,6 +1730,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
         )
     else:
         from archive_uvek_unreferenced_reviews import (
+            archive_unreferenced_recipes,
             remove_retired_operating_and_cable_reviews,
             remove_retired_titanium_reconstruction,
         )
@@ -1767,6 +1769,7 @@ def build_resources(catalog_directory: Path, curated_path: Path, conversion_fact
     apply_country_gas_312_review(technosphere)
     apply_delivered_air_312_review(technosphere)
     apply_delivered_hard_coal_312_review(technosphere)
+    archive_unreferenced_recipes(technosphere, decisions)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 
@@ -1811,6 +1814,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         args.catalog_directory,
         args.curated_mapping,
         args.conversion_factors,
+    )
+    from brightpath.background.uvek_quality import load_uvek_quality_review
+    from scripts.audit_clic_uvek_2025 import REVIEWED_PACKAGED_HELPER_DIGESTS
+    from scripts.scope_uvek_forward_resource import scope_forward_resource
+
+    technosphere = scope_forward_resource(
+        technosphere, load_uvek_quality_review()["decisions"], REVIEWED_PACKAGED_HELPER_DIGESTS
     )
     _write_resource(args.output_directory / "ecoinvent-to-uvek-2025.json", technosphere)
     _write_resource(args.output_directory / "ecoinvent-to-ecoinvent-3.10-biosphere.json", biosphere)

@@ -39,8 +39,13 @@ def replay_historical_uvek_reviews(request):
     }
     module = request.module
     name = module.__name__.rsplit(".", 1)[-1]
-    if name == "test_uvek_copper_cathode":
-        return  # This module exercises the supported 3.12 hub route.
+    if name in {"test_uvek_copper_cathode", "test_uvek_mdea_312", "test_uvek_stainless_stock"}:
+        return  # These modules exercise the supported 3.12 hub route.
+    if name == "test_uvek_sewer_grids" and request.node.originalname in {
+        "test_grid_landfill_mismatch_blocks_conversion",
+        "test_grid_rejection_does_not_block_owned_foreground",
+    }:
+        return  # These cases exercise the current quality ledger, not the original approval.
     # Scientific review modules share the original sign-review fixtures.
     # They assert the originally inspected endpoint, including cases that
     # never claim coverage of the same inventory after release migration.
@@ -65,7 +70,13 @@ def authored_uvek_review(monkeypatch, request):
     monkeypatch.setattr(migration, "_plan_background_migration", plan_authored)
     monkeypatch.setattr(execution, "forward_uvek_contexts", lambda source, target: ())
     legacy_authoring_steps = {
+        "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
+        "test_uvek_heat_38_corrections": (
+            "review_uvek_heat_38_corrections",
+            "apply_heat_38_corrections_review",
+        ),
+        "test_uvek_heat_dependencies": ("review_uvek_heat_dependencies", "apply_heat_dependency_review"),
         "test_uvek_metals_38_operating_services": (
             "review_uvek_metals_38_operating_services",
             "apply_metals_38_operating_services_review",
@@ -73,11 +84,34 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
     }
     module_name = request.module.__name__.rsplit(".", 1)[-1]
+    original_sign_cases = {
+        "test_uvek_bottom_ash": {"test_changed_operating_component_cannot_inherit_complete_ash_helper_approval"},
+        "test_uvek_cable_rail": {
+            "test_cable_helper_contains_processing_and_wire_incineration_without_foreign_stock_or_collection_boundary",
+            "test_caller_can_reject_proxy_information_loss_transactionally",
+        },
+    }
+    source_version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
+    use_original_sign_case = request.node.originalname in original_sign_cases.get(module_name, ()) or (
+        module_name == "test_uvek_chemical_heat_runtime" and source_version == "3.12"
+    )
     if step := legacy_authoring_steps.get(module_name):
         from uvek_review_helpers import compiled_authoring_stage_resource
 
         resource = compiled_authoring_stage_resource(*step)
-    elif module_name in {"test_uvek_additional_cutoff_waste_markets", "test_uvek_antifouling_omissions"}:
+    elif module_name == "test_uvek_chemical_markets_39":
+        resource = request.module.chemical_markets_authoring_resource()
+    elif use_original_sign_case or module_name in {
+        "test_uvek_additional_cutoff_waste_markets",
+        "test_uvek_antifouling_omissions",
+        "test_uvek_cdr_312_steel_wastewater",
+        "test_uvek_complete_patch_boundaries",
+        "test_uvek_exact_patch_boundaries",
+        "test_uvek_sewer_grids",
+        "test_uvek_steel_recovery_omissions",
+    }:
+        # These assertions pin the original service. Later reviews replaced some
+        # of its helpers or narrowed its scope; neither changes the old evidence.
         from uvek_review_helpers import reference_sign_review_resource
 
         resource = reference_sign_review_resource()
@@ -95,7 +129,6 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_battery_three_native_39",
         "test_uvek_ferrosilicon_market",
         "test_uvek_hydrogen_train_ferrosilicon_312",
-        "test_uvek_mdea_312",
         "test_uvek_nmc532_battery_312",
         "test_uvek_passenger_car_37_corrections",
     }:
@@ -103,7 +136,9 @@ def authored_uvek_review(monkeypatch, request):
 
         resource = pre_clic_review_resource()
     else:
-        return
+        from brightpath.migrations.resources import load_uvek_technosphere_history
+
+        resource = load_uvek_technosphere_history()
 
     def load_archived_resource():
         return resource

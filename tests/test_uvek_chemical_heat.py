@@ -10,6 +10,7 @@ import pytest
 from brightpath import DATA_DIR, TechnosphereProfile
 from brightpath.background.migration import UVEK_IMPORT_SOURCE
 from brightpath.background.reference_signs import select_profile_sign_rules
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_chemical_heat as heat
 from scripts.review_uvek_reference_signs import compiled_venting_rule, rule_binding
 
@@ -18,7 +19,7 @@ PROFILES = [(s, p) for s, row in heat.SOURCES.items() for p in row["profiles"]]
 
 @pytest.fixture(scope="module")
 def original_resource():
-    resource = json.loads((heat.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = deepcopy(load_uvek_technosphere_history())
     ledger = json.loads((heat.ROOT / "brightpath/data/export/uvek_reference_flow_sign_review.json").read_text())
     prior = ledger["resources"][resource["name"]]
     for index, rule in enumerate(resource["replace"]):

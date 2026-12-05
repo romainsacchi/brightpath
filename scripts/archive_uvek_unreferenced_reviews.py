@@ -14,6 +14,8 @@ from brightpath.migrations.schema import intern_review
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_PATH = "brightpath/data/export/uvek_archived_unreferenced_reviews.json"
 ARCHIVE_SHA256 = "7c91cb945f525abb88e8074fb9f3f396332d8d4e27495277cf0dd8276b445f5d"
+RECIPE_ARCHIVE_PATH = "brightpath/data/export/uvek_archived_unreferenced_recipes.json"
+RECIPE_ARCHIVE_SHA256 = "8fe3a28d59f7548116ae5c1e356e6643678c732c34bc2f9318a1fc3448aa4575"
 SALT_POND_MACHINE_RULE = "bp-9e135fbcb0ded21f"
 RETIRED_OPERATING_AND_CABLE_RULES = {
     "bp-44303018c0e8802f",
@@ -111,6 +113,39 @@ def archive_unreferenced_reviews(resource, root=ROOT):
     if any(key in reviews and reviews[key] != expected for key, expected in archived.items()):
         raise ValueError("A retired review changed; repeat review before archiving.")
     resource["reviews"] = {key: value for key, value in reviews.items() if key not in archived}
+
+
+def archive_unreferenced_recipes(resource, decisions, root=ROOT):
+    """Remove exact archived copies only where this set of rules does not use them."""
+    raw = (root / RECIPE_ARCHIVE_PATH).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != RECIPE_ARCHIVE_SHA256:
+        raise ValueError("Archived helper recipes changed; repeat review.")
+    archived = json.loads(raw)["recipes"]
+    recipes = resource["recipes"]
+    candidates = {key for key, recipe in archived.items() if recipes.get(key) == recipe}
+    targets = [rule["target"] for rule in resource["replace"]]
+    targets.extend(
+        entry["target"]
+        for rule in resource["replace"]
+        for entry in rule.get("reference_flow_sign_review", {}).get("profiles", [])
+        if "target" in entry
+    )
+    pending = list(recipes.keys() - candidates)
+    pending.extend(target["recipe_ref"] for target in targets if "recipe_ref" in target)
+    pending.extend(
+        alternative["recipe_id"]
+        for decision in decisions.values()
+        for alternative in (*reviewed_recipe_alternatives(decision), decision.get("provisional_recipe"))
+        if alternative
+    )
+    retained = set()
+    while pending:
+        key = pending.pop()
+        if key in retained or key not in recipes:
+            continue
+        retained.add(key)
+        pending.extend(exchange["recipe"] for exchange in recipes[key]["inputs"] if "recipe" in exchange)
+    resource["recipes"] = {key: recipe for key, recipe in recipes.items() if key in retained}
 
 
 def remove_retired_operating_and_cable_reviews(resource, decisions):

@@ -13,6 +13,7 @@ from brightpath.background.catalogs import PackageCatalogProvider
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_average_sludge_landfarming as review
 from scripts.review_uvek_market_compositions import composition_recipe
 
@@ -171,7 +172,7 @@ def test_consent_foreground_ownership_unknown_profiles_and_consequential_refusal
         .data
         == data
     )
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = load_uvek_technosphere_history()
     for version in ("3.8", "3.10.2", "3.13"):
         selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", version, "cutoff"))
         for row in review.SOURCES.values():
@@ -226,7 +227,7 @@ def test_source_release_scoped_soil_carbon_and_stable_uuid_label_refinements():
         "Strontium",
     }
     assert len(review.APPROVAL["canonical_biosphere_definitions"]) == 45
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = deepcopy(load_uvek_technosphere_history())
     review.validate_bindings(resource)
     dependency = next(iter(review.APPROVAL["recipe_dependencies"]))
     resource["recipes"][dependency]["inputs"][0]["amount"] += 1

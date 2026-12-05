@@ -1,6 +1,5 @@
 """Freeze inspected freight class/unit boundaries before propagating their exact parent DAG."""
 
-import json
 from collections import defaultdict
 from copy import deepcopy
 
@@ -11,6 +10,7 @@ from test_uvek_refrigerant_disposal import target_context
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_whole_freight as review
 from scripts.review_uvek_market_compositions import composition_recipe
 
@@ -95,7 +95,7 @@ def test_every_propagated_parent_retains_its_reference_sign_and_complete_recipe_
     else:
         result = inventory.migrate_background(target_context(release), policy=POLICY)
     by_code = {r.get("code"): r for r in result.data[1:]}
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = load_uvek_technosphere_history()
     from brightpath import TechnosphereProfile
     from brightpath.background.reference_signs import select_profile_sign_rules
 
@@ -292,7 +292,7 @@ def test_current_profile_recipe_ids_and_bodies_reproduce_packaged_output(kind):
         ),
         "slag": (slag, slag_reason, slag_path, "cutoff-slag-product", "reviewed_cutoff_slag_product"),
     }[kind]
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = load_uvek_technosphere_history()
     rules = {review.identity(r["source"]): r for r in resource["replace"]}
     checked = 0
     for row in approval["rules"]:

@@ -1206,10 +1206,11 @@ def test_service_approval_reinspection_rejects_changed_reference_conventions(tmp
 def test_all_current_profile_decisions_match_complete_frozen_review_replay():
     from hashlib import sha256
 
+    from brightpath.migrations.resources import load_uvek_technosphere_history
     from brightpath.migrations.schema import dumps_migration_resource, normalize_migration_resource
     from scripts.generate_uvek_migration_resources import build_resources
 
-    current = load_uvek_technosphere_resource()
+    current = load_uvek_technosphere_history()
     export = DATA_DIR / "export"
     replayed, _ = build_resources(
         export / "reference_catalogs", export / "ecoinvent_to_uvek_mapping.csv", export / "uvek_conversion_factors.yaml"

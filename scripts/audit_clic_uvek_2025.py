@@ -32,8 +32,9 @@ from brightpath.background.uvek_quality import (
     load_uvek_quality_review,
     native_alternative_for_owner,
     recipe_alternative_for_owner,
-    reviewed_native_alternatives,
     reviewed_candidates,
+    reviewed_native_alternatives,
+    reviewed_recipe_alternatives,
     supplier_review,
 )
 from brightpath.background.validation import validate_background_links
@@ -88,6 +89,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Dry cargo container: published material inventory and native steel, fabrication, and coating services.
 # Stationary batteries and tailings: d918242, 309abaf and 510e9ba, public designs and native inputs.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-nf3-class-3-sewer-with-swiss-concrete-recovery": "d8f5e562149b5b2fec9dd3ef12d04701d776f8ec27418ec3e410088a8f5d087d",
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "fe2ef1b37528576f2db3befa3a068c897f743cf9dfb13ab4a937d96fe6749327",
     "clic-nmc-precursor-manganese-sulfate": "1aee4ff420195578a8d1a3ce3a2b016525a5db4d9a20c95dfa53a19c65b42561",
@@ -937,7 +939,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                 or supplier["id"] != link["supplier_publication"]
                 or _identity(demand) != archived
                 or archived not in provider.load_technosphere(source_context(owner).technosphere).identities
-                or not archived[0].startswith("market for ")
+                or (not archived[0].startswith("market for ") and review.get("use_published_producer") is not True)
                 or not product_matches_review
                 or demand.get("input")
                 or demand["type"] != "technosphere"
@@ -973,7 +975,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
 
 
 def apply_reviewed_background_suppliers(latest, proof, provider):
-    """Restore an evidenced background supplier in a copy of the pinned archive."""
+    """Restore evidenced suppliers and releases in a copy of the pinned archive."""
     for review in proof.get("inactive_background_supplier_reviews", ()):
         for link in review["links"]:
             row = latest[link["consumer_id"]]
@@ -998,6 +1000,25 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
             position = correction["exchange_index"]
             exchange = exchanges[position]
             original = tuple(correction["archived_identity"])
+            if elementary := correction.get("elementary_flow"):
+                name, categories, unit = elementary
+                release = name, tuple(categories), unit
+                biosphere = provider.load_biosphere(source_context(row).biosphere).identities
+                edit = runtime_edits.get(position)
+                if (
+                    position in positions
+                    or original not in catalog
+                    or release not in biosphere
+                    or not edit
+                    or edit[0] is None
+                    or edit[0]["type"] != "biosphere"
+                ):
+                    raise ValueError(
+                        f"Invalid elementary release correction for CLIC publication {row['id']}, exchange {position}."
+                    )
+                positions.add(position)
+                exchanges[position] = edit[0]
+                continue
             target = tuple(correction["supplier_identity"])
             if (
                 position in positions
@@ -1494,11 +1515,16 @@ def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *,
     if rule.get("technosphere_information_loss"):
         return INFORMATION_LOSS, rule_id
     if operation == "replace":
-        alternate = recipe_alternative_for_owner(decision, owner)
+        alternate = recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
         recipe = alternate["recipe_id"] if alternate else rule["target"].get("recipe_ref")
         if recipe in unreviewed_recipes:
             return UNREVIEWED_HELPER, rule_id
     return outcome, rule_id
+
+
+def supplier_alternatives(decision):
+    """List all foreground-specific alternatives considered by migration."""
+    return (*reviewed_native_alternatives(decision), *reviewed_recipe_alternatives(decision))
 
 
 def generated_helper_provenance(result, reviewed):
@@ -1538,6 +1564,25 @@ def lift_to_hub(profile, suppliers, provider):
     for exchange in run.value.data[0]["exchanges"][1:]:
         mapped[suppliers[exchange["clic_census_index"]]].append(_identity(exchange))
     return {identity: tuple(mapped[identity]) for identity in suppliers}, ()
+
+
+def lift_scoped_exchanges(profile, snapshot, provider):
+    """Lift the actual quantities before testing exact foreground approvals."""
+    source_catalog = provider.load_technosphere(profile.technosphere).identities
+    positions = "clic_census_index"
+    probe = {**FOREGROUND, "exchanges": [{**FOREGROUND, "type": "production", "amount": 1}]}
+    probe["exchanges"].extend(
+        {**exc, positions: index}
+        for index, exc in enumerate(snapshot["exchanges"])
+        if exc["type"] in TECH_TYPES and _identity(exc) in source_catalog and not inactive_zero_demand(exc)
+    )
+    hub = BackgroundContext(UVEK_IMPORT_SOURCE, profile.biosphere)
+    run = execute_background_migration(document([probe], profile), hub, provider, SCREEN)
+    lifted = run.value.data[0]["exchanges"][1:] if run.succeeded else []
+    by_position = defaultdict(list)
+    for exc in lifted:
+        by_position[exc.get(positions), _identity(exc)].append(exc)
+    return {**snapshot, "exchanges": lifted}, by_position
 
 
 def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, provider, workbook_counterparts):
@@ -1697,15 +1742,34 @@ def main(
         hub_catalog = provider.load_technosphere(UVEK_IMPORT_SOURCE).identities
 
     @cache
+    def scoped_exchanges(rid):
+        row = latest[rid]
+        return lift_scoped_exchanges(source_context(row), migration_snapshot(row), provider)
+
+    @cache
     def review_hub_supplier(hub, rid=None, number=None):
-        foreground = migration_snapshot(latest[rid]) if rid is not None else None
+        row = latest[rid] if rid is not None else None
+        foreground = migration_snapshot(row) if row is not None else None
+        exchange = foreground["exchanges"][number] if number is not None else None
+        candidates = index.get(hub, ())
+        if number is not None and source_context(row).technosphere != UVEK_IMPORT_SOURCE and len(candidates) == 1:
+            decision = ledger.get(candidates[0][1]["id"], {})
+            owner = _reviewed_owner(foreground)
+            if any(
+                owner in alternative["foregrounds"]
+                and ("exchange_match" in alternative or alternative.get("recorded_waste_demand"))
+                for alternative in supplier_alternatives(decision)
+            ):
+                foreground, at_hub = scoped_exchanges(rid)
+                matching = at_hub.get((number, hub), ())
+                exchange = matching[0] if len(matching) == 1 else None
         outcome, rule = screen_uvek_supplier(
             resource,
-            index.get(hub, ()),
+            candidates,
             ledger,
             unreviewed_recipes,
             foreground=foreground,
-            exchange=foreground["exchanges"][number] if number is not None else None,
+            exchange=exchange,
         )
         return outcome, hub, rule
 
@@ -1762,10 +1826,11 @@ def main(
                 findings = [("version_route_unlinked", identity, None)]
             else:
                 findings = [review_hub_supplier(hub) for hub in lifted[identity]]
+            alternatives = {rule: supplier_alternatives(ledger.get(rule, {})) for _, _, rule in findings}
             exchange_scoped = any(
                 "exchange_match" in alternative or alternative.get("recorded_waste_demand")
-                for _, _, rule in findings
-                for alternative in reviewed_native_alternatives(ledger.get(rule, {}))
+                for entries in alternatives.values()
+                for alternative in entries
             )
             for rid, positions in uses.items():
                 groups = ((number, 1) for number in positions) if exchange_scoped else ((None, len(positions)),)
@@ -1773,7 +1838,7 @@ def main(
                     reviewed = [
                         (
                             review_hub_supplier(hub, rid, number)
-                            if outcome == OUTSIDE_FOREGROUND_SCOPE or "native_alternative" in ledger.get(rule, {})
+                            if outcome == OUTSIDE_FOREGROUND_SCOPE or alternatives[rule]
                             else (outcome, hub, rule)
                         )
                         for outcome, hub, rule in findings

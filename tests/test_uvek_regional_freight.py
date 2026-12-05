@@ -1,6 +1,5 @@
 """Regional freight corrections retain exact tkm, rail shares and caller ownership."""
 
-import json
 from collections import defaultdict
 from copy import deepcopy
 
@@ -12,6 +11,7 @@ from brightpath import BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_digester_stock as digester_stock
 from scripts import review_uvek_regional_freight as review
 
@@ -83,7 +83,7 @@ def test_all_424_affected_parent_profiles_keep_signed_demand_and_complete_graph(
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version))
     result = inventory.migrate_background(target_context(release), policy=POLICY)
     helpers = {r["code"]: r for r in result.data[1:]}
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = load_uvek_technosphere_history()
     selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", version, "cutoff"))
     rules = {review.identity(r["source"]): r for r in selected["replace"]}
     for old, new, row in zip(before[0]["exchanges"][1:], result.data[0]["exchanges"][1:], rows, strict=True):
@@ -161,7 +161,7 @@ def test_full_source_target_and_parent_inventories_cannot_drift(mutation):
 
 @pytest.mark.parametrize("mutation", ("parent", "parent_recipe", "custom_recipe"))
 def test_partial_parent_propagation_or_custom_vector_changes_are_rejected(mutation):
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = deepcopy(load_uvek_technosphere_history())
     review.validate_bindings(resource)
     if mutation == "parent":
         source = review.APPROVAL["parent_rule_bindings"][0]["source"]

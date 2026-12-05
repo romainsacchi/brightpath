@@ -6,8 +6,8 @@ from functools import lru_cache
 from math import isfinite
 
 from brightpath import DATA_DIR
-from brightpath.background.validation import _technosphere_identity
-from brightpath.core.reports import Change, StageKind
+from brightpath.background.validation import _biosphere_identity, _technosphere_identity
+from brightpath.core.reports import Change, Issue, Severity, StageKind
 from brightpath.migrations.scaling import scale_exchange
 
 CLIC_FOREGROUND_REVIEWS = DATA_DIR / "export" / "clic_24278693_foreground_renames.json"
@@ -49,9 +49,14 @@ def _packaged_reviews():
     return _index_reviews(json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes()))
 
 
-def _index_reviews(proof):
+@lru_cache(maxsize=1)
+def _packaged_blockers():
+    return _index_reviews(json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes()), ("open_supplier_intent_reviews",))
+
+
+def _index_reviews(proof, keys=("background_supplier_corrections", "inactive_background_supplier_reviews")):
     indexed = defaultdict(list)
-    for key in ("background_supplier_corrections", "inactive_background_supplier_reviews"):
+    for key in keys:
         for review in proof.get(key, ()):
             for link in review["links"]:
                 if owner := link.get("runtime_owner"):
@@ -83,7 +88,9 @@ def _reviewed_producer_grade_pairs():
 
 
 def matches_reviewed_clic_producer(archived, target):
-    """Check the reference basis of a producer replacing an exact archived market."""
+    """Check the reference basis of a producer replacing an archived supplier."""
+    if archived == target and not archived[0].startswith("market for "):
+        return (archived, target) in _reviewed_producer_grade_pairs()
     return (
         archived[0].startswith("market for ")
         and not target[0].startswith("market for ")
@@ -96,6 +103,74 @@ def matches_reviewed_clic_producer(archived, target):
     )
 
 
+def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=False):
+    identity = tuple(review["archived_identity"])
+    amount = review["archived_amount"]
+    recorded_amounts = (amount, -amount) if allow_reversed_sign else (amount,)
+    database = review.get("archived_database", link["archived_database"])
+    input_key = tuple(review.get("archived_input") or ())
+    return [
+        (position, exchange)
+        for position, exchange in enumerate(dataset.get("exchanges", ()))
+        if exchange.get("type") == "technosphere"
+        and _technosphere_identity(exchange) == identity
+        and exchange.get("amount") in recorded_amounts
+        and exchange.get("database") == database
+        and tuple(exchange.get("input") or ()) == input_key
+        and not exchange.get("code")
+    ]
+
+
+def reviewed_clic_exchange_blockers(data, source):
+    """Refuse exact archived demands whose supplier cannot serve the documented foreground intent."""
+    if source.family != "ecoinvent" or source.system_model != "cutoff":
+        return ()
+    blockers = _packaged_blockers()
+    issues = []
+    for number, dataset in enumerate(data):
+        owner = (source.version, dataset.get("code"), _technosphere_identity(dataset))
+        for review, link in blockers.get(owner, ()):
+            for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
+                issues.append(
+                    Issue(
+                        code="migration.clic_supplier_intent_unresolved",
+                        message=review["basis"],
+                        severity=Severity.ERROR,
+                        stage=StageKind.BACKGROUND_MIGRATION,
+                        path=f"datasets[{number}].exchanges[{position}]",
+                        details={"consumer_publication": link["consumer_publication"], "evidence": review["evidence"]},
+                    )
+                )
+    return tuple(issues)
+
+
+def _reviewed_elementary_release(dataset, exchange, review, link):
+    """Replace a documented byproduct proxy when its archived reagent still matches."""
+    name, categories, unit = link["elementary_flow"]
+    required = review["required_reagent"]
+    amount = review["corrected_amount"]
+    reagent = _matching_archived_exchanges(dataset, required, link)
+    if (
+        exchange["amount"] >= 0
+        or exchange.get("formula")
+        or exchange.get("uncertainty type", 0) not in (0, 1)
+        or type(amount) not in (int, float)
+        or not isfinite(amount)
+        or amount <= 0
+        or exchange["unit"] != unit
+        or len(reagent) != 1
+        or reagent[0][1].get("formula")
+        or reagent[0][1].get("uncertainty type", 0) not in (0, 1)
+        or any(e.get("type") == "biosphere" and e.get("name") == name for e in dataset["exchanges"])
+    ):
+        return None
+    replacement = {k: v for k, v in exchange.items() if k not in ("reference product", "product", "location")}
+    replacement.update(name=name, categories=tuple(categories), unit=unit, type="biosphere", database="biosphere")
+    scale_exchange(replacement, amount / exchange["amount"])
+    replacement["amount"] = amount
+    return replacement
+
+
 def reviewed_exchange_edits(dataset, source, *, proof=None):
     """Return uniquely matched edits keyed by exchange position in an exact source owner."""
     if source.family != "ecoinvent" or source.system_model != "cutoff":
@@ -105,20 +180,17 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
     for review, link in reviews.get((source.version, dataset.get("code"), _technosphere_identity(dataset)), ()):
         identity = tuple(review["archived_identity"])
         target = link.get("supplier_identity")
-        matches = [
-            (position, exchange)
-            for position, exchange in enumerate(dataset.get("exchanges", ()))
-            if exchange.get("type") == "technosphere"
-            and _technosphere_identity(exchange) == identity
-            and exchange.get("amount") == review["archived_amount"]
-            and exchange.get("database") == link["archived_database"]
-            and not exchange.get("input")
-            and not exchange.get("code")
-            and (target is not None or inactive_zero_demand(exchange))
-        ]
+        matches = _matching_archived_exchanges(dataset, review, link)
+        elementary = link.get("elementary_flow")
+        if target is None and elementary is None:
+            matches = [(position, exchange) for position, exchange in matches if inactive_zero_demand(exchange)]
         if len(matches) != 1:
             continue
         ((position, exchange),) = matches
+        if elementary is not None:
+            if target is None and (replacement := _reviewed_elementary_release(dataset, exchange, review, link)):
+                edits[position] = (replacement, review, link)
+            continue
         replacement = (
             {**exchange, **dict(zip(TECHNOSPHERE_FIELDS, target, strict=True)), "product": target[1]}
             if target is not None
@@ -161,6 +233,13 @@ def prepare_clic_foregrounds(data, source):
             replacement, review, link = edits[exchange_index]
             if replacement is not None:
                 exchanges.append(replacement)
+            after = None
+            if replacement is not None:
+                after = (
+                    _biosphere_identity(replacement)
+                    if replacement["type"] == "biosphere"
+                    else _technosphere_identity(replacement)
+                )
             changes.append(
                 Change(
                     "migration.clic_reviewed_exchange",
@@ -168,7 +247,7 @@ def prepare_clic_foregrounds(data, source):
                     StageKind.BACKGROUND_MIGRATION,
                     path=f"datasets[{dataset_index}].exchanges[{exchange_index}]",
                     before=_technosphere_identity(exchange),
-                    after=_technosphere_identity(replacement) if replacement is not None else None,
+                    after=after,
                     details={
                         "amount": exchange["amount"],
                         **({"corrected_amount": replacement["amount"]} if "corrected_amount" in review else {}),

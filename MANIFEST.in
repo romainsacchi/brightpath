@@ -7,6 +7,7 @@ include tests/fixtures/reverse_biosphere_uuid_rules.json
 recursive-include brightpath *.py
 recursive-include brightpath/data/export *.csv *.json *.yaml *.md
 recursive-include brightpath/data/migrations *.json *.md
+include brightpath/data/migrations/uvek/archive/ecoinvent-to-uvek-2025.json.gz
 recursive-include brightpath/data/schemas *.json
 recursive-include brightpath/data/schemas/ilcd *.xsd *.json *.md *.txt
 recursive-include docs *.css *.py *.rst *.txt

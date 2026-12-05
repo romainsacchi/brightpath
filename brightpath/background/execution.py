@@ -14,7 +14,7 @@ from brightpath.background.catalogs import (
     CatalogProvider,
     TechnosphereIdentity,
 )
-from brightpath.background.clic_preparation import prepare_clic_foregrounds
+from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
     MigrationAxis,
@@ -133,6 +133,9 @@ def _execute_background_migration(
 
     route = () if authored_resources else forward_uvek_contexts(source, target)
     source_data = document.data if route or policy.validate_source or exact_uvek_source else None
+    if route and (issues := reviewed_clic_exchange_blockers(source_data, source.technosphere)):
+        stages.append(StageReport(StageKind.BACKGROUND_MIGRATION, label="CLIC supplier intent", issues=issues))
+        return _result(document, source, target, policy, stages, committed=False)
     reviewed_changes = prepare_clic_foregrounds(source_data, source.technosphere) if route else ()
     if reviewed_changes:
         stages.append(

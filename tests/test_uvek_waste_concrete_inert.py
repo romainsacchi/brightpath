@@ -12,6 +12,7 @@ from test_uvek_refrigerant_disposal import target_context
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.schema import intern_review, rule_review, validate_migration_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_waste_concrete_inert as review
 from scripts.review_uvek_venting import compiled_venting_rule
 
@@ -29,7 +30,7 @@ DRAFT = {
     ],
     "helper_bodies": 12,
 }
-BASE = json.loads((R / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+BASE = load_uvek_technosphere_history()
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
 
 

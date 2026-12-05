@@ -36,6 +36,7 @@ data/logs/
 *.7z
 *.dmg
 *.gz
+!brightpath/data/migrations/uvek/archive/ecoinvent-to-uvek-2025.json.gz
 *.iso
 *.jar
 *.rar

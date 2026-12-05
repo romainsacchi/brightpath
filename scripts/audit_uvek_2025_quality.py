@@ -152,6 +152,10 @@ def audit_quality():
                     for owner in alternative["foregrounds"]:
                         foreground = dict(zip(("name", "reference product", "location", "unit"), owner["identity"]))
                         foreground["code"] = owner["code"]
+                        exchange = None
+                        if match := alternative.get("exchange_match"):
+                            exchange = {**rule["source"], **match, "type": "technosphere"}
+                            foreground["exchanges"] = [exchange]
                         outcome, _, _ = supplier_review(
                             resource,
                             candidates,
@@ -159,6 +163,7 @@ def audit_quality():
                             UVEK_IMPORT_SOURCE,
                             UVEK_IMPORT_TARGET,
                             foreground=foreground,
+                            exchange=exchange,
                         )
                         if outcome != "keep":
                             raise ValueError(f"The recipe alternative for {rule_id} has stale approval evidence.")
@@ -203,6 +208,9 @@ def audit_quality():
         "retained_by_confidence": dict(
             Counter(decisions[row["rule_id"]]["confidence"] for row in records if row["after"] in ("direct", "helper"))
         ),
+        "scoped_by_confidence": dict(
+            Counter(decisions[row["rule_id"]]["confidence"] for row in records if row["after"] == "scoped")
+        ),
         "records": records,
     }
 
@@ -214,8 +222,32 @@ def _reference_amount(witness, rule_id):
     return outputs[0][0]
 
 
+def _collect_witnesses(review):
+    expected = defaultdict(dict)
+    fields = {"inventory_sha256", "metadata_sha256", "exchange_counts", "reference_outputs"}
+    checked = 0
+    for rule_id, decision in review["decisions"].items():
+        primary = list(decision["witnesses"].items())
+        primary.extend(("target", entry["target_witness"]) for entry in reviewed_native_alternatives(decision))
+        dependencies = [
+            (witness["role"], {key: value for key, value in witness.items() if key != "role"})
+            for witness in decision.get("dependency_witnesses", ())
+        ]
+        for role, evidence in primary + dependencies:
+            identity = tuple(evidence["identity"])
+            witness = {key: value for key, value in evidence.items() if key != "identity"}
+            if witness.keys() != fields:
+                raise ValueError(f"Invalid {role} inventory evidence fields for {rule_id}.")
+            previous, other_rule_id = expected[role].setdefault(identity, (witness, rule_id))
+            if previous != witness:
+                raise ValueError(f"Inconsistent {role} inventory evidence for {rule_id} and {other_rule_id}.")
+            checked += 1
+    return expected, checked
+
+
 def verify_witnesses(review, brightway_root):
     """Check recorded evidence against the named local Brightway databases in read-only mode."""
+    expected, checked = _collect_witnesses(review)
     with ExitStack() as stack:
         connections = {}
         for role, reference in review["inventory_sources"].items():
@@ -223,22 +255,6 @@ def verify_witnesses(review, brightway_root):
             connection = stack.enter_context(closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)))
             connection.execute("PRAGMA query_only=ON")
             connections[role] = connection, reference["database"]
-        expected = defaultdict(dict)
-        checked = 0
-        for rule_id, decision in review["decisions"].items():
-            primary = list(decision["witnesses"].items())
-            primary.extend(("target", entry["target_witness"]) for entry in reviewed_native_alternatives(decision))
-            dependencies = [
-                (witness["role"], {key: value for key, value in witness.items() if key != "role"})
-                for witness in decision.get("dependency_witnesses", ())
-            ]
-            for role, evidence in primary + dependencies:
-                identity = tuple(evidence["identity"])
-                witness = {key: value for key, value in evidence.items() if key != "identity"}
-                previous, other_rule_id = expected[role].setdefault(identity, (witness, rule_id))
-                if previous != witness:
-                    raise ValueError(f"Inconsistent {role} inventory evidence for {rule_id} and {other_rule_id}.")
-                checked += 1
         for role, required in expected.items():
             connection, database = connections[role]
             coordinates = {identity[:3] for identity in required}

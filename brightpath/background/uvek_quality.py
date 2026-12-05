@@ -92,6 +92,7 @@ def load_uvek_quality_review():
                 and (
                     not experimental
                     or not _valid_recipe_alternative_entry(decision["provisional_recipe"])
+                    or "exchange_match" in decision["provisional_recipe"]
                     or decision["provisional_recipe"]["foregrounds"] != decision.get("provisional_foregrounds")
                 )
             )
@@ -159,14 +160,16 @@ def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
         match = alternative.get("exchange_match")
         if match is None:
             return alternative
-        if exchange is not None and _matches_exchange(exchange, match):
-            identity = _identity(exchange)
-            matching_count = sum(
-                _identity(candidate) == identity and _matches_exchange(candidate, match) for candidate in exchanges
-            )
-            if matching_count == 1:
-                return alternative
+        if _matches_unique_exchange(exchange, match, exchanges):
+            return alternative
     return None
+
+
+def _matches_unique_exchange(exchange, match, exchanges):
+    if exchange is None or not _matches_exchange(exchange, match):
+        return False
+    identity = _identity(exchange)
+    return sum(_identity(candidate) == identity and _matches_exchange(candidate, match) for candidate in exchanges) == 1
 
 
 def _matches_exchange(exchange, match):
@@ -325,9 +328,17 @@ def reviewed_recipe_alternatives(decision):
     return (alternatives,) if isinstance(alternatives, dict) else alternatives
 
 
-def recipe_alternative_for_owner(decision, owner):
+def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()):
     """Return the reviewed recipe for this foreground, if any."""
-    return next((item for item in reviewed_recipe_alternatives(decision) if owner in item["foregrounds"]), None)
+    return next(
+        (
+            item
+            for item in reviewed_recipe_alternatives(decision)
+            if owner in item["foregrounds"]
+            and ("exchange_match" not in item or _matches_unique_exchange(exchange, item["exchange_match"], exchanges))
+        ),
+        None,
+    )
 
 
 def _valid_recipe_alternative(decision):
@@ -346,13 +357,19 @@ def _valid_recipe_alternative(decision):
         *decision.get("foregrounds", ()),
         *(owner for item in reviewed_native_alternatives(decision) for owner in item["foregrounds"]),
     ]
-    return _valid_foreground_scope(scopes) and all(owner not in other_scopes for owner in scopes)
+    match_kinds = {"exchange_match" in item for item in (*alternatives, *reviewed_native_alternatives(decision))}
+    return (
+        _valid_foreground_scope(scopes)
+        and all(owner not in other_scopes for owner in scopes)
+        and (bool(decision.get("foregrounds")) or len(match_kinds) == 1)
+    )
 
 
 def _valid_recipe_alternative_entry(alternative):
     return (
         isinstance(alternative, dict)
-        and alternative.keys() == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
+        and alternative.keys() - {"exchange_match"} == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
+        and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
         and all(isinstance(alternative[key], str) and alternative[key].strip() for key in ("recipe_id", "reason"))
         and isinstance(alternative["fingerprint"], str)
         and len(alternative["fingerprint"]) == 64
@@ -447,8 +464,10 @@ def supplier_review(
         )
     scope = decision.get("foregrounds")
     alternatives = reviewed_native_alternatives(decision)
-    exchange_only = not scope and alternatives and all("exchange_match" in entry for entry in alternatives)
-    if scope or alternatives or reviewed_recipe_alternatives(decision):
+    recipe_alternatives = reviewed_recipe_alternatives(decision)
+    scoped_alternatives = (*alternatives, *recipe_alternatives)
+    exchange_only = not scope and scoped_alternatives and all("exchange_match" in entry for entry in scoped_alternatives)
+    if scope or scoped_alternatives:
         owner = _reviewed_owner(foreground)
         exchanges = foreground.get("exchanges", ()) if foreground else ()
         if alternative := native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
@@ -457,7 +476,7 @@ def supplier_review(
             if operation != "replace" or native_alternative_factor(alternative, rule, source_reference) is None:
                 return "stale", rule_id, "The native alternative requires a verified unit basis and reference sign."
             return "keep", rule_id, alternative["reason"]
-        if recipe_alternative := recipe_alternative_for_owner(decision, owner):
+        if recipe_alternative := recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
             if not _check_recipe_alternative(resource, operation, rule, source, target, decision, recipe_alternative):
                 return "stale", rule_id, "The foreground recipe or its reference evidence changed since review."
             return "keep", rule_id, recipe_alternative["reason"]
@@ -503,7 +522,9 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                 exchanges = dataset["exchanges"]
                 exchange = exchanges[exchange_index]
                 alternate = native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
-                recipe_alternate = recipe_alternative_for_owner(decision, owner)
+                recipe_alternate = recipe_alternative_for_owner(
+                    decision, owner, exchange=exchange, exchanges=exchanges
+                )
                 outcome = (
                     supplier_review(
                         resource, candidates, decisions, source, target, foreground=dataset, exchange=exchange

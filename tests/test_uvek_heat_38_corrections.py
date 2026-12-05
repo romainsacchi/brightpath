@@ -18,8 +18,8 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_heat_38_corrections_review.json").r
 CASES = [(r, p) for r in REVIEW["records"] for p in r["profiles"]]
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     scopes = tuple(

@@ -195,6 +195,17 @@
       "target_id": "ecoinvent-3.10-cutoff"
     },
     {
+      "licenses": [],
+      "name": "ecoinvent-3.x-to-uvek-2025-technosphere",
+      "path": "uvek/archive/ecoinvent-to-uvek-2025.json.gz",
+      "schema_version": 3,
+      "sha256": "d02c9930ebb976c03f492774e215f8b3bcaa28a46c44a06852fd3c04bd3bef7f",
+      "size": 5438307,
+      "source_id": "",
+      "status": "active",
+      "target_id": ""
+    },
+    {
       "licenses": [
         "BSD-3-Clause",
         "Source publisher terms"
@@ -213,8 +224,8 @@
       "name": "ecoinvent-3.12-cutoff-to-uvek-2025-supplier-quality",
       "path": "uvek/ecoinvent-3.12-to-uvek-2025-quality.json",
       "schema_version": 1,
-      "sha256": "1f72a982dbf7672e63527307f9615b4e57d4dd5b591ebdb72b3f4b801872fdb1",
-      "size": 77829163,
+      "sha256": "87997301a023e1e562cdec632fb8c7a08ded83c508e03ebf48b2646a0a480f3c",
+      "size": 78383466,
       "source_id": "ecoinvent-3.12-cutoff",
       "status": "active",
       "target_id": "uvek-2025-cutoff"
@@ -246,8 +257,8 @@
       "name": "ecoinvent-3.x-to-uvek-2025-technosphere",
       "path": "uvek/ecoinvent-to-uvek-2025.json",
       "schema_version": 3,
-      "sha256": "3b39a166ccc33c82e5d55314096dbce1e00f709ba0b4d10e5d20712a8f6663e7",
-      "size": 76823086,
+      "sha256": "fc4e619070db1f594f8d59ab3332bbd29f1ff027bc6c80722cbb9a79553c644d",
+      "size": 37422317,
       "source_id": "",
       "status": "active",
       "target_id": ""

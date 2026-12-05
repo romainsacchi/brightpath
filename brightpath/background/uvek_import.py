@@ -11,7 +11,7 @@ from brightpath.core.context import TechnosphereProfile
 from brightpath.core.policies import PolicyAction
 from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, StageReport
 from brightpath.migrations.engine import _apply_technosphere_target
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.migrations.scaling import scale_exchange
 from brightpath.migrations.schema import rule_review
 
@@ -70,10 +70,23 @@ def apply_reviewed_recipe_biosphere_bindings(data, owners, target_profile, targe
         recipe_id = metadata.get("recipe_id")
         path = f"datasets[{di}]"
         try:
-            recipe = resource["recipes"][recipe_id]
+            recipe_resource = resource
+            if (
+                recipe_id not in resource["recipes"]
+                and metadata.get("origin") == "generated"
+                and (
+                    metadata.get("resource") == resource["name"]
+                    and isinstance(owner.get("code"), str)
+                    and owner["code"].startswith("brightpath-uvek-import-")
+                )
+            ):
+                recipe_resource = load_uvek_technosphere_history()
+            recipe = recipe_resource["recipes"][recipe_id]
             original_profile = metadata["biosphere_binding_profile"]
-            profile_key = json.dumps(original_profile, sort_keys=True)
-            signature = _recipe_signature(resource, recipe_id, original_profile, signatures.setdefault(profile_key, {}))
+            profile_key = (recipe_resource is resource, json.dumps(original_profile, sort_keys=True))
+            signature = _recipe_signature(
+                recipe_resource, recipe_id, original_profile, signatures.setdefault(profile_key, {})
+            )
             expected = {
                 **{f: recipe[f] for f in FIELDS},
                 "name": f"{recipe['name']} [BrightPath UVEK conversion {signature[:8]}]",
@@ -542,7 +555,13 @@ def apply_uvek_import_recipes(
                     continue
                 _apply_technosphere_target(exchange, dict(zip(FIELDS, target, strict=True)))
                 exchange["unit"] = target[3]
-                details = {"rule_id": rule_id, "target": target, "factor": factor, "resource": resource["name"], **basis}
+                details = {
+                    "rule_id": rule_id,
+                    "target": target,
+                    "factor": factor,
+                    "resource": resource["name"],
+                    **basis,
+                }
                 changes.append(
                     Change(
                         "migration.uvek_native_alternative",

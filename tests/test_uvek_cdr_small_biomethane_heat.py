@@ -84,9 +84,13 @@ def test_cutoff_scope_cannot_authorize_cross_system_model_conversion():
 
 
 def test_authoring_changes_only_the_reviewed_component_and_replays_idempotently():
+    from uvek_review_helpers import compiled_authoring_stage_resource
+
     from scripts.review_uvek_pilot_materials import apply_cdr_small_biomethane_heat_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = deepcopy(
+        compiled_authoring_stage_resource("review_uvek_pilot_materials", "apply_cdr_small_biomethane_heat_review")
+    )
     rule = next(r for r in resource["replace"] if r["id"] == REVIEW["rule_id"])
     current = deepcopy(rule)
     rule.clear()

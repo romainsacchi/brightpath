@@ -17,8 +17,8 @@ from scripts.review_uvek_heat_dependencies import apply_heat_dependency_review
 REVIEW = json.loads((DATA_DIR / "export/uvek_heat_dependency_batch_review.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def scoped_policy():
+@pytest.fixture
+def scoped_policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     source = TechnosphereProfile("ecoinvent", "3.9", "cutoff")

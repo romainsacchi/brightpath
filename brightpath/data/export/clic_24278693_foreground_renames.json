@@ -3,6 +3,968 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for gadolinium oxide",
+        "gadolinium oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1.7689e-06,
+      "archived_amount_sign": 1,
+      "basis": "Joshi et al., Table 2 reports 0.0017689 g of gadolinium in the speaker. The original Fairphone inventory P4089 represents this dose with 0.00177 g of the mixed samarium-europium-gadolinium concentrate, not isolated gadolinium oxide. The exact current ecoinvent adaptation retains the mixed oxide reference. Restore the explicitly modelled mixed-material proxy at the archived mass. This does not claim supply of an equal mass of pure gadolinium or verify the actual composition of the magnet.",
+      "evidence": [
+        "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Güvendik, Appendix B, process P4089, original pig iron and mixed 94% rare-earth concentrate proxies)",
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives Fe and Gd in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process bec9fa77-f206-4a28-a1bf-0dacc5f600cb, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4196, publication 6397, exchange 2)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4196,
+          "consumer_publication": 6397,
+          "exchange_index": 2,
+          "supplier_identity": [
+            "market for samarium-europium-gadolinium oxide",
+            "samarium-europium-gadolinium oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "speaker production",
+              "speaker",
+              "GLO",
+              "unit"
+            ],
+            "code": "99273e6494d6536686efba3c7d57c734",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for iron-nickel-chromium alloy",
+        "iron-nickel-chromium alloy",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1.1067e-05,
+      "archived_amount_sign": 1,
+      "basis": "Joshi et al., Table 2 lists 0.011067 g of elemental nickel for the Fairphone earpiece. The original SHIFT6m model assigns that exact mass to an iron-nickel-chromium alloy proxy. The separate iron and chromium rows account for those elements, so the total alloy proxy does not describe the nickel row. Restore bulk nickel on the original elemental mass basis without inferring a finished alloy grade.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives elemental Ni and Cr in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process 127b702d-f9ae-481e-b6a4-8aee2a58db5a, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4193, publication 6394, exchange 2)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4193,
+          "consumer_publication": 6394,
+          "exchange_index": 2,
+          "supplier_identity": [
+            "market for nickel, class 1",
+            "nickel, class 1",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "earpiece production",
+              "earpiece",
+              "GLO",
+              "unit"
+            ],
+            "code": "73c62441ee23553fa50a2123d5d4e455",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chromium trioxide, flakes",
+        "chromium trioxide, flakes",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 4.97e-05,
+      "archived_amount_sign": 1,
+      "basis": "Joshi et al., Table 2 lists 0.04947 g of elemental chromium for the Fairphone earpiece. The original SHIFT6m workbook records 0.0497 g and uses a chromium oxide market proxy. The submitted quantity is about 0.46 percent above the table and is not treated as an oxide dose. Retain the published SHIFT6m mass, and use bulk chromium as the material proxy without inferring the finished alloy grade.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives elemental Ni and Cr in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process 127b702d-f9ae-481e-b6a4-8aee2a58db5a, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4193, publication 6394, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4193,
+          "consumer_publication": 6394,
+          "exchange_index": 4,
+          "supplier_identity": [
+            "market for chromium",
+            "chromium",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "earpiece production",
+              "earpiece",
+              "GLO",
+              "unit"
+            ],
+            "code": "73c62441ee23553fa50a2123d5d4e455",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper concentrate, sulfide ore",
+        "copper concentrate, sulfide ore",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 4.7838e-05,
+      "archived_amount_sign": 1,
+      "basis": "The published Fairphone materials table reports 0.047838 g of elemental copper for the earpiece. The SHIFT6m process repeats the exact number and labels it with a copper concentrate, sulfide ore background proxy. Restore bulk elemental copper on the original metal-mass basis, without an oxide or concentrate assay conversion. This is a material proxy, not a claim about supplier origin or component fabrication. Preserve the separate material inputs and manufacturing assumptions.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives elemental Cu, Co and Gd in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process 127b702d-f9ae-481e-b6a4-8aee2a58db5a, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4193, publication 6394, exchange 1)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4193,
+          "consumer_publication": 6394,
+          "exchange_index": 1,
+          "supplier_identity": [
+            "market for copper, cathode",
+            "copper, cathode",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "earpiece production",
+              "earpiece",
+              "GLO",
+              "unit"
+            ],
+            "code": "73c62441ee23553fa50a2123d5d4e455",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper concentrate, sulfide ore",
+        "copper concentrate, sulfide ore",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.793e-05,
+      "archived_amount_sign": 1,
+      "basis": "The published Fairphone materials table reports 0.02793 g of elemental copper for the speaker. The SHIFT6m process repeats the exact number and labels it with a copper concentrate, sulfide ore background proxy. Restore bulk elemental copper on the original metal-mass basis, without an oxide or concentrate assay conversion. This is a material proxy, not a claim about supplier origin or component fabrication. Preserve the separate material inputs and manufacturing assumptions.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives elemental Cu, Co and Gd in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process bec9fa77-f206-4a28-a1bf-0dacc5f600cb, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4196, publication 6397, exchange 7)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4196,
+          "consumer_publication": 6397,
+          "exchange_index": 7,
+          "supplier_identity": [
+            "market for copper, cathode",
+            "copper, cathode",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "speaker production",
+              "speaker",
+              "GLO",
+              "unit"
+            ],
+            "code": "99273e6494d6536686efba3c7d57c734",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for cobalt oxide",
+        "cobalt oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.6068e-06,
+      "archived_amount_sign": 1,
+      "basis": "The published Fairphone materials table reports 0.0026068 g of elemental cobalt for the speaker. The SHIFT6m process repeats the exact number and labels it with a cobalt oxide background proxy. Restore bulk elemental cobalt on the original metal-mass basis, without an oxide or concentrate assay conversion. This is a material proxy, not a claim about supplier origin or component fabrication. Preserve the separate material inputs and manufacturing assumptions.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Table 2 gives elemental Cu, Co and Gd in grams)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (process bec9fa77-f206-4a28-a1bf-0dacc5f600cb, original supplier and gram amount)",
+        "https://zenodo.org/records/24278693 (CLIC record 4196, publication 6397, exchange 3)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4196,
+          "consumer_publication": 6397,
+          "exchange_index": 3,
+          "supplier_identity": [
+            "market for cobalt",
+            "cobalt",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "speaker production",
+              "speaker",
+              "GLO",
+              "unit"
+            ],
+            "code": "99273e6494d6536686efba3c7d57c734",
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for copper carbonate",
+        "copper carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0107,
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER row calls this input copper. The published VDF inventory also reports copper, and scaling that input by the published VDF demand reproduces the archived rounded kilograms. The carbonate label is a background proxy, not evidence for a carbonate mass or assay. Restore a refined copper commodity on the reported copper mass basis and use the existing UVEK regional-storage link. This does not prescribe the catalyst particle form or preparation. Preserve the separately recorded activated carbon and other catalyst ingredients.",
+      "links": [
+        {
+          "consumer_id": 3822,
+          "consumer_publication": 6023,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "ae76be8e81a05d15882c743338194025",
+            "identity": [
+              "polyvinylidene fluoride production, gas-phase polymerisation",
+              "polyvinylidene fluoride",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for copper, cathode",
+            "copper, cathode",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors A65, A68 and A81)",
+        "https://www.rsc.org/suppdata/d5/se/d5se00717h/d5se00717h1.pdf (Tables S7 and S8)",
+        "https://zenodo.org/records/24278693 (CLIC 3822, publication 6023)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for formic acid",
+        "formic acid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": -0.3612149363983568,
+      "archived_amount_sign": -1,
+      "basis": "The workbook calculates equal moles of cobalt carbonate and carbonic acid for cobalt acetate synthesis. It labels the negative formic acid row a proxy for the carbonic acid byproduct. The documented acid dissolution and crystallisation route releases carbon dioxide from carbonate. Replace only this proxy with the stoichiometric non-biogenic CO2 emission, keeping the carbonate input and all other foreground exchanges. This assumes all carbonate carbon is released, with no documented capture or sale. The positive formic acid purchases elsewhere are unaffected.",
+      "corrected_amount": 0.25630221758389465,
+      "required_reagent": {
+        "archived_identity": [
+          "market for cobalt carbonate",
+          "cobalt carbonate",
+          "GLO",
+          "kilogram"
+        ],
+        "archived_amount": 0.6926935857908768
+      },
+      "links": [
+        {
+          "consumer_id": 3827,
+          "consumer_publication": 6028,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "c3469dffdc565338b5aa4a3cca352182",
+            "identity": [
+              "cobalt acetate synthesis, baseline supply scenario",
+              "cobalt acetate",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "elementary_flow": [
+            "Carbon dioxide, fossil",
+            [
+              "air"
+            ],
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Precursors, rows 187 to 190; carbonate and carbonic acid basis)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK598325/?report=reader (cobalt acetate preparation)",
+        "https://data.epo.org/publication-server/rest/v1.0/publication-dates/20020522/patents/EP0902787NWB1/document.pdf#page=6 (Example 5, carbonate-based cobalt acetate and vented carbon dioxide)",
+        "https://zenodo.org/records/24278693 (CLIC 3827, publication 6028, exchange 3)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for formic acid",
+        "formic acid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": -0.3612149363983568,
+      "archived_amount_sign": -1,
+      "basis": "The workbook calculates equal moles of cobalt carbonate and carbonic acid for cobalt acetate synthesis. It labels the negative formic acid row a proxy for the carbonic acid byproduct. The documented acid dissolution and crystallisation route releases carbon dioxide from carbonate. Replace only this proxy with the stoichiometric non-biogenic CO2 emission, keeping the carbonate input and all other foreground exchanges. This assumes all carbonate carbon is released, with no documented capture or sale. The positive formic acid purchases elsewhere are unaffected.",
+      "corrected_amount": 0.25630221758389465,
+      "required_reagent": {
+        "archived_identity": [
+          "cobalt carbonate production, supply sensitivity, low case",
+          "cobalt carbonate",
+          "FI",
+          "kilogram"
+        ],
+        "archived_amount": 0.6926935857908768,
+        "archived_database": "clic-2f20663ab98b",
+        "archived_input": [
+          "clic-2f20663ab98b",
+          "a5b9e97220205f248e9e788317b0ccc3"
+        ]
+      },
+      "links": [
+        {
+          "consumer_id": 3842,
+          "consumer_publication": 6043,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "34bf49b3770658499b452ec07476a1e1",
+            "identity": [
+              "cobalt acetate synthesis, supply sensitivity, low case",
+              "cobalt acetate",
+              "FI",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "elementary_flow": [
+            "Carbon dioxide, fossil",
+            [
+              "air"
+            ],
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Precursors, rows 521 to 524; carbonate and carbonic acid basis)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK598325/?report=reader (cobalt acetate preparation)",
+        "https://data.epo.org/publication-server/rest/v1.0/publication-dates/20020522/patents/EP0902787NWB1/document.pdf#page=6 (Example 5, carbonate-based cobalt acetate and vented carbon dioxide)",
+        "https://zenodo.org/records/24278693 (CLIC 3842, publication 6043, exchange 3)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for formic acid",
+        "formic acid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": -0.3612149363983568,
+      "archived_amount_sign": -1,
+      "basis": "The workbook calculates equal moles of cobalt carbonate and carbonic acid for cobalt acetate synthesis. It labels the negative formic acid row a proxy for the carbonic acid byproduct. The documented acid dissolution and crystallisation route releases carbon dioxide from carbonate. Replace only this proxy with the stoichiometric non-biogenic CO2 emission, keeping the carbonate input and all other foreground exchanges. This assumes all carbonate carbon is released, with no documented capture or sale. The positive formic acid purchases elsewhere are unaffected.",
+      "corrected_amount": 0.25630221758389465,
+      "required_reagent": {
+        "archived_identity": [
+          "cobalt carbonate production, supply sensitivity, high case",
+          "cobalt carbonate",
+          "CN",
+          "kilogram"
+        ],
+        "archived_amount": 0.6926935857908768,
+        "archived_database": "clic-2f20663ab98b",
+        "archived_input": [
+          "clic-2f20663ab98b",
+          "68a74b013dab5dbaaed5fea517c972b0"
+        ]
+      },
+      "links": [
+        {
+          "consumer_id": 3844,
+          "consumer_publication": 6045,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "ab2fedd4ea7f5cca98ca2f86ca65c1df",
+            "identity": [
+              "cobalt acetate synthesis, supply sensitivity, high case",
+              "cobalt acetate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "elementary_flow": [
+            "Carbon dioxide, fossil",
+            [
+              "air"
+            ],
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Precursors, rows 571 to 574; carbonate and carbonic acid basis)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK598325/?report=reader (cobalt acetate preparation)",
+        "https://data.epo.org/publication-server/rest/v1.0/publication-dates/20020522/patents/EP0902787NWB1/document.pdf#page=6 (Example 5, carbonate-based cobalt acetate and vented carbon dioxide)",
+        "https://zenodo.org/records/24278693 (CLIC 3844, publication 6045, exchange 3)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for formic acid",
+        "formic acid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": -0.3897492870976296,
+      "archived_amount_sign": -1,
+      "basis": "The BAT4EVER workbook labels this negative row a proxy for carbonic acid and calculates the same molar amount as the consumed sodium carbonate, including the workbook scale. The documented sodium acetate neutralisation releases carbon dioxide and water. Replace the proxy credit with the stoichiometric fossil carbon dioxide release from mineral soda ash. This screened foreground assumes complete release, with no documented capture or sale, and adds no water credit. Apply only if the exact archived carbonate dose is also present and no fossil CO2 has already been recorded.",
+      "corrected_amount": 0.2765489367103562,
+      "required_reagent": {
+        "archived_identity": [
+          "market for sodium percarbonate, powder",
+          "sodium percarbonate, powder",
+          "RER",
+          "kilogram"
+        ],
+        "archived_amount": 0.6660248764909996
+      },
+      "links": [
+        {
+          "consumer_id": 3825,
+          "consumer_publication": 6026,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "c7a09caa6bfe57f6967a68f49d205861",
+            "identity": [
+              "sodium acetate synthesis",
+              "sodium acetate",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "elementary_flow": [
+            "Carbon dioxide, fossil",
+            [
+              "air"
+            ],
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Precursors, rows 128 and 137 to 140, carbonate and carbonic acid quantities)",
+        "https://www.usitc.gov/publications/aa1921/pub1023.pdf#page=24 (soda ash production route releases carbon dioxide)",
+        "https://www.ipcc-nggip.iges.or.jp/efdb/find_ef.php?ipcc_code=2.A.1&ipcc_level=2 (CO2 from sodium carbonate use)",
+        "https://zenodo.org/records/24278693 (CLIC 3825, publication 6026, exchanges 2 and 3)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium percarbonate, powder",
+        "sodium percarbonate, powder",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 0.6660248764909996,
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER preparation note specifies neutralising acetic acid with sodium carbonate. The recorded reagent uses half a mole of carbonate per mole of acetate and the molar mass of anhydrous sodium carbonate. Its published mass includes the same 1/0.97 scale as the other reaction rows. It is not a peroxide dose. Correct the archived supplier to dry European light soda ash while preserving the original mass and uncertainty. The formic acid credit is a separate carbonic acid proxy and remains unresolved.",
+      "links": [
+        {
+          "consumer_id": 3825,
+          "consumer_publication": 6026,
+          "runtime_owner": {
+            "code": "c7a09caa6bfe57f6967a68f49d205861",
+            "identity": [
+              "sodium acetate synthesis",
+              "sodium acetate",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "supplier_identity": [
+            "market for soda ash, light",
+            "soda ash, light",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Precursors, row 128 and rows 137 to 140; workbook SHA256 bfa2b1212a458252e788da69dfaf569853af8954ba5574f2e403fc93919a4475)",
+        "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Acetate#section=Methods-of-Manufacturing (carbonate neutralisation listed in the publication workbook)",
+        "https://zenodo.org/records/24278693 (record 3825, publication 6026, exchange 2)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for electricity, medium voltage",
+        "electricity, medium voltage",
+        "RER",
+        "kilowatt hour"
+      ],
+      "archived_amount": 0.04166666666666666,
+      "archived_amount_sign": 1,
+      "basis": "The source table reports 150 kWh of purchased electricity per tonne of output. The archived electricity quantity equals 150 kWh per tonne divided by 3.6 again. Restore 0.15 kWh per kilogram of ingot without changing the supplier or other exchanges.",
+      "links": [
+        {
+          "consumer_id": 4382,
+          "consumer_publication": 6583,
+          "runtime_owner": {
+            "identity": [
+              "aluminium ingot production and refining",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0058",
+            "source_version": "3.10"
+          },
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RER",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 24)",
+        "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 5)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
+      ],
+      "corrected_amount": 0.15
+    },
+    {
+      "archived_identity": [
+        "zinc mine operation",
+        "zinc concentrate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 6.716e-06,
+      "archived_amount_sign": 1,
+      "basis": "The three CARMA syngas variants use zinc concentrate as the proxy for the same sulfur absorption step. The sibling wood-to-gas workbook names zinc oxide explicitly behind the same proxy, and the documented Güssing biomass-to-SNG chain uses zinc oxide for the same gas-cleaning function, separately from activated carbon. Model generic zinc oxide at the published mass as a medium-confidence material proxy. Do not infer the sorbent grade, pellet manufacture, sulfur capacity or spent-media treatment.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2166, 2196, 2226 and 2262)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC119036/JRC119036_02.pdf#page=87 (biomass-to-SNG gas cleaning and ZnO bed)",
+        "https://repositum.tuwien.at/bitstream/20.500.12708/199149/1/Huber%20Miriam%20-%202024%20-%20Simulation%20of%20an%20industrial-scale%20SNG%20upgrading%20process...pdf#page=25 (section 2.1 and Figure 2.2; Güssing ZnO and separate activated carbon)",
+        "https://zenodo.org/records/24278693 (CLIC records 69–71, publications 4216–4218)"
+      ],
+      "links": [
+        {
+          "consumer_id": 69,
+          "consumer_publication": 4216,
+          "exchange_index": 18,
+          "supplier_identity": [
+            "market for zinc oxide",
+            "zinc oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "a10213c33c164ef7c676d7785fbdb381",
+            "identity": [
+              "syngas, from biomass gasification",
+              "Syngas, from biomass gasification",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "zinc mine operation",
+        "zinc concentrate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 6.716e-06,
+      "archived_amount_sign": 1,
+      "basis": "The three CARMA syngas variants use zinc concentrate as the proxy for the same sulfur absorption step. The sibling wood-to-gas workbook names zinc oxide explicitly behind the same proxy, and the documented Güssing biomass-to-SNG chain uses zinc oxide for the same gas-cleaning function, separately from activated carbon. Model generic zinc oxide at the published mass as a medium-confidence material proxy. Do not infer the sorbent grade, pellet manufacture, sulfur capacity or spent-media treatment.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2166, 2196, 2226 and 2262)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC119036/JRC119036_02.pdf#page=87 (biomass-to-SNG gas cleaning and ZnO bed)",
+        "https://repositum.tuwien.at/bitstream/20.500.12708/199149/1/Huber%20Miriam%20-%202024%20-%20Simulation%20of%20an%20industrial-scale%20SNG%20upgrading%20process...pdf#page=25 (section 2.1 and Figure 2.2; Güssing ZnO and separate activated carbon)",
+        "https://zenodo.org/records/24278693 (CLIC records 69–71, publications 4216–4218)"
+      ],
+      "links": [
+        {
+          "consumer_id": 70,
+          "consumer_publication": 4217,
+          "exchange_index": 19,
+          "supplier_identity": [
+            "market for zinc oxide",
+            "zinc oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "e72d1893057cd3a803bdbbc382f7df7e",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "zinc mine operation",
+        "zinc concentrate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 6.716e-06,
+      "archived_amount_sign": 1,
+      "basis": "The three CARMA syngas variants use zinc concentrate as the proxy for the same sulfur absorption step. The sibling wood-to-gas workbook names zinc oxide explicitly behind the same proxy, and the documented Güssing biomass-to-SNG chain uses zinc oxide for the same gas-cleaning function, separately from activated carbon. Model generic zinc oxide at the published mass as a medium-confidence material proxy. Do not infer the sorbent grade, pellet manufacture, sulfur capacity or spent-media treatment.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2166, 2196, 2226 and 2262)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC119036/JRC119036_02.pdf#page=87 (biomass-to-SNG gas cleaning and ZnO bed)",
+        "https://repositum.tuwien.at/bitstream/20.500.12708/199149/1/Huber%20Miriam%20-%202024%20-%20Simulation%20of%20an%20industrial-scale%20SNG%20upgrading%20process...pdf#page=25 (section 2.1 and Figure 2.2; Güssing ZnO and separate activated carbon)",
+        "https://zenodo.org/records/24278693 (CLIC records 69–71, publications 4216–4218)"
+      ],
+      "links": [
+        {
+          "consumer_id": 71,
+          "consumer_publication": 4218,
+          "exchange_index": 19,
+          "supplier_identity": [
+            "market for zinc oxide",
+            "zinc oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.09,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 42)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3971,
+          "consumer_publication": 6172,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1b2685f85db2539ab95cfc2f2157f22c",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, baseline scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for inert waste",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.09,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.07,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 43)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3971,
+          "consumer_publication": 6172,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1b2685f85db2539ab95cfc2f2157f22c",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, baseline scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for hazardous waste, for incineration",
+            "hazardous waste, for incineration",
+            "Europe without Switzerland",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.07,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.116,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 58)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3972,
+          "consumer_publication": 6173,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "101be821c3f55bf8a68741caceb98d10",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, low scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for inert waste",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.116,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.096,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 59)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3972,
+          "consumer_publication": 6173,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "101be821c3f55bf8a68741caceb98d10",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, low scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for hazardous waste, for incineration",
+            "hazardous waste, for incineration",
+            "Europe without Switzerland",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.096,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.064,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 74)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3973,
+          "consumer_publication": 6174,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6f79d579b06c55cf9669c269235478a2",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, high scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for inert waste",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.064,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.044,
+      "basis": "The original workbook and the archived exchange use a positive mass for a waste treatment burden. Both exact ecoinvent markets have a negative reference. Restore the treatment demand by reversing the sign only. Keep the original mass, separate routing fractions and source identity. This correction does not approve a UVEK waste-treatment supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 75)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3973,
+          "consumer_publication": 6174,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6f79d579b06c55cf9669c269235478a2",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, high scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for hazardous waste, for incineration",
+            "hazardous waste, for incineration",
+            "Europe without Switzerland",
+            "kilogram"
+          ]
+        }
+      ],
+      "corrected_amount": -0.044,
+      "restore_treatment_demand": true
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
@@ -564,7 +1526,17 @@
             "GLO",
             "kilogram"
           ],
-          "archived_database": null
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "255bab652c5dd84cd248ed20bf9920aa",
+            "identity": [
+              "synthetic natural gas from wood, 70 bar, at plant",
+              "Synthetic natural gas from wood, 70 bar, at plant",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
         }
       ]
     }
@@ -706,6 +1678,105 @@
     }
   ],
   "foreground_market_reviews": [
+    {
+      "use_published_producer": true,
+      "verified_reference_grade": true,
+      "premise_runtime": true,
+      "basis": "The two BAT4EVER silicon-nanoparticle variants use pure SiH4 as the silicon feed in their published mass balance. The original global market passes through one older production inventory without outbound freight or product losses. Reuse the published IEA PVPS European plant-gate inventory for one kilogram of the same silane. Its input freight is delivery of raw materials to the plant, not delivery of finished silane. It uses a different process inventory, allocation and utility assumptions. Keep the original pure-silane kilograms, formula and uncertainty for each variant and retain the separate photosensitiser and process emissions. The legacy native coproduct inventory remains unapproved as a general correspondence.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER 3.Anode materials A267 and A291, SiH4 mass calculations)",
+        "https://doi.org/10.69766/WJTE1771 (IEA PVPS T12-33:2026, LCI tables X-silane column L)",
+        "https://clic.psi.ch/datasets/silane-production/ (CLIC 3328 production scope and positive kilogram reference)",
+        "https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=213 (section 15.8 and Table 15.23, comparison of dedicated and legacy coproduct inventories)",
+        "https://zenodo.org/records/24278693 (exact CLIC 3916 and 3917 publications and exchanges); exact ecoinvent 3.12 cut-off market checked read-only"
+      ],
+      "links": [
+        {
+          "consumer_id": 3916,
+          "consumer_publication": 6117,
+          "exchange_index": 1,
+          "archived_identity": [
+            "market for silicon tetrahydride",
+            "silicon tetrahydride",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 1.239681090080682,
+          "supplier_id": 3328,
+          "supplier_publication": 3872,
+          "supplier_key": [
+            "lci-PV-2026-uvek-2025-DRAFT",
+            "c946caf3bf5b58c90297408bbddb0fc4"
+          ],
+          "supplier_identity": [
+            "silane production",
+            "silane",
+            "RER",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 3917,
+          "consumer_publication": 6118,
+          "exchange_index": 1,
+          "archived_identity": [
+            "market for silicon tetrahydride",
+            "silicon tetrahydride",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 1.239681090080682,
+          "supplier_id": 3328,
+          "supplier_publication": 3872,
+          "supplier_key": [
+            "lci-PV-2026-uvek-2025-DRAFT",
+            "c946caf3bf5b58c90297408bbddb0fc4"
+          ],
+          "supplier_identity": [
+            "silane production",
+            "silane",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "use_published_producer": true,
+      "verified_reference_grade": true,
+      "premise_runtime": true,
+      "basis": "Only CLIC 2155 purchases finished coal-derived methanol from this exact archived exchange. CLIC 2028 represents the positive kilogram of finished methanol at the plant gate using documented coal-based synthesis and distillation, without truck delivery. Keep the archived 0.05555555555555556 kg per MJ heat and the separate 0.02777777777777778 tonne-kilometres of truck freight. The published producer is a representative coal pathway and uses its own steam and plant infrastructure. Its construction unit refers to a scaled inventory, not one complete facility. Do not use the delivered-methanol inventory or the native natural-gas methanol proxy.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 2155 publication 4912, exchange 1 and separate truck freight at exchange 14; producer 2028 and synthesis 2029; compare delivered supply 2152 and scaled construction inventory 2909)",
+        "https://www.psi.ch/en/media/97706/download?attachment= (Sacchi and Bauer 2024, sections 4.4–4.7, distillation, distribution and combustion boundaries)"
+      ],
+      "links": [
+        {
+          "consumer_id": 2155,
+          "consumer_publication": 4912,
+          "exchange_index": 1,
+          "archived_identity": [
+            "methanol production, coal gasification",
+            "methanol",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 0.05555555555555556,
+          "supplier_id": 2028,
+          "supplier_publication": 2028,
+          "supplier_key": [
+            "Hydrogen from coal Gasification",
+            "175f4948d13acb4c046223591be662d2"
+          ],
+          "supplier_identity": [
+            "methanol production, coal gasification",
+            "methanol",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
     {
       "use_published_producer": true,
       "verified_reference_grade": true,
@@ -1220,7 +2291,7 @@
       "basis": "The exact published global market supplies Gd2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 168–173)",
-        "https://zenodo.org/records/24278693 (supplier 4760 and consumers 4063, 4064, 4196)"
+        "https://zenodo.org/records/24278693 (supplier 4760 and consumers 4063, 4064)"
       ],
       "links": [
         {
@@ -1258,30 +2329,6 @@
             "kilogram"
           ],
           "archived_amount": 1.545e-07,
-          "supplier_id": 4760,
-          "supplier_publication": 6961,
-          "supplier_key": [
-            "clic-28271e41d145",
-            "rawclic-reviewed-0436"
-          ],
-          "supplier_identity": [
-            "market for gadolinium oxide, 2023 supply mix",
-            "gadolinium oxide",
-            "GLO",
-            "kilogram"
-          ]
-        },
-        {
-          "consumer_id": 4196,
-          "consumer_publication": 6397,
-          "exchange_index": 2,
-          "archived_identity": [
-            "market for gadolinium oxide",
-            "gadolinium oxide",
-            "GLO",
-            "kilogram"
-          ],
-          "archived_amount": 1.7689e-06,
           "supplier_id": 4760,
           "supplier_publication": 6961,
           "supplier_key": [
@@ -1682,6 +2729,1582 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for ammonia, anhydrous, liquid",
+        "ammonia, anhydrous, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.0076,
+      "archived_amount_sign": 1,
+      "basis": "The RAWCLIC exchange uses pure anhydrous ammonia. Zhang et al. give the corresponding ammonia mass without specifying concentration. The independent TianGong reconstruction gives the same rounded mass as a 28% solution. At that concentration the active ammonia would be about 0.00213 kg, not 0.0076 kg. Confirm whether the study mass refers to solution or active ammonia before selecting or rescaling the supply. The archived amount and the separate ammonium bicarbonate stay unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang)",
+        "https://doi.org/10.1007/s11367-021-01925-x (Zhang et al., supplementary Table S4)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium ethyl xanthate",
+        "sodium ethyl xanthate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.15,
+      "archived_amount_sign": 1,
+      "basis": "The RAWCLIC exchange selects sodium ethyl xanthate. The independent TianGong reconstruction assigns the matching 0.15 kg collector dose per kilogram of cobalt sulfate to butyl xanthate. This is a different collector, and its counterion is not established by that label. Confirm the purchased xanthate salt, alkyl group and active mass basis before choosing a supplier. Do not reuse sodium ethyl xanthate or merge its dose with the separate collectors.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang)",
+        "https://doi.org/10.1007/s11367-021-01925-x (Zhang et al., supplementary Table S4)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, generic",
+        "sulfidic tailings, generic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": -1.83333333333333,
+      "archived_amount_sign": -1,
+      "basis": "The nickel concentrator uses a generic sulfidic tailings impoundment, but the exact source dataset explicitly excludes nickel from its recommended uses. The original row gives neither the deposited moisture basis nor a nickel-specific impoundment and release pathway. The native generic model has materially different freshwater leaching in a read-only comparison. Confirm the deposited waste basis and treatment before selecting a supplier. Keep the archived waste mass and leave the separate inert landfill and incineration residues untouched.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World, row 71)",
+        "https://clic.psi.ch/datasets/concentration-of-nickel-concentrate/versions/1.0.0/",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (sections 4–5, native generic waste profile)",
+        "Exact ecoinvent 3.12 generic sulfidic tailings treatment metadata, exact UVEK 2025 disposal inventory and read-only EF 3.1 screen."
+      ],
+      "links": [
+        {
+          "consumer_id": 4734,
+          "consumer_publication": 6935,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0410",
+            "identity": [
+              "concentration of nickel concentrate",
+              "nickel concentrate",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for magnesium",
+        "magnesium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0001307,
+      "archived_amount_sign": 1,
+      "basis": "The two equal workbook entries are labelled as bed material and do not establish separate purchases of magnesium metal and prepared iron scrap. The documented Güssing steam gasification route uses an olivine mineral bed. The related wood-to-SNG inventory reports an olivine quantity per megajoule of finished gas, not on the CARMA syngas basis, and does not establish how the two proxy rows were scaled. The native UVEK quarry supplies mined rock and the native comminution model grinds to 10 micrometres for coastal weathering, not fluidised-bed granules. Confirm the syngas-basis mineral dose and find a suitable sizing boundary before replacing the paired entries.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
+        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
+        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
+        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
+      ],
+      "links": [
+        {
+          "consumer_id": 69,
+          "consumer_publication": 4216,
+          "exchange_index": 9,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "a10213c33c164ef7c676d7785fbdb381",
+            "identity": [
+              "syngas, from biomass gasification",
+              "Syngas, from biomass gasification",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 70,
+          "consumer_publication": 4217,
+          "exchange_index": 10,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "e72d1893057cd3a803bdbbc382f7df7e",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 71,
+          "consumer_publication": 4218,
+          "exchange_index": 10,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for iron scrap, sorted, pressed",
+        "iron scrap, sorted, pressed",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0001307,
+      "archived_amount_sign": 1,
+      "basis": "The two equal workbook entries are labelled as bed material and do not establish separate purchases of magnesium metal and prepared iron scrap. The documented Güssing steam gasification route uses an olivine mineral bed. The related wood-to-SNG inventory reports an olivine quantity per megajoule of finished gas, not on the CARMA syngas basis, and does not establish how the two proxy rows were scaled. The native UVEK quarry supplies mined rock and the native comminution model grinds to 10 micrometres for coastal weathering, not fluidised-bed granules. Confirm the syngas-basis mineral dose and find a suitable sizing boundary before replacing the paired entries.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx (Carma CCS, rows 2157, 2162, 2187, 2192, 2217 and 2222)",
+        "https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82 (Chapter C.2.2 and Table C-28, measured gasification route and wood-to-SNG dose)",
+        "https://doi.org/10.1016/j.powtec.2013.04.022 (Güssing dual-bed pilot material, olivine particle size)",
+        "Exact UVEK 2025 Brightway quarrying and olivine comminution inventories"
+      ],
+      "links": [
+        {
+          "consumer_id": 69,
+          "consumer_publication": 4216,
+          "exchange_index": 14,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "a10213c33c164ef7c676d7785fbdb381",
+            "identity": [
+              "syngas, from biomass gasification",
+              "Syngas, from biomass gasification",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 70,
+          "consumer_publication": 4217,
+          "exchange_index": 15,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "e72d1893057cd3a803bdbbc382f7df7e",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        },
+        {
+          "consumer_id": 71,
+          "consumer_publication": 4218,
+          "exchange_index": 15,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "5b4b39f0f3b2efb24f0d829a4efe5bca",
+            "identity": [
+              "syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for butane",
+        "butane",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.46665,
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER and CLIC input names say butane. The original Cyanex 272 LCI identifies isobutane as the reactant combined with isobutene. An unspecified butane or propane/butane mix does not verify the required isomer. No chemically defined UVEK isobutane supply was found. Keep the link open and retain the reported mass separately from isobutanol.",
+      "links": [
+        {
+          "consumer_id": 3879,
+          "consumer_publication": 6080,
+          "exchange_index": 1
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx (Abdelbaky et al., Supplement S3, Cyanex 272 precursor discussion and Table D.1)",
+        "https://zenodo.org/records/12724733 (0.Ni row 93)",
+        "https://zenodo.org/records/24278693 (CLIC record 3879, publication 6080)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hypochlorite, without water, in 15% solution state",
+        "sodium hypochlorite, without water, in 15% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1402.729276023172,
+      "archived_amount_sign": 1,
+      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 45
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
+        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chlorodifluoromethane",
+        "chlorodifluoromethane",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 31.21401399832074,
+      "archived_amount_sign": 1,
+      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 9
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
+        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.004054235571907689,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4331,
+          "consumer_publication": 6532,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0007",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America (product), I92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 112)",
+        "https://zenodo.org/records/24278693 (CLIC 4331, publication 6532, exchange 15)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.00511120780116068,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4342,
+          "consumer_publication": 6543,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0018",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM (product), I92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 92)",
+        "https://zenodo.org/records/24278693 (CLIC 4342, publication 6543, exchange 15)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -6.367909414560567e-05,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4346,
+          "consumer_publication": 6547,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0022",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe (product), G92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 54)",
+        "https://zenodo.org/records/24278693 (CLIC 4346, publication 6547, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -0.001038848916626439,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4347,
+          "consumer_publication": 6548,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0023",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe (product), I92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 99)",
+        "https://zenodo.org/records/24278693 (CLIC 4347, publication 6548, exchange 16)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -0.005536388669917719,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4352,
+          "consumer_publication": 6553,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0028",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro (product), I92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 71)",
+        "https://zenodo.org/records/24278693 (CLIC 4352, publication 6553, exchange 11)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -4.10665372796966e-06,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4356,
+          "consumer_publication": 6557,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0032",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC (product), I92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, row 51)",
+        "https://zenodo.org/records/24278693 (CLIC 4356, publication 6557, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for fly ash and scrubber sludge",
+        "fly ash and scrubber sludge",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0003398500222363351,
+      "archived_amount_sign": -1,
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "links": [
+        {
+          "consumer_id": 4359,
+          "consumer_publication": 6560,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0035",
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa (product), G92, solid waste for landfilling)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, row 20)",
+        "https://zenodo.org/records/24278693 (CLIC 4359, publication 6560, exchange 11)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of metal scrap, mixed, for recycling, unsorted, sorting",
+        "iron scrap, sorted, pressed",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": 0.0002,
+      "archived_amount_sign": 1,
+      "basis": "The original table reports non-aluminium metal scrap leaving for recycling, not a purchase of prepared iron scrap. The archived positive row reverses the direction and narrows the unspecified waste composition. Do not add scrap production, an avoided production credit, or a disposal service. The recyclable output needs a reviewed handoff at its recorded mass.",
+      "links": [
+        {
+          "consumer_id": 4382,
+          "consumer_publication": 6583,
+          "runtime_owner": {
+            "identity": [
+              "aluminium ingot production and refining",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0058",
+            "source_version": "3.10"
+          },
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff"
+        }
+      ],
+      "evidence": [
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 33)",
+        "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 14)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for dross from Al electrolysis",
+        "dross from Al electrolysis",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": -0.051,
+      "archived_amount_sign": -1,
+      "basis": "The original table reports remelting dross and skimmings, and the study states that its gate-to-gate calculation includes dross recycling. The archived supplier instead selects a dross from Al electrolysis market. The existing landfill treatment for smelting dross does not represent recycling of these skimmings. Confirm recycling, recovery and residue boundaries before linking this exact output.",
+      "links": [
+        {
+          "consumer_id": 4382,
+          "consumer_publication": 6583,
+          "runtime_owner": {
+            "identity": [
+              "aluminium ingot production and refining",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0058",
+            "source_version": "3.10"
+          },
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff"
+        }
+      ],
+      "evidence": [
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 30)",
+        "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 11)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for transport, pipeline, long distance, natural gas",
+        "transport, pipeline, long distance, natural gas",
+        "RoW",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.07110999999999999,
+      "basis": "The RAWCLIC workbook and CLIC archive record a pipeline transport service, but the upstream cobalt refining inventory reports a purchase of natural gas by mass, not tonne-kilometres. Use a reviewed gas supply and a documented basis for its mass-to-reference-unit conversion before replacing this exchange. Do not relabel the archived tonne-kilometres as a gas supply or assume that the foreground already accounts for fuel combustion.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 11)",
+        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S4, natural gas in tonnes per tonne of cobalt sulfate)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (separate transcription into a gas input)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for glass wool mat",
+        "glass wool mat",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 33.648,
+      "basis": "The original GENESIS engineering workbook specifies alumina-silica insulation for the pressure vessel. Scaling its material mass to six stacks matches the assembled glass wool proxy within 0.005%. The native Swiss glass wool mat is a conventional building insulation, not a demonstrated equivalent for this specified material. Confirm an alumina-silica insulation inventory with the relevant product form and manufacturing boundary. Do not change the recorded material mass or treat the upstream cullet share as the reason for this foreground block.",
+      "links": [
+        {
+          "consumer_id": 4314,
+          "consumer_publication": 6515,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "b3f415b4d0c0089b80affd961202a4dc",
+            "identity": [
+              "solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (long-term SOFC engineering workbook, Manufacturing, Table 10 row 406)",
+        "https://zenodo.org/records/8250228 (2050 SOFC-bat assembled workbook, SOFC rows 187 and 195)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6515, exchange 7)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/GLS_Adopted_03_2012_0.pdf#page=181 (aluminium silicate high-temperature wool versus ordinary mineral wool)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 54.398,
+      "basis": "The equipment table assigns the spent hard-coal filter medium to end-of-life reactivation, separately from the virgin carbon purchase. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match. The independent plant inventory assumes powdered carbon with organic loading and no adsorbed heavy metals; the US EPA granular-carbon model lacks a direct emissions profile. Verify the spent media mass basis and off-gas and residue treatment before authoring a helper.",
+      "links": [
+        {
+          "consumer_id": 3997,
+          "consumer_publication": 6198,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "4fdbc3fcb2f35146aedf2173ac759796",
+            "identity": [
+              "activated carbon air filter production",
+              "activated carbon air filter",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_equipment, row 94)",
+        "https://zenodo.org/records/24278693 (CLIC 3997, publication 6198)",
+        "https://acs.figshare.com/articles/journal_contribution/20529748 (sections 1.2 and C, field inventory basis)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100SNDQ.TXT (US EPA SEFA, section 2.12.2 and Table 12)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00693,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4008,
+          "consumer_publication": 6209,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "c92f47b3abbc5539b63157f833a0f031",
+            "identity": [
+              "milling of waste ram, pretreatment",
+              "milled waste ram",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 34)",
+        "https://zenodo.org/records/24278693 (CLIC 4008, publication 6209)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 8.6e-06,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4010,
+          "consumer_publication": 6211,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "54cd5fbe84f3565d966a8f0ed3c651b0",
+            "identity": [
+              "leaching of waste ram, stage 2",
+              "leached waste ram intermediate, stage 2",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 92)",
+        "https://zenodo.org/records/24278693 (CLIC 4010, publication 6211)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 8.000000000000001e-07,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4011,
+          "consumer_publication": 6212,
+          "exchange_index": 17,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "eafbb783bbf353dabbebfb3b80fad141",
+            "identity": [
+              "leaching of waste ram, stage 3",
+              "leached waste ram intermediate, stage 3",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 113)",
+        "https://zenodo.org/records/24278693 (CLIC 4011, publication 6212)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00297,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4013,
+          "consumer_publication": 6214,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "4e737beeaa365cc4a62f01687c09da81",
+            "identity": [
+              "recovery of copper from leachate",
+              "recovered copper",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 155)",
+        "https://zenodo.org/records/24278693 (CLIC 4013, publication 6214)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 8.000000000000001e-07,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4014,
+          "consumer_publication": 6215,
+          "exchange_index": 13,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "c0c0c488c66a550eadcf7a6ed85ac1bf",
+            "identity": [
+              "recovery of silver from leachate",
+              "recovered silver",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 173)",
+        "https://zenodo.org/records/24278693 (CLIC 4014, publication 6215)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for spent activated carbon, granular",
+        "spent activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.8e-06,
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "links": [
+        {
+          "consumer_id": 4015,
+          "consumer_publication": 6216,
+          "exchange_index": 13,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "3ac7615891cd5cc2b729b3204ad400f0",
+            "identity": [
+              "recovery of gold from leachate",
+              "recovered gold",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 191)",
+        "https://zenodo.org/records/24278693 (CLIC 4015, publication 6216)",
+        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for carbon fibre reinforced plastic, injection moulded",
+        "carbon fibre reinforced plastic, injection moulded",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 3277.461296233577,
+      "basis": "The engineering workbook separates structural CFRP production from the carbon-fibre mould used for biofibre manufacture. The archived input combines the two under an injection-moulded polymer market. The existing structural prepreg helper ends before mould manufacture and cannot safely replace the full combined input. Verify the structural and tooling split, the mould material and reuse allocation, and keep the separate foreground manufacturing utilities.",
+      "links": [
+        {
+          "consumer_id": 4296,
+          "consumer_publication": 6497,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "46b3591a3f8f6a7e3508458869ae56cb",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term PEMFC-bat airframe engineering workbook, Manufacturing row 124)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 PEMFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4296, publication 6497, exchange 2)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for polyurethane, flexible foam, flame retardant",
+        "polyurethane, flexible foam, flame retardant",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 35748.5618,
+      "basis": "The engineering workbook identifies the material as a Ureol polyurethane tooling block or board. The assembled workbook uses flame-retardant flexible foam as a proxy. This is not cabin cushion foam. Keep the archived amount open until a machining-grade tooling board and the original tool reuse allocation can be represented.",
+      "links": [
+        {
+          "consumer_id": 4296,
+          "consumer_publication": 6497,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "46b3591a3f8f6a7e3508458869ae56cb",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term PEMFC-bat airframe engineering workbook, Manufacturing row 125)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 PEMFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4296, publication 6497, exchange 10)",
+        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for solvent, organic",
+        "solvent, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 53.6228427,
+      "basis": "The engineering workbook identifies the organic solvent as a mould-release agent. The approved generic organic-solvent blend covers a nonspecific process allowance, not this formulation-specific use. Confirm the commercial release product and active or wet mass basis before choosing its UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4296,
+          "consumer_publication": 6497,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "46b3591a3f8f6a7e3508458869ae56cb",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term PEMFC-bat airframe engineering workbook, Manufacturing row 121)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 PEMFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4296, publication 6497, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for carbon fibre reinforced plastic, injection moulded",
+        "carbon fibre reinforced plastic, injection moulded",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 3211.918913121187,
+      "basis": "The engineering workbook separates structural CFRP production from the carbon-fibre mould used for biofibre manufacture. The archived input combines the two under an injection-moulded polymer market. The existing structural prepreg helper ends before mould manufacture and cannot safely replace the full combined input. Verify the structural and tooling split, the mould material and reuse allocation, and keep the separate foreground manufacturing utilities.",
+      "links": [
+        {
+          "consumer_id": 4309,
+          "consumer_publication": 6510,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "bb0db534e02aaf7faf973b9bba9cc9dc",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term SOFC-bat airframe engineering workbook, Manufacturing row 123)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 SOFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4309, publication 6510, exchange 2)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for polyurethane, flexible foam, flame retardant",
+        "polyurethane, flexible foam, flame retardant",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 35748.5618,
+      "basis": "The engineering workbook identifies the material as a Ureol polyurethane tooling block or board. The assembled workbook uses flame-retardant flexible foam as a proxy. This is not cabin cushion foam. Keep the archived amount open until a machining-grade tooling board and the original tool reuse allocation can be represented.",
+      "links": [
+        {
+          "consumer_id": 4309,
+          "consumer_publication": 6510,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "bb0db534e02aaf7faf973b9bba9cc9dc",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term SOFC-bat airframe engineering workbook, Manufacturing row 124)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 SOFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4309, publication 6510, exchange 10)",
+        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for solvent, organic",
+        "solvent, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 53.6228427,
+      "basis": "The engineering workbook identifies the organic solvent as a mould-release agent. The approved generic organic-solvent blend covers a nonspecific process allowance, not this formulation-specific use. Confirm the commercial release product and active or wet mass basis before choosing its UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4309,
+          "consumer_publication": 6510,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "bb0db534e02aaf7faf973b9bba9cc9dc",
+            "identity": [
+              "airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (GENESIS long-term SOFC-bat airframe engineering workbook, Manufacturing row 120)",
+        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 SOFC-bat workbook, Airframe rows 44 and 62–64)",
+        "https://zenodo.org/records/24278693 (CLIC 4309, publication 6510, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.09,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 42)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3971,
+          "consumer_publication": 6172,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1b2685f85db2539ab95cfc2f2157f22c",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, baseline scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.07,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 43)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3971,
+          "consumer_publication": 6172,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1b2685f85db2539ab95cfc2f2157f22c",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, baseline scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.116,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 58)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3972,
+          "consumer_publication": 6173,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "101be821c3f55bf8a68741caceb98d10",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, low scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.096,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 59)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3972,
+          "consumer_publication": 6173,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "101be821c3f55bf8a68741caceb98d10",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, low scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.064,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 74)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 2)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3973,
+          "consumer_publication": 6174,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6f79d579b06c55cf9669c269235478a2",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, high scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.044,
+      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 75)",
+        "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 3)",
+        "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
+      ],
+      "links": [
+        {
+          "consumer_id": 3973,
+          "consumer_publication": 6174,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6f79d579b06c55cf9669c269235478a2",
+            "identity": [
+              "treatment of used lithium-ion battery cell, NMC811-silicon, self-healing, high scenario",
+              "treatment service for used lithium-ion battery cell, NMC811-silicon, self-healing",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste, for final disposal",
+        "inert waste, for final disposal",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.04138795688061835,
+      "basis": "The IAI survey reports this mass as other by-products sent for external recycling. The archive sends it to a market for inert waste for final disposal. Do not substitute landfill for the recycling handoff. Confirm the by-product composition, receiving process and accounting treatment before choosing a UVEK link.",
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Russia and Other Euro (product), E83)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 18)",
+        "https://zenodo.org/records/24278693 (CLIC 4350, exchange 9)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4350,
+          "consumer_publication": 6551,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.03953638713968487,
+      "basis": "The IAI survey reports this mass as other solid industrial waste sent to landfill, not an inert mineral fraction. Its separate hazardous subtotal is included in this mass. Do not map the full mass to construction waste landfill or count the hazardous subtotal a second time. Verify a supported hazardous/non-hazardous split and the corresponding treatment services.",
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Russia and Other Euro (product), E96)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 20)",
+        "https://zenodo.org/records/24278693 (CLIC 4350, exchange 11)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4350,
+          "consumer_publication": 6551,
+          "exchange_index": 11
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.03476168866366704,
+      "basis": "The IAI survey records this hazardous mass as part of the landfill total in the preceding row. The archive adds the subtotal as a separate incineration demand while leaving it in the full landfill mass. Do not substitute incineration for the reported landfill or count the subtotal twice. Verify treatment and the bookkeeping split before mapping it.",
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Russia and Other Euro (product), E97)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 21)",
+        "https://zenodo.org/records/24278693 (CLIC 4350, exchange 12)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4350,
+          "consumer_publication": 6551,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.001976090070185399,
+      "basis": "The original survey identifies this mass as waste alumina from electrolysis sent to landfill, not generic construction waste or Bayer-process residue. The survey gives no composition or leaching evidence for this stream. Verify the contamination and landfill class before approving a native treatment.",
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Europe (product), I90)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 97)",
+        "https://zenodo.org/records/24278693 (CLIC 4347, exchange 14)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4347,
+          "consumer_publication": 6548,
+          "exchange_index": 14
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.349,
+      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite, row 21)",
+        "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
+        "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
+        "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4401,
+          "consumer_publication": 6602,
+          "exchange_index": 12
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.4171,
+      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite, row 41)",
+        "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
+        "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
+        "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4402,
+          "consumer_publication": 6603,
+          "exchange_index": 7
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.4375,
+      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal, row 22)",
+        "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
+        "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
+        "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4405,
+          "consumer_publication": 6606,
+          "exchange_index": 13
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.7375,
+      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal, row 40)",
+        "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
+        "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
+        "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4406,
+          "consumer_publication": 6607,
+          "exchange_index": 5
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.2844,
+      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR3_BoraxDeca_TR_Tincal, row 13)",
+        "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
+        "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
+        "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4409,
+          "consumer_publication": 6610,
+          "exchange_index": 4
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of waste paperboard, municipal incineration FAE",
         "waste paperboard",
         "CH",
@@ -1738,29 +4361,6 @@
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (lci-shift6m_20022025.zip, process f5b8a43f-8f92-45f9-bd8f-5e8513bfcd40, SHA-256 ba461e3e83a5d50ce9d528b23e5f3848ff47693ba5aa856246f1ac934366f3e3)",
         "https://pubchem.ncbi.nlm.nih.gov/compound/16683111 (aluminium complex formula)",
         "https://zenodo.org/records/24278693 (record 4059, publication 6260)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for soda ash, dense",
-        "soda ash, dense",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 25.01458433120079,
-      "basis": "The matching dose in the alluvial gold study is calcium carbonate for casting and moulding. The archived exchange selects sodium carbonate. Confirm the supplied calcium carbonate grade and form before replacing the archived identity. The separate sodium borate flux remains in the inventory.",
-      "links": [
-        {
-          "consumer_id": 4537,
-          "consumer_publication": 6738,
-          "exchange_index": 11
-        }
-      ],
-      "evidence": [
-        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, casting and moulding reagents)",
-        "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]
     },
     {
@@ -2088,19 +4688,60 @@
         {
           "consumer_id": 4406,
           "consumer_publication": 6607,
-          "exchange_index": 1
-        },
-        {
-          "consumer_id": 4409,
-          "consumer_publication": 6610,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0082",
+            "identity": [
+              "borax pentahydrate production, from tincal ore",
+              "borax pentahydrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
         "https://www.mdpi.com/article/10.3390/su14031787/s1 (Türkbay et al. Table S2, refinement inputs)",
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2 row 36 and PR3 row 10)",
         "https://zenodo.org/records/24278693 (records 4406 and 4409)"
-      ]
+      ],
+      "archived_amount": 0.0003
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Turkish borax inventory specifies nonionic polyacrylamide for flocculation at the reported positive kilogram dose. The RAWCLIC workbook substitutes a generic inorganic chemical label. The UVEK generic mix does not represent the named organic polymer. Verify the delivered polymer form and formulation on the published mass basis and a compatible supplier before approving these links.",
+      "links": [
+        {
+          "consumer_id": 4409,
+          "consumer_publication": 6610,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0085",
+            "identity": [
+              "borax decahydrate production",
+              "borax decahydrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.mdpi.com/article/10.3390/su14031787/s1 (Türkbay et al. Table S2, refinement inputs)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2 row 36 and PR3 row 10)",
+        "https://zenodo.org/records/24278693 (records 4406 and 4409)"
+      ],
+      "archived_amount": 0.0003
     },
     {
       "archived_identity": [
@@ -2233,20 +4874,34 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang Figure 1 identifies spent carbide slag and the scaled quantity matches the workbook's technical calcium carbide entry. The Bayer-process patent describes recycling wet carbide slag from PVC manufacture as a calcium-bearing feed, with preparation before use. The UVEK calcium carbide producer supplies fresh technical carbide, a different product. Confirm the source slag's mass basis, active calcium and recovery or preparation inputs before relinking.",
+      "basis": "Yang Figure 1 reports 25 kg of spent carbide slag per tonne of alumina. RAWCLIC preserves the mass but assigns it to a fresh calcium carbide market. Technical calcium carbide cannot supply this recovered feed. The study does not state whether the dose is wet or dry. The separate Bayer-process case reports wet PVC residue with 25 to 45 percent moisture and preparation using recycled liquor, but that case does not establish the study site mass basis or its preparation burden. Keep this exchange open for a documented recovered calcium feed.",
       "links": [
         {
           "consumer_id": 4369,
           "consumer_publication": 6570,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0045",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
         "https://doi.org/10.1016/S1003-6326(19)65086-7 (Figure 1, lime-soda Bayer route, and section 3)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 28)",
         "https://patents.google.com/patent/CN101708859B/zh (claims 1 and 2)",
-        "https://zenodo.org/records/24278693"
-      ]
+        "https://zenodo.org/records/24278693",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang et al., 25 kg/t slag and CLCD background provenance)",
+        "https://patentimages.storage.googleapis.com/bd/eb/e5/3c685dbb019d2a/CN101708859A.pdf#page=4 (separate wet PVC slag example, not the Yang plant)"
+      ],
+      "archived_amount": 0.025
     },
     {
       "archived_amount": 1.042794232410917e-08,
@@ -2649,16 +5304,27 @@
       ],
       "archived_amount": 0.146672,
       "archived_amount_sign": 1,
-      "basis": "The archived positive blast-furnace slag purchase has the exact mass of slag output from the basic oxygen furnace in Figure 5. The primary study allocates burdens to by-products. Confirm the treatment of this steelmaking slag in the foreground allocation before correcting the product and direction.",
+      "basis": "The archived positive blast-furnace slag purchase has the exact mass of the outgoing basic oxygen furnace slag in Figure 5. The study reports that this slag was used to fill a quarry on the steelworks site. It is not a purchase of blast-furnace slag, a delivered supply, or an avoided aggregate credit. Confirm a receiving service for onsite quarry fill before correcting this exchange.",
       "links": [
         {
           "consumer_id": 4599,
           "consumer_publication": 6800,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "refining of steel",
+              "steel",
+              "IT",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0275",
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
-        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
+        "https://www.mdpi.com/2071-1050/8/8/719 (Figure 5 and section 5, onsite quarry fill)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 83)",
         "https://zenodo.org/records/24278693 (record 4599)",
         "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
@@ -2917,57 +5583,415 @@
         "megajoule"
       ],
       "archived_amount_sign": 1,
-      "basis": "All nine coal gas exchanges reproduce the full 2019 volumes in Ehrenberger's Table 2 using an implied 14.25 MJ per cubic metre. The table gives separate plant cases for coke oven gas, semi-coke oven gas and producer gas. The published inventory also includes the two natural gas volumes from the fourth case. Table 4, after subtracting the electricity in Table 2, implies different energy contents for the three gases. Confirm the intended fuel scenario or mixture and its energy quantities before choosing UVEK links.",
+      "archived_amount": 18.525,
+      "basis": "This coke-oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
       "evidence": [
         "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
         "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
-        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)"
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
       ],
       "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 1
-        },
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 82.65,
+      "basis": "This semi-coke oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 2
-        },
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 68.685,
+      "basis": "This producer gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 3
-        },
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hard coal briquettes",
+        "hard coal briquettes",
+        "RoW",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 42,
+      "basis": "This solid coal fuel input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 9
-        },
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 42.75,
+      "basis": "This coke-oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 10
-        },
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 92.625,
+      "basis": "This semi-coke oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 11
-        },
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 110.58,
+      "basis": "This producer gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 14
-        },
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "CN",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.2,
+      "basis": "This natural gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 15
-        },
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 7.125,
+      "basis": "This coke-oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
         {
           "consumer_id": 4675,
           "consumer_publication": 6876,
-          "exchange_index": 16
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 13.5375,
+      "basis": "This semi-coke oven gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4675,
+          "consumer_publication": 6876,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for coal gas",
+        "coal gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 11.4,
+      "basis": "This producer gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4675,
+          "consumer_publication": 6876,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "CN",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.11,
+      "basis": "This natural gas input reproduces a full plant scenario row. The Pidgeon workbook combines all four mutually exclusive fuel cases, whereas the 2020 study weights the cases by magnesium production. The workbook also uses one heating value for three distinct coal-derived gases. The coal-derived gas rows alone demand about 448 MJ/kg of magnesium. The study weighted fuel total is about 96 MJ/kg after taking out the reported electricity. Confirm the intended regional mix and use separate actual fuel routes. Include their combustion releases once; this foreground has no separate direct emissions. Do not apply a gas or solid-fuel mapping to the unweighted sum.",
+      "evidence": [
+        "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf (section 3.1.2 and Tables 1, 2 and 4)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR1_Mg_CN_Dolomite_Pidgeon, rows 26–28, 34–37 and 39–42)",
+        "https://zenodo.org/records/24278693 (dataset 4675, publication 6876)",
+        "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf (section 3.2.2 and Table 4, distinct heating values)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4675,
+          "consumer_publication": 6876,
+          "exchange_index": 17,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0351",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ]
     },
@@ -3552,13 +6576,25 @@
         {
           "consumer_id": 4350,
           "consumer_publication": 6551,
-          "exchange_index": 8
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Russia and Other Euro product sheet, rows 75–76 and 85–88)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE rows 17 and 19)"
-      ]
+      ],
+      "archived_amount": -0.0284071696694258
     },
     {
       "archived_identity": [
@@ -3777,27 +6813,6 @@
     },
     {
       "archived_identity": [
-        "market for iron ore, crude ore, 46% Fe",
-        "iron ore, crude ore, 46% Fe",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The published soft-blowing balance specifies beneficiated iron ore at 65% Fe. The RAWCLIC workbook carries the same scaled mass as crude ore at 46% Fe. At that mass the archived grade supplies only about 71% of the intended iron. Confirm the intended ore grade and whether the amount represents beneficiated ore or its precursor before mapping this input.",
-      "links": [
-        {
-          "consumer_id": 5017,
-          "consumer_publication": 7218,
-          "exchange_index": 4
-        }
-      ],
-      "evidence": [
-        "https://doi.org/10.1111/jiec.13328 (Supporting Information S2, Table S2-3 row 9)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs, row 119)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for ammonium nitrate",
         "ammonium nitrate",
         "RoW",
@@ -3942,13 +6957,25 @@
         {
           "consumer_id": 4781,
           "consumer_publication": 6982,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0457",
+            "identity": [
+              "separated rare earth oxide mix (100%) production",
+              "rare earth oxides, separated mixture, 100% grade",
+              "CN-SWG",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 45)",
         "https://zenodo.org/records/24278693 (publication 6982)"
-      ]
+      ],
+      "archived_amount": -0.0318634233055786
     },
     {
       "archived_identity": [
@@ -3963,13 +6990,25 @@
         {
           "consumer_id": 4781,
           "consumer_publication": 6982,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0457",
+            "identity": [
+              "separated rare earth oxide mix (100%) production",
+              "rare earth oxides, separated mixture, 100% grade",
+              "CN-SWG",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
         }
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 50)",
         "https://zenodo.org/records/24278693 (publication 6982)"
-      ]
+      ],
+      "archived_amount": 0.002
     },
     {
       "archived_identity": [
@@ -4153,23 +7192,142 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "BAT4EVER 0.Li rows 36 and 136 retain the masses given for 96% sodium hydroxide in Kelly et al. Table 5. The archived supplier counts active sodium hydroxide in a 50% solution. A replacement requires confirmation of the commercial mass basis and whether the manufacture of concentrated reagent is part of the required supply. Keep the archived quantities pending that decision.",
+      "archived_amount": 1.18,
+      "basis": "The BAT4EVER workbook retains the reported mass of the 96% sodium hydroxide concentrate, but its archived market measures active sodium hydroxide supplied in a 50% solution. The native UVEK 50% aqueous supplier does not include the further concentration required for the reported material. Do not substitute it on a kilogram-for-kilogram basis. Keep the archived mass pending a grade-specific supply with a documented mass basis and concentration burden.",
       "links": [
         {
           "consumer_id": 3871,
           "consumer_publication": 6072,
-          "exchange_index": 4
-        },
-        {
-          "consumer_id": 3875,
-          "consumer_publication": 6076,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "87960ee665df5af1a4154bd4285525d5",
+            "identity": [
+              "lithium hydroxide monohydrate production",
+              "lithium hydroxide monohydrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, rows 36 and 136)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 36)",
         "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
-        "https://zenodo.org/records/24278693 (CLIC records 3871 and 3875)"
+        "https://www.csiro.au/-/media/EF/Files/NTLEH/NTLowEmissionCCUSHub_Task-5-Report.pdf#page=76 (Table 15 reproduces grade and mass by product)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/CAK_BREF_102014.pdf#page=32 (commercial liquid and solid caustic grades)",
+        "https://zenodo.org/records/24278693 (CLIC record 3871, publication 6072, exchange 4)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for calcium carbonate, precipitated",
+        "calcium carbonate, precipitated",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.6,
+      "basis": "The BAT4EVER workbook preserves the reported reagent mass but links it to precipitated calcium carbonate. The original spodumene route specifies limestone with at least 98% calcium carbonate, not synthetic precipitated carbonate. The reviewed native UVEK milled limestone represents KFN material below this grade. Increasing its mass does not remove the additional magnesium carbonate. Keep the demand open until a high-purity ground limestone supply with an appropriate delivery boundary is supported.",
+      "links": [
+        {
+          "consumer_id": 3871,
+          "consumer_publication": 6072,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "87960ee665df5af1a4154bd4285525d5",
+            "identity": [
+              "lithium hydroxide monohydrate production",
+              "lithium hydroxide monohydrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 37)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://www.csiro.au/-/media/EF/Files/NTLEH/NTLowEmissionCCUSHub_Task-5-Report.pdf#page=76 (Table 15 reproduces grade and mass by product)",
+        "https://www.zemo.org.uk/assets/presentations/3%20EV%20Battery%20LCA%2027Oct21_ArgonneNLab.pdf#page=11 (Argonne lithium chemicals process flow, limestone reagent)",
+        "https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf#page=1 (native ground limestone producer grade and composition)",
+        "https://zenodo.org/records/24278693 (CLIC record 3871, publication 6072, exchange 5)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hydroxide, without water, in 50% solution state",
+        "sodium hydroxide, without water, in 50% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.05,
+      "basis": "The BAT4EVER workbook retains the reported mass of the 96% sodium hydroxide concentrate, but its archived market measures active sodium hydroxide supplied in a 50% solution. The native UVEK 50% aqueous supplier does not include the further concentration required for the reported material. Do not substitute it on a kilogram-for-kilogram basis. Keep the archived mass pending a grade-specific supply with a documented mass basis and concentration burden.",
+      "links": [
+        {
+          "consumer_id": 3875,
+          "consumer_publication": 6076,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6814767a6cbb5bce9fd8fdf5b6dc8b43",
+            "identity": [
+              "lithium carbonate production from spodumene",
+              "lithium carbonate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 136)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://www.csiro.au/-/media/EF/Files/NTLEH/NTLowEmissionCCUSHub_Task-5-Report.pdf#page=76 (Table 15 reproduces grade and mass by product)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/CAK_BREF_102014.pdf#page=32 (commercial liquid and solid caustic grades)",
+        "https://zenodo.org/records/24278693 (CLIC record 3875, publication 6076, exchange 4)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for calcium carbonate, precipitated",
+        "calcium carbonate, precipitated",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.7,
+      "basis": "The BAT4EVER workbook preserves the reported reagent mass but links it to precipitated calcium carbonate. The original spodumene route specifies limestone with at least 98% calcium carbonate, not synthetic precipitated carbonate. The reviewed native UVEK milled limestone represents KFN material below this grade. Increasing its mass does not remove the additional magnesium carbonate. Keep the demand open until a high-purity ground limestone supply with an appropriate delivery boundary is supported.",
+      "links": [
+        {
+          "consumer_id": 3875,
+          "consumer_publication": 6076,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "6814767a6cbb5bce9fd8fdf5b6dc8b43",
+            "identity": [
+              "lithium carbonate production from spodumene",
+              "lithium carbonate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, row 137)",
+        "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., Table 5)",
+        "https://www.csiro.au/-/media/EF/Files/NTLEH/NTLowEmissionCCUSHub_Task-5-Report.pdf#page=76 (Table 15 reproduces grade and mass by product)",
+        "https://www.zemo.org.uk/assets/presentations/3%20EV%20Battery%20LCA%2027Oct21_ArgonneNLab.pdf#page=11 (Argonne lithium chemicals process flow, limestone reagent)",
+        "https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf#page=1 (native ground limestone producer grade and composition)",
+        "https://zenodo.org/records/24278693 (CLIC record 3875, publication 6076, exchange 5)"
       ]
     },
     {
@@ -4382,19 +7540,43 @@
         {
           "consumer_id": 3854,
           "consumer_publication": 6055,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "cobalt carbonate production, supply sensitivity, low case",
+              "cobalt carbonate",
+              "FI",
+              "kilogram"
+            ],
+            "code": "a5b9e97220205f248e9e788317b0ccc3",
+            "source_version": "3.12"
+          }
         },
         {
           "consumer_id": 3857,
           "consumer_publication": 6058,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "identity": [
+              "cobalt carbonate production, supply sensitivity, high case",
+              "cobalt carbonate",
+              "CN",
+              "kilogram"
+            ],
+            "code": "68a74b013dab5dbaaed5fea517c972b0",
+            "source_version": "3.12"
+          }
         }
       ],
-      "basis": "Both BAT4EVER cobalt carbonate sensitivity cases label the sum of their five kilogram inputs minus the declared product mass as a spent solvent mixture. The workbook classifies the row as a balancing entry. Dai et al. describe aqueous precipitation and separation, with no corresponding spent organic solvent quantity. Verify the residue composition and receiving treatment before substituting hazardous solvent incineration or a different waste service.",
+      "basis": "Both BAT4EVER cobalt carbonate sensitivity cases label the sum of their five kilogram inputs minus the declared product mass as a spent solvent mixture. The workbook classifies the row as a balancing entry. Dai et al. describe aqueous precipitation and separation, with no corresponding spent organic solvent quantity. The Zhuhai plant assessment sends a comparable saline mother liquor to ammonium sulfate recovery. That route is not evidence for the BAT4EVER residue composition or treatment. Verify both before substituting a waste service.",
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER 0.Co rows 218–230 and 276–288)",
-        "https://greet.anl.gov/files/update_cobalt (Dai et al., section 2.3.2 and Table 5)"
-      ]
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., section 2.3.2 and Table 5)",
+        "https://ssthjj.zhuhai.gov.cn/attachment/0/438/438396/3924186.pdf#page=101 (section 3.2, cobalt precipitation liquor sent to ammonium sulfate recovery)"
+      ],
+      "archived_amount": -4.98649753319186
     },
     {
       "archived_identity": [
@@ -4508,6 +7690,30 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for iron ore, crude ore, 46% Fe",
+        "iron ore, crude ore, 46% Fe",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Blume et al. specify beneficiated iron ore at 65% Fe for Mapochs soft blowing. The positive crude-ore exchange in the RAWCLIC workbook has the same allocation scaling as the separate scrap, flux, electricity and waste rows. It represents the original beneficiated ore mass, not an unprocessed feed requiring extra ore. Use the same native 65% Fe beneficiation-gate inventory already reviewed for another named RAWCLIC use and preserve the published kilograms. The native beneficiation region, input mix and plant-gate delivery boundary are a proxy. This is a correction for this exact archive exchange, not approval to replace general crude ore with a concentrate.",
+      "links": [
+        {
+          "consumer_id": 5017,
+          "consumer_publication": 7218,
+          "exchange_index": 4
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/jiec.13328 (Blume et al., Supporting Information S2, Soft blowing Table S2-3, row 9)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs, row 119 and neighbouring inputs)",
+        "https://zenodo.org/records/24278693 (CLIC 5017, publication 7218, zero-based exchange 4)",
+        "Verified the exact local active ecoinvent 3.12 crude ore and native UVEK 2025 beneficiated ore references, including output sign and unit."
+      ],
+      "archived_amount": 0.004801492367890935
+    },
     {
       "archived_identity": [
         "treatment of wastewater, average, wastewater treatment",
@@ -4780,6 +7986,32 @@
       "evidence": [
         "https://clic.psi.ch/datasets/cell-module-production-nmc811-for-home-storage-system/ (published cell exchange and comment)",
         "https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., NMC811 and LFP counterfactuals with shared peripheral equipment)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for soda ash, dense",
+        "soda ash, dense",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 25.01458433120079,
+      "basis": "The source alluvial gold study assigns the casting-stage mass to calcium carbonate, not sodium carbonate. Its annual material balance and the archived dose agree on a bulk mass basis. Use UVEK ground limestone as a technical dry calcium-carbonate proxy for this one exchange. Preserve the recorded kilograms and separate sodium borates. The reference represents milled mineral at a Swiss plant, not a measured Colombian supplier, specific assay or delivered grade. Packing, finished-product haul and any reaction or process carbon dioxide at casting are outside this supplier correction. Previous review: The matching dose in the alluvial gold study is calcium carbonate for casting and moulding. The archived exchange selects sodium carbonate. Confirm the supplied calcium carbonate grade and form before replacing the archived identity. The separate sodium borate flux remains in the inventory.",
+      "links": [
+        {
+          "consumer_id": 4537,
+          "consumer_publication": 6738,
+          "exchange_index": 11
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, casting and moulding reagents)",
+        "https://zenodo.org/records/24278693 (record 4537, publication 6738, exact position 11)",
+        "https://www.kfn.ch/en/lime/ground-limestone/ (Netstal ground, uncalcined limestone)",
+        "https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf (example dry ground commercial grade, not an assay of the archived purchase)",
+        "https://uat-oneminewebsite.azurewebsites.net/documents/metallurgical-uses-fluxes-for-metallurgy (ground mineral carbonate and use of limestone in nonferrous processing)"
       ]
     }
   ],

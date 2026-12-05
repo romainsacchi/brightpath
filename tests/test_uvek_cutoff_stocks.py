@@ -215,6 +215,31 @@ def test_nested_stock_is_valid_only_with_an_explicit_direct_source_approval(nest
     validate_migration_resource(nested_stock_resource)
 
 
+def test_signed_waste_handoff_requires_exact_factor_and_is_direct_only(nested_stock_resource):
+    resource = nested_stock_resource
+    stock, parent = resource["replace"]
+    sign_review = stock["reference_flow_sign_review"]
+    selected = sign_review["profiles"][0]
+    sign_review["profiles"] = [selected]
+    selected["review"]["source_sign"] = -1
+    selected["conversion_factor"] = -1
+    parent_recipe = resource["recipes"].pop("parent")
+    resource["replace"].pop()
+
+    validate_migration_resource(resource)
+    selected["conversion_factor"] = 1
+    with pytest.raises(MigrationError, match="contradicts the verified reference-flow signs"):
+        validate_migration_resource(resource)
+    selected["conversion_factor"] = -1
+
+    binding = parent_recipe["inputs"][0]["zero_burden_supplier"]
+    binding["profile_review_sha256"] = hashlib.sha256(json.dumps(selected, sort_keys=True).encode()).hexdigest()
+    resource["replace"].append(parent)
+    resource["recipes"]["parent"] = parent_recipe
+    with pytest.raises(MigrationError, match="exact approved direct supplier binding"):
+        validate_migration_resource(resource)
+
+
 @pytest.mark.parametrize(
     "change",
     [

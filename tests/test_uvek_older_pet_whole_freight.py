@@ -14,6 +14,7 @@ from brightpath import BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_older_pet_whole_freight as review
 
 R = Path(__file__).resolve().parents[1]
@@ -24,7 +25,7 @@ DRAFT = {
         {"source": row["source"], "profile": profile} for row in review.SOURCES.values() for profile in row["profiles"]
     ]
 }
-BASE = json.loads((R / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+BASE = load_uvek_technosphere_history()
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
 COEF = (
     "amount",

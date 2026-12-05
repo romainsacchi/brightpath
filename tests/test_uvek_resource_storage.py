@@ -7,7 +7,7 @@ from uvek_review_helpers import historical_forward_resource
 
 from brightpath import DATA_DIR
 from brightpath.background.uvek_quality import REVIEW_FILE
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.migrations.schema import (
     dumps_migration_resource,
     intern_review,
@@ -17,7 +17,10 @@ from brightpath.migrations.schema import (
 )
 from scripts.generate_uvek_export import legacy_export_projection as legacy_projection
 from scripts.generate_uvek_migration_resources import _write_resource
-from scripts.review_clic_supplier_endpoints import reviewed_clic_endpoints, reviewed_electric_road_cable
+from scripts.review_clic_supplier_endpoints import (
+    reviewed_clic_endpoints,
+    reviewed_electric_road_cable,
+)
 from scripts.review_uvek_dedicated_disposals import DISPOSALS
 from scripts.review_uvek_eaf_landfills import LANDFILLS
 from scripts.review_uvek_lcd_treatments import LCD_TREATMENTS
@@ -59,6 +62,65 @@ def test_generator_uses_the_same_shared_writer(migration_resource, tmp_path):
         _write_resource(path, migration_resource)
         assert path.read_text(encoding="utf-8") == dumps_migration_resource(migration_resource)
         assert json.loads(path.read_text(encoding="utf-8")) == migration_resource
+
+
+def test_forward_resource_omits_history_without_changing_exact_operations():
+    from brightpath.background.migration import UVEK_IMPORT_SOURCE
+    from brightpath.background.reference_signs import select_profile_sign_rules
+    from brightpath.background.uvek_quality import load_uvek_quality_review
+    from scripts.audit_clic_uvek_2025 import REVIEWED_PACKAGED_HELPER_DIGESTS
+    from scripts.scope_uvek_forward_resource import scope_forward_resource
+
+    active = load_uvek_technosphere_resource()
+    history = load_uvek_technosphere_history()
+    decisions = load_uvek_quality_review()["decisions"]
+    # Historical projection is lossless at the hub. Later scientific rule
+    # changes are inspected separately against their bound quality decisions.
+    projected = scope_forward_resource(history, decisions, REVIEWED_PACKAGED_HELPER_DIGESTS)
+    assert projected["recipes"].keys() < history["recipes"].keys()
+    old = select_profile_sign_rules(history, UVEK_IMPORT_SOURCE)
+    new = select_profile_sign_rules(projected, UVEK_IMPORT_SOURCE)
+    for operation in ("replace", "disaggregate", "delete"):
+        assert old[operation] == new[operation]
+    assert all(recipe == history["recipes"][key] for key, recipe in projected["recipes"].items())
+
+    assert history["recipes"].keys() - active["recipes"].keys()
+    assert scope_forward_resource(active, decisions, REVIEWED_PACKAGED_HELPER_DIGESTS) == active
+
+
+def test_signed_saved_helper_can_replay_an_archived_biosphere_binding():
+    from brightpath.background.uvek_import import _recipe_signature, apply_reviewed_recipe_biosphere_bindings
+    from brightpath.core.policies import MigrationPolicy
+
+    recipe_id = "disposal-r134a"
+    assert recipe_id not in load_uvek_technosphere_resource()["recipes"]
+    history = load_uvek_technosphere_history()
+    recipe = history["recipes"][recipe_id]
+    exchange = deepcopy(next(item for item in recipe["inputs"] if item.get("biosphere_targets")))
+    binding = exchange.pop("biosphere_targets")[0]
+    original_profile = {"family": "ecoinvent", "version": "3.12"}
+    signature = _recipe_signature(history, recipe_id, original_profile, {})
+    owner = {
+        **{key: recipe[key] for key in ("reference product", "location", "unit")},
+        "name": f"{recipe['name']} [BrightPath UVEK conversion {signature[:8]}]",
+        "code": f"brightpath-uvek-import-{signature}",
+        "brightpath_conversion": {
+            "origin": "generated",
+            "resource": history["name"],
+            "recipe_id": recipe_id,
+            "biosphere_binding_profile": original_profile,
+        },
+    }
+    target = binding["target"]
+    identities = {(target["name"], tuple(target["categories"]), target["unit"])}
+    expected_amount = exchange["amount"]
+    report = apply_reviewed_recipe_biosphere_bindings(
+        [{"exchanges": [exchange]}], [owner], binding["profile"], identities, MigrationPolicy.strict()
+    )
+    assert not report.has_errors
+    assert report.changes
+    assert (exchange["name"], tuple(exchange["categories"]), exchange["unit"]) in identities
+    assert exchange["amount"] == expected_amount
 
 
 def test_both_packaged_uvek_resources_use_one_schema():
@@ -456,7 +518,9 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     )
     cable_rule_id, _ = reviewed_electric_road_cable()
     clic_recipes = {cable_rule_id} | {
-        rule_id for rule_id, decision in reviewed_clic_endpoints().items() if {"recipe", "retired_recipe"} & decision.keys()
+        rule_id
+        for rule_id, decision in reviewed_clic_endpoints().items()
+        if {"recipe", "retired_recipe"} & decision.keys()
     }
     clic_review_refs = {rule["review_ref"] for rule in forward["replace"] if rule["id"] in clic_recipes}
     recipe_references = set()
