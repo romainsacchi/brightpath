@@ -6968,7 +6968,7 @@ def test_recorded_positive_waste_demand_requires_scope_and_waste_category(rule_i
         assert all(change.code != "migration.uvek_native_alternative" for change in blocked.report.changes)
 
 
-def test_swiss_smr_reuses_native_reactor_operating_purchases_on_original_mass_basis():
+def test_swiss_smr_reuses_native_reactor_operating_links_on_original_mass_basis():
     suppliers = {
         "bp-8c6775e26e569761": "Acetylene, at regional storehouse",
         "bp-7c111e39dcbb9e0d": "Anionic resin, at plant",
@@ -6976,6 +6976,10 @@ def test_swiss_smr_reuses_native_reactor_operating_purchases_on_original_mass_ba
         "bp-881ae008b85dd540": "Carbon dioxide liquid, at plant",
         "bp-87b6d29e36b3fb39": "Cationic resin, at plant",
         "bp-d8817f735332be46": "Paper, woodfree, coated, at integrated mill",
+        "bp-1d21220403ae07ee": "Chemicals inorganic, at plant",
+        "bp-cc620f28c2eab956": "Chemicals organic, at plant",
+        "bp-62002dd49882716c": "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+        "bp-8dd9eafe3bba7d6f": "Hydrogen, liquid, at plant",
     }
     identity = {
         "name": "electricity production, nuclear, small modular reactor (SMR)",
@@ -6985,7 +6989,8 @@ def test_swiss_smr_reuses_native_reactor_operating_purchases_on_original_mass_ba
     }
     exchanges = [{**identity, "type": "production", "amount": 1}]
     for index, key in enumerate(suppliers, start=1):
-        exchanges.append({**rule(key)["source"], "type": "technosphere", "amount": index * 1e-7})
+        sign = -1 if key == "bp-62002dd49882716c" else 1
+        exchanges.append({**rule(key)["source"], "type": "technosphere", "amount": sign * index * 1e-7})
     provider = PackageCatalogProvider()
 
     def run(code):
@@ -7000,7 +7005,7 @@ def test_swiss_smr_reuses_native_reactor_operating_purchases_on_original_mass_ba
         assert result.succeeded, result.report.to_json()
         purchases = result.value.data[0]["exchanges"][1:]
         assert [e["name"] for e in purchases] == list(suppliers.values())
-        assert [e["amount"] for e in purchases] == [e["amount"] for e in exchanges[1:]]
+        assert [e["amount"] for e in purchases] == [abs(e["amount"]) for e in exchanges[1:]]
 
     unreviewed = run("unreviewed-reactor-owner")
     assert not unreviewed.succeeded and not unreviewed.report.changes

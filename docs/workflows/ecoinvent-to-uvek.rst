@@ -8289,8 +8289,20 @@ liquid carbon dioxide and coated woodfree paper. Both background reactors
 buy each material at the same mass per kilowatt-hour. The archived SMR uses
 1.36 times each of those masses. Restore the existing native suppliers and
 retain those published quantities. These approvals cover the exact archived
-record in the audit and in Premise. They do not extend to the two cement
-inputs, the generic chemical purchases, nuclear fuel or wastes.
+record in the audit and in Premise.
+
+Separate checks of the original Swiss reactor inputs establish four more
+links. The organic and inorganic allowances remain two distinct plant-gate
+averages, with no assumption about their specific ingredients. The Swiss
+hazardous incineration service takes the same recorded wet mass as a positive
+treatment demand. The hydrogen link restores the archived liquid supplier
+after version migration relabels it as merchant gas. The native hydrogen
+inventory uses its own production mix and does not show liquefaction as a
+separate step. All four links are limited to this archived reactor record.
+The separate interim radioactive waste exchange remains open. The native
+interim service already includes a final repository, which the CLIC record
+also requests separately. Reusing both services would count some final
+disposal twice.
 
 The same reactor inventory also retains the Swiss pressure water
 reactor's cast iron dose, scaled by 1.36. The exact ecoinvent and UVEK
