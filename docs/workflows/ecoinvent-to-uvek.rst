@@ -23539,6 +23539,26 @@ inventories. The source also includes a mix of municipal waste treatment
 routes. That separate exchange stays blocked.
 `Original SHIFT6m packaging inventories, waste output rows <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
+Both packaging models buy offset ink without its carrier and record
+organic solvent separately. The native UVEK ink includes its carrier,
+so a direct link adds a material that the ink exchange excludes. One
+shared helper starts from the native European ink formulation, leaves
+out its 47.5% light-fuel-oil carrier and normalizes the remaining
+production to one kilogram of dry ink. It also uses the dry part of
+the native alkyd binder, excluding its white-spirit diluent but keeping
+the process xylene, utilities and direct releases. The helper quantities
+come from UVEK, and the two archived ink quantities and separate
+solvent exchanges are unchanged. The helper conservatively retains
+the native inbound freight and does not add customer delivery. In
+the EF 3.1 screen, the latter reaches at most 2.4% of the European source
+supplier score and 6.5% of the RoW source supplier score. The dry
+substitute changes climate scores by about −10% and −33% respectively
+in this supplier-only screen. The approval does not apply to other
+inks or to a kilogram of ready-to-use diluted ink.
+`ecoinvent release 3.2, chemicals in solution <https://support.ecoinvent.org/ecoinvent-version-3.2>`_,
+`Legacy alkyd reference and solution masses, Tables 8.1–8.2 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_,
+`Original SHIFT6m packaging, ink and solvent rows <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a
 component of plate developer, not a finished developer formulation.

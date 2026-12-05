@@ -132,6 +132,45 @@ def test_packaging_waste_preserves_treatment_and_wet_mass(index):
     assert not blocked.succeeded and blocked.value is outside
 
 
+@pytest.mark.parametrize("rule_id", ["bp-78db26311113b93f", "bp-ff39a5560c417b24"])
+def test_packaging_ink_helper_preserves_dry_mass_without_adding_diluent(rule_id):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    ink = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere", "uncertainty type": 2}
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, ink],
+    }
+    original = foreground().replace(data=[owner])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    migrated = execute_background_migration(original, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    converted, helper = migrated.value.data
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == 0.0183
+    assert converted["exchanges"][1]["uncertainty type"] == 2
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-offset-ink-without-diluent"
+    ingredients = [exchange for exchange in helper["exchanges"] if exchange["type"] == "technosphere"]
+    names = {exchange["name"] for exchange in ingredients}
+    assert {"Penta-erythritol, at plant", "Xylene, at plant", "Carbon black, at plant"} <= names
+    assert not names & {"White spirit, at plant", "Light fuel oil, at refinery"}
+    (carbon_black,) = [exchange for exchange in ingredients if exchange["name"] == "Carbon black, at plant"]
+    assert carbon_black["amount"] == pytest.approx(0.07 / 0.525)
+    assert sum(exchange["type"] == "biosphere" for exchange in helper["exchanges"]) == 4
+    assert original.data == before
+
+    outside = original.replace(data=[{**owner, "exchanges": [owner["exchanges"][0], {**ink, "amount": 0.0366}]}])
+    blocked = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
     groups = {
         "Paper, woodcontaining, LWC, at plant": (
