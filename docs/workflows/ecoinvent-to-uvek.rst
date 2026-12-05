@@ -19240,6 +19240,18 @@ production, landfill, or a recycling credit without evidence.
 `European Aluminium Environmental Profile Report 2018, Table 8-2 and section 8.8.2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_,
 `RAWCLIC aluminium workbook, PR12_Al_EUR_Recycling rows 20, 24, 30 and 33 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+For actual purchases of prepared ferrous scrap, the reviewed Swiss and
+European sorting plants do have a native match. The UVEK documentation
+confirms that its "Iron scrap, at plant" output is sorted and pressed
+into blocks. Its model includes collection and incoming freight for
+new and old scrap and uses Swiss electricity. The source separates a
+ferrous fraction from mixed scrap and accounts for sorting residues
+separately. The map preserves the purchased mass and the scrap-yard
+gate, but does not represent that specific residue treatment. It does
+not apply to purchases of unsorted scrap or tinplate, or to the reversed waste exchange
+in the remelting record above.
+`UVEK iron and steel inventory, Tables 37–38 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=73>`_.
+
 The Swiss native 100 kW light-fuel-oil boiler supplies useful heat
 on the recorded megajoule basis. The distribution model uses an oil boiler
 for storage heat. The archived Swiss supplier uses a mix of oil, wood and
@@ -23586,6 +23598,17 @@ and human toxicity, still differ substantially. The helper preserves
 the requested region and voltage without claiming equivalent impacts.
 `Original SHIFT6m electricity exchange <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `Xiong et al., provincial generation and transfer workbooks <https://zenodo.org/records/20344652>`_.
+
+The cardboard pack also buys a small mass of unburned LPG. The original
+model uses a Swiss supplier and the Chinese adaptation changes it to
+RoW without specifying a blend, delivery route or vehicle use. Reuse the
+reviewed European refinery propane–butane product for this exact purchase
+and keep the LPG and useful-heat exchanges separate. The refinery product
+does not include customer delivery or the market's storage and trade
+mix. In the EF 3.1 screen the substitution changed all matched
+direct-background packaging scores by less than 0.05%.
+`SHIFT6m cardboard inventory, LPG exchange <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`UN energy statistics, LPG definition <https://unstats.un.org/unsd/energy/balance/concepts.htm>`_.
 
 The remaining Swiss non-gas heat link stays blocked. The source market
 description refers to a historical oil-heavy mix, but recovered heat

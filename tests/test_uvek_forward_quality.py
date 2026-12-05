@@ -209,6 +209,65 @@ def test_cardboard_packaging_keeps_southern_china_medium_voltage():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_cardboard_packaging_uses_unburned_lpg_without_reopening_the_market():
+    rule_id = "bp-37fe097bd92fa3a1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    lpg = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere", "uncertainty type": 2}
+    production = {**identity, "type": "production", "amount": 1}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, lpg]}
+    original = foreground().replace(data=[owner])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    converted = execute_background_migration(original, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (activity,) = converted.value.data
+    received = activity["exchanges"][1]
+    assert (received["name"], received["location"], received["unit"], received["amount"]) == (
+        "Propane, butane, at refinery",
+        "RER",
+        "kilogram",
+        0.0001,
+    )
+    assert received["uncertainty type"] == 2 and original.data == before
+    outside = original.replace(data=[{**owner, "exchanges": [production, {**lpg, "amount": 0.01}]}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_sorted_iron_scrap_accepts_generic_prepared_product_only():
+    accepted = ("bp-e4307d9cef13afb5", "bp-327d0c866d27be98")
+    policy = MigrationPolicy.permissive()
+    provider = PackageCatalogProvider()
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": n} for n, key in enumerate(accepted, start=1))
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    assert [(e["name"], e["location"], e["amount"]) for e in dataset["exchanges"][1:]] == [
+        ("Iron scrap, at plant", "CH", 1),
+        ("Iron scrap, at plant", "CH", 2),
+    ]
+    assert original.data == before
+
+    other_grades = ("bp-5a774436be729a17", "bp-5035f50ce749863f")
+    unreviewed = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in other_grades))
+    blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+    assert {
+        (issue.details.get("rule_id"), issue.details.get("disposition"))
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {("bp-5a774436be729a17", "reject"), ("bp-5035f50ce749863f", "pending")}
+
+
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
     groups = {
         "Paper, woodcontaining, LWC, at plant": (
