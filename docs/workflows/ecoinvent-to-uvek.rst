@@ -14997,6 +14997,36 @@ emissions. This does not establish how the actual Chinese supplier treats
 the residue.
 `RAWCLIC manganese workbook, PR1_Mn_CN row 20 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
+The 2025 Brightway workbook also has a broader chromium-label issue.
+In original UVEK 2025 EcoSpold1 samples for Bulgarian and Lithuanian
+natural-gas combustion and a Swiss hybrid passenger car, five releases
+are labelled ``Chromium``, not ``Chromium VI``. The workbook-derived
+inventory carries the same releases and masses as chromium VI. The car
+file has separate, explicitly hexavalent emissions, which must remain
+separate. A paper-sludge ash landfill provides a control. Its original
+hexavalent discharges agree with the workbook. These comparisons localise
+the demonstrated loss of distinction to workbook preparation. The samples
+do not include sodium dichromate and do not establish the oxidation state
+of every release originally called ``Chromium``.
+`Mirrored UVEK 2025 EcoSpold1 sample files, pinned revision
+<https://github.com/cswh/bafu_browser/tree/acb8fd0a411e9b9dc5368aea058050d39b72e647/data/bafu_2025_v1/ecospold1>`_,
+`FOEN reference format and access
+<https://www.bafu.admin.ch/en/life-cycle-assessment#the-life-cycle-inventory-database-bafu20xy>`_.
+
+A separate comparison matches exact 2025 and 2026 activities and looks
+for chromium moving between oxidation-state labels at unchanged mass and
+compartment. It flags 1,588 native activities, not 1,588 verified errors.
+In a sensitivity calculation that changes only those labels, 84 target
+activities used by approved direct mapping candidates change by at
+least 10% in one of the three screened EF 3.1 toxicity indicators due to
+their own direct releases. Of the mapping rules to those targets, 45
+appear as kept links in the workbook-backed CLIC archive baseline at
+BrightPath revision ``61762fa``, across 250 foreground records. This
+measures exposure to suppliers that merit a closer look.
+It does not imply that 250 foreground scores change by 10%. Verify the
+original rows before changing a mapping or its target. Do not apply a
+blanket chromium VI to chromium III replacement.
+
 The nickel sulfate wastewater inventory still needs a polyacrylamide
 flocculant. The same supplier gap appears in other BAT4EVER and RAWCLIC
 inventories. UVEK has the acrylonitrile and acrylic acid feedstocks but
