@@ -380905,17 +380905,110 @@
       "fingerprint": "613374013aa1a05edde2ce7791d42991eea950be3c601130e15d295fb75bad2b",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 1416)",
-        "https://doi.org/10.1021/acs.est.8b02073"
+        "https://doi.org/10.1021/acs.est.8b02073",
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni rows 134, 217, 296, 342 and 384)",
+        "https://zenodo.org/records/24278693 (CLIC 3880–3884, positive fuel purchases)",
+        "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf (sections 2.2 and 8)"
       ],
       "foregrounds": [
-        {"code": "05e1b334a9e00051889a1f06d6d865c7","identity": ["vanadium bearing magnetite production","vanadium bearing magnetite","ZA","kilogram"]
+        {
+          "code": "05e1b334a9e00051889a1f06d6d865c7",
+          "identity": [
+            "vanadium bearing magnetite production",
+            "vanadium bearing magnetite",
+            "ZA",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "66adfd71206e5821bace788e446b26f5",
+          "identity": [
+            "nickel sulfate production, supply sensitivity, low case",
+            "nickel sulfate",
+            "CA",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "d53c17875f585cbbaf007a2f2557775c",
+          "identity": [
+            "nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case",
+            "nickel matte",
+            "CA",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "c098e59117495aaaa1ec0bd3fb82829a",
+          "identity": [
+            "nickel ore beneficiation, supply sensitivity, low case",
+            "nickel concentrate and prepared ore",
+            "CA",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "50100938085b5e568bba889ae5a872d6",
+          "identity": [
+            "nickel ore mining, supply sensitivity, low case",
+            "nickel ore",
+            "CA",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "686148d0a840591eb650da866c08aa2f",
+          "identity": [
+            "nickel refining, class 1, supply sensitivity, low case",
+            "nickel, class 1",
+            "CA",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "The magnetite inventory records generic unleaded petrol as a positive mining fuel purchase. Use the European regional-storage fuel on the recorded mass basis. Its refining blend and regional delivery are proxies. Preserve the foreground's machinery and emission exchanges.",
+      "reason": "The magnetite inventory records generic unleaded petrol as a positive mining fuel purchase. Use the European regional-storage fuel on the recorded mass basis. Its refining blend and regional delivery are proxies. Preserve the foreground's machinery and emission exchanges. The five BAT4EVER low-case nickel inventories independently record positive purchases of generic unleaded petrol by kilogram. Their published rows reproduce the amounts and specify neither supplier nor a particular blend. Both exact reference inventories supply petrol including regional distribution, before use. The UVEK European model uses its own refinery mix, blending components, storage, freight and handling assumptions rather than Canadian or RoW operation. Preserve the purchased kilograms and all separate foreground exchanges, without adding combustion or suppressing other fuels. The approval does not extend to unreviewed purchases or grades.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 115},"identity": ["market for petrol, unleaded","petrol, unleaded","RoW","kilogram"],"inventory_sha256": "3dec24fa8d0cc3d82fe1e1152824705bf724dd92bdc71112df3d4f71def42025","metadata_sha256": "7d7b5cd20f840bcb48d927c9ea7be0208153ed5ecb9a9287c19a13f7a780d1c2","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 115
+          },
+          "identity": [
+            "market for petrol, unleaded",
+            "petrol, unleaded",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "3dec24fa8d0cc3d82fe1e1152824705bf724dd92bdc71112df3d4f71def42025",
+          "metadata_sha256": "7d7b5cd20f840bcb48d927c9ea7be0208153ed5ecb9a9287c19a13f7a780d1c2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 16},"identity": ["Petrol, at regional storage","Petrol, at regional storage","RER","kilogram"],"inventory_sha256": "ddd8d5773b048cb5363b93ed968ff73563c6a3487fabd95cc4453ec943772e52","metadata_sha256": "29f6ab1d925a8027af417a3e685e09dcf803384687f41d62f3439836148816e0","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 13,
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Petrol, at regional storage",
+            "Petrol, at regional storage",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ddd8d5773b048cb5363b93ed968ff73563c6a3487fabd95cc4453ec943772e52",
+          "metadata_sha256": "29f6ab1d925a8027af417a3e685e09dcf803384687f41d62f3439836148816e0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

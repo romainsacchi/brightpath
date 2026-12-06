@@ -121,6 +121,41 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_bat4ever_petrol_purchase_uses_regional_storage_and_stays_scoped():
+    key = "bp-a3c515458cd0a130"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    scopes = [scope for scope in decision["foregrounds"] if "supply sensitivity, low case" in scope["identity"][0]]
+    assert len(scopes) == 5
+    fields = ("name", "reference product", "location", "unit")
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    demand = {**rule(key)["source"], "type": "technosphere", "amount": 0.02, "formula": "petrol"}
+    for scope in scopes:
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        dataset = {
+            **identity,
+            "code": scope["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+        }
+        original = foreground().replace(data=[dataset])
+        converted = execute_background_migration(original, TARGET, provider, policy)
+        assert converted.succeeded, converted.report.to_json()
+        (_, petrol) = converted.value.data[0]["exchanges"]
+        assert tuple(petrol[field] for field in fields) == (
+            "Petrol, at regional storage",
+            "Petrol, at regional storage",
+            "RER",
+            "kilogram",
+        )
+        assert (petrol["amount"], petrol["formula"]) == (0.02, "petrol")
+        assert original.data[0]["exchanges"][1] == demand
+
+    unrelated = foreground(demand)
+    blocked = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unrelated and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_fibreboard_producer_links_keep_the_factory_gate_volume():
     names = {
         "bp-5722bc2b35180a2a": "Fibreboard, hard, at plant",

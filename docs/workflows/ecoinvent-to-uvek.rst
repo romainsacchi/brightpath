@@ -26076,3 +26076,12 @@ plant-gate candidates. The hardboard link would lose finished-panel
 freight, and the proposed softboard link would also replace the
 mixed-grade market with one wet-process product.
 `Werner, wood inventory report, sections 4.2.4–4.2.5 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59>`_.
+
+Five BAT4EVER low-case nickel records (3880–3884) use positive
+kilograms of ordinary unleaded petrol. The existing UVEK European
+regional-storage supply preserves distribution and the purchased mass.
+Its blend and logistics differ from the proxy the study used for Canada.
+No fuel use or combustion is added, and separate foreground exchanges
+stay unchanged.
+`BAT4EVER source workbook, 0.Ni rows 134, 217, 296, 342 and 384 <https://zenodo.org/records/12724733>`_,
+`Oil-products distribution report, sections 2.2 and 8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf>`_.
