@@ -10,10 +10,23 @@ from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.migrations.scaling import scale_exchange
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_chemical_steam_39_review.json").read_text())
+
+
+def chemical_steam_authoring_resource():
+    """Replay the two archived steam rules independently of the supported 3.12 route."""
+    assert not REVIEW["recipes"] and not REVIEW["recipe_dependencies"] and not REVIEW["source_rule_dependencies"]
+    return {
+        **load_uvek_technosphere_history(),
+        "replace": [deepcopy(row["compiled_rule"]) for row in REVIEW["records"]],
+        "disaggregate": [],
+        "delete": [],
+        "recipes": {},
+        "coverage": {},
+    }
 
 
 @pytest.fixture(params=REVIEW["records"], ids=lambda row: row["original_rule"]["source"]["location"])
