@@ -1877,6 +1877,7 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
         "bp-7955ffa9db8ab9c7": ("CH", crude_name),
         "bp-7d2332a118299cc1": ("CN", crude_name),
         "bp-dffa9f73da127486": ("JP", crude_name),
+        "bp-b0dd489a0176f48b": ("PE", crude_name),
         "bp-54d76695aff89ad6": ("CH", "Diesel, fossil, at regional storage"),
         "bp-7dcb70227d0f36f6": ("CH", "Heavy fuel oil, at regional storage"),
         "bp-1bafaa0255174e66": ("CH", "Light fuel oil, at regional storage"),
@@ -1899,7 +1900,8 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
     assert doc.data == before
 
     # Unmatched crude geography and low-sulfur fuel are separate products or supplies.
-    unmatched = ("bp-8634ad4588d66882", "bp-6cf3dd248a0a6a4c", "bp-f769a0cd396f7df7")
+    unmatched = ("bp-8634ad4588d66882", "bp-11828b76ac02df80", "bp-6cf3dd248a0a6a4c", "bp-f769a0cd396f7df7")
+    assert "not the UVEK global average" in decisions["bp-8634ad4588d66882"]["reason"]
     distinct = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unmatched))
     blocked = execute_background_migration(distinct, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is distinct and not blocked.report.changes

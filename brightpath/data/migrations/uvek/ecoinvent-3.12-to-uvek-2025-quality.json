@@ -44576,10 +44576,148 @@
       }
     },
     "bp-11828b76ac02df80": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","SA","kilogram"],"inventory_sha256": "e8e20abea8b983b6e5661bef3437df14b8096b076085c4f617537a25e73a7c56","metadata_sha256": "d25c9e9aa8aa8ef73f1b7875dc36d5ba12e3243b3cd8ee7de1e8a379097e780c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AE","kilogram"],"inventory_sha256": "171d7493aea8d5f179c9dc193a97e4cb53e9e8062acaf16c393b51df198bcf79","metadata_sha256": "7d522eb718695a80ba5b670771acaa0da01f6b104b4a0eb3e0cb383f230be647","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","NG","kilogram"],"inventory_sha256": "e33dd1cac1a30520120a3e9869307e505b13534a407613f487ce2569405bd8da","metadata_sha256": "d9e5f29d1e57e598328c5de2b8b3a42ec05c486abab5829aa17a1c347f55c991","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","US","kilogram"],"inventory_sha256": "a7f891843dd736e17a55baf4787782ef1f762e2c2308f1144d2ed0dc00cf3196","metadata_sha256": "e34ecc02a05486b2ab6be2483ad54556d4aef43e61aa7c5144351ba8a488d579","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","VE","kilogram"],"inventory_sha256": "0e92833a436f57508b91c24096f3e2128f89cf09b5d5dff7c4627f864e94c289","metadata_sha256": "dfb13155f9cdccdbeb1a63ec2e4c945a69a5940a9aa86730f6f4a012f1073f68","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","EC","kilogram"],"inventory_sha256": "881208427e8c012d26707e398dfc6381bb676635737b8e08564628a5d530eca3","metadata_sha256": "38ff1d8c7c695e923fd48d189f3025b9ac5ebb02cec4ce8e18bd4eee060e948d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AR","kilogram"],"inventory_sha256": "886bdbb7c79332f52230b7d98c1fb661ee3ae329d46d6096464943ab7fee1496","metadata_sha256": "008a210aee9cbc87138756fcb9d3b4cd62ae5fd06d158c427e02b5e4fd413e53","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","VE","kilogram"],"inventory_sha256": "c74e3644029f0555ed0f771ffbcf0e57d67d7882c43df7e38df2dcbc48161eb8","metadata_sha256": "90d157c1f1e1cb499aa122670d2421530569a631f847fc5b1eac7571b3429ea0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","LY","kilogram"],"inventory_sha256": "1f4e83ac1472ae3880ea79229033708943c32609f319c9f69d1a9d0c2d5dbc40","metadata_sha256": "936e04058938318f37d8c8d2937f850c529f1b5cf93c4b7d1b0c4061b670b613","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","KZ","kilogram"],"inventory_sha256": "9866ae25c4f6bc5037ac4fa07dad46c4c901e0329c18104b49ef8e9f3a12aea7","metadata_sha256": "93795af691ec009c7686f12923f582c0c38e19831ff8e907f53d0fb795eef602","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","LY","kilogram"],"inventory_sha256": "75699639a0431a551ff5e244f4dd569b37e77b5e2ef5f93c3499dac87cf7e63c","metadata_sha256": "8a4bd775cb7bef194ad60b91704cd54ae2b1deee5a0738f226e61e20dfe5e18b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","BR","kilogram"],"inventory_sha256": "e8785b5bfffcfcf955287116b480a7795b862ad461e57f95cb7a6809de938052","metadata_sha256": "72dbc19537aa01dff50fb13f987e3c4da4d8b31c70128ae2abc6e8e63281eb94","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","US","kilogram"],"inventory_sha256": "6fb400ba3d28fc90836524880acab4aa3bbb2187f7e790008d9891d47110d0ee","metadata_sha256": "8e562f064e45a8c405ec0342253cf1c75185b3f43928c6ab3bbeb16973876348","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NG","kilogram"],"inventory_sha256": "b8d6ffd8eaef230878f0cf8c5ded34e132d3587882fe3d7f4fadcbb1762a8bec","metadata_sha256": "2a3bb16aeaeb74a39c57c7e7b5cbcb1bfa035d8951ecb72f5290d12ec9f4fbd0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AZ","kilogram"],"inventory_sha256": "e5cebbe27c0c8b38c14d5ddc3100bd38471a780ccb3d798ac14a93e61f4a44dc","metadata_sha256": "e0073f9523238f482b026b5b59cdf2cb7b5b5f64ae59eb0a644df528a7998b47","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AZ","kilogram"],"inventory_sha256": "9677d5ad54746e19e7e2b720f9a2dd857b5ec99f7819f8d1e339b44236628b01","metadata_sha256": "bac29a6e3b98be4c320ce87bab46ffd524cf73845fe386c8f9b92b990c2fb7d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","BR","kilogram"],"inventory_sha256": "29f4846eed5cb62faaaf674babfce2deb1d432f17cac05555c9534cc615cf3ba","metadata_sha256": "4acf2db5a467088607f1c4a88ce91270fb2a79e72ffd5db6e85ad613d333e712","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AE","kilogram"],"inventory_sha256": "8772afc82fb72cd679c7c9f08692bd82d567f2bf1c4c473e715ef072d9766b5d","metadata_sha256": "bb67a6c3a242b481577d22c4f92de3ec1ebeac3b745f15bd5f8d0754b9c3f5b9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","KW","kilogram"],"inventory_sha256": "2453eefac80df2bbf85e63e6743e572707ecc505c6eb8c727ceeedfd0afdfed5","metadata_sha256": "736e8825a799d4a2a86d1755e5d01c4aa60b4fb3497a2f2f1ca25eef50f7bf43","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","CO","kilogram"],"inventory_sha256": "4e1f10bba15daaa6ac07c40e585fb8cf4e486dc43550ad2f0e251559d3901e45","metadata_sha256": "8c691b06c137ddcac80adaa0858668e2af58d132b65242c684be2e617355d83a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","KW","kilogram"],"inventory_sha256": "5517b43aac87f4051a284fcb121f691ea49335e1c7e73cd63e1d837d8ed947b3","metadata_sha256": "aa1f81fcad177210158d72f5bda55bede5a4b44292163c12475f08c4cff39948","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","EG","kilogram"],"inventory_sha256": "4fb82fd74ce20634134cca449cc4d9024660188abc89d9275743c76447930687","metadata_sha256": "47173ccd09171a51ebe8fc52894da9b25e24b2e3fc478a99566567c4731e652a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","TM","kilogram"],"inventory_sha256": "91180bb2aaa7f573a0b5d64176e7190817aceb5270992c99fd424a9fa1aaff47","metadata_sha256": "b252d23ee7de32ff9608fd0e02932ec4b1b76e14adfdd61f828afb19508b0bc7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","IQ","kilogram"],"inventory_sha256": "c445db05b79e59fc98afdd5b5290b2d0286215c69dfac911e4aa1ee59c01e6ad","metadata_sha256": "676f26938ac45af886e8158fb1353acae37bd5f3f55c3f1974a9812cff16a672","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","GB","kilogram"],"inventory_sha256": "0266841d85a0a8da163f65b9f6bb7740af3bd2a707fb4c431a1ca767cded5737","metadata_sha256": "fcf22dd29549fc2e450ada0a8346ad23f860ea809a8c0070f6e5009b26af573a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","CO","kilogram"],"inventory_sha256": "76f0566f1414889ca902bcbd542141e49a2f91a959a69098565f9e8697b4163d","metadata_sha256": "64527aaf114686823bcab2f5be4383294b69603c450f91dec60dec5cd0531655","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","EC","kilogram"],"inventory_sha256": "2309b2a40bdbc87dc25762e9dea5dfb173524457edfea8ddc5b7f7f5c899c40b","metadata_sha256": "ad0c67847a0825b907bd761ef27f9851a2af96369c26a421d8e3cfd3d7b2cf0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","PE","kilogram"],"inventory_sha256": "d71a56f436409929ba71450d9ef74b62b45957d081f355eabb63f2658e20b9d6","metadata_sha256": "12c3233542a46f05b8896a53fafda3b59fe0fd5fcb4582f7f4ff8225e95a1370","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","UZ","kilogram"],"inventory_sha256": "376bbf538b20b457d5f1436cefb5dd62e6557051dcefb7f71c9c353d5d40fca9","metadata_sha256": "ea083c427b8ea057ab68f442ec67ab96a5439e1ff65266898742d3cd0f2e8c05","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","DZ","kilogram"],"inventory_sha256": "64dc5f337b00a01d88cbc681f85312b364f98e780bb2c4201737a8e734abbacf","metadata_sha256": "2a9b2d376e077712560ed6191aefbe27c9e151afceb91c37dd2c238097aeab9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 42},"identity": ["market for petroleum","petroleum","ZA","kilogram"],"inventory_sha256": "d0aa654118013138fbffe2b2b51c708ceccdbfe3343fd4ddc93990d06038f2f7","metadata_sha256": "42ebfda3a1a35bc459c4b3bccd877ba73ab64420ee97f5fdf0632aa51a058a38","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","TM","kilogram"],"inventory_sha256": "9cf7362d3f422dd710c8052a076ecb740659b03fc745549ea15dd6ae8e78dc5b","metadata_sha256": "5ecc7d90291a47ca6dfce341f96157b900e4a3a1a391a35ea7577ce82d79c6a5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","SA","kilogram"],"inventory_sha256": "6fffc9ccfc6458f75b4e4b8e4851a8343a4381f7e1ff4eddd62c2f5033a3caf0","metadata_sha256": "c1ac25f3548a4214ea5b7928b9cf2dcd403cc5a3f9649b99dc79aea9e4028191","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NO","kilogram"],"inventory_sha256": "9ffd2a4b5a628f9b7e39d799fa52e9c342ba9bc281390c807d4f331d3f365c19","metadata_sha256": "f76c42c85ad9d5d5c4f9dad27f7808568c5330d10eb86cc7916f2d9d0d230974","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AR","kilogram"],"inventory_sha256": "731c062d05128d91d210bd2eea04564c9e03e171d1d74281e09fd6dc7bc5cfe2","metadata_sha256": "8525e5ab81893403e027e5a5602449723f0dc0d92c38c4aea6c5af70a15c8b08","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","KZ","kilogram"],"inventory_sha256": "8701717fa3980457f5ab2b892fc0d6c793bb29e9264cb0acbb968961aeabaa48","metadata_sha256": "c3a886d9765ddcf79e9fbbd6f1033d1434907787f1160153e29cc1ad421aee4d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","EG","kilogram"],"inventory_sha256": "65b0a4abe8aed06b111236d6595c77b1d01584f7dad39aef1f70bae0d63e5335","metadata_sha256": "1bfbdd18ce43ae2b5b02f5089e076aff4750793954da27e556f9b4ffb39145a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","PE","kilogram"],"inventory_sha256": "c9d4f8e3c133e5e4b373ee5e9a03cea2948d43c8b0ea5a46e86527cd6473925b","metadata_sha256": "4acf4bcf50298bbe8f3055e8b6953d9219784c617b8a3f0fb140cb53ced3e7a6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","GB","kilogram"],"inventory_sha256": "a3a004839d33edd3fb875d6606ec99b77df853b8c49df0bb5fda12e157364453","metadata_sha256": "cf315520d1e258111a3a21a49ece8fd3f6247683fb9ca179234c316fade9132d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for petroleum, heavy fuel oil","transport, freight, sea, tanker for petroleum, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "f71cb9018cc0f7efdaced40b6d78d97898f8231cd64520849f3df37d0036bc57","metadata_sha256": "025eac5a0f80d86ad383aa9e8ad635dac1943f26d6a3444f1d800c749527e583","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, offshore, petroleum","transport, pipeline, offshore, petroleum","GLO","ton kilometer"],"inventory_sha256": "fb832c55526352bdb47efcaea8101c8b189fb88c4bbef75431eec38cf648ea21","metadata_sha256": "cf7819a4af6c8c1da8ce1fbe93a41660603d49cfb4edb973cb745adc3a56d6b7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, onshore, petroleum","transport, pipeline, onshore, petroleum","RoW","ton kilometer"],"inventory_sha256": "03c7c6c9778cc4ac7490181fc8f7108d207f99136d6cd2ec9d0a923a01689806","metadata_sha256": "1a733ef172b6d556c1889137e94e225729ae9d705be84cd41a00345cf209cf31","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AE","kilogram"],"inventory_sha256": "b3c77cfe024646dcf0434617a7f1f1c0d79af5c21cbfa3da8fd36c97d8586ee1","metadata_sha256": "03111acc047d002a0a88a26357ff0c117416863cb7d23defe287ba067e80a407","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AO","kilogram"],"inventory_sha256": "033e9e2345be2680ce8cb10b9df970bed14c14957e49a0915c323ad88eeb85c0","metadata_sha256": "77467e5d690960d5455d5b8a691ec8f3d6cb8a515cd6770bffd6eaf3cddc3b44","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AR","kilogram"],"inventory_sha256": "fdb48f60547f089bd8d0e3dcc9d0095087a9a7bedd72e9a493778ad23bb4e50e","metadata_sha256": "9301d08b85978b1328e1e261d9bc0f21898fc21e9c7a3daac3fbce2ba4f0a371","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AZ","kilogram"],"inventory_sha256": "e66a8c43f0cdd7f3e1a9ef0c3592579314186565830d2b065a9fea1d326707b1","metadata_sha256": "0e25838dc33a7ccc4e59bed0787aae1f05af6ae46161df70c1f0fc2369651a87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","BR","kilogram"],"inventory_sha256": "60881d6e65ccf06fb053b1deb405fa2f201bf251e7eb0fd8449491daf77240d7","metadata_sha256": "61d75b69ac9d36ff5261dd6846e8bf2f2d3a720e04c2aac742efb464a253be44","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","CO","kilogram"],"inventory_sha256": "0175ee3a995bf29c9e6bd0eac1531457e27a7b5cdb54716289efa5a7db238875","metadata_sha256": "21c3b9d41d7e9464a070b13d86ea7c86cd86abb53bf3ba40ccd4c1aef311dc79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","DZ","kilogram"],"inventory_sha256": "992181858ff2458e35324aa1dbfc07d588f0f9ff67da70b41ce6c5a81bd5977e","metadata_sha256": "d5665e5ec9f61cfa876d8fd001d0da7b600be7d6943885fef908e15e6ee45559","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","EC","kilogram"],"inventory_sha256": "4ddf9d25f968fbb10b3f1a9d1bb3c837afc3369461ef66752253bb14d382c0f5","metadata_sha256": "e801d819059d33e74c3ebe8651dce337ca2b1fd8158e3c96901200e89bc423b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","EG","kilogram"],"inventory_sha256": "3c191b1d551ef57dfd7c894a7625db25488249f5414df9904c126f356820c060","metadata_sha256": "20ad73ff48ffd8263af37df19bdbea4245daf58439a73ce828edee088bc2896f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GB","kilogram"],"inventory_sha256": "6f8bacf6f49839a058e920e9b49d1a35c391a6dd7073be4cbffeccf566b31cd5","metadata_sha256": "42ff02939de08c9e6801a6682a8c570c5aa8babf8938a52951458e222fe9e124","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GQ","kilogram"],"inventory_sha256": "d75b3a6692f5bf8fcb0f5fed8f31eed36c9097186659caa785e967805e745d4f","metadata_sha256": "3ade64ddd7e55e906b743c364dddb4ac53e449159a2a28c0250157a85ad0cafb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","IQ","kilogram"],"inventory_sha256": "bd8d7745a66e32a25b4fd40f85b19a0ac19acf1d6d3f5f0b8d4c8ba9785a8f48","metadata_sha256": "fbc546bd6f3ad78ab1ce77d9bba81504f5738a783182f568cbeda189355ce1ba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KW","kilogram"],"inventory_sha256": "f074a31c15de137c830f85a87ac1fc2f3107bf34ce7ef5cff2726058dd496280","metadata_sha256": "61f48f83b7927b73c1597ee4d57ced7527bd33d024652a6cb5dccd36649da64d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KZ","kilogram"],"inventory_sha256": "61ab52b13ae235db689e22b1c1828f6cdbdb9c365442d38b102238317360f6b2","metadata_sha256": "450b564fed441471bee3a4ecd907c9b47300639391197692526070d7c0ab566f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","LY","kilogram"],"inventory_sha256": "2fc5571fb9cd48ca1de0e5000bcdfca9778bcded2005228d164ff3a0b8015039","metadata_sha256": "f945420647ab2db6e25140b180e55a2e38551375283dcca4ebc7ca928748be33","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NG","kilogram"],"inventory_sha256": "995d224196e394b9050f948034b0d5c3008b97b6576c133addd0b7d130b0d9c9","metadata_sha256": "fbf86350c27ed1fe5f7b2347ce19521cc10e76c22f29b316b1c97d8c4a76437d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NO","kilogram"],"inventory_sha256": "8b072bb22cee7011c4cc2c15005318d3aae40f254363be34f20716d691643567","metadata_sha256": "e195f81b31e01009343a8c573dd82344e348e16ebedbb4dc266071fb3c22ae7c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","PE","kilogram"],"inventory_sha256": "4b4bd11c02964841181657ca56240b7467cdd6c7b3c196f4076a4376c959d64a","metadata_sha256": "b245216ea374521c2be9338609a0088c90e98f46aab449764e0a434c4435725a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","SA","kilogram"],"inventory_sha256": "9e0a0694bc5c44239817e50772aa60d89001723d51336bb576286794651910ca","metadata_sha256": "75f56e7fcfc83e136d935bf84f33284c80409d2a09351f87911d36ecf1ac86cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","TM","kilogram"],"inventory_sha256": "d85d5c3d6c4e4710f8b2c01c0a6e13b39fad869e181044d17c70c15eec376b36","metadata_sha256": "043d0f1e46dc54ef70c9fc96eab4220c33a2bc5ca99d41740c801cb4f6c195a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","US","kilogram"],"inventory_sha256": "36066a67374fdf443ae3e05cbf3ba4858b5a4bb60109d8a6925ecad4191784df","metadata_sha256": "9b91624af189b48d2f18b62869393f34d3b6edd8dc7782034609654872ee81c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","UZ","kilogram"],"inventory_sha256": "daeb262cb89566d90f0575ee194ba006e63753dbd4f21bc9ab253639a2f1b8e8","metadata_sha256": "d44c78e395b1edc2ed88905aadff54068ac0964fead17028c8b6fb9ca7aa582a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","VE","kilogram"],"inventory_sha256": "cdac7e0955dd1a789b51329d8e15cab84d4effd5604889722f2eb127068f14c3","metadata_sha256": "ac312de623473c912c64844a0583de6c2adbc6a2827b2f386f18b3038151e396","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, offshore","Transport, crude oil pipeline, offshore","OCE","ton kilometer"],"inventory_sha256": "319427578ec92ec935215935bddf073633baa3641b56b23f26c266fe9cec89c5","metadata_sha256": "b8911eb2737990c6d073a60bb23ba89f930a1a16584680fd10aa6189ce828475","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, onshore","Transport, crude oil pipeline, onshore","RER","ton kilometer"],"inventory_sha256": "cca0c2512a8405d9bb3e762207e8827efd414546836f56159da38c806651471d","metadata_sha256": "db19266df78c9b5b4df369921ca8f9deff23587ac5c51eac2ee9a84872c71d2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "reject",
-      "family": "fuel product",
+      "family": "South African refinery crude mix not yet reconciled",
       "fingerprint": "b9c9d544d254ce78af15adb6a8e8d740238a8db46a934228935807fd1b1f620e",
-      "reason": "The source supplies crude petroleum. The native candidate supplies petroleum coke, a solid refinery product. A shared mass unit does not preserve this product.",
+      "reason": "The legacy candidate is petroleum coke, not crude. The exact UVEK South African crude market matches the product and refinery gate, but materially changes the origin mix. It adds Angolan crude and reduces several other supply origins. Public 2023 import records confirm Angolan supply but do not reconcile the Saudi share and the split between domestic production and imports in the two refinery-gate mixes. Do not select the native candidate without reconciling the domestic and import inputs. Evidence: Exact local references and freight links. https://esu-services.ch/fileadmin/download/meili-2024-LCI%20of%20long%20distance%20transport%20of%20crude%20oil.pdf | https://wits.worldbank.org/trade/comtrade/en/country/ZAF/year/2023/tradeflow/Imports/partner/ALL/product/270900 | https://www.dmre.gov.za/Portals/0/Resources/SAMI-%20South%20Africa%27s%20Mineral%20Industry%28SAMI%29/SAMI%202022-2023.pdf#page=72",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 42},"identity": ["market for petroleum","petroleum","ZA","kilogram"],"inventory_sha256": "d0aa654118013138fbffe2b2b51c708ceccdbfe3343fd4ddc93990d06038f2f7","metadata_sha256": "42ebfda3a1a35bc459c4b3bccd877ba73ab64420ee97f5fdf0632aa51a058a38","reference_outputs": [[1.0,true]]
         },
@@ -324918,10 +325056,216 @@
       }
     },
     "bp-8634ad4588d66882": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","IR","kilogram"],"inventory_sha256": "e18d67b16410df5ad1fdbe1101d60dd9169c5880232111b8031c92cc2765acc7","metadata_sha256": "69ca39dfa2eeaca4d0a70ff749d45267b290425c3a7772375b00b79d7a199e9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","SA","kilogram"],"inventory_sha256": "e8e20abea8b983b6e5661bef3437df14b8096b076085c4f617537a25e73a7c56","metadata_sha256": "d25c9e9aa8aa8ef73f1b7875dc36d5ba12e3243b3cd8ee7de1e8a379097e780c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AE","kilogram"],"inventory_sha256": "171d7493aea8d5f179c9dc193a97e4cb53e9e8062acaf16c393b51df198bcf79","metadata_sha256": "7d522eb718695a80ba5b670771acaa0da01f6b104b4a0eb3e0cb383f230be647","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","NG","kilogram"],"inventory_sha256": "e33dd1cac1a30520120a3e9869307e505b13534a407613f487ce2569405bd8da","metadata_sha256": "d9e5f29d1e57e598328c5de2b8b3a42ec05c486abab5829aa17a1c347f55c991","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","US","kilogram"],"inventory_sha256": "a7f891843dd736e17a55baf4787782ef1f762e2c2308f1144d2ed0dc00cf3196","metadata_sha256": "e34ecc02a05486b2ab6be2483ad54556d4aef43e61aa7c5144351ba8a488d579","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","QA","kilogram"],"inventory_sha256": "a7a910be75a805516817def351f05a2f8ba57bb9e9dbe3e85ebc5792cb430c39","metadata_sha256": "e39c90dc3b7b8d9699d26156a7160c290d761cce99c336b4b539eb5b7f77f2ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","IN","kilogram"],"inventory_sha256": "a6c90e5d06f490fb71162c09cffa26569704281d72d6dfd1f7cd5d35911e1076","metadata_sha256": "cadda743c8b59df8c6c98d4b89804cca89e620efedf7847e9c7f7f5f88350d5e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","VE","kilogram"],"inventory_sha256": "0e92833a436f57508b91c24096f3e2128f89cf09b5d5dff7c4627f864e94c289","metadata_sha256": "dfb13155f9cdccdbeb1a63ec2e4c945a69a5940a9aa86730f6f4a012f1073f68","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","EC","kilogram"],"inventory_sha256": "881208427e8c012d26707e398dfc6381bb676635737b8e08564628a5d530eca3","metadata_sha256": "38ff1d8c7c695e923fd48d189f3025b9ac5ebb02cec4ce8e18bd4eee060e948d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AR","kilogram"],"inventory_sha256": "886bdbb7c79332f52230b7d98c1fb661ee3ae329d46d6096464943ab7fee1496","metadata_sha256": "008a210aee9cbc87138756fcb9d3b4cd62ae5fd06d158c427e02b5e4fd413e53","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","VE","kilogram"],"inventory_sha256": "c74e3644029f0555ed0f771ffbcf0e57d67d7882c43df7e38df2dcbc48161eb8","metadata_sha256": "90d157c1f1e1cb499aa122670d2421530569a631f847fc5b1eac7571b3429ea0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","LY","kilogram"],"inventory_sha256": "1f4e83ac1472ae3880ea79229033708943c32609f319c9f69d1a9d0c2d5dbc40","metadata_sha256": "936e04058938318f37d8c8d2937f850c529f1b5cf93c4b7d1b0c4061b670b613","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","KZ","kilogram"],"inventory_sha256": "9866ae25c4f6bc5037ac4fa07dad46c4c901e0329c18104b49ef8e9f3a12aea7","metadata_sha256": "93795af691ec009c7686f12923f582c0c38e19831ff8e907f53d0fb795eef602","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["petroleum and gas production, onshore","petroleum","RU","kilogram"],"inventory_sha256": "8bf4f58070f84c45012c9f2029af3c1c27e1ffab7b81374c81c7c9d66dd04f0f","metadata_sha256": "0afc0c4ee05820c246250231f09f151b7ec264dd07eb7a73ee81e359bac83f89","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","LY","kilogram"],"inventory_sha256": "75699639a0431a551ff5e244f4dd569b37e77b5e2ef5f93c3499dac87cf7e63c","metadata_sha256": "8a4bd775cb7bef194ad60b91704cd54ae2b1deee5a0738f226e61e20dfe5e18b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","BR","kilogram"],"inventory_sha256": "e8785b5bfffcfcf955287116b480a7795b862ad461e57f95cb7a6809de938052","metadata_sha256": "72dbc19537aa01dff50fb13f987e3c4da4d8b31c70128ae2abc6e8e63281eb94","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","US","kilogram"],"inventory_sha256": "6fb400ba3d28fc90836524880acab4aa3bbb2187f7e790008d9891d47110d0ee","metadata_sha256": "8e562f064e45a8c405ec0342253cf1c75185b3f43928c6ab3bbeb16973876348","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NG","kilogram"],"inventory_sha256": "b8d6ffd8eaef230878f0cf8c5ded34e132d3587882fe3d7f4fadcbb1762a8bec","metadata_sha256": "2a3bb16aeaeb74a39c57c7e7b5cbcb1bfa035d8951ecb72f5290d12ec9f4fbd0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AZ","kilogram"],"inventory_sha256": "e5cebbe27c0c8b38c14d5ddc3100bd38471a780ccb3d798ac14a93e61f4a44dc","metadata_sha256": "e0073f9523238f482b026b5b59cdf2cb7b5b5f64ae59eb0a644df528a7998b47","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","MY","kilogram"],"inventory_sha256": "1baef8e29943484fad8e17645fc3c8c6c8bc0e1aa8273636075e52f4a076cb46","metadata_sha256": "ce9a0a2ab5e361f6f145d5a3748341e6e60b6b79e4b806d60521f0ad856c619c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","CN","kilogram"],"inventory_sha256": "cdb20a2b6472835f0b3944ef151692a98ddf2e52cd06d3e99aa7ff98359725cd","metadata_sha256": "f535ddf0378f8297342c9a8f49133b609a37320608dbaf1c5e5b60acc5ffecfa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AZ","kilogram"],"inventory_sha256": "9677d5ad54746e19e7e2b720f9a2dd857b5ec99f7819f8d1e339b44236628b01","metadata_sha256": "bac29a6e3b98be4c320ce87bab46ffd524cf73845fe386c8f9b92b990c2fb7d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","IR","kilogram"],"inventory_sha256": "d01b2ed3ffccd0c5c25648f071fc0451f6c7149e34db47d83461e0da10baae89","metadata_sha256": "a8acbe2b7939a7fc535913cb0474187693b10acae6b56de11270f70c6fa45efd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","BR","kilogram"],"inventory_sha256": "29f4846eed5cb62faaaf674babfce2deb1d432f17cac05555c9534cc615cf3ba","metadata_sha256": "4acf2db5a467088607f1c4a88ce91270fb2a79e72ffd5db6e85ad613d333e712","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AU","kilogram"],"inventory_sha256": "19e09c4eeeae67d33089ef69945617252c468ebc609bc1938821f87a89266ccf","metadata_sha256": "1adfd53ffb616a715df69b77b9ef37dd744dc9e4c6f45f1766a952833554712f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AE","kilogram"],"inventory_sha256": "8772afc82fb72cd679c7c9f08692bd82d567f2bf1c4c473e715ef072d9766b5d","metadata_sha256": "bb67a6c3a242b481577d22c4f92de3ec1ebeac3b745f15bd5f8d0754b9c3f5b9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","MX","kilogram"],"inventory_sha256": "a6edba5927da01bcb52834e226c6bafd41fdbc21c0c7fd92d0971eafd45dbb42","metadata_sha256": "70b3885ec525bb837bca62a42f64eb5269ad588b3709c1ae149254d4b481bc08","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","KW","kilogram"],"inventory_sha256": "2453eefac80df2bbf85e63e6743e572707ecc505c6eb8c727ceeedfd0afdfed5","metadata_sha256": "736e8825a799d4a2a86d1755e5d01c4aa60b4fb3497a2f2f1ca25eef50f7bf43","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","CO","kilogram"],"inventory_sha256": "4e1f10bba15daaa6ac07c40e585fb8cf4e486dc43550ad2f0e251559d3901e45","metadata_sha256": "8c691b06c137ddcac80adaa0858668e2af58d132b65242c684be2e617355d83a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","MX","kilogram"],"inventory_sha256": "e1dd7537679c2b7dc6398e6a3c0e21ffdc9e54e88764d22ae02e7b1fd91991ee","metadata_sha256": "5e4e64056415422b8da0e9e4b70568a907dcf6f0cd7862533ebb791fafc27c4a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","TH","kilogram"],"inventory_sha256": "fd4d050d89dc4676c6682e5375662b7fe68cc9b572e65da876232cb4def11e53","metadata_sha256": "95db4f811ba3fdccbd0cb5cedfedf1e5b431eded24a60888a5159b7090af9534","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","OM","kilogram"],"inventory_sha256": "c25e546432e88bb873ab0a2e4c7094593bf3d1e3cc52672fef2812858dd32442","metadata_sha256": "94f24220dd5e4fb54f2d81d8d84ad9e683ca8c391a44964463b15efdbae9be37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","KW","kilogram"],"inventory_sha256": "5517b43aac87f4051a284fcb121f691ea49335e1c7e73cd63e1d837d8ed947b3","metadata_sha256": "aa1f81fcad177210158d72f5bda55bede5a4b44292163c12475f08c4cff39948","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","EG","kilogram"],"inventory_sha256": "4fb82fd74ce20634134cca449cc4d9024660188abc89d9275743c76447930687","metadata_sha256": "47173ccd09171a51ebe8fc52894da9b25e24b2e3fc478a99566567c4731e652a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","TM","kilogram"],"inventory_sha256": "91180bb2aaa7f573a0b5d64176e7190817aceb5270992c99fd424a9fa1aaff47","metadata_sha256": "b252d23ee7de32ff9608fd0e02932ec4b1b76e14adfdd61f828afb19508b0bc7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","IQ","kilogram"],"inventory_sha256": "c445db05b79e59fc98afdd5b5290b2d0286215c69dfac911e4aa1ee59c01e6ad","metadata_sha256": "676f26938ac45af886e8158fb1353acae37bd5f3f55c3f1974a9812cff16a672","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","ID","kilogram"],"inventory_sha256": "4667584c8a13818514cde90dcda3924584d2840096553d532b31b80f8a1aeb3a","metadata_sha256": "f642820d4bc42da28446bc795b1b1eb69e65629bbd1fa2d549ea25ea29546254","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","GB","kilogram"],"inventory_sha256": "0266841d85a0a8da163f65b9f6bb7740af3bd2a707fb4c431a1ca767cded5737","metadata_sha256": "fcf22dd29549fc2e450ada0a8346ad23f860ea809a8c0070f6e5009b26af573a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","CO","kilogram"],"inventory_sha256": "76f0566f1414889ca902bcbd542141e49a2f91a959a69098565f9e8697b4163d","metadata_sha256": "64527aaf114686823bcab2f5be4383294b69603c450f91dec60dec5cd0531655","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","EC","kilogram"],"inventory_sha256": "2309b2a40bdbc87dc25762e9dea5dfb173524457edfea8ddc5b7f7f5c899c40b","metadata_sha256": "ad0c67847a0825b907bd761ef27f9851a2af96369c26a421d8e3cfd3d7b2cf0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","PE","kilogram"],"inventory_sha256": "d71a56f436409929ba71450d9ef74b62b45957d081f355eabb63f2658e20b9d6","metadata_sha256": "12c3233542a46f05b8896a53fafda3b59fe0fd5fcb4582f7f4ff8225e95a1370","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","DZ","kilogram"],"inventory_sha256": "64dc5f337b00a01d88cbc681f85312b364f98e780bb2c4201737a8e734abbacf","metadata_sha256": "2a9b2d376e077712560ed6191aefbe27c9e151afceb91c37dd2c238097aeab9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","ID","kilogram"],"inventory_sha256": "3af53ea98ad95178112f2a222eb31d8196bc5295c8f2be093689762ca94a4df1","metadata_sha256": "34ccae77f56a0dc3b0e2728be4495b387d15612a850de914f15024c6e673da6e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","QA","kilogram"],"inventory_sha256": "6a6128c5d9f79bfc9c7141502306de44aaf11e41bff733cbe384c95167e8911c","metadata_sha256": "dd3d51564290d1c7953b6f37ebb764b0e11ae01e068a9128d52af1c97c33c76b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","TM","kilogram"],"inventory_sha256": "9cf7362d3f422dd710c8052a076ecb740659b03fc745549ea15dd6ae8e78dc5b","metadata_sha256": "5ecc7d90291a47ca6dfce341f96157b900e4a3a1a391a35ea7577ce82d79c6a5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 15},"identity": ["petroleum and gas production, offshore","petroleum","RU","kilogram"],"inventory_sha256": "bd24ca3564d9dbed6d73fb59ebe0d708ac39634b28609c580f93814d9da9fffe","metadata_sha256": "9cfb154f49c4d37591748b550efa890619e62638fb581c1dd447a385d5831b5a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","IN","kilogram"],"inventory_sha256": "4f8a98b614e6f557ada2276cc4a261f1d64a81272ab443f4d55f149b2c964061","metadata_sha256": "0ee22f0f64e8b8efa5160aaff25fb6d6a01a76d7ffef10353678d1647d492b5d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","SA","kilogram"],"inventory_sha256": "6fffc9ccfc6458f75b4e4b8e4851a8343a4381f7e1ff4eddd62c2f5033a3caf0","metadata_sha256": "c1ac25f3548a4214ea5b7928b9cf2dcd403cc5a3f9649b99dc79aea9e4028191","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","MY","kilogram"],"inventory_sha256": "972b8589b5ca47fe3abb7b9fc5ad0a28e10b703f89fb75fbbaf1630993039a56","metadata_sha256": "9a89cbb94d595a73c884dfd9576904ef0857c7d9e7ccae43dd03856eed365819","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NO","kilogram"],"inventory_sha256": "9ffd2a4b5a628f9b7e39d799fa52e9c342ba9bc281390c807d4f331d3f365c19","metadata_sha256": "f76c42c85ad9d5d5c4f9dad27f7808568c5330d10eb86cc7916f2d9d0d230974","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AR","kilogram"],"inventory_sha256": "731c062d05128d91d210bd2eea04564c9e03e171d1d74281e09fd6dc7bc5cfe2","metadata_sha256": "8525e5ab81893403e027e5a5602449723f0dc0d92c38c4aea6c5af70a15c8b08","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","KZ","kilogram"],"inventory_sha256": "8701717fa3980457f5ab2b892fc0d6c793bb29e9264cb0acbb968961aeabaa48","metadata_sha256": "c3a886d9765ddcf79e9fbbd6f1033d1434907787f1160153e29cc1ad421aee4d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","TH","kilogram"],"inventory_sha256": "b642cc0ad524a203343723d511b275d95fb3e8946f2bfcf9fd76db6e7694503c","metadata_sha256": "ebd82b8bd158d2dd3094da9f295dee73d086d6912b85e8bf7cb7776c2bc7a79b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AU","kilogram"],"inventory_sha256": "97fb2f160edda98c3fd9d42a86c5fee80ef4b5658d367f0a04126f4b82923063","metadata_sha256": "1b5beefd11c2813235751ab1670a05a87ea9022e30ba3b7e566a8572572c2168","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 62},"identity": ["market for petroleum","petroleum","RoW","kilogram"],"inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d","metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","EG","kilogram"],"inventory_sha256": "65b0a4abe8aed06b111236d6595c77b1d01584f7dad39aef1f70bae0d63e5335","metadata_sha256": "1bfbdd18ce43ae2b5b02f5089e076aff4750793954da27e556f9b4ffb39145a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","PE","kilogram"],"inventory_sha256": "c9d4f8e3c133e5e4b373ee5e9a03cea2948d43c8b0ea5a46e86527cd6473925b","metadata_sha256": "4acf4bcf50298bbe8f3055e8b6953d9219784c617b8a3f0fb140cb53ced3e7a6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","CN","kilogram"],"inventory_sha256": "48b1697befa4db06f315e5ddb7ebffd0c8b55458172faa40b8352412810bba2f","metadata_sha256": "9ba976a7d9bbb72042747c4d93fb9545d22c05c64fcb9321df0aed08e2194c0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","GB","kilogram"],"inventory_sha256": "a3a004839d33edd3fb875d6606ec99b77df853b8c49df0bb5fda12e157364453","metadata_sha256": "cf315520d1e258111a3a21a49ece8fd3f6247683fb9ca179234c316fade9132d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for petroleum, heavy fuel oil","transport, freight, sea, tanker for petroleum, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "f71cb9018cc0f7efdaced40b6d78d97898f8231cd64520849f3df37d0036bc57","metadata_sha256": "025eac5a0f80d86ad383aa9e8ad635dac1943f26d6a3444f1d800c749527e583","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, offshore, petroleum","transport, pipeline, offshore, petroleum","GLO","ton kilometer"],"inventory_sha256": "fb832c55526352bdb47efcaea8101c8b189fb88c4bbef75431eec38cf648ea21","metadata_sha256": "cf7819a4af6c8c1da8ce1fbe93a41660603d49cfb4edb973cb745adc3a56d6b7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, onshore, petroleum","transport, pipeline, onshore, petroleum","RoW","ton kilometer"],"inventory_sha256": "03c7c6c9778cc4ac7490181fc8f7108d207f99136d6cd2ec9d0a923a01689806","metadata_sha256": "1a733ef172b6d556c1889137e94e225729ae9d705be84cd41a00345cf209cf31","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AE","kilogram"],"inventory_sha256": "b3c77cfe024646dcf0434617a7f1f1c0d79af5c21cbfa3da8fd36c97d8586ee1","metadata_sha256": "03111acc047d002a0a88a26357ff0c117416863cb7d23defe287ba067e80a407","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AO","kilogram"],"inventory_sha256": "033e9e2345be2680ce8cb10b9df970bed14c14957e49a0915c323ad88eeb85c0","metadata_sha256": "77467e5d690960d5455d5b8a691ec8f3d6cb8a515cd6770bffd6eaf3cddc3b44","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AR","kilogram"],"inventory_sha256": "fdb48f60547f089bd8d0e3dcc9d0095087a9a7bedd72e9a493778ad23bb4e50e","metadata_sha256": "9301d08b85978b1328e1e261d9bc0f21898fc21e9c7a3daac3fbce2ba4f0a371","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AU","kilogram"],"inventory_sha256": "d937febbb66100871acdad6f7d0a79c7f6d8c6563b5fb56e164d74e6292a0e16","metadata_sha256": "914a345cccd35cee26a326cb1375828a5220390a1a2299bbb6a0efb7c51fa144","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AZ","kilogram"],"inventory_sha256": "e66a8c43f0cdd7f3e1a9ef0c3592579314186565830d2b065a9fea1d326707b1","metadata_sha256": "0e25838dc33a7ccc4e59bed0787aae1f05af6ae46161df70c1f0fc2369651a87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","BR","kilogram"],"inventory_sha256": "60881d6e65ccf06fb053b1deb405fa2f201bf251e7eb0fd8449491daf77240d7","metadata_sha256": "61d75b69ac9d36ff5261dd6846e8bf2f2d3a720e04c2aac742efb464a253be44","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","CA","kilogram"],"inventory_sha256": "adc134ed3313ce353b9a04c23db3d24d6403490e120586f25c0b6327f858a208","metadata_sha256": "89b178d4755678913700797b1283740f3e7036533ae3dd901c671ae464196f01","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","CN","kilogram"],"inventory_sha256": "670718e739c9b8df34547e7ba94690ae0f06453652b08ba05bfe24430f1e432c","metadata_sha256": "74771e6d9561f0c93c25056cac0596f28355a30e49b1cb45147434133c208ee2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","CO","kilogram"],"inventory_sha256": "0175ee3a995bf29c9e6bd0eac1531457e27a7b5cdb54716289efa5a7db238875","metadata_sha256": "21c3b9d41d7e9464a070b13d86ea7c86cd86abb53bf3ba40ccd4c1aef311dc79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","DZ","kilogram"],"inventory_sha256": "992181858ff2458e35324aa1dbfc07d588f0f9ff67da70b41ce6c5a81bd5977e","metadata_sha256": "d5665e5ec9f61cfa876d8fd001d0da7b600be7d6943885fef908e15e6ee45559","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","EC","kilogram"],"inventory_sha256": "4ddf9d25f968fbb10b3f1a9d1bb3c837afc3369461ef66752253bb14d382c0f5","metadata_sha256": "e801d819059d33e74c3ebe8651dce337ca2b1fd8158e3c96901200e89bc423b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","EG","kilogram"],"inventory_sha256": "3c191b1d551ef57dfd7c894a7625db25488249f5414df9904c126f356820c060","metadata_sha256": "20ad73ff48ffd8263af37df19bdbea4245daf58439a73ce828edee088bc2896f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GB","kilogram"],"inventory_sha256": "6f8bacf6f49839a058e920e9b49d1a35c391a6dd7073be4cbffeccf566b31cd5","metadata_sha256": "42ff02939de08c9e6801a6682a8c570c5aa8babf8938a52951458e222fe9e124","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GQ","kilogram"],"inventory_sha256": "d75b3a6692f5bf8fcb0f5fed8f31eed36c9097186659caa785e967805e745d4f","metadata_sha256": "3ade64ddd7e55e906b743c364dddb4ac53e449159a2a28c0250157a85ad0cafb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","ID","kilogram"],"inventory_sha256": "8bd0858bf1078f5f78cbd581c5e5a41af570675a0cdbfaea7cf3f1875ce9dbe6","metadata_sha256": "fcded3c3767a68134ddea3ae6d0a5998e534d2c05dd330cdf0567d73ae917335","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","IN","kilogram"],"inventory_sha256": "e9b873210b76b2afa7a6d40b2194b66e7f42736a90446c642ecb7753698ab5f0","metadata_sha256": "21377422358ec08c72b1e06fe265d137fddac724e558040e3cd490e1d1fb69ee","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","IQ","kilogram"],"inventory_sha256": "bd8d7745a66e32a25b4fd40f85b19a0ac19acf1d6d3f5f0b8d4c8ba9785a8f48","metadata_sha256": "fbc546bd6f3ad78ab1ce77d9bba81504f5738a783182f568cbeda189355ce1ba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","IR","kilogram"],"inventory_sha256": "f78ed5859f5877981b8495522f74153fa8abda494f0fc6bffca9ea45a5ec59ac","metadata_sha256": "cb708abccfa4acb00c29ef206d4cf48a8b83e9e216168599e75d94fe3b293f50","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","JP","kilogram"],"inventory_sha256": "403184f222bebedf76023176c0e69cb959db7a9fe6fcbefb7b9e10974ae756ca","metadata_sha256": "6302209e365715800bd1988d8be5f314114063e488d5d6b473849f2aead6f696","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KR","kilogram"],"inventory_sha256": "ab9a1af3c3764601de99911041e465ec5c20010d3b37ee362782041ec064b26a","metadata_sha256": "8c3a50e858035246ac5ded346bee8a0c9b4d5e88700c51d20019df72a5b9fa65","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KW","kilogram"],"inventory_sha256": "f074a31c15de137c830f85a87ac1fc2f3107bf34ce7ef5cff2726058dd496280","metadata_sha256": "61f48f83b7927b73c1597ee4d57ced7527bd33d024652a6cb5dccd36649da64d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KZ","kilogram"],"inventory_sha256": "61ab52b13ae235db689e22b1c1828f6cdbdb9c365442d38b102238317360f6b2","metadata_sha256": "450b564fed441471bee3a4ecd907c9b47300639391197692526070d7c0ab566f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","LY","kilogram"],"inventory_sha256": "2fc5571fb9cd48ca1de0e5000bcdfca9778bcded2005228d164ff3a0b8015039","metadata_sha256": "f945420647ab2db6e25140b180e55a2e38551375283dcca4ebc7ca928748be33","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","MX","kilogram"],"inventory_sha256": "42dbbdfc7c4ae9b3cfcdb34356e7f7f57967dd3bb723ebcb4f95da16ace3c526","metadata_sha256": "4f9e8e679753d8cb39570ab129379f999c2f82ee179019bfb998fddfe5beb5f0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","MY","kilogram"],"inventory_sha256": "c760d0362083d266a9ddd02ab33e3b0b5a24f792134d7b9da744aa2b375b8dbc","metadata_sha256": "7c39067691120c11e9c3a9f0d6f741c0d3dec09152537a638a5b172d4ea6a6f6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NG","kilogram"],"inventory_sha256": "995d224196e394b9050f948034b0d5c3008b97b6576c133addd0b7d130b0d9c9","metadata_sha256": "fbf86350c27ed1fe5f7b2347ce19521cc10e76c22f29b316b1c97d8c4a76437d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NO","kilogram"],"inventory_sha256": "8b072bb22cee7011c4cc2c15005318d3aae40f254363be34f20716d691643567","metadata_sha256": "e195f81b31e01009343a8c573dd82344e348e16ebedbb4dc266071fb3c22ae7c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","OM","kilogram"],"inventory_sha256": "fa36d225c40f05bf796fc51717c06c571b46fa951a8429da729d6d15a596d36c","metadata_sha256": "9cbb4e3672f8abcf2f7a5d8749472d185e4a162a85c23effd308d4a2ccd7c415","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","PE","kilogram"],"inventory_sha256": "4b4bd11c02964841181657ca56240b7467cdd6c7b3c196f4076a4376c959d64a","metadata_sha256": "b245216ea374521c2be9338609a0088c90e98f46aab449764e0a434c4435725a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","QA","kilogram"],"inventory_sha256": "31e705cc5c1e2dcad1a60db263af01e95178270e9aafc18e3975a9cc03f463b4","metadata_sha256": "417de5a0fbd3b40afd0c890bbac3959d90b2a82a2352cf4e87eff56fb6174727","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","RU","kilogram"],"inventory_sha256": "8851487eee178569ed5e82a7124398f70b803008a2e5751195d5033041014bba","metadata_sha256": "7ceb20db7c5d18eb323e876f1fe190593bc068b9ecf1853dc6dc4b0f425b2282","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","SA","kilogram"],"inventory_sha256": "9e0a0694bc5c44239817e50772aa60d89001723d51336bb576286794651910ca","metadata_sha256": "75f56e7fcfc83e136d935bf84f33284c80409d2a09351f87911d36ecf1ac86cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","TH","kilogram"],"inventory_sha256": "70e1763a9a4dc5a6cc7ade50cbea3857a228918cc355d50d12495bd68c3382d8","metadata_sha256": "90bef325d27deaa3aff99e9d46ada40a101e08b33332b4658eab0f34415760e9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","TM","kilogram"],"inventory_sha256": "d85d5c3d6c4e4710f8b2c01c0a6e13b39fad869e181044d17c70c15eec376b36","metadata_sha256": "043d0f1e46dc54ef70c9fc96eab4220c33a2bc5ca99d41740c801cb4f6c195a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","TR","kilogram"],"inventory_sha256": "51cb4552c9961ea8236fc8c90e659fc6ba9a543ae3dc92825cf1df19790e0bd6","metadata_sha256": "55c290966d16da5494f4b61c4dc525f932f0af16421725ff5f4342daabf654da","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","US","kilogram"],"inventory_sha256": "36066a67374fdf443ae3e05cbf3ba4858b5a4bb60109d8a6925ecad4191784df","metadata_sha256": "9b91624af189b48d2f18b62869393f34d3b6edd8dc7782034609654872ee81c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","VE","kilogram"],"inventory_sha256": "cdac7e0955dd1a789b51329d8e15cab84d4effd5604889722f2eb127068f14c3","metadata_sha256": "ac312de623473c912c64844a0583de6c2adbc6a2827b2f386f18b3038151e396","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, offshore","Transport, crude oil pipeline, offshore","OCE","ton kilometer"],"inventory_sha256": "319427578ec92ec935215935bddf073633baa3641b56b23f26c266fe9cec89c5","metadata_sha256": "b8911eb2737990c6d073a60bb23ba89f930a1a16584680fd10aa6189ce828475","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, onshore","Transport, crude oil pipeline, onshore","RER","ton kilometer"],"inventory_sha256": "cca0c2512a8405d9bb3e762207e8827efd414546836f56159da38c806651471d","metadata_sha256": "db19266df78c9b5b4df369921ca8f9deff23587ac5c51eac2ee9a84872c71d2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "reject",
-      "family": "fuel product",
+      "family": "rest-of-world crude market is not global or Chinese refinery supply",
       "fingerprint": "c6f6ffc99b6879f0c7e12927c56f2fbabc4a5b3bf65bc9258e03627f4a4621a8",
-      "reason": "The source supplies crude petroleum. The native candidate supplies petroleum coke, a solid refinery product. A shared mass unit does not preserve this product.",
+      "reason": "The legacy candidate is petroleum coke, not crude. The crude oil reference is a residual market after removing separately modelled markets, not the UVEK global average. The exact historical 3.10 and current 3.12 rest-of-world crude supplies were compared with native UVEK global and Chinese refinery mixes. Neither UVEK mix preserves the major origins of the residual supply. The original spreadsheets for CLIC records 4377 and 4974 explicitly consume rest-of-world crude and give no supported local substitute. The titanium inventory separately lists petroleum coke, so that flow is not an alternative interpretation. There is no native UVEK rest-of-world crude market. A trial residual calculated from published 2023 market quantities and native UVEK inventories still produced negative tanker freight and negative amounts for several origins. Do not convert those artefacts into credits or drop tanker freight. A helper would need an independently supported physical freight and supply balance. Do not reuse proprietary supply shares. Public market quantities: https://esu-services.ch/fileadmin/download/meili-2024-LCI%20of%20long%20distance%20transport%20of%20crude%20oil.pdf (table 1.1). Evidence: Exact local 3.10, 3.12 and UVEK 2025 crude markets; https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=30 | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=67 | https://zenodo.org/records/15075067 (original aluminium and titanium inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 62},"identity": ["market for petroleum","petroleum","RoW","kilogram"],"inventory_sha256": "320f91019e58e721581ce7a7345ae70494f3edbd5921e68a3712f0e905a5f45d","metadata_sha256": "ea8dbce5b1bb691eb25fbb0fd088a809c8156f6f44696abf625abd04b2d2c06a","reference_outputs": [[1.0,true]]
         },
@@ -421636,14 +421980,103 @@
       }
     },
     "bp-b0dd489a0176f48b": {
-      "disposition": "reject",
-      "family": "fuel product",
-      "fingerprint": "9844ded682ed9f8cf81f160867c51811e2d263e7e4849858bc2d5bdc18f03a82",
-      "reason": "The source supplies crude petroleum. The native candidate supplies petroleum coke, a solid refinery product. A shared mass unit does not preserve this product.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","SA","kilogram"],"inventory_sha256": "e8e20abea8b983b6e5661bef3437df14b8096b076085c4f617537a25e73a7c56","metadata_sha256": "d25c9e9aa8aa8ef73f1b7875dc36d5ba12e3243b3cd8ee7de1e8a379097e780c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","NG","kilogram"],"inventory_sha256": "e33dd1cac1a30520120a3e9869307e505b13534a407613f487ce2569405bd8da","metadata_sha256": "d9e5f29d1e57e598328c5de2b8b3a42ec05c486abab5829aa17a1c347f55c991","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","US","kilogram"],"inventory_sha256": "a7f891843dd736e17a55baf4787782ef1f762e2c2308f1144d2ed0dc00cf3196","metadata_sha256": "e34ecc02a05486b2ab6be2483ad54556d4aef43e61aa7c5144351ba8a488d579","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","LY","kilogram"],"inventory_sha256": "1f4e83ac1472ae3880ea79229033708943c32609f319c9f69d1a9d0c2d5dbc40","metadata_sha256": "936e04058938318f37d8c8d2937f850c529f1b5cf93c4b7d1b0c4061b670b613","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","KZ","kilogram"],"inventory_sha256": "9866ae25c4f6bc5037ac4fa07dad46c4c901e0329c18104b49ef8e9f3a12aea7","metadata_sha256": "93795af691ec009c7686f12923f582c0c38e19831ff8e907f53d0fb795eef602","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["petroleum and gas production, onshore","petroleum","RU","kilogram"],"inventory_sha256": "8bf4f58070f84c45012c9f2029af3c1c27e1ffab7b81374c81c7c9d66dd04f0f","metadata_sha256": "0afc0c4ee05820c246250231f09f151b7ec264dd07eb7a73ee81e359bac83f89","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","LY","kilogram"],"inventory_sha256": "75699639a0431a551ff5e244f4dd569b37e77b5e2ef5f93c3499dac87cf7e63c","metadata_sha256": "8a4bd775cb7bef194ad60b91704cd54ae2b1deee5a0738f226e61e20dfe5e18b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","US","kilogram"],"inventory_sha256": "6fb400ba3d28fc90836524880acab4aa3bbb2187f7e790008d9891d47110d0ee","metadata_sha256": "8e562f064e45a8c405ec0342253cf1c75185b3f43928c6ab3bbeb16973876348","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NG","kilogram"],"inventory_sha256": "b8d6ffd8eaef230878f0cf8c5ded34e132d3587882fe3d7f4fadcbb1762a8bec","metadata_sha256": "2a3bb16aeaeb74a39c57c7e7b5cbcb1bfa035d8951ecb72f5290d12ec9f4fbd0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","AZ","kilogram"],"inventory_sha256": "e5cebbe27c0c8b38c14d5ddc3100bd38471a780ccb3d798ac14a93e61f4a44dc","metadata_sha256": "e0073f9523238f482b026b5b59cdf2cb7b5b5f64ae59eb0a644df528a7998b47","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","AZ","kilogram"],"inventory_sha256": "9677d5ad54746e19e7e2b720f9a2dd857b5ec99f7819f8d1e339b44236628b01","metadata_sha256": "bac29a6e3b98be4c320ce87bab46ffd524cf73845fe386c8f9b92b990c2fb7d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","EG","kilogram"],"inventory_sha256": "4fb82fd74ce20634134cca449cc4d9024660188abc89d9275743c76447930687","metadata_sha256": "47173ccd09171a51ebe8fc52894da9b25e24b2e3fc478a99566567c4731e652a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","GB","kilogram"],"inventory_sha256": "0266841d85a0a8da163f65b9f6bb7740af3bd2a707fb4c431a1ca767cded5737","metadata_sha256": "fcf22dd29549fc2e450ada0a8346ad23f860ea809a8c0070f6e5009b26af573a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","PE","kilogram"],"inventory_sha256": "d71a56f436409929ba71450d9ef74b62b45957d081f355eabb63f2658e20b9d6","metadata_sha256": "12c3233542a46f05b8896a53fafda3b59fe0fd5fcb4582f7f4ff8225e95a1370","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","DZ","kilogram"],"inventory_sha256": "64dc5f337b00a01d88cbc681f85312b364f98e780bb2c4201737a8e734abbacf","metadata_sha256": "2a9b2d376e077712560ed6191aefbe27c9e151afceb91c37dd2c238097aeab9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 15},"identity": ["petroleum and gas production, offshore","petroleum","RU","kilogram"],"inventory_sha256": "bd24ca3564d9dbed6d73fb59ebe0d708ac39634b28609c580f93814d9da9fffe","metadata_sha256": "9cfb154f49c4d37591748b550efa890619e62638fb581c1dd447a385d5831b5a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","SA","kilogram"],"inventory_sha256": "6fffc9ccfc6458f75b4e4b8e4851a8343a4381f7e1ff4eddd62c2f5033a3caf0","metadata_sha256": "c1ac25f3548a4214ea5b7928b9cf2dcd403cc5a3f9649b99dc79aea9e4028191","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","NO","kilogram"],"inventory_sha256": "9ffd2a4b5a628f9b7e39d799fa52e9c342ba9bc281390c807d4f331d3f365c19","metadata_sha256": "f76c42c85ad9d5d5c4f9dad27f7808568c5330d10eb86cc7916f2d9d0d230974","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 26},"identity": ["market for petroleum","petroleum","PE","kilogram"],"inventory_sha256": "c58f8960e9d3346459af26ca838c1698b02e04b6442cdaf9511aaa1c8cd17665","metadata_sha256": "26b45c2328625b62e0588b73d96f32e67a81fdb046e9f2841ccab64f6fced11c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","KZ","kilogram"],"inventory_sha256": "8701717fa3980457f5ab2b892fc0d6c793bb29e9264cb0acbb968961aeabaa48","metadata_sha256": "c3a886d9765ddcf79e9fbbd6f1033d1434907787f1160153e29cc1ad421aee4d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","EG","kilogram"],"inventory_sha256": "65b0a4abe8aed06b111236d6595c77b1d01584f7dad39aef1f70bae0d63e5335","metadata_sha256": "1bfbdd18ce43ae2b5b02f5089e076aff4750793954da27e556f9b4ffb39145a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","petroleum","PE","kilogram"],"inventory_sha256": "c9d4f8e3c133e5e4b373ee5e9a03cea2948d43c8b0ea5a46e86527cd6473925b","metadata_sha256": "4acf4bcf50298bbe8f3055e8b6953d9219784c617b8a3f0fb140cb53ced3e7a6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","petroleum","GB","kilogram"],"inventory_sha256": "a3a004839d33edd3fb875d6606ec99b77df853b8c49df0bb5fda12e157364453","metadata_sha256": "cf315520d1e258111a3a21a49ece8fd3f6247683fb9ca179234c316fade9132d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for petroleum, heavy fuel oil","transport, freight, sea, tanker for petroleum, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "f71cb9018cc0f7efdaced40b6d78d97898f8231cd64520849f3df37d0036bc57","metadata_sha256": "025eac5a0f80d86ad383aa9e8ad635dac1943f26d6a3444f1d800c749527e583","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, offshore, petroleum","transport, pipeline, offshore, petroleum","GLO","ton kilometer"],"inventory_sha256": "fb832c55526352bdb47efcaea8101c8b189fb88c4bbef75431eec38cf648ea21","metadata_sha256": "cf7819a4af6c8c1da8ce1fbe93a41660603d49cfb4edb973cb745adc3a56d6b7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, pipeline, onshore, petroleum","transport, pipeline, onshore, petroleum","RoW","ton kilometer"],"inventory_sha256": "03c7c6c9778cc4ac7490181fc8f7108d207f99136d6cd2ec9d0a923a01689806","metadata_sha256": "1a733ef172b6d556c1889137e94e225729ae9d705be84cd41a00345cf209cf31","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AO","kilogram"],"inventory_sha256": "033e9e2345be2680ce8cb10b9df970bed14c14957e49a0915c323ad88eeb85c0","metadata_sha256": "77467e5d690960d5455d5b8a691ec8f3d6cb8a515cd6770bffd6eaf3cddc3b44","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","AZ","kilogram"],"inventory_sha256": "e66a8c43f0cdd7f3e1a9ef0c3592579314186565830d2b065a9fea1d326707b1","metadata_sha256": "0e25838dc33a7ccc4e59bed0787aae1f05af6ae46161df70c1f0fc2369651a87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","DZ","kilogram"],"inventory_sha256": "992181858ff2458e35324aa1dbfc07d588f0f9ff67da70b41ce6c5a81bd5977e","metadata_sha256": "d5665e5ec9f61cfa876d8fd001d0da7b600be7d6943885fef908e15e6ee45559","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","EG","kilogram"],"inventory_sha256": "3c191b1d551ef57dfd7c894a7625db25488249f5414df9904c126f356820c060","metadata_sha256": "20ad73ff48ffd8263af37df19bdbea4245daf58439a73ce828edee088bc2896f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GB","kilogram"],"inventory_sha256": "6f8bacf6f49839a058e920e9b49d1a35c391a6dd7073be4cbffeccf566b31cd5","metadata_sha256": "42ff02939de08c9e6801a6682a8c570c5aa8babf8938a52951458e222fe9e124","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","GQ","kilogram"],"inventory_sha256": "d75b3a6692f5bf8fcb0f5fed8f31eed36c9097186659caa785e967805e745d4f","metadata_sha256": "3ade64ddd7e55e906b743c364dddb4ac53e449159a2a28c0250157a85ad0cafb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","KZ","kilogram"],"inventory_sha256": "61ab52b13ae235db689e22b1c1828f6cdbdb9c365442d38b102238317360f6b2","metadata_sha256": "450b564fed441471bee3a4ecd907c9b47300639391197692526070d7c0ab566f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","LY","kilogram"],"inventory_sha256": "2fc5571fb9cd48ca1de0e5000bcdfca9778bcded2005228d164ff3a0b8015039","metadata_sha256": "f945420647ab2db6e25140b180e55a2e38551375283dcca4ebc7ca928748be33","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NG","kilogram"],"inventory_sha256": "995d224196e394b9050f948034b0d5c3008b97b6576c133addd0b7d130b0d9c9","metadata_sha256": "fbf86350c27ed1fe5f7b2347ce19521cc10e76c22f29b316b1c97d8c4a76437d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","NO","kilogram"],"inventory_sha256": "8b072bb22cee7011c4cc2c15005318d3aae40f254363be34f20716d691643567","metadata_sha256": "e195f81b31e01009343a8c573dd82344e348e16ebedbb4dc266071fb3c22ae7c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","PE","kilogram"],"inventory_sha256": "4b4bd11c02964841181657ca56240b7467cdd6c7b3c196f4076a4376c959d64a","metadata_sha256": "b245216ea374521c2be9338609a0088c90e98f46aab449764e0a434c4435725a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","RU","kilogram"],"inventory_sha256": "8851487eee178569ed5e82a7124398f70b803008a2e5751195d5033041014bba","metadata_sha256": "7ceb20db7c5d18eb323e876f1fe190593bc068b9ecf1853dc6dc4b0f425b2282","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","SA","kilogram"],"inventory_sha256": "9e0a0694bc5c44239817e50772aa60d89001723d51336bb576286794651910ca","metadata_sha256": "75f56e7fcfc83e136d935bf84f33284c80409d2a09351f87911d36ecf1ac86cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Crude oil, at production","Crude oil, at production","US","kilogram"],"inventory_sha256": "36066a67374fdf443ae3e05cbf3ba4858b5a4bb60109d8a6925ecad4191784df","metadata_sha256": "9b91624af189b48d2f18b62869393f34d3b6edd8dc7782034609654872ee81c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, offshore","Transport, crude oil pipeline, offshore","OCE","ton kilometer"],"inventory_sha256": "319427578ec92ec935215935bddf073633baa3641b56b23f26c266fe9cec89c5","metadata_sha256": "b8911eb2737990c6d073a60bb23ba89f930a1a16584680fd10aa6189ce828475","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 2},"identity": ["Transport, crude oil pipeline, onshore","Transport, crude oil pipeline, onshore","RER","ton kilometer"],"inventory_sha256": "cca0c2512a8405d9bb3e762207e8827efd414546836f56159da38c806651471d","metadata_sha256": "db19266df78c9b5b4df369921ca8f9deff23587ac5c51eac2ee9a84872c71d2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "crude oil delivered to the same 2023 refinery market",
+      "fingerprint": "8a42f39b2502bedbc7b2df601833004f33d8df3e9220331c26adaf4e5fa4bcb2",
+      "reason": "Both inventories provide generic crude petroleum by positive kilogram up to the Peruvian refinery gate, not finished fuel or petroleum coke. They use the same 2023 reference year, have the same leading domestic and foreign supply origins, and include ocean tanker and onshore and offshore pipeline freight. The target explicitly includes Angolan crude not present in the source and uses its own shares and transport. Neither model is validated against customs records by this mapping. Use this for ordinary Peruvian crude supply, not an identified origin, specified grade or separate delivery leg. Preserve the mass. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 Peru crude markets, extraction links and long-distance freight. | https://esu-services.ch/fileadmin/download/meili-2024-LCI%20of%20long%20distance%20transport%20of%20crude%20oil.pdf (supply to refineries and the transport model, sections 1 and 3). | https://wits.worldbank.org/trade/comtrade/en/country/PER/year/2023/tradeflow/Imports/partner/ALL/product/270900 (independent gross import data, not the same denominator as refinery supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 26},"identity": ["market for petroleum","petroleum","PE","kilogram"],"inventory_sha256": "c58f8960e9d3346459af26ca838c1698b02e04b6442cdaf9511aaa1c8cd17665","metadata_sha256": "26b45c2328625b62e0588b73d96f32e67a81fdb046e9f2841ccab64f6fced11c","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Petroleum coke, at refinery","Petroleum coke, at refinery","RER","kilogram"],"inventory_sha256": "9e293bb08c4184559304dccdf6db9487515829dd3f44b7b56a866e27fa8a15d5","metadata_sha256": "ad8e92f1a5f2ffaa4e935fe63eb066585b62339b8c263d220fd8a058aa667d98","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Crude oil, market mix, at long distance transport","Crude oil, market mix, at long distance transport","PE","kilogram"],"inventory_sha256": "bcf4e6b759959100e91c1e6fc900127f99f38f06e399aeaaf007bafb1ba59ed5","metadata_sha256": "c0b047af2275b55e29eeed01888be550f4eb01ceb318f646f3102f9455ac5919","reference_outputs": [[1.0,true]]
         }
       }
     },
