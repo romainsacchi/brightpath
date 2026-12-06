@@ -1056,6 +1056,24 @@ def test_market_helpers_cannot_add_unverified_second_freight_leg(rule_id, amount
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id, disposition",
+    [
+        pytest.param("bp-4e914b8b02eac19a", "reject", id="das1-global-delivery"),
+        pytest.param("bp-fdbeaea4cd124403", "reject", id="dsbp-global-delivery"),
+        pytest.param("bp-76088d56a8b87431", "reject", id="sodium-persulfate-global-delivery"),
+        pytest.param("bp-e66ca3f5dc8a5e43", "pending", id="esterquat-market-coefficients"),
+    ],
+)
+def test_chemical_market_delivery_requires_separate_review(rule_id, disposition):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
