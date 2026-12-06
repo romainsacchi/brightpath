@@ -5830,13 +5830,54 @@ def test_a_stale_review_blocks_the_supplier(monkeypatch, stale_field):
 
 
 def test_unresolved_supplier_reports_its_exact_reference_review():
-    original = foreground({**rule("bp-2ae3a8c2223860bc")["source"], "amount": -2, "type": "technosphere"})
+    original = foreground({**rule("bp-2553566a161cdbc3")["source"], "amount": -2, "type": "technosphere"})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded
     assert result.value is original
     finding = next(issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked")
     assert finding.details["disposition"] == "unresolved"
     assert "changes a waste-treatment reference into a product reference" in finding.message
+
+
+def test_exact_rejections_report_why_no_reference_sign_can_make_the_pair_usable():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    kiln = {
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "cement kiln waste acceptance is not product supply"
+    }
+    grid = {"bp-13e01da40d1788b2", "bp-a421df50d034f3d3"}
+    assert len(kiln) == 21
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": -2 if key in kiln else 2}
+            for key in sorted(kiln | grid)
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert set(findings) == kiln | grid
+    assert all(issue.details["disposition"] == "reject" for issue in findings.values())
+    assert "lacks geothermal generation" in findings["bp-13e01da40d1788b2"].message
+    assert "national generation mix" in findings["bp-a421df50d034f3d3"].message
+    assert doc.data == original
+
+
+@pytest.mark.parametrize("altered", [{"fingerprint": "0" * 64}, {"disposition": "keep"}])
+def test_unresolved_sign_does_not_run_even_with_an_incompatible_quality_decision(monkeypatch, altered):
+    key = "bp-13e01da40d1788b2"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    monkeypatch.setattr(uvek_quality, "load_uvek_quality_review", lambda: {"decisions": {key: {**decision, **altered}}})
+    doc = foreground({**rule(key)["source"], "amount": 2, "type": "technosphere"})
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert any(issue.details.get("disposition") == "unresolved" for issue in outcome.report.issues)
 
 
 def test_rejected_identity_can_be_owned_by_the_foreground():
@@ -7033,7 +7074,7 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
 @pytest.mark.parametrize(
     "rule_id,reason",
     [
-        ("bp-e34a0a81f4b9a854", "excluding solution water"),
+        ("bp-e34a0a81f4b9a854", "counts active NaOCl"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
         ("bp-d2eed8d56fc802f9", "assigns 20 percent water to the reference product"),

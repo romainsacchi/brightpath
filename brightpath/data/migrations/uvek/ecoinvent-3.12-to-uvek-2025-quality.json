@@ -8205,6 +8205,54 @@
         }
       }
     },
+    "bp-0381d5efe89909d0": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "1b21b21c8897b5b29291102cdcc8a324e2c16b6ff35772bbc35223739cee1153",
+      "reason": "The exact source reference is a negative kilogram of soil, contaminated accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept kilograms of contaminated soil for mineral substitution or treatment. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "soil, contaminated",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "afdfbdbaa5f2b5551548c659107d8afddf62e2452d9e49790904431c6ac37949",
+          "metadata_sha256": "b11fa52e9d065014b9c2be03c7b17b89c0d5c63dc8c5ca48fc38965013d38c44",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-0388217e000e05da": {
       "confidence": "medium",
       "disposition": "keep",
@@ -23391,6 +23439,54 @@
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["electricity production, wind, >3MW turbine, onshore","electricity, high voltage","RU","kilowatt hour"],"inventory_sha256": "8cb78b52e5073b00ef979aef087ee3a8cb51748e910e071937df37cf70c991a0","metadata_sha256": "0e946c72ed61a23a0af2c462304c864cca51a94ac8f445dec882638144b4b693","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Electricity, at 100MW wind farm, onshore, 2.3MW turbines","Electricity, at 100MW wind farm, onshore, 2.3MW turbines","RER","kilowatt hour"],"inventory_sha256": "4b17ef16d6c6d037a236db82a87d9244e9b1d6d52beae0d6a1957a0e5e173b35","metadata_sha256": "c0fab2c737cbce9f6659157733b5f6a09dfb6a7788ea5d33accdb6c9bae299b8","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-0aa44cb660f32a7b": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "0628cacf0c143ef2a85cfe658c2c17977b7ff0f1c484245680ab1ef28d9a63c8",
+      "reason": "The exact source reference is a negative kilogram of biowaste accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native collection-point dataset provides biowaste. It does not take or handle waste for cement kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "biowaste",
+            "CO",
+            "kilogram"
+          ],
+          "inventory_sha256": "4131c1102f5798001b32cca925cd83b95689f8168f46b54c0ad608e0a661df83",
+          "metadata_sha256": "5bee023060be28f8cca425cb94909cbf6934cfc6c5128ebe429acd9385d6fcca",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Biowaste, at collection point",
+            "Biowaste, at collection point",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa806cb11afd73f5eb44fbb20332fa4f3442afc28171324759580447bea3dfd6",
+          "metadata_sha256": "859d9fae8bdc69e92be42ec751aa792dad1236e4f50fcc29a28c18f0c8e46faf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -44838,6 +44934,53 @@
         }
       }
     },
+    "bp-1359134fe372a45f": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "d0048702a4f21b58aedd6358175d89cf5174cf8e4bb3c965c56e70571ffa7d75",
+      "reason": "The exact source reference is a negative kilogram of waste mineral oil accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native extraction process provides virgin crude oil. It does not accept or recover waste mineral oil for use in a kiln. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production, average",
+            "waste mineral oil",
+            "CA",
+            "kilogram"
+          ],
+          "inventory_sha256": "d0a2fcd1d5482512b5f29e63b81feb8d633edc42eab8ff4c7cae977ae1a325f4",
+          "metadata_sha256": "a1a57e295650546e2ee91bbd3ae2eebcca6b1f0432893623e2f41fa9273622ac",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Crude oil, at production",
+            "Crude oil, at production",
+            "CA",
+            "kilogram"
+          ],
+          "inventory_sha256": "adc134ed3313ce353b9a04c23db3d24d6403490e120586f25c0b6327f858a208",
+          "metadata_sha256": "89b178d4755678913700797b1283740f3e7036533ae3dd901c671ae464196f01",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-135b031baa3c99d6": {
       "disposition": "reject",
       "family": "mixed end-of-life scrap versus production scrap",
@@ -45777,6 +45920,79 @@
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["wheat grain production, spring, organic, hill region","straw, organic","CH","kilogram"],"inventory_sha256": "0d1c05de838071f6382d1b53fcec76bcaad8e56ddde9f4f7de71d28a4ee71c29","metadata_sha256": "e45e8d7b85a6a68a89321663bbd329ac858d7d030cb306057f13770995ba32aa","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Straw organic, at farm","Straw organic, at farm","CH","kilogram"],"inventory_sha256": "1dacf770757d9bd8a429bb6433ce929fb8920d96748bab89e1e4e26e3d0ba88e","metadata_sha256": "f52520fa710d9e21609e536ef9f4a0d2b5a3743736749843552099d904029b0b","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-13e01da40d1788b2": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "NZ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "1d62f05a858bbb7143764237571d413cdf92ca1cccbb317e7f20aa20420c98fc",
+          "metadata_sha256": "12f54aad7fbba8c082b2477a0d739b39a8015183b39b8efce7fdd53b09f6391d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "New Zealand grid has incomplete native generation",
+      "fingerprint": "884fe220ab35af75311dced051827d3b285e65ad272138c97d2ed292ca5fcc21",
+      "reason": "The two references each deliver one high-voltage kilowatt-hour in New Zealand. The underlying native mix, however, links only about 0.824 kilowatt-hours of generation per kilowatt-hour of output. It lacks geothermal generation, which is substantial in the source and in official New Zealand statistics. The native high-voltage grid losses do not close the missing generation balance. Do not use this direct candidate or rescale other technologies to conceal the gap. Evidence: exact local grids and generation mix; https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-publications-and-technical-papers/energy-in-new-zealand/energy-in-new-zealand-2024/electricity (2023 generation).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "NZ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "0c67e0d76bd8bb54c47f0c0bbe29d53a0167c2f4b7667bfc1c477846cb917ee5",
+          "metadata_sha256": "a2bf9805203701bdb7cb0e41a26ec0317f148205600516c6b39f9e3e5c2e38cf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "NZ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "c0cbe818145aae2ce0de31938f73c18099128f07708e0f185e36e002da599ceb",
+          "metadata_sha256": "193426397aeb3e236b3790dfdb4f15f00a2bf76db40eca024c11d7673db4ce1d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -66887,6 +67103,54 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for laterite, mineral","laterite, mineral","RoW","kilogram"],"inventory_sha256": "4bbe961f8b3195876bc0c4f80abfe62bed16582fa9ec2480e36b526c7b50c793","metadata_sha256": "e2e2d7e3ba6a150a21a8ee6688055071d007ced22b498add7141645258705dfb","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Adhesive, mineral, matured","Adhesive, mineral, matured","CH","kilogram"],"inventory_sha256": "92aa880e29731b554ebf28819121c669b5abab26ccc037b8b4ced9e7ef19c223","metadata_sha256": "dc80c65a79929a86f844f0672e642d3ed23a9acb61ece8971f32434a207f08ee","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-1c016658247b721a": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "0ee43711632818a71f9d5bfb20c3eeb2273dc1a768fe23ca1401c7ab42fc14fb",
+      "reason": "The exact source reference is a negative kilogram of biowaste accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native collection-point dataset provides biowaste. It does not take or handle waste for cement kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "biowaste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "d5df984230cbc8ddb9594eeab955bb68fdcabddc6a1cb47aba409b270784ebe1",
+          "metadata_sha256": "92becb58f385ba9a7fef50c0125038420f007d3ba335eb949a780c80272e6464",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Biowaste, at collection point",
+            "Biowaste, at collection point",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa806cb11afd73f5eb44fbb20332fa4f3442afc28171324759580447bea3dfd6",
+          "metadata_sha256": "859d9fae8bdc69e92be42ec751aa792dad1236e4f50fcc29a28c18f0c8e46faf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -211871,6 +212135,54 @@
         }
       }
     },
+    "bp-5a8c1bf5b62c9591": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "7d180830d196531ef14c7d1b2de6d52a03c6e9c77c01798c07167b48e3bd32c8",
+      "reason": "The exact source reference is a negative kilogram of spent solvent mixture accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept or treat spent solvent per kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "spent solvent mixture",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "a1a0261bc2147d1a17575f112e01e82bd55af8fe92dddf5d7d6093eeb3fd640c",
+          "metadata_sha256": "4615cdab411676a4139eb85ae7fabcbdc17a81ceabc27040816d73d8b396022a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-5a8d442567fde873": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste plastic, consumer electronics, unsorted","waste plastic, consumer electronics, unsorted","IN","kilogram"],"inventory_sha256": "8d670de83e50fece1b26b93a891fcc29f3f4c5f6c28f0526d955bdd631731be7","metadata_sha256": "994c2b6b1cf328e97e9eed1c8556693d0fe0e8b962513e423c7e35af5b7f6699","reference_outputs": [[1.0,true]],"role": "source"
@@ -244535,6 +244847,54 @@
         }
       }
     },
+    "bp-67c1d4c29ab80c46": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "454d4cafed19dbb253f18dd3936d299407cb42e3f8565866a980b1302dc3f58b",
+      "reason": "The exact source reference is a negative kilogram of used tyre accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept used tyres for kiln co-processing by the waste kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "used tyre",
+            "CO",
+            "kilogram"
+          ],
+          "inventory_sha256": "1f9a97d8ab8de823d06cfcbc28e63921298685950b6f5f4a67b3b1bcef4ba6a2",
+          "metadata_sha256": "161d71bc611981dc6ed52c1541ccd05d2dda60d8cdf0983630f47f8c2ed353b0",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-67c831f04c4c5ebf": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 26},"identity": ["heat pump production, diffusion absorption, 4kW, future","heat pump, diffusion absorption, 4kW, future","CH","unit"],"inventory_sha256": "4c3ac2e1051724ab17111161db61aba5a80daf6570768934ff39fa0526e04e96","metadata_sha256": "60b33e9e7a19cce5f917c5415c8f184f4e889663e0971698be6d2e20f5c704e8","reference_outputs": [[1.0,true]],"role": "source"
@@ -253434,6 +253794,53 @@
         }
       }
     },
+    "bp-6b5b087b554e2b63": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "af90030a884ab3cb3f1fe92df0a362190337edce586a452f22ffb26a863c4e26",
+      "reason": "The exact source reference is a negative kilogram of waste mineral oil accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native extraction process provides virgin crude oil. It does not accept or recover waste mineral oil for use in a kiln. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "waste mineral oil",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "0125074e4a56c16ba33a9f467e7f6dde8e128a92ae108c259dfe464be05a2016",
+          "metadata_sha256": "3b95b37be5c2ce020d6346db0f3d6da2fe89da7844bc6163ddc835e8f2ff9f2c",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Crude oil, at production",
+            "Crude oil, at production",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "36066a67374fdf443ae3e05cbf3ba4858b5a4bb60109d8a6925ecad4191784df",
+          "metadata_sha256": "9b91624af189b48d2f18b62869393f34d3b6edd8dc7782034609654872ee81c6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-6b5b1872b2a2170e": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
@@ -260640,6 +261047,54 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["ventilation system production, decentralized, 6 x 120 m3/h, polyethylene ducts, with earth tube heat exchanger","ventilation system, decentralized, 6 x 120 m3/h, polyethylene ducts, with earth tube heat exchanger","RoW","unit"],"inventory_sha256": "0e5f4e0d18f9959509bc7d78cb5250bdf5d3ea7e1cbe2be75c43112dac607512","metadata_sha256": "eb1db0dff1f4752b43906020a65548460511c278458cdeb817a97334276964dd","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 37},"identity": ["Ventilation system, decentralized, 6 x 120 m3/h, PE ducts, with GHE","Ventilation system, decentralized, 6 x 120 m3/h, PE ducts, with GHE","CH","unit"],"inventory_sha256": "461578ed893faa17e9ce739ab9592a89ee224d0cbf0c5dfe34e5c54ac95c6d6e","metadata_sha256": "d96d0f9eb8e909d2317448c52205eb6311f778f2e384fbb0a8206533f69f41a0","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-6e333aa523ca95e8": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "411c1dc55323b4ca45768fc8c9ed3a6ddbf2ecbd9fca5c8ee4a22edab6de76ae",
+      "reason": "The exact source reference is a negative kilogram of soil, contaminated accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept kilograms of contaminated soil for mineral substitution or treatment. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "soil, contaminated",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "fc4264b4dc9d76ebbcecfb764bfa22e801a7d7a991c88c5b109e894a35922f9a",
+          "metadata_sha256": "556bb9d398cca71a02dba5428bf2163f7f5761e4d1bfc97692f3d62b22029847",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -310754,6 +311209,54 @@
         }
       }
     },
+    "bp-8382629a0cdac043": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "245b9cacf3e719db7c2162fc1fdf0a1b0c5e629466bada6707a45168c521eb8b",
+      "reason": "The exact source reference is a negative kilogram of spent solvent mixture accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept or treat spent solvent per kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "spent solvent mixture",
+            "Europe without Switzerland",
+            "kilogram"
+          ],
+          "inventory_sha256": "f81269d3c39c62a689a99334bf9dae12b32da7cde1e306e365e1fa229f612093",
+          "metadata_sha256": "c3a5597c023b43099ff2f6c39a4dc20859d48f05edaaa2a302972606d76aff73",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-8386e0fe60190c4e": {
       "disposition": "reject",
       "family": "post-incineration waste stage",
@@ -312336,6 +312839,54 @@
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["natural gas liquids fractionation","isobutane","IN","kilogram"],"inventory_sha256": "5330645abc266d3953acce7901121ce754b78d26a3fd7993444355a776c85736","metadata_sha256": "1fb853e4d54cd1aac7bd87b4596771f83a705f6c45d88a6134f55e902e743f32","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 5},"identity": ["xx Natural gas liquids, from natural gas, helium extraction","xx Natural gas liquids, from natural gas, helium extraction","GLO","kilogram"],"inventory_sha256": "71be24370937edb0447348b66d84fd6c4ca9c0f4784b8d08c78eb5743f2e588b","metadata_sha256": "d94d6aa354215cbf89b99a2b3be16884360d23e6fb9e5ff7b3039bf765671fc1","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-84586586ffee7f8e": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "844facc2ee526e9e8c98b903e874f274044d1fb7c3f3463b395933631b509270",
+      "reason": "The exact source reference is a negative kilogram of biowaste accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native collection-point dataset provides biowaste. It does not take or handle waste for cement kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "biowaste",
+            "EC",
+            "kilogram"
+          ],
+          "inventory_sha256": "0eee8387e533c8c4c30cc14d9592bbbab78934f52a963e7bf7c16848d391842f",
+          "metadata_sha256": "ae1e62c08e8f5a684a882cbcfbb03c5a91414df13afadeedb4dade9cf6a72b50",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Biowaste, at collection point",
+            "Biowaste, at collection point",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa806cb11afd73f5eb44fbb20332fa4f3442afc28171324759580447bea3dfd6",
+          "metadata_sha256": "859d9fae8bdc69e92be42ec751aa792dad1236e4f50fcc29a28c18f0c8e46faf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -383578,6 +384129,101 @@
         }
       }
     },
+    "bp-a421df50d034f3d3": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 16
+          },
+          "identity": [
+            "Electricity mix",
+            "Electricity mix",
+            "CA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "7c1f7a89f150b4100548dba979a1c9dee18693ab2161d5fd5e5b8d77efdd63c3",
+          "metadata_sha256": "bd590e15cdab607ae83b6ec9aa1b79d892ea95cd8610abd388bd6c7217f0e798",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 26
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "CA-QC",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "c9bb71adc9f7ae26667b919930fd2c27711fe10594ff69e5cdd16674cf309f4d",
+          "metadata_sha256": "7a9b2aef2ef8e7150ce8088f2603aa8f2d51f89630b85541323ec1dff4100359",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Quebec grid is not the Canadian national mix",
+      "fingerprint": "5a6ddceb2319f612a4e955471a4dbae72f7f010cdaa9bb006f607b7d646fa902",
+      "reason": "The source uses the Quebec voltage transformation and its hydro-dominated high-voltage supply, including imported hydropower. The native candidate has the right voltage but uses a national generation mix with substantial nuclear and gas power. No Quebec electricity dataset was found in the exact target catalogue. Do not represent Quebec demand with this national mix. Evidence: exact local grids and generation mixes; https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/province-territory-energy-profiles/canada.html (provincial generation context).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "CA-QC",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "6252d8ec715998799cadac35f87cd3fae81ba93a27e2da7a2f1ccae286f589a6",
+          "metadata_sha256": "9dce2756c0d3ec7b7c4d0b0ad59275cf2d15906c7dceb647f31e234d8c7368fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ce356341630ec0cfe945cf1bbfc344dbaf2e939a24abd29ff2cb05dbf86f42ed",
+          "metadata_sha256": "347e34a11174a24cf1f7955cdb46efb39b661f0c31e309372a633e9f0536319a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-a423151a251f0da4": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -420397,6 +421043,54 @@
         }
       }
     },
+    "bp-b49f3759f45b0805": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "eef8bbcd8245d7e047021765708bde36fc1dc37e2f76111cc83eb7fdbdde40d3",
+      "reason": "The exact source reference is a negative kilogram of spent solvent mixture accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept or treat spent solvent per kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "spent solvent mixture",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "bbd99d69412ee373c4073c6aee6856cd0547ce1406638b56f507ed87d783a64d",
+          "metadata_sha256": "e01110046e8730ca5ac186eb575c6d6ddaabbdeda347d2b7643f9324e2068e13",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-b49f8523bdcf2bad": {
       "disposition": "reject",
       "family": "different-supplied-material-or-function",
@@ -424852,6 +425546,53 @@
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, combined cycle power plant, 400MW electrical","electricity, high voltage","US-NPCC","kilowatt hour"],"inventory_sha256": "525e5719d51377dc90d406fae64907ff848da71f13259dd267864cffabc71de6","metadata_sha256": "6a8521f4de92ae9b5dc9a5982a14fc8200adc0df838422456e4d8aba0b50226e","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, production from natural gas, combined cycle, at grid","Electricity, high voltage, production from natural gas, combined cycle, at grid","CH","kilowatt hour"],"inventory_sha256": "820096fbe254068f3a71ff93bfb6a60c9241bc36b21a2a8b47ffca365ee02b87","metadata_sha256": "47f0d8d5d3ad6d001244bd80ae708b6b47521d4eb13152e0a6ab02317abea616","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-b675b18f7b5999ac": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "1c8d641a37dd371bdfb29e87f9d086a2b0ced7b5d5b4a2b69f4b2d5aae65b821",
+      "reason": "The exact source reference is a negative kilogram of waste mineral oil accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native extraction process provides virgin crude oil. It does not accept or recover waste mineral oil for use in a kiln. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "waste mineral oil",
+            "EC",
+            "kilogram"
+          ],
+          "inventory_sha256": "79c76534cfdf7cb68e988c07631d8fd2b8c42099de2a9b4f3fd9bd4988da7a94",
+          "metadata_sha256": "a48f73e59631fcfb8335ec7b706b11d6a999012889f401a88815953c77ad7d4f",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Crude oil, at production",
+            "Crude oil, at production",
+            "EC",
+            "kilogram"
+          ],
+          "inventory_sha256": "4ddf9d25f968fbb10b3f1a9d1bb3c837afc3369461ef66752253bb14d382c0f5",
+          "metadata_sha256": "e801d819059d33e74c3ebe8651dce337ca2b1fd8158e3c96901200e89bc423b0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -432396,6 +433137,54 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RER","megajoule"],"inventory_sha256": "c3350cc569cb55a9f9a6d2858bcac9ab8c09ac9c6b127eccbd150f9f63630526","metadata_sha256": "5f258ee8b8f7bce849585c215f9f1dcd3e87f9b705e9ec0fb08a0e23c1e5b444","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, heavy fuel oil, at industrial furnace 1MW","Heat, heavy fuel oil, at industrial furnace 1MW","RER","megajoule"],"inventory_sha256": "2fd0f6a1736c9b40d913213d61a289f13a878db7fc4a55a44ec72fa12084859e","metadata_sha256": "00c603fbd3564b4f7878d95c4280b94d5c71fd5ddfb94ca193f5cbcfc1bd293f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-b9b339a3ddef9d2c": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "5e031d653de28416c23755dc5b8de1bd1656a4ab3e0642a281a2b9775d62ee6e",
+      "reason": "The exact source reference is a negative kilogram of biowaste accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native collection-point dataset provides biowaste. It does not take or handle waste for cement kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "biowaste",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "93603f9363403c7f3a38293e44ef9eee4133f9bb37a1267f4e27012b64521cae",
+          "metadata_sha256": "5120dfbb8c8a5d13d58dc2e1553c88350c9d1a20f71aead4bd419948fd2ee44d",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Biowaste, at collection point",
+            "Biowaste, at collection point",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa806cb11afd73f5eb44fbb20332fa4f3442afc28171324759580447bea3dfd6",
+          "metadata_sha256": "859d9fae8bdc69e92be42ec751aa792dad1236e4f50fcc29a28c18f0c8e46faf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -449720,6 +450509,54 @@
         }
       }
     },
+    "bp-c0cee177884cd023": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "44d5169ca2de192857804c81ed9f00bcf3d7b252fdb4c17f211bb38f0f766ab8",
+      "reason": "The exact source reference is a negative kilogram of used tyre accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept used tyres for kiln co-processing by the waste kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "used tyre",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "245fcdf4b25b3dfb5b4682a6c538b0d491e8c780f04da3dd3df7a8e4ce832a72",
+          "metadata_sha256": "cdc71c730f5c13710216260f53115163124a67f87455610eb4f2ffe5a3a208f9",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-c0d0ab74ed513dce": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -459207,6 +460044,54 @@
         }
       }
     },
+    "bp-c5407f595d926a99": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "2c1bd190dfcb04db693568527425f84ae0757c7972bac4a05927feae51ae4b85",
+      "reason": "The exact source reference is a negative kilogram of used tyre accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept used tyres for kiln co-processing by the waste kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "used tyre",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "7cb27967909dbdf5f27515ffd54a8da3d04ffb6a8577dfdbf94d153630a9a570",
+          "metadata_sha256": "92b493d8a9f0bde8e123b94e424c8c7bbf33e329e49484dfb8441cf813323cff",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-c54279aee8e2c58d": {
       "disposition": "reject",
       "family": "post-incineration waste stage",
@@ -461982,6 +462867,54 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for maintenance, lorry 40 metric ton","maintenance, lorry 40 metric ton","GLO","unit"],"inventory_sha256": "2b07f299b6507fc5757cc3392b3923bef523a1685b43e8361e648c2131bb8d16","metadata_sha256": "9176313be6a13fefbca2117db93584deb56f1085f0ff1f6e8bcdbecf8355d144","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Maintenance, lorry 40t","Maintenance, lorry 40t","CH","unit"],"inventory_sha256": "a37c0c6ec4bc07d8dec3d4984c29c5545e7b83842d4f6af796ed18a22b0100c1","metadata_sha256": "323c91b8e7e2061ba19251b77431c816f825505212c04617c268ae548305de5e","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-c5f29a1f85354b19": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "9b5835741ccd4c8dfa61da57ee8704455edc179fc1dd216f0b40e39bc0d7114e",
+      "reason": "The exact source reference is a negative kilogram of waste textile, soiled accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept soiled textiles for kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "waste textile, soiled",
+            "CA-ON",
+            "kilogram"
+          ],
+          "inventory_sha256": "d4869904c71c146fec37da9f95d98540fb7dcf81a516d77710e14185a36c12a4",
+          "metadata_sha256": "fc1168f5024178d88bb69e6cd0a3ef182b98a225e41fd5edc3cf1240dfd11843",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -478857,6 +479790,54 @@
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["electricity production, natural gas, conventional power plant","electricity, high voltage","CN-HE","kilowatt hour"],"inventory_sha256": "3c6ffda81f63116a66a5620a4999573eb37ec85e6d251bf93cc845988bb84993","metadata_sha256": "1ae6ae97a0e8bbf81b3aec41bcc85222174e6093d00d869edb28d994336c71bd","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at power plant","Electricity, natural gas, at power plant","DE","kilowatt hour"],"inventory_sha256": "c0865378d1ab54571ee65f2ac5148afd17df61ce2961fce9344927af0caa42bd","metadata_sha256": "514a7036fb48ab5dceab09ccd92d81c1a6f14cd34eeab6c58ddc55fd37cfa8d5","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-cd55848f177cb03e": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "7ee2e4e26c0a3a3d32477019c6a285b20139fcc24567073667ef71a7e353ef09",
+      "reason": "The exact source reference is a negative kilogram of spent solvent mixture accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept or treat spent solvent per kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "spent solvent mixture",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "af3fdb5b45be7095d65dcb79398f3a2dfd1e770b2242c631e6311905a7548f2c",
+          "metadata_sha256": "d45ed535af999209cc037f3b74592d780cc09035a42e3d6b19d82a2725463b1a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -525435,6 +526416,54 @@
         }
       }
     },
+    "bp-e26d3e464ccfba0f": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "bcfb27f324804d3d0f347f5a2f7323086d11b441dcf0a942f2d1726a9e7ea139",
+      "reason": "The exact source reference is a negative kilogram of used tyre accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept used tyres for kiln co-processing by the waste kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "used tyre",
+            "Europe without Switzerland",
+            "kilogram"
+          ],
+          "inventory_sha256": "3f9a7e01d6e3f1207824e749ba51140b3f168be3ffad146980df6c495be2e2f7",
+          "metadata_sha256": "5938d9042628ad9bd654cdcf5ec3d9d95f16729467c4a2583bf5dd5f5daaa595",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-e26db47080b087d0": {
       "disposition": "reject",
       "family": "different physical output",
@@ -543680,6 +544709,54 @@
         }
       }
     },
+    "bp-eae9ea07a09d14b3": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "33badbc6285cc02f552b56898275c71687db482cfb886639e90cdac73e3ffa80",
+      "reason": "The exact source reference is a negative kilogram of biowaste accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native collection-point dataset provides biowaste. It does not take or handle waste for cement kiln co-processing. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "biowaste",
+            "TN",
+            "kilogram"
+          ],
+          "inventory_sha256": "287ebbb3e2438efd2ce88f6b49dc0cfc68bed207cffdd3cbeecea59fc941cecb",
+          "metadata_sha256": "af87499f0a7361f7bc9c121feeafce1c19aa2c8babdf33cdeaf599b61ee9b49a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Biowaste, at collection point",
+            "Biowaste, at collection point",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa806cb11afd73f5eb44fbb20332fa4f3442afc28171324759580447bea3dfd6",
+          "metadata_sha256": "859d9fae8bdc69e92be42ec751aa792dad1236e4f50fcc29a28c18f0c8e46faf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-eaeaec314194e49e": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 24},"identity": ["heat production, at hard coal industrial furnace 1-10MW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "dd1e30e372e39a67d81a36d2d643b7c45c996ca5cc8c2ff40ead34c243b25794","metadata_sha256": "33ae062681711fff3462e098814fd3cb2e56e09625f92e3426e0a17aa6e34d3d","reference_outputs": [[1.0,true]],"role": "source"
@@ -559573,6 +560650,54 @@
         }
       }
     },
+    "bp-f10a45f0db9114ba": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "1b86fb28606a39153fcde449c1f9acf94993d7bdfdfd88fac99bc97e28df2d01",
+      "reason": "The exact source reference is a negative kilogram of used tyre accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native process provides Portland clinker. It does not accept used tyres for kiln co-processing by the waste kilogram. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "used tyre",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "d80422d098ab901fa58757fbf58770fb5eca7b7ee2aba6cac9f9198204ed71fa",
+          "metadata_sha256": "914b79e7a70db66a2caf488a0883caf1666afc2bd67b727c68aec34b3dc062e2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 22
+          },
+          "identity": [
+            "Clinker, at plant",
+            "Clinker, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "a535d0dbdadbe9eab373fe7634673025620f351db6c782a23462ff9cbfaa1f8e",
+          "metadata_sha256": "515b9f186c9feda0ce2149efffd21d841cee3417c40e2f88d29646d8fc117781",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-f10ab93149387831": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","PE","kilowatt hour"],"inventory_sha256": "b2e37854a4a3e9017f7b441038674c7427bcb22fa3b5358c9a6b3f8337256dca","metadata_sha256": "5620252b3a431e3674fe6db8819a81ba6ada7349e299b2043dc17f0fb2a68709","reference_outputs": [[1.0,true]],"role": "source"
@@ -561492,6 +562617,53 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for batch dyeing, fibre, cotton","batch dyeing, fibre, cotton","GLO","kilogram"],"inventory_sha256": "a28adc953b988d022fb8c85b2702472e3dfd67093abc8575bb1a01e035521ea2","metadata_sha256": "820de8b485aaa00a1b9b2546c9b968f22bcadb7723485f7a4cf72d55156b3359","reference_outputs": [[1.0,true]]
         },
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Weeving, cotton","Weeving, cotton","GLO","kilogram"],"inventory_sha256": "65bb1608621e8883a6f11576e4e266260f423d2f499787692699b46aef345f27","metadata_sha256": "618f73b3084511bf622b9700911d26a14474709526d93b4affb1db5661f29c20","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-f1e447ad75b68420": {
+      "disposition": "reject",
+      "family": "cement kiln waste acceptance is not product supply",
+      "fingerprint": "827f47fb5935d061b41adf26b0ff6ff93692ce0a524d1b3fa56428bfbff25f10",
+      "reason": "The exact source reference is a negative kilogram of waste mineral oil accepted by a clinker kiln, not one kilogram of clinker or a material purchase. The native extraction process provides virgin crude oil. It does not accept or recover waste mineral oil for use in a kiln. Flipping the sign cannot supply the missing waste service. Do not treat the source cut-off inventory as evidence for a zero-burden generic disposal service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references and boundaries.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "clinker production",
+            "waste mineral oil",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "90ca91372cb76986e328624daa0184420c329a6b36fb1a04a54bf9a7049270dc",
+          "metadata_sha256": "3480158c97926a109828019c7636339af7ede519514dd768dfb474f3e945254e",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Crude oil, at production",
+            "Crude oil, at production",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "60881d6e65ccf06fb053b1deb405fa2f201bf251e7eb0fd8449491daf77240d7",
+          "metadata_sha256": "61d75b69ac9d36ff5261dd6846e8bf2f2d3a720e04c2aac742efb464a253be44",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

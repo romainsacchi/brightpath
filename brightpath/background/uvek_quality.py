@@ -439,11 +439,22 @@ def supplier_review(
         return "unresolved", None, "Multiple crosswalk candidates exist for the exact source supplier."
     operation, rule = candidates[0]
     rule_id = rule["id"]
+    decision = decisions.get(rule_id)
     sign_review = rule.get("reference_flow_sign_review", {})
     if sign_review.get("status") == "unresolved":
+        # A verified rejection of this exact pair does not require deciding how to convert its sign.
+        if (
+            decision is not None
+            and decision["disposition"] == "reject"
+            and operation == "replace"
+            and "recipe_ref" not in rule["target"]
+            and tuple(decision["witnesses"]["source"].get("identity", ())) == _identity(rule["source"])
+            and tuple(decision["witnesses"].get("target", {}).get("identity", ())) == _identity(rule["target"])
+            and decision["fingerprint"] == compatibility_rule_fingerprint(resource, operation, rule, source, target)
+        ):
+            return "reject", rule_id, decision["reason"]
         reason = sign_review.get("reason") or "The exact 3.12 reference-flow decision is unresolved."
         return "unresolved", rule_id, reason
-    decision = decisions.get(rule_id)
     if decision is None:
         return "pending", rule_id, "The supplier still needs an inventory quality review."
     fingerprint = compatibility_rule_fingerprint(resource, operation, rule, source, target)

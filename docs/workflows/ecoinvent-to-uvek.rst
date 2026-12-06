@@ -22684,6 +22684,22 @@ allocation. The five links therefore remain pending.
 `Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74>`_,
 `EIGA air-gas carbon footprint methodology <https://www.eiga.eu/uploads/documents/DOC167.pdf>`_.
 
+The direct New Zealand high-voltage link is rejected. The native
+generation mix has no geothermal generation and accounts for only
+about 0.824 kWh of generation per kWh delivered by the mix. Do not
+make up the difference by scaling other generation technologies.
+The Quebec medium-voltage link is also rejected. The national
+Canadian dataset includes substantial nuclear and gas generation
+and does not preserve the provincial hydro-dominated supply.
+`New Zealand's 2023 electricity generation statistics <https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-publications-and-technical-papers/energy-in-new-zealand/energy-in-new-zealand-2024/electricity>`_,
+`Canada Energy Regulator, provincial electricity profiles <https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/province-territory-energy-profiles/canada.html>`_.
+
+Twenty-one clinker-kiln waste references were also rejected as direct
+links. They accept a kilogram of waste for treatment. The proposed
+targets supply clinker, crude oil or biowaste, so changing the sign
+would not provide the missing treatment. This decision does not
+change the separate links for purchasing clinker or other products.
+
 The generic boiler link does not apply to 32 references for industrial
 steam or heat from steam. This includes steam from nitric acid, sulfuric
 acid, polyethylene, dry-quench coke and nickel production, as well as
