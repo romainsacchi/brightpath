@@ -10780,6 +10780,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-8b0b137161accffe", "3.12", 0),
         ("bp-746b4e34afee8858", "3.9", 0),
         ("bp-746b4e34afee8858", "3.9", 1),
+        pytest.param("bp-746b4e34afee8858", "3.12", 3, id="shift-camera-zirconia"),
         ("bp-0d8a6f1f99941aa5", "3.10", 1),
         ("bp-0d8a6f1f99941aa5", "3.10", 3),
         ("bp-0d8a6f1f99941aa5", "3.10", 4),
@@ -10824,6 +10825,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         ("bp-450a89c8e7098bef", 0): 6,
         ("bp-a008009b852d2901", 0): 20,
         ("bp-a50439c1a11df652", 2): 7,
+        ("bp-746b4e34afee8858", 3): 2,
     }.get((rule_id, alternative_index)):
         assert len(alternative["foregrounds"]) == expected_scopes
         owner = alternative["foregrounds"][-1]

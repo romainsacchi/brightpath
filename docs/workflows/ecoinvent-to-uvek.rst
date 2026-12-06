@@ -12788,6 +12788,16 @@ foreground manufacturing assumptions.
 `SHIFT6m original LCI deposit, camera exchange 52 and diode exchange 4 <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `Tantawi and Hua, smartphone component elemental measurements <https://doi.org/10.1016/j.resconrec.2021.105886>`_.
 
+Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
+as a proxy for measured elemental zirconium. The original author files
+already express the amount as oxide. Reuse native Australian zirconium
+oxide at the plant gate and keep the reported amount per camera. The
+native plant replaces the global market's production and customer
+delivery. This does not identify the actual zirconium compound or
+supplier in the cameras, and it does not extend to zirconia coatings or
+stabilized ceramics. Other camera links still block full conversion.
+`SHIFT6m original LCI deposit, rear and front camera proxy, exchange 39 <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
 The SHIFT6m light-emitting diode (4114) also uses funnel glass and
 electronic-grade silicon from its through-hole diode material proxy.
 The native LED uses the corresponding funnel glass and German
