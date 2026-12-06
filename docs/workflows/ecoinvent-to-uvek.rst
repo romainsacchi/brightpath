@@ -10176,9 +10176,12 @@ decomposition of pure carbonate would require about 0.821 kg of
 carbonate and release about 0.183 kg of process CO₂ per kilogram of
 glass if the gas is not captured. The standard reaction enthalpy is
 about 1.12 MJ on that basis, not a measured kiln fuel demand. The
-published seal recipe does not confirm a direct carbonate charge, and
-the oxide production step still needs defensible utilities, yield and
-release data. Boric oxide and barite do not supply this function.
+published CLIC documentation distinguishes the original laboratory
+carbonate charge from the archived model, which explicitly buys oxide.
+Using carbonate directly would change the foreground recipe rather
+than migrate its supplier. A separate oxide production step still needs
+defensible utilities, yield and release data. Boric oxide and barite do
+not supply this function.
 `CLIC SOEC glass seal engineering inventory <https://clic.psi.ch/datasets/glass-seal-production-soec-barium-alumino-borosilicate/versions/1.0.0/>`_,
 `Sun et al., laboratory glass seal composition and materials <https://www.sciencedirect.com/science/article/abs/pii/S0272884209003812>`_,
 `US government thermochemical data, decomposition of barium carbonate <https://www.govinfo.gov/content/pkg/GOVPUB-C13-4a8d27ce753ea2ad138e2876375a5566/pdf/GOVPUB-C13-4a8d27ce753ea2ad138e2876375a5566.pdf#page=21>`_.
@@ -10187,10 +10190,12 @@ Two public references give a starting point for a separate barium
 oxide helper. The Green Chemistry model and the Ontario engineering
 design each use about 1.3 kg of carbonate per kg of oxide. Their
 energy and exhaust assumptions differ. The former lists fossil carbon
-monoxide without a complete carbon balance. The latter uses natural gas
-and reports utilities for the combined oxide and hydroxide facility.
-Separating the oxide-stage utilities and checking its exhaust and
-product grade are necessary before using either inventory for this link.
+monoxide without a complete carbon balance. The Ontario design reports
+97–99% oxide purity and expresses the combined facility throughput in
+oxide equivalents. That denominator includes oxide sent on to make
+hydroxide. Dividing plant-wide utilities by that throughput still assigns
+hydroxide-stage loads to the oxide. The utility split, oxide-stage
+exhaust and delivery boundary remain unverified.
 `Green Chemistry, supplementary Table S3 <https://www.rsc.org/suppdata/c6/gc/c6gc00646a/c6gc00646a1.pdf#page=2>`_,
 `Ontario Ministry of Northern Development and Mines, IMBP016, Tables 26, 27 and 40 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf>`_.
 
