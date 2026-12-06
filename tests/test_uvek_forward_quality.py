@@ -5946,7 +5946,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
 @pytest.mark.parametrize(
     "rule_id,reason",
     [
-        ("bp-2528ceec9ef5882a", "nominal panel power ratings differ"),
         ("bp-e34a0a81f4b9a854", "excluding solution water"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
@@ -11571,6 +11570,12 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
         ("bp-99d15e6c8c774cfb", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
         ("bp-8821fe6788881041", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
         ("bp-3d53a5543a357664", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
+        ("bp-2528ceec9ef5882a", "Photovoltaic panel, a-Si, at plant", "US", "square meter"),
+        ("bp-36325a7433195878", "Photovoltaic panel, a-Si, at plant", "US", "square meter"),
+        *[
+            (key, "Solar system, 12 m2 Cu flat plate collector, one-family house, combined system", "CH", "unit")
+            for key in ("bp-9e6ccec59b497082", "bp-e70ca520a0fbc9d2", "bp-ef80180c0aba30a2")
+        ],
         *[
             (rule_id, f"Electricity, nuclear, at power plant {technology} water reactor", loc, "kilowatt hour")
             for rule_id, technology, loc in (

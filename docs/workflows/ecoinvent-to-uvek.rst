@@ -23165,6 +23165,20 @@ The mapping preserves module area, not nominal power or electricity
 yield. Frame and glass quantities, energy and regional sourcing differ.
 `IEA PVPS life-cycle inventories, section 3.2 and Table 22 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf>`_.
 
+Two amorphous-silicon panel links also preserve physical area. Both
+inventories describe a United Solar triple-junction panel with the same
+laminate, aluminium and steel basis. The source study distinguishes the
+128 Wp rating from the newer initial efficiency assumption, which gives
+about 148 Wp over its documented module area. This does not establish
+equivalent nameplate power or lifetime energy. Three solar thermal links
+preserve the count of complete copper flat-plate systems for hot water
+and space heating in one dwelling. The revised Swiss design changes the
+vessel, mounting, storage and transport but still excludes auxiliary
+heating. Neither link type scales the original quantity to model output
+energy.
+`Jungbluth et al., chapter 12 <https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf>`_,
+`Stucki and Jungbluth, complete solar thermal installations <https://esu-services.ch/fileadmin/download/publicLCI/stucki-2010-Solar-Collector.pdf>`_.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights
