@@ -16564,3 +16564,46 @@ def test_pulp_sludge_stock_approval_does_not_clear_land_application_as_landfill(
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(keys, "reject")
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_isolated_cutoff_handover_preserves_waste_and_product_signs(target):
+    expected = {
+        "bp-782aa0fe35dbcf7a": (-2.5, 2.5, "rcm-lean-concrete-aggregate-receiving-stock-312"),
+        "bp-31162f957bc156a9": (0.5, 0.5, "manganese-dioxide-battery-cutoff-stock-312"),
+        "bp-3a4c5a92235c6c39": (1.0, 1.0, "nitrate-rich-process-purge-cutoff-handover-312"),
+        "bp-f3ca7ebde96f926d": (-1.5, -1.5, "nitrate-rich-process-purge-cutoff-handover-312"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": values[0]} for key, values in expected.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    parent, *helpers = result.value.data
+    assert len(helpers) == 3
+    by_code = {h["code"]: h for h in helpers}
+    for exchange, (_, amount, recipe) in zip(parent["exchanges"][1:], expected.values(), strict=True):
+        assert (exchange["amount"], exchange["unit"]) == (amount, "kilogram")
+        helper = by_code[exchange["input"][1]]
+        assert helper["brightpath_conversion"]["recipe_id"] == recipe
+        (production,) = helper["exchanges"]
+        assert (production["type"], production["amount"]) == ("production", 1)
+
+
+def test_steel_heat_coproduct_cannot_be_replaced_with_a_kilogram_of_steel():
+    keys = ["bp-e95ed2963be7eca1", "bp-3b5611212c9f50f4", "bp-73e647b7a4f162a8"]
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.0} for key in keys))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")

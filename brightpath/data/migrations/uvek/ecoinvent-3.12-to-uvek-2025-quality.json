@@ -1,5 +1,124 @@
 {
   "decisions": {
+    "bp-73e647b7a4f162a8": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 68,"production": 1,"technosphere": 245},"identity": ["steel production, electric, low-alloyed","steel, low-alloyed","RoW","kilogram"],"inventory_sha256": "0f2aa5211f7708e4ba0c2bab3ca91bbcfe25ff6fc0bb79a41a3f11039a25084d","metadata_sha256": "f68adfba361cf835b4bcdb8ab6e7d64df1f976b3595f1a357fcf6d6944d4a1cf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 188},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "c8cbfbcf5aa6dfe7dcbf228bc567990ba811ae68dfb679e5f22509ef8f3a202b","metadata_sha256": "b16b56362cd4bdb7e2559363cba0e5da8f694229108fda75222f4ebff9b04fae","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "allocated industrial heat is not a steel product",
+      "fingerprint": "5d9ff2a7463e172ed3918d1ac25dd3ca8b54528c11aeaeb0f9a1bc60a2bd2fc6",
+      "reason": "The source sells district or industrial heat as an allocated coproduct of electric-arc steelmaking. The exact positive megajoule has active steel-chain inputs and emissions and feeds a heat market. The native candidate supplies a kilogram of steel or rolling service, not delivered heat. A steel output ratio does not establish either the heat boundary or the allocation of the joint process. Do not replace the heat with steel, an empty heat stock or an unrelated fuel boiler. No native steel heat output was located. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://support.ecoinvent.org/energy (heat coproducts from steel and hot rolling)",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 68,"production": 1,"technosphere": 245},"identity": ["steel production, electric, low-alloyed","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "ac2cf13238dcdd7352ce81a02f77987e6eec4d49e2edea19931e82e934ae66f0","metadata_sha256": "f4ec3388d486389ec9810e2cf49ffa40bace3e4877ccfa1f359861175fcc43ce","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 16},"identity": ["Steel, electric, un- and low-alloyed, at plant","Steel, electric, un- and low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "8e70de31dbbf9ca9113ff033d77b530d966ffd5cdcf5229c22a28c9ff0fcf6e5","metadata_sha256": "cb9b335b3c50194a4a9e59089eba031f48b0a1177c19c6b61c8888db88d2c3c2","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-3b5611212c9f50f4": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 23},"identity": ["steel production, electric, low-alloyed","steel, low-alloyed","AT","kilogram"],"inventory_sha256": "b3f957b5ba362c6c7b3f582a7fef6389f8baf27bc98e42be61b787513fc0054d","metadata_sha256": "0050fa66c8afa4bf101e3f99553a8f7a78f2e9abccf494e631312241f68e559e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 128},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "6d16c62eaaa7a540be3f66872b4ab9c1b21bf66ccc671d4ecd6d631a3f0b9221","metadata_sha256": "27f1fcabe815d71cabcc163ec6639985a8261417b38b979b3166596c9126d0c2","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "allocated industrial heat is not a steel product",
+      "fingerprint": "a833fef9a16ee54fd3b75fb88872c2b3bd8cca9dd1778f48e9e9ace98f4d7e34",
+      "reason": "The source sells district or industrial heat as an allocated coproduct of electric-arc steelmaking. The exact positive megajoule has active steel-chain inputs and emissions and feeds a heat market. The native candidate supplies a kilogram of steel or rolling service, not delivered heat. A steel output ratio does not establish either the heat boundary or the allocation of the joint process. Do not replace the heat with steel, an empty heat stock or an unrelated fuel boiler. No native steel heat output was located. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://support.ecoinvent.org/energy (heat coproducts from steel and hot rolling)",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 23},"identity": ["steel production, electric, low-alloyed","heat, district or industrial, other than natural gas","AT","megajoule"],"inventory_sha256": "d5338da346340e0d102a3f0b1ce5c3399053f0d4ecffb7a35f2c48d624d2f208","metadata_sha256": "d1f8e50a7e07a1ec9e767169efd39bc3f73a175b1ef683c827a5a3503fd01300","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 16},"identity": ["Steel, electric, un- and low-alloyed, at plant","Steel, electric, un- and low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "8e70de31dbbf9ca9113ff033d77b530d966ffd5cdcf5229c22a28c9ff0fcf6e5","metadata_sha256": "cb9b335b3c50194a4a9e59089eba031f48b0a1177c19c6b61c8888db88d2c3c2","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-e95ed2963be7eca1": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["hot rolling, steel","hot rolling, steel","AT","kilogram"],"inventory_sha256": "06d43ca3b1f35eb57cae98601479dcf94f2aaf005f289a240028874903babbf3","metadata_sha256": "53d3d3b824205b5339e30af5bcd895233141b86e7e256a3bb0433b761e5f46ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 128},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "6d16c62eaaa7a540be3f66872b4ab9c1b21bf66ccc671d4ecd6d631a3f0b9221","metadata_sha256": "27f1fcabe815d71cabcc163ec6639985a8261417b38b979b3166596c9126d0c2","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "allocated industrial heat is not a steel product",
+      "fingerprint": "a3e489f102fcbd84d174b0cc605a92cd924e384d389eda3346c078593f656836",
+      "reason": "The source sells district or industrial heat as an allocated coproduct of steel hot rolling. The exact positive megajoule has active steel-chain inputs and emissions and feeds a heat market. The native candidate supplies a kilogram of steel or rolling service, not delivered heat. A steel output ratio does not establish either the heat boundary or the allocation of the joint process. Do not replace the heat with steel, an empty heat stock or an unrelated fuel boiler. No native steel heat output was located. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://support.ecoinvent.org/energy (heat coproducts from steel and hot rolling)",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["hot rolling, steel","heat, district or industrial, other than natural gas","AT","megajoule"],"inventory_sha256": "f86039215eef8113d0836a9167910ba3aad25fd50686ac58a452c1d383373fb6","metadata_sha256": "f035163b8c7631c0065fe62a3bf605ee7e84b12750494c86840c4edd31584bff","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 20},"identity": ["Hot rolling, steel","Hot rolling, steel","RER","kilogram"],"inventory_sha256": "7789b4e60266ba0241cf3f8f7db331445beecc11808bbc82650ffad2f69e7629","metadata_sha256": "fe29ce1cd784dfd49839498e4ea1009f8ba6d59bf9dae522982ba712de2be972","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-f3ca7ebde96f926d": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1},"identity": ["purge gas, rich in sodium nitrate, Recycled Content cut-off","purge gas, rich in sodium nitrate","GLO","kilogram"],"inventory_sha256": "85e4eb27a11ece3973a2c7144d12ec004f7ba500b73f27de27a12f237b924873","metadata_sha256": "3581cbe946ade60e5babd10b99a470fe41f1a670ccecec82112f0e8f0d6302be","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified cut-off receiving or product handover",
+      "fingerprint": "a6902596df06dc517fc95233c9bee5a207dd15b1aa2a09649eab2c6a2546a2a3",
+      "reason": "The labelled recyclable stock is positive and production-only. The inspected Chilean market passes through one kilogram of only that same stock, with no freight, losses, processing, inventory parameters or releases. One handover can represent both exact cut-off references without building a separate empty market. This is not a model of nitrate production, storage salts, recycling, waste treatment or an avoided product. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://support.ecoinvent.org/system-models (explicit recycled-content cut-off suppliers)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for purge gas, rich in sodium nitrate","purge gas, rich in sodium nitrate","CL","kilogram"],"inventory_sha256": "b4d256f34ff1f6c72824856860deeed58c8ff27a04e3393aac770c97b1d9e036","metadata_sha256": "25bca07b9df46ab59a5d5b2f1ae37cc1a4df87cfa6c2d9e7250cb15cf74afcb1","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-3a4c5a92235c6c39": {
+      "confidence": "high",
+      "dependency_witnesses": [
+
+      ],
+      "disposition": "keep",
+      "family": "verified cut-off receiving or product handover",
+      "fingerprint": "8e05abacd090672c6a93dd0161e0b6697382a185a4980b0fd59f46d260a32794",
+      "reason": "The labelled recyclable stock is positive and production-only. The inspected Chilean market passes through one kilogram of only that same stock, with no freight, losses, processing, inventory parameters or releases. One handover can represent both exact cut-off references without building a separate empty market. This is not a model of nitrate production, storage salts, recycling, waste treatment or an avoided product. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://support.ecoinvent.org/system-models (explicit recycled-content cut-off suppliers)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["purge gas, rich in sodium nitrate, Recycled Content cut-off","purge gas, rich in sodium nitrate","GLO","kilogram"],"inventory_sha256": "85e4eb27a11ece3973a2c7144d12ec004f7ba500b73f27de27a12f237b924873","metadata_sha256": "3581cbe946ade60e5babd10b99a470fe41f1a670ccecec82112f0e8f0d6302be","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-31162f957bc156a9": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 15},"identity": ["treatment of used Li-ion battery, pyrometallurgical treatment","used Li-ion battery","GLO","kilogram"],"inventory_sha256": "83e7a5e50fc8bd019302fdbf8566ffe191cc9f78407d6bf6a74858594202c8aa","metadata_sha256": "0c1b008b84cde6ecdec1cf80a92600ede6fc11f765f373296cd0a23d21898496","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for manganese dioxide","manganese dioxide","GLO","kilogram"],"inventory_sha256": "899cc0a79091280b16c038782ed2d6347c8f639b6263379de6ea9b2af080dbb4","metadata_sha256": "476e31cea902f086a7320b130a8560929a02ef78e766a5e7449e37c60f9f3895","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified cut-off receiving or product handover",
+      "fingerprint": "d931cab3f01a71b3119754e436151d06ea6e35ef15b716b69230a5401091952c",
+      "reason": "The exact manganese dioxide reference is a positive kilogram with no operating inputs or emissions. The negative used-battery reference from the same activity retains smelting, energy and waste processing. Keep this fixed cut-off product handover without transferring the separate treatment burdens or substituting virgin manganese dioxide. No treatment or market is approved by this handover. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/4139 (process and material lineage; exact 3.12 allocation independently verified) | https://support.ecoinvent.org/system-models (cut-off by classification)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of used Li-ion battery, pyrometallurgical treatment","manganese dioxide","GLO","kilogram"],"inventory_sha256": "dac4f71023b7a1df21a273f25fab4ceeb48d92ff9b715ce798ec9cf5b347596b","metadata_sha256": "6f813f22a964746ccfdc220b61be618be2d97e6ce48a12b3b078ac37802712cc","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-782aa0fe35dbcf7a": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["lean concrete production, for building construction, with cement ZN/D, with 100% RC-M aggregates","lean concrete","CH","cubic meter"],"inventory_sha256": "6e04c41d6519355f1afbe907d310a9e8624a9f401f5b771340fd41f4699cf09e","metadata_sha256": "c9af0a6bfc68805d545f80bdbcb811c62d9cf1c90989a8b205ff8fd8f6b7bbf1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste mixed aggregates, from demolition","waste mixed aggregates, from demolition","CH","kilogram"],"inventory_sha256": "e72b7cd717efb92fbd2fb093d61fad26c911d9fd8dda66eb0dace90d52218ea1","metadata_sha256": "b77b72e718982090958df54f879aefc7fad038adea23f3da96842160786bf87e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Recycling aggregate from mixed demolition, dry, at plant","Recycling aggregate from mixed demolition, dry, at plant","CH","kilogram"],"inventory_sha256": "3985d7223f4149f47061d6779f92d908aca8606741516d17ebe52117115a96eb","metadata_sha256": "3ca41896e5df34080a977e5bc4e1a9d31e19d92603c917786be08a30b0c272a1","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified cut-off receiving or product handover",
+      "fingerprint": "f9f352d1041ec7148fc410dd5b5f6525565c7048137ad6e6b417a8253003667b",
+      "reason": "The exact negative kilogram receives mixed demolition waste into the source RC-M lean concrete process. It is a self-linked waste reference only. The paired positive cubic metre carries the batching, material and energy demands, while the inherited waste-yield formula reconciles to the production volumes of the two split records. The native positive manufactured aggregate instead supplies a processed product and would change both function and burdens. Model only a positive receiving handover with one sign change, not aggregate manufacture, landfill, recycling operations or the concrete output. Caller formulas are untouched and the historical background yield formula is not recalculated. Evidence: Exact local ecoinvent 3.12 cut-off inventory, production reference and linked inventory evidence. | https://www.stadt-zuerich.ch/content/dam/web/de/planen-bauen/projekte-und-ausschreibungen/dokumente/hochbauvorhaben/vorgaben/bauingenieurwesen/factsheet-recycled-concrete.pdf#page=3 (mixed demolition aggregate and distinct recycling processing) | https://support.ecoinvent.org/system-models (cut-off by classification)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["lean concrete production, for building construction, with cement ZN/D, with 100% RC-M aggregates","waste mixed aggregates, from demolition","CH","kilogram"],"inventory_sha256": "16463f3944203399b11afa1d3cde1850f02e472a48af0ecbb52da89938877125","metadata_sha256": "a896cdf04d70902067c05375ceef077cc60ce7a656fb88ac11a1b31160b36f8c","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-11c7557d8ba1026e": {
       "confidence": "high",
       "dependency_witnesses": [
