@@ -27645,3 +27645,22 @@ outdoor product without ground contact have different formulations and
 stay blocked. The older creosote inventory models the tar feed using
 hard-coal coke and does not establish the Grade C output of the source.
 `Werner et al., wood preservative inventories, Figures 14.1–14.3 <https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner>`_.
+
+The source seed-potato producer is labelled global, but describes the
+same non-irrigated Swiss integrated farm model as UVEK. The match
+preserves the fresh kilograms of graded potatoes at the farm and
+their 80% moisture basis. It does not cover the separate conditioned
+planting stock or a delivered market. The rest-of-world starch
+producer, by contrast, uses an irrigated potato supply. The German
+UVEK starch process uses the same plant model but receives only
+non-irrigated Swiss potatoes. Rejecting the whole producer link does
+not change the narrower approved uses of starch as a reagent.
+
+Global barley seed and its market use the legacy Swiss conditioning
+model but buy grain from different farms, including irrigated supply.
+The Swiss integrated seed producer and market approvals remain
+limited to their own references. The global source also disagrees
+with itself on moisture, so no dry-mass adjustment was introduced.
+`Swiss farm-gate and planting stock boundaries, ESU Table 2.1 <https://esu-services.ch/fileadmin/download/jungbluth-2007-Del_5-2-2_07-07-30_ESU.pdf#page=17>`_,
+`Potato starch processing description <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/6167/lci>`_,
+`Legacy Swiss barley conditioning, Schmidt Table 8.2 <https://homes.plan.aau.dk/jannick/publications/thesis_part3.pdf#page=130>`_.

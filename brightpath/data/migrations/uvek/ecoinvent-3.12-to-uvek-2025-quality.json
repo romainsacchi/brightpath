@@ -49808,10 +49808,28 @@
       }
     },
     "bp-1363ac72a0e32ad5": {
-      "disposition": "pending",
-      "family": "potato farming service and product stage",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for potato","potato","RoW","kilogram"],"inventory_sha256": "ffad66b095ac84bfe71343db63b730e79ed4b9643ae778882ebc7761b37c9607","metadata_sha256": "eee4c91f7616e24498698a316d937f1c4c40e2508ecac2e0824221dc4d455dc0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 22},"identity": ["potato production","potato","UA","kilogram"],"inventory_sha256": "4daf2817ddf60be88fe9451e8ba9af5792e2d3d9effd0d4c5756e4de71a8768c","metadata_sha256": "ab0e2e268a70b61817ffdafda125d849c06a8d6b176bebed6937dd9aee7aefdd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 26},"identity": ["potato production","potato","IN","kilogram"],"inventory_sha256": "dee0a3c06ffe16c4e5f334a2ad94039965527d52c37b7e97a0fb3c33bfdbb1f5","metadata_sha256": "671c91ddee94d5c305178d7b3296468fb20b2b72d2886061fcb8d2a704f16be9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 44},"identity": ["potato production","potato","RU","kilogram"],"inventory_sha256": "65928533d71db0a9d8b13e519ddf92c94dd57c74de75569580e0f20467ba826a","metadata_sha256": "87eee2b936777f33aee328d26f7793527055fcb7d8d17638cd91bbb2065a468a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 162},"identity": ["potato production","potato","RoW","kilogram"],"inventory_sha256": "a46cc6fea7270c344232112db040eebbe95a5ff1652936e6171031352b65ef25","metadata_sha256": "b3a98480c079cab916d0599c0e150cc5590a37f3b85220e3a0633a303e76a079","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 36},"identity": ["potato production","potato","CA-QC","kilogram"],"inventory_sha256": "00232bf0b252bf6aff0f8c9fc24cf08224bf338bdde220cc26d675b18f42a543","metadata_sha256": "1a29429437a38f4fbe5dab97a9984fe4ecb76337c84ec830359679af41fcb001","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 31},"identity": ["potato production","potato","CN","kilogram"],"inventory_sha256": "601d867281854ced9aafe1244d75e19ef91f4f3f2ea0adc95dea436346bd3e54","metadata_sha256": "a981d3c25f14bf2a363af539b26b47ea3da3e1cfaeb6a8a6302d36ff3db3a80e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 38},"identity": ["Potatoes IP, at farm","Potatoes IP, at farm","CH","kilogram"],"inventory_sha256": "688353d0a5c971b46ccf22f0bb73fe885c808c78f0bc86fce66927fd0c6e3a21","metadata_sha256": "dbdfc123b352c5dee2761567d77f15d76fecdc6ac88cb26a5f547a6305f7a543","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "rest-of-world starch uses irrigated farm supply absent from candidate",
       "fingerprint": "1c402b23d4b8edcf4ff51ae6fb1435492bb6cebbc256fc366a7bd5ec5270362e",
-      "reason": "Both references supply the same named potato material. The source uses a different regional farm or processing inventory or a delivered market. The geographic and delivery boundary needs confirmation.",
+      "reason": "Both plant-gate inventories provide potato starch at 20% water and use the same original separation, drying and economic allocation model. The exact rest-of-world version buys almost all of its potatoes from a regional market supplied by irrigated farms across several countries. The German UVEK processor buys only the non-irrigated Swiss integrated crop. Even with identical plant-gate starch mass, this drops the farm irrigation burden rather than just changing a utility amount. Do not approve the whole producer substitution or extend the narrower Jiangxi reagent approval. Evidence: exact local starch plants and potato farms; ecoinvent description of the inherited German process (https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/6167/lci).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 64},"identity": ["potato starch production","potato starch","RoW","kilogram"],"inventory_sha256": "1efdc70b8a102a5799f4b64adcfd44390d7e7ba2436cc6322e65a97f3fd6578a","metadata_sha256": "f16d7f70f249533cc2ffb0441046322b3ccb8e3a33d7c71f28938c4c98f53e1d","reference_outputs": [[1.0,true]]
         },
@@ -115019,12 +115037,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 19},"identity": ["barley grain production","barley grain","DE","kilogram"],"inventory_sha256": "a275c78f7c649234e3d10e8a999c602e7d67df8297d2c62b8f3040223a430ce1","metadata_sha256": "adc1ef5e859aa805d114bcb7a2f8b380bbe3867db2ce65b30bb6ac1fdf0e3c3e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 31},"identity": ["barley grain production","barley grain","CA-QC","kilogram"],"inventory_sha256": "ff99f56e9987f709872a654def62c03b8040bf02039c890d7895af2d34c3966d","metadata_sha256": "9b432119ce8b32f5c3a0c77e2e3273d626bec42b10741704e0441f09cdd6f136","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 17},"identity": ["barley grain production","barley grain","ES","kilogram"],"inventory_sha256": "ec200e55b01c623c517880d08f0c2c03be3ddb9d88f6aa821fc4bdae5f778189","metadata_sha256": "c90a0e8e2ddbff81e5a867d4f002af732860ddf939681350d450c82731d0cdb8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 81,"production": 1,"technosphere": 161},"identity": ["barley grain production","barley grain","RoW","kilogram"],"inventory_sha256": "8504e9c5f6dc48797d370edf9f542fd94a4235d51a482f6ddf9ebed77c5038c3","metadata_sha256": "f9a10ffcd833ccaf13e9e86f57958f14e13fc7507b455aaf9b9df5595c124c94","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 26},"identity": ["barley grain production","barley grain","FR","kilogram"],"inventory_sha256": "a4cf249b6403474a767d89d9aaaff5ba4d99ffc16412d47a4143b0c4be07037a","metadata_sha256": "a11c15a5ebdca2032ec297367b34fa43912f543d8c7ed9a0ad734191929422aa","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "global barley seed moisture basis conflicts with supplier summaries",
+      "disposition": "reject",
+      "family": "global barley seed drops the irrigated grain supply",
       "fingerprint": "9e7f1bab203879b8b7d7d314eca80ccb4dbf4f66fe19958ef4c2b2ea2678b005",
-      "reason": "The source documentation states the same maximum moisture as UVEK but its reference property specifies a higher moisture. Resolve the global fresh-mass reference and confirm that the seed dressing and processing represented by the global dataset match the target grade.",
+      "reason": "The market adds neither freight nor losses, and buys this exact global producer, so it inherits the producer mismatch. Both conditioning inventories make planting seed by the fresh kilogram and share the legacy seed dressing, electricity and storehouse model. The exact global processor buys predominantly rest-of-world grain plus Australian grain, with almost no Swiss grain. Underlying farms buy irrigation in the major rest-of-world supply branch, while the UVEK process links one non-irrigated Swiss integrated farm model. The substitution loses irrigation rather than only changing the electricity mix. The source also reports 84% dry matter in its reference property against a description of no more than 15% water. Neither rescale the fresh kilogram on that conflicting property nor extend this finding to the independently approved Swiss integrated seed. Evidence: exact local seed, market, grain suppliers and connected farms; Schmidt, section 8.4, Table 8.2 (https://homes.plan.aau.dk/jannick/publications/thesis_part3.pdf#page=130), for the scope of the legacy Swiss seed inventory.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for barley seed, for sowing","barley seed, for sowing","GLO","kilogram"],"inventory_sha256": "4b345237682278ad061a5d0c45269e859702d14f4cbc5fbf31f94dadcf5648de","metadata_sha256": "7c13dc5ee8aa542f0757e213f8dab92bf5d23fd0eb1f4a0fa73968561d0f43a9","reference_outputs": [[1.0,true]]
         },
@@ -505877,12 +505905,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 19},"identity": ["barley grain production","barley grain","DE","kilogram"],"inventory_sha256": "a275c78f7c649234e3d10e8a999c602e7d67df8297d2c62b8f3040223a430ce1","metadata_sha256": "adc1ef5e859aa805d114bcb7a2f8b380bbe3867db2ce65b30bb6ac1fdf0e3c3e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 31},"identity": ["barley grain production","barley grain","CA-QC","kilogram"],"inventory_sha256": "ff99f56e9987f709872a654def62c03b8040bf02039c890d7895af2d34c3966d","metadata_sha256": "9b432119ce8b32f5c3a0c77e2e3273d626bec42b10741704e0441f09cdd6f136","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 17},"identity": ["barley grain production","barley grain","ES","kilogram"],"inventory_sha256": "ec200e55b01c623c517880d08f0c2c03be3ddb9d88f6aa821fc4bdae5f778189","metadata_sha256": "c90a0e8e2ddbff81e5a867d4f002af732860ddf939681350d450c82731d0cdb8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 81,"production": 1,"technosphere": 161},"identity": ["barley grain production","barley grain","RoW","kilogram"],"inventory_sha256": "8504e9c5f6dc48797d370edf9f542fd94a4235d51a482f6ddf9ebed77c5038c3","metadata_sha256": "f9a10ffcd833ccaf13e9e86f57958f14e13fc7507b455aaf9b9df5595c124c94","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 26},"identity": ["barley grain production","barley grain","FR","kilogram"],"inventory_sha256": "a4cf249b6403474a767d89d9aaaff5ba4d99ffc16412d47a4143b0c4be07037a","metadata_sha256": "a11c15a5ebdca2032ec297367b34fa43912f543d8c7ed9a0ad734191929422aa","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "global barley seed moisture basis conflicts with supplier summaries",
+      "disposition": "reject",
+      "family": "global barley seed drops the irrigated grain supply",
       "fingerprint": "820ce2852fb764a4db660353d94dde2b75a6cf62932bab65194574dbd7d59df9",
-      "reason": "The source documentation states the same maximum moisture as UVEK but its reference property specifies a higher moisture. Resolve the global fresh-mass reference and confirm that the seed dressing and processing represented by the global dataset match the target grade.",
+      "reason": "Both conditioning inventories make planting seed by the fresh kilogram and share the legacy seed dressing, electricity and storehouse model. The exact global processor buys predominantly rest-of-world grain plus Australian grain, with almost no Swiss grain. Underlying farms buy irrigation in the major rest-of-world supply branch, while the UVEK process links one non-irrigated Swiss integrated farm model. The substitution loses irrigation rather than only changing the electricity mix. The source also reports 84% dry matter in its reference property against a description of no more than 15% water. Neither rescale the fresh kilogram on that conflicting property nor extend this finding to the independently approved Swiss integrated seed. Evidence: exact local seed, market, grain suppliers and connected farms; Schmidt, section 8.4, Table 8.2 (https://homes.plan.aau.dk/jannick/publications/thesis_part3.pdf#page=130), for the scope of the legacy Swiss seed inventory.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["barley seed production, for sowing","barley seed, for sowing","GLO","kilogram"],"inventory_sha256": "cc28353f4a40edcb25ca27d95ec1518c983e893521485e8e1449ba3a1f710e6a","metadata_sha256": "eba67decb4b65a8d2edc258e555f9804ba67734e62424c63aadb2df2c7dbba8d","reference_outputs": [[1.0,true]]
         },
@@ -602256,10 +602294,25 @@
       }
     },
     "bp-fece3d729498b822": {
-      "disposition": "pending",
-      "family": "potato farming service and product stage",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for potato grading","potato grading","GLO","kilogram"],"inventory_sha256": "0ea9f8de7bbbb4fedadb41e9c4039febdbd3a9625f4952db9513439572593999","metadata_sha256": "e5805b50bc8fe7a2884d1c6be636fb09af471660ad3efdfa96db39d4b6cb1115","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["Potato grading","Potato grading","CH","kilogram"],"inventory_sha256": "81dd4b50f7daf3fb9c414c10bb1b8259009b0621d12d7facf9522f87e275081d","metadata_sha256": "74645e8f0578d80e3934fb8a2634420cc9dd616c032132b864245f51d77617ae","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for potato seed, for setting","potato seed, for setting","GLO","kilogram"],"inventory_sha256": "ce779f26510ab014c3b320facb5b953df21cb08706b5005e46b2d2f62336abcc","metadata_sha256": "1458e2e8c9b9824b22f47930d622f858d506efe3d9c892139c4c430b1174775f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["Potato seed IP, at regional storehouse","Potato seed IP, at regional storehouse","CH","kilogram"],"inventory_sha256": "9308ae5da28d22738c6641bcdee79fb4bd83fe84c63a62707bc15fd084b65465","metadata_sha256": "5f19210d02aad6f7b759d82aab58e032d13a8026df0fe0a1d02f0aec8a06d7d5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for potato haulm cutting","potato haulm cutting","GLO","hectare"],"inventory_sha256": "fb03d925b4b3ec5b0ae790b97329099e3899a2ba3c762f0e2524c35878a89844","metadata_sha256": "4c1b17bd1ead1e1676257fab2ed1e76922e5799e11f28c1e5423b305e5bd6ff7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Potato haulm cutting","Potato haulm cutting","CH","hectare"],"inventory_sha256": "ed20af565bf49aaf89a5fc1888cc86713360755bf37a6de2e1400b17acd83d6a","metadata_sha256": "25bc4447a5ef8a38a8c87576fff293fae9b189f2568b78144c97985b05a93d83","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "shared non-irrigated Swiss seed potato farm and graded fresh output",
       "fingerprint": "479ab93bf700fd5157ecd255e545bcbc8c456479620730ab3d66b673cec1aebf",
-      "reason": "Both references supply the same named potato material. The source uses a different regional farm or processing inventory or a delivered market. The geographic and delivery boundary needs confirmation.",
+      "reason": "The source is labelled global but its own inventory describes integrated seed-potato farming in the Swiss lowlands. The exact native farm preserves the positive kilogram of seeds at 80% water, the field operations and grading, the yield and non-irrigated occupation. The background fertilizer, farm transport and incoming planting material differ. In particular the separate upstream planting stock has a different reported moisture basis; this does not change the common outgoing reference. Use only for graded seed potatoes at the farm gate, not conditioned stock at the regional storehouse, a delivered market, or another irrigated Swiss regional producer. Evidence: exact local ecoinvent 3.12 and UVEK 2025 farm and operation references; ESU, Table 2.1 (https://esu-services.ch/fileadmin/download/jungbluth-2007-Del_5-2-2_07-07-30_ESU.pdf#page=17), distinguishes the farm output from purchased planting stock in the Swiss model.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 67},"identity": ["potato seed production, at farm","potato seed, at farm","GLO","kilogram"],"inventory_sha256": "03d7cfb7d2095dcde54a81ef20f6da35c5ad3f8785fe16822ea0f8b5563bf706","metadata_sha256": "4f9cb44ece0563e09e36d6e401bdc1a2d510942fff26c1e3bedd6c9039e64b4f","reference_outputs": [[1.0,true]]
         },

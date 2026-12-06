@@ -16115,3 +16115,41 @@ def test_preservative_approvals_do_not_cover_other_formulations_or_delivered_mar
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == {(key, "reject") for key in keys}
+
+
+def test_seed_potato_approval_preserves_graded_farm_output_and_does_not_substitute_for_setting():
+    key = "bp-fece3d729498b822"
+    document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    assert document.data == before and len(result.value.data) == 1
+    _, exchange = result.value.data[0]["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Potato seed IP, at farm",
+        "CH",
+        "kilogram",
+        2.5,
+    )
+
+    setting_key = "bp-3a8ad6a942fbc54b"
+    setting = foreground({**rule(setting_key)["source"], "type": "technosphere", "amount": 2.5})
+    blocked = execute_background_migration(setting, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is setting and not blocked.report.changes
+    (finding,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (setting_key, "reject")
+
+
+def test_regional_seed_and_reagent_approvals_do_not_cover_whole_irrigated_crop_chains():
+    keys = ("bp-1363ac72a0e32ad5", "bp-d507a39992b3b5f1", "bp-2ecaf16b06034757")
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is document and not result.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in keys}
