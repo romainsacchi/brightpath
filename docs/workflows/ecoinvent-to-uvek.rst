@@ -24226,9 +24226,9 @@ Six producer links for processed wheat and maize feed now use Swiss
 feed-mill proxies. They preserve the same crop, organic grade where
 specified, and fresh-weight kilogram. Regional grain sourcing, energy
 and freight differ. The documented feed-mill boundary separates inbound
-grain freight from delivery to the consumer. The three Swiss markets use
+grain freight from delivery to the consumer. The two Swiss markets use
 small helpers that add only the public Swiss default of 70 km by road to
-the corresponding UVEK wheat, maize or pea feed mill. This is a regional
+the corresponding UVEK wheat or maize feed mill. This is a regional
 delivery proxy, not an exact reproduction of the source road and rail mix.
 The South African market still needs its own delivery proxy.
 `Swiss feedstuff system boundary, slide 29 <https://www.slideshare.net/slideshow/agricultural-production-systems/44446426>`_,
@@ -24753,8 +24753,23 @@ plant-gate links are rejected. The ecoinvent records describe grain dried
 below 16% moisture, but the reference property says 20% water. The Swiss
 candidate contains 13% water. A one-to-one swap or an inferred dry-mass
 factor would not resolve the conflicting source reference. Transport to the
-buyer remains part of the crop market. The feed mill links remain open while
-the native scope of freight is established.
+buyer remains part of the crop market. The Swiss fava and protein pea
+feed mills and markets are not approved. The native mills add a long
+European lorry leg without saying whether it carries incoming grain or
+finished feed. The former pea market helper adds another delivery leg
+on top of that unverified freight. The South African maize feed market
+has a documented mill-to-feedlot leg. The proposed Swiss mill does not
+reproduce that regional supply chain.
+
+The US sweet-corn combine service and its global market can use the
+Swiss combine for the same hectares. The US reference already uses
+generic machinery and explicitly excludes crop production and straw
+treatment. It does not represent whole-ear picking or husking. The
+Swiss model uses different machinery, fuel and combustion assumptions.
+The same acceptance does not apply to the Brazilian ten-tonne
+fertiliser broadcaster, whose proposed replacement is a 500-litre
+unit with a different operating rate.
+`ecoinvent 3.10 change report, agricultural services <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=91>`_.
 
 Swiss wheat, protein peas and maize also have harvest-stage references
 that exclude drying. The nearest Swiss UVEK crop records include it.
@@ -25531,7 +25546,10 @@ haul and the source market uses only inland distribution.
 <https://support.ecoinvent.org/market-activities>`_.
 
 Swiss integrated-production and organic rye seed links retain the documented
-seed conditioning and regional storage. The conventional rye grain links
+seed conditioning and regional storage. The generic global rye seed producer
+and market are rejected. The producer's dominant grain supply has irrigation
+and international freight that the single non-irrigated Swiss farm cannot
+represent. The conventional rye grain links
 remain open where the native inventory specifies integrated production.
 The organic farm-gate grain links preserve the crop and grade, with different
 harvest moisture, drying and field practices. The processed rye feed links

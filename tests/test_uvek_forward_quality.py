@@ -116,6 +116,46 @@ def test_european_carbon_monoxide_proxy_does_not_authorize_non_european_producer
     assert rejected == set(other)
 
 
+def test_combine_work_proxy_does_not_authorize_unmatched_crop_and_feed_supplies():
+    combine = ("bp-3b7d47a3af04c64a", "bp-79a687736e0b3ea8")
+    rejected = (
+        "bp-adfcb39d7837dc7c",  # Large Brazilian broadcaster
+        "bp-2a64020564b61bc0",  # Global rye seed producer
+        "bp-ab124a391a5c3e07",  # Global rye seed market
+        "bp-ba706714a1a0249b",  # Fava feed mill
+        "bp-de5b09199c3db1ed",  # Delivered fava feed
+        "bp-f5a742f2e55279c9",  # Protein pea feed mill
+        "bp-90dd6306470dc07c",  # Delivered protein pea feed
+        "bp-2226fca042c3267f",  # South African feedlot maize
+    )
+
+    def inventory(ids):
+        return foreground(
+            *({**rule(key)["source"], "type": "technosphere", "amount": amount} for amount, key in enumerate(ids, 1))
+        )
+
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(inventory(combine), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (migrated,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in migrated["exchanges"][1:]] == [
+        ("Combine harvesting", "hectare", 1),
+        ("Combine harvesting", "hectare", 2),
+    ]
+
+    original = inventory(combine + rejected)
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")
@@ -4189,23 +4229,24 @@ def test_lng_import_keeps_shipping_and_storage_on_the_source_energy_basis():
 )
 def test_swiss_feed_helpers_add_only_delivery_after_the_mill(policy):
     cases = (
-        ("bp-334fb58af21610e5", "wheat", "Wheat IP, at feed mill", 2),
+        ("bp-334fb58af21610e5", "wheat", "Wheat IP, at feed mill", -2),
         ("bp-71b4c2284642b508", "maize", "Grain maize IP, at feed mill", 3),
-        ("bp-90dd6306470dc07c", "protein-peas", "Protein peas IP, at feed mill", -1),
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": a} for key, _, _, a in cases))
     before = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
     assert result.succeeded, result.report.to_json()
     converted, *helpers = result.value.data
-    assert len(helpers) == 3
+    assert len(helpers) == len(cases)
     by_code = {helper["code"]: helper for helper in helpers}
     for (_, crop, mill, demand), exchange in zip(cases, converted["exchanges"][1:], strict=True):
         assert (exchange["amount"], exchange["unit"]) == (demand, "kilogram")
         helper = by_code[exchange["input"][1]]
         assert helper["brightpath_conversion"]["recipe_id"] == f"uvek-swiss-feed-delivery-{crop}"
         assert {
-            (e["name"], e["location"], e["unit"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"
+            (e["name"], e["location"], e["unit"], e["amount"])
+            for e in helper["exchanges"]
+            if e["type"] == "technosphere"
         } == {
             (mill, "CH", "kilogram", 1),
             ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer", 0.07),

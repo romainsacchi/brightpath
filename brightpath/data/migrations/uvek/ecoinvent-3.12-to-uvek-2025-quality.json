@@ -90858,17 +90858,21 @@
     },
     "bp-2226fca042c3267f": {
       "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":7},"identity":["maize grain, feed production","maize grain, feed","ZA","kilogram"],"inventory_sha256":"3df2f31e9de09ef0f77266483011a4bd5ba9c4ef4492c61a11334a2298d469be","metadata_sha256":"c651ccfe6f8c0ea51d45343673b3362fa6de5c6272755960c1c8c27bba2d8b73","reference_outputs":[[1.0,true]],"role":"source"
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["maize grain, feed production","maize grain, feed","ZA","kilogram"],"inventory_sha256": "3df2f31e9de09ef0f77266483011a4bd5ba9c4ef4492c61a11334a2298d469be","metadata_sha256": "c651ccfe6f8c0ea51d45343673b3362fa6de5c6272755960c1c8c27bba2d8b73","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for maize grain","maize grain","ZA","kilogram"],"inventory_sha256": "feb482728941027280959ab0c87ecf0493c5c6684913f5b45111445687ffbf52","metadata_sha256": "9eab97d8a989d544d5c84cdeeb0d6352a512635b3a56c7d4f51bb8ae801b0b3f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 33},"identity": ["Grain maize IP, at farm","Grain maize IP, at farm","CH","kilogram"],"inventory_sha256": "c6842566e5cfdd32b7d352f51669f3399c60dff71deeafea596633bb046f32b7","metadata_sha256": "df5ef1488565547d04d94b58f56e10d1afeea171a31a7d2088ed5e01cb64017b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "processed feed grain delivery leg review",
+      "disposition": "reject",
+      "family": "Swiss maize feed mill cannot represent a South African delivered feedlot supply",
       "fingerprint": "a99d659faf1e70c0b2052834f52482020c03121f9e29eaa47c8fcf06d7576f98",
-      "reason": "The market buys one kilogram of processed maize feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source road delivery is South African; Swiss truck freight is not evidence of equivalent onward delivery.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
+      "reason": "Both references use fresh kilograms of processed maize feed. The exact market specifies delivery from a South African mill to its feedlot customers using a regional haul estimated from provincial throughput. The mill also buys South African maize and models its own regional fuel, power and machinery. The only proposed native supplier instead mills Swiss integrated maize using Swiss utilities. Its unlabeled truck legs do not establish equivalent feedlot delivery, even where the total freight work looks similar. Reject the direct replacement rather than adding South African delivery to an unreviewed Swiss mill proxy. Evidence: exact local market, mill, maize input and freight descriptions | https://support.ecoinvent.org/ecoinvent-version-3.6 (South African crop and livestock geography).",
       "witnesses": {
-        "source": {"exchange_counts":{"production":1,"technosphere":2},"identity":["market for maize grain, feed","maize grain, feed","ZA","kilogram"],"inventory_sha256":"ad7a7ae60ec536b039dd6017d0280252543e960a06a3cba9a210d17e775188d4","metadata_sha256":"4d48fca5a0410ae1310fbd5c897a6f56d312dfd9a482d21df3d958eafae9af47","reference_outputs":[[1.0,true]]
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for maize grain, feed","maize grain, feed","ZA","kilogram"],"inventory_sha256": "ad7a7ae60ec536b039dd6017d0280252543e960a06a3cba9a210d17e775188d4","metadata_sha256": "4d48fca5a0410ae1310fbd5c897a6f56d312dfd9a482d21df3d958eafae9af47","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -108416,12 +108420,16 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 70,"production": 1,"technosphere": 105},"identity": ["rye production","rye grain","RoW","kilogram"],"inventory_sha256": "09570de527cc58e09176d5787c20d404fde1f774c6786a239835b45841c285ec","metadata_sha256": "d3610ac09161f21ece63cb90abf7501f2a2b98941ff662fea16a102a4e333c57","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 70,"production": 1,"technosphere": 38},"identity": ["rye production","rye grain","RER","kilogram"],"inventory_sha256": "a2ec3a1398b192f6bc2a7a901dc624aca20bdfae824e9009d3d6fdee2d09669f","metadata_sha256": "dc6452b9057980ccbc4f90ec1cd4183cb2fc563612e8db6192ffd4ab04cd656b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "unspecified rye seed versus Swiss integrated-production seed",
+      "disposition": "reject",
+      "family": "global rye seed drops irrigated grain sourcing and international inbound freight",
       "fingerprint": "46b73a3b6a5c1f7550abf6cfbc20f7fd57498d907e50063f2ed45438caf529c8",
-      "reason": "Both refer to sowing seed with the same maximum water content and similar conditioning. The source uses mainly grain without an integrated-production claim, while the native output specifies Swiss integrated production. Confirm whether the source reference can be supplied under that specification.",
+      "reason": "Both inventories provide treated sowing seed by fresh mass at up to 15% water, with comparable conditioning and the same seed dressing family. The exact global producer buys almost all its grain through a rest-of-world market whose two production links model irrigation and whose delivery includes international freight. The native conditioning inventory instead buys one non-irrigated Swiss integrated grain model. Its local delivery cannot represent the upstream cultivation and sourcing removed by this substitution. In the EF 3.1 screen the native water-use result was about 2% of the exact global producer result. This does not change the separate reviewed Swiss integrated rye seed. Evidence: exact local source and target inventories and grain suppliers | https://pubdb.bfe.admin.ch/en/publication/download/2616 (chapter 8, regional rye cultivation assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 6},"identity": ["rye seed production, for sowing","rye seed, for sowing","GLO","kilogram"],"inventory_sha256": "2100c99c30a11411b8d05a2ed1dea0092e587e3b560a2e034602a9da466cf0a2","metadata_sha256": "321047238a7691cffb11ccb439e7cdd81de7533ef8007c5d05773e8cd667e9c0","reference_outputs": [[1.0,true]]
         },
@@ -148942,6 +148950,7 @@
       }
     },
     "bp-3b7d47a3af04c64a": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 115},"identity": ["market for diesel","diesel","RoW","kilogram"],"inventory_sha256": "0876542f678f5d8716f2bc81cc2bfde3732b56a5acd926f7a76d25acf775062f","metadata_sha256": "b0608e1e80990b33e8adec27a13274f9879a7bcb19257ea064b2acdf6831454b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -148956,10 +148965,10 @@
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 25},"identity": ["Shed","Shed","CH","square meter"],"inventory_sha256": "c351ff431825392bf5070d55f4edde77d8285782df1db867ca46e5d8b5bfeeab","metadata_sha256": "f0f812e94e4416a17863a28d698f62b474577202ba77b42731824145c6b932d1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "specialized sweet-corn harvest boundary needs confirmation",
+      "disposition": "keep",
+      "family": "same modeled combine fieldwork and excluded crop and straw stages",
       "fingerprint": "d36af88e4668aa40dfa97c51754ff76f8fc18c4280b34856249d5cc945f4c668",
-      "reason": "The reference hectare and the modeled machinery links agree. The US source is specifically for sweet corn and the native process models general combine harvesting. Check whether the dedicated activity supplies the same harvested form and operation or includes a specialized treatment of the ears.",
+      "reason": "Both references supply the work of combine harvesting over one hectare, not sweet corn or mature maize grain. The exact US inventory uses Brazilian proxy machinery and shed, with US fuel and combustion assumptions. The documented fuel basis is a chopping corn combine, not the separate sweet-corn picker. The native 4.5 m Swiss combine covers this same machinery service and excludes crop production and straw treatment. It uses different equipment, diesel supply and emissions, with about 2.5 times the modeled diesel demand per hectare. Use it as a combine-work proxy, not for whole-ear picking, husking or a harvest yield. Evidence: exact signed local inventories | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=91 (separate combine and sweet-corn picker services) | https://wlazarus.cfans.umn.edu/william-f-lazarus-farm-machinery-management (US machinery fuel source).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["combine harvesting, sweet corn","combine harvesting, sweet corn","US","hectare"],"inventory_sha256": "420d192ca7392e2904de802aaeeda0fa74c8c60c738f50bd580ac94f960c4f5d","metadata_sha256": "49fdcef8f94832319cff7cfe4b895dce316a080e0615b64ff15c1a51d4d39b20","reference_outputs": [[1.0,true]]
         },
@@ -300019,6 +300028,7 @@
       }
     },
     "bp-79a687736e0b3ea8": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["combine harvesting, sweet corn","combine harvesting, sweet corn","US","hectare"],"inventory_sha256": "420d192ca7392e2904de802aaeeda0fa74c8c60c738f50bd580ac94f960c4f5d","metadata_sha256": "49fdcef8f94832319cff7cfe4b895dce316a080e0615b64ff15c1a51d4d39b20","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -300035,10 +300045,10 @@
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 25},"identity": ["Shed","Shed","CH","square meter"],"inventory_sha256": "c351ff431825392bf5070d55f4edde77d8285782df1db867ca46e5d8b5bfeeab","metadata_sha256": "f0f812e94e4416a17863a28d698f62b474577202ba77b42731824145c6b932d1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "specialized sweet-corn harvest boundary needs confirmation",
+      "disposition": "keep",
+      "family": "same modeled combine fieldwork and excluded crop and straw stages",
       "fingerprint": "9c11f82d0326315fc5fa291a00dc5d3fce4a6e407aa41410d092b9dedce89761",
-      "reason": "The reference hectare and the modeled machinery links agree. The US source is specifically for sweet corn and the native process models general combine harvesting. Check whether the dedicated activity supplies the same harvested form and operation or includes a specialized treatment of the ears.",
+      "reason": "The global market only relays the reviewed US service and adds no delivery or losses. Both references supply the work of combine harvesting over one hectare, not sweet corn or mature maize grain. The exact US inventory uses Brazilian proxy machinery and shed, with US fuel and combustion assumptions. The documented fuel basis is a chopping corn combine, not the separate sweet-corn picker. The native 4.5 m Swiss combine covers this same machinery service and excludes crop production and straw treatment. It uses different equipment, diesel supply and emissions, with about 2.5 times the modeled diesel demand per hectare. Use it as a combine-work proxy, not for whole-ear picking, husking or a harvest yield. Evidence: exact signed local inventories | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=91 (separate combine and sweet-corn picker services) | https://wlazarus.cfans.umn.edu/william-f-lazarus-farm-machinery-management (US machinery fuel source).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for combine harvesting, sweet corn","combine harvesting, sweet corn","GLO","hectare"],"inventory_sha256": "56f93ee4bc4345d3fcf4b07337cf38afdfb76634d69eb5f31a6aa14d8ee16847","metadata_sha256": "51e6321f98804ec7fc06baf43e37fc1184dcf5196465fe4706910e78f0babfc8","reference_outputs": [[1.0,true]]
         },
@@ -353186,13 +353196,22 @@
       }
     },
     "bp-90dd6306470dc07c": {
-      "confidence": "medium",
-      "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256":"b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256":"5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256":"41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"production":1,"technosphere":33},"identity":["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256":"201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256":"55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs":[[1.0,true]],"role":"target"}],
-      "disposition": "keep",
-      "family": "Swiss finished feed delivery",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256": "b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256": "5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256": "41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "market helper adds delivery to a mill with unverified freight",
       "fingerprint": "e93fe2d3601c5e94b9bf0e05c108db7dd135a79f8cca34ae72fcb5ddc25c4495",
-      "reason": "The exact Swiss market buys processed protein peas feed from the corresponding Swiss mill and adds delivery. Use the reviewed UVEK mill as the fresh-weight producer and leave its existing inbound logistics intact. Add only the public Swiss default of 70 km road delivery per kilogram of finished feed. This is a road-only scenario, not a reconstruction of the ecoinvent road and rail mix. Do not apply it to raw feed grain, specific captive shipments or the South African market.",
-      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256":"091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs":[[1.0,true]]}}
+      "reason": "The exact Swiss market buys processed protein peas from the Swiss integrated feed mill and adds finished-feed road and rail delivery. The helper adds a public Swiss road-delivery default, but assumes that the long European lorry leg already embedded in the native mill is incoming grain. Its cargo and endpoints are not documented. This prevents ruling out double counting of distribution or incorrectly retaining the supplier freight. Do not use the helper until the native mill boundary is established. The existing recipe is retained as review history, not an executable mapping. Evidence: exact local market, mill and both native freight links | https://www.slideshare.net/slideshow/agricultural-production-systems/44446426 (inbound and outbound feed transport stages).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256": "091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs": [[1.0,true]]
+        }
+      }
     },
     "bp-90de0703d5f94203": {
       "dependency_witnesses": [
@@ -413457,12 +413476,16 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 70,"production": 1,"technosphere": 105},"identity": ["rye production","rye grain","RoW","kilogram"],"inventory_sha256": "09570de527cc58e09176d5787c20d404fde1f774c6786a239835b45841c285ec","metadata_sha256": "d3610ac09161f21ece63cb90abf7501f2a2b98941ff662fea16a102a4e333c57","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 70,"production": 1,"technosphere": 38},"identity": ["rye production","rye grain","RER","kilogram"],"inventory_sha256": "a2ec3a1398b192f6bc2a7a901dc624aca20bdfae824e9009d3d6fdee2d09669f","metadata_sha256": "dc6452b9057980ccbc4f90ec1cd4183cb2fc563612e8db6192ffd4ab04cd656b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "unspecified rye seed versus Swiss integrated-production seed",
+      "disposition": "reject",
+      "family": "global rye seed drops irrigated grain sourcing and international inbound freight",
       "fingerprint": "97603e1805d8ee21352f87abbe027fe593da40e387adcfb67d70b6c04e84ed67",
-      "reason": "Both refer to sowing seed with the same maximum water content and similar conditioning. The source uses mainly grain without an integrated-production claim, while the native output specifies Swiss integrated production. Confirm whether the source reference can be supplied under that specification.",
+      "reason": "The global market adds no freight or losses and inherits the mismatch of its single producer. Both inventories provide treated sowing seed by fresh mass at up to 15% water, with comparable conditioning and the same seed dressing family. The exact global producer buys almost all its grain through a rest-of-world market whose two production links model irrigation and whose delivery includes international freight. The native conditioning inventory instead buys one non-irrigated Swiss integrated grain model. Its local delivery cannot represent the upstream cultivation and sourcing removed by this substitution. In the EF 3.1 screen the native water-use result was about 2% of the exact global producer result. This does not change the separate reviewed Swiss integrated rye seed. Evidence: exact local source and target inventories and grain suppliers | https://pubdb.bfe.admin.ch/en/publication/download/2616 (chapter 8, regional rye cultivation assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for rye seed, for sowing","rye seed, for sowing","GLO","kilogram"],"inventory_sha256": "de896da17e332e4bca06dada3de48257e39d61835c30b3e001803ee431db9f35","metadata_sha256": "3e4be9fec45d6ca0bd173bedfb09fc9e03eda03b78b6b57ca388df496a2b670d","reference_outputs": [[1.0,true]]
         },
@@ -420123,10 +420146,16 @@
       }
     },
     "bp-adfcb39d7837dc7c": {
-      "disposition": "pending",
-      "family": "fertiliser broadcasting service and equipment scope",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for diesel","diesel","BR","kilogram"],"inventory_sha256": "a35d4f8bfe02ff74896615b0b9abb14b05bcfea52a59953b3af17ec1fa7b2e3c","metadata_sha256": "07a1ff3de9579f07e27bf6f2fc87b3fd21303161d9812e81c1af52f51202c1a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Diesel, at regional storage","Diesel, at regional storage","CH","kilogram"],"inventory_sha256": "d46d30106019cb0e4e2ff580968fb1173b170ce914fd90273f776811755044ee","metadata_sha256": "2f0580485ca25dee797c96e2c60b0f687806f9023c07f00684036bfc5949f453","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "small Swiss spreader does not represent large Brazilian fieldwork",
       "fingerprint": "96f4ac52de0adb9b75a6b46d146873964888edc996176cadfe6f98d7990d54a7",
-      "reason": "Both are services to spread fertiliser on one hectare. The source specifies a 10-tonne broadcaster for Brazilian grain production and the target models a 500-litre unit. The implications of the much smaller machine and different work rate remain unresolved for this application.",
+      "reason": "Both operations spread fertiliser over a hectare and exclude supplying fertiliser. The exact Brazilian grain-field reference uses a 120 hp tractor and a ten-tonne-capacity spreader with its own work rate. The Swiss reference describes a 500-litre spreader, not that operating configuration. The native model has about 7.6 times the fuel per hectare, the principal operating input. The capacity and work-rate differences are not a unit conversion and no reviewed equivalent large-field service exists. Reject this general substitute. Evidence: exact local machinery and service records | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/code%20of%20practice_ecoinvent%20version%202.pdf#page=24 (separate field operation and fertiliser provision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["fertilising, by broadcaster","fertilising, by broadcaster","BR","hectare"],"inventory_sha256": "30654be815f67e6b5c5be1fad793fcdefd984d1d1fea99d39c14a44e49964b32","metadata_sha256": "68eff7c2399c643381cd6e9e5388984e83379869ebca333c52bd4d555ce18ba9","reference_outputs": [[1.0,true]]
         },
@@ -448636,10 +448665,10 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 2","Treatment, sewage, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "4a9e365921dac65a2f26a2400c983016ed0bf174a26d40b481ff0afe2d8ddf1b","metadata_sha256": "4f07f4dc044c274481ac683d3d1766bd83f5d3361ce3c8fe4a4408eeaa780a96","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "feed mill transport leg needs qualification",
+      "disposition": "reject",
+      "family": "unidentified long-haul road freight changes the modeled Swiss mill boundary",
       "fingerprint": "7260cc62d6368307d0feed7f44811f5211ebff9f16d764d6b7b8e56ba208e247",
-      "reason": "The source and native mill both use integrated-production fava beans and matching milling electricity and water. The source includes incoming grain freight through its market and stops after processing and storage. Verify which UVEK lorry legs bring in grain and whether any deliver finished feed outside the mill.",
+      "reason": "Both references cover integrated Swiss crops and milling on a fresh kilogram basis. The exact source mill buys the crop with inbound delivery and explicitly stops after processing and storage. Native freight includes both a short Swiss road haul and a substantially longer European road haul. Neither exact native exchange identifies its cargo or endpoints. The same long-haul lorry appears for both milled legumes, and cannot establish equivalent incoming grain or finished feed distribution. Substituting the whole native inventory gives 1.96 times the source climate score in the EF 3.1 screen. Keep the native mill candidate out of the direct route until the long haul can be assigned to the correct stage. This does not change farm-gate crop approvals. Evidence: exact local linked inventories | https://www.slideshare.net/slideshow/agricultural-production-systems/44446426 (original feed boundaries) | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=129 (separate import assumptions for feed).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["fava bean, feed production, Swiss integrated production","fava bean, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "fd93062d69ad98d6142c7b04a00013e5cdcefcf1350f40b6fb93412166df6f17","metadata_sha256": "e0c98ca97d13cec35aa0e64aaae506b7a8530d519267e17b573271f9136fe70c","reference_outputs": [[1.0,true]]
         },
@@ -531352,12 +531381,16 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "finished fava feed delivery in native inventory unverified",
+      "disposition": "reject",
+      "family": "unidentified long-haul road freight changes the modeled Swiss mill boundary",
       "fingerprint": "0d1d85c825682a3cc5cbc0eb627ba96f15311d0c2bc32282b6a8636f92be2fda",
-      "reason": "The source includes separate road and rail freight after the fava feed mill. The native mill uses two lorry links. Verify the cargo and endpoints of those links before treating the native inventory as delivered feed.",
+      "reason": "The exact fava feed market adds a separate finished-feed road and rail stage after milling. Both references cover integrated Swiss crops and milling on a fresh kilogram basis. The exact source mill buys the crop with inbound delivery and explicitly stops after processing and storage. Native freight includes both a short Swiss road haul and a substantially longer European road haul. Neither exact native exchange identifies its cargo or endpoints. The same long-haul lorry appears for both milled legumes, and cannot establish equivalent incoming grain or finished feed distribution. Substituting the whole native inventory gives 1.93 times the source climate score in the EF 3.1 screen. Keep the native mill candidate out of the direct route until the long haul can be assigned to the correct stage. This does not change farm-gate crop approvals. Evidence: exact local linked inventories | https://www.slideshare.net/slideshow/agricultural-production-systems/44446426 (original feed boundaries) | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=129 (separate import assumptions for feed).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for fava bean, feed, Swiss integrated production","fava bean, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "dbf1109b29a58e990d706360af425b1955b20e6de6a42d640c1b22e367719ca0","metadata_sha256": "7ebfb689d8ad403ae090e45799b1ee6249d57dbca3b6bd74e541a3c0c2d7be6b","reference_outputs": [[1.0,true]]
         },
@@ -585692,11 +585725,22 @@
       }
     },
     "bp-f5a742f2e55279c9": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "harvested grain versus processed feed",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for protein pea, Swiss integrated production","protein pea, Swiss integrated production","CH","kilogram"],"inventory_sha256": "95a169f6601cb4660833f543a2385dcd18e680148e6a8d353319c9bd0e8714dd","metadata_sha256": "c7d11c21f61f202d81ae3ad278cff66bd48604673edf3f6434c5df7bdd5b95d2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "unidentified long-haul road freight changes the modeled Swiss mill boundary",
       "fingerprint": "8c99e67a3f2cf54ed2718e266174c976b21bed4748f2e5d02a9e24dad4b41343",
-      "reason": "Both references supply processed Swiss protein pea feed by fresh mass. They preserve the crop input and feed processing. UVEK models a different farm supplier mix, heating and transport.",
+      "reason": "Both references cover integrated Swiss crops and milling on a fresh kilogram basis. The exact source mill buys the crop with inbound delivery and explicitly stops after processing and storage. Native freight includes both a short Swiss road haul and a substantially longer European road haul. Neither exact native exchange identifies its cargo or endpoints. The same long-haul lorry appears for both milled legumes, and cannot establish equivalent incoming grain or finished feed distribution. Substituting the whole native inventory gives 2.09 times the source climate score in the EF 3.1 screen. Keep the native mill candidate out of the direct route until the long haul can be assigned to the correct stage. This does not change farm-gate crop approvals. Evidence: exact local linked inventories | https://www.slideshare.net/slideshow/agricultural-production-systems/44446426 (original feed boundaries) | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=129 (separate import assumptions for feed).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256": "b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs": [[1.0,true]]
         },
