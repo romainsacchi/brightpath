@@ -5979,6 +5979,36 @@ def test_unresolved_supplier_reports_its_exact_reference_review():
     assert "No reference-flow sign decision for the exact source profile" in finding.message
 
 
+def test_wood_and_paper_production_proxy_does_not_unlock_delivery_or_specific_fluting():
+    approved = ("bp-668b901d7b92144a", "bp-b79132ee101803fa", "bp-e49a9159d6423b61")
+    blocked = ("bp-b8b50c313102b2b0", "bp-e4d4800393cc4ac6", "bp-34676806b7a9ff83", "bp-70333e5d80e40fb3")
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(approved, (1.25, 2, 3))
+    ]
+    doc = foreground(*inputs)
+    original = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in result.value.data[0]["exchanges"][1:]] == [
+        ("Glued laminated timber, average glue mix, at plant", "RER", "cubic meter", 1.25),
+        ("Corrugated board base paper, testliner, at plant", "RER", "kilogram", 2),
+        ("Corrugated board base paper, testliner, at plant", "RER", "kilogram", 3),
+    ]
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in blocked))
+    before = deepcopy(mixed.data)
+    rejected = execute_background_migration(mixed, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is mixed and mixed.data == before and not rejected.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in rejected.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked, "reject")
+
+
 def test_vinyl_chloride_markets_pass_through_but_mixed_supply_is_not_one_plant():
     approved = ("bp-00cd528cea13eebe", "bp-5aeff3ecf756c5ce", "bp-7fcae938f811ff71", "bp-9fd8856f6a365bc0")
     blocked = ("bp-1136c40ea1065437", "bp-9b93f2d3584ae3c7")

@@ -123068,10 +123068,10 @@
       }
     },
     "bp-34676806b7a9ff83": {
-      "disposition": "pending",
-      "family": "corrugated-board base paper",
+      "disposition": "reject",
+      "family": "semi-chemical fluting does not preserve the specified recycled grade",
       "fingerprint": "630913de1ef195b1158b778e06151616ba5dd73b9f29b35b52d2fd0dde262b8a",
-      "reason": "Both references supply semi-chemical fluting. The source specifies 40% recycled content. The UVEK inventory uses a different balance of recovered paper and virgin pulpwood. Evidence for that specified recycled-content grade is missing.",
+      "reason": "The Québec source specifies semi-chemical fluting with 40 percent recycled content. Its market passes the same grade through without separate delivery. The native European producer uses substantially less recovered paper per kilogram and relies more on primary fibre. Its grade documentation does not support the specified recycled content. Retain the distinction between fluting and testliner, and do not represent the 40 percent grade by relabelling the standard native fluting. Evidence: exact local producer, market and native inventories and https://www.fefco.org/lca/dscription-of-production-system/paper-production (distinction among base paper grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 55,"production": 1,"technosphere": 39},"identity": ["containerboard production, fluting medium, semichemical, 40% recycled content","containerboard, fluting medium","CA-QC","kilogram"],"inventory_sha256": "d56ed6843513e2db0db8c62409e591c0137a335b90a208859de741b4c3e0dda1","metadata_sha256": "e63a684534f2b715f4401193f65ed7e74a22df67fb99e39eae6f29428dc52090","reference_outputs": [[1.0,true]]
         },
@@ -242510,15 +242510,15 @@
       }
     },
     "bp-668b901d7b92144a": {
-      "disposition": "pending",
-      "family": "glued laminated timber",
-      "fingerprint": "c9f318351756068020e833db41387b1de292acd927472db70139be450cfcfc32",
-      "reason": "Both references supply structural glued laminated timber. UVEK uses a Swiss mix dominated by PUR adhesive. The source uses a different regional wood and adhesive inventory. Its represented adhesive mix needs confirmation.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "German average-glue glulam at the factory gate",
+      "fingerprint": "24644df1c81c35ecc5328ea9d7ffa62e979e210128ffeba2281798bb139aae7e",
+      "reason": "The rest-of-world source copies the German glulam process used in the Europe-without-Switzerland inventory. Its logged melamine-urea-formaldehyde (MUF) and polyurethane adhesive inputs are unchanged. MUF dominates the source recipe. The native European inventory uses the same structural glulam and a MUF-based average-glue model, expressed through adhesive constituents. It replaces the old Swiss candidate, which uses mostly polyurethane-bonded output. Both retained references supply a positive cubic metre at the plant. The native source does not reproduce the regionalized power, wood supply, emissions or carbon accounting. No conversion to mass or finished timber delivery is inferred. Evidence: exact local inventories and https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=41 (Swiss adhesive mix).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 50},"identity": ["glued laminated timber production, average glue mix","glued laminated timber, average glue mix","RoW","cubic meter"],"inventory_sha256": "fad9e6d05c57aa102680aa286d7e34b3d4120840306f690b8bf0b67f3d784887","metadata_sha256": "3ac726b4061b3ca28e4a76d8ee1af6d77e59e24a4fc37c4717ffbd2676767857","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Glued laminated timber, average glue mix, at plant","Glued laminated timber, average glue mix, at plant","CH","cubic meter"],"inventory_sha256": "e41ef2ee552609e6c9cc431e74eca8665f252a7fd85ff9fe9d2d198451002da6","metadata_sha256": "cf411f0f25f32c4a05ec09c52c55a3b8b25f873bbdba51ccf6cef92489644e2d","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":3,"production":1,"technosphere":35},"identity":["Glued laminated timber, average glue mix, at plant","Glued laminated timber, average glue mix, at plant","RER","cubic meter"],"inventory_sha256":"369dbf069f4690b39027e60b05cea6584d6d9d7b3600d6585173f0803b062ed7","metadata_sha256":"fbfcc6e5da2adfe2d72654e96ac35de2e0866fa19ebfe66fc96aef2a2fde4491","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-668e61dffeea585a": {
@@ -266410,10 +266410,10 @@
       }
     },
     "bp-70333e5d80e40fb3": {
-      "disposition": "pending",
-      "family": "corrugated-board base paper",
+      "disposition": "reject",
+      "family": "semi-chemical fluting does not preserve the specified recycled grade",
       "fingerprint": "1b33ca09e0e640e61e6b2655d91db2983e439885e02db4ce21c706515d0cf42f",
-      "reason": "The market supplies semi-chemical fluting with 40% recycled content. Evidence is needed that the UVEK producer represents that grade for this market’s region.",
+      "reason": "The Québec source specifies semi-chemical fluting with 40 percent recycled content. Its market passes the same grade through without separate delivery. The native European producer uses substantially less recovered paper per kilogram and relies more on primary fibre. Its grade documentation does not support the specified recycled content. Retain the distinction between fluting and testliner, and do not represent the 40 percent grade by relabelling the standard native fluting. Evidence: exact local producer, market and native inventories and https://www.fefco.org/lca/dscription-of-production-system/paper-production (distinction among base paper grades).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for containerboard, fluting medium","containerboard, fluting medium","CA-QC","kilogram"],"inventory_sha256": "0f2714a372a1f20a8265926dc407a04dd5c7b16eddde3dc5b161c6f58490a730","metadata_sha256": "f01937dd397b279a78f101246e09c847c70ccb83ed6cc2f2a9cca6ae48b053ce","reference_outputs": [[1.0,true]]
         },
@@ -428759,10 +428759,11 @@
       }
     },
     "bp-b79132ee101803fa": {
-      "disposition": "pending",
-      "family": "corrugated-board base paper",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional testliner from recovered fibre at the mill gate",
       "fingerprint": "cca4ee0456114685a3c3be38eec47c27aef3ccece0d6e0bb3b9d28632d7f59e8",
-      "reason": "Both references supply testliner base paper. The source uses a separate regional fibre and energy inventory. The European model needs evidence as a proxy.",
+      "reason": "The CA-QC reference ends at testliner base paper production and uses recovered paperboard as its main fibre input. The European FEFCO-based native inventory also uses recovered paper as the main fibre input and supplies testliner at the mill gate. The source uses sorted paperboard and the native record combines mixed and sorted recovered paper. Electricity, heat, additives, wastewater, freight and residue treatment differ. This is a generic testliner link on the unchanged product kilogram, not a declared fibre split, surface finish, finished box or delivered market. Evidence: exact local source and native inventories and https://www.fefco.org/lca/dscription-of-production-system/paper-production (testliner fibre and mill boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 32},"identity": ["containerboard production, linerboard, testliner","containerboard, linerboard","CA-QC","kilogram"],"inventory_sha256": "7607588bae0867cd97778b964d42a238ab819037dbb9b948a5ef0d006ea61ab2","metadata_sha256": "fbd26c7d62d5fff59aec1f91113d180f19157e0b8205e974e122d3f6d28fd470","reference_outputs": [[1.0,true]]
         },
@@ -431106,10 +431107,10 @@
       }
     },
     "bp-b8b50c313102b2b0": {
-      "disposition": "pending",
-      "family": "glued laminated timber",
+      "disposition": "reject",
+      "family": "adhesive-specific glulam delivery is not factory supply",
       "fingerprint": "f40a5ee1aee6bea65ce6741a1b926fdcdacabb9e0ec572a9fcb66c47aca8e483",
-      "reason": "The source market adds onward freight to the specified adhesive grade. The UVEK producer includes freight but the corresponding finished-timber delivery leg has not been established.",
+      "reason": "The source supplies the named adhesive grade to the consuming entity. It includes road and rail delivery beyond the glulam mill. The native Swiss plant models its own transport inside production but does not supply that finished-timber delivery. The separate native regional storage record is for an average adhesive mix, not this specified grade. Retain the approved factory production link and do not treat it as a delivered market. Evidence: exact local market and plant inventories and https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=99 (regional storage supply).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for glued laminated timber, MUF-glue","glued laminated timber, MUF-glue","CH","cubic meter"],"inventory_sha256": "fdca19dd51073909ba0ee6fdff998fc9b47b997447ef7ec22a2d4a68208fef41","metadata_sha256": "3c10d9f80887e07e3417477ef24a6df503fda8baee26214818b5ba463e757601","reference_outputs": [[1.0,true]]
         },
@@ -532122,10 +532123,11 @@
       }
     },
     "bp-e49a9159d6423b61": {
-      "disposition": "pending",
-      "family": "corrugated-board base paper",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional testliner from recovered fibre at the mill gate",
       "fingerprint": "207014429709ef2ad157830b98608a7eb42df128071920216e4c3e8a7229b821",
-      "reason": "Both references supply testliner base paper. The source uses a separate regional fibre and energy inventory. The European model needs evidence as a proxy.",
+      "reason": "The RoW reference ends at testliner base paper production and uses recovered paperboard as its main fibre input. The European FEFCO-based native inventory also uses recovered paper as the main fibre input and supplies testliner at the mill gate. The source uses sorted paperboard and the native record combines mixed and sorted recovered paper. Electricity, heat, additives, wastewater, freight and residue treatment differ. This is a generic testliner link on the unchanged product kilogram, not a declared fibre split, surface finish, finished box or delivered market. Evidence: exact local source and native inventories and https://www.fefco.org/lca/dscription-of-production-system/paper-production (testliner fibre and mill boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 125,"production": 1,"technosphere": 150},"identity": ["containerboard production, linerboard, testliner","containerboard, linerboard","RoW","kilogram"],"inventory_sha256": "431e7b9a469b51586f8f87bc657914c413df18a71a9254fd8e7a1bfa1341b6c1","metadata_sha256": "38465472c2ee153b3bb41d1cabc25b9aab5cce91731f210e2378eabf46322d0d","reference_outputs": [[1.0,true]]
         },
@@ -532767,10 +532769,10 @@
       }
     },
     "bp-e4d4800393cc4ac6": {
-      "disposition": "pending",
-      "family": "glued laminated timber",
+      "disposition": "reject",
+      "family": "adhesive-specific glulam delivery is not factory supply",
       "fingerprint": "358ecb390181b12cc645c088aaaa9129fbcfb18e549e21f82c3057456211406e",
-      "reason": "The source market adds onward freight to the specified adhesive grade. The UVEK producer includes freight but the corresponding finished-timber delivery leg has not been established.",
+      "reason": "The source supplies the named adhesive grade to the consuming entity. It includes road and rail delivery beyond the glulam mill. The native Swiss plant models its own transport inside production but does not supply that finished-timber delivery. The separate native regional storage record is for an average adhesive mix, not this specified grade. Retain the approved factory production link and do not treat it as a delivered market. Evidence: exact local market and plant inventories and https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=99 (regional storage supply).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for glued laminated timber, PUR-glue","glued laminated timber, PUR-glue","CH","cubic meter"],"inventory_sha256": "6cb88ddcee4ecaab1988449db9df1299f4ae98170770cd18bd624b55301038f4","metadata_sha256": "a32e237aca5b38322cabe244eb07a033209e147891f748805a60b1a4b19d670b","reference_outputs": [[1.0,true]]
         },

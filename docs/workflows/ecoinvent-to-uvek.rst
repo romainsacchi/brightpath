@@ -669,8 +669,12 @@ The three pyrolysis-gas aromatics match the European separation process
 and feed quantity, but purchase the feed from a different steam-cracker
 mix. The Quebec hardwood sawmill coproduct retains its dry mass and mill
 boundary, but has different log sourcing and a slightly higher log input.
-The mixed regional testliner remains open because it differs in the
-underlying material inputs and direct releases.
+The Québec and rest-of-world testliner links now use the European mill
+as a proxy for generic recovered-fibre base paper. Fuel, electricity,
+fibre sorting, additives and wastewater still differ. This approval does
+not extend to the specified Québec semi-chemical fluting grade with 40%
+recycled content. The native fluting uses much less recovered paper, so
+both its production and freight-free market links are rejected.
 `ecoinvent 3.12 change report, regional chemicals data
 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=60>`_,
 `ecoinvent aromatic separation and regional extrapolation
@@ -24136,6 +24140,16 @@ remove that delivery requirement.
 `FEFCO corrugated box system boundaries <https://www.fefco.org/lca/methodology-questions/boundaries>`_,
 `FEFCO European box inventory, table 4 <https://www.fefco.org/lca/data>`_,
 `CLIC archive, records 1695 and 4559 <https://zenodo.org/records/24278693>`_.
+
+The rest-of-world average-glue glulam switches from the Swiss candidate
+to the European factory. The source copies a German mill design that uses
+mostly melamine-urea-formaldehyde adhesive, while the Swiss average is
+mostly polyurethane-bonded. The match preserves the factory-gate cubic
+metre and uses the European wood, energy and emissions model. The Swiss
+markets for the two named adhesive grades still cannot use their at-plant
+suppliers because the markets include finished-timber delivery. The UVEK
+regional storage inventory supplies an average glue mix, not either
+specific grade.
 
 Ten regional plant-gate suppliers reuse three reviewed UVEK producers
 for solid bisphenol A, methyl acrylate and n-butyl acrylate. The product,
