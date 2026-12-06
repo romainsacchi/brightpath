@@ -345156,10 +345156,16 @@
       }
     },
     "bp-8ec42cb3567b6e5f": {
-      "disposition": "pending",
-      "family": "strawberry crop and growing system",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 8},"identity": ["Strawberry seedling, for planting, in unheated greenhouse","Strawberry seedling, for planting, in unheated greenhouse","RER","unit"],"inventory_sha256": "7a789cf4e2e3e6fbbc64bc765d0e65bce9ae0a888a226211f6ac86716784a2c9","metadata_sha256": "6b4070a9140df95bb31a6d4dab477e9f2b617b93b65d9f4b2ff6fc44f443552b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["Tap water, unspecified natural origin CH, at user","Tap water, unspecified natural origin CH, at user","CH","kilogram"],"inventory_sha256": "394653c71a7a088cc58d3dead8c745dc5aab9fc323dea7bc3f4b54cf41c38f10","metadata_sha256": "b6ab626b70b2f484b61aa239d5f1ed75de7f2303acb0f5c1dd555ec7f21a71a1","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss heated strawberry inventory water emission uses the wrong unit",
       "fingerprint": "ac1d0e63f31a803ff0e0cf6aabe6e7dbccc302049b29081ca6e7235c176d9159",
-      "reason": "Both references model heated strawberry growing. The Swiss greenhouse energy and crop management need evidence as a proxy for the different production region.",
+      "reason": "Both references describe conventional strawberries from a heated greenhouse, and the Swiss target shares the fruit and producer geography with the Swiss source. The UVEK water-to-air flow uses about 14.3 cubic metres per kilogram of fruit, whereas the exact amount in the original appendix is explicitly in kilograms. Carrying over the number without changing its unit introduces a thousandfold water-volume discrepancy. The linked native nursery also has a separate peat-unit and supply gap. The rest-of-world source variant additionally uses a different electricity and heat geography. Do not substitute this target until the native inventory or a separately documented replacement resolves both defects. This rejection is not based on different greenhouse heat consumption or yield alone. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 farm and supplier checks | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=42 (figure 12, water emitted to air in kilograms) | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=8 (table 1, nursery substrate supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 246},"identity": ["strawberry production, in heated greenhouse","strawberry","RoW","kilogram"],"inventory_sha256": "601de24bc649d0c7cf77fc3d6ea40101daae8384034976c87387639bd2d93882","metadata_sha256": "9fecd9cd824d04258832e25159eac3de91e7d2a83e2c21779971fc1a362d963b","reference_outputs": [[1.0,true]]
         },
@@ -415794,10 +415800,22 @@
       }
     },
     "bp-ada2fb05dd98d3b5": {
-      "disposition": "pending",
-      "family": "strawberry crop and growing system",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 8},"identity": ["Strawberry seedling, for planting, in unheated greenhouse","Strawberry seedling, for planting, in unheated greenhouse","RER","unit"],"inventory_sha256": "7a789cf4e2e3e6fbbc64bc765d0e65bce9ae0a888a226211f6ac86716784a2c9","metadata_sha256": "6b4070a9140df95bb31a6d4dab477e9f2b617b93b65d9f4b2ff6fc44f443552b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 393,"production": 1,"technosphere": 16},"identity": ["Polyethylene, LDPE, granulate, at plant","Polyethylene, LDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "ced92136881164ac0c028e70e0865a3b51100c264b3a24044dea665db05d5bd3","metadata_sha256": "0f344e80de496a2c54d96d2c9334075384c335b949df81a4e645c13237e9496b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Plastic tunnel, type almeria","Plastic tunnel, type almeria","ES","square meter-year"],"inventory_sha256": "139e2deac6678a122c675f658c0772c2e9d4fd6a71255affde85c896060aa298","metadata_sha256": "7559f1ca80c4b65e315ed2e55db9b205312c5dcfc5dd4f8a6385d4600a33c762","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Spanish strawberry farm per-kilogram plastic and water balance inconsistent",
       "fingerprint": "0f2904c263eab3751de83cad8ed32248aa029d05537e6c0d4c0fd43fda224313",
-      "reason": "Both references grow conventional strawberries in Spanish unheated tunnels. UVEK and the published inventory report about 126 kg of polyethylene sent to incineration per kilogram of fruit. The disposal flow unit or quantity needs confirmation before using this target.",
+      "reason": "Both inventories grow conventional Spanish strawberries in unheated macrotunnels. The native exchange and the FOEN appendix record around 126 kilograms of polyethylene incineration per kilogram of fruit. Direct polyethylene purchases are below ten grams, and tunnel capital is accounted for separately. The same native inventory reports thousands of cubic metres of water emitted to water and records the report’s kilogram figure for water emitted to air as cubic metres, also on the one-kilogram fruit basis. The source article uses both hectare and tonne reference scales, but it does not establish the intended corrections to these compiled exchanges. The linked nursery also has a separate peat-unit and supply gap. Reject the current farm supplier. Do not guess a divisor, omit disposal, or attach a helper to cancel these entries. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 farm and supplier checks | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=48 (figure 18; compare tables 5 and 9 for hectare-based inputs and emissions) | https://doi.org/10.1007/s11367-020-01740-w (original study reference units).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 37},"identity": ["strawberry production, open field, macro tunnel","strawberry","ES","kilogram"],"inventory_sha256": "857e70aaaf3cf37c153b8ed7bbeec5c5cec86cf730dece9c6bb3584b65e31902","metadata_sha256": "aeea3e74c3c1cb82bdcc674c1ad6d2aedf61a263e633f2526ced71e1f518dfa0","reference_outputs": [[1.0,true]]
         },
@@ -519930,11 +519948,16 @@
       }
     },
     "bp-db07ed73952d8bf7": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "strawberry crop and growing system",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 8},"identity": ["Strawberry seedling, for planting, in unheated greenhouse","Strawberry seedling, for planting, in unheated greenhouse","RER","unit"],"inventory_sha256": "7a789cf4e2e3e6fbbc64bc765d0e65bce9ae0a888a226211f6ac86716784a2c9","metadata_sha256": "6b4070a9140df95bb31a6d4dab477e9f2b617b93b65d9f4b2ff6fc44f443552b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["Tap water, unspecified natural origin CH, at user","Tap water, unspecified natural origin CH, at user","CH","kilogram"],"inventory_sha256": "394653c71a7a088cc58d3dead8c745dc5aab9fc323dea7bc3f4b54cf41c38f10","metadata_sha256": "b6ab626b70b2f484b61aa239d5f1ed75de7f2303acb0f5c1dd555ec7f21a71a1","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss heated strawberry inventory water emission uses the wrong unit",
       "fingerprint": "285cef29bec1a6f2bae4e65c4d2d73a289b5ff5b2455d06a82b3e533e3956a49",
-      "reason": "Both references supply fresh conventional Swiss strawberries grown in a heated greenhouse. UVEK uses different heat and power quantities, yield and greenhouse construction materials.",
+      "reason": "Both references describe conventional strawberries from a heated greenhouse, and the Swiss target shares the fruit and producer geography with the Swiss source. The UVEK water-to-air flow uses about 14.3 cubic metres per kilogram of fruit, whereas the exact amount in the original appendix is explicitly in kilograms. Carrying over the number without changing its unit introduces a thousandfold water-volume discrepancy. The linked native nursery also has a separate peat-unit and supply gap. Do not substitute this target until the native inventory or a separately documented replacement resolves both defects. This rejection is not based on different greenhouse heat consumption or yield alone. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 farm and supplier checks | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=42 (figure 12, water emitted to air in kilograms) | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=8 (table 1, nursery substrate supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 37},"identity": ["strawberry production, in heated greenhouse","strawberry","CH","kilogram"],"inventory_sha256": "8468f16c20f31935e68f10759e30217c90daeaaa9e016772151001c5f7106d66","metadata_sha256": "c3a9f4db0e99c90f4e43d6aa8feb7d8c04d934285b468257875b7732a442caba","reference_outputs": [[1.0,true]]
         },
