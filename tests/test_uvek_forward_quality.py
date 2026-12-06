@@ -14173,6 +14173,55 @@ def test_bat4ever_copper_beneficiation_maps_only_the_published_generic_auxiliary
         )
 
 
+def test_bat4ever_copper_beneficiation_restores_the_original_organic_chemical_market():
+    rule_id = "bp-cc620f28c2eab956"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = [
+        alternative
+        for alternative in uvek_quality.reviewed_native_alternatives(decision)
+        if any(owner["code"] == "b75c68f56d28513588b9a6ff88d2ae51" for owner in alternative["foregrounds"])
+    ]
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {
+        "name": "market for chemical, organic, unspecified",
+        "reference product": "chemical, organic, unspecified",
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "database": "ecoinvent-3.12-cutoff",
+        "amount": 0.00811,
+        "comment": scope["exchange_match"]["comment"],
+    }
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = foreground().replace(data=[dataset])
+    original = deepcopy(source.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(source, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    _, auxiliary = converted["exchanges"]
+    assert [auxiliary[field] for field in fields] == ["Chemicals organic, at plant"] * 2 + ["GLO", "kilogram"]
+    assert auxiliary["amount"] == purchase["amount"]
+    assert source.data == original
+    for code, reagent in (
+        ("unreviewed-use", purchase),
+        (owner["code"], {**purchase, "amount": 0.00812}),
+        (owner["code"], {**purchase, "comment": "Specific electrolyte additives"}),
+    ):
+        unreviewed = source.replace(
+            data=[{**dataset, "code": code, "exchanges": [dataset["exchanges"][0], reagent]}]
+        )
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+
+
 def test_ronnskar_coagulant_uses_one_wet_recipe_for_six_exact_purchases():
     rule_id = "bp-1d21220403ae07ee"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

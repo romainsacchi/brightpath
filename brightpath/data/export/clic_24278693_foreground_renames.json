@@ -3,6 +3,46 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for chemical, organic, unspecified",
+        "chemical, organic, unspecified",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00811,
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER copper workbook uses the former generic organic chemical market as a broad auxiliary, with no identified solvent or specific additive on the row. The ecoinvent cut-off migration assigns this former market to the 3.12 basic precursors and materials market. Restore that exact supplier instead of the archived unspecified organics market. Preserve the positive mass, uncertainty fields and separate inorganic auxiliary.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 42, original ecoinvent 3.9.1 exchange).",
+        "https://zenodo.org/records/24278693 (CLIC record 3861, publication 6062, exchange 2).",
+        "Packaged ecoinvent cut-off 3.9 to 3.12 migration route, exact organic chemicals market replacement at the 3.11 to 3.12 step."
+      ],
+      "links": [
+        {
+          "consumer_id": 3861,
+          "consumer_publication": 6062,
+          "exchange_index": 2,
+          "supplier_identity": [
+            "market for chemical, organic, basic precursors and materials",
+            "chemical, organic, basic precursors and materials",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "b75c68f56d28513588b9a6ff88d2ae51",
+            "identity": [
+              "sulfide ore beneficiation",
+              "copper concentrate from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for waste paperboard, unsorted",
         "waste paperboard, unsorted",
         "RoW",
