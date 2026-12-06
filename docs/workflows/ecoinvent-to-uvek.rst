@@ -24743,6 +24743,17 @@ their specified disposal routes through municipal incineration or
 sanitary landfill. `UVEK wood inventory report, sections 1.2, 2.6 and 4.2
 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`_.
 
+For rest-of-world extruded fired brick, use the European fired-brick
+plant. Both inventories come from the same factory study and cover
+extrusion, drying, firing and packing. The electricity and wood fuel
+sources differ, but the mass and the factory-gate boundary stay the
+same. The German light clay brick is dried, not fired, and is made
+with straw. It is not a substitute for the separately modelled moulded
+and extruded Ecuadorian fired bricks, which remain blocked.
+`Building products report, fired-brick production <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165>`_,
+`light clay brick production <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=715>`_,
+`ecoinvent 3.10 change report, Ecuadorian bricks <https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=100>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.

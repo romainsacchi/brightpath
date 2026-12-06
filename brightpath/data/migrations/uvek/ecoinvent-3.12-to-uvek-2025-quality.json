@@ -137407,10 +137407,20 @@
       }
     },
     "bp-37db4201cde5e318": {
-      "disposition": "pending",
-      "family": "clay brick geometry and intended technical class",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 26},"identity": ["Brick, at plant","Brick, at plant","RER","kilogram"],"inventory_sha256": "4fa75e15b7b58d53e5106417a5b1a7ab1b8ce481b428231bbbf30622c102ba2e","metadata_sha256": "84295ae13576d4d4e5da8e498181e0bae6089bb15f65e7fb4a02cae6a7856adf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for damaged clay material","damaged clay material","EC","kilogram"],"inventory_sha256": "f54a6aa411717a1583a8231abc6c6d82bd994bdb3498d609f64f88e2497b1ae6","metadata_sha256": "30c6e3e246ff8c114bd0535613fcf94e4030d901ee7c6b4b7fd3aa53fd1a746e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for wood ash mixture, pure","wood ash mixture, pure","RoW","kilogram"],"inventory_sha256": "928974725d64d7898f2c246ac197411d5b80703ca940f6c1a5ec87cc3fd57148","metadata_sha256": "2e3137d7a355bda84b9f7337f79f2b5c8eb4c3b99711d28a26649e2e6f5dfd1c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "oven-fired Ecuadorian brick versus unfired light clay",
       "fingerprint": "d0ffc15bbd6c992212460f207ed89440dbe2460a375f09bfa04a476eb52409e4",
-      "reason": "The native inventory is specifically for light clay brick with added straw and gas drying. The source supplies extruded, moulded, or mixed clay bricks. Evidence is needed for the same density and use per kilogram.",
+      "reason": "The Ecuadorian moulded brick is fired in an oven. The local brick inventory includes wood fuel and separately tracks damaged fired material and wood ash. The native German light clay brick is pressed from clay and straw and dried without kiln firing. Both report a positive kilogram but describe different materials and production functions. The European fired-brick dataset is a closer product family, but does not establish equivalence to this local product geometry and firing and residue route. The exact Ecuadorian production link remains blocked. Do not change finished mass or add a generic kiln to the native clay-and-straw product. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, signed reference outputs and linked suppliers. | https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=100 (Ecuadorian brick production and oven-fired rejects) | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=715 (Part XV, light clay brick production and dataset metadata) | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165 (Part IV, Table 7.3)",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["clay brick production, moulded","clay brick","EC","kilogram"],"inventory_sha256": "6a88b95b02f5f22d972d2536e86d1a4ef2e6220747204fe46bb626200984359c","metadata_sha256": "c1bc5fc149ece96d4149b57e87c4040b1646f37a0bfd7dda54cf08366e4f5b58","reference_outputs": [[1.0,true]]
         },
@@ -158432,14 +158442,29 @@
       }
     },
     "bp-407be6f4c6ec0b8b": {
-      "disposition": "pending",
-      "family": "clay brick geometry and intended technical class",
-      "fingerprint": "0fef26c504253650e5ba04192beff9184a28a787feb9f398354de1096a1e4811",
-      "reason": "The native inventory is specifically for light clay brick with added straw and gas drying. The source supplies extruded, moulded, or mixed clay bricks. Evidence is needed for the same density and use per kilogram.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Light clay brick, at plant","Light clay brick, at plant","DE","kilogram"],"inventory_sha256": "fbe5cb920e089c5b63813b48447fda806a15745cb1f2e1a3bf5bbb35612a8f5e","metadata_sha256": "17a48798fcbb086b60d1151e44d6e49b31988db32628e15d45f65f0b3629884a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256": "8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256": "d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256": "4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256": "2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "af006f181eb0e91cc80271d5c65670c6d007618051ad1c195c00903c7e2bbeab","metadata_sha256": "a35b892f9363d87a86f008f25902faf785ebef72134be3c4064b8acf5998f9b5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fb43fcf84b34ba729312db7a5a22bd2f0a05bd8ac44e38480d2f409149fd9b17","metadata_sha256": "34c8e6a74e372a3660024b4b3619084e7d2b4d1c40473049474300878d011858","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "extruded fired clay brick from the same reference model",
+      "fingerprint": "f519952e1af8f5600b39a18413712fb1ecdd9f95048b938ec6e5294b3b2acae4",
+      "reason": "The rest-of-world extruded plant and the native European fired-brick plant derive from the same twelve-plant reference and cover clay preparation, extrusion, drying, kiln firing and plant-gate packing. Both provide a positive kilogram of ordinary fired brick. Clay, electricity, oil fuels and tap-water inputs agree when compared by function. UVEK changes regional electricity and wood fuel sourcing and does not reproduce the rest-of-world extrapolation. The former German light clay target adds straw and dries rather than kiln-fires the bricks. Use the European fired brick at the same amount, without a helper or added finished-brick delivery. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, signed reference outputs and linked suppliers. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165 (Part IV, Table 7.3) | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=715 (Part XV, light clay brick production and dataset metadata)",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 109},"identity": ["clay brick production, extruded","clay brick","RoW","kilogram"],"inventory_sha256": "209654086e9d07ccb4a096b194a559dd6bf189843552d6ee9aca65bacd92e2c4","metadata_sha256": "5a85c2848f5a6d432cc16d82d29e412a43686c7548183908013d16ad37554512","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Light clay brick, at plant","Light clay brick, at plant","DE","kilogram"],"inventory_sha256": "fbe5cb920e089c5b63813b48447fda806a15745cb1f2e1a3bf5bbb35612a8f5e","metadata_sha256": "17a48798fcbb086b60d1151e44d6e49b31988db32628e15d45f65f0b3629884a","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 26},"identity": ["Brick, at plant","Brick, at plant","RER","kilogram"],"inventory_sha256": "4fa75e15b7b58d53e5106417a5b1a7ab1b8ce481b428231bbbf30622c102ba2e","metadata_sha256": "84295ae13576d4d4e5da8e498181e0bae6089bb15f65e7fb4a02cae6a7856adf","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -579112,10 +579137,20 @@
       }
     },
     "bp-f47e0bfd6e19748a": {
-      "disposition": "pending",
-      "family": "clay brick geometry and intended technical class",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 26},"identity": ["Brick, at plant","Brick, at plant","RER","kilogram"],"inventory_sha256": "4fa75e15b7b58d53e5106417a5b1a7ab1b8ce481b428231bbbf30622c102ba2e","metadata_sha256": "84295ae13576d4d4e5da8e498181e0bae6089bb15f65e7fb4a02cae6a7856adf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for damaged clay material","damaged clay material","EC","kilogram"],"inventory_sha256": "f54a6aa411717a1583a8231abc6c6d82bd994bdb3498d609f64f88e2497b1ae6","metadata_sha256": "30c6e3e246ff8c114bd0535613fcf94e4030d901ee7c6b4b7fd3aa53fd1a746e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for wood ash mixture, pure","wood ash mixture, pure","RoW","kilogram"],"inventory_sha256": "928974725d64d7898f2c246ac197411d5b80703ca940f6c1a5ec87cc3fd57148","metadata_sha256": "2e3137d7a355bda84b9f7337f79f2b5c8eb4c3b99711d28a26649e2e6f5dfd1c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "oven-fired Ecuadorian brick versus unfired light clay",
       "fingerprint": "6fef2e71738e0eb109a5a5f6262363e40d9cebedfeaf5b097bb046314c48af6a",
-      "reason": "The native inventory is specifically for light clay brick with added straw and gas drying. The source supplies extruded, moulded, or mixed clay bricks. Evidence is needed for the same density and use per kilogram.",
+      "reason": "The Ecuadorian extruded brick is fired in an oven. The local brick inventory includes wood fuel and separately tracks damaged fired material and wood ash. The native German light clay brick is pressed from clay and straw and dried without kiln firing. Both report a positive kilogram but describe different materials and production functions. The European fired-brick dataset is a closer product family, but does not establish equivalence to this local product geometry and firing and residue route. The exact Ecuadorian production link remains blocked. Do not change finished mass or add a generic kiln to the native clay-and-straw product. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, signed reference outputs and linked suppliers. | https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=100 (Ecuadorian brick production and oven-fired rejects) | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=715 (Part XV, light clay brick production and dataset metadata) | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165 (Part IV, Table 7.3)",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 9},"identity": ["clay brick production, extruded","clay brick","EC","kilogram"],"inventory_sha256": "48d15f600eee813afbc45ea9959b5f4a0b035c6257e21c235592197d81b3e40b","metadata_sha256": "a68745b4c867f9374731aa9d75af545a2549ec500beb5124579be7f71cb8f72e","reference_outputs": [[1.0,true]]
         },

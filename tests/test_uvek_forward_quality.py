@@ -881,6 +881,33 @@ def test_finnish_young_stand_energy_wood_does_not_use_swedish_slash(rule_id):
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+def test_rest_of_world_extruded_clay_brick_keeps_fired_product_and_mass():
+    rule_id = "bp-407be6f4c6ec0b8b"
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (exchange,) = [exc for exc in result.value.data[0]["exchanges"] if exc["type"] == "technosphere"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Brick, at plant",
+        "RER",
+        "kilogram",
+        2,
+    )
+    assert len(result.value.data) == 1
+    assert doc.data == original
+
+
+@pytest.mark.parametrize("rule_id", ("bp-37db4201cde5e318", "bp-f47e0bfd6e19748a"), ids=("moulded", "extruded"))
+def test_ecuadorian_fired_bricks_do_not_convert_to_unfired_light_clay(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
