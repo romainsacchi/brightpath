@@ -21994,10 +21994,11 @@
       }
     },
     "bp-09da87e1b5955454": {
-      "disposition": "pending",
-      "family": "glycerine concentration at the esterification plant",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "glycerine coproduct on the modelled pure-product basis",
       "fingerprint": "5c42cb1edfa69e331616984197e7e44c9d5cecad3efb6fbb6108e12bcfcd733d",
-      "reason": "Both inventories derive glycerine from soybean oil during methyl-ester production. The source reference is dry glycerine. The native description gives a mass without specifying the purity or the purification stage at the plant gate.",
+      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The legacy Brazilian model has older crop, oil milling and heat inputs and uses US coproduct prices for its economic split. Preserve the amount. This is a match to the modelled product, not a measured purity specification or an endorsement of impact equivalence. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.28, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=502.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 10},"identity": ["esterification of soybean oil","glycerine","BR","kilogram"],"inventory_sha256": "8f7a423132eceefe92e65aa91630b944f71c179a6d4263cdd1dcca19798697bd","metadata_sha256": "e5c42246566ec5a17918ea20a2879c43d378b9ab1fd0ce13a011ef49cb8a0849","reference_outputs": [[1.0,true]]
         },
@@ -110512,10 +110513,11 @@
       }
     },
     "bp-2fc10ba4c9ffa7a1": {
-      "disposition": "pending",
-      "family": "glycerine concentration at the esterification plant",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "glycerine coproduct on the modelled pure-product basis",
       "fingerprint": "d26ef1555f35e20eec7b026f566c6e530b12286e72141b5b9f1194de975d488b",
-      "reason": "Both inventories derive glycerine from soybean oil during methyl-ester production. The source reference is dry glycerine. The native description gives a mass without specifying the purity or the purification stage at the plant gate.",
+      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The legacy US model has more varied boiler fuels, older crop and oil milling inputs, a different catalyst inventory and an economic coproduct split. Preserve the amount. This is a match to the modelled product, not a measured purity specification or an endorsement of impact equivalence. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.25, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=499.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["esterification of soybean oil","glycerine","US","kilogram"],"inventory_sha256": "db5bc1a125e9d7dcad617593fe6fada0d998ee69036a95c420ccf952a018f29a","metadata_sha256": "aa5f37b6bfc02dd842ecf510a3d42643d425ee2aefc526dc32b41828701f9152","reference_outputs": [[1.0,true]]
         },
@@ -344957,9 +344959,9 @@
     },
     "bp-93122109eb8b07cc": {
       "disposition": "pending",
-      "family": "glycerine concentration at the esterification plant",
+      "family": "rest-of-world glycerine has no reviewed geographic proxy",
       "fingerprint": "75fc64c99d0852d989eaf016e7b6bac6f850adf23eb9fb44db145232ca0fceb0",
-      "reason": "Both inventories derive glycerine from soybean oil during methyl-ester production. The source reference is dry glycerine. The native description gives a mass without specifying the purity or the purification stage at the plant gate.",
+      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The grade is no longer in question. This source uses a broad Rest-of-World energy and feedstock supply, not simply a copy of the BR background. The single-country candidate does not document a representative substitution for that mix. Keep pending for a suitable geographic proxy. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.28, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=502.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 64},"identity": ["esterification of soybean oil","glycerine","RoW","kilogram"],"inventory_sha256": "bbc7a21613f8a59614a9f80671922aa60fcdaa3a30d70a4cf80c61fc962a0a73","metadata_sha256": "6c77a079a64ef5dda067337ab570b7a22fb269ad684049fc0c22458abc361c67","reference_outputs": [[1.0,true]]
         },
@@ -353655,10 +353657,11 @@
       }
     },
     "bp-9731ee1961193db7": {
-      "disposition": "pending",
-      "family": "glycerine concentration at the esterification plant",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "glycerine coproduct on the modelled pure-product basis",
       "fingerprint": "be042d46ca7135fbbcbcbdaad96b7f086df0e91337a134898a2e99861c58ce20",
-      "reason": "Both inventories derive glycerine from palm oil during methyl-ester production. The source reference is dry glycerine. The native description gives a mass without specifying the purity or the purification stage at the plant gate.",
+      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The legacy model uses Dutch electricity as a proxy for Malaysian electricity, older palm cultivation and oil milling, and an economic coproduct split. Preserve the amount. This is a match to the modelled product, not a measured purity specification or an endorsement of impact equivalence. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.20, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=493.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 9},"identity": ["esterification of palm oil","glycerine","MY","kilogram"],"inventory_sha256": "bd09b7460c221be48c61dfa3d89cc172f40979e1fc1ae14067c2505fe04621f9","metadata_sha256": "da29feae2ad58e193ea327efa3d91587fb9637f44da0461314434a1bcc4bdc50","reference_outputs": [[1.0,true]]
         },
@@ -498054,9 +498057,9 @@
     },
     "bp-d6841441db21346d": {
       "disposition": "pending",
-      "family": "glycerine concentration at the esterification plant",
+      "family": "rest-of-world glycerine has no reviewed geographic proxy",
       "fingerprint": "64c00d65101b0c1f86fe06d97ba038461cf21eb7654580b90d59f5212b7402fb",
-      "reason": "Both inventories derive glycerine from palm oil during methyl-ester production. The source reference is dry glycerine. The native description gives a mass without specifying the purity or the purification stage at the plant gate.",
+      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The grade is no longer in question. This source uses a broad Rest-of-World energy and feedstock supply, not simply a copy of the MY background. The single-country candidate does not document a representative substitution for that mix. Keep pending for a suitable geographic proxy. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.20, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=493.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 69},"identity": ["esterification of palm oil","glycerine","RoW","kilogram"],"inventory_sha256": "ac67d749e5b2edb89628d3ad2ceea219f26d06c3c52e6b0b903187311d6893a4","metadata_sha256": "69a07cf804f07273ea6c2bebe184bcf9bfa392329fae96f52c8d48cf7ab54bae","reference_outputs": [[1.0,true]]
         },

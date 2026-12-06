@@ -18851,6 +18851,23 @@ consumers and all 44 downstream inventories identified in the archive.
 `Caucharí–Olaroz operating report, sections 15.5.1 and 18.3.2 <https://www.sec.gov/Archives/edgar/data/1440972/000106299326005797/exhibit99-1.htm>`_,
 `Caucharí–Olaroz feasibility report, section 21.3.2 <https://www.sec.gov/Archives/edgar/data/1440972/000119312518012399/d478086dex9951.htm>`_.
 
+The Brazilian and US soybean-oil plants and the Malaysian palm-oil plant
+map to the corresponding glycerine coproduct in UVEK. The original
+bioenergy report models pure glycerine, and its coproduct yield and
+allocation reproduce the main inputs of the native processes. This
+matches the recorded dry kilograms at the esterification plant, not an
+unspecified crude-glycerine solution or a delivered market. The older
+native models retain their own economic allocation, crop supply, and
+energy mix. The Malaysian model uses Dutch electricity as a proxy.
+In a supplier-only EF 3.1 screen, the Brazilian and US models had water-use
+scores about 42 and 14 times the source scores, respectively. The Malaysian
+model used about 2.2 times the non-renewable energy resources. The mapping
+preserves the product and the amount, not these background scores.
+The two Rest-of-World sources have a broader supply mix and remain
+pending a representative geographic replacement.
+`Jungbluth et al., section 17.3, glycerine composition <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467>`_,
+`Tables 17.20, 17.25 and 17.28, palm and soybean esterification inventories <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=493>`_.
+
 The European calcium chloride output from epichlorohydrin production now
 uses the UVEK coproduct from the same allyl chloride process, not
 calcium chloride from soda production. The source describes a slurry but
