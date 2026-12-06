@@ -22964,6 +22964,18 @@ refinery, crude supply, energy and coproduct allocation. It does not
 establish a specific sulfur or viscosity grade and adds neither delivery
 nor combustion.
 
+Four solution-polymerized polybutadiene producers cannot default to the
+native European aggregate. The UVEK reference matches the legacy
+PlasticsEurope profile retained through ecoinvent 3.11. Its historical
+documentation describes graft-based production. The 3.12 records
+explicitly model solution polymerization, with a separate solvent
+input and regional material and utility suppliers. The update preserves
+the broad product family, not an exact production route. The rejected
+links have the same kilogram unit and plant-gate boundary but do not
+establish the specified route. Delivered markets remain separate.
+`Legacy polybutadiene inventory, technology description <https://ecoquery.ecoinvent.org/3.8/undefined/dataset/230280>`_,
+`ecoinvent 3.12 change report, section 5.4.2 and table 17 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=68>`_.
+
 The Russian and North American hard-coal markets use native regional
 storage inventories. Russia uses the native Russian supply. For North
 America the US supply represents the dominant producer in the source
@@ -24174,9 +24186,24 @@ delivery totals match the earlier reviewed market in aggregate, but the
 native box model covers manufacturing and incoming material transport,
 not distribution of finished boxes. The plant-gate approval does not
 remove that delivery requirement.
+
+SHIFT6m printed matter (4128) is also outside that approval. Its original
+offset-printing inventory buys finished boxes from a European market.
+The separate transport services are for paper and ink, not the boxes.
+Box freight, including lorry, rail and barge, accounts for about 0.5%
+of climate impact and at most 1.1% of any indicator in a screen of
+15 matched positive background inputs. Replacing the entire box supplier
+changes freshwater ecotoxicity by about 19% and land use by about 14%
+on the same basis. These are not full-system results. Adding a generic
+road shipment alone would not address the production difference.
+The published 55 km European route is for packaging sent to food
+producers, not a distance observed for this printer or for the two
+rest-of-world uses.
 `FEFCO corrugated box system boundaries <https://www.fefco.org/lca/methodology-questions/boundaries>`_,
 `FEFCO European box inventory, table 4 <https://www.fefco.org/lca/data>`_,
-`CLIC archive, records 1695 and 4559 <https://zenodo.org/records/24278693>`_.
+`FEFCO comparative study, appendix 2 <https://cccabox.org/pdfs/FEFCO-LCA-2022-Ramboll-Study.pdf#page=91>`_,
+`SHIFT6m process LP:Printed matter <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`CLIC archive, records 1695, 4128 and 4559 <https://zenodo.org/records/24278693>`_.
 
 The rest-of-world average-glue glulam switches from the Swiss candidate
 to the European factory. The source copies a German mill design that uses

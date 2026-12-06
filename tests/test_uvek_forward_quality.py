@@ -991,6 +991,24 @@ def test_regional_fuel_oil_preserves_generic_distillate_and_residual_supply_by_m
     ]
 
 
+def test_legacy_polybutadiene_aggregate_does_not_replace_solution_polymerization():
+    rejected = (
+        "bp-141ce430df0efac8",
+        "bp-33879e1631c7fb62",
+        "bp-925bae4b22bbca98",
+        "bp-e53088c6feed4a40",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound_mixtures():
     approved = ("bp-0324b1030351d676", "bp-9f8b61ef7c85b56a")
     rejected = (
