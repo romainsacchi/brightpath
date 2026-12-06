@@ -6792,7 +6792,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
             )
         ],
         pytest.param("bp-425e83aab0494a65", "reject", id="peruvian-low-sulfur-diesel-grade"),
-        pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
+        pytest.param("bp-0585e34adb93af3f", "reject", id="us-boiling-water-reactor-changes-plant-scope"),
         pytest.param("bp-51f22b672bf6a6ff", "reject", id="chinese-pressure-water-reactor-changes-cooling-scope"),
         *[
             pytest.param(rule_id, "reject", id=f"polyol-grade-{grade}")
@@ -16940,3 +16940,29 @@ def test_old_solvent_rare_earth_molybdenum_and_brine_recipes_remain_blocked():
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_named_boiling_water_generation_does_not_use_other_region_plant_proxies():
+    us = (
+        "bp-84cd20d511523861",
+        "bp-a5fe71cae06fee0c",
+        "bp-dc6454b3927c8fb5",
+        "bp-fb1fc16f383a5d7c",
+        "bp-7c8046edbb88dcc3",
+        "bp-0585e34adb93af3f",
+    )
+    other = ("bp-219063a93ae81de4", "bp-393b8e47fe2f85e5", "bp-f84a9a8a60006e9b")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in us + other))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == set(us + other)
+    assert all(issue.details["disposition"] == "reject" for issue in issues.values())
+    assert all("national US candidate" in issues[key].message for key in us)
+    assert all("do not agree on any" in issues[key].message for key in other)
