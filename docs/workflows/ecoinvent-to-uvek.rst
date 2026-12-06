@@ -11894,17 +11894,26 @@ releases for the selected route.
 `Barium carbonate production patent US4383936A, example 1 <https://patentimages.storage.googleapis.com/39/a0/c5/feec5b2c32e245/US4383936.pdf#page=5>`_,
 `U.S. EPA inorganic chemicals waste assessment, printed p. 102 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`_.
 
-The copper scrap recycling inventory (4477) buys barium sulfide
-directly. The RAWCLIC source register traces this route to Zhang et al.'s
-study of Chinese copper production. Ontario's design separates the
-saleable black ash from solution and sludge used on site. The copper
-workbook does not identify which commercial form it buys. A focused helper would
-need to match the active mass and document the treatment and releases
-for that form. UVEK's barium sulfide emission to water is not a supplier.
+The copper scrap recycling inventory (4477) labels its mould-release
+input barium sulfide. The corresponding TianGong NGL process lists
+barium sulfate. Its recorded amounts per tonne reproduce the original
+workbook's sulfate dose, acids, fluxes, utilities and several emissions
+per kilogram. The same comparison identifies gelatin and thiourea
+where the workbook uses a general organic chemicals market and
+ammonium thiocyanate. These are three foreground supplier issues, not
+generic mappings between different chemicals.
+
+Copper castings can use natural barite or precipitated barium sulfate
+in the mould coating. The source does not establish which powder was
+purchased or its grade. The native UVEK mining proxy does not document
+the necessary purity or particle size. The audit and runtime now flag
+all three exchanges on this exact inventory. The archived amounts
+are unchanged, and no generic supplier or helper is approved.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 26 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC supporting workbook, ProductionRoutes_Details row 90 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `Zhang et al., primary and secondary copper production <https://doi.org/10.1016/j.eiar.2022.106855>`_,
-`Ontario Ministry of Northern Development and Mines, IMBP016, Tables 20, 21 and 31 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf#page=45>`_.
+`TianGong LCA Data Working Group, NGL secondary copper inputs and outputs <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_,
+`Liu et al., barium sulfate in copper mould release <https://enfijournals.enfi.com.cn/lsky/article/abstract/20220303>`_.
 
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses

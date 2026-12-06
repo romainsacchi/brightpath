@@ -2728,6 +2728,111 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "basis": "The exact 0.045 g dose per kilogram of refined copper is gelatin in the matching TianGong NGL copper inventory. The same tonne-to-kilogram conversion reproduces the surrounding fluxes, acids, utilities and several emissions in the RAWCLIC workbook. This organic chemical basket is not a technical gelatin supply. A dedicated inventory still needs a suitable technical grade, feedstock, allocation and wastewater treatment.",
+      "evidence": [
+        "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (NGL secondary copper inventory, per tonne of refined copper)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap, rows 20–38)",
+        "https://doi.org/10.1016/j.eiar.2022.106855 (secondary-copper production survey)"
+      ],
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 4.5e-05,
+      "links": [
+        {
+          "consumer_id": 4477,
+          "consumer_publication": 6678,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0153",
+            "identity": [
+              "copper production and refining, cathode, from scrap recycling",
+              "copper, cathode",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "basis": "The exact 0.075 g dose per kilogram of refined copper is thiourea in the matching TianGong NGL copper inventory. The workbook selects ammonium thiocyanate. The compounds are structural isomers with the same formula and mass, but this does not make one a supply of the other. A proxy still needs documented thiourea production and its sulfur-bearing residues.",
+      "evidence": [
+        "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (NGL secondary copper inventory, per tonne of refined copper)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap, rows 20–38)",
+        "https://doi.org/10.1016/j.eiar.2022.106855 (secondary-copper production survey)"
+      ],
+      "archived_identity": [
+        "market for ammonium thiocyanate",
+        "ammonium thiocyanate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 7.5e-05,
+      "links": [
+        {
+          "consumer_id": 4477,
+          "consumer_publication": 6678,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0153",
+            "identity": [
+              "copper production and refining, cathode, from scrap recycling",
+              "copper, cathode",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "basis": "The exact 0.0603 kg dose per kilogram of refined copper is barium sulfate in the matching TianGong NGL copper inventory, not barium sulfide. Use the direction and bulk chemical identity from the source, not its elementary-flow classification. Powdered sulfate serves as a casting mould release agent. Published facilities use natural barite or precipitated sulfate to meet specified purity and particle size. The coarse UVEK mining estimate has no verified grade or finishing for this exchange. Do not activate a sulfide recipe or use a natural-resource input as a substitute for the supplied powder.",
+      "evidence": [
+        "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (NGL secondary copper inventory, per tonne of refined copper)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap, rows 20–38)",
+        "https://doi.org/10.1016/j.eiar.2022.106855 (secondary-copper production survey)",
+        "https://enfijournals.enfi.com.cn/lsky/article/abstract/20220303 (Liu et al., barium sulfate in copper smelting)",
+        "https://www.collectionscanada.gc.ca/obj/s4/f2/dsk3/ftp04/nq20567.pdf#page=26 (natural barite as anode mould coating)",
+        "https://www.fx361.com/page/2021/1222/14511564.shtml (precipitated sulfate in copper anode casting)"
+      ],
+      "archived_identity": [
+        "market for barium sulfide",
+        "barium sulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0603,
+      "links": [
+        {
+          "consumer_id": 4477,
+          "consumer_publication": 6678,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0153",
+            "identity": [
+              "copper production and refining, cathode, from scrap recycling",
+              "copper, cathode",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "basis": "The separate organic input at RAWCLIC row 56 points to gelatin in the source copper inventory. The published mass agrees after the same scaling used for neighboring refining inputs. Do not use the generic commodity-organics basket or combine this input with thiourea. A supply still needs a documented technical gelatin grade, feedstock, coproduct handling and wastewater model.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro rows 48, 52–57)",

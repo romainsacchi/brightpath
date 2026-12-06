@@ -224,8 +224,8 @@
       "name": "ecoinvent-3.12-cutoff-to-uvek-2025-supplier-quality",
       "path": "uvek/ecoinvent-3.12-to-uvek-2025-quality.json",
       "schema_version": 1,
-      "sha256": "7ac2aafdb66cc42accc827cdbbe8187b2a774df2882a9879c80fd284821d32c8",
-      "size": 79027686,
+      "sha256": "2a3d670b412ca4b3caff001b3b3bda02ec7fc89b9aa6ffef59efafd90b226457",
+      "size": 79028166,
       "source_id": "ecoinvent-3.12-cutoff",
       "status": "active",
       "target_id": "uvek-2025-cutoff"

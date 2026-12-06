@@ -2043,6 +2043,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [33, 47],
             ["natural-gas heat value", "strontium carbonate"],
         ),
+        (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4599, 6800, [11], ["fill a quarry"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
