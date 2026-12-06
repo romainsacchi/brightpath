@@ -70215,10 +70215,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "same cladding hardware with different specified glazing",
+      "disposition": "reject",
+      "family": "different thermal specification and glazing treatment in aluminium cladding",
       "fingerprint": "37e9c04a3791177fac40481c051a0780108a0ec085f9d499d48b4af1ed67fefc",
-      "reason": "The references model the same cladding design per square metre and use matching metal and glass area. The native revision specifies triple glazing at 0.6 W/m²K. Ecoinvent supplies triple glazing below 0.5 W/m²K. Check the thermal equivalence and the intended glazing specification for the finished façade.",
+      "reason": "Both references supply the same crossbar-and-pole aluminium facade design per positive square metre. The source specifies new triple glazing below 0.5 W/m²K and models the same grade at end of life. The native QualiBOB update instead uses the 0.6 W/m²K glazing and its Swiss disposal chain. This changes the stated window thermal specification and the modeled fate of its used panes, not merely the label on the aluminium frame. The legacy native below-0.5 glazing is not a valid drop-in fix: its production waste conflicts with its documented manufacturing loss and the Swiss disposal candidate does not reproduce the source global treatment mix. Do not use the same-area substitution for this grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and glass supplier inventories, and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf (Part XXVI, glazing composition and manufacturing loss).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 54},"identity": ["cladding production, crossbar-pole, aluminium","cladding, crossbar-pole, aluminium","RoW","square meter"],"inventory_sha256": "9b59dc0bb323bf5bb47b2727adeee23512d8ef4e9867a1ebd1b51aa1cc6fed15","metadata_sha256": "c697475b333dcd14682a4352d31865bda29fd9e4b0a52c345f1bbec352b15251","reference_outputs": [[1.0,true]]
         },
@@ -451717,10 +451717,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "same cladding hardware with different specified glazing",
+      "disposition": "reject",
+      "family": "different thermal specification and glazing treatment in aluminium cladding",
       "fingerprint": "59edcbd04539862a99580715de7d2ff726801c95806c606daa0143a6159d1eca",
-      "reason": "The references model the same cladding design per square metre and use matching metal and glass area. The native revision specifies triple glazing at 0.6 W/m²K. Ecoinvent supplies triple glazing below 0.5 W/m²K. Check the thermal equivalence and the intended glazing specification for the finished façade.",
+      "reason": "Both references supply the same crossbar-and-pole aluminium facade design per positive square metre. The source specifies new triple glazing below 0.5 W/m²K and models the same grade at end of life. The native QualiBOB update instead uses the 0.6 W/m²K glazing and its Swiss disposal chain. This changes the stated window thermal specification and the modeled fate of its used panes, not merely the label on the aluminium frame. The legacy native below-0.5 glazing is not a valid drop-in fix: its production waste conflicts with its documented manufacturing loss and the Swiss disposal candidate does not reproduce the source global treatment mix. Do not use the same-area substitution for this grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and glass supplier inventories, and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf (Part XXVI, glazing composition and manufacturing loss).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 31},"identity": ["cladding production, crossbar-pole, aluminium","cladding, crossbar-pole, aluminium","RER","square meter"],"inventory_sha256": "a1e5dbe09047c9be98c44960aab8d14bf21d69d21e6b0351b8a07544312c2322","metadata_sha256": "bda0419b635107e56356b5d42d214b5cfaf723943da62b3a0315eb4e78d677e9","reference_outputs": [[1.0,true]]
         },

@@ -231,6 +231,23 @@ def test_generic_rest_of_world_iron_pellets_use_global_producer_without_rescalin
     )
 
 
+def test_aluminium_cladding_does_not_change_specified_glazing_or_disposal():
+    keys = ("bp-bbb0f69d9e70009e", "bp-1a6bce1ea202e6b3")
+    exchanges = [{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys]
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+        and issue.details["disposition"] == "reject"
+        and "thermal specification" in issue.message
+    } == set(keys)
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

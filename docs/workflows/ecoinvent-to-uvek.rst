@@ -25737,7 +25737,13 @@ construction alone remains blocked.
 The review retains the factory-gate double glazing with the same visible area
 and thermal performance. The triple-glazing candidate assigns more than
 half its glass input to production waste despite the documented seven-percent
-loss, so it stays blocked. The lean concrete links that specify ZN/D cement
+loss, so it stays blocked. The aluminium crossbar-and-pole cladding links
+also stay blocked. The two inventories have the same aluminium facade design,
+but the source specifies glazing below 0.5 W/m²K and models that grade's
+end of life. The native update uses 0.6 W/m²K glass and Swiss disposal.
+The old native glass inventory of the specified grade cannot be used to
+repair the cladding without resolving its production waste and disposal.
+The lean concrete links that specify ZN/D cement
 stay blocked because the proposed native matches use other binders. The
 retained mastic asphalt links use the same mix and manufacturing boundary
 with different power and heat assumptions.
