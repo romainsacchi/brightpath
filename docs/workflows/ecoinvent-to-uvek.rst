@@ -22669,10 +22669,25 @@ for alfalfa-grass or for ryegrass and clover grown as catch crops. The catch
 crop links lose the rotation and growing schedule even when both references
 are on a dry-matter basis. The South African alfalfa-grass producer also uses
 a fresh-mass reference, unlike the native dry-matter reference.
-It blocks links that replace sweet corn with mature
-grain or add milling to a raw crop. The Swiss maize link remains pending
-because a kilogram at 16% moisture contains less grain dry matter than a
-kilogram at 14% moisture. The Spanish unheated strawberry link is also
+It blocks links that replace sweet corn with mature grain or add milling
+to a raw crop. Eleven Swiss wheat, maize and organic feed-pea links
+remain pending. Their source supplies harvested grain at 16% moisture
+without storage or drying. The native suppliers include a drying service
+and deliver at 15%, 14% or 13% moisture. A dry-mass conversion by itself
+would add a service outside the source boundary. The wheat candidates
+also pool growing regions and seasons that the newer source separates.
+`Agroscope, regional Swiss crop inventories <https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950>`_.
+
+The older German, French and Spanish pea records have closer native
+regional candidates, but those candidates omit the explicit irrigation
+in ecoinvent. The earlier Swiss organic pea approval also omitted its
+irrigation service despite matching the crop and 13% moisture. All four
+links are blocked. The modern Swiss rainfed farm records are a
+different case, with no irrigation and a boundary before drying.
+`Ecoinvent 3.6 change report, irrigation modelling <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126>`_,
+`Ecoinvent Swiss organic pea inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/203/documentation>`_.
+
+The Spanish unheated strawberry link is also
 pending. The unusually large polyethylene disposal quantity in the local
 UVEK inventory also appears in the
 `published inventory report, Figure 18 <https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=48>`_.

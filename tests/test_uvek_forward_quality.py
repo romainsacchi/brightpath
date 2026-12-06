@@ -559,6 +559,30 @@ def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
     assert all(decisions[key]["disposition"] == "keep" for key in ("bp-1001fdf1a6a2bcf1", "bp-389dc186ea4ec558"))
 
 
+def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    rejected = {
+        "bp-5ee416f828a49863",
+        "bp-6a922a48e31d8110",
+        "bp-c503312af52a15e3",
+        "bp-6927a4eae6ea1e7a",
+    }
+    family = "Swiss harvested grain versus dried UVEK supply"
+    drying = {key for key, entry in decisions.items() if entry.get("family") == family}
+    assert len(drying) == 11
+    expected = dict.fromkeys(rejected, "reject") | dict.fromkeys(drying, "pending")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(expected)))
+    before = deepcopy(original.data)
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == expected
+    assert original.data == before
+
+
 def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
     expected = {
         "acetic acid grade unconfirmed for native butane oxidation": 4,

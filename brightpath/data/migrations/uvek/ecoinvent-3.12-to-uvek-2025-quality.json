@@ -45429,10 +45429,13 @@
       }
     },
     "bp-142d89709609798a": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "86276e9f9936ba5da8f86e9cac4c2abb73c770cd1d544a542b7e2c50382711db",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 238,"production": 1,"technosphere": 36},"identity": ["wheat grain production, spring, conventional, hill region","wheat grain","CH","kilogram"],"inventory_sha256": "7c9de46fa9039c14c613ade6729a0417de3d01f1f155bfa2c9bd4b26eeed62c8","metadata_sha256": "c7b0791c0d936d8b13b48a5a6626a51624ba704da2d21119a81fa8c0ad2e43a9","reference_outputs": [[1.0,true]]
         },
@@ -104627,10 +104630,13 @@
       }
     },
     "bp-2d674fadd2e2f6ad": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Maize drying", "Maize drying", "CH", "kilogram"], "inventory_sha256": "3a78b0780908cc7a5fb50173941b4ec4ce13354f6f44bdc886ad27be5b7807ad", "metadata_sha256": "b65eecab0d3a8b6927a5c23aa3024b674e6747a3e4ae207c03b2ad0fa6517266", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "410c096707ba4ee6cd849353636bbc75e9760ccfee3425427daab53026fe06bc",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 14%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 14% moisture and directly consumes Maize drying. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 125,"production": 1,"technosphere": 28},"identity": ["maize grain production, conventional, plain region","maize grain","CH","kilogram"],"inventory_sha256": "2a0773e7e44d2c82cb85c805fbcede7f145fa6c4e1fd40c94f9d839a0a206c13","metadata_sha256": "ede2ac7cb69a4bc34f224ae72109212e601b6b56f01a9b656e1f0629350865e5","reference_outputs": [[1.0,true]]
         },
@@ -178054,10 +178060,13 @@
       }
     },
     "bp-4bd29b9e5638748a": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "40fe32399b42265b352b99c0104132cf43ab81d65ef4b306545331b559850e44",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 356,"production": 1,"technosphere": 41},"identity": ["wheat grain production, winter, conventional, mountain region","wheat grain","CH","kilogram"],"inventory_sha256": "3ec75697db5dcb12d7d904c2aa01fb14774bbbb6c3826237f42d0614b5c7a4fa","metadata_sha256": "3b34616aa2e63c7300dab78d015a7a9ec4cd38aab4ee7d7c8dbfe7c0706abf2c","reference_outputs": [[1.0,true]]
         },
@@ -222584,10 +222593,14 @@
       }
     },
     "bp-5ee416f828a49863": {
-      "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "dependency_witnesses": [
+        {"role": "source", "identity": ["market for irrigation", "irrigation", "DE", "cubic meter"], "inventory_sha256": "91b7c86adc3ef2eb9290c2c265aa48b94d207fb416e4308ed431a2b63344238b", "metadata_sha256": "57e98a20fda27d1bd1990ef69da937c436d3c4bd821564af525f4e6cdb0a9f6b", "exchange_counts": {"production": 1, "technosphere": 2}, "reference_outputs": [[1.0, true]]},
+        {"role": "target", "identity": ["xx Protein peas conventional, Saxony-Anhalt, at farm", "xx Protein peas conventional, Saxony-Anhalt, at farm", "DE", "kilogram"], "inventory_sha256": "299448c720acba2592b82be7b9d81287f9e1d8f0f476f820c0a6f36945b4de49", "metadata_sha256": "4ce4c58a9925dbe845bcb22c07e325cacd8f1311c5502f9c064f9602f4ea63d9", "exchange_counts": {"biosphere": 33, "production": 1, "technosphere": 15}, "reference_outputs": [[1.0, true]]}
+      ],
+      "disposition": "reject",
+      "family": "legacy protein pea irrigation omitted by native supply",
       "fingerprint": "889cb9144b8c9f8178c100e15656b29e905d36e6f59dc78371cb7cf38a2d9a65",
-      "reason": "The source supplies protein peas from a distinct crop region. The Swiss farm proxy needs evidence for crop yield, moisture and field management.",
+      "reason": "The exact source has a positive DE irrigation service exchange. The existing Swiss proposal changes the region, and the closer native Saxony-Anhalt producer has the same output moisture but no irrigation service or direct irrigation water withdrawal. Neither is a reviewed equivalent for this irrigated crop boundary. A separate source-backed irrigation model would be needed before reconsidering. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 positive kilogram and irrigation references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126 (irrigation model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 18},"identity": ["protein pea production","protein pea","DE","kilogram"],"inventory_sha256": "d6b476fa3c2aaee7d688805c9a6bc78a731e2dabb496c031597a942cef40efd6","metadata_sha256": "06d7f04060847ac36413196ea83d063df1b809b3eec9c32d5d8e6c771b18be11","reference_outputs": [[1.0,true]]
         },
@@ -247543,11 +247556,13 @@
       }
     },
     "bp-6927a4eae6ea1e7a": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "protein pea harvest and feed grade",
+      "dependency_witnesses": [
+        {"role": "source", "identity": ["market for irrigation", "irrigation", "CH", "cubic meter"], "inventory_sha256": "21b9ee529e07054eb33c740e26011a47438444e906e62a4c9d517f8f4f0ee193", "metadata_sha256": "7511f92e7f78527637cc726d315a7567fc9f633fe0eb37f1bbc1f10f31665eca", "exchange_counts": {"production": 1, "technosphere": 3}, "reference_outputs": [[1.0, true]]}
+      ],
+      "disposition": "reject",
+      "family": "legacy protein pea irrigation omitted by native supply",
       "fingerprint": "151b8ae67d0db2ca0eb80b2cfa40af9055f44863382ba9c5e4d2a85772a45694",
-      "reason": "Both inventories supply the same Swiss farm-gate protein peas at 13% moisture and match the seed and manure quantities for the named farming system. UVEK uses different irrigation, background suppliers and freight.",
+      "reason": "The source and native Swiss organic peas both supply a positive kilogram at 13% moisture, but the exact ecoinvent source consumes Swiss irrigation. The native farm proxy includes grain drying and no irrigation service or direct irrigation water withdrawal. The earlier approval treated this as a modelling difference without noticing that the entire irrigation input was absent. It does not preserve the source water-service boundary. A separate source-backed irrigation model would be needed before reconsidering. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 positive kilogram and irrigation references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126 (irrigation model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 12},"identity": ["protein pea production, organic","protein pea, organic","CH","kilogram"],"inventory_sha256": "932d4b513eba7eeec3812f9c573a5cc6872255be7ac5a21f16bb7e013df10e6f","metadata_sha256": "7737808bed2bca20c340ebc3dbf35f487f429a2418cb1ad6be7371027b4d5aec","reference_outputs": [[1.0,true]]
         },
@@ -250636,10 +250651,14 @@
       }
     },
     "bp-6a922a48e31d8110": {
-      "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "dependency_witnesses": [
+        {"role": "source", "identity": ["market for irrigation", "irrigation", "FR", "cubic meter"], "inventory_sha256": "1714ab37ea282f6b87cd768e9e07d1ed6ddf90a6d21c695de9efa463f83e1a48", "metadata_sha256": "d2a6a230f3cbf6ae3cc1f88356c9c9eac0cfe32c0fe936a3620a46763f9c1a1e", "exchange_counts": {"production": 1, "technosphere": 3}, "reference_outputs": [[1.0, true]]},
+        {"role": "target", "identity": ["xx Protein peas conventional, Barrois, at farm", "xx Protein peas conventional, Barrois, at farm", "FR", "kilogram"], "inventory_sha256": "9cca9992cf7481f527b8f69cc5eaa693c3506235740f8e4170546d057d69d785", "metadata_sha256": "13d174254a654f6c61698353626fc685fb58315bdc0be1b68b63f206e81eb734", "exchange_counts": {"biosphere": 37, "production": 1, "technosphere": 18}, "reference_outputs": [[1.0, true]]}
+      ],
+      "disposition": "reject",
+      "family": "legacy protein pea irrigation omitted by native supply",
       "fingerprint": "950137d6aa601ee571dc0bc43b8f3aa9a7de9eb4277e4b8be8972acef9539bc9",
-      "reason": "The source supplies protein peas from a distinct crop region. The Swiss farm proxy needs evidence for crop yield, moisture and field management.",
+      "reason": "The exact source has a positive FR irrigation service exchange. The existing Swiss proposal changes the region, and the closer native Barrois producer has the same output moisture but no irrigation service or direct irrigation water withdrawal. Neither is a reviewed equivalent for this irrigated crop boundary. A separate source-backed irrigation model would be needed before reconsidering. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 positive kilogram and irrigation references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126 (irrigation model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 20},"identity": ["protein pea production","protein pea","FR","kilogram"],"inventory_sha256": "8fa9d94982f29a85d41b8de4d7779d4140da532744dfeb77b9b1448db42ce0ae","metadata_sha256": "16977ded4d973cec8a6a1ca96e6016f3b4290a1a3f68e286a02544df3aa65287","reference_outputs": [[1.0,true]]
         },
@@ -325290,10 +325309,13 @@
       }
     },
     "bp-8ab1f5d522098eca": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "987485b11fd81d5ad6f578457fe18e4f89b80155aa5812b2274a4dc3cf4ea57e",
-      "reason": "Both references supply organic farm crops. The source records regional fodder peas at 16% moisture. The native farm stock uses 13%. A mass correspondence and the regional fodder grade still need evidence.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 13% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 9},"identity": ["protein pea, feed production, organic, plain region","protein pea, feed, organic","CH","kilogram"],"inventory_sha256": "b0e2ea80e63da87105d0626ca39be67dd2b15d82ff53777b42d0383819655a34","metadata_sha256": "3e66dedeeeffcb405388280e5666a664a2b5ae79c17fd210850e371d810c3f0c","reference_outputs": [[1.0,true]]
         },
@@ -378319,10 +378341,13 @@
       }
     },
     "bp-a24953c7caeaf6bb": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "7ae82db4f8ab42a7cec5026f78d17dc9a741ef04587d72a9e1c2391e833bab6d",
-      "reason": "Both references supply organic farm crops. The source records regional fodder peas at 16% moisture. The native farm stock uses 13%. A mass correspondence and the regional fodder grade still need evidence.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 13% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 9},"identity": ["protein pea, feed production, organic, mountain region","protein pea, feed, organic","CH","kilogram"],"inventory_sha256": "49facdbd4d558631e8c08c277c6eefdd0b1dc2483774f9d7670eda6c15fad499","metadata_sha256": "13a4344a53c8e5ff1849c7143d38df4c46dcbfa0f4ede6b9c6842ee760f0843b","reference_outputs": [[1.0,true]]
         },
@@ -395237,10 +395262,13 @@
       }
     },
     "bp-a957cda60f123f6b": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "e3723e677806853a957472de36fff8ec90fd5b20eeaa44cd2fe2db94a6964261",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["wheat grain production, spring, organic, hill region","wheat grain, organic","CH","kilogram"],"inventory_sha256": "d94ee8b642cb5aa59bad6bc83c5f236a6eae81d71e02413b69d63c909db921a4","metadata_sha256": "99a3d35b86331cc23bf0f3317a0cb71558d1eb4d388c6c15ec3cba269dcf3a27","reference_outputs": [[1.0,true]]
         },
@@ -411166,10 +411194,13 @@
       }
     },
     "bp-b08609665adee110": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "52beb5a76a3bd2c7c5dc0ec022b3eddd1233dcd246a2870ec8af3c95899aeccb",
-      "reason": "Both references supply organic farm crops. The source records regional fodder peas at 16% moisture. The native farm stock uses 13%. A mass correspondence and the regional fodder grade still need evidence.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 13% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 9},"identity": ["protein pea, feed production, organic, hill region","protein pea, feed, organic","CH","kilogram"],"inventory_sha256": "94ce6bce1928b02e48ade3a25808c6306eb8226c8872032318204b3cdf88b7a0","metadata_sha256": "76436e64a52554cdd011e1162934be41f3caf13c78d9d61fc44776cb1eb6a3b5","reference_outputs": [[1.0,true]]
         },
@@ -458256,10 +458287,14 @@
       }
     },
     "bp-c503312af52a15e3": {
-      "disposition": "pending",
-      "family": "protein pea harvest and feed grade",
+      "dependency_witnesses": [
+        {"role": "source", "identity": ["market for irrigation", "irrigation", "ES", "cubic meter"], "inventory_sha256": "ea6008249a621ebe53cbf28f7f31891c75a511e47437d7ec54c5e4a733b19853", "metadata_sha256": "7053253bf3c011755c053f4ee130142e9799abcb15195341a6067025734c9d0d", "exchange_counts": {"production": 1, "technosphere": 3}, "reference_outputs": [[1.0, true]]},
+        {"role": "target", "identity": ["xx Protein peas conventional, Castilla-y-Leon, at farm", "xx Protein peas conventional, Castilla-y-Leon, at farm", "ES", "kilogram"], "inventory_sha256": "8dd1bd624f1a1d45a9ccac2a871f2bda5b2310b7d4ba748f2dde474af6635b74", "metadata_sha256": "2d72b9afd2952a70b637006ef9404331cfe4b43ec7a46c087fc0b4043ba43999", "exchange_counts": {"biosphere": 33, "production": 1, "technosphere": 11}, "reference_outputs": [[1.0, true]]}
+      ],
+      "disposition": "reject",
+      "family": "legacy protein pea irrigation omitted by native supply",
       "fingerprint": "90e45e5ab86e428df0becee9a2059305e937876cfe3be518a5bf357595e809eb",
-      "reason": "The source supplies protein peas from a distinct crop region. The Swiss farm proxy needs evidence for crop yield, moisture and field management.",
+      "reason": "The exact source has a positive ES irrigation service exchange. The existing Swiss proposal changes the region, and the closer native Castilla-y-Leon producer has the same output moisture but no irrigation service or direct irrigation water withdrawal. Neither is a reviewed equivalent for this irrigated crop boundary. A separate source-backed irrigation model would be needed before reconsidering. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 positive kilogram and irrigation references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126 (irrigation model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 12},"identity": ["protein pea production","protein pea","ES","kilogram"],"inventory_sha256": "e4a1979bbe3e517823f4b13753408535188e8fc42042d3920f717f51538ca941","metadata_sha256": "5b47cc640940937741a58e55ab74c7ffae9b6fc7bcc9bc894b7a82bb872ef4e0","reference_outputs": [[1.0,true]]
         },
@@ -458561,10 +458596,13 @@
       }
     },
     "bp-c535e6b213c726b0": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "43a85ddf3aba8eb3623b49516148191e0c3faffcff07787c92bbc1e41fce14c3",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["wheat grain production, spring, organic, mountain region","wheat grain, organic","CH","kilogram"],"inventory_sha256": "dd9907d44919e366ff07d0ad178b77c7acac8209d74b04e63f4f8b8fbbdf594b","metadata_sha256": "6f356773765f8cacdaa9df065e6bf3dc48502cced33050945238e7c31cc805ca","reference_outputs": [[1.0,true]]
         },
@@ -497391,10 +497429,13 @@
       }
     },
     "bp-d66afb4bd5ee3d37": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "5d61e25d6b0d7bafd19bec82b3ff97f6eb8e950f0ea8990d19275d4fc8b7e1b6",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 238,"production": 1,"technosphere": 36},"identity": ["wheat grain production, spring, conventional, mountain region","wheat grain","CH","kilogram"],"inventory_sha256": "f238f2e0b3458cf86c2b99fcc167aac3cac35badf212b2bc71ced635c7c4d961","metadata_sha256": "5578a21113c51f7bb4d346b903137dbfca69e41e6faebb0c7b0e0e25566b326a","reference_outputs": [[1.0,true]]
         },
@@ -544242,10 +544283,13 @@
       }
     },
     "bp-eb52c06d9b63fc83": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "90839563bbf4877c1ffadb3d0324734172083ddf4ef3cf2ea79dcba17c8e135c",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 11},"identity": ["wheat grain production, winter, organic, mountain region","wheat grain, organic","CH","kilogram"],"inventory_sha256": "c048329def2968c6555adba93fdddcfe86f74a9f40fb08d72fe383566a0e0ae3","metadata_sha256": "3feb5838c0e59b19f2cf881332138699ee4532041ec0a529ff0e71c01a1fab01","reference_outputs": [[1.0,true]]
         },
@@ -578682,10 +578726,13 @@
       }
     },
     "bp-f9a06666b6417dcc": {
+      "dependency_witnesses": [
+        {"role": "target", "identity": ["Grain drying, low temperature", "Grain drying, low temperature", "CH", "kilogram"], "inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de", "metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5", "exchange_counts": {"biosphere": 5, "production": 1, "technosphere": 4}, "reference_outputs": [[1.0, true]]}
+      ],
       "disposition": "pending",
-      "family": "farm grain moisture and cultivation system",
+      "family": "Swiss harvested grain versus dried UVEK supply",
       "fingerprint": "cfff72d2616bb1bf7301e7f18f53eb0225488794ad1ee56b4cf3cee5c8b67ddf",
-      "reason": "The source grain is reported at 16% moisture and UVEK grain at 15%. The same kilogram changes the dry grain quantity. The existing rule needs a verified basis before use. The native national mix also needs comparison with the specified season and growing region.",
+      "reason": "The exact Swiss 3.12 crop supplies 16% moisture at harvest and explicitly excludes storage and drying. The native crop supplies 15% moisture and directly consumes Grain drying, low temperature. Normalizing dry matter alone still imports a service outside the source boundary. Keep this pair blocked unless a justified pre-drying crop proxy is available. Modelled cultivation region, seasonal system and the grade of the crop must also be preserved where material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 crop references and native drying input; https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950 (Swiss regional farm inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 356,"production": 1,"technosphere": 41},"identity": ["wheat grain production, winter, conventional, hill region","wheat grain","CH","kilogram"],"inventory_sha256": "ab1c69b0b80e8ba57188da085a0b400a95b54c043c4f63f47ec2f89e322bb54b","metadata_sha256": "be95de9b85c3f95928f4eda0c6b70cf59f1b46fcd2c7d42da586a5235e43ca72","reference_outputs": [[1.0,true]]
         },
