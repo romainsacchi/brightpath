@@ -8106,6 +8106,74 @@
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
         "https://iforest.sisef.org/pdf/?id=ifor2342-010#page=5 (functional unit and Tables 2 and 5, E1/P1 evaporation, spray drying and wastewater on the published tannin basis)"
       ]
+    },
+    {
+      "archived_identity": [
+        "market for transport, freight, conveyor belt",
+        "transport, freight, conveyor belt",
+        "GLO",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 9.920157308250898e-10,
+      "basis": "The two Chinese lead and zinc models inherit the same mining and concentration workbook row. The conveyor and the separate lorry are scaled by the same factor from the workbook to the archive. As written, this is about a millimetre of travel for one kilogram of freight per kilogram of refined metal. The workbook gives no moved mass, haul length, or installed belt length. Confirm whether the value is an allocated tonne-kilometre service or an equipment quantity before relinking. Preserve both demands and do not substitute air freight or installed belt for the transport service.",
+      "links": [
+        {
+          "consumer_id": 4629,
+          "consumer_publication": 6830,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0305",
+            "identity": [
+              "recovery of lead from zinc ore mining and zinc production, in china",
+              "lead, refined",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR5_Pb_CN_Smelting, rows 15–17)",
+        "https://zenodo.org/records/24278693 (archived exchange and allocation)",
+        "Exact read-only 3.12 market and electric conveyor producer, plus UVEK installed equipment reference."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for transport, freight, conveyor belt",
+        "transport, freight, conveyor belt",
+        "GLO",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.182249841281101e-09,
+      "basis": "The two Chinese lead and zinc models inherit the same mining and concentration workbook row. The conveyor and the separate lorry are scaled by the same factor from the workbook to the archive. As written, this is about a millimetre of travel for one kilogram of freight per kilogram of refined metal. The workbook gives no moved mass, haul length, or installed belt length. Confirm whether the value is an allocated tonne-kilometre service or an equipment quantity before relinking. Preserve both demands and do not substitute air freight or installed belt for the transport service.",
+      "links": [
+        {
+          "consumer_id": 5029,
+          "consumer_publication": 7230,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0705",
+            "identity": [
+              "zinc production, through smelting from zinc ore mining, in china",
+              "zinc, refined",
+              "CN",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR3_Zn_CN_Smelting, rows 15–17)",
+        "https://zenodo.org/records/24278693 (archived exchange and allocation)",
+        "Exact read-only 3.12 market and electric conveyor producer, plus UVEK installed equipment reference."
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [

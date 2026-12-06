@@ -9747,6 +9747,22 @@ minor. All three inventories pass with their identified dependencies.
 `Heavy machinery inventory model <https://link.springer.com/article/10.1007/s00170-026-18236-w>`_,
 `Installed conveyor inventory, Part XVIII, section 2 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_.
 
+Two Chinese lead and zinc inventories (4629 and 5029) inherit the same
+conveyor exchange from their shared concentration workbook. The archive
+scales the conveyor and lorry rows by the same factors as the source
+workbooks. As written, the conveyor demand is equivalent to moving one
+kilogram of freight about one millimetre per kilogram of refined metal.
+The original rows do not identify the mass moved, haul length or metres
+of belt installed. The audit and runtime now flag this exact exchange
+in both records. Keep the conveyor and separate lorry amounts unchanged
+while the intended unit is confirmed. The native installed belt is
+equipment, not a tonne-kilometre service. An independent quarry study
+documents conveyor electricity but excludes the installed equipment,
+so it cannot supply the complete replacement on its own.
+`RAWCLIC lead workbook, PR5_Pb_CN_Smelting row 15 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC zinc workbook, PR3_Zn_CN_Smelting row 15 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Slovenian quarry conveyor inventory, section 2.3 <https://doi.org/10.3390/app151910856>`_.
+
 The BAT4EVER Chilean sulphide and Australian oxide ore inventories
 reuse the complete native conveyor on the same metre basis. The
 original workbook reproduces both lengths and inventories mine

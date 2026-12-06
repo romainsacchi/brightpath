@@ -2062,12 +2062,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4599, 6800, [11], ["fill a quarry"]),
+        (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
         (4781, 6982, [1, 6], ["calcium fluoride coproduct", "P507"]),
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4986, 7187, [1, 4, 6, 11], ["amyl xanthate", "flotation frother", "pine oil dose", "streams overlap"]),
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
+        (5029, 7230, [6], ["equipment quantity before relinking"]),
     ],
 )
 def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, publication, exchange_indices, reasons):
