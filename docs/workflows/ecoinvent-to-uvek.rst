@@ -22382,8 +22382,12 @@ The cobalt approval applies to the two reviewed magnet alloy charges.
 The organic green manure links use the same field operations per hectare
 and distinguish the month of incorporation. UVEK uses an
 integrated-production seed proxy and a different land occupation label.
-The integrated-production field links remain open because UVEK includes
-mineral fertiliser and its application. Sprinkler irrigation supplies the
+The four integrated-production field links are rejected. UVEK applies
+30 kg of mineral nitrogen per hectare, includes broadcasting and freight,
+and models additional ammonia and higher nitrate and nitrous oxide
+releases. The ecoinvent catch crop receives no direct mineral fertiliser.
+The unfertilised UVEK organic inventories do not reproduce the integrated
+crop's nitrate balance. Sprinkler irrigation supplies the
 same volume of water to plants in both databases with different water
 sources and pumping energy.
 `Althaus et al., ecoinvent updates, §2.6.3

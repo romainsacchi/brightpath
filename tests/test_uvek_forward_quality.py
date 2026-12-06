@@ -7343,6 +7343,35 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_integrated_catch_crop_does_not_gain_a_mineral_nitrogen_application():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = {
+        "bp-dfb682a195a7c888": "Green manure organic, until January",
+        "bp-6fedf493a5a0c9a2": "xx Green manure organic, until February",
+        "bp-b1ddc8812857eefc": "Green manure organic, until march",
+        "bp-a73332a5d192df3e": "Green manure organic, until April",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.2} for key in approved))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (name, "hectare", 0.2) for name in approved.values()
+    ]
+
+    rejected = ("bp-ca3c48ad4e2ac0e2", "bp-312bc7f9b3beeca6", "bp-504011c7d5a3375d", "bp-0e46da927a5b2e42")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.2} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+    assert all("no direct mineral fertiliser" in issue.message for issue in blocked)
+
+
 def test_forestry_harvester_keeps_productive_hours_without_converting_the_native_year_label():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
