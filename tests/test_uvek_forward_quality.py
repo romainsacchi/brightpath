@@ -9878,6 +9878,46 @@ def test_clic_lithium_salt_variants_share_the_delivered_packed_lime_recipe():
     )
 
 
+@pytest.mark.parametrize("record,mining_amount", [(4721, 0.1267702110157606), (4722, 0.09664951617181979)])
+def test_gansu_matte_quicklime_approval_does_not_cover_mining_lime(record, mining_amount):
+    rule_id = "bp-aaad45c466e08242"
+    legacy = {"name": "market for lime, packed", "reference product": "lime, packed", "location": "RoW"}
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = (
+        row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if f"CLIC {record}, exchange 27" in " ".join(row["evidence"])
+    )
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchange = {**legacy, **approval["exchange_match"], "type": "technosphere", "unit": "kilogram"}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+    }
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), context))
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    actual = result.value.data[0]["exchanges"][1]
+    assert actual["name"] == "Quicklime, milled, packed, at plant"
+    assert actual["amount"] == exchange["amount"] and actual["comment"] == exchange["comment"]
+    assert doc.data == before
+
+    mining = {**exchange, "amount": mining_amount}
+    unreviewed = doc.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], mining]}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unreviewed
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_ferromolybdenum_uses_documented_pellets_and_quicklime():
     ore, lime = "bp-432926f797c65cd6", "bp-aaad45c466e08242"
     reviews = uvek_quality.load_uvek_quality_review()["decisions"]

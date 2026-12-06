@@ -10258,6 +10258,19 @@ lime grade and three receiving waste treatments remain open.
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
+The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
+carry two distinct packed-lime purchases. Bai et al. report one in
+beneficiation and the other in matte production. The TianGong
+matte inventory names calcium oxide at the same dose. Only the two
+matte-production exchanges use the existing Swiss packed quicklime.
+Their class-1 nickel scaling and recorded masses stay unchanged.
+The beneficiation lime is not identified by the matte evidence and
+stays blocked. The separate anode-plate lime purchase is also outside
+this approval.
+`Bai et al., supporting nickel inventory tables <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`TianGong high-nickel matte, calcium oxide input <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?stock=TGV020&uuid=8758c687-2be3-4f20-89e5-16d6a9ed529f&version=00.01.005>`_,
+`RAWCLIC nickel workbook, PR6 and PR7 rows 22 and 64 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
 The original studies give the same masses as the workbook's calcium
