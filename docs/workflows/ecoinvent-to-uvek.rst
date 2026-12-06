@@ -23736,6 +23736,23 @@ Retained gas links record the approximate fuel-use difference
 on a common energy basis. Reviewed passenger-car links preserve size, fuel type
 and Euro class, with differences in fuel blends recorded.
 
+Croatian oil-fired electricity without a specified heat output now uses the
+Croatian UVEK producer instead of the multinational UCTE mix. It supplies
+electricity at the plant and uses nearly the same fuel energy per kWh.
+The Danish and Croatian links that explicitly specify combined heat and
+power are blocked. The native conversion does not show that it assigns
+the same share of fuel and emissions to useful heat. In Croatia it is
+much closer to the source electricity-only fuel requirement than to the
+cogeneration requirement. No impact score is used as a pass threshold.
+`Jungbluth, oil power plants, section 4.3.7 and Table 4.5 <https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=28>`_.
+
+Swiss small-boiler heat uses the native 15 kW condensing boiler instead of
+the 300 kW candidate. The link preserves useful megajoules and does not
+apply the native boiler efficiency a second time. The Rest-of-World
+small-boiler link is blocked because the European-labelled candidate
+still uses a 300 kW Swiss boiler and Swiss gas.
+`Kägi et al., Life Cycle Inventories for Heating Systems, Figure 4 <https://www.bafu.admin.ch/dam/de/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=15>`_.
+
 For shared inventory models, the review checks the reference output, input
 functions, signed amounts and elementary flows by compartment. The review
 records geographic proxies in linked suppliers where these differ.

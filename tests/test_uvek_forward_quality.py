@@ -15281,14 +15281,35 @@ def test_indian_low_voltage_grid_review_preserves_the_information_loss_policy(lo
         )
 
 
-def test_oil_cogeneration_remains_pending_when_the_allocation_is_unclear():
-    selected = rule("bp-4492683215bab7b8")["source"]
-    original = foreground({**selected, "type": "technosphere", "amount": 2})
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert not result.succeeded and result.value is original and not result.report.changes
-    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert finding.details["disposition"] == "pending"
-    assert "allocates burdens between electricity and heat" in finding.message
+def test_specific_power_and_small_heat_matches_do_not_authorize_unmatched_chp_or_regional_boilers():
+    rows = {
+        "bp-5eeae2b55c031bc0": ("Electricity, oil, at power plant", "HR", "kilowatt hour", 2),
+        "bp-1db69b37cfd27b8f": ("Heat, natural gas, at boiler condensing modulating 15kW", "CH", "megajoule", 3),
+    }
+    exchanges = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (_, _, _, amount) in rows.items()
+    ]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    valid = foreground(*exchanges)
+    result = execute_background_migration(valid, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == list(
+        rows.values()
+    )
+
+    rejected = ("bp-4492683215bab7b8", "bp-1e508258af6e002c", "bp-d3b9df1ba0c7891d")
+    mixed = foreground(*exchanges, *({**rule(key)["source"], "type": "technosphere", "amount": 4} for key in rejected))
+    before = deepcopy(mixed.data)
+    result = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not result.succeeded and result.value is mixed and not result.report.changes
+    assert mixed.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
 
 
 def test_collected_wastewater_approval_does_not_extend_to_a_plant_gate_input():

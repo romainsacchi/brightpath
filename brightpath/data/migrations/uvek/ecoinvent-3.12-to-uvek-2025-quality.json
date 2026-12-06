@@ -80151,14 +80151,25 @@
       }
     },
     "bp-1db69b37cfd27b8f": {
-      "disposition": "pending",
-      "family": "useful heat fuel and delivery",
-      "fingerprint": "7c38088f9f4fdde0510d18eb98836b018548413d7cbafa88d46104fb8e8e3444",
-      "reason": "The source supplies heat from a condensing modulating boiler below 100 kW. The UVEK proxy represents a larger system. The delivery scale and distribution assumptions need verification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at boiler condensing modulating 300kW","Heat, natural gas, at boiler condensing modulating 300kW","CH","megajoule"],"inventory_sha256": "0cbbb0177c78c0e69e1b5c22cd82dad585dd666e1e602e83fc762c0174bac085","metadata_sha256": "1f63e63d4a011b5c8b6b725dbb811894ea0e120f63373ff26ffa71a6885f6117","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in boiler condensing modulating 15kW","Natural gas, burned in boiler condensing modulating 15kW","CH","megajoule"],"inventory_sha256": "fce290469adc238b8495abdb46bffea4299a765ad96c45552fb36d298cf67e13","metadata_sha256": "bccc9d5120ff17545c55d8d6595caf3d7276d99c003d6cf2733099056d54d3f3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","CH","megajoule"],"inventory_sha256": "afdf96ddb2b330279e3705341d77f6fd8c05866d2bc7e477555b79bcde74a14a","metadata_sha256": "f1787073bb3e36584df53e1e8d4c09d02aa0a3b31f27dd78bdb30ee8f246af64","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","CH","cubic meter"],"inventory_sha256": "f11fc61bc6973b2bdfd161bc64f7573ae3ab1002f819bc85ae6e28c982082086","metadata_sha256": "b895416a6f423e59df6536cd3b5304b161465a6a4f16e85613f3680980d42b75","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "useful heat from Swiss small condensing modulating gas boiler",
+      "fingerprint": "9201e7b2e550cf2c8abccf82b4ff36b48451e8b1f0ce09413691c96f08513ac6",
+      "reason": "Use the 15 kW residential boiler rather than the previous 300 kW network-heating candidate. Both source and replacement supply one positive useful megajoule from a small modulating condensing boiler connected to Swiss low-pressure gas. Neither delivers heat through a district network. The native model applies its own boiler efficiency once inside the useful-heat supplier, with a fuel requirement about seven percent lower on a common net-energy basis. Preserve the demand for heat; it is not fuel energy. Boiler size, load, operating electricity and upstream gas inventory differ. This is not an approval for a specified district heating network. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked fuel and equipment inventories. | https://www.bafu.admin.ch/dam/de/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=15 (Figure 4, Swiss boiler capacity and useful heat). | https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf#page=131 (Swiss residential reference boiler).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 3},"identity": ["heat production, natural gas, at boiler condensing modulating <100kW","heat, central or small-scale, natural gas","CH","megajoule"],"inventory_sha256": "0c12c5b969445582ae5b6c9a694daeca66dac472ef5e4e47e6c67c9fe0b9d300","metadata_sha256": "567a46fcabed79377fa545d1aee29e8d1b304b75c2c44a6390b291809f8547d4","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at boiler condensing modulating 300kW","Heat, natural gas, at boiler condensing modulating 300kW","CH","megajoule"],"inventory_sha256": "0cbbb0177c78c0e69e1b5c22cd82dad585dd666e1e602e83fc762c0174bac085","metadata_sha256": "1f63e63d4a011b5c8b6b725dbb811894ea0e120f63373ff26ffa71a6885f6117","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at boiler condensing modulating 15kW","Heat, natural gas, at boiler condensing modulating 15kW","CH","megajoule"],"inventory_sha256": "eb072b2cd933d00400a9a1f712399831211aa68d2b56dbd7564ccec1a51d7f9b","metadata_sha256": "1d5303d3249ab297115af65477039d4835bf0dcd60d65ccc6f269459b532ae43","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -81241,12 +81252,14 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 19},"identity": ["Oil power plant 500MW","Oil power plant 500MW","RER","unit"],"inventory_sha256": "0a09cf4780917a21172a1351ccbd5a2cc0580b0497b747628e82ab97952b4c0f","metadata_sha256": "299d343916c838a22dee2d2cbe990928556b7b923e4ad66c74f9995179f94262","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1},"identity": ["Disposal, lignite ash, 0% water, to opencast refill","Disposal, lignite ash, 0% water, to opencast refill","SK","kilogram"],"inventory_sha256": "2622fd87ff5dab0a3bbade18f8b72c4b8546a3307d91287715710bf1c487a6fd","metadata_sha256": "83a3dd70f7c3209870a445cb7e2d0db35d285e88fe7499b078b4f0741d953ab3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["electricity production, oil","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "9f4d9cbc44b49fc35aecfb8732692d5326b3b1e85e25c7422c77eb92c2550f97","metadata_sha256": "4994bb530b9dc830b0527483bf76f38a37b31533ded900aa6c0796d335861f23","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "heat allocation in oil-fired electricity under review",
+      "disposition": "reject",
+      "family": "unverified joint heat allocation in national heavy-fuel-oil electricity candidate",
       "fingerprint": "734e5e4ddfc88d7c0a97213e6b99e6edfe5b94cae980b84d8413110b4a028422",
-      "reason": "Both represent heavy-fuel-oil electricity in the same country. The source explicitly co-produces useful heat. The UVEK electricity inventory documents its fuel input and electrical efficiency. Evidence is still needed on how it allocates burdens between electricity and heat.",
+      "reason": "Both references supply heavy-fuel-oil electricity at the plant in the same country. Ecoinvent specifies a combined heat and power plant with a separate useful heat output and an explicit allocation factor. The native fuel-to-electricity conversion does not document a corresponding heat output or matching allocation. The native fuel demand is about 19% above the allocated CHP reference but is within about 1% of the electricity-only reference. The older public oil model does account for heat through an effective net efficiency. Its published country values do not reproduce the exact native conversion and cannot verify the current candidate. Reject unrestricted substitution for the specified CHP model. Do not conclude from an electricity-only name that none of the original fleet made heat. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked fuel and equipment inventories. | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=28 (section 4.3.7, legacy CHP treatment and country data).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["heat and power co-generation, oil","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "d159b403b5bf2f3496381bea2ea5a4aed9bf9c6d3943a5ba77d8bc9863254034","metadata_sha256": "8fe5bf154c8964fb322582c41bd386716042bed0992c46983c66c8626393cff3","reference_outputs": [[1.0,true]]
         },
@@ -171572,12 +171585,14 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 19},"identity": ["Oil power plant 500MW","Oil power plant 500MW","RER","unit"],"inventory_sha256": "0a09cf4780917a21172a1351ccbd5a2cc0580b0497b747628e82ab97952b4c0f","metadata_sha256": "299d343916c838a22dee2d2cbe990928556b7b923e4ad66c74f9995179f94262","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1},"identity": ["Disposal, lignite ash, 0% water, to opencast refill","Disposal, lignite ash, 0% water, to opencast refill","SK","kilogram"],"inventory_sha256": "2622fd87ff5dab0a3bbade18f8b72c4b8546a3307d91287715710bf1c487a6fd","metadata_sha256": "83a3dd70f7c3209870a445cb7e2d0db35d285e88fe7499b078b4f0741d953ab3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["electricity production, oil","electricity, high voltage","DK","kilowatt hour"],"inventory_sha256": "e92318ed83c80d287628c0c5807e51a63d31550098f9097c6eb91f46e8ea9de9","metadata_sha256": "376d6a0f3ea9a5ec685b7f2274dc1f5073fd0e826c27646f2b8f4790f0700a23","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "heat allocation in oil-fired electricity under review",
+      "disposition": "reject",
+      "family": "unverified joint heat allocation in national heavy-fuel-oil electricity candidate",
       "fingerprint": "5c48626fa572c81af0705fd70db35b1f20db28f0cc91c800914c5ec97e190ba2",
-      "reason": "Both represent heavy-fuel-oil electricity in the same country. The source explicitly co-produces useful heat. The UVEK electricity inventory documents its fuel input and electrical efficiency. Evidence is still needed on how it allocates burdens between electricity and heat.",
+      "reason": "Both references supply heavy-fuel-oil electricity at the plant in the same country. Ecoinvent specifies a combined heat and power plant with a separate useful heat output and an explicit allocation factor. The native fuel-to-electricity conversion does not document a corresponding heat output or matching allocation. The native fuel demand is about 15% below the allocated CHP reference and about a third below the electricity-only reference. Neither comparison verifies the current source heat allocation. The older public oil model does account for heat through an effective net efficiency. Its published country values do not reproduce the exact native conversion and cannot verify the current candidate. Reject unrestricted substitution for the specified CHP model. Do not conclude from an electricity-only name that none of the original fleet made heat. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked fuel and equipment inventories. | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=28 (section 4.3.7, legacy CHP treatment and country data).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["heat and power co-generation, oil","electricity, high voltage","DK","kilowatt hour"],"inventory_sha256": "fdd952faaa6839075a53ced35dd680f37db96c7f149fb16d626c43e5ce7d4c85","metadata_sha256": "7c65c5239974c590992ec46c89c577a339826b507a576ef7b327ceace7a90fd5","reference_outputs": [[1.0,true]]
         },
@@ -233748,6 +233763,7 @@
       }
     },
     "bp-5eeae2b55c031bc0": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["market for heavy fuel oil","heavy fuel oil","Europe without Switzerland","kilogram"],"inventory_sha256": "66a56eeb249eefc25d0e435c9ab3fdd6b1c1af4514f58be4a865b8025811b41f","metadata_sha256": "e19879a9bfc318aa67afed4ea6ffd995a56d014f671d0abde046741d90be63f2","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -233770,16 +233786,24 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","NL","kilowatt hour"],"inventory_sha256": "386745a282050b3f92fd71fe7cda6e9478a7e355cf38b41051a1a00ba14ff9a0","metadata_sha256": "c08e339cfc383f4203c6bd51772f875338a7b8336b5c4914763021a6427a160e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","PT","kilowatt hour"],"inventory_sha256": "9b77bbe2cf342be88330e277dbc02726a3b07287f4cc68e367d99087b5a82c64","metadata_sha256": "f25fdac66c608373d40bf4f2d3dbbdce9697b4909e7285ed61bc2ae58dc91642","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","UCTE","kilowatt hour"],"inventory_sha256": "d423ea2eb05a7134f8bca3e2e060a73ba6e1970eeae7c285b09c35d78321b24a","metadata_sha256": "76581958fc0f144e1fb21864ff98fa1a08a2d43c2383bcad297e86e881300122","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["heat and power co-generation, oil","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "d159b403b5bf2f3496381bea2ea5a4aed9bf9c6d3943a5ba77d8bc9863254034","metadata_sha256": "8fe5bf154c8964fb322582c41bd386716042bed0992c46983c66c8626393cff3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 78,"production": 1,"technosphere": 12},"identity": ["Heavy fuel oil, burned in power plant","Heavy fuel oil, burned in power plant","HR","megajoule"],"inventory_sha256": "d30507ee5d17d00c55ecf67a35377bef8b9bec2e9afeda449753b670a5fa5a5a","metadata_sha256": "35598f86f362aa769b835d930c9c3134066922eabff68f204635ed5c70f64bc3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256": "8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256": "d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "national generation versus regional plant mix",
-      "fingerprint": "e3b0c6d644baaa46e858a28ad8a18654121924a85532c639bcac4359ca2770cd",
-      "reason": "The ecoinvent inventory uses the operating and fuel assumptions of generation for a specified country or region. The native UCTE entry is linked to a weighted mix of plants from several countries. It changes the geographic generation and fuel basis of the result.",
+      "disposition": "keep",
+      "family": "same-country heavy-fuel-oil electricity generation without a specified useful heat output",
+      "fingerprint": "4fa1804e7053c54fac70692d8b0539266e42a31471b08f83cbd94f58668d8d27",
+      "reason": "Replace the old multinational UCTE candidate with the Croatian busbar producer. Both inventories model heavy-fuel-oil electricity with Europe-wide oil supply and the legacy 500 MW plant class, without a specified heat coproduct in the reference. The native Croatian fuel requirement per kWh is about 1% higher than the Croatian electricity-only source and its climate score about 3% higher. The native cooling, waste handling and upstream fuel inventories differ and its water-use score is more than twice the source score. Keep the electricity demand at the plant unchanged. Do not infer a grid mix, modern plant efficiency or a separate heat supply. The distinct Croatian cogeneration link is excluded. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked fuel and equipment inventories. | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=28 (section 4.3.7, legacy CHP treatment and country data).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 12},"identity": ["electricity production, oil","electricity, high voltage","HR","kilowatt hour"],"inventory_sha256": "9f4d9cbc44b49fc35aecfb8732692d5326b3b1e85e25c7422c77eb92c2550f97","metadata_sha256": "4994bb530b9dc830b0527483bf76f38a37b31533ded900aa6c0796d335861f23","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","UCTE","kilowatt hour"],"inventory_sha256": "d423ea2eb05a7134f8bca3e2e060a73ba6e1970eeae7c285b09c35d78321b24a","metadata_sha256": "76581958fc0f144e1fb21864ff98fa1a08a2d43c2383bcad297e86e881300122","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","HR","kilowatt hour"],"inventory_sha256": "854b1ebc12cc274868c4c233d35bfc797ef9f9cf0bdcbc7b8a000b8dc7e6ddfd","metadata_sha256": "6c7ebf3498d67d5af984c2cbc714ae797eacc673d773186d2b8dc83b5a9c7295","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -506492,10 +506516,34 @@
       }
     },
     "bp-d3b9df1ba0c7891d": {
-      "disposition": "pending",
-      "family": "useful heat fuel and delivery",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at boiler condensing modulating 15kW","Heat, natural gas, at boiler condensing modulating 15kW","CH","megajoule"],"inventory_sha256": "eb072b2cd933d00400a9a1f712399831211aa68d2b56dbd7564ccec1a51d7f9b","metadata_sha256": "1d5303d3249ab297115af65477039d4835bf0dcd60d65ccc6f269459b532ae43","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in boiler condensing modulating 15kW","Natural gas, burned in boiler condensing modulating 15kW","CH","megajoule"],"inventory_sha256": "fce290469adc238b8495abdb46bffea4299a765ad96c45552fb36d298cf67e13","metadata_sha256": "bccc9d5120ff17545c55d8d6595caf3d7276d99c003d6cf2733099056d54d3f3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","CH","megajoule"],"inventory_sha256": "afdf96ddb2b330279e3705341d77f6fd8c05866d2bc7e477555b79bcde74a14a","metadata_sha256": "f1787073bb3e36584df53e1e8d4c09d02aa0a3b31f27dd78bdb30ee8f246af64","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","US","cubic meter"],"inventory_sha256": "1e1d85cc1d8b2dbb7f67faad041b54bb3772b190a7aa0ed464a298154b3068d6","metadata_sha256": "6a0d8c4ed0a3c8f91b283c40170557a41a96b101106af0b3952ffd9b3260e07e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","CA","cubic meter"],"inventory_sha256": "9c0cb1f6919b3095458cd377da253aadb9a166fce6b3d7bf7700e71c6e82629d","metadata_sha256": "70dd55e4d0c1ed434884142d12a7a24ef67d7320ab0c51040540560230329d35","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","TR","cubic meter"],"inventory_sha256": "7b6ceac0f566095a203cdc31d9eb81ee3e2a0f6d2ee999f576d2dad9ebcb763f","metadata_sha256": "e051b34e7fb9b6e386904f6f87b0188e66082bcb171e3a50ac1af9053c1fbfc0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","RoW","cubic meter"],"inventory_sha256": "7b0c6b05fbec13f50750ed5d533e9605ce7541594660a2ce3d3f0b0e82e90b1d","metadata_sha256": "60e5769fa5ae33ddc8cd1afd42f45421396f13b99c9b680c4964b22c5ee51d19","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","KR","cubic meter"],"inventory_sha256": "193dcd3671198acedc8ff3712ee98f644c7f5e95c35f237697863e80cbfc8489","metadata_sha256": "e52a5690d49b28c66fa6bea1e7807f95170815d0b4ae43a8449143f87903f171","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","JP","cubic meter"],"inventory_sha256": "8653027e8b15fca2c50d315cb41e3922897e2aabe958a6e0f2c0f8554fdb559d","metadata_sha256": "333a13db1a2cb3330881163cd7fab47802e73431e880d3d26a96e6ef3bb16179","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","MX","cubic meter"],"inventory_sha256": "328873f1b4e0dba113c41b4baffd71580077d9ba332ca8046e18143c897c0d57","metadata_sha256": "c10d52a6492bfcac164179fcb18408dfcfd7d0dbfef1c00b94464f6170de6b2e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","CN","cubic meter"],"inventory_sha256": "9e491dd2eafb5019adfb55eab20c269331480b3a89332ce9d8a37f84e3971d56","metadata_sha256": "2dfac4ce72953c072ec3356b917b4afdf4e836b6af9a41b2588287e5488d8f6c","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "large Swiss boiler does not represent globally regionalised small gas heat",
       "fingerprint": "b939375d7d8f6d7b97d120895d620326b3b503de7e24a79c260dbe2b50c27a06",
-      "reason": "The source supplies heat from a condensing modulating boiler below 100 kW. The UVEK proxy represents a larger system. The delivery scale and distribution assumptions need verification.",
+      "reason": "The source supplies one useful megajoule from a modulating condensing boiler below 100 kW and draws gas from multiple regional low-pressure networks. The European-labelled candidate uses a 300 kW Swiss combustion process intended for multiple buildings. It changes both the boiler class and gas-supply geography. The available Swiss residential model resolves the boiler class only, not globally regionalised fuel supply. Reject the proposed large boiler for this source. The separate Swiss small-boiler approval does not extend to this globally regionalised inventory. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked fuel and equipment inventories. | https://www.bafu.admin.ch/dam/de/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=15 (Figure 4, Swiss boiler capacity and useful heat). | https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf#page=131 (Swiss residential reference boiler).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 16},"identity": ["heat production, natural gas, at boiler condensing modulating <100kW","heat, central or small-scale, natural gas","RoW","megajoule"],"inventory_sha256": "6f0f48d5a947bc1863f20a29db4e0be9f9093aa667659687b8ae9232c7f2881d","metadata_sha256": "f4068e9f1996816b36c6240aa32f4a6411f8921a6046c9e80afa7c2b44cb86e3","reference_outputs": [[1.0,true]]
         },
