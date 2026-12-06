@@ -16739,6 +16739,17 @@ different energy and emissions model, and omits customer freight that
 reached at most 1.5% in the source screen. The separate GENESIS
 alumina-silica insulation exchange (4314) remains blocked.
 
+The same check was applied to 28 chemical markets. Twelve can reuse
+the exact native plant already approved for every producer in the
+market. The mapping preserves the product and mass but not customer
+delivery. The omitted freight contributed less than 5% in each of
+the 16 source EF 3.1 categories for those twelve markets. This is
+not a general quality threshold or a comparison of total impacts.
+Fifteen remain pending where freight is larger or the producer mix
+is not covered. The rest-of-world glycerine market rejects the pure
+synthetic-route candidate because most supply in that market is a
+coproduct of other processes.
+
 The Qinghai gold and Chinese sulfate-route titanium dioxide inventories
 also use the native Chinese steam-coal mix. The gold study reports coal
 alongside electricity and other energy inputs. Its gold yield reconciles

@@ -1386,6 +1386,43 @@ def test_regional_refinery_distillates_keep_the_named_cut_at_the_refinery_gate()
     assert doc.data == original
 
 
+def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    approved = {
+        key: rule(key)
+        for key, row in decisions.items()
+        if row.get("family") == "matching chemical supply with minor omitted standard delivery"
+    }
+    assert len(approved) == 12
+    assert all(decisions[key]["confidence"] == "medium" for key in approved)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**row["source"], "type": "technosphere", "amount": 2.4} for row in approved.values()))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (row["target"]["name"], row["target"]["location"], "kilogram", 2.4) for row in approved.values()
+    ]
+    assert doc.data == original
+
+    blocked_cases = {
+        "bp-573719debc9486c9": "reject",  # Glycerine mix is not the synthetic-only route.
+        "bp-ea511208ad000b29": "pending",  # Cadmium sulfide market lacks verified producer coverage.
+        "bp-ad78e742db0946aa": "pending",  # Sodium metasilicate has appreciable delivery.
+        "bp-1136c40ea1065437": "pending",  # Solar silicon market includes unrepresented grades.
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.4} for key in blocked_cases))
+    outcome = execute_background_migration(doc, TARGET, provider, policy)
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == blocked_cases
+
+
 def test_6kw_log_stove_replaces_the_device_but_not_explicit_steel_waste_treatment():
     approved = {
         "bp-10becf10ab5e4814": "mixed",

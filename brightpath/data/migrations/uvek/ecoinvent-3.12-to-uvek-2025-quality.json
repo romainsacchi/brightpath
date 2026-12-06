@@ -39300,7 +39300,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "e9446a88cdfac1fe3c019f6edfd956ca6c43ffc199951dedd95c4fdd7d71a367",
-      "reason": "The source delivers silicon, solar grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. The source market mix and the particular UVEK production route also need comparison.",
+      "reason": "The source delivers silicon, solar grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. The source market mix and the particular UVEK production route also need comparison. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.11% of climate change and at most 0.37% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for silicon, solar grade","silicon, solar grade","GLO","kilogram"],"inventory_sha256": "e4c9e11cf594c4bd40527f6e646d48d5f38fabf3768c53a10a5980985f478ac7","metadata_sha256": "c56449efb01ce75824c3fc0481f916384da7d4c075823e561ea9fddb41fdebcd","reference_outputs": [[1.0,true]]
         },
@@ -132879,10 +132879,11 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["arsine production","arsine","GLO","kilogram"],"inventory_sha256": "674ed01f63d4fb0e5edb6d9db703eb47641ec4e79df0f6ddd1a8b8cac87dfef5","metadata_sha256": "e7fccb1c7c0dc255c255aab72daa262fddcba0ed14943707f43fb86d142d2fab","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "c1114d4d31d0ada22cbf8bfe27b3007255f256680912553e46893bc426eb09b9",
-      "reason": "The source delivers arsine to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport.",
+      "reason": "The market provides the same positive kilogram of arsine. All supplying production inventories have unrestricted approvals for this exact native plant (bp-822ad9d47a5226a1). Both supply the same factory-gate arsine inventory and include underground disposal of the hazardous residue. Ecoinvent records an additional wastewater treatment link and sodium discharge. The models differ in energy sourcing and in incoming freight. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.80% of climate change and at most 1.56% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. Use this as a generic material purchase only. The native plant does not recreate the market sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for arsine","arsine","GLO","kilogram"],"inventory_sha256": "22e8fd2650f725fe837b152c85d7861b7e887fa4130dd7059ff19ea6a76ade54","metadata_sha256": "8ac202e59b4d188d0a5c1738cde8067d61c9640c7942e69c575557332d191fa9","reference_outputs": [[1.0,true]]
         },
@@ -146726,7 +146727,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "48a5e348c2eb95f3c807b926d6d632a6344ba7083b50212726fded21265a29a1",
-      "reason": "The source delivers nitrobenzene to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers nitrobenzene to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.77% of climate change and at most 7.21% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for nitrobenzene","nitrobenzene","RoW","kilogram"],"inventory_sha256": "5a843214cd1cef8bfa8622622fcb4f3a74c5660ef9dae9eb87315cee46152f1f","metadata_sha256": "53b1c1ebba2f3b81d9c4edc16e69afb8f49a97f532b656f58fd660517fa5e3d3","reference_outputs": [[1.0,true]]
         },
@@ -154600,10 +154601,11 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["cadmium chloride production, semiconductor-grade","cadmium chloride, semiconductor-grade","RoW","kilogram"],"inventory_sha256": "f824f385121375fca2d0036fc4ef73d4c5e9ad95a1a7af27f6df4d2f455086f5","metadata_sha256": "0100acd6aa9d4f53724ba0bc4d85eae07048d2828f40fb105037dbb142f6fbfd","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "e5de5111e5add9c9537ef529f2c8c7b89e0940ac3ee38c4fb75741bb9a0d40b8",
-      "reason": "The source delivers cadmium chloride, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of cadmium chloride, semiconductor-grade. All supplying production inventories have unrestricted approvals for this exact native plant (bp-92de7b2ef62bba46). The exact inventories identify the same chemical, semiconductor purity and manufacturing inputs. UVEK uses United States supply, its own transport and different listed releases. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.30% of climate change and at most 2.59% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. Use this as a generic material purchase only. The US native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for cadmium chloride, semiconductor-grade","cadmium chloride, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "8d48cefbfdc3624205e1b2bcb4b3d207af66f25a61ae732d856b71967e734c31","metadata_sha256": "5cf3ebeb881b2703c7f40f318dca5c8c3c1b2ef86444deb5b071f7828d3ad2ca","reference_outputs": [[1.0,true]]
         },
@@ -184741,7 +184743,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "c2c3fbe06e0549f36e070bd854f756d1b701b351947b75680fa97527a6c5564f",
-      "reason": "The source delivers fluorescent whitening agent, DAS1, triazinylaminostilben type to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers fluorescent whitening agent, DAS1, triazinylaminostilben type to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.51% of climate change and at most 15.02% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for fluorescent whitening agent, DAS1, triazinylaminostilben type","fluorescent whitening agent, DAS1, triazinylaminostilben type","GLO","kilogram"],"inventory_sha256": "f8f23b9d327b97f9ee6c7dc9ac6428f013d5db8d98606c40ce63069a4533a42c","metadata_sha256": "1ec317828a410473405113eeb38ab03733bb0b8d5afacf2a9b423dd772ee6722","reference_outputs": [[1.0,true]]
         },
@@ -205033,10 +205035,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of used vegetable cooking oil, purified, esterification","glycerine","CA-QC","kilogram"],"inventory_sha256": "fc4a178c3f4ac66aeaf64b102af977e970a8fcf445f548faf0d35046b6c28303","metadata_sha256": "8a827dd9c24ed510e5bc57356289ced8c4f8eb07b35bb4320b978b3e2b4e7c68","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "mixed glycerine supply is not a synthetic-only route",
       "fingerprint": "91ab67d64c7e211f8b7fa705b93479e49e79f49ad1a2c9a522e50e80b6876cfa",
-      "reason": "The source delivers glycerine to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. The source market mix and the particular UVEK production route also need comparison.",
+      "reason": "The native candidate makes glycerine solely from epichlorohydrin. The exact source market buys only about 12% from that route and mostly glycerine co-produced with fatty-acid methyl esters. The synthetic model cannot replace the mix on a kilogram basis without replacing the dominant manufacturing and allocation routes. Keep the separately approved producer mappings. A market replacement needs reviewed glycerine grades and suppliers for the major shares. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.80% of climate change and at most 6.09% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. Evidence: exact local market and plant inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 19},"identity": ["market for glycerine","glycerine","RoW","kilogram"],"inventory_sha256": "302b67da73c38126658a5a6fcafc9ac89d435007bc1081ea222647c5fdd9c3fb","metadata_sha256": "4437b0989d3569672094c55531d028d153cbbe8f4c49dba7110c7b84620802e5","reference_outputs": [[1.0,true]]
         },
@@ -208870,7 +208872,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "25eaca7d29a3bda55c0c40603823f46d64983181e55312d14348f8fe58240092",
-      "reason": "The source delivers chloromethyl methyl ether to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers chloromethyl methyl ether to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.42% of climate change and at most 9.53% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for chloromethyl methyl ether","chloromethyl methyl ether","RoW","kilogram"],"inventory_sha256": "6c44ef70ee5008214743bb3ff8c543e6d436f86d94eef0e7df51503a3242b6f4","metadata_sha256": "e4dbdc5d7ae45d4d0bd00bb8aa02e3cbd887bfea59b62eac0c07afc15510dd58","reference_outputs": [[1.0,true]]
         },
@@ -238753,7 +238755,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "8a5f3e9d0e9c70ede48b76c7b8222377df85908f63b911b148c73a89c420303e",
-      "reason": "The source delivers benzal chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers benzal chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.06% of climate change and at most 6.72% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for benzal chloride","benzal chloride","RoW","kilogram"],"inventory_sha256": "153a316918c0021eb4925c9431f25cc853da3b78c305c28f04cfba95ce4d5a03","metadata_sha256": "7305a7a2a5e2da66958b7e3e50abbada5988fa2e012882bf3268c8d5b7fc99ea","reference_outputs": [[1.0,true]]
         },
@@ -245242,10 +245244,11 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 21},"identity": ["lithium fluoride production","lithium fluoride","RoW","kilogram"],"inventory_sha256": "dd86e468cb5106eea5aa47c91fdd107b59f8943fd7310374e364b08f881d60fb","metadata_sha256": "40a0b0fa0f757383ad76f80cbcdc608b489a59f49e5ada928eaca90cafa221e2","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "0b98821e00330efd8ddbe8139968f44f0452500037c493ab25ce7c067aa42d89",
-      "reason": "The source delivers lithium fluoride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of lithium fluoride. All supplying production inventories have unrestricted approvals for this exact native plant (bp-f699fb16e2e2cf59, bp-785a69d95820beca). Both supply the lithium fluoride intermediate identified by the output reference and common source documentation. The principal material inputs agree on the same mass basis. The formula on the native record conflicts with its own reference and CAS identity. The target regionalizes supply to China and makes incoming freight explicit. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.41% of climate change and at most 0.85% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. Use this as a generic material purchase only. The CN native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for lithium fluoride","lithium fluoride","GLO","kilogram"],"inventory_sha256": "3410668bf44616afb76105c97983c647938414275ebb7c39f1ac65c60e93ca71","metadata_sha256": "613b495721c2b4160ecb2c1a3686f25a23c65c017ef45eb5b3df19c849b2c42c","reference_outputs": [[1.0,true]]
         },
@@ -247729,7 +247732,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "625e4ff12b9b3644fd8fdd766127579d977a385ebeb035e4870c649a1dcd8106",
-      "reason": "The source delivers propanal to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers propanal to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.44% of climate change and at most 5.75% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for propanal","propanal","RoW","kilogram"],"inventory_sha256": "e7dd2bca88041ae549ded47c8c10d0e64a274f3aab1fe6b95f0337d48664a0c4","metadata_sha256": "363d17a94849a895251e0b1923324f5b9e91ddd873aed0aa25b28d98988258de","reference_outputs": [[1.0,true]]
         },
@@ -263891,10 +263894,11 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 17},"identity": ["tellurium production, semiconductor-grade","tellurium, semiconductor-grade","RoW","kilogram"],"inventory_sha256": "9e32352d120963c10448d6f25b5b876c3dbe6136511ecb31127af2f11afdeba4","metadata_sha256": "e7fd4b6517b53924d0f36cad19b9ad1b507469f661b8e7d6a4ce9cdb8877d0b2","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "188936a71d226d43cbf04d666358ccd38d0cd61bd390911f11d48cb0473d100c",
-      "reason": "The source delivers tellurium, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport.",
+      "reason": "The market provides the same positive kilogram of tellurium, semiconductor-grade. All supplying production inventories have unrestricted approvals for this exact native plant (bp-b2883359cdbfc850, bp-0ba7e27c36e45b00). Both recover semiconductor-grade tellurium from copper-telluride cement using the same refining steps and key amounts. UVEK uses its own energy, transport and wastewater suppliers. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.92% of climate change and at most 1.83% of the 16 EF 3.1 midpoint scores (eutrophication: marine). This is not an impact-equivalence test. Use this as a generic material purchase only. The native plant does not recreate the market sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for tellurium, semiconductor-grade","tellurium, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "1e9fc0af3c3e8c8a3bf83f73bae9ba7cae9ce59a69602b4fd1ad987220b9513c","metadata_sha256": "6209a46d73bf22eb2bf2d2291a9a2eb5e74c1cce25e02de6f30bb1d593d7bf01","reference_outputs": [[1.0,true]]
         },
@@ -271052,10 +271056,11 @@
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 11},"identity": ["boron carbide production","boron carbide","GLO","kilogram"],"inventory_sha256": "0139d3e5160f861f338cbf9f0c322350660500491490b64635965558980fa8e0","metadata_sha256": "02bbe14ed7af969e6df55cfaf4dcfbb4b35702458e66966ea1f247dd80048bc5","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "6d2fabeee820a675359c77b5a9381d775c50c7615ee6b434894677f095001ca8",
-      "reason": "The source delivers boron carbide to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport.",
+      "reason": "The market provides the same positive kilogram of boron carbide. All supplying production inventories have unrestricted approvals for this exact native plant (bp-ac4ab670abd73bf8). The same substance is supplied from the same modeled production stage. The core material and electricity inventories agree. Native freight for inputs and older waste processing differ from newer regional suppliers and wastewater links. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.30% of climate change and at most 0.80% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test. Use this as a generic material purchase only. The native plant does not recreate the market sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for boron carbide","boron carbide","GLO","kilogram"],"inventory_sha256": "be46e3c9714ddc3c5b96a87d0fdad13ab09b757f61808ac5c6187bb2e11b1634","metadata_sha256": "d6afd7a4e933bcd34964899e58f5e30cab5703cf195aef27121e063b1957a45f","reference_outputs": [[1.0,true]]
         },
@@ -279759,7 +279764,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "388edb4a5b6b116de5b32ab658baaff70aa5b341bd2fcee282183eae24351f1e",
-      "reason": "The source delivers sodium persulfate to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport.",
+      "reason": "The source delivers sodium persulfate to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 3.17% of climate change and at most 9.03% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium persulfate","sodium persulfate","GLO","kilogram"],"inventory_sha256": "4f880d50eefcfdb6099e81b36bac007d36753044b86b7fa6a315cd83cef70168","metadata_sha256": "2e2325e1889fd60c3b8c3b12d80449a954ac92132ead900d37c6e53c4d9a0786","reference_outputs": [[1.0,true]]
         },
@@ -304734,7 +304739,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "5016060d20705b77cd78151d774854fc6a2e4696f4adbbfef7fc07757e41fc01",
-      "reason": "The source delivers sodium arsenide to consumers. The reviewed UVEK plant has no separate freight exchanges. Verify whether final delivery is represented in its linked inputs.",
+      "reason": "The source delivers sodium arsenide to consumers. The reviewed UVEK plant has no separate freight exchanges. Verify whether final delivery is represented in its linked inputs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.91% of climate change and at most 5.58% of the 16 EF 3.1 midpoint scores (particulate matter formation). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium arsenide","sodium arsenide","GLO","kilogram"],"inventory_sha256": "8d00a42d935520880429daec130b5ae234939fe0ecc3a0e7d476c6a4048098a2","metadata_sha256": "426d5b04b5cc6d0ad7a7eae7ba8cea16bbfc55100350a1a7c4f0372637cc020e","reference_outputs": [[1.0,true]]
         },
@@ -329671,10 +329676,11 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 18},"identity": ["dioxane production","dioxane","RoW","kilogram"],"inventory_sha256": "5f80cd780548d9bcecb223fbc9c152b7e2ebe093ee3b60128766e3cf507036ac","metadata_sha256": "c5426a1bab87258a4fc20885c4b309f5504ee0a50dd17a49ec24f1a4c0823510","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "a3cad8ec6d9e2b869fd259dcb364adbe21cf6a5ffb8363658810633f3ee61306",
-      "reason": "The source delivers dioxane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of dioxane. All supplying production inventories have unrestricted approvals for this exact native plant (bp-4bef0e51adb29b03). Both supply pure 1,4-dioxane at the plant on a kilogram basis, with the same baseline manufacturing route and starting-material demand. The source and native profiles use different utility mixes, process energy and input freight assumptions. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.97% of climate change and at most 3.84% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for RoW manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for dioxane","dioxane","RoW","kilogram"],"inventory_sha256": "0aa9f4daf111f2592c825914b206874d3eb05cb41b0bcceed5599b42f27eb7fc","metadata_sha256": "1de2c493b3b5fa5254a511b5f9dd82816c46b263a60f32660fedb8320a0fe9d1","reference_outputs": [[1.0,true]]
         },
@@ -334435,10 +334441,11 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 12},"identity": ["cadmium telluride production, semiconductor-grade","cadmium telluride, semiconductor-grade","RoW","kilogram"],"inventory_sha256": "8d730aca5a4afe005d9145134e1061290e0b2516280abec293d00963dd44823f","metadata_sha256": "0f5c1bf9b108faa3972142dc3074a850a749cb577b1ccc440b5470e5ddfda38c","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "b9a335b687ad329329680cd22c46b5a8a86db3006f20326f4c6b368210d79bc2",
-      "reason": "The source delivers cadmium telluride, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of cadmium telluride, semiconductor-grade. All supplying production inventories have unrestricted approvals for this exact native plant (bp-4ee75f612d19af63). The exact inventories identify the same chemical, semiconductor purity and manufacturing inputs. UVEK uses United States supply, its own transport and different listed releases. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.36% of climate change and at most 1.04% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test. Use this as a generic material purchase only. The US native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for cadmium telluride, semiconductor-grade","cadmium telluride, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "e919b8ffc1d62565659d578d2fc6b2e95d1c6935b634cdcbb0f34c937d0d8621","metadata_sha256": "fec8eaa7186816180c7c691621824145bc6bafe825364e8deb7f4ddff360236c","reference_outputs": [[1.0,true]]
         },
@@ -349189,10 +349196,11 @@
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 16},"identity": ["melamine production","melamine","RoW","kilogram"],"inventory_sha256": "890b96976e0519b455487872331a29a1f24982ec0adaf16bdf969f7b9f64886a","metadata_sha256": "3be02a2d1d46b038989cc97a17c9a31b0c69a7df586c5d450eb258d340a4ed02","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "163e802d3efcc5523d301cfe4ea3a0a75ef4e129427a29890bdb00f89c231f13",
-      "reason": "The source delivers melamine to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of melamine. All supplying production inventories have unrestricted approvals for this exact native plant (bp-81fe6cf9e41b3d0f, bp-e95eee1574bebb0e). Both supply solid melamine at the factory gate. The UVEK feed inventory reports nitrogen in urea and ecoinvent reports physical urea. The quantities agree after that basis is reconciled. Utilities, wastewater treatment and incoming transport differ. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.86% of climate change and at most 2.95% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for melamine","melamine","GLO","kilogram"],"inventory_sha256": "544412135960ba89c032ab9737bf2a5583f3e445a5f705452a1c37fdfbefcf56","metadata_sha256": "2be97c3e376d4139a3f0426d216ab44809e703d9508c5bd26cb42f6619856004","reference_outputs": [[1.0,true]]
         },
@@ -363782,7 +363790,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "e777cd703038c342ca64f71abdaf4c3daf5833017bf94abf52db4be7b68b56a8",
-      "reason": "The source delivers methylcyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers methylcyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.18% of climate change and at most 9.85% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for methylcyclohexane","methylcyclohexane","GLO","kilogram"],"inventory_sha256": "3d0f7c566ef57d1e15f36200c38c16290dc142355bd76500c5f90f51e8fa02b5","metadata_sha256": "241af97c711af0e1534108e9d00bf43baa50fdb80ac1febd1ba55a086994b34b","reference_outputs": [[1.0,true]]
         },
@@ -405101,7 +405109,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "7d4a5c79edd086f3b0f2df71144332220768a50eb3f92639d178c61bde28162d",
-      "reason": "The source delivers sodium metasilicate pentahydrate, 58% active substance, powder to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers sodium metasilicate pentahydrate, 58% active substance, powder to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 6.33% of climate change and at most 13.72% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for sodium metasilicate pentahydrate, 58% active substance, powder","sodium metasilicate pentahydrate, 58% active substance, powder","RoW","kilogram"],"inventory_sha256": "e2064513c850516cd5efdd5678b8a622cd68f930641df3b061ec0c851be59128","metadata_sha256": "18edf901b765b59efd5cc12651dc03639886ad022fb25615a3a14c11f16856e6","reference_outputs": [[1.0,true]]
         },
@@ -477407,7 +477415,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "703a1b8040d3337d522fe8a79c385624a97e9bff15e864ea7db42e095da91745",
-      "reason": "The source delivers ammonium carbonate to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers ammonium carbonate to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.16% of climate change and at most 9.68% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for ammonium carbonate","ammonium carbonate","RoW","kilogram"],"inventory_sha256": "43c5680296e495520f10282967ae5e59c29f01af54841f7ddc16a6c47131772b","metadata_sha256": "70e6836693a23168e0d13ae1e1499a2aa7ae7d2c3827a049eb93752fabd7879b","reference_outputs": [[1.0,true]]
         },
@@ -479157,10 +479165,11 @@
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 51},"identity": ["bisphenol A production, powder","bisphenol A, powder","RoW","kilogram"],"inventory_sha256": "b620026b7bf5fad7c63f8a53d2880e6acb93f6b5ae75d68f66ecac517c324f23","metadata_sha256": "845564f7c9ee0410099f2a05bceca29e1e167bea0ed8c3fdbffc03ef05248764","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "67c8d0dec079adef515caec30be1f5a06d35d53e9b4c7404aace563b12dfaf76",
-      "reason": "The source delivers bisphenol A, powder to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of bisphenol A, powder. All supplying production inventories have unrestricted approvals for this exact native plant (bp-0e595c20f5314ca8, bp-51fd03e3cc7c4f48, bp-8e90430a8e69ca34). Both inventories supply one kilogram of solid bisphenol A powder by condensation of phenol and acetone at the plant gate. The source models generic process chemistry with regional input and utility systems. The European UVEK proxy uses modestly higher reactant demand, more electricity, less process heat, and a more limited process-emission inventory. It does not preserve national sourcing or allocation assumptions. In the read-only EF 3.1 comparison for the South Korean source, the native climate score is 1.02 times, the ionising radiation score 5 times, and the ecotoxicity score 3.1 times the source score. The approval preserves the supplied product and factory-gate function, not regional impact results or delivered-market links. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.20% of climate change and at most 4.86% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for RoW manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for bisphenol A, powder","bisphenol A, powder","RoW","kilogram"],"inventory_sha256": "6879ca7aae55488865025dee492346f90e1a3fef48a88372d137fdbf1e86d489","metadata_sha256": "0bb651b7f043e2edf2e4491efcdc7565af48821deddde98ad0d5830c6ea00e2c","reference_outputs": [[1.0,true]]
         },
@@ -509363,10 +509372,11 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 31},"identity": ["ethyl tert-butyl ether production, from bioethanol and isobutene etherification","ethyl tert-butyl ether","RoW","kilogram"],"inventory_sha256": "4ac8017f29e2d6916c163559ed354fc9966dcb8cb4395816600f9c6537d3cd1f","metadata_sha256": "a13e4b466e46290818929651b1fcc8b4c625bbf7bebf609d5e76e9c7643f2e01","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "2552878932e5b5451d749585491c3a721a07e8b968810e4f22c5f65a70435a0a",
-      "reason": "The source delivers ethyl tert-butyl ether to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. The source market mix and the particular UVEK production route also need comparison.",
+      "reason": "The market provides the same positive kilogram of ethyl tert-butyl ether. All supplying production inventories have unrestricted approvals for this exact native plant (bp-c37d008f12697ce1, bp-de356b3ed22156f7). Both inventories supply ethyl tert-butyl ether made with bioethanol at the refinery gate. The native model uses naphtha as a documented proxy for the isobutene fraction represented by mixed butenes in ecoinvent. Fuel composition and product mass agree, with different upstream supply regions. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.53% of climate change and at most 3.71% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ethyl tert-butyl ether","ethyl tert-butyl ether","GLO","kilogram"],"inventory_sha256": "ef790c3c4a56c52d28342871fc654db305c2c6d80ad9765bc84af848a4b721f6","metadata_sha256": "e65b35a070116fe191551de941a71dcdd975ac3beb435ef572153a6c58251d99","reference_outputs": [[1.0,true]]
         },
@@ -537352,7 +537362,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "347d97495a365363f3328360335ee4ce3ac73820a1076c030f25cd17f1445034",
-      "reason": "The source delivers cyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers cyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.73% of climate change and at most 8.82% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cyclohexane","cyclohexane","GLO","kilogram"],"inventory_sha256": "b2d1f4a8cc7d393e644cf101464cffe7813bcd1ffde88c9da95a11f1d79f17c7","metadata_sha256": "1649783de39f07a4850b2d2e8857a71de2610e077e9b2fc4252d20bf52457e90","reference_outputs": [[1.0,true]]
         },
@@ -542449,7 +542459,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "dcb7cd3d89fc799a4b1b823c727caac368bdfff47652f2314d1ecd5d5fff0ff0",
-      "reason": "The source delivers cadmium sulfide, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers cadmium sulfide, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.93% of climate change and at most 1.87% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cadmium sulfide, semiconductor-grade","cadmium sulfide, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "267fbe056f87fd1bf376c6edd8ba6c87c5f4449a5d1d88f41ea62b75e0e5dc40","metadata_sha256": "caebb08f884ddbe34de0e81d86c566524c42b8cde609a5f9c4f7851b3bd2bac2","reference_outputs": [[1.0,true]]
         },
@@ -549131,10 +549141,11 @@
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 17},"identity": ["ethylene glycol diethyl ether production","ethylene glycol diethyl ether","RoW","kilogram"],"inventory_sha256": "73f9f7a20cf2281464efa064812775e19a9dc363d5ac2484353cc54cb7a03227","metadata_sha256": "5bf5e2496254ce01655b4ec65e8e8afebfd9c66d985623b1bec30e0f1272ee8f","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "99e2d9fc79915e032d71750811025076e10c8695959ea459a9f210af1cb05eaf",
-      "reason": "The source delivers ethylene glycol diethyl ether to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of ethylene glycol diethyl ether. All supplying production inventories have unrestricted approvals for this exact native plant (bp-6534538f1c792b4b, bp-99f830c93350ceea). Both supply the same ethylene glycol diethyl ether at the plant gate. Sutter (2007), Petrochemical Solvents section 23, explains that the linked ethylene dichloride inventory represents the named monochloroethane input. The modern ecoinvent and legacy UVEK models treat this approximation similarly and differ in upstream energy, water and freight. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.30% of climate change and at most 4.83% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for GLO manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ethylene glycol diethyl ether","ethylene glycol diethyl ether","GLO","kilogram"],"inventory_sha256": "2149659883fc895a92d3fc3a7e0c37aa64316ed252704bc5cdf5ecb2b11bd269","metadata_sha256": "6edcc7b408bba26f38ad808c6c4907f7a2ae0d734139a98c4c7e0b5437264bcb","reference_outputs": [[1.0,true]]
         },
@@ -559050,7 +559061,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "c4f1e4f1d4fe1b65390e5596fc85accadd08e6ef20c5b10c167f2f0f197dca33",
-      "reason": "The source delivers benzyl chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers benzyl chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.13% of climate change and at most 7.34% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for benzyl chloride","benzyl chloride","RoW","kilogram"],"inventory_sha256": "23aad36ff9cb0f7f5ede88707f20e27141fcc6d807c0efd1e7b4edab1d770311","metadata_sha256": "014dec1dfd069b432b407162f127f7d8f22e20be9a6b7ff69bd5cbe27f7412fa","reference_outputs": [[1.0,true]]
         },
@@ -587143,7 +587154,7 @@
       "disposition": "pending",
       "family": "chemical supply and customer delivery",
       "fingerprint": "b52ae7fd847a688d58578fe48824497ebc61125a58714c50980018a0b4f99a7f",
-      "reason": "The source delivers fluorescent whitening agent, distyrylbiphenyl type to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The source delivers fluorescent whitening agent, distyrylbiphenyl type to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.25% of climate change and at most 13.90% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for fluorescent whitening agent, distyrylbiphenyl type","fluorescent whitening agent, distyrylbiphenyl type","GLO","kilogram"],"inventory_sha256": "b4375f7766d2da5bd431491f13b083dee2536a92f0c4338f64f053431e980d48","metadata_sha256": "6d78469927abd33aace4d5f8d91134d34dd7f4f042f45f02c674306b62aa028b","reference_outputs": [[1.0,true]]
         },
@@ -590039,10 +590050,11 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["sulfur hexafluoride production, liquid","sulfur hexafluoride, liquid","RoW","kilogram"],"inventory_sha256": "7c1a5f25dd6f6fc998d7d39fa6d55242da421db66064c7885c683b1b76d3b7f2","metadata_sha256": "57ac614b05b45f64560b02d3a3d716208aedb2344a6979b1ac61357a0833dde5","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
       "fingerprint": "a107fb47c04f17b19aa96367ac43a3dd36d30ac44e19d2598554705379fcc88d",
-      "reason": "The source delivers sulfur hexafluoride, liquid to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs.",
+      "reason": "The market provides the same positive kilogram of sulfur hexafluoride, liquid. All supplying production inventories have unrestricted approvals for this exact native plant (bp-837cae84e0d8745b). Both supply liquid sulfur hexafluoride with matching principal inputs and direct process losses. UVEK explicitly includes material transport to the plant and uses its own feed sources. The target retains its own plant transport entries. Do not count them as onward delivery. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.04% of climate change and at most 1.80% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test. Use this as a generic material purchase only. The RER native plant is a proxy for RoW manufacturing supply, not a recreation of the original sourcing or delivery. Evidence: exact local producer, market and native inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sulfur hexafluoride, liquid","sulfur hexafluoride, liquid","RoW","kilogram"],"inventory_sha256": "bd8ce69cbdc1ffbf0185a06868a9e4808b3bc7a8fb20aa3e63fad2c0260024a5","metadata_sha256": "12bd96c00339f173a1d579258a2ebfbed137229027d703b7e73c0026aa9987f7","reference_outputs": [[1.0,true]]
         },
