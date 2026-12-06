@@ -1,5 +1,24 @@
 {
   "decisions": {
+    "bp-52289684219e9b0f": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RER","litre"],"inventory_sha256": "00e7148e9549d68eae81c1855fa99f2bd55c712b20b973a38eef128912fd0e55","metadata_sha256": "7fa820308f1f922093ef4b8fa1f476be2eed9b4ea08e51b1ebdf75052154e0dc","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for triethylene glycol","triethylene glycol","RER","kilogram"],"inventory_sha256": "9db965fbe22637c08e8f2862be22a1e6e3bdd3839487a287282d0a4cce7897ef","metadata_sha256": "482891f0b6ca799844b633636f0148474625846043df7e8d70621b7972b8b83f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Triethylene glycol, recycling, at plant","Triethylene glycol, recycling, at plant","RER","kilogram"],"inventory_sha256": "86ef23d9fcd07e04b0d6e731aa81b167b6ae5dc3f869463831671941d8bcb921","metadata_sha256": "e6a9ff474143d319b498612fd9f8a74c23f7ea09fcbbc6333924eef1e9abeff6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified cut-off handover of recovered wafer sawing material",
+      "fingerprint": "ce85099d33b105c4b51103b1ed9a5affbe94969fffbae2bc658c627818de3ca5",
+      "reason": "Preserve an exact positive kilogram of recovered triethylene glycol in ecoinvent 3.12 cut-off. The product reference has one self-linked production exchange and no operating inputs, releases, freight or quantity formula. The negative-litre treatment reference from the same activity carries the recycling and residue treatment burdens. The native recycling product assigns some of those burdens to the recovered kilogram, and the virgin product adds a different production route. Use a production-only material endpoint for this allocation handover, not for physical recycling or waste treatment. Do not credit virgin production or extend this decision to a delivered market, another release or system model. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=38 (slurry recycling and native mass allocation, Table 4.8) | https://support.ecoinvent.org/system-models (cut-off system model) | Exact local ecoinvent 3.12 cut-off product, linked purchaser and paired treatment; exact local native UVEK 2025 mass-allocated recycling product.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","triethylene glycol","RER","kilogram"],"inventory_sha256": "17c8b8a895adbe7e5bbef663d080c41b4148e12e264f4ca7fe64e4937842d5cf","metadata_sha256": "af707c9d90d4a2ffa397bc919a908f80f582a8bb8bde1cd705939f0129c0a42a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-09b2965ac20c25f3": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -52524,22 +52543,23 @@
       }
     },
     "bp-1485eda7f2c4bf3f": {
+      "confidence": "high",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 7},"identity": ["Ethylene oxide, at plant","Ethylene oxide, at plant","RER","kilogram"],"inventory_sha256": "8f0bedb7248746fa55126273bec71041362f7968cc3a1fe35a80f778403088c8","metadata_sha256": "d4d4aa67214e45321101ec503b5044a5bda70006ea87fef4494c96912dcb9f7d","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RoW","litre"],"inventory_sha256": "70d6a130af1bd760de610d9d8174abe6f12751c6162b28fb6198e8e19096de1b","metadata_sha256": "f08f963ceb2ea5bd7517a8f576a5f4f1ea7d4a5269b396c145c994d54217f69b","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for triethylene glycol","triethylene glycol","RoW","kilogram"],"inventory_sha256": "0bb44e4375557a7da87bfbc0101a38e023daa15dd1f6292f76db0c1f54108fd6","metadata_sha256": "836347743dcd2faedc01164b5c3324ecf82f8c7ca26610f57ee0f782cc04c658","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Triethylene glycol, recycling, at plant","Triethylene glycol, recycling, at plant","RER","kilogram"],"inventory_sha256": "86ef23d9fcd07e04b0d6e731aa81b167b6ae5dc3f869463831671941d8bcb921","metadata_sha256": "e6a9ff474143d319b498612fd9f8a74c23f7ea09fcbbc6333924eef1e9abeff6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 3},"identity": ["Triethylene glycol, at plant","Triethylene glycol, at plant","RER","kilogram"],"inventory_sha256": "9a843cc8788c90dae1a6c3ff085220a294a6f8b4f9bdc4fbe0b350679f9fb418","metadata_sha256": "0018ce20f46397e1202007e0d8652e8b622351737074254b5bb42b00b96acb8a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "co-product reference versus active inventory",
-      "fingerprint": "5227b0ddbaa8f4bd54f27b90aced16170fb2d5a3dbaca3335dbbde17b82ae7c2",
-      "reason": "The ecoinvent output for triethylene glycol has no production inputs or emissions at this reference. The UVEK activity contains operating exchanges. The proposed replacement would change the allocation of burdens to the supplied output.",
+      "disposition": "keep",
+      "family": "verified cut-off handover of recovered wafer sawing material",
+      "fingerprint": "afb4d2a4009c6fec68d4270185a97d3666121150682d4fb8c2eefa4ac2939ec9",
+      "reason": "Preserve an exact positive kilogram of recovered triethylene glycol in ecoinvent 3.12 cut-off. The product reference has one self-linked production exchange and no operating inputs, releases, freight or quantity formula. The negative-litre treatment reference from the same activity carries the recycling and residue treatment burdens. The native recycling product assigns some of those burdens to the recovered kilogram, and the virgin product adds a different production route. Use a production-only material endpoint for this allocation handover, not for physical recycling or waste treatment. Do not credit virgin production or extend this decision to a delivered market, another release or system model. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=38 (slurry recycling and native mass allocation, Table 4.8) | https://support.ecoinvent.org/system-models (cut-off system model) | Exact local ecoinvent 3.12 cut-off product, linked purchaser and paired treatment; exact local native UVEK 2025 mass-allocated recycling product. The earlier virgin-material proxy remains unsuitable.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","triethylene glycol","RoW","kilogram"],"inventory_sha256": "c1862f097a3f5b4770d1c44592ffa7c6c5f3b1cf6c9d40a3812b00158beb5226","metadata_sha256": "44fe4a2de35fa0d0207909a5900194f62d21c25a125ef6d02c2bf725c3ab5cb8","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 3},"identity": ["Triethylene glycol, at plant","Triethylene glycol, at plant","RER","kilogram"],"inventory_sha256": "9a843cc8788c90dae1a6c3ff085220a294a6f8b4f9bdc4fbe0b350679f9fb418","metadata_sha256": "0018ce20f46397e1202007e0d8652e8b622351737074254b5bb42b00b96acb8a","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -111463,24 +111483,23 @@
       }
     },
     "bp-2d31e6e8ba74f213": {
+      "confidence": "high",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RER","litre"],"inventory_sha256": "00e7148e9549d68eae81c1855fa99f2bd55c712b20b973a38eef128912fd0e55","metadata_sha256": "7fa820308f1f922093ef4b8fa1f476be2eed9b4ea08e51b1ebdf75052154e0dc","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for silicon carbide","silicon carbide","GLO","kilogram"],"inventory_sha256": "63747087573c66194dee21c797a323440c0d5889479d712589f3eb19a13fa07d","metadata_sha256": "0c4d576290386a29bebb54c4a1e4d6625c2b52eed9e7fa412c762a1d82c43bdd","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Silicon carbide, recycling, at plant","Silicon carbide, recycling, at plant","RER","kilogram"],"inventory_sha256": "5d91b6f0c6bb9d170d2c77d0a261b1dc96916a48450b794e5194633d025f41b0","metadata_sha256": "ebbc2a42e0d5c99ebb2329e72a1bf89b063ce21d5e86e5003988130b2cd2d948","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Silicon carbide, at plant","Silicon carbide, at plant","RER","kilogram"],"inventory_sha256": "f01a162564b0b9d993206ef11678581a12561381a2ec50a0c7f591193129ef07","metadata_sha256": "838457319d3068c9ed6266807d046387e9bb31d5f39f715cf9ecee825f6f2cf3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "co-product reference versus active inventory",
-      "fingerprint": "54210f415155e06e47c4c0d71e0a9a76476a88a85cb0f933c645e568b1f8f66f",
-      "reason": "The ecoinvent output for silicon carbide has no production inputs or emissions at this reference. The UVEK activity contains operating exchanges. The proposed replacement would change the allocation of burdens to the supplied output.",
+      "disposition": "keep",
+      "family": "verified cut-off handover of recovered wafer sawing material",
+      "fingerprint": "9070ca170fb3af430c8a19888028d49bff0e0dfea1dc5ec06e49efcf33e791a9",
+      "reason": "Preserve an exact positive kilogram of recovered silicon carbide in ecoinvent 3.12 cut-off. The product reference has one self-linked production exchange and no operating inputs, releases, freight or quantity formula. The negative-litre treatment reference from the same activity carries the recycling and residue treatment burdens. The native recycling product assigns some of those burdens to the recovered kilogram, and the virgin product adds a different production route. Use a production-only material endpoint for this allocation handover, not for physical recycling or waste treatment. Do not credit virgin production or extend this decision to a delivered market, another release or system model. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=38 (slurry recycling and native mass allocation, Table 4.8) | https://support.ecoinvent.org/system-models (cut-off system model) | Exact local ecoinvent 3.12 cut-off product, linked purchaser and paired treatment; exact local native UVEK 2025 mass-allocated recycling product. The earlier virgin-material proxy remains unsuitable.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","silicon carbide","RER","kilogram"],"inventory_sha256": "4a6f57680fcd283f9a6f0d4a378a95ec178f6c459e12757a0065a6390fb9b7fb","metadata_sha256": "a66abe91d090975409fcc38adc723d284a51a9cd27cf843ccac44492a98d8cbd","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Silicon carbide, at plant","Silicon carbide, at plant","RER","kilogram"],"inventory_sha256": "f01a162564b0b9d993206ef11678581a12561381a2ec50a0c7f591193129ef07","metadata_sha256": "838457319d3068c9ed6266807d046387e9bb31d5f39f715cf9ecee825f6f2cf3","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -193811,24 +193830,23 @@
       }
     },
     "bp-4f6b0a23ac8247f9": {
+      "confidence": "high",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RoW","litre"],"inventory_sha256": "70d6a130af1bd760de610d9d8174abe6f12751c6162b28fb6198e8e19096de1b","metadata_sha256": "f08f963ceb2ea5bd7517a8f576a5f4f1ea7d4a5269b396c145c994d54217f69b","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for silicon carbide","silicon carbide","GLO","kilogram"],"inventory_sha256": "63747087573c66194dee21c797a323440c0d5889479d712589f3eb19a13fa07d","metadata_sha256": "0c4d576290386a29bebb54c4a1e4d6625c2b52eed9e7fa412c762a1d82c43bdd","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Silicon carbide, recycling, at plant","Silicon carbide, recycling, at plant","RER","kilogram"],"inventory_sha256": "5d91b6f0c6bb9d170d2c77d0a261b1dc96916a48450b794e5194633d025f41b0","metadata_sha256": "ebbc2a42e0d5c99ebb2329e72a1bf89b063ce21d5e86e5003988130b2cd2d948","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Silicon carbide, at plant","Silicon carbide, at plant","RER","kilogram"],"inventory_sha256": "f01a162564b0b9d993206ef11678581a12561381a2ec50a0c7f591193129ef07","metadata_sha256": "838457319d3068c9ed6266807d046387e9bb31d5f39f715cf9ecee825f6f2cf3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "co-product reference versus active inventory",
-      "fingerprint": "05ebc811226ba8fad7be531cc060de798d57dcf1d07f579673cc6cff87371752",
-      "reason": "The ecoinvent output for silicon carbide has no production inputs or emissions at this reference. The UVEK activity contains operating exchanges. The proposed replacement would change the allocation of burdens to the supplied output.",
+      "disposition": "keep",
+      "family": "verified cut-off handover of recovered wafer sawing material",
+      "fingerprint": "84144d0824b6086f022a1653d2f6235a1f7d8f8da24fb3c9a0fe4a16f66c02e8",
+      "reason": "Preserve an exact positive kilogram of recovered silicon carbide in ecoinvent 3.12 cut-off. The product reference has one self-linked production exchange and no operating inputs, releases, freight or quantity formula. The negative-litre treatment reference from the same activity carries the recycling and residue treatment burdens. The native recycling product assigns some of those burdens to the recovered kilogram, and the virgin product adds a different production route. Use a production-only material endpoint for this allocation handover, not for physical recycling or waste treatment. Do not credit virgin production or extend this decision to a delivered market, another release or system model. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=38 (slurry recycling and native mass allocation, Table 4.8) | https://support.ecoinvent.org/system-models (cut-off system model) | Exact local ecoinvent 3.12 cut-off product, linked purchaser and paired treatment; exact local native UVEK 2025 mass-allocated recycling product. The earlier virgin-material proxy remains unsuitable.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","silicon carbide","RoW","kilogram"],"inventory_sha256": "c01605c9be29c52182fca23fc37e34e7fde359acc2a9a7adc674e7c8a0e15acb","metadata_sha256": "0ed88c184d76a9537227d8556708bcfb41290e443feb4797bc53346f1e98170f","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Silicon carbide, at plant","Silicon carbide, at plant","RER","kilogram"],"inventory_sha256": "f01a162564b0b9d993206ef11678581a12561381a2ec50a0c7f591193129ef07","metadata_sha256": "838457319d3068c9ed6266807d046387e9bb31d5f39f715cf9ecee825f6f2cf3","reference_outputs": [[1.0,true]]
         }
       }
     },

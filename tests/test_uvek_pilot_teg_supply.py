@@ -8,10 +8,10 @@ import pytest
 from brightpath import BrightwayInventory, DATA_DIR
 from brightpath.core.policies import MigrationPolicy
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_pilot_teg_supply import apply_pilot_teg_supply_review
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_pilot_teg_supply_review.json").read_text())
 ROW = REVIEW["records"][0]
@@ -57,9 +57,11 @@ def test_teg_market_preserves_material_shares_delivery_and_signed_uncertainty(am
     )
 
 
-@pytest.mark.parametrize("source", [ROW["source"], STOCK["source"]])
-@pytest.mark.parametrize("version", ["3.9", "3.12"])
-def test_teg_correspondences_do_not_inherit_unreviewed_releases(source, version):
+@pytest.mark.parametrize(
+    ("source", "version"),
+    [(ROW["source"], "3.9"), (STOCK["source"], "3.9"), (STOCK["source"], "3.12")],
+)
+def test_frozen_teg_pilot_does_not_inherit_unreviewed_releases(source, version):
     inventory = BrightwayInventory.from_data(consumer(source, 1), context=contexts("ecoinvent", version))
     before = deepcopy(inventory.data)
     with pytest.raises(MigrationError):
@@ -68,7 +70,7 @@ def test_teg_correspondences_do_not_inherit_unreviewed_releases(source, version)
 
 
 def test_teg_authoring_replay_is_idempotent():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_teg_supply", "apply_pilot_teg_supply_review")
     expected = deepcopy(resource)
     for row in (ROW, STOCK):
         rule = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
@@ -95,7 +97,7 @@ def test_recovered_teg_preserves_the_positive_product_reference_without_recyclin
 
 @pytest.mark.parametrize("change", ["stock", "freight", "parent", "stock_recipe", "parent_recipe"])
 def test_teg_component_or_allocation_drift_refuses_before_mutating(change):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_teg_supply", "apply_pilot_teg_supply_review")
     rules = {r["id"]: r for r in resource["replace"]}
     if change in ("stock", "parent"):
         rules[(STOCK if change == "stock" else ROW)["rule_id"]]["source"]["location"] = "unreviewed"

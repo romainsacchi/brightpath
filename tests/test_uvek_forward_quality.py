@@ -16392,3 +16392,46 @@ def test_spent_wafer_slurry_preserves_the_litre_and_treatment_direction(target):
     (release,) = [e for e in helper["exchanges"] if e["type"] == "biosphere"]
     assert (release["name"], release["unit"], release["amount"]) == ("Heat, waste", "megajoule", 3.96)
     assert not any("freight" in e["name"].lower() or "recycling, at plant" in e["name"] for e in helper["exchanges"])
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_recovered_wafer_sawing_products_keep_only_the_cutoff_handover(target):
+    routes = {
+        "bp-2d31e6e8ba74f213": ("silicon carbide", 1.25),
+        "bp-4f6b0a23ac8247f9": ("silicon carbide", 2.5),
+        "bp-52289684219e9b0f": ("triethylene glycol", 3.75),
+        "bp-1485eda7f2c4bf3f": ("triethylene glycol", 5.0),
+    }
+    treatment = {**rule("bp-68068126e3f36342")["source"], "type": "technosphere", "amount": -1.0}
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (_, amount) in routes.items()),
+        treatment,
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    parent, *helpers = result.value.data
+    by_code = {h["code"]: h for h in helpers}
+    assert len(by_code) == 3
+    for exchange, (material, amount) in zip(parent["exchanges"][1:-1], routes.values(), strict=True):
+        assert (exchange["reference product"], exchange["unit"], exchange["amount"]) == (material, "kilogram", amount)
+        stock = by_code[exchange["input"][1]]
+        (production,) = stock["exchanges"]
+        assert (production["type"], production["amount"]) == ("production", 1)
+    service = by_code[parent["exchanges"][-1]["input"][1]]
+    assert any(e["unit"] == "kilowatt hour" and e["amount"] == 1.1 for e in service["exchanges"])
+
+
+def test_recovered_glycol_stock_does_not_approve_the_delivered_market():
+    key = "bp-4cfebace89e5bd1c"
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 1.0})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original
+    (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "outside_foreground_scope")
