@@ -7305,6 +7305,44 @@ def test_swiss_nickel_slag_market_keeps_collection_and_landfill():
     assert {e["type"] for e in helper["exchanges"]} == {"production", "technosphere"}
 
 
+def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    cases = {
+        "bp-de84221d332291a6": "Disposal, bicycle",
+        "bp-ded39ca2094d51fd": "Disposal, electric bicycle",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owner = decisions[next(iter(cases))]["foregrounds"][0]
+    assert all(owner in decisions[key]["foregrounds"] for key in cases)
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchanges = [
+        {**rule(key)["source"], "type": "technosphere", "amount": -amount}
+        for key, amount in zip(cases, (0.25, 0.5), strict=True)
+    ]
+    doc = foreground().replace(
+        data=[{**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges]}]
+    )
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (migrated,) = result.value.data
+    assert [(e["name"], e["amount"], e["unit"]) for e in migrated["exchanges"][1:]] == [
+        (name, amount, "unit") for name, amount in zip(cases.values(), (0.25, 0.5), strict=True)
+    ]
+
+    rejected = ("bp-763cab791ff01d83", "bp-8673ebb728ff775b", "bp-b98e5c61de4776a2", "bp-df8b334ac142b893")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+    assert all("open dumping and open burning" in issue.message for issue in blocked)
+
+
 def test_swiss_waste_collection_uses_the_reviewed_treatment_for_each_residue():
     cases = {
         "bp-0493280bc8381938": "Disposal, decarbonising waste, 30% water, to residual material landfill",
