@@ -7056,7 +7056,7 @@ def test_a_stale_review_blocks_the_supplier(monkeypatch, stale_field):
 
 
 def test_unresolved_supplier_reports_its_exact_reference_review():
-    original = foreground({**rule("bp-daed85adc1fa3b47")["source"], "amount": -2, "type": "technosphere"})
+    original = foreground({**rule("bp-9186a15d39b6f600")["source"], "amount": 2, "type": "technosphere"})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded
     assert result.value is original
@@ -8724,7 +8724,7 @@ def test_hard_coal_ash_acceptance_flips_the_sign_once_without_approving_markets(
     assert {i.details["rule_id"] for i in findings} == set(markets)
     assert {i.details["rule_id"]: i.details["disposition"] for i in findings} == {
         markets[0]: "reject",
-        markets[1]: "unresolved",
+        markets[1]: "reject",
     }
 
 
@@ -16737,4 +16737,42 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
     }
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_indian_hard_coal_market_uses_delivered_mix_not_domestic_storage():
+    original = foreground({**rule("bp-f642a8e3a6cd4a5c")["source"], "type": "technosphere", "amount": 2.25})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    (exchange,) = parent["exchanges"][1:]
+    assert exchange["name"] == exchange["reference product"] == "Hard coal supply mix"
+    assert (exchange["location"], exchange["amount"], exchange["unit"]) == ("IN", 2.25, "kilogram")
+
+
+def test_unmatched_regional_energy_and_ash_markets_remain_blocked():
+    cases = {
+        "bp-32b5efa194773e30": (2.0, "explicitly excluding the Quebec market"),
+        "bp-39a1c07a1e6b583c": (2.0, "no Ecuador production input"),
+        "bp-29403438166292a1": (2.0, "does not represent the imported coal"),
+        "bp-daed85adc1fa3b47": (-2.0, "omits the rest of the physical market"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (amount, _) in cases.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, (_, fragment) in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

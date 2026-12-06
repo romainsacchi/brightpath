@@ -1,5 +1,180 @@
 {
   "decisions": {
+    "bp-daed85adc1fa3b47": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1},"identity": ["cement production, CEM II/B","hard coal ash","CH","kilogram"],"inventory_sha256": "b4fd20e6062feaa0d699251137652be83b56158e4bfa3f65160b8ffbca40490a","metadata_sha256": "60786fff0ba066798326e60ccedc0a0384b58150cef5d172fb3efb325239720c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 8},"identity": ["treatment of hard coal ash, municipal incineration FAE","hard coal ash","CH","kilogram"],"inventory_sha256": "752a20442f2a0b11a5b20efa2b37324802a5268f4f35cf3b8fd3b984684c3eac","metadata_sha256": "d6edabc1ec4acf462701be989a2590798cd1030bc1494cfbf38323ca695facdb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 87,"production": 1,"technosphere": 11},"identity": ["Disposal, hard coal ash from stove, 0% water, to municipal incineration","Disposal, hard coal ash from stove, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "390dad4a32280a4607785617d49642fdf2d4b163d5e2e680326a6f4c871a677d","metadata_sha256": "5b24588c0d61b0b9fb4bff7bfc70860d8bc0a156c9e0ac97b7e42db59b95d102","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical Swiss ash helper omits part of the actual treatment mix",
+      "fingerprint": "0ce391d6c1c034958a3dbd910745cc2427397768b480abeba7549ff8e0d04939",
+      "reason": "This Swiss waste market receives one kilogram of hard coal ash. It routes almost all of the ash to municipal incineration with fly ash extraction and a smaller share to cement production, with road and rail collection. The archived 3.9 helper covers barely half of the ash through an incineration proxy and omits the rest of the physical market. Do not normalize the historical helper to one kilogram or treat cement use as free disposal. The independently approved treatment endpoint can still serve that exact incineration input, not the whole market. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and linked supplier inventories. | https://www.doka.ch/ecoinventMSWIupdateLCI2015.pdf#page=9 (fly ash extraction and waste treatment).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for hard coal ash","hard coal ash","CH","kilogram"],"inventory_sha256": "14d144cced6decdb92b192684dc34b055c2d7c2610587c2f9e618ec73e006196","metadata_sha256": "3c7e74cd5bdab0ec41996d7e87dbcbbf505ce59bf91eb6c259e99ccd61d878ba","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-29403438166292a1": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["hard coal, import from RNA","hard coal","RLA","kilogram"],"inventory_sha256": "bc89f1c33d8acd0e446aa6bd9f37252dfed61c98614b2edb7494e77235e7838a","metadata_sha256": "e733b517d7efdf476a7127cc6e34068061e8d4f6fb97dd47013f835e68c6d54a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["hard coal, import from RU","hard coal","RLA","kilogram"],"inventory_sha256": "48a7b32ef7f59af47ac3c50c5b3831bae9c683a161894ea2d2fad2101661c37a","metadata_sha256": "2ff3a86d248c68386a9b9ad3b71485525cca6f02bc2f23c84268a8bf939a1a0a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["hard coal, import from AU","hard coal","RLA","kilogram"],"inventory_sha256": "0d102a51daf16b3df993c3b7afc5eb111be0b81541a05c5ff4472e20083d7ffe","metadata_sha256": "0c6fb435abd793305e3ff6f4ad054b3b9b606bc9fd688cf9e2419e73e64063b1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 9},"identity": ["hard coal mine operation and hard coal preparation","hard coal","RLA","kilogram"],"inventory_sha256": "0433894ae0e90d490a0eab9815b8fffbabf72290338d76b5680aa8cf3b8f61fb","metadata_sha256": "73a6441d932d27bcf8eae8a3cdb1a0635571892505a4b17f091f8a91b93d9257","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 7},"identity": ["Hard coal, at mine","Hard coal, at mine","RLA","kilogram"],"inventory_sha256": "efc5e713ea00b8a94227974accc4af0d620201cfe414dd48cdc232d70ef76830","metadata_sha256": "de1c2bdf6998ca65d7fdfda42a9118be995f34cb13dbb60bfc817761c1ff032b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "regional coal storage does not include the Latin American hard-coal import mix",
+      "fingerprint": "5e235876dda91fa35d6d32d013f5a1cce91935cbd0e26e0f92923b5b066f517e",
+      "reason": "The source delivers beneficiated hard coal using both regional production and material imports from North America, Russia and Australia. The native regional storage link includes regional mine output and domestic transport only, with European utility and freight proxies. It does not represent the imported coal or its delivery. Reject the whole-market substitution without changing the approved Latin American coal producer. No dedicated native import-weighted regional supply mix was found. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and linked supplier inventories. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3.1, national imports and supply mixes, and annex inventories).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","RLA","kilogram"],"inventory_sha256": "85d54578b25a60c14862ea15f3fdeeeae611c6e43b0a8557db12cb760309e1bb","metadata_sha256": "a4f5e8f788ec24a5a769c05b9b482086acf729aa8bc72231fd0373da128e516c","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","RLA","kilogram"],"inventory_sha256": "3543ae1933f973df2132bbd68ffea170de4cd2dcd94abbc0ed27b429acb38c77","metadata_sha256": "b9ddf03c67ccca77570a7e23839d5656d252230631d55a93b62a8b8c749abfde","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-f642a8e3a6cd4a5c": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","IN","kilowatt hour"],"inventory_sha256": "7218dac79da139e989838abffb5a48bec462a5e2e85acb6e8f2a7ab165c8840b","metadata_sha256": "e4d7a654e007aad16889b43b2bcac2a5af414720ce9af056dea400f39e5b195b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["hard coal, import from AU","hard coal","IN","kilogram"],"inventory_sha256": "adb0be7027d3cd88273d553c11845f8a88845bcc4fdc2b9d2bf0ee66e65c9b43","metadata_sha256": "9b158eee06eaaefa8e5b9f2d93072cffac535e3e394955ed930eac6033a6c71b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["hard coal, import from ID","hard coal","IN","kilogram"],"inventory_sha256": "86360bcd3876368326144ca5656863962b5cecf53fc42a32dd3be6f9f7b21cc4","metadata_sha256": "942eec87f89d44f58a3c0becba0cedaef7a0068599a4331796c4ab85d18340fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["hard coal, import from RNA","hard coal","IN","kilogram"],"inventory_sha256": "5318da1d55f3c88fc0531aa6cb91a2e0c7a12d9e6f6274e56fe892b95ce4276c","metadata_sha256": "41b2c3ce549f79aeee5a1f3dfd85d3d1327219c4ee06030ab92d5c70151f683b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["hard coal preparation","hard coal","IN","kilogram"],"inventory_sha256": "bd0fc4d758002a462e33b4fef24c100fda2582e225bb39d80e0e0c0dd7039507","metadata_sha256": "da4415c5659cd091266550a5acbbcbc051c671f399d5e2ba852c5e0c87d05beb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["hard coal, import from RU","hard coal","IN","kilogram"],"inventory_sha256": "5757abcf48b4b6f02f8af8a5c161c524455048ee2b83d7d13f093b99f7749ae8","metadata_sha256": "6366e625ed04742c636df1afb59267baa0a0a7eb4ebcb0433734b879d1984d58","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["hard coal, import from ZA","hard coal","IN","kilogram"],"inventory_sha256": "e2ab248c049452387b47f3f1c76de8d734ad344f74ab85cc863edf3e8af994ec","metadata_sha256": "4b593cb73870fa56935d594fb1708fe70c34307d2aeea57af8ef73688b959ddf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["hard coal, run-of-mine to market for hard coal","hard coal","IN","kilogram"],"inventory_sha256": "8cdb8b69f762b93ad8bd6b0448e3348735d95c8fe8c8f88f9aeea3b28f173d4c","metadata_sha256": "13a0f7f1292f7f70d76f1d68e77677251b4a1e6da6685007a1b3a1fa6f67b042","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["hard coal, import from RLA","hard coal","IN","kilogram"],"inventory_sha256": "81a218485059ee3c73cd57c0c153808fd0a1c2d37e29831f77dbcd07da134475","metadata_sha256": "45f19a277035bd141133636801dd29d36793190860988c0bf7907b9f75a6d54b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 4},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","IN","kilogram"],"inventory_sha256": "fab297ba84c61dc0a2a69153cf07a6aa404c41029566d8392a062c851ad5afb7","metadata_sha256": "5687a1feeebf4af66f00f70cbcc6709c26b5d024fcc9d2fdf1a2df74d1f9d094","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","IN","kilowatt hour"],"inventory_sha256": "537f2237957b3d0fc754ec71db8832ffe226d2c276089c5e3d52f7b32801b483","metadata_sha256": "44cb4255c77e7a85188dae9d71abc5dab6a525df28c201520f838a53c469d536","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","AU","kilogram"],"inventory_sha256": "5a6b6b90c0f986b64a82680a3746ee21cf412c8400f2eb05964ae458ce716c30","metadata_sha256": "ddbc34986888092f2976673f215355e3ed2cedb71b0fd5cd58c84c372d53a632","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","RU","kilogram"],"inventory_sha256": "ee72627d7023517072f4f6c281ca2cee43d4944586ea4b45346e7c1ef5c02654","metadata_sha256": "5da5e2e6801a207e446188758e2bdb00b530d310fc3e665ea1a213735677a668","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","ZA","kilogram"],"inventory_sha256": "9f0883ffc8ae0cddb7244c5ce89151c6ef592d36199af484826eb9bd5c209cc3","metadata_sha256": "38e51e216f719dd41735c443c8ada2bb837675bab8101c95f5930b4ce32a65b8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["Hard coal, at regional storage","Hard coal, at regional storage","US","kilogram"],"inventory_sha256": "c7b27d5b1522d9fb78e3b9d4a2be7bebf25b584ad87d1191de8bf5ab2bb49942","metadata_sha256": "a7f4f71cfc21e337e0fcc130fbb432ba82ee6fddbc14e395668fc5b903f2405d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Indian delivered hard coal uses domestic supply and a documented import mix",
+      "fingerprint": "ac7c98e8aac8e14dd2280c699a1e96145699000f46f3c05bde4ca6444ebb1fbd",
+      "reason": "Replace the former domestic storage candidate with the dedicated Indian supply mix. The source and native inventories both deliver solid hard coal by positive kilogram and include Indian supply, imported coal and handling and rail or road delivery. UVEK additionally models ocean shipment for the import mix. The native inventory uses a different trade year and origin split, including Indian production as a documented proxy for Indonesian imports, and European freight proxies. It does not preserve the source mine-preparation split, shipment route or a specific coal quality such as coking grade. Use it for generic delivered Indian hard coal, not for a named mine, import cargo or coal combustion. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and linked supplier inventories. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (section 3.1, national imports and supply mixes, and annex inventories).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","IN","kilogram"],"inventory_sha256": "602cb70191a589da8fcb992874090305310b903e484be7b8317ec465ef07fdf4","metadata_sha256": "76f57f47393f1da8d0b794fe22d1ee7a7d3eb6c1716508fc82d459dbbc547507","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 10},"identity": ["Hard coal supply mix","Hard coal supply mix","IN","kilogram"],"inventory_sha256": "810ee27a190830b8b2e8c163becc132c669153a4530d11055208655a5977b79f","metadata_sha256": "dcabd1302a714b904142c56015ca6eac267b238c25e707fab13761e7c7b878c2","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-39a1c07a1e6b583c": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["natural gas, burned in gas turbine","natural gas, burned in gas turbine","EC","megajoule"],"inventory_sha256": "b0a30b1b4139c66d049cc08b99f5c53d92f8a98efc2b0bee47aea77cacfda80a","metadata_sha256": "cd287c5350cf1112dfc4b30a03b9207db9b300b373f272985f9399d5e33ba874","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "502aa94f91ff273c76fb5e421d2a9e1f6c0a1515fee02002f2cfec91e8d59031","metadata_sha256": "db4bdffb4a1f296097816c0fba5029d21df5be7121a7692676a9dc93390015fd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "4c57db1481e0f8a743b818dcdcd4a4d5d9f2d1bcf1b7e872358b45bd5911c71a","metadata_sha256": "9c00dabc62d132e4b6b77dfa9c331cde002bec9ff0109e27d3da8a7ca5c7b4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","GLO","kilometer"],"inventory_sha256": "2588646b1e594db8068ed1255962d05132b4c365c718572ed804728adcc2bbad","metadata_sha256": "99c88902776536c858afede148a47cde0907f0ecdafa9623d30d9ca73bb04e0c","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "worldwide gas supply does not represent Ecuador domestic high-pressure gas",
+      "fingerprint": "2381d167f2697a664f5936ca51ddd109520b9b2c4c7ca74f85b9f7074547bfd7",
+      "reason": "The Ecuador market and native rest-of-world market both end at the high-pressure customer and document compatible energy accounting. The source uses domestic onshore and offshore production. The native rest-of-world supply instead uses an international mix with no Ecuador production input and Swiss-based delivery assumptions. The net calorific factor would change the unit, not the origin or upstream extraction model. Keep the same-country gas approvals elsewhere. No Ecuador-specific production and customer delivery chain was verified. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and linked supplier inventories. | https://www.geoenergia.gob.ec/wp-content/uploads/downloads/2024/08/Balance-Energetico-Nacional-2023.pdf#page=40 (Ecuador free and associated natural gas production).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "dec4d8e3ec7634b7c016b9987ee3c328706e090b753490a16acef05fbd89c444","metadata_sha256": "e58885a6dab99685dd3dcf51842fa5c70410e6f82766eca4a8d0ac3dd23c4d21","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 37},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RoW","megajoule"],"inventory_sha256": "d8c7c68ce12d5492f19d3c9c0f144b798ff65836e83f7cf837ece243a3492d5a","metadata_sha256": "0f32af92fe5291c9ec95309e6e843a733e331b93dc4d79068dd7100b683ef20e","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-32b5efa194773e30": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 16},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-SK","kilowatt hour"],"inventory_sha256": "384b9bef72df0278a751b83fcdd13a3035712bef92a00d7973f4c4ba628078a7","metadata_sha256": "37af148b6d0679e90f389725722ec2c8e1983ea8301a1c6ce3effa7e5d998538","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-NT","kilowatt hour"],"inventory_sha256": "6876a72e144ab198a7af8ba8e96fd49611bccbbc766a6e0caa6a9aaa48082e15","metadata_sha256": "fd4d073826575630807934ade88205e45bc9024f140f984baed235e56811b8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 19},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-ON","kilowatt hour"],"inventory_sha256": "96d9ce13cf6187c61222659d002399ae413b91d2eebafba0d9800ea74a10ab35","metadata_sha256": "55f471f72767e08665d9b1b89f4506dad87a5b400c7cddab9ac9e0a352cbf937","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 17},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-AB","kilowatt hour"],"inventory_sha256": "575b643ecd67667538e9147c485a333484d341b1fcbe15021b0c0e635a67eea1","metadata_sha256": "6891d500fbd0f96853f691d7b620644e47da3850f26f18bb306c7c4d70cf83b8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-YK","kilowatt hour"],"inventory_sha256": "63bc13ec4303bc25adde2f9d852732cc13ada125be2fa47bb91685b5dec248f0","metadata_sha256": "1a2c47b0ed484496c8d9828584286bf74c6d186943cf307ce9b2e4afffbf50e1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-NS","kilowatt hour"],"inventory_sha256": "413ee5c19d50b183f49762cf722258f174a9dc802081416e2252738baed4e46a","metadata_sha256": "775c3a82f4777ef682086684f9517890ed854b499c4dc24f1362762e9d9812f0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-PE","kilowatt hour"],"inventory_sha256": "ec979d079736942e24b5e1e57515e20f6ec4d9810e4a5ef4cf3a0bf19ddb70f9","metadata_sha256": "1c6c46e880de67ee82bea9f423ec81812f58071b1ee5461946064e1142919a57","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-BC","kilowatt hour"],"inventory_sha256": "13707f79acfe8edeece61208a817f5d182f52634582087bd19a79e8d53d38cc4","metadata_sha256": "6ae3dbc038a247021c7122b8c7fc6446ccdc56d94acb5a7d04a9ba43f543d810","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-NU","kilowatt hour"],"inventory_sha256": "faf33f65cdd9e7e3e7dab63a58b9632ba37538982f4ef3f9080263d0d819cf87","metadata_sha256": "03a08d42b736cdf123db0e1faf5ac2fe1f6c14f9fce952c3ef5443678ab892e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-NF","kilowatt hour"],"inventory_sha256": "5235be54f0d09fd78fc44aa80339c9dea469f4de32b89a6c81f8abb5b1fb1f3f","metadata_sha256": "ae358a73e4db8a9d45827cab697342a769ef20225be3d681958c12751fc8c7af","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-NB","kilowatt hour"],"inventory_sha256": "ab4b16d62ad937219504edb525407a46bef99b7280f3e39176fe7c650d482aaa","metadata_sha256": "29aab5be9b8fbcb01efff7834995984fd8d1e3feb91d1a63f4bf4047f6db13d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["market for electricity, high voltage","electricity, high voltage","CA-MB","kilowatt hour"],"inventory_sha256": "bcf67e19078968fe2b06ace76eb7418342f5b8a3cca14bcb4ab3fa4b160b6e0b","metadata_sha256": "4549327eb0f51fb3a1334e84c5425382d95f6b955d6e9a35dbbd63de90851924","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["Electricity mix","Electricity mix","CA","kilowatt hour"],"inventory_sha256": "7c1f7a89f150b4100548dba979a1c9dee18693ab2161d5fd5e5b8d77efdd63c3","metadata_sha256": "bd590e15cdab607ae83b6ec9aa1b79d892ea95cd8610abd388bd6c7217f0e798","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Canadian national high-voltage mix cannot represent Canada excluding Quebec",
+      "fingerprint": "4e08bbb292c388d8fa2befe113fcf0a4f00967e2e09e5502816ac385b5dd3596",
+      "reason": "Both inventories supply high-voltage electricity at the customer grid boundary. The source aggregates the other provinces and territories while explicitly excluding the Quebec market. The UVEK candidate uses the nationwide Canadian electricity balance, including Quebec in national production, plus trade and grid losses. Removing Quebec is important because its generation largely relies on hydropower. The national inventory is not a valid replacement for this named subnational mix. Do not strip hydro from the national mix as a shortcut, since several other provinces also generate hydropower. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and linked supplier inventories. | https://www.eia.gov/international/analysis/country/CAN (distinct provincial markets and Quebec grid).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market group for electricity, high voltage","electricity, high voltage","Canada without Quebec","kilowatt hour"],"inventory_sha256": "6b35db85ee725525136682e2fdde8d930573b1b636ba9aee5ab386c05c65ffaa","metadata_sha256": "c1873c61dfcf7a2b775918ef582c44395e7754395760062ba4a2f2a6588ccda5","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CA","kilowatt hour"],"inventory_sha256": "4aaca3c6df122a6fa4e451a6d908cdddfb648438322f2a701884b583d823400d","metadata_sha256": "9f1ff90f953fcdf821d0844eec0e478d692869ae0f3bf4e2f633c5ef5d94963a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-19970a05738136f6": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 12},"identity": ["acetoacetic acid production","acetoacetic acid","RER","kilogram"],"inventory_sha256": "e7e96b452f10bad878a6071777df13832cc949e8357a5672f98fe2307412fe45","metadata_sha256": "ae83acf18ec4835725666d0982519e17b0775186e0324ccba0bfa3e26f7bbe70","reference_outputs": [[1.0,true]],"role": "source"
