@@ -64988,22 +64988,12 @@
       }
     },
     "bp-1b97cd518d39c6e5": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for furnace, logs, 6kW","furnace, logs, 6kW","CH","unit"],"inventory_sha256": "6ba63ab9149ce4bdfcfac8712cba96c3b2f283a46c96edd16a65363156f29006","metadata_sha256": "4d5f0a077794debc35960974fe844ed605a3b3494242cb85cd28c140a81347d2","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Logs, mixed, burned in wood heater 6kW","Logs, mixed, burned in wood heater 6kW","CH","megajoule"],"inventory_sha256": "36555a358d145e7ae104346259d2e9afc0c66d2e400c9bf458a3ed41751a4788","metadata_sha256": "3aa6ac050e87d0d407f0dd9990297c32544595279352d89692ab9560aec40b29","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for furnace, logs, 6kW","furnace, logs, 6kW","CH","unit"],"inventory_sha256":"6ba63ab9149ce4bdfcfac8712cba96c3b2f283a46c96edd16a65363156f29006","metadata_sha256":"4d5f0a077794debc35960974fe844ed605a3b3494242cb85cd28c140a81347d2","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Logs, mixed, burned in wood heater 6kW","Logs, mixed, burned in wood heater 6kW","CH","megajoule"],"inventory_sha256":"36555a358d145e7ae104346259d2e9afc0c66d2e400c9bf458a3ed41751a4788","metadata_sha256":"3aa6ac050e87d0d407f0dd9990297c32544595279352d89692ab9560aec40b29","reference_outputs":[[1.0,true]],"role":"target"}],
       "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "family": "documented mixed log heat, vintage-specific review",
       "fingerprint": "6c6048b1ab999761fb2344d1ce84ff736f4c1d6b5ea9c35c5a71c4213e59dda4",
-      "reason": "Both produce heat from mixed logs in the domestic 6 kW heater class. The native inventory uses different operating and emission factors for fuel, ash and air pollution. The target documentation does not identify the appliance vintage for the explicitly newer source model.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 3},"identity": ["heat production, mixed logs, at wood heater 6kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "95405107c5ad3259cf783b8b45460a5ea7c5f7eff993efada678d41f898732af","metadata_sha256": "0e95900fcc4e8903db88873c29a26be08075e6f38ae27eb75237d0ff2ea5c521","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at wood heater 6kW","Heat, mixed logs, at wood heater 6kW","CH","megajoule"],"inventory_sha256": "d07ec31bcbe35b8a2026d21d5290f663e1492551617ab8d340bded9dec05aa40","metadata_sha256": "f938f88d270c7ec23987dc91094eb7a268e58604fe71b209c137b9004483c427","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "Both suppliers produce useful heat from mixed logs in the same small-heater class. The native report models log-heater air factors for the 2020 national inventory, not a cohort of new installations in 2014. Native methane per useful megajoule is about 34% of the source. Different fuel, electricity and ash assumptions also remain. Keep the 2014-specific mapping open until there is explicit support for substituting the cohort. The separate approvals for the ordinary installed stock do not establish that equivalence. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":3},"identity":["heat production, mixed logs, at wood heater 6kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256":"95405107c5ad3259cf783b8b45460a5ea7c5f7eff993efada678d41f898732af","metadata_sha256":"0e95900fcc4e8903db88873c29a26be08075e6f38ae27eb75237d0ff2ea5c521","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at wood heater 6kW","Heat, mixed logs, at wood heater 6kW","CH","megajoule"],"inventory_sha256":"d07ec31bcbe35b8a2026d21d5290f663e1492551617ab8d340bded9dec05aa40","metadata_sha256":"f938f88d270c7ec23987dc91094eb7a268e58604fe71b209c137b9004483c427","reference_outputs":[[1.0,true]]}}
     },
     "bp-1ba0dd702446ea85": {
       "dependency_witnesses": [
@@ -190340,22 +190330,12 @@
       }
     },
     "bp-51895fa30b9f9b85": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 24},"identity": ["furnace production, logs, 30kW","furnace, logs, 30kW","CH","unit"],"inventory_sha256": "34ac91f30c75bcc1fffb2360c5c2180e8bea0c1c8279151fa720df07f545c2db","metadata_sha256": "0c059fd52a60780bcaeafef93a9b030e3447c7e393ed4965b2266ae1d20733c9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256": "92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":3,"production":1,"technosphere":24},"identity":["furnace production, logs, 30kW","furnace, logs, 30kW","CH","unit"],"inventory_sha256":"34ac91f30c75bcc1fffb2360c5c2180e8bea0c1c8279151fa720df07f545c2db","metadata_sha256":"0c059fd52a60780bcaeafef93a9b030e3447c7e393ed4965b2266ae1d20733c9","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":7},"identity":["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256":"92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs":[[1.0,true]],"role":"target"}],
       "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "family": "documented mixed log heat, vintage-specific review",
       "fingerprint": "1c9678f10316112b9a7d8890191070315ca9eb0cb13f6b3ae7611914c72082db",
-      "reason": "The source represents 15–50 kW wood-log boilers. The native inventory links a 50 kW furnace asset, but describes its combustion model as a 6 kW wood heater. The operating technology of that combustion inventory needs confirmation.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, mixed logs, at furnace 30kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "d1634710ad40cd3421d01b57f51b9e0fb1b3e7948b6ef5894cc155ff4a521c3c","metadata_sha256": "23227ba8de261edb7d3210e4e846b90b62becdb75337c2d95428c70ba8c8f02f","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256": "e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256": "301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The native 50 kW inventory has a 50 kW asset, its own operation electricity, 1,600 hours a year and a distinct 81 percent heat-conversion step. The report deliberately lists the same log-combustion air factors for all three capacities in Table 42. The 6 kW wording in the 50 kW metadata does not identify the native asset or useful heat service. The native methane per useful megajoule is about 5.4 times the source. Differences in operation electricity, ash treatment and direct emissions remain. The source represents new 2014 boilers; the native air factors do not distinguish new 2014 operation from the installed fleet. Keep the vintage-specific case open until that difference is supported. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":4},"identity":["heat production, mixed logs, at furnace 30kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256":"d1634710ad40cd3421d01b57f51b9e0fb1b3e7948b6ef5894cc155ff4a521c3c","metadata_sha256":"23227ba8de261edb7d3210e4e846b90b62becdb75337c2d95428c70ba8c8f02f","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256":"e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256":"301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs":[[1.0,true]]}}
     },
     "bp-51896632ae92e250": {
       "disposition": "reject",
@@ -198279,22 +198259,13 @@
       }
     },
     "bp-550eaa558abe7884": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for furnace, logs, 30kW","furnace, logs, 30kW","GLO","unit"],"inventory_sha256": "354f4358eabf9fe72d49f31a25ea58290fd86f4816a761fe41de66608b1ba6d1","metadata_sha256": "f2f519fe6f66247f5dd5cba208b69638b8a8cd4436c87470e1e2251f45dee906","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256": "92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":1},"identity":["market for furnace, logs, 30kW","furnace, logs, 30kW","GLO","unit"],"inventory_sha256":"354f4358eabf9fe72d49f31a25ea58290fd86f4816a761fe41de66608b1ba6d1","metadata_sha256":"f2f519fe6f66247f5dd5cba208b69638b8a8cd4436c87470e1e2251f45dee906","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":7},"identity":["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256":"92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "keep",
+      "family": "mixed log boiler useful heat within capacity class",
       "fingerprint": "cadb24446efff60d86fc4d0e0d51cd30f1df850451951ff2316354be6575dc08",
-      "reason": "The source represents 15–50 kW wood-log boilers. The native inventory links a 50 kW furnace asset, but describes its combustion model as a 6 kW wood heater. The operating technology of that combustion inventory needs confirmation.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, mixed logs, at furnace 30kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "77dcebb819d2d69039a1fbf7c100b1d95c9bca70dc4a4715930b79a10528ff09","metadata_sha256": "dbf9c91361b53289080a48bafdd0aae57734dc8d84387b8f9de9579465ea2a2a","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256": "e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256": "301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The native 50 kW inventory has a 50 kW asset, its own operation electricity, 1,600 hours a year and a distinct 81 percent heat-conversion step. The report deliberately lists the same log-combustion air factors for all three capacities in Table 42. The 6 kW wording in the 50 kW metadata does not identify the native asset or useful heat service. The native methane per useful megajoule is about 3.8 times the source. Differences in operation electricity, ash treatment and direct emissions remain. Use the native endpoint of the 15–50 kW class for ordinary useful heat, not for a specific measured air-emission profile or boiler capacity. Preserve the signed useful megajoule and do not rescale for efficiency a second time. The ecoinvent model extrapolates Swiss combustion with non-Swiss background supply; UVEK retains its Swiss wood and operating supply. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":15},"identity":["heat production, mixed logs, at furnace 30kW","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256":"77dcebb819d2d69039a1fbf7c100b1d95c9bca70dc4a4715930b79a10528ff09","metadata_sha256":"dbf9c91361b53289080a48bafdd0aae57734dc8d84387b8f9de9579465ea2a2a","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256":"e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256":"301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs":[[1.0,true]]}}
     },
     "bp-550f4bd864fdb9be": {
       "disposition": "reject",
@@ -292956,22 +292927,13 @@
       }
     },
     "bp-7bc77a2367a75001": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 24},"identity": ["furnace production, logs, 30kW","furnace, logs, 30kW","CH","unit"],"inventory_sha256": "34ac91f30c75bcc1fffb2360c5c2180e8bea0c1c8279151fa720df07f545c2db","metadata_sha256": "0c059fd52a60780bcaeafef93a9b030e3447c7e393ed4965b2266ae1d20733c9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256": "92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":3,"production":1,"technosphere":24},"identity":["furnace production, logs, 30kW","furnace, logs, 30kW","CH","unit"],"inventory_sha256":"34ac91f30c75bcc1fffb2360c5c2180e8bea0c1c8279151fa720df07f545c2db","metadata_sha256":"0c059fd52a60780bcaeafef93a9b030e3447c7e393ed4965b2266ae1d20733c9","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":7},"identity":["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256":"92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "keep",
+      "family": "mixed log boiler useful heat within capacity class",
       "fingerprint": "fc056dbb0c04c51a357a76305402e518c4d87115d45e2599df6f46f591b0dc21",
-      "reason": "The source represents 15–50 kW wood-log boilers. The native inventory links a 50 kW furnace asset, but describes its combustion model as a 6 kW wood heater. The operating technology of that combustion inventory needs confirmation.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, mixed logs, at furnace 30kW","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "077089d86ed864fe2545137af5d021bb84dec5e0497d4e9bada21fd858930f15","metadata_sha256": "ce3a966abc59ca8b5ce127cd3d43f8024b0af616772d90e5840c8af32e533077","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256": "e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256": "301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The native 50 kW inventory has a 50 kW asset, its own operation electricity, 1,600 hours a year and a distinct 81 percent heat-conversion step. The report deliberately lists the same log-combustion air factors for all three capacities in Table 42. The 6 kW wording in the 50 kW metadata does not identify the native asset or useful heat service. The native methane per useful megajoule is about 3.8 times the source. Differences in operation electricity, ash treatment and direct emissions remain. Use the native endpoint of the 15–50 kW class for ordinary useful heat, not for a specific measured air-emission profile or boiler capacity. Preserve the signed useful megajoule and do not rescale for efficiency a second time. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":4},"identity":["heat production, mixed logs, at furnace 30kW","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256":"077089d86ed864fe2545137af5d021bb84dec5e0497d4e9bada21fd858930f15","metadata_sha256":"ce3a966abc59ca8b5ce127cd3d43f8024b0af616772d90e5840c8af32e533077","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256":"e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256":"301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs":[[1.0,true]]}}
     },
     "bp-7bc9598116ae82eb": {
       "disposition": "reject",
@@ -366257,22 +366219,12 @@
       }
     },
     "bp-9cdf00ddedae1818": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for furnace, logs, 30kW","furnace, logs, 30kW","GLO","unit"],"inventory_sha256": "354f4358eabf9fe72d49f31a25ea58290fd86f4816a761fe41de66608b1ba6d1","metadata_sha256": "f2f519fe6f66247f5dd5cba208b69638b8a8cd4436c87470e1e2251f45dee906","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256": "92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":1},"identity":["market for furnace, logs, 30kW","furnace, logs, 30kW","GLO","unit"],"inventory_sha256":"354f4358eabf9fe72d49f31a25ea58290fd86f4816a761fe41de66608b1ba6d1","metadata_sha256":"f2f519fe6f66247f5dd5cba208b69638b8a8cd4436c87470e1e2251f45dee906","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":7},"identity":["Logs, mixed, burned in furnace 50kW","Logs, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256":"19c6b1e6f1033dc99acd0df2051550cb24f3f02a540e77a32f7f57a4d054653d","metadata_sha256":"92aec43c0095d642f7427fd4dc7970b2c035ca39e8df6f092228083678605598","reference_outputs":[[1.0,true]],"role":"target"}],
       "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "family": "documented mixed log heat, vintage-specific review",
       "fingerprint": "df14c5a6bceb51429193246b9c7aa94be5a9722340d350b955436574ce1ecfe2",
-      "reason": "The source represents 15–50 kW wood-log boilers. The native inventory links a 50 kW furnace asset, but describes its combustion model as a 6 kW wood heater. The operating technology of that combustion inventory needs confirmation.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["heat production, mixed logs, at furnace 30kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "240bba37bb39c815a1956e34aeb361523569900ef6b83eac173f44a67aa87902","metadata_sha256": "0d064b4685ebab534b7ab0b5681d960a77373dbfc0e54528d94179a2edb6c48d","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256": "e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256": "301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The native 50 kW inventory has a 50 kW asset, its own operation electricity, 1,600 hours a year and a distinct 81 percent heat-conversion step. The report deliberately lists the same log-combustion air factors for all three capacities in Table 42. The 6 kW wording in the 50 kW metadata does not identify the native asset or useful heat service. The native methane per useful megajoule is about 5.4 times the source. Differences in operation electricity, ash treatment and direct emissions remain. The source represents new 2014 boilers; the native air factors do not distinguish new 2014 operation from the installed fleet. Keep the vintage-specific case open until that difference is supported. The ecoinvent model extrapolates Swiss combustion with non-Swiss background supply; UVEK retains its Swiss wood and operating supply. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":15},"identity":["heat production, mixed logs, at furnace 30kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256":"240bba37bb39c815a1956e34aeb361523569900ef6b83eac173f44a67aa87902","metadata_sha256":"0d064b4685ebab534b7ab0b5681d960a77373dbfc0e54528d94179a2edb6c48d","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at furnace 50kW","Heat, mixed logs, at furnace 50kW","CH","megajoule"],"inventory_sha256":"e76c9bb7c7291fa453a2d72a0c2428ddac6ee9515345dd2c499fb9dedf03c397","metadata_sha256":"301d613ca9cb4b6bae2fb03c729915cf01577d0ea48a08a8838e62b991ef12bf","reference_outputs":[[1.0,true]]}}
     },
     "bp-9ce28b09e04940ad": {
       "confidence": "medium",
@@ -535055,22 +535007,12 @@
       }
     },
     "bp-e7663bf9f7fe9304": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for furnace, logs, 6kW","furnace, logs, 6kW","RoW","unit"],"inventory_sha256": "7810d394fcfa3c45c9dac2dd1a0859d50efb564778c39bafe02927641112658a","metadata_sha256": "53c2534559cf65a4baf016184740f912f192f22cad80343095b47d3481f969ef","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Logs, mixed, burned in wood heater 6kW","Logs, mixed, burned in wood heater 6kW","CH","megajoule"],"inventory_sha256": "36555a358d145e7ae104346259d2e9afc0c66d2e400c9bf458a3ed41751a4788","metadata_sha256": "3aa6ac050e87d0d407f0dd9990297c32544595279352d89692ab9560aec40b29","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":11},"identity":["market for furnace, logs, 6kW","furnace, logs, 6kW","RoW","unit"],"inventory_sha256":"7810d394fcfa3c45c9dac2dd1a0859d50efb564778c39bafe02927641112658a","metadata_sha256":"53c2534559cf65a4baf016184740f912f192f22cad80343095b47d3481f969ef","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["Logs, mixed, burned in wood heater 6kW","Logs, mixed, burned in wood heater 6kW","CH","megajoule"],"inventory_sha256":"36555a358d145e7ae104346259d2e9afc0c66d2e400c9bf458a3ed41751a4788","metadata_sha256":"3aa6ac050e87d0d407f0dd9990297c32544595279352d89692ab9560aec40b29","reference_outputs":[[1.0,true]],"role":"target"}],
       "disposition": "pending",
-      "family": "wood log heat by operating class and vintage",
+      "family": "documented mixed log heat, vintage-specific review",
       "fingerprint": "b3f08d587879217dc60711b937872229787821ece0954e6cc8a3c931d88a2202",
-      "reason": "Both produce heat from mixed logs in the domestic 6 kW heater class. The native inventory uses different operating and emission factors for fuel, ash and air pollution. The target documentation does not identify the appliance vintage for the explicitly newer source model.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["heat production, mixed logs, at wood heater 6kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256": "bbd08c5da1ef0910a332ba573eddccdb43a0564b014084bc0c04409097f6f2a5","metadata_sha256": "3380c85f57bd100186a1ac57acc305a1b224dbfcf20f627ac6a4f8a8485d22ca","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, mixed logs, at wood heater 6kW","Heat, mixed logs, at wood heater 6kW","CH","megajoule"],"inventory_sha256": "d07ec31bcbe35b8a2026d21d5290f663e1492551617ab8d340bded9dec05aa40","metadata_sha256": "f938f88d270c7ec23987dc91094eb7a268e58604fe71b209c137b9004483c427","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "Both suppliers produce useful heat from mixed logs in the same small-heater class. The native report models log-heater air factors for the 2020 national inventory, not a cohort of new installations in 2014. Native methane per useful megajoule is about 34% of the source. Different fuel, electricity and ash assumptions also remain. Keep the 2014-specific mapping open until there is explicit support for substituting the cohort. The separate approvals for the ordinary installed stock do not establish that equivalence. The ecoinvent model extrapolates Swiss combustion with non-Swiss background supply; UVEK retains its Swiss wood and operating supply. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (Tables 40 and 42), Appendix Figure 114 and exact read-only local inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":6},"identity":["heat production, mixed logs, at wood heater 6kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","RoW","megajoule"],"inventory_sha256":"bbd08c5da1ef0910a332ba573eddccdb43a0564b014084bc0c04409097f6f2a5","metadata_sha256":"3380c85f57bd100186a1ac57acc305a1b224dbfcf20f627ac6a4f8a8485d22ca","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at wood heater 6kW","Heat, mixed logs, at wood heater 6kW","CH","megajoule"],"inventory_sha256":"d07ec31bcbe35b8a2026d21d5290f663e1492551617ab8d340bded9dec05aa40","metadata_sha256":"f938f88d270c7ec23987dc91094eb7a268e58604fe71b209c137b9004483c427","reference_outputs":[[1.0,true]]}}
     },
     "bp-e7668af24c452bba": {
       "disposition": "reject",

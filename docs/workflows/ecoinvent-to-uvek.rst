@@ -23145,6 +23145,16 @@ The South African market still needs its own delivery proxy.
 `Swiss feedstuff system boundary, slide 29 <https://www.slideshare.net/slideshow/agricultural-production-systems/44446426>`_,
 `Swiss delivery default, Table 4.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=23>`_.
 
+Two ordinary mixed-log heat links for 15–50 kW boilers now use the native
+50 kW model. The report gives that model its own furnace, operation and
+81% heat conversion. Table 42 applies common log-combustion emission
+factors across the three capacities, which explains the shared emissions
+despite the 6 kW wording in the 50 kW metadata. The conversion keeps the
+useful megajoules and does not apply efficiency again. Four links for new
+2014 installations stay open because the native factors do not distinguish
+that group from the installed fleet.
+`FOEN heating inventories, Tables 40 and 42 and Figure 114 <https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124>`_.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights
