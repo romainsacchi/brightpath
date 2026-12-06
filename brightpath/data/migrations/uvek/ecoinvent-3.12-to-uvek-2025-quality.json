@@ -307164,14 +307164,21 @@
       }
     },
     "bp-7ca781b8d67f3232": {
-      "disposition": "reject",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Compressed air, average generation, <30kW, 12 bar gauge, at compressor","Compressed air, average generation, <30kW, 12 bar gauge, at compressor","RER","cubic meter"],"inventory_sha256": "74a8ef4902eaa7766209bb6a094d1b1a5b25d562680cbeb2331990edbb747d29","metadata_sha256": "c359f8e59954ed2fcd234c7d134dc680e314f74b21c02f068b4ea130bd1e9da0","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
       "family": "compressed air pressure and delivery basis",
-      "fingerprint": "ce529797125bea16a0371443cacaca5befdb3b94d64524ff8413c3c93849881a",
-      "reason": "The source supplies compressed air at 1200 kPa gauge. The target provides 8 bar gauge. One cubic metre does not preserve the specified pressure.",
+      "fingerprint": "8288ea833c2c782345f6b078c22923ce8f7432e9b26e9707d326bf2c555867e8",
+      "foreground_scope_evidence": ["https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu, rows 80 and 106).","https://zenodo.org/records/24278693 (CLIC records 3862 and 3863, exact positive air volumes).","https://esu-services.ch/fileadmin/download/Frischknecht-2008_engineering_080314.pdf#page=17 (slides 33–36, the gauge pressure classes, volume basis and network leakage).","Read-only exact ecoinvent 3.12 cut-off delivered-air inventory and UVEK 2025 network and compression inventories."],
+      "foregrounds": [{"code":"9b8bf1fd5bdd5f09ba4f01001ae2a0a5","identity":["sulfide ore drying and roasting","pre treated copper concentrate from sulfide copper ore (pyrometallurgy)","CL","kilogram"]},{"code":"7b6bb7b798d45cd2b8110d4d4586d6c6","identity":["sulfide ore smelting and conversion","blister copper from sulfide copper ore (pyrometallurgy)","CL","kilogram"]}],
+      "reason": "Both BAT4EVER Chilean copper inventories explicitly purchase compressed air from an average installation below 30 kW at 1200 kPa gauge. The source includes the supply network despite its generation label. The existing native installation delivers 12 bar gauge using the same normal cubic metre convention, average small compressor class and on-site distribution. Keep the published air volumes and the separate foreground electricity. UVEK uses European electricity and less electricity per delivered unit under its own network and leakage model. Equipment allocation, material supply, freight and waste handling also differ. This is a pressure-matched service proxy, not a model of a Chilean compressor installation. Do not use the previous 8 bar compressor-outlet candidate.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["compressed air production, 1200 kPa gauge, <30kW, average generation","compressed air, 1200 kPa gauge","RoW","cubic meter"],"inventory_sha256": "d829ad9356d0b6632327b46db3f8b51f43ac543648a114e89c16802ce9e0368c","metadata_sha256": "d6632017a5a3bb5af29e96fdbd67e69450c31e29db797971834ee404b5ca3941","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Compressed air, average generation, <30kW, 8 bar gauge, at compressor","Compressed air, average generation, <30kW, 8 bar gauge, at compressor","RER","cubic meter"],"inventory_sha256": "3db670974b6e6386969d9b425f77526111ca53af409fcbf59935f5cf40201b16","metadata_sha256": "e0208a01ad38537a34ebb9c64f5795efa500a165a024a23e0ede3a30d5d72275","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["xx Compressed air, average installation, <30kW, 12 bar gauge, at supply network","xx Compressed air, average installation, <30kW, 12 bar gauge, at supply network","RER","cubic meter"],"inventory_sha256": "59f2f213aaea2ee7765f306402fcbde474b26691c49610689ba40f696bf094cc","metadata_sha256": "0d869894802c97f1d10160158acdf8da2c28ce1c5ef02a38873d6ae9241f640d","reference_outputs": [[1.0,true]]
         }
       }
     },
