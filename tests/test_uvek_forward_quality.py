@@ -10838,6 +10838,42 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
+def test_ahss_rolling_coal_uses_native_fuel_without_approving_upstream_rows():
+    rule_id = "bp-0d8a6f1f99941aa5"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [
+        scope
+        for scope in uvek_quality.reviewed_native_alternatives(decision)
+        if scope["foregrounds"][0]["code"] == "rawclic-reviewed-0255"
+    ]
+    assert len(scopes) == 2
+    (owner,) = scopes[0]["foregrounds"]
+    assert all(scope["foregrounds"] == [owner] for scope in scopes)
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    fuel = {**rule(rule_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    purchases = [{**fuel, **scope["exchange_match"]} for scope in scopes]
+    assert sorted(e["amount"] for e in purchases) == pytest.approx([1.0 / 714.3, 26.5 / 714.3])
+    exchanges = [{**identity, "type": "production", "amount": 1}, *purchases]
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    dataset = {**identity, "code": owner["code"], "exchanges": exchanges}
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    mapped = execute_background_migration(original, TARGET, catalog, policy)
+    assert mapped.succeeded and original.data == before
+    for converted, purchase in zip(mapped.value.data[0]["exchanges"][1:], purchases, strict=True):
+        assert [converted[key] for key in fields] == decision["witnesses"]["target"]["identity"]
+        assert (converted["amount"], converted["comment"]) == (purchase["amount"], purchase["comment"])
+
+    sintering = {**fuel, "amount": 0.04308333333333333}
+    unreviewed = original.replace(data=[{**dataset, "exchanges": [*exchanges, sintering]}])
+    result = execute_background_migration(unreviewed, TARGET, catalog, policy)
+    assert not result.succeeded and result.value is unreviewed and not result.report.changes
+    assert any(issue.code == "migration.clic_supplier_intent_unresolved" for issue in result.report.issues)
+
+
 def test_yangtze_zinc_preserves_standard_coal_electrical_energy_basis():
     rule_id = "bp-0d8a6f1f99941aa5"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

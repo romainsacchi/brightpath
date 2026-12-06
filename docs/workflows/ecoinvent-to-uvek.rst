@@ -16550,10 +16550,14 @@ conversion from cubic metres to net energy. Figure A2 in the underlying
 study identifies separate coal inputs for sintering, coke production, the
 blast furnace, and hot and cold rolling. The first three RAWCLIC coal
 masses match the original energy demands divided by Table A1's natural-gas
-factor. The two rolling masses match the coal factor. The coke-production
-row needs a coking-grade supplier, and the coal quantity basis needs review
-for the first three rows. Both issues affect validation of this inventory
-and its dependent advanced high-strength steel inventory.
+factor. The two rolling masses match the coal factor. BrightPath now uses
+the native delivered Chinese steam-coal supply for those two exact fuel
+purchases, preserving the recorded kilograms and leaving the separate
+electricity and direct emissions unchanged. The native mix has its own
+mines, imports, transport and losses. The coke-production row still
+needs a coking-grade supplier, and the coal quantity basis for the first
+three rows remains unresolved. Those rows continue to block conversion
+of this inventory and its dependent advanced high-strength steel inventory.
 `RAWCLIC steel workbook, PR2_SteelAHSS_CN, rows 29–46 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
