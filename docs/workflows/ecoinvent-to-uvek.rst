@@ -9052,6 +9052,22 @@ runtime route until those dependencies and the product grade are resolved.
 `Jinchuan assessment, Table 2.1-11 and section 2.1.10.6 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf#page=82>`_,
 `BAT4EVER workbook, 0.Co rows 208–230 and 266–288 and 0.Precursors rows 189, 523 and 573 <https://zenodo.org/records/12724732>`_.
 
+The exact ecoinvent carbonate output has the cobalt content expected
+for anhydrous CoCO₃ and records no water. Its plant inventory and the
+elemental cobalt output contain the same non-production exchanges,
+all changed by a single proportional factor. That factor is not the
+ratio of cobalt content. The underlying Cobalt Institute study
+describes refined metal, so the proportional inventory does not give
+separate finishing inputs for a carbonate helper. The external
+plant descriptions do not fill this gap. Zhongwei lists a
+46%-cobalt carbonate as an input to sulfate production, not an
+output, and the Chinese design standard's energy total includes
+grinding, leaching and refining upstream of precipitation. Neither
+can be added to a UVEK cobalt supplier as a carbonate-only process.
+`Cobalt Institute and ERM, original refined-metal data <https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?stock=default&uuid=071d5149-b91b-4f4d-b245-ad620f51e795&version=00.00.000>`_,
+`Zhongwei phase-five assessment, tables 3.4-1 and 3.6-6 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=63>`_,
+`GB 50919–2013, table 3.5.2-2, carbonate energy design boundary <https://www.renrendoc.com/paper/296464206.html>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
