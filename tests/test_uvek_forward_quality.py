@@ -343,6 +343,24 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     } == set(keys)
 
 
+def test_european_rapeseed_mill_uses_the_native_solvent_extraction_route():
+    key = "bp-c2dbf0a6df7562c0"
+    document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    before = deepcopy(document.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    _, oil = dataset["exchanges"]
+    assert (oil["name"], oil["location"], oil["unit"], oil["amount"]) == (
+        "Rape oil, at oil mill",
+        "RER",
+        "kilogram",
+        2.5,
+    )
+    assert document.data == before
+
+
 def test_reviewed_heat_references_keep_useful_megajoules_without_another_profile_fallback():
     keys = ("bp-258dc65ea1d5be21", "bp-beb4404bd4a00452")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3.5} for key in keys))

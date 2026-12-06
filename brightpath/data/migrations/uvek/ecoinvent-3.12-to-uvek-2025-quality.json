@@ -469008,14 +469008,15 @@
       }
     },
     "bp-c2dbf0a6df7562c0": {
-      "disposition": "pending",
-      "family": "rapeseed oil extraction and delivery",
-      "fingerprint": "f94f76fc5f534c44e55fc7c5555e458464fe5b2912feb3343783fcbcb69d12da",
-      "reason": "Both references supply crude rape oil from an oil mill. The Swiss seed mix, electricity and coproduct model need evidence as a proxy for the given region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "crude rapeseed oil at a European solvent extraction mill",
+      "fingerprint": "c6a0676d03e92d5c1a70ec51a365578819cf859e500857858371d892115e6465",
+      "reason": "The source European oil mill produces crude rapeseed oil before refining by pre-pressing and solvent extraction. The existing native European mill has the same oil and meal coproduct boundary and closely corresponding seed, solvent, heat, electricity and pretreatment inputs per positive kilogram. It is a better process match than the Swiss press-only candidate. Retain the recorded oil mass. UVEK uses German conventional seed, its own electricity, inbound delivery, wastewater and economic allocation assumptions. This approval covers the European mill producer, not finished oil distribution or a mixed market. Evidence: https://ecoquery.ecoinvent.org/3.10/cutoff/dataset/8541/lci (common pre-press and solvent route lineage). | https://eplca.jrc.ec.europa.eu/uploads/Final-Report-CIEMAT.pdf#page=219 (European rapeseed oil at the mill). | Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 European oil and meal references and oil mill inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["rape oil mill operation","rape oil, crude","Europe without Switzerland","kilogram"],"inventory_sha256": "4b123d5eb1a34206b6e0faef21a64b0114290347b49a3d2d9f3bdec53a38e526","metadata_sha256": "569bf8f9e97fc8ea483725cc66b081bd5f1bf4abbd424fe2a44b15e849ef8e2d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Rape oil, at oil mill","Rape oil, at oil mill","CH","kilogram"],"inventory_sha256": "1f2e71b532f503e7dc006ce0892dc709a210b2177226448a78004a50220a882f","metadata_sha256": "60053575848ab5d0d45df4b836b3d3b18af8701d16ec225130ce16f3186bd822","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 11},"identity": ["Rape oil, at oil mill","Rape oil, at oil mill","RER","kilogram"],"inventory_sha256": "db3187607ba4029dc8a953b9b96e785b0ba4529f714f8dba8d886cdecb22efb8","metadata_sha256": "f57985f3303a279269d46de442307ad7da9c4494329b0933ddb53875a168122b","reference_outputs": [[1.0,true]]
         }
       }
     },
