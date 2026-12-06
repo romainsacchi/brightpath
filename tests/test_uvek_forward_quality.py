@@ -13603,6 +13603,47 @@ def test_electronics_waste_keeps_reviewed_separate_treatment_services():
     ]
 
 
+def test_refrigerant_service_helpers_cannot_drop_delivery_to_hazardous_incineration():
+    rejected = (
+        "bp-22e9c0902bc32f0c",  # R134a market
+        "bp-37185dbc0fcf06e6",  # Perfluoropentane market
+        "bp-3a0f6aff26a8062e",  # R600a destruction
+        "bp-47b08362e72fc41d",  # R134a destruction
+        "bp-570cdf43acf42ace",  # R12 destruction
+        "bp-758d27a4d2c59b28",  # R600a market
+        "bp-be911e9790050612",  # R12 market
+        "bp-d48643116cb3d554",  # Spent perfluoropentane treatment
+        "bp-f37e6fa2b3a8da1d",  # R134a reclamation service with residue
+    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1.5} for key in rejected))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
+def test_refrigerant_waste_review_keeps_venting_and_hazardous_incinerator_gate():
+    venting = {**rule("bp-bab8ba15060ba0b0")["source"], "type": "technosphere", "amount": -1.5}
+    incineration = {**rule("bp-18fbb2d55499483e")["source"], "type": "technosphere", "amount": -2.0}
+    original = foreground(venting, incineration)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    parent, helper = result.value.data
+    first, second = parent["exchanges"][1:]
+    assert (first["name"], first["amount"]) == (helper["name"], 1.5)
+    assert (second["name"], second["amount"]) == (
+        "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+        2.0,
+    )
+    assert not any(row["type"] == "technosphere" for row in helper["exchanges"])
+
+
 @pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [

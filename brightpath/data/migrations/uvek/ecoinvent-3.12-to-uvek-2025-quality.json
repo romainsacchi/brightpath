@@ -84678,10 +84678,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nested hazardous waste transport boundary",
+      "disposition": "reject",
+      "family": "used refrigerant market drops the nested hazardous-waste delivery",
       "fingerprint": "d6cb05c78907f333de072e014aeea66a6e2eb4aef39ca2fae9f2ae3dfc62e752",
-      "reason": "The helper preserves the outer collection of used refrigerant R134a and the generic hazardous-waste incineration proxy. The linked source hazardous-waste markets carry another transport layer. Evidence is needed to establish whether it represents a separate physical handoff or duplicates the initial collection.",
+      "reason": "The source market handles a kilogram for treatment and records outer road, rail, barge and ship freight. The proposed helper keeps that outer freight and the treatment split, but its incineration branches bypass the regional hazardous-waste markets. Those child markets explicitly model delivery to the incinerator. The native plant covers incineration and ash treatment but does not collect incoming waste. The current helper thus omits a delivery stage represented in the source inventory. The model does not establish whether the two source layers describe separate physical journeys in every case. Do not drop the downstream layer or assume it should be added unchanged. The omitted delivery contributes about 9% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for used refrigerant R134a","used refrigerant R134a","GLO","kilogram"],"inventory_sha256": "fd445bee4e8f8ffbf4900c571954ae8c3b911b0083015f660d605e437b35c221","metadata_sha256": "d5fd433dfcf358d3d6b675e3b839572c135cbd87211a9d882508c8c46095a127","reference_outputs": [[-1.0,true]]
         }
@@ -130316,10 +130316,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nested hazardous waste transport boundary",
+      "disposition": "reject",
+      "family": "used refrigerant market drops the nested hazardous-waste delivery",
       "fingerprint": "8434455433a871b7ac7c7a368932c9bfa178bd0d823b2d91fdf81df63012f783",
-      "reason": "The helper preserves the outer collection of used perfluoropentane and the generic hazardous-waste incineration proxy. The linked source hazardous-waste markets carry another transport layer. Evidence is needed to establish whether it represents a separate physical handoff or duplicates the initial collection.",
+      "reason": "The source market handles a kilogram for treatment and records outer road, rail, barge and ship freight. The proposed helper keeps that outer freight and the treatment split, but its incineration branches bypass the regional hazardous-waste markets. Those child markets explicitly model delivery to the incinerator. The native plant covers incineration and ash treatment but does not collect incoming waste. The current helper thus omits a delivery stage represented in the source inventory. The model does not establish whether the two source layers describe separate physical journeys in every case. Do not drop the downstream layer or assume it should be added unchanged. The omitted delivery contributes about 14% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for used perfluoropentane","used perfluoropentane","GLO","kilogram"],"inventory_sha256": "af82a14837ce76984efd3be1d57b09e82f5646826a00a5582d2bc55948604147","metadata_sha256": "ed4da129dfc2dc19535fb8ac06ed7b29b5100a249ebabf9d2f339415145fe13c","reference_outputs": [[-1.0,true]]
         }
@@ -136926,10 +136926,10 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "refrigerant treatment and hazardous-waste collection",
+      "disposition": "reject",
+      "family": "refrigerant destruction proxy omits hazardous-waste delivery",
       "fingerprint": "09a488a974169c71764ef147e1fe80eecf5519c20145ee9befbe38d9b471cc15",
-      "reason": "The helper preserves the recorded air emissions and models refrigerant destruction. The source routes hazardous waste through regional markets with collection. The native incinerator carries freight, whose endpoints need confirmation before it can stand in for that collection.",
+      "reason": "The source sends the refrigerant for hazardous-waste incineration through regional markets, not directly to a plant. The source separately models a gas release to air and an inventory indicator for disposed waste. The helper uses the native Swiss incinerator at the same treatment mass without delivery. The native freight covers the incinerator inputs and downstream residues, not collection of the incoming refrigerant. The native generic incineration is a reasonable treatment-stage proxy, but it cannot replace the original delivered service by itself. The omitted delivery contributes about 16% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["treatment of used refrigerant R600a, final disposal","used refrigerant R600a","GLO","kilogram"],"inventory_sha256": "acb132393ba88034275c1557c2d8cc3923975e8cb01e4f55c564ebe3069598c6","metadata_sha256": "8b161e9f8ee7f889913320016ca4511fc75c373b7d15fce5ff313503da3cebf4","reference_outputs": [[-1.0,true]]
         }
@@ -169131,10 +169131,10 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "refrigerant treatment and hazardous-waste collection",
+      "disposition": "reject",
+      "family": "refrigerant destruction proxy omits hazardous-waste delivery",
       "fingerprint": "027fc937a057555358045a88ad643bb832b8e8a9a3a37058caa8c231ad66dd48",
-      "reason": "The helper preserves the recorded air emissions and models refrigerant destruction. The source routes hazardous waste through regional markets with collection. The native incinerator carries freight, whose endpoints need confirmation before it can stand in for that collection.",
+      "reason": "The source sends the refrigerant for hazardous-waste incineration through regional markets, not directly to a plant. The source separately models a gas release to air and an inventory indicator for disposed waste. The helper uses the native Swiss incinerator at the same treatment mass without delivery. The native freight covers the incinerator inputs and downstream residues, not collection of the incoming refrigerant. The native generic incineration is a reasonable treatment-stage proxy, but it cannot replace the original delivered service by itself. The omitted delivery contributes about 16% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["treatment of used refrigerant R134a, final disposal","used refrigerant R134a","GLO","kilogram"],"inventory_sha256": "c5585f74000cab078c02b18de7c095ff4561781b6bdde66904e930cf03a345b2","metadata_sha256": "f3d37cc18d33063508d5c61f4e50e6b79c67a39c2a0f76b2f0095db62fc25acf","reference_outputs": [[-1.0,true]]
         }
@@ -205391,10 +205391,10 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "refrigerant treatment and hazardous-waste collection",
+      "disposition": "reject",
+      "family": "refrigerant destruction proxy omits hazardous-waste delivery",
       "fingerprint": "9e9f073f96dfee9a21ff794d3ca6706be227e8e46a0d134f36c94ded11a089ce",
-      "reason": "The helper preserves the recorded air emissions and models refrigerant destruction. The source routes hazardous waste through regional markets with collection. The native incinerator carries freight, whose endpoints need confirmation before it can stand in for that collection.",
+      "reason": "The source sends the refrigerant for hazardous-waste incineration through regional markets, not directly to a plant. The source separately models a gas release to air and an inventory indicator for disposed waste. The helper uses the native Swiss incinerator at the same treatment mass without delivery. The native freight covers the incinerator inputs and downstream residues, not collection of the incoming refrigerant. The native generic incineration is a reasonable treatment-stage proxy, but it cannot replace the original delivered service by itself. The omitted delivery contributes about 16% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["treatment of used refrigerant R12, final disposal","used refrigerant R12","GLO","kilogram"],"inventory_sha256": "9b509259a7425ea6e55844d7aa5b8d0e097ff35a29d190b8a0ae46cd65ea9020","metadata_sha256": "c4f87baefb3c105de08a6d66378a9d46aa21832780878c1928899cb81ab0a590","reference_outputs": [[-1.0,true]]
         }
@@ -279873,10 +279873,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nested hazardous waste transport boundary",
+      "disposition": "reject",
+      "family": "used refrigerant market drops the nested hazardous-waste delivery",
       "fingerprint": "871db41339cb003de6dc7a4e3ba48eb4513efb3067323a605d351c9ed2866eef",
-      "reason": "The helper preserves the outer collection of used refrigerant R600a and the generic hazardous-waste incineration proxy. The linked source hazardous-waste markets carry another transport layer. Evidence is needed to establish whether it represents a separate physical handoff or duplicates the initial collection.",
+      "reason": "The source market handles a kilogram for treatment and records outer road, rail, barge and ship freight. The proposed helper keeps that outer freight and the treatment split, but its incineration branches bypass the regional hazardous-waste markets. Those child markets explicitly model delivery to the incinerator. The native plant covers incineration and ash treatment but does not collect incoming waste. The current helper thus omits a delivery stage represented in the source inventory. The model does not establish whether the two source layers describe separate physical journeys in every case. Do not drop the downstream layer or assume it should be added unchanged. The omitted delivery contributes about 12% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used refrigerant R600a","used refrigerant R600a","GLO","kilogram"],"inventory_sha256": "f23637570ca3877e906865762cedcec3b2176fb70c5293eded3ad82e7ceecc9d","metadata_sha256": "9dcfe48d030be0bbaf9b06805ee7f702c6b1a20f12a3bf8a32239d18aa33b45f","reference_outputs": [[-1.0,true]]
         }
@@ -445473,10 +445473,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nested hazardous waste transport boundary",
+      "disposition": "reject",
+      "family": "used refrigerant market drops the nested hazardous-waste delivery",
       "fingerprint": "4c8de2594c705134ac71116c05916ff61343cf636826b779b5a193a4bb0a833a",
-      "reason": "The helper preserves the outer collection of used refrigerant R12 and the generic hazardous-waste incineration proxy. The linked source hazardous-waste markets carry another transport layer. Evidence is needed to establish whether it represents a separate physical handoff or duplicates the initial collection.",
+      "reason": "The source market handles a kilogram for treatment and records outer road, rail, barge and ship freight. The proposed helper keeps that outer freight and the treatment split, but its incineration branches bypass the regional hazardous-waste markets. Those child markets explicitly model delivery to the incinerator. The native plant covers incineration and ash treatment but does not collect incoming waste. The current helper thus omits a delivery stage represented in the source inventory. The model does not establish whether the two source layers describe separate physical journeys in every case. Do not drop the downstream layer or assume it should be added unchanged. The omitted delivery contributes about 12% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used refrigerant R12","used refrigerant R12","GLO","kilogram"],"inventory_sha256": "31cb4f2635ada2563a6602a5c21b7b165dce5ab9b93e28f29b7d3e7ef49ea700","metadata_sha256": "768c29783c531f33c931e3ac6897391cc95a67946ed3d26f4a25bcb06e55f9ae","reference_outputs": [[-1.0,true]]
         }
@@ -495479,10 +495479,10 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hazardous waste proxy and existing collection leg",
+      "disposition": "reject",
+      "family": "refrigerant destruction proxy omits hazardous-waste delivery",
       "fingerprint": "240d2e19b24b289ae9761f399fae8618dff6ce595e9c660618305413a64f408f",
-      "reason": "The source documents hazardous-waste incineration as a proxy for spent perfluoropentane. The recipe matches the generic treatment but the source links to hazardous-waste markets that also specify collection. The role of those legs needs confirmation against the proxy and native incineration boundaries.",
+      "reason": "The source sends the refrigerant for hazardous-waste incineration through regional markets, not directly to a plant. The source explicitly labels generic hazardous waste as a proxy for spent perfluoropentane. The helper uses the native Swiss incinerator at the same treatment mass without delivery. The native freight covers the incinerator inputs and downstream residues, not collection of the incoming refrigerant. The native generic incineration is a reasonable treatment-stage proxy, but it cannot replace the original delivered service by itself. The omitted delivery contributes about 16% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of spent perfluoropentane","used perfluoropentane","GLO","kilogram"],"inventory_sha256": "013789b6853f49e09f241dbf34ac40fd80484755bdfa1b70e1cb741de05119e0","metadata_sha256": "71441c726b86f2207b48f4e4265f30af46c77abeeeac45991f6c74e07b0ce844","reference_outputs": [[-1.0,true]]
         }
@@ -566932,10 +566932,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "refrigerant treatment and hazardous-waste collection",
+      "disposition": "reject",
+      "family": "refrigerant reclamation residue not delivered to the incinerator",
       "fingerprint": "6e66ca8bd928ab123027480a93f730142f8b37944a400e8ea2ba70e136bf20c8",
-      "reason": "The helper preserves the recorded air emissions and models reclamation and residue incineration. The source routes hazardous waste through regional markets with collection. The native incinerator carries freight, whose endpoints need confirmation before it can stand in for that collection.",
+      "reason": "The source treatment models reclamation energy and a direct R134a air release. The discarded fraction goes to regional hazardous-waste markets that include delivery. The helper retains reclamation energy and the release but uses a native plant-gate service for the residue without its delivery. Freight inside the plant model is for its own auxiliary inputs and residue disposal. The separate recovered R134a product carries a different cut-off reference and remains unchanged. The omitted delivery contributes about 13% of supplier-level EF 3.1 land use in the read-only source screen. Reject the current helper without changing separately reviewed venting, recovered product or incinerator-gate links. Evidence: exact supplier and freight witnesses and https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (hazardous-waste incineration boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["treatment of used refrigerant R134a, reclamation","used refrigerant R134a","GLO","kilogram"],"inventory_sha256": "aa4c0e6cee5629e93e8a0b31fed3e0a6503378c3757b6f2dc3281aff84e6af96","metadata_sha256": "248e9fb6786dd8f43e734ec9a68f9c567f0d8de0f1051850af811bc7f5a6a939","reference_outputs": [[-1.0,true]]
         }

@@ -25851,6 +25851,19 @@ inventory are checked.
 `ISOPA MDI and TDI eco-profile
 <https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf>`_.
 
+Used R12, R134a, R600a and spent perfluoropentane are a separate review.
+The rejected helpers use a Swiss hazardous-waste incinerator that starts
+at the plant gate. In the source, destruction or dispatch of reclamation
+residue goes through hazardous-waste markets that include delivery to the
+incinerator. The used-refrigerant market helpers retain an outer
+collection step but still omit this inner delivery. The two modelled
+layers do not prove that two separate journeys happen in practice. The
+omitted layer contributes roughly 9 to 17 percent of supplier-level
+land use in the source screen. Existing approvals for venting, recovered
+R134a and hazardous-waste incineration at the plant gate are unchanged.
+`Doka, Hazardous waste incineration, section 2.2.2
+<https://www.doka.ch/13_II_WasteIncineration.pdf#page=17>`_
+
 The retained European cross-laminated and glued solid timber links use
 mixed adhesives. UVEK accounts for combustion of internal wood residues
 and ash treatment together in the linked heat inventory. It handles
