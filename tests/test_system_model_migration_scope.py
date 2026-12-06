@@ -468,4 +468,11 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                 ), rule_id
                 reviewed_recipes.add(alternative["recipe_id"])
 
+    # A verified root fingerprint binds its complete recipe graph, including child inputs.
+    pending = list(reviewed_recipes)
+    while pending:
+        for exchange in active["recipes"][pending.pop()]["inputs"]:
+            if (child := exchange.get("recipe")) and child not in reviewed_recipes:
+                reviewed_recipes.add(child)
+                pending.append(child)
     assert changed_recipes <= reviewed_recipes, sorted(changed_recipes - reviewed_recipes)

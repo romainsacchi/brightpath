@@ -2439,6 +2439,22 @@ def test_packaged_helper_provenance_rejects_changed_inputs():
     assert recipe_id not in audit.reviewed_helper_provenance({"recipes": {recipe_id: altered}})
 
 
+def test_insulation_provenance_requires_the_reviewed_resin_child():
+    root = "clic-delivered-perimeter-eps-water-air-units"
+    board = "uvek-eps-foam-water-air-units"
+    resin = "uvek-eps-resin-water-air-units"
+    packaged = audit.load_uvek_technosphere_resource()["recipes"]
+    recipes = {key: packaged[key] for key in (root, board, resin)}
+    resource = {"recipes": recipes}
+    assert not audit.unreviewed_recipe_roots(resource, audit.reviewed_helper_provenance(resource))
+    recipes[resin] = {**recipes[resin], "rationale": "Unreviewed resin change"}
+    assert set(audit.unreviewed_recipe_roots(resource, audit.reviewed_helper_provenance(resource))) == {
+        root,
+        board,
+        resin,
+    }
+
+
 def test_container_helper_counts_steel_separately_from_metalworking():
     resource = audit.load_uvek_technosphere_resource()
     recipe = resource["recipes"]["clic-steel-dry-intermodal-container-40ft"]

@@ -299,7 +299,6 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
         "bp-dbd7f297e47be6e9",
         "bp-f2002b0b120cade1",
         "bp-24b7150da059f09b",
-        "bp-5b8870937f5c5812",
     )
     resin = ["Polystyrene, expandable, at plant"] * 2 + ["RER", "kilogram"]
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
@@ -310,37 +309,72 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     demands = {key: {**rule(key)["source"], "type": "technosphere", "amount": 1} for key in keys}
     doc = foreground(*demands.values())
     fields = ("name", "reference product", "location", "unit")
-    for key, code, exchange_identity in (
-        (
-            "bp-24b7150da059f09b",
-            "55de5042e33c01694ad578b0abaa1ea0",
-            ("perovskite wafer cleaning", "perovskite wafer, cleaned", "DE", "square meter"),
-        ),
-        (
-            "bp-5b8870937f5c5812",
-            "726ddbeec5aa409d8dc4f0862f2869dd",
-            ("direct air capture system, sorbent-based, 100ktCO2", "direct air capture system", "RER", "unit"),
-        ),
-    ):
-        identity = dict(zip(fields, exchange_identity, strict=True))
-        doc = doc.replace(
-            data=[
-                *doc.data,
-                {
-                    **identity,
-                    "code": code,
-                    "exchanges": [{**identity, "type": "production", "amount": 1}, dict(demands[key])],
-                },
-            ]
-        )
+    identity = dict(
+        zip(fields, ("perovskite wafer cleaning", "perovskite wafer, cleaned", "DE", "square meter"), strict=True)
+    )
+    doc = doc.replace(
+        data=[
+            *doc.data,
+            {
+                **identity,
+                "code": "55de5042e33c01694ad578b0abaa1ea0",
+                "exchanges": [{**identity, "type": "production", "amount": 1}, dict(demands["bp-24b7150da059f09b"])],
+            },
+        ]
+    )
     before = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is doc and not result.report.changes and doc.data == before
     assert {
-        issue.details["rule_id"]
-        for issue in result.report.issues
-        if issue.details.get("disposition") == "reject"
+        issue.details["rule_id"] for issue in result.report.issues if issue.details.get("disposition") == "reject"
     } == set(keys)
+
+
+def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
+    key = "bp-5b8870937f5c5812"
+    alternative = uvek_quality.load_uvek_quality_review()["decisions"][key]["recipe_alternative"]
+    (scope,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchase = {**rule(key)["source"], **alternative["exchange_match"], "type": "technosphere"}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, purchase]}
+    doc = foreground().replace(data=[owner])
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    converted, *generated = result.value.data
+    assert len(generated) == 3
+    helpers = {dataset["brightpath_conversion"]["recipe_id"]: dataset for dataset in generated}
+    market = helpers[alternative["recipe_id"]]
+    board = helpers["uvek-eps-foam-water-air-units"]
+    resin = helpers["uvek-eps-resin-water-air-units"]
+    assert converted["exchanges"][1]["input"][1] == market["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"] == 94_000
+    for parent, child, amount in ((market, board, 1.016), (board, resin, 1.04)):
+        (linked,) = [
+            e
+            for e in parent["exchanges"]
+            if e["type"] == "technosphere" and all(e[field] == child[field] for field in fields)
+        ]
+        assert linked["amount"] == amount
+    water = [e for e in resin["exchanges"] if e["name"] == "Water" and tuple(e["categories"]) == ("air",)]
+    assert sorted(e["amount"] for e in water) == pytest.approx([0.0042613, 0.012471])
+    assert [
+        e["amount"] for e in resin["exchanges"] if e["name"] == "Water" and tuple(e["categories"]) == ("water",)
+    ] == [1.3141]
+    for changed in (
+        {**owner, "code": "unreviewed"},
+        {**owner, "exchanges": [production, {**purchase, "amount": 93_999}]},
+        {**owner, "exchanges": [production, purchase, purchase.copy()]},
+    ):
+        other = doc.replace(data=[changed])
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
 @pytest.mark.parametrize(
