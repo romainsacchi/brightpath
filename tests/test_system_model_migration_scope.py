@@ -402,6 +402,10 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
         disposition, _, reason = supplier_review(active, [("replace", new_rule)], decisions, source, target)
         if decision["disposition"] == "reject":
             assert disposition == "reject", (rule_id, reason)
+            # A retained historical recipe can have a bound rejection. This counts as reviewed,
+            # not executable. supplier_review verifies the fingerprint of the current recipe graph.
+            if recipe:
+                reviewed_recipes.add(recipe)
         elif decision["disposition"] == "pending":
             # A recorded sign review doesn't approve an otherwise unresolved supplier.
             # Require the same endpoint and factor, and a bound, non-executable decision.
