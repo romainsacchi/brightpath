@@ -42494,13 +42494,23 @@
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 46},"identity": ["furnace production, wood chips, average storage area, 300kW","furnace, wood chips, average storage area, 300kW","RoW","unit"],"inventory_sha256": "c6169e79d5eba86ad586c1e3e47a893f84ab86fb43c089a50c89ceea9c82e078","metadata_sha256": "28647ea99b855e2ec139fbe83e7d89ba96e6363082af5fb7f403afc5f9eb0399","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste concrete","waste concrete","RoW","kilogram"],"inventory_sha256": "08c5a193172bff36d936adeb9c4f84e2220bbac32756a1835053dbe597076ec8","metadata_sha256": "10d2c238a7fa15babbc0e64c98a684bbe72d669c4657b9d2976384010b1873ff","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste concrete","waste concrete","Europe without Switzerland","kilogram"],"inventory_sha256": "a9233665f45a109f5dd80b33dee8c9d7fd2cc7cab5e39728d7f25a9667d069d1","metadata_sha256": "01690049ae7072faa5f4724c6edd3a4c1b312b7ebb5cbe20694ec319bad987d4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["furnace production, wood chips, average storage area, 300kW","furnace, wood chips, average storage area, 300kW","CH","unit"],"inventory_sha256": "9d888a1a11604fe748e6cee5f36fdf4b241e8875551a11ff1cf5382924c7a1df","metadata_sha256": "b4a38101a1a6f9a5c844ccde41db13307e66decc03cf81095ce4c617f969ab69","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste concrete","waste concrete","CH","kilogram"],"inventory_sha256": "cbfd29421b4a1a0b75f3b53a658b7569747b33621fe05432ed036ad97fa06954","metadata_sha256": "cfbc8ba4122399701c3f6567ebd2fb0065b3dbe83c73b1205ec03a84abbb833f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, mixed, 300kW","Furnace, wood chips, mixed, 300kW","CH","unit"],"inventory_sha256": "a4d7ba914ce26d859d5d85480cd471751afbc4fd14657c36ff12a4eac4db65b2","metadata_sha256": "68ac96f7b764ddfe21bf148f404a09b5ba952aca0a669599f5034476d01dc467","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, softwood, 300kW","Furnace, wood chips, softwood, 300kW","CH","unit"],"inventory_sha256": "39e1b64a755aedda7d09dbe100cd5e49f394f5c62341db5ec83de176dbc1a083","metadata_sha256": "d32408acabcf4d93b2d5b490782c9f60630293bcece1572798f7ee3414e299d3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "furnace average chip storage area",
+      "disposition": "reject",
+      "family": "average chip storage is not the hardwood-only furnace",
       "fingerprint": "3e50db021beae6cb81cfe90f52c7f300808068a0744c0338463fc64147647103",
-      "reason": "The source supplies a 300 kW wood-chip furnace with average storage. The target uses the separate hardwood store design. The concrete disposal follows the hardwood case. The evidence for using that design as the average still needs review.",
+      "reason": "The global market supplies one 300 kW furnace with average chip storage. It aggregates the two inspected average-storage producers with no separate market freight. Both put the mass of the steel input into mineral-wool disposal, far above the insulation input. The market therefore inherits an unresolved equipment retirement inventory. The proposed hardwood-only candidate has a smaller silo and less concrete disposal than the separate mixed and softwood designs. Do not substitute this hardwood bill or silently reinterpret the source wool exchange as steel disposal. The native mixed design models a closer concrete footprint, but it does not establish how the older equipment retirement should be treated. Evidence: exact local inventories; https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/BAFU%20report%20heating%20systems%20v2_1%20incl_%20review.pdf (section 2.7.1.2, Tables 36–37 and unit process figures); https://de.scribd.com/document/1070781841/2007-Wood-Energy-Bauer (legacy furnace design).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, average storage area, 300kW","furnace, wood chips, average storage area, 300kW","GLO","unit"],"inventory_sha256": "b13025fe679d7984a33117a11fefd3b95c318669151d4af86a45370406282dfc","metadata_sha256": "d52dc3afebee5f3be54526fca4e0114314065f7bdcfefc783653dfd5adfea6b5","reference_outputs": [[1.0,true]]
         },
@@ -291985,13 +291995,23 @@
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["furnace production, wood chips, average storage area, 50kW","furnace, wood chips, average storage area, 50kW","CH","unit"],"inventory_sha256": "48bbe964aec782b02548b6302d81ed9869ca26462ae48bb6c403f93011b272e1","metadata_sha256": "60655fefc2813423350ff1af7f762360e61e225f06919dc97f0fa432a5b00c0d","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste concrete","waste concrete","CH","kilogram"],"inventory_sha256": "cbfd29421b4a1a0b75f3b53a658b7569747b33621fe05432ed036ad97fa06954","metadata_sha256": "cfbc8ba4122399701c3f6567ebd2fb0065b3dbe83c73b1205ec03a84abbb833f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 46},"identity": ["furnace production, wood chips, average storage area, 50kW","furnace, wood chips, average storage area, 50kW","RoW","unit"],"inventory_sha256": "1d188dd12f1cd4cd089ec8f8ee686125068899a85e5dd87bc1b9792cf026494b","metadata_sha256": "b50d627d9952881e5ecd6008826018cd2ce7a91174f2dd89b4adc590c9d5f95d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste concrete","waste concrete","RoW","kilogram"],"inventory_sha256": "08c5a193172bff36d936adeb9c4f84e2220bbac32756a1835053dbe597076ec8","metadata_sha256": "10d2c238a7fa15babbc0e64c98a684bbe72d669c4657b9d2976384010b1873ff","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste concrete","waste concrete","Europe without Switzerland","kilogram"],"inventory_sha256": "a9233665f45a109f5dd80b33dee8c9d7fd2cc7cab5e39728d7f25a9667d069d1","metadata_sha256": "01690049ae7072faa5f4724c6edd3a4c1b312b7ebb5cbe20694ec319bad987d4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, mixed, 50kW","Furnace, wood chips, mixed, 50kW","CH","unit"],"inventory_sha256": "0a64fa689ac236b9411cc7eab14f8e7219ed3fc516a3da829bfd1e881418e53f","metadata_sha256": "eaed8ac2aa4e7782f38c74b99bdb68bf6af144c75a33c80c54cbfd27e3948480","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, softwood, 50kW","Furnace, wood chips, softwood, 50kW","CH","unit"],"inventory_sha256": "3891911ba0a18b7f23467dc4a731e1eb7d5bd7ab8560dec2fa18df24d92ab103","metadata_sha256": "d95d1a55cd2d6140b100e2b61a8014fdcff5daa7aaa72d70a96fd38b886d8bad","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "furnace average chip storage area",
+      "disposition": "reject",
+      "family": "average chip storage is not the hardwood-only furnace",
       "fingerprint": "086a109c9da675136c59c2f215f5766dcd20215a4967cd1522da221f48cc3550",
-      "reason": "The source supplies a 50 kW wood-chip furnace with average storage. The target uses the separate hardwood store design. The concrete disposal follows the hardwood case. The evidence for using that design as the average still needs review.",
+      "reason": "The global market supplies one 50 kW furnace with average chip storage. It aggregates the two inspected average-storage producers with no separate market freight. Both put the mass of the steel input into mineral-wool disposal, far above the insulation input. The market therefore inherits an unresolved equipment retirement inventory. The proposed hardwood-only candidate has a smaller silo and less concrete disposal than the separate mixed and softwood designs. Do not substitute this hardwood bill or silently reinterpret the source wool exchange as steel disposal. The native mixed design models a closer concrete footprint, but it does not establish how the older equipment retirement should be treated. Evidence: exact local inventories; https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/BAFU%20report%20heating%20systems%20v2_1%20incl_%20review.pdf (section 2.7.1.2, Tables 36–37 and unit process figures); https://de.scribd.com/document/1070781841/2007-Wood-Energy-Bauer (legacy furnace design).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, average storage area, 50kW","furnace, wood chips, average storage area, 50kW","GLO","unit"],"inventory_sha256": "d8e11a4148aba4e0251948388ad62598ea787a57ddff1c5e38af47e1604bc43a","metadata_sha256": "0e2a11e8bd11ccab87e8874a91b6f3a307b5a877116ba56262e38cc798b9828d","reference_outputs": [[1.0,true]]
         },
@@ -437272,13 +437292,23 @@
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 46},"identity": ["furnace production, wood chips, average storage area, 1000kW","furnace, wood chips, average storage area, 1000kW","RoW","unit"],"inventory_sha256": "9525798446ee39b426ab7e24e862fd5b02cc695b7115aaea29f6a5f46ea6198b","metadata_sha256": "44fc86202c2dac07ec790830eabcf5c6814324b770e0ddd6c7d5991239ddbc01","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste concrete","waste concrete","RoW","kilogram"],"inventory_sha256": "08c5a193172bff36d936adeb9c4f84e2220bbac32756a1835053dbe597076ec8","metadata_sha256": "10d2c238a7fa15babbc0e64c98a684bbe72d669c4657b9d2976384010b1873ff","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste concrete","waste concrete","Europe without Switzerland","kilogram"],"inventory_sha256": "a9233665f45a109f5dd80b33dee8c9d7fd2cc7cab5e39728d7f25a9667d069d1","metadata_sha256": "01690049ae7072faa5f4724c6edd3a4c1b312b7ebb5cbe20694ec319bad987d4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["furnace production, wood chips, average storage area, 1000kW","furnace, wood chips, average storage area, 1000kW","CH","unit"],"inventory_sha256": "a0c02a2169cf10ed0638305f1a56e67cbb5d3138761f74a1bed13e8889ac4778","metadata_sha256": "f0c4e672d7e585348f93c624a3f2cb796fa18bf5e5f235751d1a787f68f7c855","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste concrete","waste concrete","CH","kilogram"],"inventory_sha256": "cbfd29421b4a1a0b75f3b53a658b7569747b33621fe05432ed036ad97fa06954","metadata_sha256": "cfbc8ba4122399701c3f6567ebd2fb0065b3dbe83c73b1205ec03a84abbb833f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, mixed, 1000kW","Furnace, wood chips, mixed, 1000kW","CH","unit"],"inventory_sha256": "37b0908f938a98ffaede2158185972b84988c4ff63b35722bcaf124a6c94dfa0","metadata_sha256": "619f25de8a8f933ad79cdc771725fc0fe56a0073f8bb089535b2f78372499dcd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, softwood, 1000kW","Furnace, wood chips, softwood, 1000kW","CH","unit"],"inventory_sha256": "d30070ca9ec6050a7a0e5e4294f5a4f492b243fc065dd2a53627322b4fd259e7","metadata_sha256": "56edf5bdf47aa63160043490ef9420aa98844dd64f950a501e8c359117359993","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "furnace average chip storage area",
+      "disposition": "reject",
+      "family": "average chip storage is not the hardwood-only furnace",
       "fingerprint": "e813d1886f25520417323800ab67dd925f45afb5050204f157a70f68dc8c01b7",
-      "reason": "The source supplies a 1000 kW wood-chip furnace with average storage. The target uses the separate hardwood store design. The concrete disposal follows the hardwood case. The evidence for using that design as the average still needs review.",
+      "reason": "The global market supplies one 1000 kW furnace with average chip storage. It aggregates the two inspected average-storage producers with no separate market freight. Both put the mass of the steel input into mineral-wool disposal, far above the insulation input. The market therefore inherits an unresolved equipment retirement inventory. The proposed hardwood-only candidate has a smaller silo and less concrete disposal than the separate mixed and softwood designs. Do not substitute this hardwood bill or silently reinterpret the source wool exchange as steel disposal. Even the native mixed design for this power class has substantially larger land occupation and a heavier equipment build; it is not an established substitute. Evidence: exact local inventories; https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/BAFU%20report%20heating%20systems%20v2_1%20incl_%20review.pdf (section 2.7.1.2, Tables 36–37 and unit process figures); https://de.scribd.com/document/1070781841/2007-Wood-Energy-Bauer (legacy furnace design).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, average storage area, 1000kW","furnace, wood chips, average storage area, 1000kW","GLO","unit"],"inventory_sha256": "675e1b53a258c11ec52b5daa6cbfa8b4b8b70f45114275ed0961018735d194f8","metadata_sha256": "0762dac5d2da2636e91fd01f340095c405f783649dac92e1ac39d2272181a2ec","reference_outputs": [[1.0,true]]
         },

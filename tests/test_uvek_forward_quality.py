@@ -7343,6 +7343,20 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_hardwood_chip_furnace_does_not_replace_average_storage_market():
+    rejected = ("bp-77cadacc4019cd7e", "bp-10f7f3c4e2d48da1", "bp-b77722de6fe8d419")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.2} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+    assert all("steel input into mineral-wool disposal" in issue.message for issue in blocked)
+
+
 def test_swiss_waste_collection_uses_the_reviewed_treatment_for_each_residue():
     cases = {
         "bp-0493280bc8381938": "Disposal, decarbonising waste, 30% water, to residual material landfill",
