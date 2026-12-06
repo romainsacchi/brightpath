@@ -31701,6 +31701,7 @@
       }
     },
     "bp-0b15a04d51660475": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cement, Portland","cement, Portland","IN","kilogram"],"inventory_sha256": "ce4cb270094146528023d58666fca0dd689a3473f6fecd0c93777909a681893f","metadata_sha256": "68ac5b39e68134fffe35c294d93398081dafe3b530b718f33ace2e5fc8a12850","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -31709,12 +31710,14 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Gravel, round, at mine","Gravel, round, at mine","CH","kilogram"],"inventory_sha256": "2ecf3f8f62941b660f5b40fe59b1c8897e46473b3e00062b85669d7db06ea52c","metadata_sha256": "2745c34b05a5ccaf1183e3508381ef810089557c83ce01d2c2fb1693e756bed7","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Portland cement, strength class Z 42.5, at plant","Portland cement, strength class Z 42.5, at plant","CH","kilogram"],"inventory_sha256": "cb7bc12679be8ed70e597f4160f7e8ab9fe3b2fc6678042dc4678e80d93ae0ce","metadata_sha256": "8b86896c2e6a6e18462dee7ed76dddb70b71d8bb4e16eed2996c10aa6126c7e0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sand","sand","IN","kilogram"],"inventory_sha256": "452f3bd6e713bf5fc01805bf73ae59751e8dd6a00c5b02040cca877d8da5265c","metadata_sha256": "d1cf74307a754f9a2dbcb20d13065f66069af5b50d5929a6d73e9a624fa65f38","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "strength range of Portland-cement concrete unresolved",
+      "disposition": "keep",
+      "family": "ordinary 25–30 MPa range Portland ready mix at the production gate",
       "fingerprint": "e8525169aeac9f7a38028c901ab0ca29280e8d77a7ca356cb55b3dbc40039d9e",
-      "reason": "Both are plant-gate ready-mix concrete with Portland cement. The old Swiss B 35/25 designation has not been verified against the full 25–30 MPa Indian strength range.",
+      "reason": "Both references supply a positive cubic metre of normal-weight, Portland-cement ready-mix at the plant before delivery to the building site. Indian M25 and M30 refer to 28-day cube strength. The historical Swiss B 35/25 designation combines a mean and a minimum on cubes, not cylinder and cube values, and its 25 MPa minimum overlaps the lower end of this source range. The exact mixes use comparable Portland cement dosage but different aggregate blends, admixtures, regional energy and input freight. In the read-only EF 3.1 check, the native estimate is about 63% of the source climate score and 4% of its land-use score, with 2.4 times its water-use score. Indian river sand supply contributes about three quarters of the source land-use score and has no like-for-like counterpart in the native aggregate mix. This is not an estimate of Indian aggregate extraction or local effects. Use only as a generic LCA proxy for the combined grade range. It does not certify a 30 MPa minimum, a named design mix, a specified exposure class or a delivered market. The previously rejected Indian market is unchanged. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production, binder and aggregate inventories; https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (legacy Swiss normal concrete); https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/168.pdf#page=127 (SIA 162 minimum cube strength); https://cpwd.gov.in/Publication/speci_vol1.pdf#page=105 (Indian grades M25 and M30).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["concrete production, 25-30MPa, with cement, Portland","concrete, 25-30MPa","IN","cubic meter"],"inventory_sha256": "943f1290d955aea04046ebfc155e6f002815a00da4a9641445a9b626ab5285ba","metadata_sha256": "c7eb4e6794149fc52a57bb93583df1c4568b92e85bb781837793f866a098bfad","reference_outputs": [[1.0,true]]
         },
@@ -187172,10 +187175,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Recycling aggregate from mixed demolition, dry, at plant","Recycling aggregate from mixed demolition, dry, at plant","CH","kilogram"],"inventory_sha256": "3985d7223f4149f47061d6779f92d908aca8606741516d17ebe52117115a96eb","metadata_sha256": "3ca41896e5df34080a977e5bc4e1a9d31e19d92603c917786be08a30b0c272a1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "exposure class for structural concrete unresolved",
+      "disposition": "reject",
+      "family": "generic Swiss ready mix does not establish Austrian exposure-class concrete",
       "fingerprint": "e77497c5aa19fc781e39416cabcda54619ef4b266db2a1456d9fe25e05706d32",
-      "reason": "The source specifies 25 MPa and exposure class XC1. The Swiss mix is unspecific, uses some recycled aggregate and has no verified strength and exposure class for this link.",
+      "reason": "The Austrian source supplies 25 MPa fresh ready-mix per positive cubic metre for XC1, dry or permanently wet exposure. It separately models processed hydraulic additions containing fly ash, slag and limestone, with its own admixtures. The Swiss candidate aggregates ordinary building concrete using blended cements and some recycled aggregate without a documented strength or exposure class for the exact mix. The source notes distinguish the recipes even though both are ready-mixed at the plant. Do not map the named exposure class to the unspecific Swiss average. A separately documented mix must establish both the strength basis and the exposure class; a cement or aggregate name alone is not sufficient. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and binder inventories; https://www.kbob.admin.ch/dam/fr/sd-web/XwBlfbqEY9HQ/Pr%C3%A4zisierung_zu_Zirkularit%C3%A4tsindex_CIC_v1.0_20260901_DE.pdf#page=12 (unspecific native inventory); https://www.ecobau.ch/resources/uploads/eco-bkp/ecoBKP_2022/ecoBKP_2022.pdf#page=16 (distinguishes classified mixes by exposure).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 18},"identity": ["concrete production, 25MPa, for building construction, exposure class XC1, with cement, unspecified","concrete, 25MPa","AT","cubic meter"],"inventory_sha256": "d4b9adfb5c0fd054595ef04a6db0a914b08a987aaa1b13b71cb32b8b29e75e7b","metadata_sha256": "4e6e36ca3c4e06ff5dd72ebd6b775666a5f28d00d37f5eaae320fa7bafef6647","reference_outputs": [[1.0,true]]
         },
@@ -234600,12 +234603,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 17},"identity": ["heat production, heavy fuel oil, at industrial furnace 1MW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "9f2561d634e09a9400aba11325d04ee797246000d8a3dec97816838c2d55e9c3","metadata_sha256": "cbbbc60871ab52886bab17088976a1a1382d997c7e456489811bbad4a46d6264","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Indian or mixed autoclaved block density and strength need confirmation",
+      "disposition": "reject",
+      "family": "legacy Swiss sand-based block does not represent Indian or mixed autoclaved block production",
       "fingerprint": "32c5be534c2f202c2316ade0b99b787922f1406d1cabe3f62ea60ea973fabcb1",
-      "reason": "The native reference uses the Swiss sand-based aerated block model. The Indian dataset uses a different raw-material mix and the Rest-of-World dataset combines the Indian and Swiss references. Confirm their density and strength classes before treating the same kilogram of block as interchangeable.",
+      "reason": "Both references supply packaged aerated masonry block per positive kilogram at the plant. The source is a weighted Indian and Swiss inventory, not a passthrough of the Swiss producer. Its gypsum and steam fuel are much closer to the Indian recipe, and its sand input is a small fraction of the Swiss recipe. The legacy native Swiss producer models a sand-based block at an assumed 500 kg/m³ with natural gas for steam hardening, not the source heavy-fuel-oil steam chain. The original report documents autoclaving despite the ambiguous native air-drying sentence. No evidence establishes the same strength or density basis for the full substitution. Do not replace the regional recipe, and do not change the approved Swiss block or the separate ash handover decision. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and supplier inventories; https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=681 (Part XX, section 5.1 and Table 5.1, legacy Swiss block); https://pwd.py.gov.in/sites/default/files/cpwd-specs2019v1.pdf#page=264 (density and strength are separate requirements).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 86},"identity": ["autoclaved aerated concrete block production","autoclaved aerated concrete block","RoW","kilogram"],"inventory_sha256": "7ab710a839381f390a49a9dcc996dcdf077091ff8545f494b7384d59cee1a088","metadata_sha256": "f51fe107180853e600e9e5a4027a52267d52034063b0e67cb162d9aee2206578","reference_outputs": [[1.0,true]]
         },
@@ -282347,12 +282354,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 17},"identity": ["heat production, heavy fuel oil, at industrial furnace 1MW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "9f2561d634e09a9400aba11325d04ee797246000d8a3dec97816838c2d55e9c3","metadata_sha256": "cbbbc60871ab52886bab17088976a1a1382d997c7e456489811bbad4a46d6264","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Indian or mixed autoclaved block density and strength need confirmation",
+      "disposition": "reject",
+      "family": "legacy Swiss sand-based block does not represent Indian or mixed autoclaved block production",
       "fingerprint": "c506eed3edd02e40cb8c7a52201088bba3fff64b3cbc2342936499ba8f813b38",
-      "reason": "The native reference uses the Swiss sand-based aerated block model. The Indian dataset uses a different raw-material mix and the Rest-of-World dataset combines the Indian and Swiss references. Confirm their density and strength classes before treating the same kilogram of block as interchangeable.",
+      "reason": "Both references supply packaged aerated masonry block per positive kilogram at the plant. The source uses a documented fly-ash formulation and specifies 600 kg/m³. The absence of a positive purchased ash input in the cut-off material inventory does not make it sand-based. The legacy native Swiss producer models a sand-based block at an assumed 500 kg/m³ with natural gas for steam hardening, not the source heavy-fuel-oil steam chain. The original report documents autoclaving despite the ambiguous native air-drying sentence. No evidence establishes the same strength or density basis for the full substitution. Do not replace the regional recipe, and do not change the approved Swiss block or the separate ash handover decision. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and supplier inventories; https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=681 (Part XX, section 5.1 and Table 5.1, legacy Swiss block); https://pwd.py.gov.in/sites/default/files/cpwd-specs2019v1.pdf#page=264 (density and strength are separate requirements).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["autoclaved aerated concrete block production","autoclaved aerated concrete block","IN","kilogram"],"inventory_sha256": "2be91621c2378974abc29e83bc81ddd57841cac9d51f16ac579b5e879cd2d5b0","metadata_sha256": "f5c0bb98733ebfc29e4319ac98ee7335e54d137da5ab4b2b715d531bdbb0ee35","reference_outputs": [[1.0,true]]
         },
@@ -465849,10 +465860,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Recycling aggregate from mixed demolition, dry, at plant","Recycling aggregate from mixed demolition, dry, at plant","CH","kilogram"],"inventory_sha256": "3985d7223f4149f47061d6779f92d908aca8606741516d17ebe52117115a96eb","metadata_sha256": "3ca41896e5df34080a977e5bc4e1a9d31e19d92603c917786be08a30b0c272a1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "exposure class for structural concrete unresolved",
+      "disposition": "reject",
+      "family": "generic Swiss ready mix does not establish Austrian exposure-class concrete",
       "fingerprint": "2f2e592c82f735572ee1f91eb05d66776f8ad858644261c7b68c3ef327365cc4",
-      "reason": "The source specifies 25 MPa and exposure class XC2. The Swiss mix is unspecific, uses some recycled aggregate and has no verified strength and exposure class for this link.",
+      "reason": "The Austrian source supplies 25 MPa fresh ready-mix per positive cubic metre for XC2, wet, rarely dry exposure. It separately models processed hydraulic additions containing fly ash, slag and limestone, with its own admixtures. The Swiss candidate aggregates ordinary building concrete using blended cements and some recycled aggregate without a documented strength or exposure class for the exact mix. The source notes distinguish the recipes even though both are ready-mixed at the plant. Do not map the named exposure class to the unspecific Swiss average. A separately documented mix must establish both the strength basis and the exposure class; a cement or aggregate name alone is not sufficient. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and binder inventories; https://www.kbob.admin.ch/dam/fr/sd-web/XwBlfbqEY9HQ/Pr%C3%A4zisierung_zu_Zirkularit%C3%A4tsindex_CIC_v1.0_20260901_DE.pdf#page=12 (unspecific native inventory); https://www.ecobau.ch/resources/uploads/eco-bkp/ecoBKP_2022/ecoBKP_2022.pdf#page=16 (distinguishes classified mixes by exposure).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 18},"identity": ["concrete production, 25MPa, for building construction, exposure class XC2, with cement, unspecified","concrete, 25MPa","AT","cubic meter"],"inventory_sha256": "9c0dba9b9498090a17dfd97dc88abb9294c51892a1d8226c3f80ad9cce97c0f9","metadata_sha256": "2c80a89eb0e1d0258013fa2506f98eec094af407c09ba57332828d0a5f6045f1","reference_outputs": [[1.0,true]]
         },

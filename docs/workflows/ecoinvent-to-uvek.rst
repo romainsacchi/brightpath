@@ -25422,12 +25422,33 @@ They each include the amount of brass removed in the service inventory.
 Conventional and CNC drilling remain separate. The brass and bronze
 production links supply molten alloy, with the metal charge included.
 The review retains the Swiss autoclaved block and German normal concrete
-block and holds the other regional candidates while the block strength,
-density or moisture basis is checked.
+block. The Indian autoclaved block specifies a 600 kg/m³ fly-ash recipe.
+The native Swiss block uses sand, assumes 500 kg/m³ and uses natural gas
+for steam hardening. The Rest-of-World inventory blends the Indian and Swiss
+recipes and remains much closer to the Indian one in its gypsum and fuel.
+Neither regional link can be replaced with the Swiss block. The separate
+ash handover does not change this decision.
 `Metal processing inventory, sections 1.2.3 and 8.5
 <https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner>`_,
-`Building products inventory
-<https://forum.ecoinvent.org/files/uploads/8yXFmRYl10rI.pdf>`_.
+`Building products inventory, Part XX, section 5.1
+<https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=681>`_.
+
+The Indian 25–30 MPa Portland ready-mix can use the Swiss normal-concrete
+plant for a generic LCA comparison, per cubic metre before delivery. The
+legacy B 35/25 Swiss designation gives a cube-strength minimum at the lower
+end of the source range. The two mixes use comparable Portland cement doses
+and different aggregates and admixtures. This does not establish a 30 MPa
+minimum or suitability for a specified exposure class. It also does not
+represent local extraction impacts. Indian river sand drives about three
+quarters of the source land-use score, and the Swiss proxy scores only
+about four percent as high on that indicator. The Austrian XC1
+and XC2 recipes stay blocked. They specify exposure conditions and a blend
+of hydraulic additives, which the unspecific Swiss building mix does not
+preserve.
+`ETH Zurich, legacy concrete classification, Table A2.1
+<https://ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/168.pdf#page=127>`_,
+`Indian Central Public Works Department, concrete grades, Table 4.5
+<https://cpwd.gov.in/Publication/speci_vol1.pdf#page=105>`_.
 
 The eligible residual landfill links preserve the waste type, moisture
 basis and any required cement stabilization. Freight in those UVEK

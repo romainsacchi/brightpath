@@ -272,6 +272,34 @@ def test_tempering_and_loose_cellulose_map_to_the_material_or_service_before_ins
     assert all(e["unit"] == "kilogram" and e["reference product"] == e["name"] for e in converted["exchanges"][1:])
 
 
+def test_generic_ready_mix_does_not_authorize_different_aerated_or_exposure_class_concrete():
+    rows = {
+        "bp-0b15a04d51660475": ("Concrete, normal, at plant", "cubic meter", 2),
+        "bp-a4a9eb00e6b51b8b": ("Autoclaved aerated concrete block, at plant", "kilogram", 3),
+    }
+    rejected = ("bp-72b9cab2b9e8e400", "bp-5f27281535a39ef3", "bp-4b32fdcd4bdc6989", "bp-c169587420656375")
+    exchanges = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (_, _, amount) in rows.items()
+    ]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(foreground(*exchanges), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == list(rows.values())
+
+    mixed = foreground(*exchanges, *({**rule(key)["source"], "type": "technosphere", "amount": 4} for key in rejected))
+    before = deepcopy(mixed.data)
+    failed = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not failed.succeeded and failed.value is mixed and not failed.report.changes
+    assert mixed.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in failed.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")
@@ -7462,7 +7490,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-29fc79a3a4f85e0d", "reject", id="offset-ink-gains-carrier-oil"),
         pytest.param("bp-205c5c0f21315d1f", "reject", id="whey-protein-concentrate-loses-delivery"),
         pytest.param("bp-518c921b0044e8a2", "reject", id="mechanical-oil-purification-gains-esterification"),
-        pytest.param("bp-72b9cab2b9e8e400", "pending", id="aerated-block-grade-unverified"),
+        pytest.param("bp-72b9cab2b9e8e400", "reject", id="aerated-block-different-density-and-recipe"),
         pytest.param(
             "bp-a0ab98820bad5589", "outside_foreground_scope", id="radioactive-waste-market-loses-treatment-routes"
         ),
