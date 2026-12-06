@@ -16001,3 +16001,24 @@ def test_passenger_car_glider_producer_and_market_share_one_water_unit_correctio
     assert evaporation["loc"] == pytest.approx(-7.693346749933362)
     assert evaporation["scale"] == pytest.approx(0.3033587262807789)
     assert document.data == before
+
+
+def test_german_block_lineage_does_not_approve_the_other_regional_recipes():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    german = foreground({**rule("bp-0a72e4dd5c6ce80d")["source"], "type": "technosphere", "amount": 3})
+    accepted = execute_background_migration(german, TARGET, provider, policy)
+    assert accepted.succeeded, accepted.report.to_json()
+    _, exchange = accepted.value.data[0]["exchanges"]
+    assert (exchange["name"], exchange["unit"], exchange["amount"]) == ("xx Concrete block, at plant", "kilogram", 3)
+
+    keys = ("bp-4dee6e8e8bc151f2", "bp-5e0fd659dd511974", "bp-c307ac841e0697df")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in keys))
+    before = deepcopy(original.data)
+    refused = execute_background_migration(original, TARGET, provider, policy)
+    assert not refused.succeeded and refused.value is original and refused.value.data == before
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in refused.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in keys}

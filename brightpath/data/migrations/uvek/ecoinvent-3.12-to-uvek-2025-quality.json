@@ -190258,10 +190258,10 @@
         {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 29},"identity": ["Treatment, concrete production effluent, to wastewater treatment, class 3","Treatment, concrete production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "22c3726da191b2feb3631825c92841f154f3ebb1c73b3ebc174c0b527e745b43","metadata_sha256": "515d46affa748f660ff448b9f8f85abca7f023ced77b8909fd9b7c0bdb9330dc","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "concrete masonry block performance and reference moisture need confirmation",
+      "disposition": "reject",
+      "family": "concrete block proxy materially changes binder recipe and curing",
       "fingerprint": "deddb361b533b3f12a855cd8804413b23aae0bd7a6dc3e23e1c4c03b9ac6a4b6",
-      "reason": "The source models low-strength masonry blocks measured with residual moisture. The native process uses normal concrete in the German historical model and gives no strength or void geometry for the finished block. Confirm a comparable masonry block class and mass basis before replacing the regional products.",
+      "reason": "The source industry survey covers 4 MPa hollow masonry, mixed uses of dry, wet and steam curing, and actual defective-block waste. Both references are positive kilograms of blocks, but the UVEK block follows the documented German model with ordinary Swiss ready-mix, air drying, and no block-production losses or wastewater. Tracing that ready-mix back to its cement input gives about twice the cement per kilogram of finished block in this source inventory. The difference is not a moisture conversion, and lightweight or autoclaved blocks are different products. Reject this specific substitution and keep the separate German lineage approval. Evidence: exact local producer, native concrete and cement links | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf (Part III, section 6.7, Table and Figure 6.7). | https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf (Concrete Blocks, pages 34–38).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["concrete block production","concrete block","BR","kilogram"],"inventory_sha256": "7b635e4f61819f6054db43aa7f8c8d2c5ad3f26c614ba0e34acb70baede6ae84","metadata_sha256": "5a9fdb8969a7e906da744e224d03e04564e07a8f4be5c611b5206c456c3d4854","reference_outputs": [[1.0,true]]
         },
@@ -228634,10 +228634,10 @@
         {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 29},"identity": ["Treatment, concrete production effluent, to wastewater treatment, class 3","Treatment, concrete production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "22c3726da191b2feb3631825c92841f154f3ebb1c73b3ebc174c0b527e745b43","metadata_sha256": "515d46affa748f660ff448b9f8f85abca7f023ced77b8909fd9b7c0bdb9330dc","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "concrete masonry block performance and reference moisture need confirmation",
+      "disposition": "reject",
+      "family": "concrete block proxy materially changes binder recipe and curing",
       "fingerprint": "9b8f7d1cc79781d906b40fe6e0f867458816ed8a425e37a57b14ccefb2ad1cd2",
-      "reason": "The source models low-strength masonry blocks measured with residual moisture. The native process uses normal concrete in the German historical model and gives no strength or void geometry for the finished block. Confirm a comparable masonry block class and mass basis before replacing the regional products.",
+      "reason": "The Ecuadorian source describes a lower-strength hollow block for mainly non-load-bearing walls, using sprayed water for curing and harvested rainwater. Both references are positive kilograms of blocks, but the UVEK block follows the documented German model with ordinary Swiss ready-mix, air drying, and no block-production losses or wastewater. Tracing that ready-mix back to its cement input gives about twice the cement per kilogram of finished block in this source inventory. The difference is not a moisture conversion, and lightweight or autoclaved blocks are different products. Reject this specific substitution and keep the separate German lineage approval. Evidence: exact local producer, native concrete and cement links | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf (Part III, section 6.7, Table and Figure 6.7). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=100 (section 8.3).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["concrete block production","concrete block","EC","kilogram"],"inventory_sha256": "b061058af42ebfa607464b5d49b6af17e84741493f5947045ba2dff37ff559a7","metadata_sha256": "eeb70b6c336702a551f0fad4dcb76217c926853a74d168048b3206a2a6ced21b","reference_outputs": [[1.0,true]]
         },
@@ -466281,10 +466281,10 @@
         {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 29},"identity": ["Treatment, concrete production effluent, to wastewater treatment, class 3","Treatment, concrete production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "22c3726da191b2feb3631825c92841f154f3ebb1c73b3ebc174c0b527e745b43","metadata_sha256": "515d46affa748f660ff448b9f8f85abca7f023ced77b8909fd9b7c0bdb9330dc","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "concrete masonry block performance and reference moisture need confirmation",
+      "disposition": "reject",
+      "family": "concrete block proxy materially changes binder recipe and curing",
       "fingerprint": "c1c4a9d220e221f267c0e1e0e0ba79a8d991ac22ffe1e3a865a2f690d98cb97b",
-      "reason": "The source models low-strength masonry blocks measured with residual moisture. The native process uses normal concrete in the German historical model and gives no strength or void geometry for the finished block. Confirm a comparable masonry block class and mass basis before replacing the regional products.",
+      "reason": "The rest-of-world source is a weighted regional model with direct cement, aggregate and curing inputs, not the historical German ready-mix model. Both references are positive kilograms of blocks, but the UVEK block follows the documented German model with ordinary Swiss ready-mix, air drying, and no block-production losses or wastewater. Tracing that ready-mix back to its cement input gives about twice the cement per kilogram of finished block in this source inventory. The difference is not a moisture conversion, and lightweight or autoclaved blocks are different products. Reject this specific substitution and keep the separate German lineage approval. Evidence: exact local producer, native concrete and cement links | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf (Part III, section 6.7, Table and Figure 6.7). | Exact cut-off rest-of-world producer and input lineage.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 149},"identity": ["concrete block production","concrete block","RoW","kilogram"],"inventory_sha256": "e9b57124da6e2e68ca3a6ec526636a9050fd71cdb9209a0921b4a729d5475853","metadata_sha256": "3263a3d1728cd102934e35a124a3faf62d5fbfb78572c10514fa395811090d2d","reference_outputs": [[1.0,true]]
         },

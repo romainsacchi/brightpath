@@ -84,7 +84,10 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "scores by 50, 46 and 33 percent, respectively. STOWA 2012-06 section 5.10 models dry homopolymer "
         "using generic process-energy assumptions and an ecoinvent-derived hydration proxy. It does not "
         "verify this wastewater formulation or independently quantify dry polymer manufacture. Keep the "
-        "anion charge and the unverified production inputs out of the approval."
+        "anion charge and the unverified production inputs out of the approval. The 2025 STOWA table "
+        "reuses the earlier estimate. The Bradford permit identifies dry-powder line waste routes but "
+        "does not report annual production data by grade. The Ma'anshan nonionic line describes a dilute "
+        "product, so its shared utilities do not quantify dry-powder manufacture."
     ),
     **dict.fromkeys(
         (

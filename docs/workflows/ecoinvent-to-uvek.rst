@@ -15726,11 +15726,24 @@ confirms that dry powder production also includes gel cutting, drying
 and milling, but does not report utilities per kilogram. The reports
 help define the process and benchmark the candidate, but do not provide
 independent production amounts or establish the BAT4EVER formulation.
+The 2025 STOWA update reuses the 2012 factor rather than providing an
+independent inventory. The UK permit for the Bradford dry-powder plant
+confirms on-site effluent treatment before sewer discharge and landfill
+for off-specification polymer. It requires the operator to report
+powder output, active monomer, water, energy and waste, but the permit
+does not publish those annual results or separate nonionic powder from
+the other grades. The Ma'anshan project lists a nonionic line, but its
+reported nonionic product is a dilute solution rather than dry powder.
+Do not take shared liquid-line utility totals as dry powder production
+inputs.
 `BAT4EVER source workbook, 0.Ni row 460 <https://zenodo.org/records/12724733>`_,
 `Nickel Institute, public nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
 `Nickel electroplating wastewater trials, sections 2.5 and 3.2 <https://doi.org/10.1371/journal.pone.0345965>`_,
 `STOWA 2012-06, section 5.10 <https://www.stowa.nl/sites/default/files/assets/PUBLICATIES/Publicaties%202012/STOWA%202012-06.pdf#page=75>`_,
-`NICNAS acrylamide assessment, section 8.2.2 <https://www.industrialchemicals.gov.au/sites/default/files/PEC23-Acrylamide.pdf#page=46>`_.
+`NICNAS acrylamide assessment, section 8.2.2 <https://www.industrialchemicals.gov.au/sites/default/files/PEC23-Acrylamide.pdf#page=46>`_,
+`STOWA 2025-43, Table 7.1 <https://edepot.wur.nl/705101#page=96>`_,
+`Environment Agency, Bradford dry-powder plant permit, Schedule 4 <https://assets.publishing.service.gov.uk/media/5a81d93040f0b623026997cc/Variation_and_consolidation_notice.pdf#page=21>`_,
+`Ma'anshan project assessment, Tables 4.1.1-3 and 4.1.1-5 <https://qxb-img-osscache.qixin.com/bid/607e3c11a1435c086659cdffd7dad46b.pdf#page=76>`_.
 
 The old scoped ammonium thiocyanate approval for Chinese recycled
 copper cathode (4477) has been withdrawn. The matching source
