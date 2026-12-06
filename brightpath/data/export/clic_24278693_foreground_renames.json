@@ -7973,6 +7973,138 @@
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S2 and the hydrometallurgy inventory, mass-based aqueous waste and average plant treatment)",
         "Read-only exact ecoinvent 3.12 cut-off US APT solvent-extraction comparator; comparison volume, not an amount correction."
       ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium ethyl xanthate",
+        "sodium ethyl xanthate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.002252873563218389,
+      "basis": "The original Cantung sulfide flotation inventory specifies amyl xanthate, not sodium ethyl xanthate. The dose follows the same concentrate scaling as the other flotation reagents. Do not reuse the South African sodium ethyl xanthate recipe. Confirm the counterion and commercial grade before selecting an amyl xanthate supply model.",
+      "links": [
+        {
+          "consumer_id": 4986,
+          "consumer_publication": 7187,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0662",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CA",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 10)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.002445977011494251,
+      "basis": "The amount of this first generic organic purchase matches the separately listed scheelite flotation frother in the source study. The study does not specify its chemistry or include production in the impact assessment. Do not apply the commodity organic basket merely because the item is an organic auxiliary. Confirm the frother type and mass basis.",
+      "links": [
+        {
+          "consumer_id": 4986,
+          "consumer_publication": 7187,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0662",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CA",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 13)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for vegetable oil, refined",
+        "vegetable oil, refined",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0004570114942528732,
+      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking.",
+      "links": [
+        {
+          "consumer_id": 4986,
+          "consumer_publication": 7187,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0662",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CA",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 15)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.01673563218390803,
+      "basis": "The amount of this second generic organic purchase matches the separately listed tannin used in scheelite flotation. The study drew on separate reported tannin impacts and did not model it as a commodity organic mixture. Confirm its plant source and formulation before applying a production model.",
+      "links": [
+        {
+          "consumer_id": 4986,
+          "consumer_publication": 7187,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0662",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CA",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 20)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [

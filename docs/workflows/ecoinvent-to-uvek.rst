@@ -17492,6 +17492,24 @@ is independently confirmed, the delivered form and assay still matter.
 `Cano-Londoño et al., open-pit inventory, Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Furberg et al., baseline mining, Table 4 <https://doi.org/10.1016/j.jclepro.2018.10.272>`_.
 
+For Cantung (4986), comparing the workbook with the original concentrate
+inventory identifies four specific exchanges that remain blocked. The
+sodium ethyl xanthate label stands in for amyl xanthate. The two generic
+organic purchases match different doses for a frother and tannin. The
+refined vegetable oil row matches pine oil, not oleic acid, which already
+has its own fatty acid row. These findings apply to the exact exchanges.
+They do not change any quantity, remove any input, or change the shared
+mapping for the archived supplier labels.
+`Cantung source inventory, Tables S2 and S3 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8>`_,
+`RAWCLIC tungsten workbook, PR2_WC_US rows 10, 13–15 and 20 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The tannin study used by Furberg et al. provides a possible basis for a
+small helper. It reports an inventory per kilogram of tannin, with
+separate dried and liquid extract scenarios. The liquid extract contains
+only 5% tannin. Check whether the archived dose is active tannin or
+commercial extract before selecting a scenario or applying a conversion.
+`Ding et al., functional unit and Table 5 <https://iforest.sisef.org/contents/?id=ifor2342-010>`_.
+
 The Ji'an Tianzhuo assessment documents a Chinese route that packages
 sodium ethyl xanthate as powder directly after synthesis. The assessment
 shows a hydrate and gives a balanced input and output table on the
