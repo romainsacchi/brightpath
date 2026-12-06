@@ -559,6 +559,27 @@ def test_glacial_acetic_acid_cannot_use_unscoped_commercial_grade():
     assert all(decisions[key]["disposition"] == "keep" for key in ("bp-1001fdf1a6a2bcf1", "bp-389dc186ea4ec558"))
 
 
+def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
+    expected = {
+        "acetic acid grade unconfirmed for native butane oxidation": 4,
+        "acetic acid grade unconfirmed for native acetaldehyde oxidation": 4,
+        "formic acid active mass unconfirmed for native butane oxidation": 3,
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = {key: entry for key, entry in decisions.items() if entry.get("family") in expected}
+    assert Counter(entry["family"] for entry in cases.values()) == expected
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.05} for key in cases))
+    before = deepcopy(original.data)
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(cases, "pending")
+    assert original.data == before
+
+
 def test_european_solvent_coproducts_keep_their_butane_oxidation_route():
     cases = {
         "bp-bfe00070034b0d6e": "xx Acetone from butane, at plant",

@@ -22783,7 +22783,7 @@ scores about 38 to 76 percent lower than the original. This is a route
 proxy, not local production data or a match for delivery or a specified
 solvent grade.
 `Ecoinvent 3.11 change report, section 7.7.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106>`_.
-`Sutter's petrochemical solvent inventories, section 6.5 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
+`Sutter's petrochemical solvent inventories, chapter 12 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
 `UVEK plastics inventory report, table 2.1 <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_.
 
 The rest-of-world production links for acetone, ethyl acetate, methyl
@@ -22796,8 +22796,7 @@ with the same standalone treatment exchange. No helper is needed.
 A supplier-only EF 3.1 check gave 40–67% lower climate change scores
 and 73–85% lower particulate matter scores for the UVEK plants. These
 are production-route proxies, not geographic or environmental
-equivalents. Named producer regions, including India, the United States
-and East Asia, remain pending.
+equivalents. The named regions reviewed above are covered separately.
 `ecoinvent 3.11 change report, organic chemicals <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106>`_.
 
 Eight rest-of-world naphtha coproducts use the existing European UVEK
@@ -22832,6 +22831,18 @@ independent confirmation of the native product grade and active-mass
 basis.
 `ecoinvent formic acid production <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6203/documentation>`_,
 `ecoinvent 3.11 change report, cumene technologies <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=91>`_.
+
+Eleven other regional acid links remain blocked after reusing the
+European process comparison. The exact ecoinvent references represent
+active acid mass without added water. Eight specify glacial acetic
+acid. Neither native route specifies the grade, and the UVEK
+acetaldehyde route allocates a joint process with acetic anhydride
+instead of modelling dedicated acid production. For the three formic
+acid links, the native source report describes crude acid and further
+distillation to about 98%, but does not identify the mass basis used
+for the allocated output. No concentration factor or helper is
+justified by these data.
+`Sutter's petrochemical solvent inventories, sections 6.6, 6.10, 12.1 and 12.9 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_.
 
 Formula, process inputs and the product name support the UVEK butyl acetate
 and methyl formate identities despite conflicting identifiers in their notes.

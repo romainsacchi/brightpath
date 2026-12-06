@@ -97173,9 +97173,9 @@
     },
     "bp-299f1e9422e1c88b": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
       "fingerprint": "2b4b436eebc18817699c3eeeb29ecaaf4f6dcaedf6f552053b063226da560cdc",
-      "reason": "Both references supply acetic acid from acetaldehyde oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The US source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","US","kilogram"],"inventory_sha256": "a9bf8107317de9cacabdbf8fee38e487c298d101f1c42c278ba3f3ccb08f4996","metadata_sha256": "bbf19ce4fbf09f5b6daef54b8353bdd4d350f16c2bd6dd273d20ef84ab0b619e","reference_outputs": [[1.0,true]]
         },
@@ -125540,9 +125540,9 @@
     },
     "bp-35ce346d639d7417": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native butane oxidation",
       "fingerprint": "3ece362e94b3c3f5ad1dd4f1b48aae9efff8b2f960dea44530c7c8ecd2be0855",
-      "reason": "Both references supply acetic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The IN source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "1a6e6cfc97615979f706f59ec7eb976dc9ccc48f9ec66d8a5d807fc60914aa96","metadata_sha256": "35b2e304275f00366c7b8c3d7be13eab8b302bbb98436526c2ce9b604a540619","reference_outputs": [[1.0,true]]
         },
@@ -156554,9 +156554,9 @@
     },
     "bp-42cf7e5870ac43db": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native butane oxidation",
       "fingerprint": "e82e4af6cc82e0e3affffc75011ef3dee4067b659d89beec10ce99c9443c415f",
-      "reason": "Both references supply acetic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The US source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","US","kilogram"],"inventory_sha256": "2ddb242fa4b2b3103c071ac8ce123bd666d35e9297957364393bf02b56a03a64","metadata_sha256": "1bbec27e8dbee6f721e58503ab3cc528cc0c9b11f7720cad6711ae7551d56142","reference_outputs": [[1.0,true]]
         },
@@ -275558,9 +275558,9 @@
     },
     "bp-74ece06a86a0d950": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
       "fingerprint": "4ff83d075058daac33d93e0de2c350500e5e2a2df039f612a628d0f315a50db4",
-      "reason": "Both references supply acetic acid from acetaldehyde oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The UN-EASIA source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 10},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "93044273bbc0dbff617b0687f5709cd8ac7e7b62639818801f9d6000b56f8546","metadata_sha256": "16523d1d64dd40f1c86cd979b6fbc0063fb302430af1971e3d8bca7543c9ac24","reference_outputs": [[1.0,true]]
         },
@@ -293848,9 +293848,9 @@
     },
     "bp-7c1d8f1d34d8ad4b": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native butane oxidation",
       "fingerprint": "94a544a71414f5441f5db8f19d3000e77ee8b7832fddfa503fe86de831620e53",
-      "reason": "Both references supply acetic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The RoW source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 56},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "e60b8e8102cfa1accdbc427bcd65eec941e411687157be6bbfa11a43fcad5160","metadata_sha256": "63ebdf1c1fbf7edeb353d52879167278a4825600c5136b3c167ca1194b39d7ec","reference_outputs": [[1.0,true]]
         },
@@ -302018,9 +302018,9 @@
     },
     "bp-8045b423a15ab643": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
       "fingerprint": "f324cbce1b6c2f7bd6a5d766f737d40d5f18d2e58406c08e757a66465e3cdb51",
-      "reason": "Both references supply acetic acid from acetaldehyde oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The RoW source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 41},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "eb01a3528fff0c02c2ea3c1a5cfe2bb07831f81ddaae92527de8a21375e4417b","metadata_sha256": "f811f357f347444cdf79cb1a7bdf069f760c415cb49ad28784bf854d5d664672","reference_outputs": [[1.0,true]]
         },
@@ -310959,9 +310959,9 @@
     },
     "bp-840054050f3c6183": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native butane oxidation",
       "fingerprint": "69e442646a74062d58de37d4873c1e3834024b01cad4a56c630b4b0dab25e285",
-      "reason": "Both references supply acetic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The UN-EASIA source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "9a9f1c58dd07407d9c38f42daa6fb535fec7cb5ef3634d96c65007d62c8d9555","metadata_sha256": "9ba48cf94a8fe96a459349a0153a50fe5244e35bf6e5587054f3f34da31cc1ca","reference_outputs": [[1.0,true]]
         },
@@ -390069,9 +390069,9 @@
     },
     "bp-a6a29253828685c6": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "formic acid active mass unconfirmed for native butane oxidation",
       "fingerprint": "70975d0cc9f2fddcbc366c0aefb4399a41262bc84346f1a73345f7285b71ad38",
-      "reason": "Both references supply formic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The UN-EASIA source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of pure formic acid without added water. The legacy butane route describes crude formic acid containing water and other impurities and further distillation that can yield about 98% formic acid. Its mass allocation table does not say whether the reported kilogram is corrected to pure acid or measured at either of those grades. Neither a one-to-one mapping nor a concentration factor is supported. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","formic acid","UN-EASIA","kilogram"],"inventory_sha256": "1a58868ed1b66fac3814795ca0f0b52605b432a9d9cfe1c960006f88e4f23f54","metadata_sha256": "5f064377ebb8659c03dd51373b1ff88d5a3c208a1eeb6bded1f7408c7b74bc1f","reference_outputs": [[1.0,true]]
         },
@@ -450701,9 +450701,9 @@
     },
     "bp-c14b8056752a5c08": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "formic acid active mass unconfirmed for native butane oxidation",
       "fingerprint": "86079342471cf8ab96c526c1999eaeae4bec129e0336457e3d502744ccf0ba3e",
-      "reason": "Both references supply formic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The US source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of pure formic acid without added water. The legacy butane route describes crude formic acid containing water and other impurities and further distillation that can yield about 98% formic acid. Its mass allocation table does not say whether the reported kilogram is corrected to pure acid or measured at either of those grades. Neither a one-to-one mapping nor a concentration factor is supported. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","formic acid","US","kilogram"],"inventory_sha256": "e08d96f76038211de18d134f200c827c9308d0edf6f8d6f878d1c34ae840143b","metadata_sha256": "0971ee1e4c750cd0bfb13cb6a8c97a156b266a9e3933e51afcfad963a272afe6","reference_outputs": [[1.0,true]]
         },
@@ -489746,9 +489746,9 @@
     },
     "bp-d30f4249235f94b0": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "formic acid active mass unconfirmed for native butane oxidation",
       "fingerprint": "c224fa1465007d8253fc9219a4d8697aacb268746cd6c1aa710928115cec7680",
-      "reason": "Both references supply formic acid from butane oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The IN source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of pure formic acid without added water. The legacy butane route describes crude formic acid containing water and other impurities and further distillation that can yield about 98% formic acid. Its mass allocation table does not say whether the reported kilogram is corrected to pure acid or measured at either of those grades. Neither a one-to-one mapping nor a concentration factor is supported. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1 and 12.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","formic acid","IN","kilogram"],"inventory_sha256": "1e4e6e22b3018b2eb658de09d230954aac0594b6bf9d0c68cad5b37756a170c0","metadata_sha256": "a453b035b7bfdef7d05e0a472025697284ac98662fa618d1fb4b13e65f597109","reference_outputs": [[1.0,true]]
         },
@@ -589478,9 +589478,9 @@
     },
     "bp-fef1ccef53021fc4": {
       "disposition": "pending",
-      "family": "route-specific organic acid",
+      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
       "fingerprint": "fcb1382fe9eaeb132869f156356656f8c1cd442a37699bab2772e27c7e32b7fe",
-      "reason": "Both references supply acetic acid from acetaldehyde oxidation by product mass. The European energy, feedstock sourcing and coproduct model need evidence as a proxy for the specified source region.",
+      "reason": "The IN source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "d3e3fd23d9140ae3d8df8376c978398d9de9f2bc2027ac5dcf85176f4fc91057","metadata_sha256": "4b8ea8e7c30ac4f4f3262bc0c620abd0b73e785c42bf0287781454c48485df07","reference_outputs": [[1.0,true]]
         },
