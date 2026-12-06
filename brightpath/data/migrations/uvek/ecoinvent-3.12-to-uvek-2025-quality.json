@@ -501923,6 +501923,7 @@
       }
     },
     "bp-d3605aa3982565fb": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for barley seed, organic, for sowing","barley seed, organic, for sowing","GLO","kilogram"],"inventory_sha256": "1abe2b69f21c33fa453565d02f3357e554b89bbc64e22185686cdb41834099c9","metadata_sha256": "7a1c0c0d71c9e5392b6d3a6586da58f9a3547ee40d02db85b55da605e84c7802","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -501955,12 +501956,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for poultry manure, dried","poultry manure, dried","GLO","kilogram"],"inventory_sha256": "177f5565cc8d6b41fb2ab97ad8ba43d30e90eebe769a27cddca2557b0b9a7d97","metadata_sha256": "7c1d7f04e7a2305230e44733772185cfef6f4e20a9bd09c885967093cc6fe9c7","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "organic winter barley farm gate conditioning and geography",
+      "disposition": "keep",
+      "family": "Swiss organic barley grain at the farm gate",
       "fingerprint": "dc44a1a6b89c1cae40d0430899128f24da6700e86211f17e091ff2535a344f8f",
-      "reason": "Both supply organic barley at the farm, with close moisture grades. The source distinguishes hill and mountain winter crops and describes the field-to-farm stage. The native model includes grain drying and different manure management. Confirm the equivalent harvest and conditioning stage for the characterised regions.",
+      "reason": "Both references supply one positive kilogram of Swiss organic barley grain at the farm, with straw allocated separately. The ecoinvent hill-zone winter crop ends with harvest and field-to-farm transport at 16% moisture and models no irrigation. The native national organic model includes a small drying step to 15%; the linked unit is water evaporated, and its amount is consistent with that one percentage-point reduction, not drying a full kilogram of grain. Both products are farm-gate grain, not delivered or guaranteed storage-grade barley. Swiss granum treats moisture in this range as a handling and trade adjustment for feed grain rather than a different crop. Keep the original kilograms of grain as supplied; the two models differ slightly in dry matter. The native crop does not preserve the specific zone, harvest year, manure mix, emissions or grain-to-straw allocation. Do not use this approval for straw or for the already rejected plain-zone inventory. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records and native drying-service documentation | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=46381#page=112 (Agroscope, Swiss cultivation zone model) | https://www.swissgranum.ch/fileadmin/user_upload/swiss-granum/dokumente/Richtlinien/Uebernahmebedingungen/2026/2026-03-12_Uebernahmebedingungen_Futtergetreide_Eiweisspflanzen_2026_D.pdf#page=6 (section 2.1, feed grain moisture adjustments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 13},"identity": ["barley grain production, winter, organic, hill region","barley grain, organic","CH","kilogram"],"inventory_sha256": "375fc5b09290ccc9d8c83081d9d6dc8749751c188fe96ddec93d369c8f75b133","metadata_sha256": "c574b413f589c7ad4e6f4e47e90164bb7c2038d8a095efa42ce27b183fdbd7a5","reference_outputs": [[1.0,true]]
         },
@@ -548884,6 +548887,7 @@
       }
     },
     "bp-e82684c465c122fb": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for barley seed, organic, for sowing","barley seed, organic, for sowing","GLO","kilogram"],"inventory_sha256": "1abe2b69f21c33fa453565d02f3357e554b89bbc64e22185686cdb41834099c9","metadata_sha256": "7a1c0c0d71c9e5392b6d3a6586da58f9a3547ee40d02db85b55da605e84c7802","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -548916,12 +548920,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for poultry manure, dried","poultry manure, dried","GLO","kilogram"],"inventory_sha256": "177f5565cc8d6b41fb2ab97ad8ba43d30e90eebe769a27cddca2557b0b9a7d97","metadata_sha256": "7c1d7f04e7a2305230e44733772185cfef6f4e20a9bd09c885967093cc6fe9c7","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "organic winter barley farm gate conditioning and geography",
+      "disposition": "keep",
+      "family": "Swiss organic barley grain at the farm gate",
       "fingerprint": "9039231113ff2a622756fa3ec35535e5e3cad18a489164ebd7219d7ee6d2c1b2",
-      "reason": "Both supply organic barley at the farm, with close moisture grades. The source distinguishes hill and mountain winter crops and describes the field-to-farm stage. The native model includes grain drying and different manure management. Confirm the equivalent harvest and conditioning stage for the characterised regions.",
+      "reason": "Both references supply one positive kilogram of Swiss organic barley grain at the farm, with straw allocated separately. The ecoinvent mountain-zone winter crop ends with harvest and field-to-farm transport at 16% moisture and models no irrigation. The native national organic model includes a small drying step to 15%; the linked unit is water evaporated, and its amount is consistent with that one percentage-point reduction, not drying a full kilogram of grain. Both products are farm-gate grain, not delivered or guaranteed storage-grade barley. Swiss granum treats moisture in this range as a handling and trade adjustment for feed grain rather than a different crop. Keep the original kilograms of grain as supplied; the two models differ slightly in dry matter. The native crop does not preserve the specific zone, harvest year, manure mix, emissions or grain-to-straw allocation. Do not use this approval for straw or for the already rejected plain-zone inventory. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records and native drying-service documentation | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=46381#page=112 (Agroscope, Swiss cultivation zone model) | https://www.swissgranum.ch/fileadmin/user_upload/swiss-granum/dokumente/Richtlinien/Uebernahmebedingungen/2026/2026-03-12_Uebernahmebedingungen_Futtergetreide_Eiweisspflanzen_2026_D.pdf#page=6 (section 2.1, feed grain moisture adjustments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 13},"identity": ["barley grain production, winter, organic, mountain region","barley grain, organic","CH","kilogram"],"inventory_sha256": "d881eb75bf3feb4171e2914e9b6240b25c82aef5658779d32b2024e11e478aad","metadata_sha256": "5b7b713775bf37b77cbaf4ddf10654b569684caa51c1b226f717be184aedc5ef","reference_outputs": [[1.0,true]]
         },

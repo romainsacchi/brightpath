@@ -936,6 +936,24 @@ def test_quebec_grid_infrastructure_cannot_use_swiss_network_per_kilometre(rule_
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize("rule_id", ("bp-d3605aa3982565fb", "bp-e82684c465c122fb"), ids=("hill", "mountain"))
+def test_swiss_organic_barley_keeps_farm_gate_grain_mass(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    (_, grain) = result.value.data[0]["exchanges"]
+    assert (grain["name"], grain["location"], grain["unit"], grain["amount"]) == (
+        "Barley grains organic, at farm",
+        "CH",
+        "kilogram",
+        2,
+    )
+    assert doc.data == original
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

@@ -24762,6 +24762,14 @@ A board-area conversion or a freight adjustment would not restore
 the missing electronics.
 `UVEK ICT inventory report, sections 8.3.4 and 8.7.2 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=407>`_.
 
+The two Swiss organic barley links for hill and mountain farms retain
+the kilograms of farm-gate grain. UVEK dries the grain from roughly
+16% to 15% moisture. This is a small conditioning step, not a different
+product. The native record is a national proxy with different manure,
+emissions and grain-to-straw allocation. It is not evidence for delivered
+or storage-grade grain, for straw, or for the separate plain-zone link.
+`Swiss granum, moisture adjustments for feed grain <https://www.swissgranum.ch/fileadmin/user_upload/swiss-granum/dokumente/Richtlinien/Uebernahmebedingungen/2026/2026-03-12_Uebernahmebedingungen_Futtergetreide_Eiweisspflanzen_2026_D.pdf#page=6>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.
