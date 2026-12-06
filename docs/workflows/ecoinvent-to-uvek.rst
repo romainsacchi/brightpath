@@ -23042,6 +23042,15 @@ links still need evidence that the UVEK borehole inventory from a carbon
 storage study represents the depth and design of the source wells.
 `Volkart, Bauer and Boulet (2013) <https://doi.org/10.1016/j.ijggc.2013.03.003>`__.
 
+The generic European sulfuric acid plant remains approved for generic
+factory-gate production. It does not replace four acid outputs from
+chlor-alkali plants or the estimated acid recovered during zinc sulfide
+synthesis. The source references express the amount as active acid, not as
+proof of the purity or concentration of the recovered material. The native
+plant uses a different production mix and does not model either recovery
+route. These decisions do not restrict the approved viscose coproduct link.
+`Euro Chlor eco-profile, allocation of the acid input and output <https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19>`_.
+
 The review checks which activity carries treatment and production burdens.
 Both databases have a reference for mercury recovered from fluorescent lamps.
 Each puts the treatment inventory on the separate disposal activity, so the

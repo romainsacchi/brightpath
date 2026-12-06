@@ -108,6 +108,30 @@ def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_fact
         assert any(issue.details.get("rule_id") == key for issue in blocked.report.issues)
 
 
+def test_generic_sulfuric_acid_does_not_replace_specific_recovery_outputs():
+    keys = (
+        "bp-0537723c02db3b59",
+        "bp-14250d7c4d9d3a5e",
+        "bp-2a94facde483e62c",
+        "bp-35b97c63de335858",
+        "bp-c65c0049a34beaea",
+    )
+    generic = {**rule("bp-5657e8b7ef79a912")["source"], "type": "technosphere", "amount": 2.5}
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(foreground(generic), TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    exchange = result.value.data[0]["exchanges"][1]
+    assert exchange["name"] == "Sulphuric acid, liquid, at plant"
+    assert exchange["location"] == "RER" and exchange["unit"] == "kilogram" and exchange["amount"] == 2.5
+
+    doc = foreground(generic, *({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in keys))
+    before = deepcopy(doc.data)
+    blocked = execute_background_migration(doc, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is doc and doc.data == before
+    assert set(keys).issubset({issue.details.get("rule_id") for issue in blocked.report.issues})
+
+
 def test_inert_sanitary_landfill_keeps_treatment_mass_without_approving_collection():
     key = "bp-5ec1f9f7a6103c98"
     catalog = PackageCatalogProvider()

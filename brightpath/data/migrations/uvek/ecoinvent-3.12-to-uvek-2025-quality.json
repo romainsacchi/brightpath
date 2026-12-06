@@ -11727,10 +11727,10 @@
       }
     },
     "bp-0537723c02db3b59": {
-      "disposition": "pending",
-      "family": "sulfuric acid production and allocation",
+      "disposition": "reject",
+      "family": "specific recovered sulfuric acid is not the generic plant mix",
       "fingerprint": "2e0e8c30dac199ecbef8b42144dbb0315ef0404e0c37a76978bb61a02165d666",
-      "reason": "The source supplies sulfuric acid from a different region or as a coproduct. The concentration, recovery boundary or geographic applicability of the native mix still needs evidence.",
+      "reason": "This supplier is the acid output of chlor-alkali production, not the fresh acid input bought for the plant. The cited Euro Chlor study identifies the acid input as a chlorine-drying reagent and treats the acid output separately. The ecoinvent output is expressed per kilogram of active acid and receives a share of chlor-alkali burdens. That mass basis does not establish the concentration or quality of the spent solution. The UVEK candidate produces factory-gate sulfuric acid from a wider feedstock mix, assumes no burden for its smelter-gas share and does not model the chlor-alkali spent-acid output or its reconcentration. The source is assigned to RoW and the candidate is European. Reject the general substitution. A foreground that explicitly needs only generic acid could be reviewed separately. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19 (chlor-alkali partitioning); https://eur-lex.europa.eu/eli/dec_impl/2013/732/oj/eng (BAT 16, spent acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","sulfuric acid","RoW","kilogram"],"inventory_sha256": "8b033796cf52f25072774bcdaca3ff028af0b1429b5d0747c915a5255c980591","metadata_sha256": "671c8b20c0079bc23428df29c60a123c4c191c55c681cef829de00ddfdc9ed35","reference_outputs": [[1.0,true]]
         },
@@ -46641,10 +46641,10 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of sewage sludge, 75% water, WWT, WW, average, sanitary landfill", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "58f107b17d80652a73a736973beb4d010eeb763fcb050e35876986cf50f46c76", "metadata_sha256": "54c402042e99646f6be10de13ab6afed938c8a409e1b19658c8c3d0c0c93bbfb", "reference_outputs": [[1.0, true]]}}
     },
     "bp-14250d7c4d9d3a5e": {
-      "disposition": "pending",
-      "family": "sulfuric acid production and allocation",
+      "disposition": "reject",
+      "family": "specific recovered sulfuric acid is not the generic plant mix",
       "fingerprint": "8260774f16c5a4a2f67dad4e6ceb859dc43affab9c6a11d8f0d26d236d29fa74",
-      "reason": "The source supplies sulfuric acid from a different region or as a coproduct. The concentration, recovery boundary or geographic applicability of the native mix still needs evidence.",
+      "reason": "This supplier is the acid output of chlor-alkali production, not the fresh acid input bought for the plant. The cited Euro Chlor study identifies the acid input as a chlorine-drying reagent and treats the acid output separately. The ecoinvent output is expressed per kilogram of active acid and receives a share of chlor-alkali burdens. That mass basis does not establish the concentration or quality of the spent solution. The UVEK candidate produces factory-gate sulfuric acid from a wider feedstock mix, assumes no burden for its smelter-gas share and does not model the chlor-alkali spent-acid output or its reconcentration. Reject the general substitution. A foreground that explicitly needs only generic acid could be reviewed separately. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19 (chlor-alkali partitioning); https://eur-lex.europa.eu/eli/dec_impl/2013/732/oj/eng (BAT 16, spent acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","sulfuric acid","RER","kilogram"],"inventory_sha256": "94e2f3b75eee99c6f83ad4bdbfaecb3872e4154fd0f752608abb9a848dc048cf","metadata_sha256": "15947eadc72f718cd8789cbb2b7d6e6b1811f427959b2219dccd43ac18cea0f0","reference_outputs": [[1.0,true]]
         },
@@ -100640,10 +100640,10 @@
       }
     },
     "bp-2a94facde483e62c": {
-      "disposition": "pending",
-      "family": "sulfuric acid production and allocation",
+      "disposition": "reject",
+      "family": "specific recovered sulfuric acid is not the generic plant mix",
       "fingerprint": "fe769b1be9ee122a3ab7b88f89aa7171444d9bbeaf71292c4995c3669bb0afac",
-      "reason": "The source supplies sulfuric acid from a different region or as a coproduct. The concentration, recovery boundary or geographic applicability of the native mix still needs evidence.",
+      "reason": "The source assumes recovered sulfuric acid from zinc sulfide synthesis is sold. Its positive reference kilogram is expressed on an active-acid basis, but the recovery and sale assumption does not document purification or a commercial grade. This chemical synthesis is not sulfur capture from a zinc smelter. The native factory-gate acid mix does not model the specific synthesis recovery or its allocated burdens. Reject this general source-specific substitution. A foreground with a documented generic-acid function or a stated displacement assumption may be assessed separately. Evidence: exact ecoinvent 3.12 cut-off reference exchange and UVEK 2025 plant inventory.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 9},"identity": ["zinc sulfide production","sulfuric acid","RER","kilogram"],"inventory_sha256": "ac7261b58ba26597a42c411ea43aac844015040a439e96d3f2805c53662e70b3","metadata_sha256": "7d5bd0920872d8f00a2eafd3e9756073fd43266adcdb162fefcecbfc7988f9f9","reference_outputs": [[1.0,true]]
         },
@@ -126414,10 +126414,10 @@
       }
     },
     "bp-35b97c63de335858": {
-      "disposition": "pending",
-      "family": "sulfuric acid production and allocation",
+      "disposition": "reject",
+      "family": "specific recovered sulfuric acid is not the generic plant mix",
       "fingerprint": "194694339fb2bb3f28789b94181dcffdaeabc70df3b56413c8040862986a1214",
-      "reason": "The source supplies sulfuric acid from a different region or as a coproduct. The concentration, recovery boundary or geographic applicability of the native mix still needs evidence.",
+      "reason": "This supplier is the acid output of chlor-alkali production, not the fresh acid input bought for the plant. The cited Euro Chlor study identifies the acid input as a chlorine-drying reagent and treats the acid output separately. The ecoinvent output is expressed per kilogram of active acid and receives a share of chlor-alkali burdens. That mass basis does not establish the concentration or quality of the spent solution. The UVEK candidate produces factory-gate sulfuric acid from a wider feedstock mix, assumes no burden for its smelter-gas share and does not model the chlor-alkali spent-acid output or its reconcentration. The source is assigned to US and the candidate is European. Reject the general substitution. A foreground that explicitly needs only generic acid could be reviewed separately. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19 (chlor-alkali partitioning); https://eur-lex.europa.eu/eli/dec_impl/2013/732/oj/eng (BAT 16, spent acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","sulfuric acid","US","kilogram"],"inventory_sha256": "558b497c19cf7389060754bea91d8e60d4a1d3777a50d6795b34b80d59d0767c","metadata_sha256": "2c2fa9e2fcca576886644e9cee9a3190995775920763c795defbf0b41d08e146","reference_outputs": [[1.0,true]]
         },
@@ -464024,10 +464024,10 @@
       }
     },
     "bp-c65c0049a34beaea": {
-      "disposition": "pending",
-      "family": "sulfuric acid production and allocation",
+      "disposition": "reject",
+      "family": "specific recovered sulfuric acid is not the generic plant mix",
       "fingerprint": "101c3caabf476c6e44bd5441b82d5edc801454b652e78995d7f34aead346f5a7",
-      "reason": "The source supplies sulfuric acid from a different region or as a coproduct. The concentration, recovery boundary or geographic applicability of the native mix still needs evidence.",
+      "reason": "This supplier is the acid output of chlor-alkali production, not the fresh acid input bought for the plant. The cited Euro Chlor study identifies the acid input as a chlorine-drying reagent and treats the acid output separately. The ecoinvent output is expressed per kilogram of active acid and receives a share of chlor-alkali burdens. That mass basis does not establish the concentration or quality of the spent solution. The UVEK candidate produces factory-gate sulfuric acid from a wider feedstock mix, assumes no burden for its smelter-gas share and does not model the chlor-alkali spent-acid output or its reconcentration. Reject the general substitution. A foreground that explicitly needs only generic acid could be reviewed separately. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19 (chlor-alkali partitioning); https://eur-lex.europa.eu/eli/dec_impl/2013/732/oj/eng (BAT 16, spent acid).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 56},"identity": ["chlor-alkali electrolysis, average production","sulfuric acid","RER","kilogram"],"inventory_sha256": "423dea99ac503f49ab8511e5908a62e09d6c15446e2ef3490bbc9ecd7f24a6dd","metadata_sha256": "ddea6fd9650131a1607d57304127b4ec849661a3165fc4377568cdce8e46fe39","reference_outputs": [[1.0,true]]
         },
