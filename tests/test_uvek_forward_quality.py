@@ -1648,6 +1648,13 @@ def test_packaged_quality_review_covers_the_source_catalog():
     assert sum(audit["before"].values()) == catalog_size
     assert audit["pending_by_review_status"]["awaiting_review"] == 0
     assert audit["after"].get("stale", 0) == 0
+    fibre_ids = {"bp-84f973799887d640", "bp-fec3588e767a07ac"}
+    fibre = {row["rule_id"]: row for row in audit["records"] if row["rule_id"] in fibre_ids}
+    assert fibre.keys() == fibre_ids
+    for row in fibre.values():
+        assert row["after"] == "direct"
+        assert row["mass_basis"]["source_mass_fraction"] == 0.979
+        assert row["mass_basis"]["target_mass_fraction"] == 1
 
 
 @pytest.mark.parametrize(
