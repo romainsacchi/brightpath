@@ -2769,6 +2769,435 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.03068119061921204,
+      "archived_amount_sign": 1,
+      "basis": "The exact mass in the IAI casting inventory is alloy additives, not a generic inorganic process-chemical purchase. The survey does not identify the metals or master alloys. Keep the recorded mass and confirm its composition before selecting a UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 133)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.001029857499154937,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory identifies this refractory as a by-product for external recycling. It is not spent pot liner from aluminium electrolysis. The refractory grade and recycling or displacement boundary need confirmation.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 79)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 141)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for dross from Al electrolysis",
+        "dross from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.01184025992363555,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory identifies aluminium dross for external recycling. The workbook instead uses a dross market labelled for aluminium electrolysis. Confirm the casting dross recycling treatment and accounting before using a supplier or credit.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 81)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 142)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -9.271258763700178e-05,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory reports landfilled refractory explicitly excluding spent pot lining. Keep its mass distinct from the refractory recycling stream and confirm its composition and landfill class.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 93)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 143)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste, for final disposal",
+        "inert waste, for final disposal",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0064455922903548,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory lists all other solid industrial waste for landfilling. Its hazardous waste entry is a subtotal of this same mass. Sending the full reported total to inert disposal and modelling the subtotal again counts the same mass twice. Confirm distinct streams and their treatment before conversion.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 96)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 144)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0064455922903548,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory reports a hazardous subtotal within its other solid industrial waste for landfilling. The workbook books a separate incineration exchange. Confirm the intended hazardous route and prevent duplication with the full industrial waste total before conversion.",
+      "links": [
+        {
+          "consumer_id": 4332,
+          "consumer_publication": 6533,
+          "exchange_index": 13,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0008",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 97)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 145)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.01032753454023788,
+      "archived_amount_sign": 1,
+      "basis": "The exact mass in the IAI casting inventory is alloy additives, not a generic inorganic process-chemical purchase. The survey does not identify the metals or master alloys. Keep the recorded mass and confirm its composition before selecting a UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 120)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0001684640233165092,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory identifies this refractory as a by-product for external recycling. It is not spent pot liner from aluminium electrolysis. The refractory grade and recycling or displacement boundary need confirmation.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 79)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 129)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for dross from Al electrolysis",
+        "dross from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.01743677160084655,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory identifies aluminium dross for external recycling. The workbook instead uses a dross market labelled for aluminium electrolysis. Confirm the casting dross recycling treatment and accounting before using a supplier or credit.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 81)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 130)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -8.335641902147441e-05,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory reports landfilled refractory explicitly excluding spent pot lining. Keep its mass distinct from the refractory recycling stream and confirm its composition and landfill class.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 93)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 131)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -2.073316285714504e-05,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory reports this filter dust under solid waste for landfilling. The workbook uses an electrolysis filter dust market. Identify the casting dust and receiving service before using the existing electrolysis route.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 13,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 95)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 132)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert waste, for final disposal",
+        "inert waste, for final disposal",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.002364844404324653,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory lists all other solid industrial waste for landfilling. Its hazardous waste entry is a subtotal of this same mass. Sending the full reported total to inert disposal and modelling the subtotal again counts the same mass twice. Confirm distinct streams and their treatment before conversion.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 96)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 133)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0023494726985712,
+      "archived_amount_sign": -1,
+      "basis": "The IAI casting inventory reports a hazardous subtotal within its other solid industrial waste for landfilling. The workbook books a separate incineration exchange. Confirm the intended hazardous route and prevent duplication with the full industrial waste total before conversion.",
+      "links": [
+        {
+          "consumer_id": 4343,
+          "consumer_publication": 6544,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0019",
+            "identity": [
+              "refining of aluminium",
+              "aluminium, ingot",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, NAM (product), casting column, row 97)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 134)"
+      ]
+    },
+    {
       "basis": "The RAWCLIC strontium workbook labels the negative 0.5 kg exchange a substitution credit for recovered sodium sulfide. The exact ecoinvent market is on an active Na2S mass basis and includes dedicated primary production and the coproduct from strontium carbonate. The recorded credit is close to the theoretical dry coproduct yield, but the workbook gives no assay or documentation of the supply that it physically displaces. A read-only EF 3.1 comparison shows the strontium coproduct route contributes about 97% of the market freshwater ecotoxicity score and 27% of its climate score. Replacing the entire credit with dedicated primary production would change its boundary and impact profile. Do not reuse the positive sodium sulfite mapping or infer this credit from the ingredient mass alone. Resolve the recovered grade and specify a defensible displaced supplier or mix.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (PR1_SrCO3_GLO row 33, negative substitution credit)",

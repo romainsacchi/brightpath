@@ -101698,13 +101698,19 @@
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass separation row 78)",
         "https://acs.figshare.com/articles/6127844 (Marx et al., Table S12)",
         "https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm (SRK Mountain Pass engineering study, sections 8.4 and 9.4)",
-        "Exact ecoinvent 3.12 gaseous chlorine references and native UVEK 2025 membrane-cell gas reference"
+        "Exact ecoinvent 3.12 gaseous chlorine references and native UVEK 2025 membrane-cell gas reference",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1 row 134, PR3 row 121, PR12 row 28)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, casting, row 31)",
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75 (Table 8-2, 2015 ancillary inputs)"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0480","identity": ["separated rare earth oxide mix production","rare earth oxides, separated mixture","US-WECC","kilogram"]
-        }
+        },
+        {"code": "rawclic-reviewed-0008", "identity": ["refining of aluminium ingot", "aluminium, ingot", "IAI Area, South America", "kilogram"]},
+        {"code": "rawclic-reviewed-0019", "identity": ["refining of aluminium", "aluminium, ingot", "IAI Area, North America", "kilogram"]},
+        {"code": "rawclic-reviewed-0058", "identity": ["aluminium ingot production and refining", "aluminium, ingot", "IAI Area, EU27 & EFTA", "kilogram"]}
       ],
-      "reason": "The Mountain Pass separation inventory models positive kilograms of gaseous chlorine from the site's reagent-recycling design. The underlying engineering study specifies membrane-cell electrolysis and use of the chlorine gas at the plant. The ecoinvent version migration splits the archived demand into two regional market links. Apply the existing UVEK membrane-cell process to both parts to preserve the combined gas mass. UVEK uses its own brine, energy and coproduct allocation. Keep the archived separate caustic demand, freight and wastewater.",
+      "reason": "The Mountain Pass separation inventory models positive kilograms of gaseous chlorine from the site's reagent-recycling design. The underlying engineering study specifies membrane-cell electrolysis and use of the chlorine gas at the plant. The ecoinvent version migration splits the archived demand into two regional market links. Apply the existing UVEK membrane-cell process to both parts to preserve the combined gas mass. UVEK uses its own brine, energy and coproduct allocation. Keep the archived separate caustic demand, freight and wastewater. The three aluminium casting and clean-scrap remelting inventories record positive gaseous chlorine as an ancillary material. The doses reproduce the IAI casting survey or the European Aluminium remelting table after conversion from kilograms per tonne. Keep the archived gas mass across the version split. Neither 3.12 gas market carries a freight exchange. Use the existing native membrane-cell gas at the plant for these documented casting uses without assuming the casting site manufactures the gas, adding liquefaction or changing the separate remelting emissions and wastes. Native technology mix, electricity, source geography and coproduct allocation differ. Actual casthouse suppliers are not identified.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for chlorine, gaseous","chlorine, gaseous","US","kilogram"],"inventory_sha256": "e803b38914a0066ff01d4a5e4bf979e633f24de74945667c926354d9a3516162","metadata_sha256": "1734ad7e63421f50ebfb870ebf93012b257fd2386ef6ab523ccca37fc6c01cc6","reference_outputs": [[1.0,true]]
         },
@@ -368442,7 +368448,10 @@
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Mountain Pass separation row 78)",
         "https://acs.figshare.com/articles/6127844 (Marx et al., Table S12)",
         "https://www.sec.gov/Archives/edgar/data/1489137/000095012310065239/d74323fwfwp.htm (SRK Mountain Pass engineering study, sections 8.4 and 9.4)",
-        "Exact ecoinvent 3.12 gaseous chlorine references and native UVEK 2025 membrane-cell gas reference"
+        "Exact ecoinvent 3.12 gaseous chlorine references and native UVEK 2025 membrane-cell gas reference",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1 row 134, PR3 row 121, PR12 row 28)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, casting, row 31)",
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75 (Table 8-2, 2015 ancillary inputs)"
       ],
       "foregrounds": [
         {
@@ -368453,7 +368462,10 @@
             "US-WECC",
             "kilogram"
           ]
-        }
+        },
+        {"code": "rawclic-reviewed-0008", "identity": ["refining of aluminium ingot", "aluminium, ingot", "IAI Area, South America", "kilogram"]},
+        {"code": "rawclic-reviewed-0019", "identity": ["refining of aluminium", "aluminium, ingot", "IAI Area, North America", "kilogram"]},
+        {"code": "rawclic-reviewed-0058", "identity": ["aluminium ingot production and refining", "aluminium, ingot", "IAI Area, EU27 & EFTA", "kilogram"]}
       ],
       "native_alternative": [
         {
@@ -368501,7 +368513,7 @@
           }
         }
       ],
-      "reason": "The Mountain Pass separation inventory models positive kilograms of gaseous chlorine from the site's reagent-recycling design. The underlying engineering study specifies membrane-cell electrolysis and use of the chlorine gas at the plant. The ecoinvent version migration splits the archived demand into two regional market links. Apply the existing UVEK membrane-cell process to both parts to preserve the combined gas mass. UVEK uses its own brine, energy and coproduct allocation. Keep the archived separate caustic demand, freight and wastewater.",
+      "reason": "The Mountain Pass separation inventory models positive kilograms of gaseous chlorine from the site's reagent-recycling design. The underlying engineering study specifies membrane-cell electrolysis and use of the chlorine gas at the plant. The ecoinvent version migration splits the archived demand into two regional market links. Apply the existing UVEK membrane-cell process to both parts to preserve the combined gas mass. UVEK uses its own brine, energy and coproduct allocation. Keep the archived separate caustic demand, freight and wastewater. The three aluminium casting and clean-scrap remelting inventories record positive gaseous chlorine as an ancillary material. The doses reproduce the IAI casting survey or the European Aluminium remelting table after conversion from kilograms per tonne. Keep the archived gas mass across the version split. Neither 3.12 gas market carries a freight exchange. Use the existing native membrane-cell gas at the plant for these documented casting uses without assuming the casting site manufactures the gas, adding liquefaction or changing the separate remelting emissions and wastes. Native technology mix, electricity, source geography and coproduct allocation differ. Actual casthouse suppliers are not identified.",
       "witnesses": {
         "source": {
           "exchange_counts": {

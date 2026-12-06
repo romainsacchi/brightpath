@@ -112,6 +112,41 @@ def test_regional_industrial_producers_keep_grade_and_coproduct_reference():
     assert original.data == before
 
 
+def test_clic_aluminium_casting_chlorine_preserves_mass_across_regional_split():
+    rule_id = "bp-9de0ca70214f2aa1"
+    reviews = uvek_quality.load_uvek_quality_review()["decisions"]
+    scope = reviews[rule_id]["foregrounds"][1:]
+    assert scope == reviews["bp-2bb63f4b67e587b4"]["foregrounds"][1:] and len(scope) == 3
+    background = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    context = InventoryContext(FormatProfile("brightway_excel"), background)
+    purchase = {**rule(rule_id)["source"], "type": "technosphere"}
+    doses = (9.466787522916784e-06, 2.112840056256077e-05, 0.0002)
+    data = []
+    for item, amount in zip(scope, doses, strict=True):
+        identity = dict(zip(("name", "reference product", "location", "unit"), item["identity"], strict=True))
+        data.append(
+            {
+                **identity,
+                "code": item["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, {**purchase, "amount": amount}],
+            }
+        )
+    original = InventoryDocument(data=data, context=context)
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    for dataset, amount in zip(result.value.data, doses, strict=True):
+        supplies = dataset["exchanges"][1:]
+        assert {e["name"] for e in supplies} == {"Chlorine, gaseous, membrane cell, at plant"}
+        assert sum(e["amount"] for e in supplies) == pytest.approx(amount)
+    assert original.data == before
+    unrelated = original.replace(data=[{**data[0], "code": "unreviewed"}])
+    blocked = execute_background_migration(unrelated, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unrelated
+
+
 def test_carbon_spent_pot_lining_maps_to_cement_stabilisation_not_dross():
     treatment_ids = ("bp-e3fb4632914e87c1", "bp-5df79389dfd0e3b6")
     doc = foreground(
@@ -8213,8 +8248,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         pytest.param("bp-374a18dc9a5b6fbe", 2, "Nickel, 99.5%, at plant", 6, id="genesis-plating-nickel"),
         pytest.param("bp-04f01cf145c75ffc", 2, "Extrusion, plastic film", 6, id="genesis-bus-bar-film-extrusion"),
         pytest.param("bp-9c83f1bbc3cbd31c", 2, "xx Glycerine, from epichlorohydrin, at plant", 6, id="genesis-glycerine"),
-        pytest.param("bp-9de0ca70214f2aa1", 2, "Chlorine, gaseous, membrane cell, at plant", 1, id="mountain-pass-chlorine-row"),
-        pytest.param("bp-2bb63f4b67e587b4", 2, "Chlorine, gaseous, membrane cell, at plant", 1, id="mountain-pass-chlorine-us"),
+        pytest.param("bp-9de0ca70214f2aa1", 2, "Chlorine, gaseous, membrane cell, at plant", 4, id="mountain-pass-chlorine-row"),
+        pytest.param("bp-2bb63f4b67e587b4", 2, "Chlorine, gaseous, membrane cell, at plant", 4, id="mountain-pass-chlorine-us"),
         pytest.param("bp-029d8a00425bda84", 2, "Dichloromethane, at plant", 4, id="european-dichloromethane"),
         pytest.param("bp-ce1c94b4a3defb29", 2, "Dichloromethane, at plant", 1, id="wickerts-dichloromethane"),
         pytest.param("bp-30313fa6434fa001", 2, "Aniline, at plant", 1, id="jiangxi-flotation-aniline"),

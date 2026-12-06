@@ -19916,6 +19916,26 @@ production, landfill, or a recycling credit without evidence.
 `European Aluminium Environmental Profile Report 2018, Table 8-2 and section 8.8.2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_,
 `RAWCLIC aluminium workbook, PR12_Al_EUR_Recycling rows 20, 24, 30 and 33 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The South and North American primary casting inventories (4332 and 4343)
+and the European scrap remelting inventory (4382) now reuse the native
+membrane-cell gaseous chlorine plant. Their doses match the published
+casting or remelting tables after converting kilograms per tonne to
+kilograms per kilogram. Both successor markets model gas without a
+freight exchange. The conversion preserves the total reagent dose across
+the version split and leaves direct emissions unchanged. The native
+European plant is a supply proxy, not evidence of a particular casthouse
+supplier. The remelting scrap and dross reviews remain separate.
+`IAI, 2019 regional life-cycle inventory, casting inputs <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`European Aluminium, Table 8-2, remelting inputs <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_.
+
+Thirteen other exchanges in 4332 and 4343 remain blocked for those records
+only. The regional casting tables do not specify the alloy additives. They
+also distinguish materials sent for recycling from casting residues sent
+to landfill, while the foreground links use electrolysis labels for some
+of those residues. The hazardous waste subtotal is already part of the
+reported industrial waste total and cannot be modelled again as a separate
+treatment without adjusting that total.
+
 For actual purchases of prepared ferrous scrap, the reviewed Swiss and
 European sorting plants do have a native match. The UVEK documentation
 confirms that its "Iron scrap, at plant" output is sorted and pressed
