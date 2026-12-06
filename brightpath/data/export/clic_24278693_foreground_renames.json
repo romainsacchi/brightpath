@@ -10399,6 +10399,38 @@
   "inactive_background_supplier_reviews": [
     {
       "archived_identity": [
+        "market for paper, woodfree, coated",
+        "paper, woodfree, coated",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0,
+      "basis": "The SHIFT6m author inventory explicitly sets the coated-paper purchase to zero. The published cardboard conversion retains fixed zero demand, without a formula or active uncertainty. Ignore only this exact inactive entry and preserve the other paper and packaging inputs.",
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Cardboard packaging, coated woodfree paper exchange explicitly set to zero)",
+        "https://zenodo.org/records/24278693 (record 4084, publication 6285, fixed zero demand)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4084,
+          "consumer_publication": 6285,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "d700993a39415db591fee0aa63a87383",
+            "identity": [
+              "cardboard packaging supply",
+              "cardboard packaging",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for SOx retained, in hard coal flue gas desulfurisation",
         "SOx retained, in hard coal flue gas desulfurisation",
         "RER",

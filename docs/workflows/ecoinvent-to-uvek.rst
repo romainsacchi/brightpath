@@ -24013,16 +24013,26 @@ remaining heat sources without replacing the separate natural gas demand.
 `Exact source heat market documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8048>`_.
 
 The China-adapted cardboard record (4084) instead links a rest-of-world
-market. Its largest individual input is industrial coal heat and it
-also includes wood, heavy oil and bagasse heat. It does not reproduce
-the Swiss waste-heat mix in the paper record (4121). Chinese mill
-reports cover paper production, not necessarily cardboard conversion.
-They also combine self-generated steam, purchased steam and power.
-Those totals do not establish the composition of the separate non-gas
-heat purchase in this inventory. Do not reuse the Swiss waste-heat
-proxy or the oil furnace approved for the historical drivetrain.
+market dominated by industrial coal heat. It also includes wood, heavy
+oil and bagasse and does not reproduce the Swiss waste-heat mix in the
+paper record (4121). A Chinese corrugated-packaging group documents
+coal-fired steam at one plant and different steam supplies at its other
+plants. That supports the technology as a proxy for the generic purchase,
+not a claim about the phone's actual supplier. This exchange uses the
+previously reviewed European hard-coal furnace. It keeps the useful
+megajoules and leaves the separate natural gas heat demand unchanged.
+The native furnace does not reproduce the source mix, local conditions
+or a steam network. Substitution raises the matched direct-background
+climate score by about 4 percent, with the largest change about 18 percent
+for freshwater eutrophication. These are not full-system results. The
+approval does not cover the paper inventory or other non-gas heat users.
+The authors also explicitly set a coated-paper input to zero. BrightPath
+now ignores that exact inactive row in both the audit and Premise
+conversion, leaving the other paper purchases unchanged. The cardboard
+supply and its transport inventory (4035) pass with their dependencies
+in the CLIC audit and reach UVEK 2026 through the Premise importer.
 `SHIFT6m packaging inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
-`APP China mill energy disclosure, 2023 <https://www.app.com.cn/en/upload/develop/1728947659024230670.pdf#page=27>`_.
+`Pacific Millennium Packaging, 2020 report pp. 13–14 <https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0723/2021072301131.pdf#page=15>`_.
 
 Two delivered market links reuse producers already reviewed for the
 same material. SHIFT6m printed matter (4128) buys maize starch as a

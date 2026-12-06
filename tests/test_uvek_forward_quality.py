@@ -8973,6 +8973,7 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, re
         pytest.param("bp-3c10f9aaee8ffe42", "3.10", 15, id="jiangxi-zinc-domestic-wastewater"),
         pytest.param("bp-737435bee6abb0c8", "3.12", 0, id="francini-ammonium-sulfate-compound-mass"),
         pytest.param("bp-77c42f7980b13c0c", "3.12", 0, id="carma-inert-waste-sanitary-landfill"),
+        pytest.param("bp-4458360e03e22566", "3.12", 1, id="shift6m-cardboard-non-gas-heat"),
         pytest.param("bp-d31321e3d2e22424", "3.12", 0, id="carma-flat-glass-incineration"),
         pytest.param("bp-744543ae6df95a42", "3.12", 0, id="carma-polypropylene-incineration"),
         pytest.param("bp-3061ee8db0089307", "3.12", 0, id="carma-solid-polystyrene-incineration"),
@@ -9054,7 +9055,10 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         "bp-0d8a6f1f99941aa5",
         "bp-ca080a54d1c79f8d",
         "bp-eed639d4072e4e54",
-    } or (rule_id == "bp-3c10f9aaee8ffe42" and "comment" in match):
+    } or (rule_id == "bp-3c10f9aaee8ffe42" and "comment" in match) or (rule_id, alternative_index) == (
+        "bp-4458360e03e22566",
+        1,
+    ):
         other_exchange = {**demand, "comment": "Different use of the same supplier"}
         other_demand = document.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], other_exchange]}])
         blocked = execute_background_migration(other_demand, TARGET, provider, policy)

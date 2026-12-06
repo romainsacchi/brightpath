@@ -1713,13 +1713,14 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         3971,
         3972,
         3973,
+        4084,
         4193,
         4196,
         4382,
         4434,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 34
+    assert len(reviews) == 35
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
