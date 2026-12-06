@@ -1867,6 +1867,49 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_bilateral_natural_gas_imports_preserve_origin_destination_and_net_energy():
+    families = {
+        f"origin-specific natural gas import by {mode}": count
+        for mode, count in (("pipeline", 14), ("LNG", 94), ("mixed", 11))
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = {key: entry for key, entry in decisions.items() if entry.get("family") in families}
+    assert Counter(entry["family"] for entry in cases.values()) == families
+    exchanges, targets = [], []
+    for key, decision in cases.items():
+        source = rule(key)["source"]
+        assert source["reference product"] == "natural gas, high pressure"
+        assert source["unit"] == "cubic meter"
+        assert decision["confidence"] == "medium"
+        origin = source["name"].removeprefix("natural gas, high pressure, import from ")
+        amount = (len(exchanges) + 1) / 4
+        exchanges.append({**source, "type": "technosphere", "amount": amount})
+        targets.append(
+            (
+                f"Natural gas, production {origin}, at long-distance pipeline",
+                source["location"],
+                "megajoule",
+                36 * amount,
+            )
+        )
+    provider = PackageCatalogProvider()
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    moved = execute_background_migration(doc, TARGET, provider, policy)
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == targets
+    assert doc.data == before
+
+    transit_rule = "bp-18e1573aeda3245d"
+    transit = foreground({**rule(transit_rule)["source"], "type": "technosphere", "amount": 1})
+    blocked = execute_background_migration(transit, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is transit and not blocked.report.changes
+    (issue,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (issue.details["rule_id"], issue.details["disposition"]) == (transit_rule, "reject")
+
+
 def test_delivered_natural_gas_preserves_pressure_location_and_net_energy():
     expected = {
         "high": {
