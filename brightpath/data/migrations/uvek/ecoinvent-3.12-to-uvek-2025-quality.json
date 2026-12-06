@@ -12532,10 +12532,17 @@
       }
     },
     "bp-022d78942b6494f8": {
-      "disposition": "pending",
-      "family": "kiln-dried Paraná pine timber",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 5},"identity": ["softwood forestry, paraná pine, sustainable forest management","sawlog and veneer log, paraná pine, with bark, green, measured as green volume under bark","BR","cubic meter"],"inventory_sha256": "b8d17dc1aafbec1cb6e52b8d256dfe70d43b27530e7a9b63dfd27b784f542580","metadata_sha256": "e741a19c0a9e91425864c97d7986b8002ceab61f7432acedf9ff20d9ec0c20ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","BR","cubic meter"],"inventory_sha256": "35c89f4a0639ff595380d52b0fc1ae7c222e19e8c26c399ca972850d562bc736","metadata_sha256": "8f020c0b82848fb345f602d013c62b04669690b05f66125109a75eb090964591","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same legacy Paraná pine sawmill and modeled 15% dry-basis moisture",
       "fingerprint": "532ee604a05b1a5531742050f344be523b8f7eeab3644af4cb2f19e75d474ece",
-      "reason": "Both references supply kiln-dried Paraná pine. The reported product moisture changes from 10% to 15% on a volume reference. The available evidence does not establish that the specific grades and volume bases are interchangeable.",
+      "reason": "Both supply the same legacy Brazilian Paraná pine, sawn, planed and kiln-dried at the sawmill. The ecoinvent product name says 10%, but its reference water content and water-to-dry-mass balance both give 15% on a dry basis. The original sawmill model and the UVEK update independently identify the same 15% cubic-metre reference. Preserve its volume without moisture or density scaling. This maps the inventory as modelled, not a separate contract for 10%-moisture timber. The native mill uses its own residue allocation, drying-fuel modelling, ash treatment and linked electricity. Sawmill-gate supply does not include finished-timber transport to a customer. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (ecoinvent report 21, Part I, figures 5.10–5.13). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=101 (exact native 15% sawmill record).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["sawing and planing, paraná pine, kiln dried","sawnwood, paraná pine, dried (u=10%)","BR","cubic meter"],"inventory_sha256": "ec30be9cc3408c697dde9f3c88bc9c0bc2f7414a5998cf091ba7ca9f3e5bcfcb","metadata_sha256": "21d212d9b057c3196ac91f386c395f2ceeab79fa4218e6c7c9549df2ad500758","reference_outputs": [[1.0,true]]
         },
@@ -62397,10 +62404,26 @@
       }
     },
     "bp-1780d73d9f3e8343": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 47},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "99db84db4337172427869ee939f3e6bed63f22b937f5f9fc2a5b560c60e551c6","metadata_sha256": "56a045a4c84db2a648dfeeca24114e38e96bcf25646f402f7d3379c87d52e28c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 58},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "06e2a04e9b85825ec42f050b73f79403f9c6170b027a73e75234a583b0c58fc4","metadata_sha256": "f01ecae03ae4b183e37da7c352680770d9a6181b27db98e1c5e885b7f336b5a3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 63},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "cb6f97a892c033923720d6667c87bd14a6c5e838ff4b463e9c0baa15e92eceab","metadata_sha256": "eb08917583668313b34ad7d58b7fef786b5502bfb0fdd03a2f79829ec3609588","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Sulphate pulp, average, at regional storage","Sulphate pulp, average, at regional storage","RER","kilogram"],"inventory_sha256": "f44fc18205fa53d2fe7b82459c093c53a3de303b47606ebda5cec72d776fe30b","metadata_sha256": "b04c6ea34619f588d4383cbf91b4cd1aebc27e6c351b5adaf907dbde511a3603","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "bleached kraft pulp market with a fibre and bleaching mix plus delivery",
       "fingerprint": "36e3b13ccd7f8e4da1f12fa4dbf9b66201f590931976e9284a5d40cb279ec074",
-      "reason": "The source supplies pulp through a delivered market, possibly from several mills or fibre grades. The proposed UVEK inventory models one at-plant reference grade. The specific grade mix and use of its freight are open.",
+      "reason": "The delivered bleached kraft pulp market combines eucalyptus, other hardwood and softwood pulp produced with ECF and TCF bleaching. Its onward delivery is by road, railway and barge. The proposed European ECF mill uses its own mixed fibre inputs and stops at the mill. Its wood-supply freight is not customer delivery. The native regional storage mix carries an unbleached fraction and is not a substitute for an all-bleached market. Neither candidate preserves the whole service. Do not assume a single pulp grade or fix the route with freight alone. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=5edfebde-04e0-5bfb-927c-2cd92d1a5f31 (market fibre and bleaching coverage).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sulfate pulp, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "8eda9ec5aae479f8f954c7a4958638e402282a062fdfccab8d0cdf0633185cb8","metadata_sha256": "c1e834b433e84358c23b2576a8a7fadde6e70bfb96eb29824be01af272469505","reference_outputs": [[1.0,true]]
         },
@@ -75769,10 +75792,17 @@
       }
     },
     "bp-1c681bf49d1cf3b2": {
-      "disposition": "pending",
-      "family": "kiln-dried Paraná pine timber",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 5},"identity": ["softwood forestry, paraná pine, sustainable forest management","sawlog and veneer log, paraná pine, with bark, green, measured as green volume under bark","BR","cubic meter"],"inventory_sha256": "b8d17dc1aafbec1cb6e52b8d256dfe70d43b27530e7a9b63dfd27b784f542580","metadata_sha256": "e741a19c0a9e91425864c97d7986b8002ceab61f7432acedf9ff20d9ec0c20ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","BR","cubic meter"],"inventory_sha256": "35c89f4a0639ff595380d52b0fc1ae7c222e19e8c26c399ca972850d562bc736","metadata_sha256": "8f020c0b82848fb345f602d013c62b04669690b05f66125109a75eb090964591","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same legacy Paraná pine sawmill and modeled 15% dry-basis moisture",
       "fingerprint": "f51b9d8a5ac599f7ac619e63d2fb56736336a8076d573880b7761ae95d5ec9b2",
-      "reason": "Both references supply kiln-dried Paraná pine. The reported product moisture changes from 10% to 15% on a volume reference. The available evidence does not establish that the specific grades and volume bases are interchangeable.",
+      "reason": "Both supply the same legacy Brazilian Paraná pine, sawn, planed and kiln-dried at the sawmill. The ecoinvent product name says 10%, but its reference water content and water-to-dry-mass balance both give 15% on a dry basis. The original sawmill model and the UVEK update independently identify the same 15% cubic-metre reference. Preserve its volume without moisture or density scaling. This maps the inventory as modelled, not a separate contract for 10%-moisture timber. The native mill uses its own residue allocation, drying-fuel modelling, ash treatment and linked electricity. The source Rest-of-World copy still takes Brazilian logs but links regionalised electricity and transport. Sawmill-gate supply does not include finished-timber transport to a customer. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (ecoinvent report 21, Part I, figures 5.10–5.13). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=101 (exact native 15% sawmill record).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 41},"identity": ["sawing and planing, paraná pine, kiln dried","sawnwood, paraná pine, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "4be3b27cd6bc30c06f90b8f00637a1c0a900441d088dd6a3c8ee5e116ac17d8d","metadata_sha256": "d60d42e90cc299cc9656e804cea5d69e37cab096b3399c831bf5385ae2121a68","reference_outputs": [[1.0,true]]
         },
@@ -122541,6 +122571,7 @@
       "witnesses": {"source":{"exchange_counts":{"biosphere":48,"production":1,"technosphere":38},"identity":["oriented strand board production","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"570194e80268a3993a79fbe15761683c14ba6772ceeb06e01777b444e27c8297","metadata_sha256":"c526b24f64a504a8bdf9efdfde6c913abe67bee8ed408476b93b7233d1da3b10","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":44,"production":1,"technosphere":26},"identity":["Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"5cdcd3ba76b88507c87a84df446d1acdfda87953011022c9b4f964c34410e76b","metadata_sha256":"59190d29a45bae04cfbd0c0a402d4742537d2089c01f9f945c0298525c43a62b","reference_outputs":[[1.0,true]]}}
     },
     "bp-30c819d8efb6fd27": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -122555,16 +122586,24 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, dried (u=10%), at sawmill","RER","cubic meter"],"inventory_sha256": "3a85743ceeb1d6621e46f738f93cd1706efd7a602b2d2b5b9f6e4c88be664374","metadata_sha256": "2fb053686aa06431c9569e0d31fa0cddc5abf6b1db60fd3fbbdedeffc7dfd831","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, lath, softwood, raw, kiln dried (u=10%), at sawmill","RER","cubic meter"],"inventory_sha256": "e9357795c037ea6a0428a9b10a909bf64cb56be84d213702e686fe5f2c7465ac","metadata_sha256": "41b25e4f5e1b4912d5cab7e9b0ac5820c458cd10e1536635bf19c8f22ac912ca","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sawnwood, production mix, raw, dried (u=10%), at sawmill","Sawnwood, production mix, raw, dried (u=10%), at sawmill","RER","cubic meter"],"inventory_sha256": "102cd1ea0237b544d0b29e75f4ce4b5235be042107533ab6d70c1262a915fda1","metadata_sha256": "e80d8fd86fa5fff83cd4e8fd7f36e550b39e5c57e7d0322ba1803aaaf13dd4b4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 14},"identity": ["Sawn timber, paraná pine (SFM), kiln dried, u=15%, at sawmill","Sawn timber, paraná pine (SFM), kiln dried, u=15%, at sawmill","BR","cubic meter"],"inventory_sha256": "78900a3ce07ac65b5094c84ddd14b2c66c5e35a3569e9b31e10bb962208ec92b","metadata_sha256": "586ba9851a37cb6fbd94ac618c65fa000895503c803fef2852b094a849ec1392","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "imported Paraná pine loses the species-specific supply and ocean voyage",
-      "fingerprint": "5488d37d0306bf8ec9c17bdb6bba2a85c2043138b8f63cabbe5c07fc2e9e058a",
-      "reason": "The source supplies kiln-dried Paraná pine from Brazil at a European port. The native candidate supplies a generic European mix of boards, beams and laths at the sawmill.",
+      "disposition": "keep",
+      "family": "historic Brazilian sawn Paraná pine delivered to the European port",
+      "fingerprint": "43035a25477eb41a9616447dfb004d48cccecf9342f404cb7c1b02fa63a6d694",
+      "reason": "Use native imported Paraná pine at the European maritime harbour instead of the generic European sawmill. Both carry the Brazilian kiln-dried pine from the sawmill to the export port by lorry and to a European port by ship. The two freight legs match in transport work within rounding. Both inventories describe the same historic route and the source mass and water properties give 15% dry-basis moisture despite the 10% label. Preserve the cubic metre of the modelled product and do not add the outbound legs again. The native freight suppliers and sawmill allocation differ. No onward market delivery, 10%-moisture specification or assertion of current trade is approved. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (ecoinvent report 21, Part I, figures 5.10–5.13). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=101 (exact native 15% sawmill record).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood, paraná pine, dried (u=10%), import from BR","sawnwood, paraná pine, dried (u=10%)","RER","cubic meter"],"inventory_sha256": "d0fe0b05d88e59616db85c52254f0de6387a25d8cda0a9fb282a2e5744848b39","metadata_sha256": "7fb828e337289fd6f08227fe461e661d918e87478b66a302377d63df19c03777","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sawnwood, production mix, raw, dried (u=10%), at sawmill","Sawnwood, production mix, raw, dried (u=10%), at sawmill","RER","cubic meter"],"inventory_sha256": "102cd1ea0237b544d0b29e75f4ce4b5235be042107533ab6d70c1262a915fda1","metadata_sha256": "e80d8fd86fa5fff83cd4e8fd7f36e550b39e5c57e7d0322ba1803aaaf13dd4b4","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sawn timber, paraná pine (SFM), u=15%, BR, at maritime harbour","Sawn timber, paraná pine (SFM), u=15%, BR, at maritime harbour","RER","cubic meter"],"inventory_sha256": "7ed741754cb667c67775c52495e85a9b7ba20754704b80e34f25d606281197c0","metadata_sha256": "18b1456cc19c497867e02c53fea22f4e3bd4409ffa9650a67cabe269f10661d8","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -164504,14 +164543,21 @@
       }
     },
     "bp-41f6d97c0ce52fb8": {
-      "disposition": "reject",
-      "family": "forest-road wood products",
-      "fingerprint": "c0c09010982d6b53e22565671dda3662b80db51950723f3ab4cb351963a715b1",
-      "reason": "The source requires Paraná pine logs. The target supplies pine from the German forestry model. It drops the named wood type and replaces its growing region.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1},"identity": ["Paraná pine, standing, under bark, in rain forest","Paraná pine, standing, under bark, in rain forest","BR","cubic meter"],"inventory_sha256": "8f7ef805d628c9bebad4b880ba0257dfa8a1374ddbab41710e2b9ad172b2e42f","metadata_sha256": "b7d6ea353feeadb1d2c90a3300b95aa73c5f05a42aa2c1210088b4c0b7c4defb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "96b1f699001946395ce1ca93aca187c1b33a507aac1439eaa472370e6051a896","metadata_sha256": "a4db68992e7cd0bc9fc58bfbba61295236989e1c8d85cb930c084f463f8759cd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same historic araucaria roadside logs measured green under bark",
+      "fingerprint": "df24dc6e684ebed562f2e92d6ebd6bcbf54fb646044a8c45c2f1802922f87f27",
+      "reason": "Choose the named Brazilian Paraná pine roundwood instead of German pine. Both describe the same Brazilian forestry case and supply a positive green cubic metre measured under bark at the forest road. The source says the physical log has bark. Native under bark describes the volume basis; its standing-timber model explicitly includes bark in the biomass and carbon account. The two models have the same forest occupation and closely matching direct combustion emissions. UVEK models growth in a separate linked dataset and uses a different biomass correction, fuel, water and chainsaw model. Its gross forest transformation matches this Rest-of-World copy, which still describes the same Brazilian forestry case but uses regionalised water. Preserve the roadside log reference, not the forestry indicator values, a debarking service or current sourcing certification. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (ecoinvent report 21, Part I, figures 5.10–5.13).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 11},"identity": ["softwood forestry, paraná pine, sustainable forest management","sawlog and veneer log, paraná pine, with bark, green, measured as green volume under bark","RoW","cubic meter"],"inventory_sha256": "9113ba504ed98b7a32b98332031184f6abb01d7e1c53173236c9cd3d01b18399","metadata_sha256": "b1c9dc4bea82d8adfb3aa0d3bf06941c4afc3a15addee257a12a19170196fb32","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "96b1f699001946395ce1ca93aca187c1b33a507aac1439eaa472370e6051a896","metadata_sha256": "a4db68992e7cd0bc9fc58bfbba61295236989e1c8d85cb930c084f463f8759cd","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","BR","cubic meter"],"inventory_sha256": "35c89f4a0639ff595380d52b0fc1ae7c222e19e8c26c399ca972850d562bc736","metadata_sha256": "8f020c0b82848fb345f602d013c62b04669690b05f66125109a75eb090964591","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -196156,10 +196202,42 @@
       }
     },
     "bp-4f53ef50208da6ef": {
-      "disposition": "pending",
-      "family": "paper pulp",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 186,"production": 1,"technosphere": 175},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "f8ed2a6b8f4fc55d36cb7933f4a4284d99bf3526b8a07291be8b70676f6742f6","metadata_sha256": "0d4fa98cd3e97ae5b893125a8981997556a3bb6da22c7cf7b025e05ad5abd277","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 49},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","CA-QC","kilogram"],"inventory_sha256": "bb4c3c3c14c76313a36da87535a5be9098a27738fda7849140e5ad1e36323371","metadata_sha256": "5a939c3fba5de5d00cee34f55b1e5d17f1a20a3df7fcab0e9ecd959346050796","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 124},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "389e6da076df11c8c4e5b075709d84b97010d9bc2fca1da6dbed70127f29f7b8","metadata_sha256": "e002ab2b5033c431d263819c901006fa56520d4e6ebcecdf6ae5c358181341d2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 55},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RLA","kilogram"],"inventory_sha256": "72651293fc430f1ff0eb986b551c3ada64a062c3a5aec50fa0ed9f17da9416a1","metadata_sha256": "d20a6cb5a4c1efdec74995ce8278147074dd12aafa81b4ec6333fde44e9077d4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 148},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "002a1d31e22803d1679202b6c33504beab4c8c1604d3f9e5b70a20892aab61d0","metadata_sha256": "ac4332e5186d756ddb301548c07365063de98a1c0062d356f77ed539cb980167","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "6f3e37e0c3f3580d1a3283318c33bb85fe9433e0716ea2afa5ade4512e69849d","metadata_sha256": "d6eb90cad77f81932514587075a6c48f9eb9476889dc00a2254d5e6c62fc6658","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Sulphate pulp, average, at regional storage","Sulphate pulp, average, at regional storage","RER","kilogram"],"inventory_sha256": "f44fc18205fa53d2fe7b82459c093c53a3de303b47606ebda5cec72d776fe30b","metadata_sha256": "b04c6ea34619f588d4383cbf91b4cd1aebc27e6c351b5adaf907dbde511a3603","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "bleached kraft pulp market with a fibre and bleaching mix plus delivery",
       "fingerprint": "8af8e7f0243705de9383bc041a9221b0b9f3756e9c436afad9df6ccab798e136",
-      "reason": "The source supplies pulp through a delivered market, possibly from several mills or fibre grades. The proposed UVEK inventory models one at-plant reference grade. The specific grade mix and use of its freight are open.",
+      "reason": "The delivered bleached kraft pulp market combines eucalyptus, other hardwood and softwood pulp produced with ECF and TCF bleaching. Its sources include Quebec and Latin America and its onward delivery includes overseas shipping, road and rail. The proposed European ECF mill uses its own mixed fibre inputs and stops at the mill. Its wood-supply freight is not customer delivery. The native regional storage mix carries an unbleached fraction and is not a substitute for an all-bleached market. Neither candidate preserves the whole service. Do not assume a single pulp grade or fix the route with freight alone. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=5edfebde-04e0-5bfb-927c-2cd92d1a5f31 (market fibre and bleaching coverage).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for sulfate pulp, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "4fad55003dfeec72ef4c965d8d39b090393b686bf0a9dbede33f282ec03ac29c","metadata_sha256": "4ec499d61648ac25a4628a7c84aa61be383be3c29609639291576e0f9eefc01d","reference_outputs": [[1.0,true]]
         },
@@ -213293,14 +213371,21 @@
       }
     },
     "bp-567dfc334018ba39": {
-      "disposition": "reject",
-      "family": "forest-road wood products",
-      "fingerprint": "05dac43021e66cfebd5fa30211b491af9e7dd252377d59a17de6ea46cb04bfd8",
-      "reason": "The source requires Paraná pine logs. The target supplies pine from the German forestry model. It drops the named wood type and replaces its growing region.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1},"identity": ["Paraná pine, standing, under bark, in rain forest","Paraná pine, standing, under bark, in rain forest","BR","cubic meter"],"inventory_sha256": "8f7ef805d628c9bebad4b880ba0257dfa8a1374ddbab41710e2b9ad172b2e42f","metadata_sha256": "b7d6ea353feeadb1d2c90a3300b95aa73c5f05a42aa2c1210088b4c0b7c4defb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "96b1f699001946395ce1ca93aca187c1b33a507aac1439eaa472370e6051a896","metadata_sha256": "a4db68992e7cd0bc9fc58bfbba61295236989e1c8d85cb930c084f463f8759cd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same historic araucaria roadside logs measured green under bark",
+      "fingerprint": "2d1b6669c9d340ca01d985dbb9eca6ddb1048790531aeea799007e814e36630b",
+      "reason": "Choose the named Brazilian Paraná pine roundwood instead of German pine. Both describe the same Brazilian forestry case and supply a positive green cubic metre measured under bark at the forest road. The source says the physical log has bark. Native under bark describes the volume basis; its standing-timber model explicitly includes bark in the biomass and carbon account. The two models have the same forest occupation and closely matching direct combustion emissions. UVEK models growth in a separate linked dataset and uses a different biomass correction, fuel, water and chainsaw model. The native gross forest transformation is about four times the 3.12 Brazilian record despite similar occupation. Preserve the roadside log reference, not the forestry indicator values, a debarking service or current sourcing certification. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed reference, material properties and linked inventories. | https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (ecoinvent report 21, Part I, figures 5.10–5.13).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 5},"identity": ["softwood forestry, paraná pine, sustainable forest management","sawlog and veneer log, paraná pine, with bark, green, measured as green volume under bark","BR","cubic meter"],"inventory_sha256": "b8d17dc1aafbec1cb6e52b8d256dfe70d43b27530e7a9b63dfd27b784f542580","metadata_sha256": "e741a19c0a9e91425864c97d7986b8002ceab61f7432acedf9ff20d9ec0c20ab","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, pine, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "96b1f699001946395ce1ca93aca187c1b33a507aac1439eaa472370e6051a896","metadata_sha256": "a4db68992e7cd0bc9fc58bfbba61295236989e1c8d85cb930c084f463f8759cd","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","Roundwood, paraná pine (SFM), under bark, u=50%, at forest road","BR","cubic meter"],"inventory_sha256": "35c89f4a0639ff595380d52b0fc1ae7c222e19e8c26c399ca972850d562bc736","metadata_sha256": "8f020c0b82848fb345f602d013c62b04669690b05f66125109a75eb090964591","reference_outputs": [[1.0,true]]
         }
       }
     },

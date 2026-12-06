@@ -300,6 +300,38 @@ def test_generic_ready_mix_does_not_authorize_different_aerated_or_exposure_clas
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_parana_pine_preserves_forest_mill_and_port_boundaries_without_approving_delivered_markets():
+    expected = {
+        "bp-567dfc334018ba39": ("Roundwood, paraná pine (SFM), under bark, u=50%, at forest road", "BR", 1),
+        "bp-41f6d97c0ce52fb8": ("Roundwood, paraná pine (SFM), under bark, u=50%, at forest road", "BR", 2),
+        "bp-022d78942b6494f8": ("Sawn timber, paraná pine (SFM), kiln dried, u=15%, at sawmill", "BR", 3),
+        "bp-1c681bf49d1cf3b2": ("Sawn timber, paraná pine (SFM), kiln dried, u=15%, at sawmill", "BR", 4),
+        "bp-30c819d8efb6fd27": ("Sawn timber, paraná pine (SFM), u=15%, BR, at maritime harbour", "RER", 5),
+    }
+    approved = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (_, _, amount) in expected.items()
+    ]
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(foreground(*approved), TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["amount"]) for e in converted["exchanges"][1:]] == list(expected.values())
+    assert all(e["unit"] == "cubic meter" for e in converted["exchanges"][1:])
+
+    rejected = ("bp-464e47dc5b939e33", "bp-5064070049b8138d", "bp-1780d73d9f3e8343", "bp-4f53ef50208da6ef")
+    doc = foreground(*approved, *({**rule(key)["source"], "type": "technosphere", "amount": 6} for key in rejected))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")
@@ -7381,7 +7413,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-7d1cbd89fff74546", "outside_foreground_scope", id="waste-steel-market-unreviewed-use"),
         pytest.param("bp-271bde391551d7de", "reject", id="log-volume-including-bark"),
         pytest.param("bp-3bb829d58d7b3649", "reject", id="delivered-hardwood-logs-to-roadside"),
-        pytest.param("bp-022d78942b6494f8", "pending", id="kiln-dried-wood-moisture-basis"),
         pytest.param("bp-aeeae707214f2a76", "reject", id="printer-service-omits-paper"),
         pytest.param("bp-571453801c5138e3", "reject", id="mixed-fluting-market-to-semichemical"),
         pytest.param("bp-3d94bf6dd62d8f21", "reject", id="kraft-pulp-bleaching-and-fibre-grade"),

@@ -22913,10 +22913,28 @@ basis. It also retains matching sawmill chips, bark chips from several board
 processes and European wood pellets. The pellet inventories use different heat
 quantities. Roadside links are rejected when they would discard a specified
 delivery leg or substitute a cubic metre including bark for one excluding bark.
-The kiln-dried Paraná pine link remains pending because the source specifies
-10% moisture and the target specifies 15% on a volume basis. The global bark
-market helper is blocked because it would replace some unchipped bark with
+The Paraná pine links preserve three distinct stages. The roadside log
+uses green volume measured under bark. The sawmill and port inventories
+model 15% moisture on a dry basis, even though their ecoinvent names say
+10%. The source reference properties and original sawmill report agree
+on 15%, so the links keep the cubic metres without a moisture conversion.
+The port link already includes the road and sea legs. These historical
+suppliers do not stand in for a 10%-moisture specification, current trade
+or finished-timber delivery beyond the port. The global bark market
+helper is blocked because it would replace some unchipped bark with
 processed bark chips.
+`Werner and Althaus, Renewable Materials, Part I, figures 5.10–5.13
+<https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials>`_,
+`Werner, background report for the Swiss wood inventories, p. 101
+<https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=101>`_.
+
+The European and Rest-of-World bleached kraft pulp markets stay blocked.
+They blend several fibres and bleaching methods and include onward
+delivery. The native ECF mill ends at the gate, while the native storage
+mix includes some unbleached pulp. Neither represents the whole source
+market.
+`ProBas, European bleached sulphate pulp market documentation
+<https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=5edfebde-04e0-5bfb-927c-2cd92d1a5f31>`_.
 
 The legacy class-II forestry harvesting service in the rest of Europe and
 the rest of the world uses one shared helper. The UVEK catalog says
