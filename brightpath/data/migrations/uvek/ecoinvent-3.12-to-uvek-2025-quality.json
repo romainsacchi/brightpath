@@ -60936,10 +60936,10 @@
       }
     },
     "bp-19ba01760bb62cfa": {
-      "disposition": "pending",
-      "family": "plant acetylene versus delivered acetylene",
+      "disposition": "reject",
+      "family": "specified acetylene coproduct production is not generic storehouse supply",
       "fingerprint": "770e6ffb252d40cd7480bbf7fca5c67d5f8c77e386f7254806a7ff3e479c426b",
-      "reason": "The source supplies acetylene as a plant coproduct. UVEK describes acetylene at a Swiss storehouse and includes freight. The equivalent delivery boundary and handling of the coproduct need confirmation.",
+      "reason": "Both records describe a positive kilogram of acetylene. The source is a specified natural-gas production route at the factory gate and allocates joint production with synthesis gas. The UVEK Swiss storehouse includes road and rail freight and uses a simplified production inventory with no comparable allocation for this named coproduct and quench route. Its documentation explicitly limits use to systems where acetylene is not important. Reject the default plant-gate substitution instead of assuming the allocation, purification and delivery are equivalent. This does not change reviewed generic storehouse purchases. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (legacy acetylene inventory and limitations).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 61},"identity": ["acetylene production, from natural gas, operated with an oil quench","acetylene","RoW","kilogram"],"inventory_sha256": "04a9659bf8f7eee4242a0cccfb9ff1a4602d2820dc87c2053f077d474eeef2a9","metadata_sha256": "321ab5d1c406917d7b3b8a03c9cd73c9666c9c172c441b83cc219eed061916c5","reference_outputs": [[1.0,true]]
         },
@@ -76992,10 +76992,10 @@
       }
     },
     "bp-1fbd423ba0682b4a": {
-      "disposition": "pending",
-      "family": "plant acetylene versus delivered acetylene",
+      "disposition": "reject",
+      "family": "specified acetylene coproduct production is not generic storehouse supply",
       "fingerprint": "e5800316bcee186edacdf110f4b4ccf2f939486d88bc51023805a1f54ed43367",
-      "reason": "The source supplies acetylene as a plant coproduct. UVEK describes acetylene at a Swiss storehouse and includes freight. The equivalent delivery boundary and handling of the coproduct need confirmation.",
+      "reason": "Both records describe a positive kilogram of acetylene. The source is a specified natural-gas production route at the factory gate and allocates joint production with synthesis gas. The UVEK Swiss storehouse includes road and rail freight and uses a simplified production inventory with no comparable allocation for this named coproduct and quench route. Its documentation explicitly limits use to systems where acetylene is not important. Reject the default plant-gate substitution instead of assuming the allocation, purification and delivery are equivalent. This does not change reviewed generic storehouse purchases. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (legacy acetylene inventory and limitations).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["acetylene production, from natural gas, operated with an oil quench","acetylene","RER","kilogram"],"inventory_sha256": "adb38bb61c4d601d71c2d240f1ad99825bf95ea25ab81240b11914ca9e5c7c61","metadata_sha256": "8004dff2e5f53feececdb7f04ce2740b1eb83bde0cab922522d6917ef9009b13","reference_outputs": [[1.0,true]]
         },
@@ -77666,10 +77666,10 @@
       }
     },
     "bp-200fb247e39a2f5f": {
-      "disposition": "pending",
-      "family": "active ferric chloride and solution concentration",
+      "disposition": "reject",
+      "family": "Québec ferric chloride grades differ from generic Swiss supply",
       "fingerprint": "6c1f1d2735d7f5a22b8a404106b8f10636a00ca8c55b51ce0938abe8c79ae42e",
-      "reason": "Both references supply the same active ferric chloride. The source specifies a distinct regional process or delivered market. The Swiss manufacturing and final delivery proxy still needs evidence.",
+      "reason": "Both references count one positive kilogram of active ferric chloride at the plant gate, not one kilogram of solution. The specific source name says 14% elemental iron, equivalent to about 40.7% FeCl3 if the iron is in FeCl3. Its production description instead states 12% iron, which is about 34.9% FeCl3. The dry reference does not resolve which commercial solution the inventory represents. The Québec production model and its rest-of-world copy use spent pickling-liquor feed, with different material and utility supply from the historical Swiss mix. Reject the default link without changing reviewed foreground-specific active-dose approvals. Do not apply a concentration multiplier to the active quantity or assume final delivery. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=22 (the two distinct Québec production references).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["iron(III) chloride production, without water, in 14% iron solution state","iron(III) chloride, without water, in 14% iron solution state","CA-QC","kilogram"],"inventory_sha256": "fe2444dfe89b3d17af66a53b6e9a6409b3b79108afcdd8bd4978540a60e0ae05","metadata_sha256": "b668a9e071600338fc657dacb84f3bf6d5b19ce7c434f0169570acda40619c0b","reference_outputs": [[1.0,true]]
         },
@@ -270410,10 +270410,10 @@
       }
     },
     "bp-71f89a3532867b57": {
-      "disposition": "pending",
-      "family": "plant acetylene versus delivered acetylene",
+      "disposition": "reject",
+      "family": "specified acetylene coproduct production is not generic storehouse supply",
       "fingerprint": "1347e0976f8a35d05ebe8759cd19ca23d1130a0288f507a69054591b68701ee2",
-      "reason": "The source supplies acetylene as a plant coproduct. UVEK describes acetylene at a Swiss storehouse and includes freight. The equivalent delivery boundary and handling of the coproduct need confirmation.",
+      "reason": "Both records describe a positive kilogram of acetylene. The source is a specified natural-gas production route at the factory gate and allocates joint production with synthesis gas. The UVEK Swiss storehouse includes road and rail freight and uses a simplified production inventory with no comparable allocation for this named coproduct and quench route. Its documentation explicitly limits use to systems where acetylene is not important. Reject the default plant-gate substitution instead of assuming the allocation, purification and delivery are equivalent. This does not change reviewed generic storehouse purchases. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (legacy acetylene inventory and limitations).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 12},"identity": ["acetylene production, from natural gas, operated with a water quench","acetylene","RER","kilogram"],"inventory_sha256": "eb4d42c930dc096df8fff0a6fd363c73a5b96581b262eddd6c4ca75e099d3f74","metadata_sha256": "a81119e553eaf12a874452ef3537f016cfe51776f29c23fd1ad66a3a8ed8ee79","reference_outputs": [[1.0,true]]
         },
@@ -283850,10 +283850,10 @@
       }
     },
     "bp-774a61e09c8867c4": {
-      "disposition": "pending",
-      "family": "plant acetylene versus delivered acetylene",
+      "disposition": "reject",
+      "family": "specified acetylene coproduct production is not generic storehouse supply",
       "fingerprint": "a36bbf59f5cb84e3a58bc027908b28f6177a1fe781e4af28ce397cc11706194b",
-      "reason": "The source supplies acetylene as a plant coproduct. UVEK describes acetylene at a Swiss storehouse and includes freight. The equivalent delivery boundary and handling of the coproduct need confirmation.",
+      "reason": "Both records describe a positive kilogram of acetylene. The source is a specified natural-gas production route at the factory gate and allocates joint production with synthesis gas. The UVEK Swiss storehouse includes road and rail freight and uses a simplified production inventory with no comparable allocation for this named coproduct and quench route. Its documentation explicitly limits use to systems where acetylene is not important. Reject the default plant-gate substitution instead of assuming the allocation, purification and delivery are equivalent. This does not change reviewed generic storehouse purchases. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (legacy acetylene inventory and limitations).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 59},"identity": ["acetylene production, from natural gas, operated with a water quench","acetylene","RoW","kilogram"],"inventory_sha256": "db49aa404ea706fb595bf1b285fd1c23a02789df8133bdb32ebbcba0b95d5991","metadata_sha256": "0e59bd9873af153d36962882ccb1cfbbeab85dcfbc48964587ccb1d8ddb0502c","reference_outputs": [[1.0,true]]
         },
@@ -349372,10 +349372,10 @@
       }
     },
     "bp-94b49bacb8156cd2": {
-      "disposition": "pending",
-      "family": "active ferric chloride and solution concentration",
+      "disposition": "reject",
+      "family": "Québec ferric chloride grades differ from generic Swiss supply",
       "fingerprint": "458ab90581cf27f8b1ffd5fe30ec672c8f864756920018a03e34fafa4adc1b1c",
-      "reason": "Both references supply ferric chloride by active mass. The source specifies a lower iron concentration in the delivered solution. Its dosing and regional supply need evidence before using the 40% ferric chloride inventory.",
+      "reason": "Both references count one positive kilogram of active ferric chloride at the plant gate, not one kilogram of solution. The source explicitly represents a 12% elemental iron solution, about 34.9% FeCl3, rather than the native 40% FeCl3 solution. The material concentration and water per active kilogram are not interchangeable in an unreviewed dosing model. The Québec production model and its rest-of-world copy use spent pickling-liquor feed, with different material and utility supply from the historical Swiss mix. Reject the default link without changing reviewed foreground-specific active-dose approvals. Do not apply a concentration multiplier to the active quantity or assume final delivery. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=22 (the two distinct Québec production references).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["iron(III) chloride production, without water, in 12% iron solution state","iron(III) chloride, without water, in a 12% iron solution state","CA-QC","kilogram"],"inventory_sha256": "a93778627eba9ff20b4b5d461e551c400c97f1f52770544231bf039cb88d9b97","metadata_sha256": "3885508af71a2ae2edf5a3b440cf5449a6f4f2cb0b389af2f1fca14d4dc0e25b","reference_outputs": [[1.0,true]]
         },
@@ -381769,10 +381769,10 @@
       }
     },
     "bp-a3079c1dcf908bb6": {
-      "disposition": "pending",
-      "family": "active ferric chloride and solution concentration",
+      "disposition": "reject",
+      "family": "Québec ferric chloride grades differ from generic Swiss supply",
       "fingerprint": "f5e3ddbb837cf08e4698d11f38cc94afddb3943635b60200c3915dafe8046354",
-      "reason": "Both references supply the same active ferric chloride. The source specifies a distinct regional process or delivered market. The Swiss manufacturing and final delivery proxy still needs evidence.",
+      "reason": "Both references count one positive kilogram of active ferric chloride at the plant gate, not one kilogram of solution. The specific source name says 14% elemental iron, equivalent to about 40.7% FeCl3 if the iron is in FeCl3. Its production description instead states 12% iron, which is about 34.9% FeCl3. The dry reference does not resolve which commercial solution the inventory represents. The Québec production model and its rest-of-world copy use spent pickling-liquor feed, with different material and utility supply from the historical Swiss mix. Reject the default link without changing reviewed foreground-specific active-dose approvals. Do not apply a concentration multiplier to the active quantity or assume final delivery. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=22 (the two distinct Québec production references).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 25},"identity": ["iron(III) chloride production, without water, in 14% iron solution state","iron(III) chloride, without water, in 14% iron solution state","RoW","kilogram"],"inventory_sha256": "5933627691f56d4aff6473486f3d5d35b02a1b3aa15b75477e3107f2187fd5fa","metadata_sha256": "836f0614acb7dd2ae6fa86dc2b1f9470779cb675871091ceacee23b5c32fbb19","reference_outputs": [[1.0,true]]
         },
@@ -385071,10 +385071,10 @@
       }
     },
     "bp-a43d3d1471f175a8": {
-      "disposition": "pending",
-      "family": "active ferric chloride and solution concentration",
+      "disposition": "reject",
+      "family": "Québec ferric chloride grades differ from generic Swiss supply",
       "fingerprint": "8d0bfc43d78ade258fe13d3742683e488fcafb0b051c87cbfabdbf8bece7d38b",
-      "reason": "Both references supply ferric chloride by active mass. The source specifies a lower iron concentration in the delivered solution. Its dosing and regional supply need evidence before using the 40% ferric chloride inventory.",
+      "reason": "Both references count one positive kilogram of active ferric chloride at the plant gate, not one kilogram of solution. The source explicitly represents a 12% elemental iron solution, about 34.9% FeCl3, rather than the native 40% FeCl3 solution. The material concentration and water per active kilogram are not interchangeable in an unreviewed dosing model. The Québec production model and its rest-of-world copy use spent pickling-liquor feed, with different material and utility supply from the historical Swiss mix. Reject the default link without changing reviewed foreground-specific active-dose approvals. Do not apply a concentration multiplier to the active quantity or assume final delivery. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=22 (the two distinct Québec production references).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 25},"identity": ["iron(III) chloride production, without water, in 12% iron solution state","iron(III) chloride, without water, in a 12% iron solution state","RoW","kilogram"],"inventory_sha256": "665b59c042a58a358dfadf4ec57210cc5d91dfdcdcea7b27ed838e68c29534f8","metadata_sha256": "79541746f7fcd67f24c09204c405983c18b462a4afce878a043112286e813c7a","reference_outputs": [[1.0,true]]
         },

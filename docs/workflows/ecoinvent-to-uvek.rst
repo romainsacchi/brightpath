@@ -18456,6 +18456,15 @@ applicability when acetylene plays an important role.
 `Published CLIC archive, records 4489 and 4615 <https://zenodo.org/records/24278693>`_,
 `RAWCLIC source workbooks, copper and iron vehicle recycling sheets <https://doi.org/10.5281/zenodo.15075067>`_.
 
+The four European and rest-of-world plant-gate acetylene producers
+remain separate from those purchases. They specify oil or water quench
+and joint production with synthesis gas. The Swiss storehouse adds road
+and rail freight and does not establish the source route or its
+coproduct allocation. The default substitutions are rejected. The
+approved foreground links for generic technical gas are unchanged.
+`ecoinvent oil-quench production inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276303>`_,
+`Legacy chemical inventory, acetylene section <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_.
+
 Thirty-eight RAWCLIC high-pressure gas purchases use the corresponding
 Chinese and rest-of-world UVEK supplies at the industrial connection.
 The archived supplier reference uses a standard cubic metre at 15 °C.
@@ -22646,6 +22655,17 @@ acid production. The remaining acetic acid links need confirmation of the
 required grade and the basis of the recorded quantities. The historical
 mercury-cell share remains an open question for the general caustic-soda
 link.
+
+Four default ferric chloride links from Québec and its rest-of-world
+copies are rejected. The source and native suppliers count active
+FeCl3, so no concentration multiplier applies. The 12% elemental-iron
+grade is about 34.9% FeCl3, below the native 40% solution. The nominal
+14% grade would be about 40.7%, but its production description also
+says 12%. The recorded dry kilogram cannot resolve that conflict.
+The source uses spent pickling liquor and the native inventory represents
+historical Swiss production. These decisions do not change the separately
+reviewed active dosing exchanges or the Swiss-model 40% production links.
+`ecoinvent 3.1 change report, distinct Québec grades <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=22>`_.
 
 Eight more regional nitric-acid producers use ammonia oxidation and
 measure the reference kilogram as active acid in a 50% solution. They

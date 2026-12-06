@@ -991,6 +991,31 @@ def test_regional_fuel_oil_preserves_generic_distillate_and_residual_supply_by_m
     ]
 
 
+@pytest.mark.parametrize(
+    "rejected",
+    [
+        pytest.param(
+            ("bp-19ba01760bb62cfa", "bp-1fbd423ba0682b4a", "bp-71f89a3532867b57", "bp-774a61e09c8867c4"),
+            id="acetylene-quench-and-storehouse",
+        ),
+        pytest.param(
+            ("bp-200fb247e39a2f5f", "bp-a3079c1dcf908bb6", "bp-94b49bacb8156cd2", "bp-a43d3d1471f175a8"),
+            id="ferric-chloride-solution-grades",
+        ),
+    ],
+)
+def test_chemical_grade_and_supply_scope_cannot_be_inferred_from_active_kilograms(rejected):
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_methyl_methacrylate_producers_and_freight_free_markets_preserve_monomer_amounts():
     keys = (
         "bp-1076b662d4322a3f",
