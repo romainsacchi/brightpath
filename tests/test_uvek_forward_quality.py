@@ -42,6 +42,43 @@ def foreground(*exchanges):
     )
 
 
+def test_verified_low_sulfur_fuel_preserves_mass_without_replacing_alternative_refinery_routes():
+    approved = {
+        "bp-a43a93d9866cf2e7": "Diesel, at refinery",
+        "bp-65dee036cdb2eb24": "Diesel, at refinery",
+        "bp-20b167353dcb6465": "Petrol, at refinery",
+        "bp-9ddb3329ade6f19a": "Petrol, at refinery",
+        "bp-b6fbc8bff14dcf87": "Petrol, at refinery",
+    }
+    rejected = ("bp-039846aa4a34edf3", "bp-cee7d23ae60ccf86", "bp-f3ffd1d0fd9fa963")
+    pending = (
+        "bp-166b8dabb85402d7",
+        "bp-425e83aab0494a65",
+        "bp-7a20ec1da7edcd62",
+        "bp-86f743d856bb6c09",
+        "bp-925f6a35d4246d21",
+    )
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (name, "kilogram", 2.25) for name in approved.values()
+    ]
+    assert doc.data == original
+
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in rejected + pending))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject") | dict.fromkeys(pending, "pending")
+
+
 def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound_mixtures():
     approved = ("bp-0324b1030351d676", "bp-9f8b61ef7c85b56a")
     rejected = (

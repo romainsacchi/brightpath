@@ -7195,10 +7195,10 @@
       }
     },
     "bp-039846aa4a34edf3": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "refinery output grade and delivery",
       "fingerprint": "0e3755373fa38bf3a40bdd5d1b48bac412611bf90cf316fae4e2a0447110a938",
-      "reason": "The source reports oil with light-fuel-oil properties, produced from waste polyethylene at laboratory scale with a pitch coproduct. UVEK models crude-oil refining. The scope for substituting this recovery route with conventional refinery supply needs confirmation.",
+      "reason": "The studied oil from waste polyethylene is produced by a laboratory route with pitch coproduct, not by refinery distillation. Mapping to crude-derived light fuel oil changes the function of the inventory when the recovered fuel route is specified. The source oil properties do not establish refinery origin or its treatment and coproduct boundary. The native supplier scores 134% of the source EF 3.1 climate result and 16.4 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["light fuel oil production, from waste polyethylene","light fuel oil","CH","kilogram"],"inventory_sha256": "4ea42fe7a054dc1af57d2462a57ee085679e3e648dbba39d796cf49e4bb75697","metadata_sha256": "7b1fae607d9c8318c7290f580aa9f24b733dfa5691f217226ab0eba61e91ccb7","reference_outputs": [[1.0,true]]
         },
@@ -50578,7 +50578,7 @@
       "disposition": "pending",
       "family": "refinery fuels",
       "fingerprint": "a603ceff7c68c6860aae2ba66fe0cb68580de72c4038435d20ca792002dedeac",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 96% of the source EF 3.1 climate result and 19.2 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","ZA","kilogram"],"inventory_sha256": "e8b6064b89a83dcbadcd8ced4a10eb8f489c740efeeb5c0da63cf3b03b4dc213","metadata_sha256": "be7df0397542d2cfae953aaa3b9e24a1ecae491ec4c471c6a279684fddece0a6","reference_outputs": [[1.0,true]]
         },
@@ -77633,10 +77633,11 @@
       }
     },
     "bp-20b167353dcb6465": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
-      "fingerprint": "6e9e234e7e192871fa91694337fcb5645e4e0993903ef450d73e30fc404f7606",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "fingerprint": "a62daef3669ccc1f88d26c66205ae5495e24ef4dc7357037afaace8b59d4d096",
+      "reason": "The source models a European low-sulfur fuel below 50 ppm using an estimated increase in refinery energy. The matched Swiss Cressier refinery inventory models standard fuel at 10 ppm of sulfur and explicitly replaces the older separate low-sulfur label. Both supply a positive kilogram of the respective finished fuel at the refinery gate. UVEK uses its own crude and utilities, and flow-specific allocation instead of retaining the source refinery production and desulfurisation assumptions. The mapping does not cover imported or delivered fuel, combustion, or a separately specified marine grade. The native supplier scores 84% of the source EF 3.1 climate result and 14.4 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["petrol production, low-sulfur","petrol, low-sulfur","CH","kilogram"],"inventory_sha256": "93e5f74937d50dec453e577d9f6c1c7113319c1fe3368ba362a48011d283b960","metadata_sha256": "8b75d47fe9e2b61c858a9655812149e7c0f23997550c102b373f0ade9b2c7599","reference_outputs": [[1.0,true]]
         },
@@ -155376,7 +155377,7 @@
       "disposition": "pending",
       "family": "refinery fuels",
       "fingerprint": "19e8a8d80000b204043f5c8ad410b10397da4e3c9d19db9251ec12e8a20ed89b",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 101% of the source EF 3.1 climate result and 16.1 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","PE","kilogram"],"inventory_sha256": "975d72f9908d6d467b5995662258027176a8321aca0c0e23fdea3ab1d07d825b","metadata_sha256": "241dc9ab688ddb8d9900b7a95a53e79ca6a1b7993e0863e96666de100cb8c43e","reference_outputs": [[1.0,true]]
         },
@@ -238580,10 +238581,11 @@
       }
     },
     "bp-65dee036cdb2eb24": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
-      "fingerprint": "2f9b17901490b40b9fe5f09e3be33a4f7a0845b811a98d3ea5e296ddb388f729",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "fingerprint": "f26ec72956e1a6e0961aae35eb39b1bc4fa0645e9df6de8ee4cfb97b8d37e609",
+      "reason": "The source RoW refinery uses the European configuration and low-sulfur diesel product, not a global production-weighted slate. The matched Swiss Cressier refinery inventory models standard fuel at 10 ppm of sulfur and explicitly replaces the older separate low-sulfur label. Both supply a positive kilogram of the respective finished fuel at the refinery gate. UVEK uses its own crude and utilities, and flow-specific allocation instead of retaining the source refinery production and desulfurisation assumptions. The mapping does not cover imported or delivered fuel, combustion, or a separately specified marine grade. The native supplier scores 99% of the source EF 3.1 climate result and 14.9 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Table 4, low-sulfur diesel in the European ifeu refinery model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 61},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","RoW","kilogram"],"inventory_sha256": "59dfbc6647db71eab109cec6aed320643a2162fa12159386d5e0658c4b30c432","metadata_sha256": "f9824ce70c723f9af07e2747f49937b9ca907ae75613f0c3d93a0fbf374b9a22","reference_outputs": [[1.0,true]]
         },
@@ -289318,7 +289320,7 @@
       "disposition": "pending",
       "family": "refinery fuels",
       "fingerprint": "a284554c191eae036865c7fcf7cef339f8b694de88b3b155757b57a552ad2282",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 135% of the source EF 3.1 climate result and 27.8 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","BR","kilogram"],"inventory_sha256": "bfec87d11505148995b0f295eb6021fe1d083dd899439b87243fd11ab3cdf1d5","metadata_sha256": "9d25901e9763145b3bf4e1a24cac8565c25bfc0503092ffc1f3bae32ec592eff","reference_outputs": [[1.0,true]]
         },
@@ -317480,7 +317482,7 @@
       "disposition": "pending",
       "family": "refinery fuels",
       "fingerprint": "91f6534a78ffad402bd80576637ed06e651a674bb4439833ae9afb3e0465363c",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 127% of the source EF 3.1 climate result and 20.7 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","CO","kilogram"],"inventory_sha256": "bc702c24a97885989343c1b9e8ee869552ef0d6d7fa47e6cecaa980654716e5a","metadata_sha256": "0ae4190ef1f9922ad23daa98b92b5291b5aeecbac50f44f335ac780814b1c43d","reference_outputs": [[1.0,true]]
         },
@@ -343039,7 +343041,7 @@
       "disposition": "pending",
       "family": "refinery fuels",
       "fingerprint": "05e7512ae5ea9e723998720ed634abf375b97c1a50a4cd30521be57b7ccba5e7",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 77% of the source EF 3.1 climate result and 19.4 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","IN","kilogram"],"inventory_sha256": "1db3b806c0cb7550377ed6962eb066f4a1cd593d54b63a8582b75971969bcf20","metadata_sha256": "73b19f36ec4b8c641d3a65519c88bbee53152b9a7eae785ab0a8b7cc4f73e8cb","reference_outputs": [[1.0,true]]
         },
@@ -368749,10 +368751,11 @@
       }
     },
     "bp-9ddb3329ade6f19a": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
-      "fingerprint": "1de112053271bf20b37d0960b0ca58eaaebeb6db64802445c6f9c0d0502e814c",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "fingerprint": "fb04f08e9351d046323fc2e5b9db333d7f4674f9d5b96738dfb731197f034f0e",
+      "reason": "The source models a European low-sulfur fuel below 50 ppm using an estimated increase in refinery energy. The matched Swiss Cressier refinery inventory models standard fuel at 10 ppm of sulfur and explicitly replaces the older separate low-sulfur label. Both supply a positive kilogram of the respective finished fuel at the refinery gate. UVEK uses its own crude and utilities, and flow-specific allocation instead of retaining the source refinery production and desulfurisation assumptions. The mapping does not cover imported or delivered fuel, combustion, or a separately specified marine grade. The native supplier scores 96% of the source EF 3.1 climate result and 15.7 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["petrol production, low-sulfur","petrol, low-sulfur","Europe without Switzerland","kilogram"],"inventory_sha256": "240daf0e0731a4c6deaa04cdf3205790c3b10c8c960c562c15af2ec1e434319c","metadata_sha256": "5794fdb8fc011c82ae640108ca13bb02a3c9ce8aefb0338e13d89ca226fce336","reference_outputs": [[1.0,true]]
         },
@@ -383303,10 +383306,11 @@
       }
     },
     "bp-a43a93d9866cf2e7": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
-      "fingerprint": "2e5cba60c32b3dbace3759edf521fcf9024524a37fe753ae86b67ce938158311",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "fingerprint": "2023ea62a087bab9d00e0b7dd1d50b3840cc0041190fe3dc7027766e7c9292a1",
+      "reason": "The source models a European low-sulfur fuel below 50 ppm using an estimated increase in refinery energy. The matched Swiss Cressier refinery inventory models standard fuel at 10 ppm of sulfur and explicitly replaces the older separate low-sulfur label. Both supply a positive kilogram of the respective finished fuel at the refinery gate. UVEK uses its own crude and utilities, and flow-specific allocation instead of retaining the source refinery production and desulfurisation assumptions. The mapping does not cover imported or delivered fuel, combustion, or a separately specified marine grade. The native supplier scores 101% of the source EF 3.1 climate result and 21.3 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["diesel production, low-sulfur","diesel, low-sulfur","CH","kilogram"],"inventory_sha256": "00287da6bb0f9754e85b644d783c16fbec8551ea76767365bd841d884f8534f6","metadata_sha256": "8aed37724890b3a382acb98645a6689e5b60e74f3432c20aacc6edc89858efbd","reference_outputs": [[1.0,true]]
         },
@@ -425108,10 +425112,11 @@
       }
     },
     "bp-b6fbc8bff14dcf87": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "refinery fuels",
-      "fingerprint": "9825d80fc3cb02e10df8f1cb1a63e206f26a6d60c0882b88e8eeb473635b13cd",
-      "reason": "The source explicitly supplies a low-sulfur fuel. The Swiss UVEK refinery reference has no verified sulfur limit or dedicated desulfurisation stage in the inspected evidence. The fuel grade and, for production outside Switzerland, the refinery supply proxy need confirmation.",
+      "fingerprint": "0bcc0c28a7687c4d374473a47b9ff5280895463b38d010cd4197bd036583fa8d",
+      "reason": "The source models a European low-sulfur fuel below 50 ppm using an estimated increase in refinery energy. The matched Swiss Cressier refinery inventory models standard fuel at 10 ppm of sulfur and explicitly replaces the older separate low-sulfur label. Both supply a positive kilogram of the respective finished fuel at the refinery gate. UVEK uses its own crude and utilities, and flow-specific allocation instead of retaining the source refinery production and desulfurisation assumptions. The mapping does not cover imported or delivered fuel, combustion, or a separately specified marine grade. The native supplier scores 95% of the source EF 3.1 climate result and 15.7 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["petrol production, low-sulfur","petrol, low-sulfur","RoW","kilogram"],"inventory_sha256": "bdb197ce13dfdba17e9d599ab84f8b6e7fca409456bf260713f0399fffd5c4b5","metadata_sha256": "02d729810374154ff6d2754cccd821825bc42af2ecf6e5b30f529e5252b4effb","reference_outputs": [[1.0,true]]
         },
@@ -481213,10 +481218,10 @@
       }
     },
     "bp-cee7d23ae60ccf86": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "refinery output grade and delivery",
       "fingerprint": "7e9330910b817c011000c0603d3d60496dfc209d2f79f8eec3402217d9eee933",
-      "reason": "The source supplies a heavy fuel oil coproduct from South African coal conversion. UVEK models Swiss crude-oil refining. The fuel grade and the scope for replacing the synthetic route need evidence.",
+      "reason": "The heavy fuel oil is a coproduct of the specified South African coal-to-liquids route. A Swiss petroleum refinery cannot supply the coal conversion service or carry its feedstock and coproduct allocation. A generic grade correspondence does not make its producer interchangeable. The native supplier scores 32% of the source EF 3.1 climate result and 3.1 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 7},"identity": ["synthetic fuel production, from coal, high temperature Fischer-Tropsch operations","heavy fuel oil","ZA","kilogram"],"inventory_sha256": "2b0f7a7d6d19a390de6076dc6b4bb470322600761b6221577c5b38605d0a3ea8","metadata_sha256": "cf19899869ba5bda8cf75bb8e03018fc3b3c70a8b1d6709f915aa2db3263db70","reference_outputs": [[1.0,true]]
         },
@@ -566088,10 +566093,10 @@
       }
     },
     "bp-f3ffd1d0fd9fa963": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "refinery output grade and delivery",
       "fingerprint": "b368f0dd21ed62a37f198c3d4619b9bdd2abe032b4ea5933434cdb4682e8bb31",
-      "reason": "The source supplies naphtha recovered from hydrothermal treatment of waste polyolefins. UVEK supplies a petroleum refinery cut. The fuel or feedstock grade and the allocation of the recovery process need confirmation.",
+      "reason": "The source supplies recovered naphtha from the specified hydrothermal treatment of mixed waste polyolefins. The petroleum refinery cut changes the waste conversion boundary and the feedstock and coproducts. The two inventories do not establish a common chemical feedstock grade for a generic use. The native supplier scores 246% of the source EF 3.1 climate result and 12.6 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["treatment of waste mixed polyolefins, processed, hydrothermal treatment","naphtha","GB","kilogram"],"inventory_sha256": "db1e2ec1bb4a9a49bb7dd8a6c2d737e291afb9f70125d57c431f9bb86efedff0","metadata_sha256": "704b956afc5d66c296f979040a35375a4d2ae42d1fe0628400aba9335fa713ee","reference_outputs": [[1.0,true]]
         },

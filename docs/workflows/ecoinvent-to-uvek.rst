@@ -21926,7 +21926,8 @@ consumer supply of liquefied petroleum gas. It also retains reviewed petrol
 blends when the constituent proportions agree and records differences in
 fuel suppliers and freight. Markets that deliver fuel to the consumer cannot
 use refinery outputs when that change would remove distribution. Low-sulfur
-fuel links remain pending where the UVEK reference grade is unclear. Generator
+fuel links remain pending where the finished fuel grade or the regional proxy
+is not supported. Generator
 links preserve the extraction-site convention for counting methane, nitrogen
 oxides and sulfur dioxide in the extraction inventory.
 
@@ -21939,6 +21940,22 @@ The refinery-gas heating value differs by about 3 percent per kilogram.
 Delivered fuels and separately specified sulfur grades have their own
 mapping decisions.
 `ESU refinery inventory, chapters 3 and 6 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
+
+The Swiss UVEK refinery inputs for crude oil, electricity and furnace fuel
+match the allocated Cressier inventory. Its report models diesel and petrol
+with 10 ppm sulfur. Five links from Swiss or European refinery models,
+including two rest-of-world copies of European models, preserve the finished
+fuel and refinery-gate boundary. They preserve the supplied kilograms without
+implying equal impact scores. The native water-use scores are roughly 14 to 21
+times the source scores. This does not approve a separately specified fuel
+grade, finished-fuel distribution or combustion. Five non-European
+low-sulfur diesel links remain open. Their refinery metadata does not establish
+the delivered diesel's sulfur grade, as opposed to the sulfur in its crude oil.
+Three direct matches from waste-derived or coal-derived refinery alternatives
+to conventional petroleum outputs are rejected because they omit the named
+production route and its treatment or coproduct boundary.
+`ESU refinery inventory, Tables 3.2 and 3.3, chapter 16 and Annex Table A.1 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21>`_,
+`ifeu refinery inventory for ecoinvent, Table 4 <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=20>`_.
 
 The Russian and North American hard-coal markets use native regional
 storage inventories. Russia uses the native Russian supply. For North
