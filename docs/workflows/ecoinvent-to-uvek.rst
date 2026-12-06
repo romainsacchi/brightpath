@@ -22171,6 +22171,20 @@ Danish, German and Swedish market links remain separate decisions.
 `Doka, Regionalised waste treatment, section 5
 <https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23>`_
 
+Paint-waste sorting can include both sorting and final treatment. The
+rest-of-world wall-paint sorting links are blocked because the source sends
+some of the residue to incineration and inert landfill, while the proposed
+UVEK process sends it all to sanitary landfill. For collected paint from
+walls, metal and wood, the reviewed regional and global sources also mix
+landfill and incineration. Neither a single landfill nor a single incinerator
+can replace that mix. The Swiss paint-on-wood market goes to municipal
+incineration in both databases but is blocked because the proposed supplier
+changes collection freight and omits the separate filter-ash treatment
+paths. The separately reviewed Swiss collection process and individual
+plant treatments are unchanged.
+`Doka, Building material disposal, tables 3.21 and 3.22
+<https://www.doka.ch/13_V_building_material_disposal.pdf#page=36>`_
+
 The retained fibreboard links match the finished, factory-gate product and
 distinguish latex-bonded, adhesive-free and uncoated medium-density board.
 The recorded wood inputs and energy can differ. For sawdust, the retained

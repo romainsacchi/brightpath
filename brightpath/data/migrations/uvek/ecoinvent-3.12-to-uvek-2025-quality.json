@@ -27659,12 +27659,36 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste paint on wood, collection for final disposal","waste paint on wood","RoW","kilogram"],"inventory_sha256": "2b24c54f4bd19819d3a39927e94eac7e7a14b1d5ab731e922f85b45a5afa5ea9","metadata_sha256": "c153c31c786a5bf61fa7eb24739eae06b249b740e7e84f4dc13b114a48d835fb","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 20},"identity": ["Disposal, paint, 0% water, to municipal incineration","Disposal, paint, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "de3843cb69dec8053bba3847351ac7610cfc9c3a724a2a73cfb398f3057bd024","metadata_sha256": "30cbf62041b585c38480c92abec17381b191a3b3bd7363ce807c5b12f0e72da9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste paint","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a5679257e4ac1f4d1c1365eb051a5590a01cdeaf2a52df008b52073cec87a833","metadata_sha256": "69842ebcf45ff140cc1e32395245ef32671d8daf3ddfd068653a68fbee61126d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "paint-on-wood delivery to incineration",
+      "disposition": "reject",
+      "family": "paint-on-wood market mix versus municipal incineration",
       "fingerprint": "cc284708c15f78dc2c4403c05bc310a66407415cc53d39f74aead16030eec780",
-      "reason": "The source covers regional treatment of paint from wood plus separate road and rail collection. The target supplies an incineration route and local road transport. Evidence is needed that the native scope adequately represents both the collection and treatment mix.",
+      "reason": "Both services handle one dry kilogram of the coating from wood. The proposed Swiss service sends all the coating to municipal incineration. Following the actual regional waste markets in the source shows that about 70% goes to landfill. The rest goes to municipal and hazardous waste incineration. The source market also includes a separate road and rail collection leg, in addition to delivery in the underlying waste markets. The native plant does not supply this mix. Reject the single-incinerator substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for waste paint on wood","waste paint on wood","RoW","kilogram"],"inventory_sha256": "28e30d03610acd0fb4781982241dda9d93f96ade9b496f60c4b05c78bf6a6605","metadata_sha256": "ccda6c2fa50246a72873f94fb685d7d0d529260aba642d62e1315bd36ac42354","reference_outputs": [[-1.0,true]]
         },
@@ -99565,12 +99589,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 65,"production": 1,"technosphere": 25},"identity": ["Disposal, emulsion paint, 0% water, to sanitary landfill","Disposal, emulsion paint, 0% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "fd6896aad8d86d9680c1bbf2dcdc3cddd49aff3abd462af91d5f8d1859d3c76b","metadata_sha256": "8a240bc91da2c3217cbcf283e91dc612aaa89faf1fd9c53c5e1de5a7c919ce98","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a11fec7d9a84b6f50be523a12d1f0cf8fb2511d424583a41e257aabacc830b3a","metadata_sha256": "3505df37aeae18a4d867d6f8b2a49dac97228f6b278fc769e20a0a9ee9b1d8e1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "b7db1f538108b7420a0a34b29ee14c2bfe0c30164a4384da87611906676f0ca3","metadata_sha256": "18457fdf1890468a73d79d4d76a74f04b1f51606e84ba2980546b91365f06917","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0","metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9","metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "dd7150ae983d81ba72b4db344bb684c86a8d7d23a56b3f2cf1786779f10a50f4","metadata_sha256": "441438087e9b3b852f2a3abdca5a8146b69ce891cd1b740e5a7f07b7c43693e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "e86a93d7033508caa1d021815528a279e00fe62225768df3dfc6454adabc29e1","metadata_sha256": "0a3b0bb54308919074984ae2e6f5acc3a939b309c85a0533b3ece1ae345897b0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "surface paint collection dependent on regional treatment mix",
+      "disposition": "reject",
+      "family": "paint sorting with non-equivalent final treatment",
       "fingerprint": "0d5ff3feb04e96eb6ce5a9a3a2b8632437042aecce85d4527215dabf4326f067",
-      "reason": "The collection or sorting step handles the same surface paint. The native selects a single landfill path, while the source steps through regional treatment markets. The downstream mix still needs confirmation.",
+      "reason": "Both sorting services handle one dry kilogram of the specified coating and route the same fraction out to final disposal. The native sends the disposed fraction entirely to sanitary landfill. The linked source markets incinerate about 30% of that fraction in municipal and hazardous facilities and send another part to inert landfill. Sorting alone does not make the processes equivalent because both include those final treatment burdens. Reject the native all-sanitary-landfill substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint on wall, sorting plant","waste emulsion paint, on wall","RoW","kilogram"],"inventory_sha256": "6a7e188ea06a97e146bcd8ab38d1e4f896d83138dd6fcca83ab18eef4196b7c0","metadata_sha256": "4d130a64acf94aede630f04c97b97a34eed6eadc2ba479321bbefb0b083ac6a7","reference_outputs": [[-1.0,true]]
         },
@@ -299824,12 +299868,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 68,"production": 1,"technosphere": 25},"identity": ["Disposal, paint, 0% water, to sanitary landfill","Disposal, paint, 0% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "55509124e07298513696d17468d3da61ae699331311e13367757413fb726137c","metadata_sha256": "a5b087b4614aee4de092a21633c84e89e59f12e46d802e63468c424a5363bc2d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "surface paint collection dependent on regional treatment mix",
+      "disposition": "reject",
+      "family": "paint sorting with non-equivalent final treatment",
       "fingerprint": "01d03a6132d2ed79c446b6193485cade13597dc7fa39ae4bec34799ac50d8962",
-      "reason": "The collection or sorting step handles the same surface paint. The native selects a single landfill path, while the source steps through regional treatment markets. The downstream mix still needs confirmation.",
+      "reason": "Both sorting services handle one dry kilogram of the specified coating and route the same fraction out to final disposal. The native sends the disposed fraction entirely to sanitary landfill. The linked source markets incinerate about 30% of that fraction in municipal and hazardous facilities and send another part to inert landfill. Sorting alone does not make the processes equivalent because both include those final treatment burdens. Reject the native all-sanitary-landfill substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["treatment of waste paint on wall, sorting plant","waste paint on wall","RoW","kilogram"],"inventory_sha256": "040af28a984fd099c0caef5dd9897992697b1719a124352bbe12c35fbf694844","metadata_sha256": "4a5c13dd736f66fdcc9be30544dd8afbf7e205ff0c5845ed574945142158700b","reference_outputs": [[-1.0,true]]
         },
@@ -361092,12 +361156,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 20},"identity": ["Disposal, paint, 0% water, to municipal incineration","Disposal, paint, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "de3843cb69dec8053bba3847351ac7610cfc9c3a724a2a73cfb398f3057bd024","metadata_sha256": "30cbf62041b585c38480c92abec17381b191a3b3bd7363ce807c5b12f0e72da9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "paint-on-wood downstream treatment boundary",
+      "disposition": "reject",
+      "family": "paint-on-wood market mix versus municipal incineration",
       "fingerprint": "9f6a0036836fcdab71bc615b31fde9aa22eee1800a1a9212de478f636c61d820",
-      "reason": "The target sends this coating to municipal incineration. The source links to more than one regional supplier for the separated paint. The proportion that follows the same incineration path still needs confirmation.",
+      "reason": "Both services handle one dry kilogram of the coating from wood. The proposed Swiss service sends all the coating to municipal incineration. Following the actual regional waste markets in the source shows that about 70% goes to landfill. The rest goes to municipal and hazardous waste incineration. The native plant does not supply this mix. Reject the single-incinerator substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste paint on wood, collection for final disposal","waste paint on wood","RoW","kilogram"],"inventory_sha256": "2b24c54f4bd19819d3a39927e94eac7e7a14b1d5ab731e922f85b45a5afa5ea9","metadata_sha256": "c153c31c786a5bf61fa7eb24739eae06b249b740e7e84f4dc13b114a48d835fb","reference_outputs": [[-1.0,true]]
         },
@@ -390266,12 +390350,38 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, on wood, collection for final disposal","waste emulsion paint, on wood","RoW","kilogram"],"inventory_sha256": "cb12b0173e84e1d953850c18ea4203171c7a13b1bdc698b2e727896d569b75f9","metadata_sha256": "34759182502a96784c86c50a6d8c9b10298654b6fed1794ce59cccac117a32ce","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 20},"identity": ["Disposal, emulsion paint, 0% water, to municipal incineration","Disposal, emulsion paint, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "d88a7eafcb0c95db8c691c2d80cae4344a02709c637f7aa2f15c0907dd7253cb","metadata_sha256": "253d43fc3fe203950c72e3a5f658d0b7c20266364434b42034a9dc3c520004b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste emulsion paint","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1300972e86ae214e0d245590f4a159b557434f2dcd6253e2f592de48086ff9ba","metadata_sha256": "3c948daf0aaea062750d81f98207204d1620734b06dc986e85da5e6cfb3a175a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a11fec7d9a84b6f50be523a12d1f0cf8fb2511d424583a41e257aabacc830b3a","metadata_sha256": "3505df37aeae18a4d867d6f8b2a49dac97228f6b278fc769e20a0a9ee9b1d8e1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "b7db1f538108b7420a0a34b29ee14c2bfe0c30164a4384da87611906676f0ca3","metadata_sha256": "18457fdf1890468a73d79d4d76a74f04b1f51606e84ba2980546b91365f06917","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0","metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9","metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "dd7150ae983d81ba72b4db344bb684c86a8d7d23a56b3f2cf1786779f10a50f4","metadata_sha256": "441438087e9b3b852f2a3abdca5a8146b69ce891cd1b740e5a7f07b7c43693e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "e86a93d7033508caa1d021815528a279e00fe62225768df3dfc6454adabc29e1","metadata_sha256": "0a3b0bb54308919074984ae2e6f5acc3a939b309c85a0533b3ece1ae345897b0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 18},"identity": ["treatment of waste emulsion paint, municipal incineration FAE","waste emulsion paint","CH","kilogram"],"inventory_sha256": "123d1d8ee2f372a6c1b42eadafbb8f5b8aecca9d3963d5c7b92c53638cc2dae6","metadata_sha256": "32be062691d18c478839cb000d464dcee71c6f52a89db67940ff0a3ca4753ca9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "paint-on-wood delivery to incineration",
+      "disposition": "reject",
+      "family": "paint-on-wood market mix versus municipal incineration",
       "fingerprint": "93d68cb3e2aa7817f81c22cbf7e485c068af3e0564a7247b64942f4fb59191c0",
-      "reason": "The source covers regional treatment of paint from wood plus separate road and rail collection. The target supplies an incineration route and local road transport. Evidence is needed that the native scope adequately represents both the collection and treatment mix.",
+      "reason": "Both services handle one dry kilogram of the coating from wood. The proposed Swiss service sends all the coating to municipal incineration. Following the actual regional waste markets in the source shows that about 70% goes to landfill. The rest goes to municipal and hazardous waste incineration. The source market also includes a separate road and rail collection leg, in addition to delivery in the underlying waste markets. The native plant does not supply this mix. Reject the single-incinerator substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste emulsion paint, on wood","waste emulsion paint, on wood","GLO","kilogram"],"inventory_sha256": "e6cade6e797a6c000893c18d83b283faaeeb4bb7cd1b641509e5147a3a1a5b21","metadata_sha256": "ee64ac61a8716b221f5750bda7522b3ed48be34fb6c923ba259531a03e261c54","reference_outputs": [[-1.0,true]]
         },
@@ -408234,12 +408344,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 20},"identity": ["Disposal, emulsion paint, 0% water, to municipal incineration","Disposal, emulsion paint, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "d88a7eafcb0c95db8c691c2d80cae4344a02709c637f7aa2f15c0907dd7253cb","metadata_sha256": "253d43fc3fe203950c72e3a5f658d0b7c20266364434b42034a9dc3c520004b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a11fec7d9a84b6f50be523a12d1f0cf8fb2511d424583a41e257aabacc830b3a","metadata_sha256": "3505df37aeae18a4d867d6f8b2a49dac97228f6b278fc769e20a0a9ee9b1d8e1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "b7db1f538108b7420a0a34b29ee14c2bfe0c30164a4384da87611906676f0ca3","metadata_sha256": "18457fdf1890468a73d79d4d76a74f04b1f51606e84ba2980546b91365f06917","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0","metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9","metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "dd7150ae983d81ba72b4db344bb684c86a8d7d23a56b3f2cf1786779f10a50f4","metadata_sha256": "441438087e9b3b852f2a3abdca5a8146b69ce891cd1b740e5a7f07b7c43693e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "e86a93d7033508caa1d021815528a279e00fe62225768df3dfc6454adabc29e1","metadata_sha256": "0a3b0bb54308919074984ae2e6f5acc3a939b309c85a0533b3ece1ae345897b0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "paint-on-wood downstream treatment boundary",
+      "disposition": "reject",
+      "family": "paint-on-wood market mix versus municipal incineration",
       "fingerprint": "d111e9be23fd88be682632e472238c7452e216b8f38ea27888b961ca10455eb6",
-      "reason": "The target sends this coating to municipal incineration. The source links to more than one regional supplier for the separated paint. The proportion that follows the same incineration path still needs confirmation.",
+      "reason": "Both services handle one dry kilogram of the coating from wood. The proposed Swiss service sends all the coating to municipal incineration. Following the actual regional waste markets in the source shows that about 70% goes to landfill. The rest goes to municipal and hazardous waste incineration. The native plant does not supply this mix. Reject the single-incinerator substitution. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, on wood, collection for final disposal","waste emulsion paint, on wood","RoW","kilogram"],"inventory_sha256": "cb12b0173e84e1d953850c18ea4203171c7a13b1bdc698b2e727896d569b75f9","metadata_sha256": "34759182502a96784c86c50a6d8c9b10298654b6fed1794ce59cccac117a32ce","reference_outputs": [[-1.0,true]]
         },
@@ -408907,12 +409037,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 18},"identity": ["Disposal, emulsion paint, 0% water, to construction waste landfill","Disposal, emulsion paint, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "1c5c6ed47bb34018a9d1e87853c11d7e3e698c05b0d8b83fc5a2ece4bfe960e8","metadata_sha256": "71a5c88367e306fd0fa934dcf134309765a70ccf8b54dc73634efdf901ba2a42","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a11fec7d9a84b6f50be523a12d1f0cf8fb2511d424583a41e257aabacc830b3a","metadata_sha256": "3505df37aeae18a4d867d6f8b2a49dac97228f6b278fc769e20a0a9ee9b1d8e1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "b7db1f538108b7420a0a34b29ee14c2bfe0c30164a4384da87611906676f0ca3","metadata_sha256": "18457fdf1890468a73d79d4d76a74f04b1f51606e84ba2980546b91365f06917","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0","metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9","metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "dd7150ae983d81ba72b4db344bb684c86a8d7d23a56b3f2cf1786779f10a50f4","metadata_sha256": "441438087e9b3b852f2a3abdca5a8146b69ce891cd1b740e5a7f07b7c43693e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "e86a93d7033508caa1d021815528a279e00fe62225768df3dfc6454adabc29e1","metadata_sha256": "0a3b0bb54308919074984ae2e6f5acc3a939b309c85a0533b3ece1ae345897b0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "surface paint collection dependent on regional treatment mix",
+      "disposition": "reject",
+      "family": "surface coating disposal mix versus construction waste landfill",
       "fingerprint": "54c387fcd47371e0cd82875bb9bd9f357b4dbdb209404447643a846a67345860",
-      "reason": "The collection or sorting step handles the same surface paint. The native selects a single landfill path, while the source steps through regional treatment markets. The downstream mix still needs confirmation.",
+      "reason": "Both services collect one dry kilogram of coating for final disposal. The proposed Swiss service sends it all to construction waste landfill. The linked source markets send most of it to sanitary landfill but incinerate about 30% in municipal and hazardous facilities. Only a minor branch goes to inert landfill. The Swiss construction waste landfill cannot stand in for those routes. Reject the default link. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint on wall, collection for final disposal","waste emulsion paint, on wall","RoW","kilogram"],"inventory_sha256": "31779c3bbfffd7bf4dba4ce618d08a9a8db988a169f04865047e61a3325e72d8","metadata_sha256": "69f32a4f6286802f559caaa55dcab51b20ec3a53d8678d60d6672903ffdf023d","reference_outputs": [[-1.0,true]]
         },
@@ -430358,12 +430508,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 40,"production": 1,"technosphere": 18},"identity": ["Disposal, paint remains, 0% water, to construction waste landfill","Disposal, paint remains, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "03ee4efbfa92d048b83d547d50b3d546e5f38deb4ade4b2ed6a66f9c708d55cb","metadata_sha256": "5a766ef71336a84e207d8f87cd528cb3d3c87434ca56abc980f1790a71ce56b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "surface paint collection dependent on regional treatment mix",
+      "disposition": "reject",
+      "family": "surface coating disposal mix versus construction waste landfill",
       "fingerprint": "0508e12b52dd7beac3d37d8623818bf8966f5697ff61bf1209640fb5981debf6",
-      "reason": "The collection or sorting step handles the same surface paint. The native selects a single landfill path, while the source steps through regional treatment markets. The downstream mix still needs confirmation.",
+      "reason": "Both services collect one dry kilogram of coating for final disposal. The proposed Swiss service sends it all to construction waste landfill. The linked source markets send most of it to sanitary landfill but incinerate about 30% in municipal and hazardous facilities. Only a minor branch goes to inert landfill. The Swiss construction waste landfill cannot stand in for those routes. Reject the default link. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste paint on metal, collection for final disposal","waste paint on metal","RoW","kilogram"],"inventory_sha256": "060ac27d6ac241e1405da64dcdbd383c3213d333c6922326065bd33ae7811ab4","metadata_sha256": "5302ffd33aefdb0b34cfffd41569a3b9437dcc12c08b386b11b6d9bec787d398","reference_outputs": [[-1.0,true]]
         },
@@ -527817,12 +527987,32 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 40,"production": 1,"technosphere": 18},"identity": ["Disposal, paint remains, 0% water, to construction waste landfill","Disposal, paint remains, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "03ee4efbfa92d048b83d547d50b3d546e5f38deb4ade4b2ed6a66f9c708d55cb","metadata_sha256": "5a766ef71336a84e207d8f87cd528cb3d3c87434ca56abc980f1790a71ce56b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "surface paint collection dependent on regional treatment mix",
+      "disposition": "reject",
+      "family": "surface coating disposal mix versus construction waste landfill",
       "fingerprint": "d45315138e9efd1f9cdbf23131491d1e228e30d073af6c792212d2ab77811080",
-      "reason": "The collection or sorting step handles the same surface paint. The native selects a single landfill path, while the source steps through regional treatment markets. The downstream mix still needs confirmation.",
+      "reason": "Both services collect one dry kilogram of coating for final disposal. The proposed Swiss service sends it all to construction waste landfill. The linked source markets send most of it to sanitary landfill but incinerate about 30% in municipal and hazardous facilities. Only a minor branch goes to inert landfill. The Swiss construction waste landfill cannot stand in for those routes. Reject the default link. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste paint on wall, collection for final disposal","waste paint on wall","RoW","kilogram"],"inventory_sha256": "dad8529fcca1984892f51a9ea084baf85b1aece69a6855e22e50450e0f1bf428","metadata_sha256": "bec4440342a1c5403fc1d190245ab2afde503f9249eca6624c8305ee6f5e41c7","reference_outputs": [[-1.0,true]]
         },
@@ -574422,12 +574612,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["treatment of waste paint on wood, collection for final disposal","waste paint on wood","CH","kilogram"],"inventory_sha256": "b064d23885281aa46dad30b90e8f15a4f475c3652f3ff4de39da894263f2d855","metadata_sha256": "4e67f800342b67d9f10022bfc307efb50a97e5936953ffc85c002b4ab5ef7736","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 20},"identity": ["Disposal, paint, 0% water, to municipal incineration","Disposal, paint, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "de3843cb69dec8053bba3847351ac7610cfc9c3a724a2a73cfb398f3057bd024","metadata_sha256": "30cbf62041b585c38480c92abec17381b191a3b3bd7363ce807c5b12f0e72da9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 18},"identity": ["treatment of waste paint, municipal incineration FAE","waste paint","CH","kilogram"],"inventory_sha256": "72d21d342b86747f52abff94e8e5792b6f517e1edb2a9aba1a08b0cabc8128d5","metadata_sha256": "d1eaefc105ef7613b1ca75550d85851d53257d60843e8ca173fc35550986db47","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "paint-on-wood delivery to incineration",
+      "disposition": "reject",
+      "family": "Swiss paint-on-wood collection and municipal incineration",
       "fingerprint": "cefec435235ec90a63999423c6ea55283dc43b0f3b546f66bc194ddfb809fd10",
-      "reason": "The source covers regional treatment of paint from wood plus separate road and rail collection. The target supplies an incineration route and local road transport. Evidence is needed that the native scope adequately represents both the collection and treatment mix.",
+      "reason": "The source and native both collect one dry kilogram of paint from wood in Switzerland and send it all to municipal incineration. Unlike the regional cases, the destination is not the blocker. The source market includes road and rail collection, while the proposed wrapper has one road leg at roughly one-third of the total freight service. At the plant, the source explicitly leaches filter ash and routes separated residues, a metal-bearing sludge and spent mercury-loaded carbon. The native uses consolidated slag and residual landfill handling without those separate paths. Supplier-level EF 3.1 screening showed that collection contributes a materially different share of land use, and similar climate totals do not establish ash or collection equivalence. The combined boundary differences make this an unsuitable default for the delivered market. This decision does not change the separately reviewed Swiss collection-for-disposal process. Evidence: exact read-only source and native reference and supplier-chain checks. https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (tables 3.21 and 3.22 distinguish sorting and final disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste paint on wood","waste paint on wood","CH","kilogram"],"inventory_sha256": "6fbbd8967703f002b57437f112d629e264b07f3f39298e1777045d21e23aae09","metadata_sha256": "157281fb799c9d82798e3bab9855804ddfc5cf4ecc39653ea29c5c46aaa64d15","reference_outputs": [[-1.0,true]]
         },

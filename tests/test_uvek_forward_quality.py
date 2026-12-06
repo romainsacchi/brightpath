@@ -13444,6 +13444,46 @@ def test_polyethylene_collection_market_rejects_the_all_incineration_proxy(rule_
     )
 
 
+def test_paint_waste_rejects_incomplete_treatment_or_collection():
+    rejected = (
+        "bp-0c264e6bd189224c",  # Market, paint on wood, RoW
+        "bp-2a177799111a2f67",  # Sorting, emulsion paint on wall
+        "bp-7e7d5ea6fd81cb27",  # Sorting, paint on wall
+        "bp-9a02ab84f7254326",  # Collection, paint on wood
+        "bp-a6140346a8679b58",  # Market, emulsion paint on wood, GLO
+        "bp-ae200cbd8e02092c",  # Collection, emulsion paint on wood
+        "bp-ae9c36a093a28426",  # Collection, emulsion paint on wall
+        "bp-b85f1fa9e26bb841",  # Collection, paint on metal
+        "bp-e2b5d53345c1d06c",  # Collection, paint on wall
+        "bp-f6a9c031cbf437d5",  # Delivered Swiss paint-on-wood market
+    )
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.25} for key in rejected))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
+def test_paint_waste_preserves_reviewed_collection_and_plant_services():
+    approved = {
+        "bp-ef3571da4bfdef11": "Disposal, building, paint on wood, to final disposal",
+        "bp-c47ed71e5b86aa18": "Disposal, paint, 0% water, to municipal incineration",
+    }
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.25} for key in approved))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    assert [(row["name"], row["location"], row["amount"]) for row in dataset["exchanges"][1:]] == [
+        (name, "CH", 2.25) for name in approved.values()
+    ]
+
+
 @pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [
