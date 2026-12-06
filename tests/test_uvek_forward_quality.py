@@ -1682,9 +1682,34 @@ def test_jakobsberg_engine_heat_uses_the_native_exergy_reference(rule_id):
         "CH",
         3.75,
     )
-    combined = foreground({**rule("bp-8789c93bfe9dbbae")["source"], "type": "technosphere", "amount": 3.75})
-    blocked = execute_background_migration(combined, TARGET, provider, MigrationPolicy.permissive())
-    assert not blocked.succeeded and blocked.value is combined
+
+
+@pytest.mark.parametrize(
+    "rule_id, level",
+    [
+        ("bp-1d6319716f2827b3", "module"),
+        ("bp-a98fd1152315571f", "module"),
+        ("bp-8789c93bfe9dbbae", "module"),
+        ("bp-b35af24ba59c0b3c", "system"),
+        ("bp-d009454f6f744ff2", "system"),
+        ("bp-43a3980a3d6b795b", "system"),
+        ("bp-6ff3f7b424b20c3d", "system"),
+    ],
+)
+def test_jakobsberg_combined_heat_keeps_its_own_boundary(rule_id, level):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 3.75})
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (activity,) = result.value.data
+    exchange = activity["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["location"], exchange["amount"]) == (
+        f"Heat, at {level} cogen 160kWe Jakobsberg, allocation exergy",
+        "megajoule",
+        "CH",
+        3.75,
+    )
 
 
 @pytest.mark.parametrize(
@@ -4962,7 +4987,6 @@ def test_helper_with_rejected_dependency_is_blocked(rule_id):
         ("bp-ee7569541c837dc9", "includes gas backup as part of the supplied megajoule"),
         ("bp-2414037c19710ffd", "loses the original heating mix"),
         pytest.param("bp-17db590bbdbf21c8", "one tenth of a cubic metre", id="mixed-biogas-reference"),
-        pytest.param("bp-1d6319716f2827b3", "the heat pump", id="jakobsberg-loses-heat-pump"),
     ],
 )
 def test_energy_generation_mismatch_stops_migration(rule_id, reason):

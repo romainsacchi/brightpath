@@ -2723,6 +2723,19 @@ and does not extend to links that include heat-pump or oil-boiler output.
 <https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=31>`_,
 `Ecoinvent 3.11 change report, section 16.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=191>`_.
 
+The Jakobsberg module and whole-system records now use their own native
+suppliers. Both databases use the same split between engine and heat-pump
+output in the module and the same split between module heat and backup
+oil boilers in the whole system. The UVEK heat pump takes electricity from
+the cogenerator rather than from the grid. Its machinery and the backup
+boiler efficiency and fuel models also differ. The local EF 3.1 screen
+found climate scores 3–42% higher and water-use scores about 1.1–4.9 times
+as high for the native supplies. The seven links preserve the supplied
+megajoules, keep module and system heat distinct, and add no distribution
+or helper datasets.
+`Jakobsberg engine, module, system and distribution boundaries, section 14.2
+<https://www.ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=164>`_.
+
 The oil and gas study names 52.5 Portland cement, processed barite,
 processed bentonite, lignite from the mine, organic and inorganic chemical
 proxies, and lubricating oil. UVEK supplies the named materials. The well
@@ -23806,9 +23819,7 @@ The heating and cooling review retains the matching absorption chiller,
 auxiliary electric heater and solar storage tank. Their native profiles
 use different material freight and waste treatment assumptions. Screw
 compressor links stay blocked where the native model omits treatment of
-metal waste and printed wiring boards. The Jakobsberg whole-system
-heat and cogeneration-module heat links stay blocked because the proposed
-native processes produce only the engine heat. The grass biorefinery
+metal waste and printed wiring boards. The grass biorefinery
 biogas link retains the same gas at storage, with revised allocation and
 feedstock assumptions. The mixed-source biogas market stays blocked where
 the proposed native supplier covers only biowaste and uses a different
