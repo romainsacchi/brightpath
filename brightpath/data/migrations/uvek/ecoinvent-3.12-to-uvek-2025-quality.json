@@ -1,5 +1,128 @@
 {
   "decisions": {
+    "bp-09b2965ac20c25f3": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Silicon carbide, recycling, at plant","Silicon carbide, recycling, at plant","RER","kilogram"],"inventory_sha256": "5d91b6f0c6bb9d170d2c77d0a261b1dc96916a48450b794e5194633d025f41b0","metadata_sha256": "ebbc2a42e0d5c99ebb2329e72a1bf89b063ce21d5e86e5003988130b2cd2d948","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Triethylene glycol, recycling, at plant","Triethylene glycol, recycling, at plant","RER","kilogram"],"inventory_sha256": "86ef23d9fcd07e04b0d6e731aa81b167b6ae5dc3f869463831671941d8bcb921","metadata_sha256": "e6a9ff474143d319b498612fd9f8a74c23f7ea09fcbbc6333924eef1e9abeff6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 11},"identity": ["Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "f8ae51cd0d270a4f0e8319457066d1ec845b3831e9d9771eae730f6dfb85ff94","metadata_sha256": "f3a1c045aa30d8b648d705e2d35d18fc5b5cf62a41dc6c60b8e7dfbfbed8500e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "d4a538ac9f0b3027b3a80f5970fe1f9b2ba87f09f3a2984d3dd8e10ca1fd9c3d","metadata_sha256": "3bf777140b6c0b6fd72d3f539cebc2f40912c7b5132eb5601e8144cce4988a7b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 6},"identity": ["Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "6fb4ebc9b6a14491a39a60a2a2bd27269eb5a1a01bc42b757f7bc8d0f514493b","metadata_sha256": "5631fa9649b06dcae2dafec90b06c62a74d82eab1e66f92a661465f7d87b8865","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Silicone plant","Silicone plant","RER","unit"],"inventory_sha256": "5e9cc25bee7452f726b6115ef7710b990f780fc36d857c8b82f8ebb2841829b3","metadata_sha256": "e0a50e9a204a07755a39d89d7e9f5c1ca10e4821583c4503169ae60ce694cd02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RoW","litre"],"inventory_sha256": "70d6a130af1bd760de610d9d8174abe6f12751c6162b28fb6198e8e19096de1b","metadata_sha256": "f08f963ceb2ea5bd7517a8f576a5f4f1ea7d4a5269b396c145c994d54217f69b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RER","litre"],"inventory_sha256": "00e7148e9549d68eae81c1855fa99f2bd55c712b20b973a38eef128912fd0e55","metadata_sha256": "7fa820308f1f922093ef4b8fa1f476be2eed9b4ea08e51b1ebdf75052154e0dc","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Per-litre slurry recycling treatment at the facility",
+      "fingerprint": "9159eda9da3e09e19ebb48e7385f0764ae3f671157baeb27123b310c94e86e10",
+      "reason": "Treat one litre of spent glycol and silicon-carbide sawing slurry at the receiving facility. The two native recovered-product inventories contain identical mass-allocated shares of the same operation. Table 4.8 uses 1.4 kilograms of total products per litre of slurry to allocate those burdens. Undo that allocation once to represent the shared utility, factory, residue management and waste heat. The original source service starts after transport, so exclude the native inbound lorry amount. This is a treatment service, not a supply of reclaimed carbide or glycol. It grants no displaced-product credit, buys no recycled product and does not apply to diamond-wire coolant or generic silicon waste. The global market contains only the European and rest-of-world treatment processes, in equal shares, with no extra freight or losses. Both use the same treatment operation and map to this one native proxy. The proxy does not reproduce the regional power or waste-routing mix. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf (section 4.4, Table 4.8) | Exact local UVEK 2025 silicon carbide and triethylene glycol recycling inventories, including all linked native treatment and utility suppliers. | Exact local ecoinvent 3.12 cut-off treatment or market with a negative litre reference.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","GLO","litre"],"inventory_sha256": "d5469ffc350983729b65826fef112d21b2df3285e4a27e1bef37e17988082768","metadata_sha256": "805e94c060c02be2cad9ef2157346a06b43b967cc1f20ba9a866d6586085a970","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-6b9aa58a331a98fc": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Silicon carbide, recycling, at plant","Silicon carbide, recycling, at plant","RER","kilogram"],"inventory_sha256": "5d91b6f0c6bb9d170d2c77d0a261b1dc96916a48450b794e5194633d025f41b0","metadata_sha256": "ebbc2a42e0d5c99ebb2329e72a1bf89b063ce21d5e86e5003988130b2cd2d948","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Triethylene glycol, recycling, at plant","Triethylene glycol, recycling, at plant","RER","kilogram"],"inventory_sha256": "86ef23d9fcd07e04b0d6e731aa81b167b6ae5dc3f869463831671941d8bcb921","metadata_sha256": "e6a9ff474143d319b498612fd9f8a74c23f7ea09fcbbc6333924eef1e9abeff6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 11},"identity": ["Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "f8ae51cd0d270a4f0e8319457066d1ec845b3831e9d9771eae730f6dfb85ff94","metadata_sha256": "f3a1c045aa30d8b648d705e2d35d18fc5b5cf62a41dc6c60b8e7dfbfbed8500e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "d4a538ac9f0b3027b3a80f5970fe1f9b2ba87f09f3a2984d3dd8e10ca1fd9c3d","metadata_sha256": "3bf777140b6c0b6fd72d3f539cebc2f40912c7b5132eb5601e8144cce4988a7b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 6},"identity": ["Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "6fb4ebc9b6a14491a39a60a2a2bd27269eb5a1a01bc42b757f7bc8d0f514493b","metadata_sha256": "5631fa9649b06dcae2dafec90b06c62a74d82eab1e66f92a661465f7d87b8865","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Silicone plant","Silicone plant","RER","unit"],"inventory_sha256": "5e9cc25bee7452f726b6115ef7710b990f780fc36d857c8b82f8ebb2841829b3","metadata_sha256": "e0a50e9a204a07755a39d89d7e9f5c1ca10e4821583c4503169ae60ce694cd02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for blast furnace sludge","blast furnace sludge","IN","kilogram"],"inventory_sha256": "e7560ce1baf9d9d6dfed903ecbfed8517068bc348328adc681efd19393fb825e","metadata_sha256": "8119853ba8a57b57505549c71af647fbc6018dc29c1c440ad6227a0705344c8c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for blast furnace sludge","blast furnace sludge","RoW","kilogram"],"inventory_sha256": "9fb43dc8970b0fc29ae91f759599b1f7e3e6dee567cef621b95e179501f361d9","metadata_sha256": "0f07c297120981416f3cc5cd7433025560f01dfc158d29629aeadc5be50228c1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RNA","kilowatt hour"],"inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099","metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAS","kilowatt hour"],"inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4","metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for silicone factory","silicone factory","GLO","unit"],"inventory_sha256": "4fd5e4934512560521b16e0c0bb3472bf5c93440e47dd79269ad7a48c035f700","metadata_sha256": "8aebdf56b626f6513ef09d2645cdbfbe4c0616f1a57dd081331715e88bc7aad2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for spent antifreezer liquid","spent antifreezer liquid","GLO","kilogram"],"inventory_sha256": "ffcbbcf0554aec886c5124f2eebb46010f27d337c7e733b9c13422d7e1a407cd","metadata_sha256": "d9043c8dda478e2de1832a9601f2c41625511e8710289249b96cb0896100112d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste, from silicon wafer production, inorganic","waste, from silicon wafer production, inorganic","RoW","kilogram"],"inventory_sha256": "47a15d52398deea250a0fc4a9e6bff171b382a0963894aa7026e68be702b9861","metadata_sha256": "f60d69838e44c8b7b9d712374d65368dfa6b9e22fdf0283171421a3a0ec91567","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Per-litre slurry recycling treatment at the facility",
+      "fingerprint": "684322897ce2aa77d0e0f4abb21ed68641b3d2de0a7073434ca9849d9eb824ae",
+      "reason": "Treat one litre of spent glycol and silicon-carbide sawing slurry at the receiving facility. The two native recovered-product inventories contain identical mass-allocated shares of the same operation. Table 4.8 uses 1.4 kilograms of total products per litre of slurry to allocate those burdens. Undo that allocation once to represent the shared utility, factory, residue management and waste heat. The original source service starts after transport, so exclude the native inbound lorry amount. This is a treatment service, not a supply of reclaimed carbide or glycol. It grants no displaced-product credit, buys no recycled product and does not apply to diamond-wire coolant or generic silicon waste. The native model uses its own electricity and residue outlets and explicitly reports waste heat, which the source does not list separately. European suppliers stand in for the regionalized rest-of-world utilities and waste outlets, not for an observed region-specific mix. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf (section 4.4, Table 4.8) | Exact local UVEK 2025 silicon carbide and triethylene glycol recycling inventories, including all linked native treatment and utility suppliers. | Exact local ecoinvent 3.12 cut-off treatment or market with a negative litre reference.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RoW","litre"],"inventory_sha256": "70d6a130af1bd760de610d9d8174abe6f12751c6162b28fb6198e8e19096de1b","metadata_sha256": "f08f963ceb2ea5bd7517a8f576a5f4f1ea7d4a5269b396c145c994d54217f69b","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-68068126e3f36342": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Silicon carbide, recycling, at plant","Silicon carbide, recycling, at plant","RER","kilogram"],"inventory_sha256": "5d91b6f0c6bb9d170d2c77d0a261b1dc96916a48450b794e5194633d025f41b0","metadata_sha256": "ebbc2a42e0d5c99ebb2329e72a1bf89b063ce21d5e86e5003988130b2cd2d948","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Triethylene glycol, recycling, at plant","Triethylene glycol, recycling, at plant","RER","kilogram"],"inventory_sha256": "86ef23d9fcd07e04b0d6e731aa81b167b6ae5dc3f869463831671941d8bcb921","metadata_sha256": "e6a9ff474143d319b498612fd9f8a74c23f7ea09fcbbc6333924eef1e9abeff6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 11},"identity": ["Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","Disposal, antifreezer liquid, 51.8% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "f8ae51cd0d270a4f0e8319457066d1ec845b3831e9d9771eae730f6dfb85ff94","metadata_sha256": "f3a1c045aa30d8b648d705e2d35d18fc5b5cf62a41dc6c60b8e7dfbfbed8500e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","Disposal, sludge, pig iron production, 8.6% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "d4a538ac9f0b3027b3a80f5970fe1f9b2ba87f09f3a2984d3dd8e10ca1fd9c3d","metadata_sha256": "3bf777140b6c0b6fd72d3f539cebc2f40912c7b5132eb5601e8144cce4988a7b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 6},"identity": ["Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","Disposal, waste, Si waferprod., inorg, 9.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "6fb4ebc9b6a14491a39a60a2a2bd27269eb5a1a01bc42b757f7bc8d0f514493b","metadata_sha256": "5631fa9649b06dcae2dafec90b06c62a74d82eab1e66f92a661465f7d87b8865","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Silicone plant","Silicone plant","RER","unit"],"inventory_sha256": "5e9cc25bee7452f726b6115ef7710b990f780fc36d857c8b82f8ebb2841829b3","metadata_sha256": "e0a50e9a204a07755a39d89d7e9f5c1ca10e4821583c4503169ae60ce694cd02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for blast furnace sludge","blast furnace sludge","Europe without Switzerland","kilogram"],"inventory_sha256": "894e8ee7135fba039cd292d0fe275f716a5ddc1bba803bb85a840be125f7cdd5","metadata_sha256": "9db71b5ee55586a55d1da856e0c96c8b44fbc6824a54959d3a9470f8f990802f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for blast furnace sludge","blast furnace sludge","CH","kilogram"],"inventory_sha256": "d606ab7c31fd499e01cfdac837c600a56a71d781112aa6f192a33daedd14c932","metadata_sha256": "fe1c6fea8f70e5314468936b24d214e5a3c73b619f75660f873cef31b27edaf4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["silicone factory construction","silicone factory","RER","unit"],"inventory_sha256": "02fa1ba14102ba1f677bec0bfc2c2f6dbbf3761ab64c9848f91a8c1a0b764464","metadata_sha256": "7cfaaefcb727c6ff613a0ed4f3e87c712c28b8b5777e2ce36029b7682c199e36","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for spent antifreezer liquid","spent antifreezer liquid","GLO","kilogram"],"inventory_sha256": "ffcbbcf0554aec886c5124f2eebb46010f27d337c7e733b9c13422d7e1a407cd","metadata_sha256": "d9043c8dda478e2de1832a9601f2c41625511e8710289249b96cb0896100112d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste, from silicon wafer production, inorganic","waste, from silicon wafer production, inorganic","RoE","kilogram"],"inventory_sha256": "331e09ff8d4ff90db90892f00335f4c72914e82af789cc249cbfe6354491ecf7","metadata_sha256": "257335d45fc5ffce4d5dc168de0e01faf2c6aebffd12b67af4d9104ffeba6891","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste, from silicon wafer production, inorganic","waste, from silicon wafer production, inorganic","DE","kilogram"],"inventory_sha256": "ffe236ba3224c8240e4dcd56c96af604d2be860c60116cb4fbf87a762674a545","metadata_sha256": "0521955dc718a60b6baf625c5394003ec533f3c4c35e7c1d33c1e3cef52a70c8","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Per-litre slurry recycling treatment at the facility",
+      "fingerprint": "0175406d768d6758cd251178072971a1a121c50a85c0673887bfa0c6d946b63b",
+      "reason": "Treat one litre of spent glycol and silicon-carbide sawing slurry at the receiving facility. The two native recovered-product inventories contain identical mass-allocated shares of the same operation. Table 4.8 uses 1.4 kilograms of total products per litre of slurry to allocate those burdens. Undo that allocation once to represent the shared utility, factory, residue management and waste heat. The original source service starts after transport, so exclude the native inbound lorry amount. This is a treatment service, not a supply of reclaimed carbide or glycol. It grants no displaced-product credit, buys no recycled product and does not apply to diamond-wire coolant or generic silicon waste. The native model uses its own electricity and residue outlets and explicitly reports waste heat, which the source does not list separately. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf (section 4.4, Table 4.8) | Exact local UVEK 2025 silicon carbide and triethylene glycol recycling inventories, including all linked native treatment and utility suppliers. | Exact local ecoinvent 3.12 cut-off treatment or market with a negative litre reference.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["treatment of spent sawing slurry from Si-wafer cutting","spent sawing slurry from Si-wafer cutting","RER","litre"],"inventory_sha256": "00e7148e9549d68eae81c1855fa99f2bd55c712b20b973a38eef128912fd0e55","metadata_sha256": "7fa820308f1f922093ef4b8fa1f476be2eed9b4ea08e51b1ebdf75052154e0dc","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-769cfa6415fa68e0": {
       "confidence": "medium",
       "dependency_witnesses": [

@@ -16357,3 +16357,38 @@ def test_silicon_wafer_grade_and_delivered_ribbon_cell_cannot_use_factory_gate_p
     assert original.data == before
     (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_spent_wafer_slurry_preserves_the_litre_and_treatment_direction(target):
+    routes = {
+        "bp-68068126e3f36342": -2.5,
+        "bp-6b9aa58a331a98fc": -3.25,
+        "bp-09b2965ac20c25f3": 0.5,
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in routes.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    parent, helper = result.value.data
+    assert [(e["input"][1], e["unit"], e["amount"]) for e in parent["exchanges"][1:]] == [
+        (helper["code"], "litre", -amount) for amount in routes.values()
+    ]
+    metadata = helper["brightpath_conversion"]
+    assert metadata["recipe_id"] == "spent-wafer-sawing-slurry-recycling-at-facility"
+    (production,) = [e for e in helper["exchanges"] if e["type"] == "production"]
+    assert (production["unit"], production["amount"]) == ("litre", 1)
+    assert sorted(e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere") == pytest.approx(
+        [1.4e-11, 0.06, 0.1, 0.19, 1.1]
+    )
+    (release,) = [e for e in helper["exchanges"] if e["type"] == "biosphere"]
+    assert (release["name"], release["unit"], release["amount"]) == ("Heat, waste", "megajoule", 3.96)
+    assert not any("freight" in e["name"].lower() or "recycling, at plant" in e["name"] for e in helper["exchanges"])
