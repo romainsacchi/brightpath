@@ -687,6 +687,18 @@ approvals, not delivery or market approvals.
 `Hischier, packaging and graphical paper inventories <https://support.ecoinvent.org/pulp-and-paper>`_,
 `Swiss building-product inventories, extruded polystyrene section <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=477>`_.
 
+Eleven regional industrial records also reuse reviewed European links.
+The regional producer inventories match the European counterparts by
+grouped input and direct elementary flow. The mappings preserve active
+chemical mass, the stated acid grade, the original coproduct role or
+the factory construction unit, as applicable. In particular, the
+steam still comes from formaldehyde production, and the Solvay and
+Mannheim coproducts keep their process identities. European production,
+allocation and embedded freight do not recreate the regional supply
+chains. These checks do not approve generic steam or chemical markets.
+`ecoinvent release notes, chemical process inventories and regionalization <https://support.ecoinvent.org/ecoinvent-version-3.12>`_,
+`USDA, calcium chloride technical report, Solvay coproduct <https://www.ams.usda.gov/sites/default/files/media/2024TechnicalReportCalciumChlorideHandling.pdf#page=15>`_.
+
 Each pending candidate has an individual review finding and stays blocked.
 The original unresolved references also stay blocked. The report records the
 reason for each exact source profile. These include older candidates that
@@ -22388,6 +22400,17 @@ nitrogen or venting. Five production links remain open, including the
 Quebec nitrogen and oxygen suppliers. The European proxy has much higher
 screened climate scores than those two source inventories, which use
 a different electricity background.
+
+A supplier-only sensitivity check replaced the native plant's European
+electricity with the nearest native regional grid while holding every
+other exchange fixed. For Chinese nitrogen this brought the climate score
+from about 0.47 to 1.21 times the source, but water use remained about
+0.12 times the source. In Latin America, freshwater eutrophication moved
+close to the source while the water-use ratio moved farther away. The
+Canadian national grid did not represent Quebec's supply for either
+gas. This check isolates the grid effect. It does not establish an
+equivalent inventory for liquefaction energy, cooling water or coproduct
+allocation. The five links therefore remain pending.
 `Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74>`_,
 `EIGA air-gas carbon footprint methodology <https://www.eiga.eu/uploads/documents/DOC167.pdf>`_.
 

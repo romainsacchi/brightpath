@@ -79,6 +79,39 @@ def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references()
     assert doc.data == before
 
 
+def test_regional_industrial_producers_keep_grade_and_coproduct_reference():
+    keys = (
+        "bp-14b3dc0c5bf2a90e",
+        "bp-1f1d21180f0760b2",
+        "bp-29fb12731244e43c",
+        "bp-c38814d54d8be0f1",
+        "bp-7efe4c82bbcc4413",
+        "bp-ced4a1dbd4adf5f2",
+        "bp-6662519d31e4c4bc",
+        "bp-1aebe9bfc8d8987b",
+        "bp-2e53b9a2c67e0ed8",
+        "bp-570069ce5c01b6d1",
+        "bp-5047164bcd4ffcca",
+    )
+    fields = ("name", "reference product", "location", "unit")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    original = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": i + 1} for i, k in enumerate(keys))
+    )
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    converted = execute_background_migration(original, TARGET, catalog, policy)
+    assert converted.succeeded, [(i.code, i.message) for i in converted.report.issues]
+    (dataset,) = converted.value.data
+    for i, (exchange, key) in enumerate(zip(dataset["exchanges"][1:], keys, strict=True), 1):
+        decision = decisions[key]
+        assert (decision["disposition"], decision["confidence"]) == ("keep", "medium")
+        assert [exchange[k] for k in fields] == decision["witnesses"]["target"]["identity"]
+        assert exchange["amount"] == i
+    assert original.data == before
+
+
 def test_carbon_spent_pot_lining_maps_to_cement_stabilisation_not_dross():
     treatment_ids = ("bp-e3fb4632914e87c1", "bp-5df79389dfd0e3b6")
     doc = foreground(

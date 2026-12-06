@@ -46529,10 +46529,11 @@
       }
     },
     "bp-14b3dc0c5bf2a90e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "solid boric acid grade",
       "fingerprint": "949bc5387f77aaf2ffa2f1e4070875c38cd1a971d383d8b1038b006322e0ad5a",
-      "reason": "The source supplies the right boric acid grade. The regional producer or delivered market still needs comparison with the plant-gate UVEK inventory.",
+      "reason": "The RoW producer keeps the same positive kilogram of solid industrial-grade anhydrous boric acid as the European producer. The grouped plant inputs and releases match the regional source design. Native borate feedstock, process energy and direct-emission assumptions differ. This applies at the plant, not to a separate market or delivered grade. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-c8a04661baa373f1.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["boric acid production, anhydrous, powder","boric acid, anhydrous, powder","RoW","kilogram"],"inventory_sha256": "c6738bb0c2b3c5d66ef23c463eb937267cae517fe2fdde7628e2a51b60cb0341","metadata_sha256": "417bd7ae012c22158b6ec1ea1e8a46a45e61ded276bf697152feff9fa7406feb","reference_outputs": [[1.0,true]]
         },
@@ -62805,10 +62806,11 @@
       }
     },
     "bp-1aebe9bfc8d8987b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "monochloroacetic acid",
       "fingerprint": "c51884db77c3610fe4df2c0ce45b10e50a784397ae1323b4930cb621f85473ef",
-      "reason": "Both references supply monochloroacetic acid. The source is outside Europe. Its feedstocks, power and freight need evidence for the European proxy.",
+      "reason": "The RoW producer retains the European source design, including the same named feed groups, to supply monochloroacetic acid by kilogram at the plant. The native process uses its own heat, freight and precursor inventories. This correspondence does not extend to chlorosulfonic acid or to a delivered market. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-468c22f77a51a479.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["chloroacetic acid production","chloroacetic acid","RoW","kilogram"],"inventory_sha256": "b229348419d33d79a20538ef441a458f56296544b3fc7abadd9991092fe1c261","metadata_sha256": "230825dc753180f16a36c644d38bb2a381974881d9e857f7df9d80ffff616e48","reference_outputs": [[1.0,true]]
         },
@@ -74043,10 +74045,11 @@
       }
     },
     "bp-1f1d21180f0760b2": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "monoethylene glycol production",
       "fingerprint": "97125fd4dd93fc655ff2085da984c6472835e136e764f4f4b8d864bd208565e0",
-      "reason": "Both references represent the same glycol product. The source uses regionally weighted ethylene oxide supply outside Europe. The suitability of the European industry model for that feedstock mix and allocation still needs checking.",
+      "reason": "The RoW thermal hydrolysis process retains the European source design and the same monoethylene-glycol reference in a joint mono-, di- and triethylene-glycol process. Native UVEK preserves the product basis. The native feed mix, allocation and treatment differ and do not reproduce RoW upstream ethylene oxide sourcing. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-af24bec618befedb.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 19},"identity": ["ethylene glycols production, thermal hydrolysis of ethylene oxide","ethylene glycol","RoW","kilogram"],"inventory_sha256": "e9d21ae014732ea829e12021cdfd76fad736618bd3b54dbc06fd5a93ba0ad7e9","metadata_sha256": "a12cd98953fc4b88627cbb456916dbe84816fedf31af148efb23e95401135002","reference_outputs": [[1.0,true]]
         },
@@ -97748,10 +97751,11 @@
       }
     },
     "bp-29fb12731244e43c": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "potassium hydroxide and storage",
       "fingerprint": "1089aedae3d58985915dcc801995dcb827c01e663b70c8a4e6cbb3e732caded6",
-      "reason": "The source supplies potassium hydroxide from a separate geography or as a chlor-alkali coproduct. The recovery process, allocation and native regional storage proxy need further evidence.",
+      "reason": "The RoW potassium hydroxide producer retains the same brine-based process and active mass as the reviewed European producer. The native storage inventory includes European freight and models the salt input through its own electrolyte supply. That embedded freight changes the factory-gate boundary; it does not establish a delivered RoW market or approve another chlor-alkali coproduct. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-31140265effa5e54.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 19},"identity": ["potassium hydroxide production","potassium hydroxide","RoW","kilogram"],"inventory_sha256": "ce9c484530e3e0d9ce18c5418e6bed4d6afd96236e1ee3cec365911814ad8076","metadata_sha256": "d3c9d453323d46fcc6347b4439ec22b1628264125e4746cf309dd8d3b2dcd051","reference_outputs": [[1.0,true]]
         },
@@ -106029,10 +106033,11 @@
       }
     },
     "bp-2e53b9a2c67e0ed8": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "route-specific hydrochloric acid",
       "fingerprint": "75a50c3ba8ec2bc091d87d2bc2ef61ed0c318feda6fcf54ec77bd282a76f2285",
-      "reason": "Both references supply hydrochloric acid from the Mannheim process. The European feedstock and energy model needs evidence as a proxy for the named source region.",
+      "reason": "The RoW Mannheim producer retains the same active HCl reference in aqueous supply and the same sodium-sulfate coproduct relationship as the reviewed European source. Native allocation, energy and freight differ. This supplies aqueous hydrochloric acid on its active basis, not dry hydrogen chloride gas. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-48f4e5959fc470d2.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 14},"identity": ["hydrochloric acid production, Mannheim process","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "ac4bfbebf084923b7cc70ab067e5d6efabb25de3fddac5a26d1f13fb4e282c9b","metadata_sha256": "086a59b636bff0bfc205257af42c5e7ffa68788a51a9ddaae35f9a4f852e1a71","reference_outputs": [[1.0,true]]
         },
@@ -187420,10 +187425,11 @@
       }
     },
     "bp-5047164bcd4ffcca": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "active industrial-grade phosphoric acid",
       "fingerprint": "6c449ab8f1f9de6be57f8527c31206d7c3043e78ead2b1aac7d39b289f1dc223",
-      "reason": "Both references supply active industrial-grade phosphoric acid. The native purification, phosphate sourcing and delivery still need evidence as a proxy for the different region.",
+      "reason": "The RoW wet-process purification producer retains the same feed group ratios, industrial phosphoric acid grade and positive active H3PO4 kilogram as the reviewed European producer. UVEK uses its own phosphate sourcing, shipping and residue treatment. The match does not apply to food-grade acid or a phosphoric acid exchange standing in for a different extractant. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-0eefbf7bab2ed1dc.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["purification of wet-process phosphoric acid to industrial grade, product in 85% solution state","phosphoric acid, industrial grade, without water, in 85% solution state","RoW","kilogram"],"inventory_sha256": "16583f935ec2df66d015e29712ce5b02ddb100b8c2485ede4172d97976cbfbf7","metadata_sha256": "aa38d2d9b38595128da73ee4340c7dac19d4d4265b5b102fc45d029ccd09139d","reference_outputs": [[1.0,true]]
         },
@@ -203541,10 +203547,11 @@
       }
     },
     "bp-570069ce5c01b6d1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "route-specific hydrochloric acid",
       "fingerprint": "026fb64cb66eb00685592e9a6ba34cc57d8409c1bf22dc366287e43d2927ca34",
-      "reason": "Both references supply hydrochloric acid from benzene chlorination. The European feedstock and energy model needs evidence as a proxy for the named source region.",
+      "reason": "The RoW benzene chlorination producer retains the same grouped source process and active HCl coproduct reference as the European source. Native allocation between acid and chlorobenzenes, utilities and freight differ. This supplies aqueous hydrochloric acid on its active basis, not dry hydrogen chloride gas. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-55077a93de277f19.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["chlorobenzenes production, benzene chlorination","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "27515cda4d782fbd384f86748ba1e65b8ed823945f13aa9c21f4c1e16bfeea65","metadata_sha256": "986a24e17d5488b55a08fdd5b58e910ecb31e8012d035f99c5bdd9232a25fb62","reference_outputs": [[1.0,true]]
         },
@@ -239329,10 +239336,11 @@
       }
     },
     "bp-6662519d31e4c4bc": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "formaldehyde steam coproduct",
       "fingerprint": "144f20d61f5ed0b739c8e9c11cb2e38edc08ec8cfd7ce97a420e61e876955d83",
-      "reason": "Both references supply the same formaldehyde steam coproduct. The European methanol, utilities and coproduct allocation still need evidence as a regional proxy.",
+      "reason": "The RoW formaldehyde producer supplies the same kilogram of recovered steam from methanol oxidation as the European producer. The grouped production inputs and reported releases match that source design. Use the matching native coproduct instead of boiler steam. The native allocation, methanol sourcing, energy and freight represent Europe. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-16971e58fe2af20f.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 24},"identity": ["formaldehyde production, methanol oxidation","steam, in chemical industry","RoW","kilogram"],"inventory_sha256": "d1f5fabb97e82323cf90b74ef6bb492c3793e6fff548f23526f469871ff4dd25","metadata_sha256": "673b6c09d7b43f6b69f1045a9b63174629aba9f43e3b94ef46367b8dc358ae67","reference_outputs": [[1.0,true]]
         },
@@ -299015,10 +299023,11 @@
       }
     },
     "bp-7efe4c82bbcc4413": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "unsaturated polyester resin formulation",
       "fingerprint": "b7202746e144d673761fca3639230b8e2366e102fb9c6401b91654d00d99c606",
-      "reason": "Both references use the same average unsaturated polyester resin formulation. The source uses non-European utilities and raw materials. Evidence is still needed for the European model as a proxy for that supply.",
+      "reason": "The RoW unsaturated polyester resin producer retains the same general formulation, grouped utility quantities and direct releases as the reviewed European producer. The native supply preserves the kilogram of finished resin, but its precursor sources, power, heat and embedded freight are European. No separate market or specialised resin grade is approved. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-c6a5a1d4d7ccd611.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 17},"identity": ["polyester resin production, unsaturated","polyester resin, unsaturated","RoW","kilogram"],"inventory_sha256": "f4f3e87456086cfe16e34ddebab7c65d47791bcebfe8cad16183870eda373f8f","metadata_sha256": "1a4651dfe467af17eb0295c6c6f705ba3687c2ee882920bdbcf75ac4dc7ece13","reference_outputs": [[1.0,true]]
         },
@@ -455273,10 +455282,11 @@
       }
     },
     "bp-c38814d54d8be0f1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "plastics factory construction",
       "fingerprint": "66e36e79c18aa8a2239388e55b06cedbc16708042db994bc9bf5f492c81dda3a",
-      "reason": "Both references use an approximate plastics plant design. The source uses a different regional construction and equipment supply. The UVEK geographical proxy still needs checking.",
+      "reason": "The RoW plastics fabrication infrastructure uses the same grouped bill of materials as the reviewed European design for one plant. UVEK uses its own assignments for the hall, equipment and roads and different regional suppliers. This is the same construction reference, not plant operation, converting services or an exact description of local capital stock. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-eb1049529e8cd10a.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 4},"identity": ["plastic processing factory construction","plastic processing factory","RoW","unit"],"inventory_sha256": "b12637d94789f86a8b69d9336623aea901a34490047c13083c74211547df4520","metadata_sha256": "9c611f71069711ae3726050b9cbbb96045b407aaefe6e2f7807a24159273341f","reference_outputs": [[1.0,true]]
         },
@@ -480617,10 +480627,11 @@
       }
     },
     "bp-ced4a1dbd4adf5f2": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "rest-of-world Solvay coproduct needs a geographic proxy",
       "fingerprint": "c49d8570a366209a389a71f1353168e927a19c12a6587c5beb077f2754c87528",
-      "reason": "The exact source and proposed UVEK producer both supply a positive kilogram of active calcium chloride as a Solvay coproduct at the plant boundary. They do not have the same production geography. The exact rest-of-world model buys non-European energy and ammonia from several regions. The native one uses European energy and European or Swiss inputs. The native producer gives about 124% of the source climate score and 25% of its water-use score in a per-kilogram supplier screen. These are background modelling differences, not a mass correction. Keep the match open until an intended use supports the European proxy. The separately approved European producer remains unchanged. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
+      "reason": "The RoW Solvay producer retains the same calcium chloride coproduct and the same active-kilogram plant reference as the European producer. UVEK uses its own allocated salt, limestone, energy and freight inventories. The match does not apply to brine on a solution-mass basis or to calcium chloride made by another route. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-ee0a493697c7eb3a.",
       "witnesses": {
         "source": {"exchange_counts":{"biosphere":15,"production":1,"technosphere":21},"identity":["soda production, solvay process","calcium chloride","RoW","kilogram"],"inventory_sha256":"ddaeace59bc13717cb9c8a56d301a0150da872121d0a9b55cd1c604577d7b4c1","metadata_sha256":"e279dbb45989e19749773db828f62106203b8ffc89cabbc1cf3f0ff416b5070f","reference_outputs":[[1.0,true]]
         },
