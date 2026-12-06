@@ -110,7 +110,16 @@ def test_every_source_and_native_reference_is_positive_and_nonempty():
 
 @pytest.mark.parametrize("drift", [None, 0, -1])
 def test_replay_is_atomic_and_rejects_parent_drift(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    history = load_uvek_technosphere_resource()
+    resource = {
+        **history,
+        "replace": [deepcopy(row["original_rule"]) for row in REVIEW["records"]],
+        "delete": [],
+        "reviews": deepcopy(history["reviews"]),
+        "coverage": {},
+    }
+    apply_ferrosilicon_gas_review(resource)
+    assert resource["replace"] == [row["compiled_rule"] for row in REVIEW["records"]]
     if drift is not None:
         rid = REVIEW["records"][drift]["rule_id"]
         next(r for r in resource["replace"] if r["id"] == rid)["confidence"] = 0.123

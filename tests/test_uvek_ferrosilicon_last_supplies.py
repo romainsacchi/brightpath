@@ -11,10 +11,26 @@ from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from scripts.review_uvek_ferrosilicon_last_supplies import apply_ferrosilicon_last_supplies_review
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_ferrosilicon_last_supplies_review.json").read_text())
+
+
+def ferrosilicon_last_supplies_authoring_resource():
+    """Compile the frozen 3.9 cohort and its historical gas dependency."""
+    history = load_uvek_technosphere_history()
+    resource = {
+        **history,
+        "replace": [deepcopy(row["original_rule"]) for row in REVIEW["records"]],
+        "disaggregate": [],
+        "delete": [],
+        "recipes": deepcopy(REVIEW["recipe_dependencies"]),
+        "reviews": deepcopy(history["reviews"]),
+        "coverage": {},
+    }
+    apply_ferrosilicon_last_supplies_review(resource)
+    return resource
 
 
 def policy():
