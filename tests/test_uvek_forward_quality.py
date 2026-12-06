@@ -42,6 +42,38 @@ def foreground(*exchanges):
     )
 
 
+def test_cryogenic_liquid_nitrogen_proxy_keeps_venting_and_quebec_separate():
+    approved = ("bp-0743ef540a6475a1", "bp-936b530ada0211fc")
+    pending = (
+        "bp-0609aa66140d78c3",
+        "bp-172c5a2030e62910",
+        "bp-47acaddf53e4b135",
+        "bp-70ffc6ea45614b15",
+        "bp-de1bbbbfc2593d87",
+    )
+    venting = "bp-bd681b2ebb238e65"
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        ("Nitrogen, liquid, at plant", "RER", "kilogram", 1.5)
+    ] * len(approved)
+    assert doc.data == original
+
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in (*pending, venting)))
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert {
+        i.details["rule_id"]: i.details["disposition"]
+        for i in blocked.report.issues
+        if i.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(pending, "pending") | {venting: "reject"}
+
+
 def test_wet_bauxite_is_not_replaced_by_a_kilogram_of_unverified_ore():
     wet_moisture_by_rule = {
         "bp-0561c4faf14bd459": "12%",

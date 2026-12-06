@@ -12380,7 +12380,7 @@
       "disposition": "pending",
       "family": "cryogenic industrial gas versus delivery or venting",
       "fingerprint": "ba3c17b5c3d8df9e263bbcd1f9ad563bf5be2d3bac64b874b46d5808ab702c59",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Latin American power supply and the native European power-intensive process give very different water use and freshwater eutrophication. Neither is a measured product specification, and regional supply evidence is still missing. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 127% of the source and water use is 14%. Its freshwater eutrophication score is 6.38 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","RLA","kilogram"],"inventory_sha256": "28b040dbc05d223e3fa4c1db066e8e253e36d35386704f0491e665c81784f295","metadata_sha256": "01c0762e3efd5ceaf0206f8094b30058d3e714215e33fda932021485b01acacd","reference_outputs": [[1.0,true]]
         },
@@ -14586,10 +14586,11 @@
       }
     },
     "bp-0743ef540a6475a1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "cryogenic industrial gas versus delivery or venting",
-      "fingerprint": "b309a9a92f2bbeb937c35ccc4677cd21f3a26c8b930a0b6dcb2ac5ee796308fe",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "fingerprint": "24ee38ec723ab5ff74164cd090cabeab6be54230535e0374726228455717e3d7",
+      "reason": "Both references supply a positive kilogram of liquid nitrogen from cryogenic air separation at the plant, not gaseous nitrogen or venting. Use the native European plant as a production proxy for this generic liquid commodity. The source uses regional power and its own coproduct allocation. The native plant assigns about 45 percent more electricity per kilogram and uses a European power mix, rail freight, and its own allocation between liquid products. The link does not reproduce regional electricity or establish purity, end-user delivery or storage conditions. The native EF 3.1 climate score is 52% of the source and water use is 24%. Its freshwater eutrophication score is 1.28 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","RAF","kilogram"],"inventory_sha256": "070851786d6e0d8f09831b099980d42df85dd071ed16516003da47bebd016ac5","metadata_sha256": "feec9f441530b2727fa09f2a02b0f1b05e167152753bd5316c84ab769b2b2e16","reference_outputs": [[1.0,true]]
         },
@@ -52645,7 +52646,7 @@
       "disposition": "pending",
       "family": "cryogenic industrial gas versus delivery or venting",
       "fingerprint": "5d8ab3aeedf19873a89e68fd86e2bb570d796bbbf56001a3d74120b492ed5455",
-      "reason": "Both references supply liquid oxygen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Quebec supply uses a distinct low-carbon electricity background. The screened climate score of the European plant is more than five times the source, and the native inventory does not provide an equivalent regional power option. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 528% of the source and water use is 4%. Its freshwater eutrophication score is 33.79 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","oxygen, liquid","CA-QC","kilogram"],"inventory_sha256": "d8fde63655a42c9cadcfc5a092aec2884fcef47609eb99a6022fce5e75ef0a02","metadata_sha256": "e7f3296d995aa4b29e5ce2cccfb3d3b78925795e284eaefa5e786b19a89224e7","reference_outputs": [[1.0,true]]
         },
@@ -167781,7 +167782,7 @@
       "disposition": "pending",
       "family": "cryogenic industrial gas versus delivery or venting",
       "fingerprint": "ac7de135d64db7ef483e7295c41536f2a530d0c607bfae36aadc8f41796e2f0d",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Quebec supply uses a distinct low-carbon electricity background. The screened climate score of the European plant is more than five times the source, and the native inventory does not provide an equivalent regional power option. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 1410% of the source and water use is 11%. Its freshwater eutrophication score is 90.25 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","CA-QC","kilogram"],"inventory_sha256": "5b160f037ee2653e2ea0ae6d609992d5a965f9d9a9132cdd55b29dc51d48df8f","metadata_sha256": "b9322de28fb4db3a2f2854df8d176f9fd1be05eb021c2519f67db1c3fee4cc7f","reference_outputs": [[1.0,true]]
         },
@@ -266792,7 +266793,7 @@
       "disposition": "pending",
       "family": "cryogenic industrial gas versus delivery or venting",
       "fingerprint": "2f4695ea509d436730e328afc46ee48bd9a5c41bcec7aacddcf86958dff4549a",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Asian source electricity gives substantially higher climate and particulate matter burdens. No regional native air-separation plant was verified, and the European model does not represent that power supply. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 47% of the source and water use is 23%. Its freshwater eutrophication score is 2.23 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","CN","kilogram"],"inventory_sha256": "366d814adfd84018fef575b204a2a2d19132416311a9f57979eda69bc05be05c","metadata_sha256": "e39e98abc2c5a0426b5e86f1149721da4c32eaf53bc434dbde830f863be48148","reference_outputs": [[1.0,true]]
         },
@@ -345291,10 +345292,11 @@
       }
     },
     "bp-936b530ada0211fc": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "cryogenic industrial gas versus delivery or venting",
-      "fingerprint": "4747661b05f69ac861fe5eed7bb5d1a724276131b2794da1b9e0c2cd890096ba",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "fingerprint": "01f87dbe0f1c45e870538350d5b0cdcc82650d16f3b7b4eea91a3ed4d6cdffcd",
+      "reason": "Both references supply a positive kilogram of liquid nitrogen from cryogenic air separation at the plant, not gaseous nitrogen or venting. Use the native European plant as a production proxy for this generic liquid commodity. The source uses regional power and its own coproduct allocation. The native plant assigns about 45 percent more electricity per kilogram and uses a European power mix, rail freight, and its own allocation between liquid products. The link does not reproduce regional electricity or establish purity, end-user delivery or storage conditions. The native EF 3.1 climate score is 92% of the source and water use is 22%. Its freshwater eutrophication score is 1.12 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","North America without Quebec","kilogram"],"inventory_sha256": "924f60f05109014ca567dad30727e324287dc60732760330b2451a78c14ddfd2","metadata_sha256": "71fff9194b51ebd9650a878f809eb97d82c840d9f0fdb8c6b57a82848378e219","reference_outputs": [[1.0,true]]
         },
@@ -515290,7 +515292,7 @@
       "disposition": "pending",
       "family": "cryogenic industrial gas versus delivery or venting",
       "fingerprint": "df637bbd08ba02b388279128d7c2aaad4563b92d210b77c111cdede1674363fb",
-      "reason": "Both references supply liquid nitrogen from cryogenic air separation. The source uses a separate regional electricity and coproduct allocation. The European power-intensive proxy remains to be justified.",
+      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Asian source electricity gives substantially higher climate and particulate matter burdens. No regional native air-separation plant was verified, and the European model does not represent that power supply. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 45% of the source and water use is 22%. Its freshwater eutrophication score is 0.57 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 40},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","Asia without China","kilogram"],"inventory_sha256": "baf265553df437b99a1404c32d8ca61202631e4dc0517f967e65706248ef241e","metadata_sha256": "957145405b979d5e94f007be1900123b503bc50c11f13ecd45e6ef005f8e5aca","reference_outputs": [[1.0,true]]
         },

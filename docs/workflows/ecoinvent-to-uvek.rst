@@ -18634,6 +18634,9 @@ The full replay at ``c818511`` passed 4,389 inventories individually and
 3,704 with their dependencies. Both sets contain the same published
 records as the full replay at ``f95adfe``. No previously passing
 inventory was lost between those two revisions.
+The subsequent full replay at ``f4c8a8e`` verified exactly the same
+records in both categories. This replay predates the cardboard heat
+approval and its two separately verified dependency passes.
 
 The next reuse batch reviewed three supplier identities and cleared eleven
 exchanges. The Swiss dry-aluminium incinerator completed CLIC 1840 and its
@@ -21850,6 +21853,19 @@ emissions. Merchant hydrogen requires additional compression and delivery.
 The liquid oxygen and nitrogen links lose onward freight when they replace
 a delivered market with an at-plant cryogenic process.
 `Antonini et al. (2020) <https://doi.org/10.1039/D0SE00222D>`__.
+
+The liquid-nitrogen producers for Africa and for North America outside
+Quebec use the native European cryogenic plant as a
+medium-confidence production proxy. The conversion preserves the
+kilograms of liquid nitrogen at the plant gate. The native plant
+allocates more electricity per kilogram and uses a different grid and
+coproduct allocation. This does not approve delivered nitrogen, gaseous
+nitrogen or venting. Five production links remain open, including the
+Quebec nitrogen and oxygen suppliers. The European proxy has much higher
+screened climate scores than those two source inventories, which use
+a different electricity background.
+`Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74>`_,
+`EIGA air-gas carbon footprint methodology <https://www.eiga.eu/uploads/documents/DOC167.pdf>`_.
 
 The generic boiler link does not apply to the 17 regional references
 that supply steam recovered during nitric acid, sulfuric acid or
