@@ -1,5 +1,1762 @@
 {
   "decisions": {
+    "bp-01b5e3ad5dc11b83": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open dump, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "6cfab2cba498c5e86c04978c344fed189338574014c967c5760d3433f8aab179",
+          "metadata_sha256": "fb35a1f81bacad80c563a53624371b13654e42644c937c447cf2dbdfe350c164",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0750c979c7b1d0744b6c25b34db2948b647ede01907a4d86bc31d14f554dc470",
+          "metadata_sha256": "d282626891417b9e53fc02bf6aebec54b60c4fed222f2152a065d14081b3bcb5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "b7b57473906aac1e209392aa4bb07d641f6fce9f9fb5334fde08a22daf32d1e7",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Open dumping dominates, and open burning and unsanitary landfill are separate destinations. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "IN",
+            "kilogram"
+          ],
+          "inventory_sha256": "329474a64ea2c875f5117fe456da8c0e6ecd552452b4864648257f61bd0c95bb",
+          "metadata_sha256": "e5e67d44250960318dbb92862464f9dc5809975a7f2b008af55cd102ecf0d704",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-136f863d5593674a": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2b5cc526b1d0822ad959920bc80c5adae550f08a104d8eb40649ae86344a0fbf",
+          "metadata_sha256": "280f1ba4d1843c17dea8d299168f5285a76db51f0e59dfbf223cbd911118d876",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2af2f44b467416e02b78e7e7d332f6b295d625a414acd7fb04dda89183eadfa0",
+          "metadata_sha256": "9db7e9bfcb2e1ab8c46743848b4d5d78c83402685e9a9910a75aa351f0f040c4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "e6b3a0279366bc2679d12e13e81ca1ad0e49f6a8f6275d1a8e53e5683383c2ad",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Open dumping dominates, and open burning and unsanitary landfill are separate destinations. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "IN",
+            "kilogram"
+          ],
+          "inventory_sha256": "f9e7d4fc7feb480091d74a2ae3d3739520f33974025508c4849b05ab92f76be0",
+          "metadata_sha256": "4c1f354381910459ca19c2557fc35c91c296f0eccc1530f9a11a329c5559e740",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-20df5c0541132169": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 80,
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "treatment of waste polyethylene, municipal incineration",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "1071360bfb6e4e144437cf4341dc48d9abf2afd14c2a83af3bfe8fabf60a5183",
+          "metadata_sha256": "058949bdc5719c712e86e96837559c79312740adc00171a824aae0536243d1c1",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open dump, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "6cfab2cba498c5e86c04978c344fed189338574014c967c5760d3433f8aab179",
+          "metadata_sha256": "fb35a1f81bacad80c563a53624371b13654e42644c937c447cf2dbdfe350c164",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0750c979c7b1d0744b6c25b34db2948b647ede01907a4d86bc31d14f554dc470",
+          "metadata_sha256": "d282626891417b9e53fc02bf6aebec54b60c4fed222f2152a065d14081b3bcb5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 111,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polyethylene, 0.4% water, to municipal incineration",
+            "Disposal, polyethylene, 0.4% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e",
+          "metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "c04e4b677c68466bf6d2212691a9db98a4092fabc9829f99b2b8783c56224775",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. The native incinerator can supply the small managed incineration share but cannot replace the other destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "d3b71253ceda45935f27413139f24423b11c0d18591cb0bb50e5c0b38638c56c",
+          "metadata_sha256": "81d3736e1ceea0c5727948254d094aa9272fddfd8a86bd484334096c26bdda3a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-3c8a7c64f2d53850": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2af2f44b467416e02b78e7e7d332f6b295d625a414acd7fb04dda89183eadfa0",
+          "metadata_sha256": "9db7e9bfcb2e1ab8c46743848b4d5d78c83402685e9a9910a75aa351f0f040c4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "e9ff4dfd928df0bb2cc1d947355dcffcc8f4703399c69c1b4e7696cc4d697da3",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Unsanitary landfill dominates, and open burning is a separate destination. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "CY",
+            "kilogram"
+          ],
+          "inventory_sha256": "319b891e125b9aef2be6a3fdd2d27413f898dd7fc35e43b84862a6289c1148f5",
+          "metadata_sha256": "d31a00e839f957fc41c321bf2ab182c2756f4020022fb9c0c2fcae4607ebd07d",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-4c5bb65d71dbbba8": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open dump, dry infiltration class (100mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "cf99362ae5d6922b0fa93edd984a78740d31040f18e9ee94bb11f1dcee2a2cce",
+          "metadata_sha256": "1f05fc8f3a9c6f236b36d5de675a1e8979654ae2ed467d71ca8ab5cd4c45b75a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, dry infiltration class (100mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "3458fd991502d880e0e8bfa5d82bd68e68cbdbc8d4a12a70b6eec78e78e7168f",
+          "metadata_sha256": "673e5075045fc37abcb05b7c72f80c75109a1e7cba42528f2d66b7b10d86bbda",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "f964cd2c99bd8fac013d47eec54daf37fba059c2a072f586c79e6dbd07529e82",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "ZA",
+            "kilogram"
+          ],
+          "inventory_sha256": "2e151bf24e18561c9c64e08941c50770af36571e9e4bc176c00a94edf170cb8d",
+          "metadata_sha256": "6837cf59cb04c629c999c0b526b5c8fe5e73ca3ad92aa0553a227987fd1a528f",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-5c0fcf7e0090f21a": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0750c979c7b1d0744b6c25b34db2948b647ede01907a4d86bc31d14f554dc470",
+          "metadata_sha256": "d282626891417b9e53fc02bf6aebec54b60c4fed222f2152a065d14081b3bcb5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "8a2e95983f795d1a613b7cab74772db60f52f9ef1a967b2fdf5d6a0419cb0689",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Unsanitary landfill dominates, and open burning is a separate destination. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "CY",
+            "kilogram"
+          ],
+          "inventory_sha256": "ae735995040e5f47e49978536751018814cae4f5885048b750ae1891ec1c5b8d",
+          "metadata_sha256": "7e118c8e7e9e8993dac3b2b5df8ada8725787b3a966a953aef815143b8efc151",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-5d6e731d676c98e3": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open dump, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "6cfab2cba498c5e86c04978c344fed189338574014c967c5760d3433f8aab179",
+          "metadata_sha256": "fb35a1f81bacad80c563a53624371b13654e42644c937c447cf2dbdfe350c164",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0750c979c7b1d0744b6c25b34db2948b647ede01907a4d86bc31d14f554dc470",
+          "metadata_sha256": "d282626891417b9e53fc02bf6aebec54b60c4fed222f2152a065d14081b3bcb5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "be26bbef9515265b52685e65dfee0825cd02bdc8168b64e42e6b6bf2670ea0fb",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "CO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d1aff896e341cb36534d14500ab1a84b799ffd29b79df3615153341c53f471b2",
+          "metadata_sha256": "e6a24ef82862e3d83275aa94677d1773772d590510fb427029861825bfe3c27e",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-66536370bbd63054": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2b5cc526b1d0822ad959920bc80c5adae550f08a104d8eb40649ae86344a0fbf",
+          "metadata_sha256": "280f1ba4d1843c17dea8d299168f5285a76db51f0e59dfbf223cbd911118d876",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2af2f44b467416e02b78e7e7d332f6b295d625a414acd7fb04dda89183eadfa0",
+          "metadata_sha256": "9db7e9bfcb2e1ab8c46743848b4d5d78c83402685e9a9910a75aa351f0f040c4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "d66bd360f7ac3567ff999da16efae2436defd9623474d0524f23cf79e53734bb",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "CO",
+            "kilogram"
+          ],
+          "inventory_sha256": "22ba73067e30ee806b9533205c30f867110110da856db7192402af756fca091b",
+          "metadata_sha256": "cc7094eb05b68cd3b33684291e06554335b6e9467e6e76b7246bc048ebab3c50",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-722c7189186ba89f": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 76,
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "treatment of waste polystyrene, municipal incineration",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e3dad4d7198343350b312d1c58e58b29b58e089d745d86704eb2d119ac4850b9",
+          "metadata_sha256": "e803f50b80ae4cdde884387a0f5126dcd24bea19b891bc0b9ee5a251f0d3bd60",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "b6df05bd6902896f4c2999317f984021b42c74ded5ace22e7fda8386528208fa",
+          "metadata_sha256": "e869c07d2991dd89e0a82f117ded0d13c994a22684ef08f2fea2da5230088ecb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 101,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, hyperarid infiltration class (-250mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "1d067f030570ef085ad60095bfae7bcb1226bd7f1a0af0baf50f60011e69624d",
+          "metadata_sha256": "0f222858d4955e74ae984e79f26ceb7eee06cd986044a64f5263bf845e5ba163",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, moist infiltration class (300mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "4c4d7708de724e3636d30dd171f6be3279c95db144fdde85116bc8528030825b",
+          "metadata_sha256": "5143415ea60af695af8efa7476b92f2d4d361ea04a897810b824ffe5f063a64e",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, very wet infiltration class (1000mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d863af42131448bfe2cdac5a3bf5e893810b8cf9aa2efd72637f3d181e4ade85",
+          "metadata_sha256": "3a0a08bc238d98a99cd67aa539a36f56329be925e17575542b49666bf0fcdaf4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2b5cc526b1d0822ad959920bc80c5adae550f08a104d8eb40649ae86344a0fbf",
+          "metadata_sha256": "280f1ba4d1843c17dea8d299168f5285a76db51f0e59dfbf223cbd911118d876",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "749ad6a2396869a4f080f63a258a7747cdc801fd3ac729e52132e31571899f4c",
+          "metadata_sha256": "2ded1fe532021b079ee65888cf0cf0bc5d147ef0d510983530e9ccbb96fcdbd2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 101,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, hyperarid infiltration class (-250mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "90e0c11646040a9fff8b57f873a0ab81a6aa80d8c1cd54a8273b593929cbbf79",
+          "metadata_sha256": "7eaa45fb13f6453d2f70214a054e6e95e2ebea83c79928427002c5d5e80bf2da",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, moist infiltration class (300mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "38252bc8d0b70e94c6ee5a2c38e339e09e2ec7de5771a2096ab764582bb06b19",
+          "metadata_sha256": "023534a397cb7520fbfc488cf8a9e8cd2b49d465c813a368e60fdef6f81c0904",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, very wet infiltration class (1000mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "776aac400356b00513bf898a25c284cd5a70d37045a04c68b0ba6f2454353cb4",
+          "metadata_sha256": "e3ed6303aed65ae485c17f53f7aec90876645b6e342f865b49335c773a7a440c",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2af2f44b467416e02b78e7e7d332f6b295d625a414acd7fb04dda89183eadfa0",
+          "metadata_sha256": "9db7e9bfcb2e1ab8c46743848b4d5d78c83402685e9a9910a75aa351f0f040c4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291",
+          "metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "b128319fed10b9a7d55bf7a7e171905260683ba75d4b5f07baaa1ad0dc56bb66",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Open dumping and unsanitary landfill both contribute substantially, across several infiltration classes. The native incinerator can supply the small managed incineration share but cannot replace the other destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "9650acc4799333fbe3484298f38f6b1e0ebb4fa8aac9710a678df86796cee299",
+          "metadata_sha256": "30db6135a079625ef9c82281e074b2e70ca1595303184a07b3d9e0b7c61390e2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-d093e99633f0e56d": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "b6df05bd6902896f4c2999317f984021b42c74ded5ace22e7fda8386528208fa",
+          "metadata_sha256": "e869c07d2991dd89e0a82f117ded0d13c994a22684ef08f2fea2da5230088ecb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "749ad6a2396869a4f080f63a258a7747cdc801fd3ac729e52132e31571899f4c",
+          "metadata_sha256": "2ded1fe532021b079ee65888cf0cf0bc5d147ef0d510983530e9ccbb96fcdbd2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "2f43c91ce61fd6ea5ddec61f1f87b35c63e1ec4029e4a115d3974f97256186bc",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "PE",
+            "kilogram"
+          ],
+          "inventory_sha256": "8a21febb711d2d7a6ab4acb62d0f84513d4e474da9b66e3ddfaba473bef2dcea",
+          "metadata_sha256": "444d291aca8e493944d1f69f3e052c1d1d02f35009247bd70df1ac040396dd01",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-d73471e2bf8511ba": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "b6df05bd6902896f4c2999317f984021b42c74ded5ace22e7fda8386528208fa",
+          "metadata_sha256": "e869c07d2991dd89e0a82f117ded0d13c994a22684ef08f2fea2da5230088ecb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, dry infiltration class (100mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "749ad6a2396869a4f080f63a258a7747cdc801fd3ac729e52132e31571899f4c",
+          "metadata_sha256": "2ded1fe532021b079ee65888cf0cf0bc5d147ef0d510983530e9ccbb96fcdbd2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "1a55c0f8b1bae8faede7b4505af7a7b8acacacbf74c56a4d6dce9bd71f758101",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "ZA",
+            "kilogram"
+          ],
+          "inventory_sha256": "954b90bc0e3ad8b09cca6de01d9f7f6ec2aa44a47e04df8a87eac463975cbd0d",
+          "metadata_sha256": "124a34d8accffcb023e5a87f7959761c8ac97a21a0b84c19d5caaf78060bea98",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-d8bca8057339039b": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 83,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open burning",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "c553976022447e18aef222b377e89686ac70325ae4d1c230648b4749c9ebacfe",
+          "metadata_sha256": "05fd261347e930618a87645706146a662c81e9cd0ce161e5e0259a59801ef1b5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polyethylene, open dump, dry infiltration class (100mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "cf99362ae5d6922b0fa93edd984a78740d31040f18e9ee94bb11f1dcee2a2cce",
+          "metadata_sha256": "1f05fc8f3a9c6f236b36d5de675a1e8979654ae2ed467d71ca8ab5cd4c45b75a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 113,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polyethylene, unsanitary landfill, dry infiltration class (100mm)",
+            "waste polyethylene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "3458fd991502d880e0e8bfa5d82bd68e68cbdbc8d4a12a70b6eec78e78e7168f",
+          "metadata_sha256": "673e5075045fc37abcb05b7c72f80c75109a1e7cba42528f2d66b7b10d86bbda",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "ea7b5f153f04c46d691486fcb1b73ce3ef8422def85f30298f655507bac121fc",
+      "reason": "The exact 3.12 market collects one kilogram of waste polyethylene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. A controlled Swiss landfill or incinerator cannot replace those destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for waste polyethylene",
+            "waste polyethylene",
+            "PE",
+            "kilogram"
+          ],
+          "inventory_sha256": "596d06f21d57e1e33e553e8091996e2cb0f4a60eb3cfc60b2fe256e1edc01fee",
+          "metadata_sha256": "5f19bb7ad49847c12623a017e30cd650a8c20ef09cabbf45fca76d4b12c54bab",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-eb39ba92cbbf2b8c": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 76,
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "treatment of waste polystyrene, municipal incineration",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e3dad4d7198343350b312d1c58e58b29b58e089d745d86704eb2d119ac4850b9",
+          "metadata_sha256": "e803f50b80ae4cdde884387a0f5126dcd24bea19b891bc0b9ee5a251f0d3bd60",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 79,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open burning",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182",
+          "metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste polystyrene, open dump, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2b5cc526b1d0822ad959920bc80c5adae550f08a104d8eb40649ae86344a0fbf",
+          "metadata_sha256": "280f1ba4d1843c17dea8d299168f5285a76db51f0e59dfbf223cbd911118d876",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 107,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste polystyrene, unsanitary landfill, wet infiltration class (500mm)",
+            "waste polystyrene",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "2af2f44b467416e02b78e7e7d332f6b295d625a414acd7fb04dda89183eadfa0",
+          "metadata_sha256": "9db7e9bfcb2e1ab8c46743848b4d5d78c83402685e9a9910a75aa351f0f040c4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291",
+          "metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older plastic-waste recipe lacks independent unmanaged-treatment suppliers",
+      "fingerprint": "cc8abd95ba430eb141329370b6e3fb78afc29529a3345220f0e2f843083d3099",
+      "reason": "The exact 3.12 market collects one kilogram of waste polystyrene and splits it across distinct disposal routes. Unsanitary landfill dominates, with open burning and a separate open-dump branch. The native incinerator can supply the small managed incineration share but cannot replace the other destinations. The historical 3.9 helper relies on complete reconstructed source inventories for unmanaged branches, not independent UVEK treatments. No matching native open-burning, open-dump or unsanitary-landfill service was verified. Reject that historical recipe as the 3.12 conversion candidate without transferring any source releases or shares into a new helper. This does not alter existing exact scoped approvals. Evidence: exact local market and branch witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mix and climate classes).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for waste polystyrene",
+            "waste polystyrene",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "92fae8493f01473b7e6ce22c9016d0246f4ccc1106b438ab8faabb19ed2d5ebb",
+          "metadata_sha256": "562643bcb5c179b5d8cd840a7298780d5cedbb3550403a78a60375f6ccf41ea0",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-0490e886de501914": {
       "confidence": "high",
       "disposition": "keep",

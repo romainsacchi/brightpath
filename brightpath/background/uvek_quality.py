@@ -442,14 +442,18 @@ def supplier_review(
     decision = decisions.get(rule_id)
     sign_review = rule.get("reference_flow_sign_review", {})
     if sign_review.get("status") == "unresolved":
-        # A verified rejection of this exact pair does not require deciding how to convert its sign.
+        # An exact rejection does not require deciding how to convert its sign.
+        # Recipe rejections bind the recipe graph through the fingerprint, not a native target identity.
         if (
             decision is not None
             and decision["disposition"] == "reject"
             and operation == "replace"
-            and "recipe_ref" not in rule["target"]
             and tuple(decision["witnesses"]["source"].get("identity", ())) == _identity(rule["source"])
-            and tuple(decision["witnesses"].get("target", {}).get("identity", ())) == _identity(rule["target"])
+            and (
+                "target" not in decision["witnesses"]
+                if "recipe_ref" in rule["target"]
+                else tuple(decision["witnesses"].get("target", {}).get("identity", ())) == _identity(rule["target"])
+            )
             and decision["fingerprint"] == compatibility_rule_fingerprint(resource, operation, rule, source, target)
         ):
             return "reject", rule_id, decision["reason"]

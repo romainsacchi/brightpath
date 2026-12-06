@@ -13504,6 +13504,58 @@ def test_polyethylene_collection_market_rejects_the_all_incineration_proxy(rule_
     )
 
 
+def test_regional_plastic_waste_rejects_old_unmanaged_treatment_helpers():
+    rejected = (
+        "bp-20df5c0541132169",
+        "bp-5d6e731d676c98e3",
+        "bp-5c0fcf7e0090f21a",
+        "bp-01b5e3ad5dc11b83",
+        "bp-d8bca8057339039b",
+        "bp-4c5bb65d71dbbba8",
+        "bp-eb39ba92cbbf2b8c",
+        "bp-66536370bbd63054",
+        "bp-3c8a7c64f2d53850",
+        "bp-136f863d5593674a",
+        "bp-d093e99633f0e56d",
+        "bp-722c7189186ba89f",
+        "bp-d73471e2bf8511ba",
+    )
+    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -2.25} for k in rejected))
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is document and document.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
+def test_unresolved_recipe_rejection_is_bound_to_the_reviewed_graph():
+    rule_id = "bp-20df5c0541132169"
+    resource = load_uvek_technosphere_resource()
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    identity = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE)[identity]
+    ((_, candidate),) = candidates
+    assert candidate["reference_flow_sign_review"]["status"] == "unresolved"
+    recipe_id = candidate["target"]["recipe_ref"]
+    recipe = resource["recipes"][recipe_id]
+    dependency_id = next(x["recipe"] for x in recipe["inputs"] if "recipe" in x)
+    dependency = resource["recipes"][dependency_id]
+
+    def disposition(crosswalk, review):
+        return uvek_quality.supplier_review(
+            crosswalk, candidates, {rule_id: review}, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+        )[0]
+
+    assert disposition(resource, decision) == "reject"
+    assert disposition(resource, {**decision, "disposition": "keep"}) == "unresolved"
+    changed = {**resource, "recipes": {**resource["recipes"], dependency_id: {**dependency, "rationale": "changed"}}}
+    assert disposition(changed, decision) == "unresolved"
+
+
 def test_paint_waste_rejects_incomplete_treatment_or_collection():
     rejected = (
         "bp-0c264e6bd189224c",  # Market, paint on wood, RoW

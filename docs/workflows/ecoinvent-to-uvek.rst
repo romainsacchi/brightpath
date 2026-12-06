@@ -22171,6 +22171,15 @@ Danish, German and Swedish market links remain separate decisions.
 `Doka, Regionalised waste treatment, section 5
 <https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23>`_
 
+Thirteen older regional polyethylene and polystyrene waste-market recipes
+are not carried forward to 3.12. Their markets rely mainly on open
+burning, open dumping or unsanitary landfill. A Swiss plant can match
+the incineration share where present, but not these other routes. The
+older recipes reconstruct source treatment inventories for the
+unmanaged routes. They remain historical evidence and are not new
+helpers. No controlled disposal route is substituted for those routes,
+and the separately reviewed plant-gate incineration links are unchanged.
+
 Paint-waste sorting can include both sorting and final treatment. The
 rest-of-world wall-paint sorting links are blocked because the source sends
 some of the residue to incineration and inert landfill, while the proposed
