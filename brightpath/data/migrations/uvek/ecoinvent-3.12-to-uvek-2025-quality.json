@@ -85244,10 +85244,11 @@
       }
     },
     "bp-23c4138b6cbaf174": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished LDPE packaging film",
       "fingerprint": "c77276332804f0b9157f98713bfd337519aaeb5016be3e431dc52e98843916e3",
-      "reason": "Both references supply finished LDPE film and include resin and extrusion. The source weights different regional resin suppliers. European resin and freight still need evidence as a proxy for that mix.",
+      "reason": "The RoW finished packaging film uses the same LDPE resin and extrusion per kilogram as the reviewed producer. UVEK uses a European resin and converting model with standard inbound freight. This is finished film at the plant, not an extrusion-only service or a final delivery market. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-ca007062ba7a38f8.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["packaging film production, low density polyethylene","packaging film, low density polyethylene","RoW","kilogram"],"inventory_sha256": "1d670d1c8d040713af873c01757f2a61884b4390941962e0679da19201b2db41","metadata_sha256": "d0687b5beceba2f6ef4afdddf98c6b2f47b9af6e23a46a017fd0e173f5b713e5","reference_outputs": [[1.0,true]]
         },
@@ -99244,10 +99245,11 @@
       }
     },
     "bp-2a9bf2e65093ff5e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "0e5de8263646f835b538bc33258347b87369ec18006532129b294251ff102c77",
-      "reason": "Both inventories supply uncut extruded polystyrene foam using CO2 as a blowing agent. The regional source uses a different electricity and polymer supply mix. The European proxy still needs evidence for those regional inputs.",
+      "reason": "The RoW producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. Native material supply, grid, freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 22},"identity": ["polystyrene production, extruded, CO2 blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "0b7dcd66b6b57251f4d89dbd5016c1ede5f3d2d7c01cae277050a9f109bc2b62","metadata_sha256": "02b3fda27bf25950c474bb4059ace22ad447218f1272797d7c37a1ab2a20850f","reference_outputs": [[1.0,true]]
         },
@@ -160700,10 +160702,11 @@
       }
     },
     "bp-44816f7ea7619c2c": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "dcc38621e77cf01d1387be88010d12f212ed09f25ddd1fad940492f8d653a6a7",
-      "reason": "Both inventories supply uncut extruded polystyrene foam using HFC-134a as a blowing agent. The regional source uses a different electricity and polymer supply mix. The European proxy still needs evidence for those regional inputs.",
+      "reason": "The RoW producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional inputs, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 21},"identity": ["polystyrene production, extruded, HFC-134a blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "34e773594e0b2fc1a775c8891cb6015a002c3431a024559f8742a5b18635ebc6","metadata_sha256": "46a04b1e3bea4d54cc1223c28a443ed16bde4b97efd409448e3ff2a011d7f87c","reference_outputs": [[1.0,true]]
         },
@@ -321822,10 +321825,11 @@
       }
     },
     "bp-892292079acb28f3": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "double-sided coating service",
       "fingerprint": "795694bb23e703d3111d80dccd10c4fff6402965b0e52228df026acffca7745f",
-      "reason": "Both references supply the same per-square-metre double-sided coating service. Regional heat, electricity and coating material still need evidence for a European proxy.",
+      "reason": "The RoW coating service retains the reviewed square metre of double-sided melamine-paper application. Its coating stock and grouped process inputs match the European source. The native process uses its own energy, upstream coating-stock supply and packaging waste management. The substrate remains separate from the service. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-d721ed80e35bea14.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 18},"identity": ["coating service, melamine impregnated paper, double-sided","coating, with melamine impregnated paper","RoW","square meter"],"inventory_sha256": "f096cb8546d7d55a6cc2589ff954cc8b588eb5bc16aff3e50bd900a4a387f0ed","metadata_sha256": "8d981d0eeccfc343a2148477bb6bb2961fb16ea535029bd0b05f42386cb162ec","reference_outputs": [[1.0,true]]
         },
@@ -324048,10 +324052,11 @@
       }
     },
     "bp-8a33b5519c9fefc1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "corrugated building component",
       "fingerprint": "df09554c41be0aceb31aa0c24e706ae19856011208a573f3991451360c8c9c0c",
-      "reason": "Both references supply the named corrugated building component. The materials, transport and power for the different source region need evidence before applying the UVEK regional inventory.",
+      "reason": "The RoW DN 75 corrugated polyethylene pipe producer retains the same diameter, polymer quantity, forming and packing operations as the reviewed European source, with the same grouped inputs and releases. Use the native factory-gate pipe on the same kilogram basis. Polymer sourcing, electricity, inbound freight and the native converting model are regional proxies. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-8e59835069cdd7d7.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 25},"identity": ["polyethylene pipe production, corrugated, DN 75","polyethylene pipe, corrugated, DN 75","RoW","meter"],"inventory_sha256": "18a520f53d517db202673af0dd48f54c5cbdaa6fcad629d2c2d77375f4cdd749","metadata_sha256": "64b2e69225d07cec469d067250e8e0ff0912eae187dd39d13af5b6ffd17791c6","reference_outputs": [[1.0,true]]
         },
@@ -362325,10 +362330,11 @@
       }
     },
     "bp-9b5b8f494e27ba44": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper production additives",
       "fingerprint": "7cfc6e0ec0e67bec98d2fcf30b887f3ef30cca4017208e6a23a7572f409cb0c4",
-      "reason": "Both references supply the named additive. The source uses separate regional background suppliers. Evidence is needed to apply the European production inventory to that region.",
+      "reason": "The RoW rosin-size producer retains the reviewed soap and active-sodium-hydroxide formulation, on the same kilogram of finished additive. The native European ingredients include their own production and delivery. This is the documented legacy sizing blend, not raw tall-oil rosin or another size grade. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-f0d67d8eba09d5d7.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["rosin size production, for paper production","rosin size, for paper production","RoW","kilogram"],"inventory_sha256": "9dac8db7edb23429d338b808bbd96fd26783c9605c43612d79aeabefe4d7a5ed","metadata_sha256": "9bd77b3dbcf6216a8b7abbd28e0c01907680f6b6a57c776fe7e3878dfc36311a","reference_outputs": [[1.0,true]]
         },
@@ -423711,10 +423717,11 @@
       }
     },
     "bp-b64925fd304386a4": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper production additives",
       "fingerprint": "ad78d82c85385cedc00d7e7562a686147ae94cd3e3283e9a965e21e8dd1f2034",
-      "reason": "Both references supply the named additive. The source uses separate regional background suppliers. Evidence is needed to apply the European production inventory to that region.",
+      "reason": "The RoW papermaking retention-aid model retains the reviewed acrylic-acid proxy at the same ingredient basis, with the same grouped operation inputs and releases as the RER source. The native model uses European acrylic acid, electricity, heat and freight, and does not reproduce the source wastewater treatment links. This matches the reported proxy, not a measured formulation or another polymeric retention aid. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-ec480bff090fca4b.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 18},"identity": ["retention aid production, for paper production","retention aid, for paper production","RoW","kilogram"],"inventory_sha256": "da396c9154e63a528a556c406ae77a356278f53f340cca74b931896b2a087c8c","metadata_sha256": "24abd82681cea59bc6d8c51419a164a0682f47c9ecab5013f3f96f054b3a1348","reference_outputs": [[1.0,true]]
         },
@@ -429274,10 +429281,11 @@
       }
     },
     "bp-b8d55e82354006e5": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "eccbe28421a83c122259e9a5067a8dab20f268832ce95b70f67e2603917b0dd3",
-      "reason": "Both inventories supply uncut extruded polystyrene foam using CO2 as a blowing agent. The regional source uses a different electricity and polymer supply mix. The European proxy still needs evidence for those regional inputs.",
+      "reason": "The Quebec producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. It does not reproduce the Quebec grid or resin supply. Native freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 9},"identity": ["polystyrene production, extruded, CO2 blown","polystyrene, extruded","CA-QC","kilogram"],"inventory_sha256": "b585542382616cb6a970906ff76c2a935249f775d8449e30bf6971a08c2203af","metadata_sha256": "1908db115e3812dd3996ca5387eea3b9cd3ee1ef98c7e5a3fd90f063e045cff1","reference_outputs": [[1.0,true]]
         },
@@ -488614,10 +488622,11 @@
       }
     },
     "bp-d2bf06c3fd992ac5": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "f569f27d6d98523d51fe543c23b9e3a2adf434dbdb95111312423d3cf4da0ceb",
-      "reason": "Both inventories supply uncut extruded polystyrene foam using HFC-152a as a blowing agent. The regional source uses a different electricity and polymer supply mix. The European proxy still needs evidence for those regional inputs.",
+      "reason": "The RoW producer retains the same HFC-152a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional suppliers, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-a0fca8088246a261.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 20},"identity": ["polystyrene production, extruded, HFC-152a blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "b435bb5edbf6098fd93c4ba8e6bce2e0f2f6981abf27231846f18be357578907","metadata_sha256": "5437d3b2c3c51072425c686c3016547876f0288f41246245dad4ada4b9f9c01e","reference_outputs": [[1.0,true]]
         },
@@ -514275,10 +514284,11 @@
       }
     },
     "bp-ddc8945d9e126129": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "paper production additives",
       "fingerprint": "9962d8f52818fd1dfda6dcf8e670038aab38665a2178563c7822e04609c2019b",
-      "reason": "Both references supply the named additive. The source uses separate regional background suppliers. Evidence is needed to apply the European production inventory to that region.",
+      "reason": "The RoW deinking emulsion retains the reviewed EDTA, fatty acid, silica, active peroxide and active sodium hydroxide formulation. UVEK supplies these ingredients through its own upstream inventories, including vegetable fatty acid and European solutions. Both represent kilograms of the same legacy modeled emulsion at production and do not specify an actual brand or recipe grade. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-d7874689265b7a75.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["deinking emulsion production, in paper production","deinking emulsion, in paper production","RoW","kilogram"],"inventory_sha256": "865311d7ef98863d525bdb8f7a35c7385fd26f4bbbe4b6b0088d2fa6ed5b5668","metadata_sha256": "33e41c1a6358fb696da0c582e055ef5c90a210096177e60dcfa711ee716bffcb","reference_outputs": [[1.0,true]]
         },
@@ -537692,10 +537702,11 @@
       }
     },
     "bp-e8bfc6aa2675a27f": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "rigid polyurethane foam grade",
       "fingerprint": "67ed3f76db99877550acef27df26b85faa67eeed2aab6122abca76b1ff3085c6",
-      "reason": "Both references supply rigid polyurethane foam. The source uses a non-European material and energy supply. The European ingredient and production model still needs evidence as a proxy for the source region and any final distribution.",
+      "reason": "The RoW rigid polyurethane foam producer retains the reviewed isocyanate and polyol formulation and the same grouped energy inputs and releases as the European source. Native production uses different upstream suppliers, process waste handling and freight. This is the rigid formulation at the plant, not a finished insulation assembly or delivered product. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-c6d570f02b85f66e.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["polyurethane production, rigid foam","polyurethane, rigid foam","RoW","kilogram"],"inventory_sha256": "9901b7c11f69c6a71bbc315bf04f83e5eef88b3647ae107c3f72585515d72ff9","metadata_sha256": "7b54f5d1f405787ad2bb23c65b4ebf4a6d86237fec2f92901f5f9f895954fed3","reference_outputs": [[1.0,true]]
         },
@@ -560706,10 +560717,11 @@
       }
     },
     "bp-f2002b0b120cade1": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "58c7a24115c42b4c7cc0cf964b177b4071bf07737f37e09e1b49c120ce4fef29",
-      "reason": "Both inventories supply uncut extruded polystyrene foam using HFC-134a as a blowing agent. The regional source uses a different electricity and polymer supply mix. The European proxy still needs evidence for those regional inputs.",
+      "reason": "The Quebec producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses European inputs, different freight, and its own water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["polystyrene production, extruded, HFC-134a blown","polystyrene, extruded","CA-QC","kilogram"],"inventory_sha256": "902cafc0b9e0b2bce803335b6c0cfd0b0738217105bc567710d5866961b94445","metadata_sha256": "012ea5e504e596d0669ea225ac820c6493da3e17eb6b876f139211d0c6a7216a","reference_outputs": [[1.0,true]]
         },

@@ -674,6 +674,19 @@ underlying material inputs and direct releases.
 `ecoinvent aromatic separation and regional extrapolation
 <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/30019/export>`_.
 
+Twelve more regional records reuse reviewed European production links.
+Their ecoinvent regional variants match the reviewed European inputs
+after grouping regional supply links by commodity and unit. Their
+direct elementary flows also match. The group covers three paper
+additives, finished LDPE film, five blowing-agent-specific extruded
+polystyrene records, rigid polyurethane foam, double-sided coating
+and DN 75 corrugated polyethylene pipe. The links preserve the
+reference mass or coated area. UVEK still uses its own suppliers,
+utilities and waste models. They are production or coating-service
+approvals, not delivery or market approvals.
+`Hischier, packaging and graphical paper inventories <https://support.ecoinvent.org/pulp-and-paper>`_,
+`Swiss building-product inventories, extruded polystyrene section <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=477>`_.
+
 Each pending candidate has an individual review finding and stays blocked.
 The original unresolved references also stay blocked. The report records the
 reason for each exact source profile. These include older candidates that
