@@ -140857,6 +140857,7 @@
       }
     },
     "bp-3865c44e3f1f1945": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for aluminium, cast alloy","aluminium, cast alloy","GLO","kilogram"],"inventory_sha256": "3f3e5fb80a56d2f2e662c4dfe5e4e9b69c86bccdd7d207304c9730c38e941787","metadata_sha256": "82921f9996a52c4eff050326dcd2e2b561b57a40a28a17ddfcfd9751208a34b7","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -140864,37 +140865,111 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "0f0bb0a005498fcd9ecfb04ebfb94f55de909235f51b1329839fa7b2126db80e","metadata_sha256": "c6a91c9369853b4dfbba6b896a118dc56778936d638cf645bb224e4aae541006","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for chromium steel removed by turning, average, conventional","chromium steel removed by turning, average, conventional","GLO","kilogram"],"inventory_sha256": "ebfabd0e62892e3fdcdadff7b45c1d150d905220f4defe92e52524d9dcbb9704","metadata_sha256": "eae7b863e4e01d2e4834b929953f2ae3b7f5c6f35037905398dd7150e9603017","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric motor, vehicle","electric motor, vehicle","GLO","kilogram"],"inventory_sha256": "4f8a7bae3a3ea40a2ea57faf50f90fb09fd437758121c4b360e29e307d466297","metadata_sha256": "91dd8478e5fd4f0ad4689702b43001c2ef10bdc967eb93eb2a86ee0045a6cbd5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RNA","kilowatt hour"],"inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099","metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAS","kilowatt hour"],"inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4","metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","CA-QC","megajoule"],"inventory_sha256": "8e767774637ecd0e3deef168a08b674b8734bb533a1394374ce2b35ca48b6c5e","metadata_sha256": "5fbffe58a6c8757ea9a11e1876e3234b5a29aa403d7b3472aa2518ecbc510c38","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 43},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","RoW","megajoule"],"inventory_sha256": "0de66e85d17d376c44620c3c3605a25500f5f927034c9d51544031491e3e082e","metadata_sha256": "e4d279b127926e16dfac7fee692576aa95ac5ffd30fe89b85b5c996be953dd0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","CA-QC","megajoule"],"inventory_sha256": "461ce3e10447f427599b6ed2f0f32d539ddc2bfeb80059130b564d60dbaea999","metadata_sha256": "1b2ea30bdb189ba96e22fe687129ecf4cca4937f07a925dcc932c8167e7721fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 188},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "c8cbfbcf5aa6dfe7dcbf228bc567990ba811ae68dfb679e5f22509ef8f3a202b","metadata_sha256": "b16b56362cd4bdb7e2559363cba0e5da8f694229108fda75222f4ebff9b04fae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for injection moulding","injection moulding","GLO","kilogram"],"inventory_sha256": "7f1b1b975911504b235b475ba91ef9b7436ee34d73eb8b1ca673e1a56d42a0e0","metadata_sha256": "67811e13d5102bf7f3f734c24cf67e3b857af291aef58438bafd45f61c82ee82","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for municipal solid waste","municipal solid waste","RoW","kilogram"],"inventory_sha256": "bc3c23124c2590155ad65329e6c951e83d5c55ef28a8b4c9dff611c92d77a70f","metadata_sha256": "549651f9fb1e4e8874e09eccb01fb4de580fb8b63f3a12cc50b06026829567bd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","KR","kilogram"],"inventory_sha256": "6139948abc92a983c384a0f101cc444a1a100d5959295f29a870eb9289b5d324","metadata_sha256": "607ab454629e3a6b1d54994c7463161b89f868c71fedebff744874aeb5043179","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","JP","kilogram"],"inventory_sha256": "487fd2776e4742f89cb8dd9fe247945e7f8729b2c747a2a753e4a1f7008c2698","metadata_sha256": "1e28c83718c28d82b75fcb7f8f6c51c453f60dcf4160509afc6d5813334622fc","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for municipal solid waste","municipal solid waste","CA","kilogram"],"inventory_sha256": "cc53a1268751ecd4c9352c620fb462645f6fef81d78e003c7f3c37cd497a4bc0","metadata_sha256": "115b0b6b6b134b61e80870ef7ea826940119e762ec02dbfd59306c8dc08368cf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","TR","kilogram"],"inventory_sha256": "c9379f12ce94860c5260d74a8c6b17f6a357ef9c1b728b3f8f40bf59cfcb27c4","metadata_sha256": "7b5091d8969cd4f91866dc5bfd8ff03fdf5e6a64ae7779a1436268bae450c854","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for municipal solid waste","municipal solid waste","CY","kilogram"],"inventory_sha256": "0f1c079c3e541ded7c090e4cc26c9bfe5b465f4e86cfc11209fe8ce160870f66","metadata_sha256": "7efcc3d10eabf3a6a3e4c9b5314976119ef744ca8e65141449cda22ebd14776a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","IN","kilogram"],"inventory_sha256": "23fa19ad77fca80e93049b5d35177a522aca00af419ebb4c6084a78d48f5f4d5","metadata_sha256": "d86ce872569e692bb1fb5811acf10c559a47991ce6f0aba5ad1367ec26c40682","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","TW","kilogram"],"inventory_sha256": "9b95d60b1395a35410a063d252d9669ab49ae62d74c12737c58872436c27dcd2","metadata_sha256": "cf0d020dc0c4e3c7e25e7853be08eb068a7ff9739ae6ea577f869788454a3e57","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","KR","kilogram"],"inventory_sha256": "ef2cd27ef6fa3ba393e3cf27ce4124bfdf960ab6edab1d3f8459e143f82d7aa5","metadata_sha256": "582fb6996c2a89eeac6c7e5c7fa15d4b6a9792c0f111039ccc88acc1959bc6fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","JP","kilogram"],"inventory_sha256": "88c30b97aa09a8dcce802bba0e4a79113fa85dcc5ead54f38cf468bfa740a8ea","metadata_sha256": "1ed4b66d0fce90116e323c72875a0c4ac5ec33294a9a22b92e4a037fcf0c7989","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","US","kilogram"],"inventory_sha256": "57830ddf89d037ef16f75361bdeda79ea35b02a9e17e486876601be6c3f7fa1c","metadata_sha256": "0f55602cef25cc5b4a29d4ca1b953724826949194152d1c0ceea210ce1ecf5d3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","IN","kilogram"],"inventory_sha256": "a96d93d1e3df99af702cf0f71aa64fd5b46b0bab30b6ae1ec9668d7f80bd36ed","metadata_sha256": "335d65cf7d25e8e3600d89bfa4e9cba725ef8efb1d341b9dbe23afdcf2f87f7a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","RoW","kilogram"],"inventory_sha256": "9a7b9bd7f561a9b9c8a6850baf6c0ea9685406bf96dd346dce33aae32aa163c8","metadata_sha256": "59f99459cf6dfc0717d52a563e28ebbe44a3d09999318ce518426ef8832cae60","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for polyurethane, flexible foam","polyurethane, flexible foam","RoW","kilogram"],"inventory_sha256": "46c6c5316feead13a654f7771629a2ec5fa85a899fe812258c69be1f33622c97","metadata_sha256": "b1598f25a2c71a51df28f2c88cf613ac94d7208d7bfa88e04eb1ec70bc64e79a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for powder coat, aluminium sheet","powder coat, aluminium sheet","GLO","square meter"],"inventory_sha256": "f2f8cb827db170d8eab91f9225c8b3a20d1d97b3cacacc57063549ab1fc5c264","metadata_sha256": "5232e3ec97844c44744e1f796ff94bcae34ff6b1e54750de24e1c5d66699a00e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for road vehicle factory","road vehicle factory","GLO","unit"],"inventory_sha256": "eac1909a065cb3b0a5e1b67208f2629045ec9c4354fb2eb0b1c0c4ce608a8038","metadata_sha256": "e9b80ac0e75504f8482465b99faa56d6abebaeccbe8169e88e3161e4b9c02017","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for section bar extrusion, aluminium","section bar extrusion, aluminium","GLO","kilogram"],"inventory_sha256": "de8fddb182612a0da5371b13d00a4d6f0afbccd1ce629183ae8ca902250c4234","metadata_sha256": "d654679b116757318162d374de6ee38def95722117fe0e22ef6de6f726e2c02d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, chromium steel 18/8, hot rolled","steel, chromium steel 18/8, hot rolled","GLO","kilogram"],"inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22","metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, low-alloyed, hot rolled","steel, low-alloyed, hot rolled","GLO","kilogram"],"inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162","metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for synthetic rubber","synthetic rubber","GLO","kilogram"],"inventory_sha256": "ba656cdc0ccff4e68972e0043cf128ffc80e423f23233618c9d7a20a64cbfd36","metadata_sha256": "c6dd20fa0543ccda70ae411fde95e1d583749e7760d1a125dc4a3269a3f30a16","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for tap water","tap water","IN","kilogram"],"inventory_sha256": "4e4e13dd67a8ed0579de963b961399ac1bcf57ffd0558bcf31fbe5c5be7e4854","metadata_sha256": "af863f9faf8d1422f3c9e583fa2e26bf53e62cc5100c2910e76984b1bc6b698f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","PE","kilogram"],"inventory_sha256": "a79bfe1b44144570eee7b7b6c42e52b0ddd43cdbd4dc93e43031c13cd00fbbb5","metadata_sha256": "807c3c9780dfd646de7ef782be29b6d5eb00fa6c9b520a072bafed4a8ff23748","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","ZA","kilogram"],"inventory_sha256": "f72288ed3e2ae5276327d8c662643bcc12d84cf9a68cd30ed60662cf8b53914c","metadata_sha256": "7f514e4a8706bcda1b6b3aaeeea48f9760184c890413e6356833e563b93bba44","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for tap water","tap water","CO","kilogram"],"inventory_sha256": "44f59aad493bbd1b8a8e70cfcff43f305a8b2f7b1a03b9b004fdb817876d14cb","metadata_sha256": "6e5ddcb5d77c8fee5eb9d27cc5859332ff1e85821da177637ea6443489e81219","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for tap water","tap water","BR","kilogram"],"inventory_sha256": "9ea9f4803021226b0c7d76b96012e63deb5bf4de827a3a3b203cf0be76d9b43b","metadata_sha256": "2c64f023ddceb1dea1f50548309acf36935d5b80aec6c0c0aa65034a8caf33e5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 17},"identity": ["market for tap water","tap water","RoW","kilogram"],"inventory_sha256": "b5391a7b7773a33a9dfa7d79f112c4c4a91abe1c7cfd6d5ffebbad7057386734","metadata_sha256": "53ef0a0ef0a8b2a08da01e5af3f282e6937eb5631e898c23434c0eacd7cae6e7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["market for tap water","tap water","CA-QC","kilogram"],"inventory_sha256": "ea70aa08928bcd1bcd920c7b06f4603d5b1d6c0c5f06f2578776791b7130b5e9","metadata_sha256": "2c0c58d5ba4b9ac4673d623599f0036dc4433f96b9873455804270fc3a7a6d81","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CA-QC","cubic meter"],"inventory_sha256": "7f75d19a8fda102520226d19875014cf5dd0cbbe4f5e655a2131ada46ec08ffc","metadata_sha256": "0ec426d7df2e6abaed532736f0de7ea31f22d96dbf5ae0d4f93b934cc5e2d6b7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for welding, arc, aluminium","welding, arc, aluminium","GLO","meter"],"inventory_sha256": "5892d4b589a44b9bb289602b61e8005e3592f979d77715e1e3c4f9fd0558d4b2","metadata_sha256": "d020d1d3c63a1f61ab529446aa65053e79eb6fd1b145a9198fbcada8e99fafac","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for wire drawing, steel","wire drawing, steel","GLO","kilogram"],"inventory_sha256": "399e8d16dab53c87027a0d04dd37eee74db5dda7a5a13b88dde8bb6da997e0d5","metadata_sha256": "0b0fa280620eca573e126055a87991f4f637068ae08aca9c01f216b5c04f7fad","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Battery, LiIo, rechargeable, prismatic, at plant","Battery, LiIo, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "632fc588c73376ec6355accdeefd636276a03c8b4dca96a1add72af044131051","metadata_sha256": "5fb22a6a26f0e38c9e52e4d9c6b3c41eb6460b43dced20356ec2e83822f4b190","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Electric motor, electric vehicle, at plant","Electric motor, electric vehicle, at plant","RER","kilogram"],"inventory_sha256": "139e26662dfd1df3e1f2f681ebee829860b8aba2aaaf22559f76c38fff606a05","metadata_sha256": "b288d87f5e6ec5b57d553a6bb4baad1b8b479bd26722c18f6c37978ba50a1b9d","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "electric bicycle delivery and battery grade need verification",
+      "disposition": "keep",
+      "family": "complete legacy LMO e-bike at the regional store",
       "fingerprint": "1f3998513d37ece1982105d2d25e0623ae73255e54efec196afa468b175d6d7d",
-      "reason": "The source and candidate describe the same electric bicycle and list a matching battery mass. The native links an archived prismatic battery and includes explicit shipping of the whole bicycle. Confirm the corresponding battery chemistry and the documented source shipping, which has no separate source link.",
+      "reason": "Both supply one complete aluminium-frame electric bicycle of the same legacy design, with the same motor and LMO pack masses and key materials. The native pack is traced to an LMO/graphite cell, not an NMC pack. The source text describes manufacture in China and transport to Europe, although neither exact producer lists finished-bike freight as an explicit exchange. The native dataset explicitly implements the sea and truck legs from the published bicycle inventory. It uses Chinese assembly electricity and its own materials, heat and waste treatment, rather than the source regional suppliers. Use one complete bike and do not add the motor, battery, shipping, use or maintenance again as part of this mapping. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only signed references and linked components. | https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (sections 1.7.3–1.7.4 and Table 1.13, bicycle, delivery and battery assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 48},"identity": ["electric bicycle production","electric bicycle","RoW","unit"],"inventory_sha256": "fe2d18c9ebc6dfc5c9b56afdcd27b3c67f812d295ef982936f576f92a5d107a6","metadata_sha256": "d17c8005384f7053490c5431d4c318d46da3773956f39053c00f180ed8857a4a","reference_outputs": [[1.0,true]]
         },
@@ -199870,20 +199945,33 @@
       }
     },
     "bp-5148f65d8d339826": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["battery production, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "2a322cfbe6bfb7ce3614b402c9d059e3ab012fb854d7591b82c9cf5f5a0d33a2","metadata_sha256": "d00bf8cc336fa45d3718776b85a617318e8da923fb74284b5b5daa02037a7f23","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 20},"identity": ["Battery cell, Li-ion, NMC111","Battery cell, Li-ion, NMC111","GLO","kilogram"],"inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b","metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "f22a4c45111b97df4ca228a2a044c153b2f8a7e25fa4ebaf260819b8af47df69",
-      "reason": "The inspected ecoinvent reference is battery, Li-ion, LiMn2O4, rechargeable. The UVEK reference is Battery, Li-ion, NMC111, rechargeable, prismatic. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "disposition": "keep",
+      "family": "single-supplier LMO pack market with minor outbound freight omitted",
+      "fingerprint": "a51e9c28a54b85e2e55bb9a8f9971417fd5cb87957697c85fe95e487193cc69e",
+      "reason": "The source market buys the independently reviewed assembled lithium manganese oxide pack from one producer. Use the matching native pack per kilogram, including its own incoming cell transport but not the source market’s separate finished-pack delivery. The read-only EF 3.1 screen found outgoing freight under 1% in each of 16 source indicators. Preserve pack mass, not rated capacity or a delivery contract. Do not substitute another chemistry or count the cells or pack electronics again. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only signed references and linked components. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., lithium manganese oxide battery cell and pack inventory).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "0f0bb0a005498fcd9ecfb04ebfb94f55de909235f51b1329839fa7b2126db80e","metadata_sha256": "c6a91c9369853b4dfbba6b896a118dc56778936d638cf645bb224e4aae541006","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Battery, Li-ion, NMC111, rechargeable, prismatic","Battery, Li-ion, NMC111, rechargeable, prismatic","GLO","kilogram"],"inventory_sha256": "76db97fdf763de4780ae656cde92801edff0c19b3e33dd3f14d5b06cb3908284","metadata_sha256": "712e45bc407a1e90507dd9adf86ab06f3776a5dd9b762c1b7e9639a6dd2b802e","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Battery, LiIo, rechargeable, prismatic, at plant","Battery, LiIo, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "632fc588c73376ec6355accdeefd636276a03c8b4dca96a1add72af044131051","metadata_sha256": "5fb22a6a26f0e38c9e52e4d9c6b3c41eb6460b43dced20356ec2e83822f4b190","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -214910,38 +214998,27 @@
       }
     },
     "bp-577ea8c7bdedf476": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 23},"identity": ["electric bicycle production","electric bicycle","RER","unit"],"inventory_sha256": "bc8ddbe9493c3bf81719cb751b1a94cb0a399d0e31fe22b48f904db326a77b89","metadata_sha256": "c8543901e86b8774ceb01e26ffe0e09927e63129dd808ba39b9587745b82ba4e","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 48},"identity": ["electric bicycle production","electric bicycle","RoW","unit"],"inventory_sha256": "fe2d18c9ebc6dfc5c9b56afdcd27b3c67f812d295ef982936f576f92a5d107a6","metadata_sha256": "d17c8005384f7053490c5431d4c318d46da3773956f39053c00f180ed8857a4a","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for aluminium, cast alloy","aluminium, cast alloy","GLO","kilogram"],"inventory_sha256": "3f3e5fb80a56d2f2e662c4dfe5e4e9b69c86bccdd7d207304c9730c38e941787","metadata_sha256": "82921f9996a52c4eff050326dcd2e2b561b57a40a28a17ddfcfd9751208a34b7","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for aluminium, wrought alloy","aluminium, wrought alloy","GLO","kilogram"],"inventory_sha256": "ce7dca1ae2fa864eab7eb79011d15125ed7d9ad9ecf2d4b7ad14691b72ed85b0","metadata_sha256": "58a2ed78834c893c7a2b8477bd37c9b1e6e38eb71328b8987cfedf25d7b8e311","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "0f0bb0a005498fcd9ecfb04ebfb94f55de909235f51b1329839fa7b2126db80e","metadata_sha256": "c6a91c9369853b4dfbba6b896a118dc56778936d638cf645bb224e4aae541006","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric motor, vehicle","electric motor, vehicle","GLO","kilogram"],"inventory_sha256": "4f8a7bae3a3ea40a2ea57faf50f90fb09fd437758121c4b360e29e307d466297","metadata_sha256": "91dd8478e5fd4f0ad4689702b43001c2ef10bdc967eb93eb2a86ee0045a6cbd5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, low-alloyed, hot rolled","steel, low-alloyed, hot rolled","GLO","kilogram"],"inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162","metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f","reference_outputs": [[1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Battery, LiIo, rechargeable, prismatic, at plant","Battery, LiIo, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "632fc588c73376ec6355accdeefd636276a03c8b4dca96a1add72af044131051","metadata_sha256": "5fb22a6a26f0e38c9e52e4d9c6b3c41eb6460b43dced20356ec2e83822f4b190","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Electric motor, electric vehicle, at plant","Electric motor, electric vehicle, at plant","RER","kilogram"],"inventory_sha256": "139e26662dfd1df3e1f2f681ebee829860b8aba2aaaf22559f76c38fff606a05","metadata_sha256": "b288d87f5e6ec5b57d553a6bb4baad1b8b479bd26722c18f6c37978ba50a1b9d","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "electric bicycle delivery and battery grade need verification",
+      "disposition": "keep",
+      "family": "complete legacy LMO e-bike at the regional store",
       "fingerprint": "c66c1674298b9cb6a9e3f8886a6aa5c0ebfb331a6d26c11465c830f12acb358a",
-      "reason": "The source and candidate describe the same electric bicycle and list a matching battery mass. The native links an archived prismatic battery and includes explicit shipping of the whole bicycle. Confirm the corresponding battery chemistry and the documented source shipping, which has no separate source link.",
+      "reason": "The global market combines the reviewed European and rest-of-world versions of the same complete legacy e-bike. It does not add a separate delivery exchange. The native reference supplies the same bicycle at regional storage with LMO pack, motor, aluminium frame and the documented Asian-to-European freight. The market’s regional production and input-energy split is replaced by one historical native inventory. Use it for a complete legacy electric bicycle, not a cargo variant, modern battery specification, a frame without battery and motor, or passenger transport by kilometre. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only signed references and linked components. | https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (sections 1.7.3–1.7.4 and Table 1.13, bicycle, delivery and battery assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for electric bicycle","electric bicycle","GLO","unit"],"inventory_sha256": "4e312560a3f51c688c4875502663214c98e8c716bd46cb246c59a8ea2f248266","metadata_sha256": "75d7e69f358effc7dcd0ece517057173c39f488cc9016ef6f09fe32e4eeaf09b","reference_outputs": [[1.0,true]]
         },
@@ -367201,20 +367278,41 @@
       }
     },
     "bp-97dd54ac63a53ab2": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for battery cell, Li-ion, LiMn2O4","battery cell, Li-ion, LiMn2O4","GLO","kilogram"],"inventory_sha256": "4eacdc9910e633d796f7df76cad7eea2c8c0fd402553850d7c50aab6e93eff0b","metadata_sha256": "c59c0bad856ab6634c29fcf88739d640b3464b20008b6e4aa2fe2822b852db4e","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 20},"identity": ["Battery cell, Li-ion, NMC111","Battery cell, Li-ion, NMC111","GLO","kilogram"],"inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b","metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for cable, data cable in infrastructure","cable, data cable in infrastructure","GLO","meter"],"inventory_sha256": "e6ad40c265c685ee6e865fcf118bd93355087fb062bb15797c7a0ec5190a8789","metadata_sha256": "9711714ae304475132e468a44d141e8b0b99d3799e9917e25bb5e38690b7d903","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for cable, three-conductor cable","cable, three-conductor cable","GLO","meter"],"inventory_sha256": "f01076b6f099421e3447299f3d0a4bfc26c61da7cafb1be3bb189fd02cdfb6e9","metadata_sha256": "c2f7f1036357164d8e8ff1dbb2c721b48743d98a85cd1e7490d4e3927d444128","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, low voltage","electricity, low voltage","GLO","kilowatt hour"],"inventory_sha256": "dc7ab2cce9218a000c823b499bb15802d7c3ae0d2bbdcb5bdd0fc7c25b033d5d","metadata_sha256": "9800ec2e54a25a73dde3adff20240310784a632ffa35aac21281c2f834654c7e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for metal working factory","metal working factory","GLO","unit"],"inventory_sha256": "2a40fbf35ab81226fd5ec632d9c763076a3a0e7ff20d585b9f3aaa52d7c1592e","metadata_sha256": "a3b9569cd24bbfb0c8ae1ffc82200ffa0514ebc934e5364f1d12a232177a58d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, surface mounted, unspecified, Pb containing","printed wiring board, surface mounted, unspecified, Pb containing","GLO","kilogram"],"inventory_sha256": "dd33cfa73d6f885a480c55cb6c129273344306e1c258a6cda408573dd08e4b85","metadata_sha256": "dceeec0734c44e1e961d0d86c81a5f48d86bff971ab95176146f586b7c9197e9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, surface mounted, unspecified, Pb free","printed wiring board, surface mounted, unspecified, Pb free","GLO","kilogram"],"inventory_sha256": "c24626763cce1ac1f23a90bc360ab31fa92c2c5ef0ed3e5302f304e6733ba78f","metadata_sha256": "0e5cc2662a43a3f29dde245d60df0444c86099aac3ba5ab296e7e525de058d60","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for reinforcing steel","reinforcing steel","GLO","kilogram"],"inventory_sha256": "65c7ac338264b6612c2254741848c19172044b16a38b512892bc29d14f232b42","metadata_sha256": "3ff44ae7f5611d926da9fc3b349443c9e8baa4d84827c9d6c5ba8816d9a617d6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sheet rolling, steel","sheet rolling, steel","GLO","kilogram"],"inventory_sha256": "fe10fc320643bd5029cf4dbea74bbd225b9ca757b54ad3db6cad63950a44444e","metadata_sha256": "ae55b7b3be52d02040b24b439db74c081051f91b0b894f377f470ece727d7042","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "0c63218b14ca06552c0eeec555e586ee06f041be8c24c3291498c4ce43ff1052",
-      "reason": "The inspected ecoinvent reference is battery, Li-ion, LiMn2O4, rechargeable. The UVEK reference is Battery, Li-ion, NMC111, rechargeable, prismatic. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "disposition": "keep",
+      "family": "matching legacy LMO pack mass and assembly rather than NMC pack",
+      "fingerprint": "457cb98c706159bd0f0407d1b12ab3bf740037e2414f8f24fb58085a400f8929",
+      "reason": "Replace the old NMC111 candidate with the native rechargeable prismatic pack that actually consumes lithium manganese oxide and graphite single cells. The exact source and native designs share the per-kilogram cell mass, steel housing, board, cables and assembly electricity. The native database describes a different pack size and explicitly models incoming cell freight. The source description also names that freight, but the checked foreground pack has no separately keyed transport inputs. The map preserves generic assembled LMO pack mass and chemistry, not the number of cells, pack capacity, voltage, lifetime, rated energy density or a particular vehicle design. It is not a loose cell or a newer NMC pack. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only signed references and linked components. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., lithium manganese oxide battery cell and pack inventory).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["battery production, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "2a322cfbe6bfb7ce3614b402c9d059e3ab012fb854d7591b82c9cf5f5a0d33a2","metadata_sha256": "d00bf8cc336fa45d3718776b85a617318e8da923fb74284b5b5daa02037a7f23","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Battery, Li-ion, NMC111, rechargeable, prismatic","Battery, Li-ion, NMC111, rechargeable, prismatic","GLO","kilogram"],"inventory_sha256": "76db97fdf763de4780ae656cde92801edff0c19b3e33dd3f14d5b06cb3908284","metadata_sha256": "712e45bc407a1e90507dd9adf86ab06f3776a5dd9b762c1b7e9639a6dd2b802e","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Battery, LiIo, rechargeable, prismatic, at plant","Battery, LiIo, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "632fc588c73376ec6355accdeefd636276a03c8b4dca96a1add72af044131051","metadata_sha256": "5fb22a6a26f0e38c9e52e4d9c6b3c41eb6460b43dced20356ec2e83822f4b190","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -547031,6 +547129,7 @@
       }
     },
     "bp-e59b181d742d52b6": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for aluminium, cast alloy","aluminium, cast alloy","GLO","kilogram"],"inventory_sha256": "3f3e5fb80a56d2f2e662c4dfe5e4e9b69c86bccdd7d207304c9730c38e941787","metadata_sha256": "82921f9996a52c4eff050326dcd2e2b561b57a40a28a17ddfcfd9751208a34b7","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -547038,37 +547137,61 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Li-ion, LiMn2O4, rechargeable","battery, Li-ion, LiMn2O4, rechargeable","GLO","kilogram"],"inventory_sha256": "0f0bb0a005498fcd9ecfb04ebfb94f55de909235f51b1329839fa7b2126db80e","metadata_sha256": "c6a91c9369853b4dfbba6b896a118dc56778936d638cf645bb224e4aae541006","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["chromium steel turning, average, conventional","chromium steel removed by turning, average, conventional","RER","kilogram"],"inventory_sha256": "c373206f3afda0a1c2fcbbdb103ec149adc1c53a4d00a96f215f84b35dc60913","metadata_sha256": "787a1fa87112ea6a17d9cc9e02aaed20e7ebcaa4b862241c3d49e5cce1b437ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric motor, vehicle","electric motor, vehicle","GLO","kilogram"],"inventory_sha256": "4f8a7bae3a3ea40a2ea57faf50f90fb09fd437758121c4b360e29e307d466297","metadata_sha256": "91dd8478e5fd4f0ad4689702b43001c2ef10bdc967eb93eb2a86ee0045a6cbd5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for heat, district or industrial, natural gas","heat, district or industrial, natural gas","RER","megajoule"],"inventory_sha256": "2b6bf89e9fd5d46a86bdf7829502f8ed834af97c131775139a64b087bddeed51","metadata_sha256": "abefa15aad2b1030b927216f80f60dc6e9cc8a21d280d99e675ba54096dde62a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RER","megajoule"],"inventory_sha256": "c3350cc569cb55a9f9a6d2858bcac9ab8c09ac9c6b127eccbd150f9f63630526","metadata_sha256": "5f258ee8b8f7bce849585c215f9f1dcd3e87f9b705e9ec0fb08a0e23c1e5b444","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 18},"identity": ["injection moulding","injection moulding","RER","kilogram"],"inventory_sha256": "88fcae19acad9f693d27101918fa8d66f420c34b1f4760cb872e7808cbd75679","metadata_sha256": "ae74b132ba42c6b76c683b23ddba2800d4919fadc0720cd5880e2171b7892015","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for municipal solid waste","municipal solid waste","RER","kilogram"],"inventory_sha256": "a9b15c51e602edb08fc72129a3f36ef81bfe5fba9c420af8cd4a0731af1f282e","metadata_sha256": "73bb537f7fea68dc6009ae0303b8d4bf466ee1dcc305691e103d4c00fee3c90e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","RER","kilogram"],"inventory_sha256": "8812131ed599e351a94abfce4e3e7c2c6bbfb9f524a2c9c8bb8b6f9eaa35f15e","metadata_sha256": "f57cab9f9e23ee71c0b200cb49d58548539293678d637651f00f69d1d893a4a8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for polyurethane, flexible foam","polyurethane, flexible foam","RER","kilogram"],"inventory_sha256": "17110f3dedef2e77ce1e4e85ee9f39e36584654846beb58207d5765e0dc3cd6c","metadata_sha256": "f09fc63556c42fcceb032f3f78def0f2f895f6f2ee71eed27302266b55095f89","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["powder coating, aluminium sheet","powder coat, aluminium sheet","RER","square meter"],"inventory_sha256": "e2ec14b71d46b3fbdec4a92d6c2fb487cec484c6da7773e343e980ed30dd1d62","metadata_sha256": "25cbc4bec20ee75d4b45cda5afa1f93e49583b7e2c2c78ba1c696cf8fd8389ce","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["road vehicle factory construction","road vehicle factory","RER","unit"],"inventory_sha256": "538815da6a8b840d6d66c9bc68ac1f76d4fd13f791a49fa18a3008ed988d4aed","metadata_sha256": "e1a43f261443630f6c63eaddc0530478f04012e04f5b5ef255e2af8bc2bb9931","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 17},"identity": ["section bar extrusion, aluminium","section bar extrusion, aluminium","RER","kilogram"],"inventory_sha256": "27d0779f05dc8c6f8abaa00e6d2725a35ba5d5f754bcfd630eeb67f77403cdf9","metadata_sha256": "7aadddd70da58149335b890557705b0c3e1f59e379ac22eeb00b708db6973378","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, chromium steel 18/8, hot rolled","steel, chromium steel 18/8, hot rolled","GLO","kilogram"],"inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22","metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, low-alloyed, hot rolled","steel, low-alloyed, hot rolled","GLO","kilogram"],"inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162","metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for synthetic rubber","synthetic rubber","GLO","kilogram"],"inventory_sha256": "ba656cdc0ccff4e68972e0043cf128ffc80e423f23233618c9d7a20a64cbfd36","metadata_sha256": "c6dd20fa0543ccda70ae411fde95e1d583749e7760d1a125dc4a3269a3f30a16","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for tap water","tap water","RER","kilogram"],"inventory_sha256": "723574d35013f5332ac8ebf3cf55d05ee68bc1674f6fdff6162ec655d1c22626","metadata_sha256": "2d7db832b1fc3347b2b3919ead1882beb92f4e5fdab218485c30b3bdf7ff3b6d","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "981c4bc3e0cc7d13be4fe2caebaea7aca442db25fdb2286602c23affe29da270","metadata_sha256": "1c8bf211735260d2764b89cf538781eabfc7ad428744e74d37982724e515068c","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CH","cubic meter"],"inventory_sha256": "0d1b35f24838cba08cb47cd86ea4b3a4a7bd0e13ce6a291b6d9a8d29b6e23b6d","metadata_sha256": "451672a753f0acab0697de1287e536a52383860df1a63423277e3daedd6cb441","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 4},"identity": ["welding, arc, aluminium","welding, arc, aluminium","RER","meter"],"inventory_sha256": "c8db6486f3900985745409871edf7367a792796a6ca8f50a5e305ad355eebfc3","metadata_sha256": "833d2361f1dad38d8ddfcd85f73ba5ede8336d1be0f3f710633899ca2088e045","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 24},"identity": ["wire drawing, steel","wire drawing, steel","RER","kilogram"],"inventory_sha256": "356b3d7286bc31efece44dd26588db6e2850cbe1b5865ed2cb429447b79d2fc2","metadata_sha256": "3cb679fdd342481fc73b9afa6fee0831b3a17e9151732c22666a11d39440f963","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Battery, LiIo, rechargeable, prismatic, at plant","Battery, LiIo, rechargeable, prismatic, at plant","GLO","kilogram"],"inventory_sha256": "632fc588c73376ec6355accdeefd636276a03c8b4dca96a1add72af044131051","metadata_sha256": "5fb22a6a26f0e38c9e52e4d9c6b3c41eb6460b43dced20356ec2e83822f4b190","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Electric motor, electric vehicle, at plant","Electric motor, electric vehicle, at plant","RER","kilogram"],"inventory_sha256": "139e26662dfd1df3e1f2f681ebee829860b8aba2aaaf22559f76c38fff606a05","metadata_sha256": "b288d87f5e6ec5b57d553a6bb4baad1b8b479bd26722c18f6c37978ba50a1b9d","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steel, low-alloyed, at plant","Steel, low-alloyed, at plant","RER","kilogram"],"inventory_sha256": "65f0c668a8afb2efd0dc2914cff81588503283cddebb4e40f2a2141dcb5b30dd","metadata_sha256": "eb35e086f911eddae104aef934074d0c48591c424581f21de6a42969303e55e7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "electric bicycle delivery and battery grade need verification",
+      "disposition": "keep",
+      "family": "complete legacy LMO e-bike at the regional store",
       "fingerprint": "70a4f049efd4936c39327949460a2d4ce8480ba7e986dfd1ff5683ec3f8822b9",
-      "reason": "The source and candidate describe the same electric bicycle and list a matching battery mass. The native links an archived prismatic battery and includes explicit shipping of the whole bicycle. Confirm the corresponding battery chemistry and the documented source shipping, which has no separate source link.",
+      "reason": "Both supply one complete aluminium-frame electric bicycle of the same legacy design, with the same motor and LMO pack masses and key materials. The native pack is traced to an LMO/graphite cell, not an NMC pack. The source text describes manufacture in China and transport to Europe, although neither exact producer lists finished-bike freight as an explicit exchange. The native dataset explicitly implements the sea and truck legs from the published bicycle inventory. It uses Chinese assembly electricity and its own materials, heat and waste treatment, rather than the source regional suppliers. Use one complete bike and do not add the motor, battery, shipping, use or maintenance again as part of this mapping. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only signed references and linked components. | https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (sections 1.7.3–1.7.4 and Table 1.13, bicycle, delivery and battery assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 23},"identity": ["electric bicycle production","electric bicycle","RER","unit"],"inventory_sha256": "bc8ddbe9493c3bf81719cb751b1a94cb0a399d0e31fe22b48f904db326a77b89","metadata_sha256": "c8543901e86b8774ceb01e26ffe0e09927e63129dd808ba39b9587745b82ba4e","reference_outputs": [[1.0,true]]
         },

@@ -16814,3 +16814,31 @@ def test_historical_board_slag_mine_and_carbonate_helpers_remain_blocked():
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_legacy_lmo_pack_and_complete_bike_are_distinct_native_products():
+    pack = "Battery, LiIo, rechargeable, prismatic, at plant"
+    bike = "Electric bicycle, at regional storage"
+    expected = {
+        "bp-97dd54ac63a53ab2": (pack, "kilogram", 1.25),
+        "bp-5148f65d8d339826": (pack, "kilogram", 2.5),
+        "bp-e59b181d742d52b6": (bike, "unit", 1),
+        "bp-3865c44e3f1f1945": (bike, "unit", 2),
+        "bp-577ea8c7bdedf476": (bike, "unit", 3),
+    }
+    original = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "quantity"}
+            for key, (_, _, amount) in expected.items()
+        )
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange, (name, unit, amount) in zip(parent["exchanges"][1:], expected.values(), strict=True):
+        assert exchange["name"] == exchange["reference product"] == name
+        assert (exchange["unit"], exchange["amount"], exchange["formula"]) == (unit, amount, "quantity")
