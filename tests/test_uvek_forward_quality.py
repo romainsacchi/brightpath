@@ -1386,6 +1386,43 @@ def test_regional_refinery_distillates_keep_the_named_cut_at_the_refinery_gate()
     assert doc.data == original
 
 
+def test_6kw_log_stove_replaces_the_device_but_not_explicit_steel_waste_treatment():
+    approved = {
+        "bp-10becf10ab5e4814": "mixed",
+        "bp-828ccb7eb7885547": "mixed",
+        "bp-a4e8bb10ce0558f2": "softwood",
+        "bp-c6c4dae19a043023": "softwood",
+    }
+    rejected = ("bp-740d8d1d1316ead0", "bp-d2bbb449240bd625")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(decisions[key]["confidence"] == "medium" for key in approved)
+    assert decisions["bp-10becf10ab5e4814"]["reason"].count("design proxy") == 1
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (f"Furnace, logs, {wood}, 6kW", "CH", "unit", 0.25) for wood in approved.values()
+    ]
+    assert doc.data == original
+
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in (*approved, *rejected))
+    )
+    original = deepcopy(doc.data)
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+    assert doc.data == original
+
+
 def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gate():
     primary = {
         "bp-7a8d1d732a3557de": "Sodium chloride, powder, at plant",
