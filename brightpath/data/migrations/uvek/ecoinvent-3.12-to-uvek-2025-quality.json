@@ -1,5 +1,203 @@
 {
   "decisions": {
+    "bp-ac88c7527c854826": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["cement production, CEM II/B", "cement, CEM II/B", "CH", "kilogram"], "inventory_sha256": "c37b4f8ef461da6548f2448fdb47d14e5437e71831ea9778edd9d17cb5b7eac2", "metadata_sha256": "c0df5388bf5fbad2cd6628a61daac7f424ad57bd7327402b62d80c3b08992f9f", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "f10e6a201ba6f346bcbd19546a5b89aa676067f1ab1dd94610fd37a2346089e1",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["cement production, CEM II/B", "waste mixed aggregates, from demolition", "CH", "kilogram"], "inventory_sha256": "51c51c8d5fec226c5d21ad86bd76ddf06b870420dd4d9c7031176fb804cffda0", "metadata_sha256": "bcbf288acc8bb9b7d6db13b3fd641c349f03f1b022bd210aef667085154aa07b", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-326c339147875c2d": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 45}, "identity": ["clinker production", "clinker", "Europe without Switzerland", "kilogram"], "inventory_sha256": "e007a9d51b13e28f6fd8f79e8633244efdd137e17f3490c0e53b31e5b325b0eb", "metadata_sha256": "bc28d1e4ff550575e44975ad4dbb59ffcfa75648d076fd35db3bd63a2b585f1f", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "a106c5e98fefeace576fb0c0df9ef9524237e7d8cb1ad4acc21310baa0bc74df",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "blast furnace sludge", "Europe without Switzerland", "kilogram"], "inventory_sha256": "5f6e132e587d97925b31e5bb58b227412900aeb684fcb811a12fa95446868d12", "metadata_sha256": "5730bf9505bdd64e30e7afe6c8dfa8d87a3e2f380b5908eb07e1e5d66103f3d9", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-80fd31cd11a510b8": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "a88c310fe588183ebdd54f71280ee2c71a2a1d792e28a285a5fac6280cde74a7",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "blast furnace sludge", "RoW", "kilogram"], "inventory_sha256": "e2edc5da59d19aaa1836342c330ca297a69ebb4eb655b3c43b00365450bf0e80", "metadata_sha256": "14ba70d1c986d56def0c212d3d00277e6cf5d9e14ef3f446ce9e1a7ca59f753a", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-341d118c2f3600ab": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 25}, "identity": ["clinker production", "clinker", "US", "kilogram"], "inventory_sha256": "ebdd076b38195f03518e6b4c0bb304c90031bca6fe85381fb7b993c71f19d66a", "metadata_sha256": "4ae5564ed056829474924e208a0d01e26ced698cdf846393821f3ba24c205ae9", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "a4b5cebe4a2de2b2d193e2aa1b738d0c9d42c0e43249323a52b1bd49608c6e60",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "blast furnace sludge", "US", "kilogram"], "inventory_sha256": "cf98ba7302f7bdae34fa805325fad919e84142bc076f015cbc7a16fe740a486d", "metadata_sha256": "58bb37962265609e187b0a33378ecdb7074f8adfdb0a90283bf582e733f01bd0", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-875112c0e86ce98a": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 24, "production": 1, "technosphere": 18}, "identity": ["clinker production", "clinker", "EC", "kilogram"], "inventory_sha256": "714dbb456954ea45f91c40aaa2309b8061102a6311cd51d638ed6aacac6fc439", "metadata_sha256": "830293767037b18657e7d8225fe87618b90c20b3aac864c593eec2f5cafbec7b", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "9071148b4fae685fa98fc4f6266a34f9def12ee4b65d44a69c04e75f92c4fe42",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "copper slag", "EC", "kilogram"], "inventory_sha256": "8b4ba366d976aa97aba247596e72e6111bb863d15fe388c4a01cf5f7be41dcc5", "metadata_sha256": "ac8213a49170b0f1eca2b1b57dd7e523549a8c394a7fd191d53d749fef072947", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-78662623d08eb254": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "fa0c9718c46b1dd84b54fe98b6f67d0bd030c8d3944839368c47b3bc17db8c63",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "copper slag", "RoW", "kilogram"], "inventory_sha256": "d7048be00b3860b9ae80d0b759afffe60c97d73b12fcf20f4d89cb0b9531c407", "metadata_sha256": "8704d52c30be37a2dd5f7749e038489f091c32e783057406338493a669013cff", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-36751afb313721c6": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 31, "production": 1, "technosphere": 29}, "identity": ["clinker production", "clinker", "BR", "kilogram"], "inventory_sha256": "dd421edd535094916c9fbd0359c0395597df5ff2802e26296e2b1a82dcd9ed6f", "metadata_sha256": "41a22487ce26b4a4d6a209fa2c5234e809c18d5edb13952136d09c82fceaa7bf", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "b10d0d5ccad743c7c52c9f237a469391ae646be049aa8349e7e013cb01e8181a",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "electric arc furnace dust", "BR", "kilogram"], "inventory_sha256": "88eddc8cf81324d8440a47b2e0aabe960a70ee453c331188124829fc8ee48cc7", "metadata_sha256": "c8f904ba63134788b68e4001034a94292c9933c09f4fdf0d7ec0dfefc5ece288", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-80deb2131f9756db": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "496ceab1111063b307d93befc8fb9245059206ca00cc40108cdf247e28b51fd2",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "electric arc furnace dust", "RoW", "kilogram"], "inventory_sha256": "dd11e1a4bba88a6be7526a784ae5e226eb7c05788ea57a4425420db65bd9a3e7", "metadata_sha256": "c532e3084a8bb3666bb4a249b6ec3e4e7645b2ae7c048a2d52782be0054f422f", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-4656d121a10c185d": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 24, "production": 1, "technosphere": 18}, "identity": ["clinker production", "clinker", "EC", "kilogram"], "inventory_sha256": "714dbb456954ea45f91c40aaa2309b8061102a6311cd51d638ed6aacac6fc439", "metadata_sha256": "830293767037b18657e7d8225fe87618b90c20b3aac864c593eec2f5cafbec7b", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "d3917bafc374ac83959075a04f3f754d452a831fdc662f7cea5a653630b08063",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "electric arc furnace slag", "EC", "kilogram"], "inventory_sha256": "ee05e5273b6f1d6449798fca277182735ed716047ffcec4acc1a35d363f7995d", "metadata_sha256": "20900cfae97a47995110c700d52ca2568dc1b6c42c6d8fec9c63cde96a36b739", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-04c53d0fdeabfb97": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "674a97592501f0c9f1ab393836233c05ef1329a8bee32e94b310ef8eb60427af",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "electric arc furnace slag", "RoW", "kilogram"], "inventory_sha256": "cf7842946861f9837c3e0d1c4ac1e8dd0182a4f8a37b54381a89d7fa17916716", "metadata_sha256": "5d4760e511adf1548b69be045d9a7505951e0e75582ab7247918b235e135790a", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-f97e8979a6b4194e": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 31, "production": 1, "technosphere": 29}, "identity": ["clinker production", "clinker", "BR", "kilogram"], "inventory_sha256": "dd421edd535094916c9fbd0359c0395597df5ff2802e26296e2b1a82dcd9ed6f", "metadata_sha256": "41a22487ce26b4a4d6a209fa2c5234e809c18d5edb13952136d09c82fceaa7bf", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "34cdfa6ea0c083a0a5d4156188e376e38f4add8e6e20adfc528b2b5086e73487",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "limestone residue", "BR", "kilogram"], "inventory_sha256": "20d7dbab7e6399613089cec3761a24d82cffabb58cae9a11ab7a72f12f66778d", "metadata_sha256": "c825b11db6e797e19be846eb05648b0ed560efd26429f958076eee6fc2d599e0", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-ef24c2fc983dbf38": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "2a383a853575fe8383b16d355e874aaeece59507745c86713a82ba4462bc0ed4",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "limestone residue", "RoW", "kilogram"], "inventory_sha256": "d1e30711e3e45599939314be4f8975eb276cebcf006041b58a013da7460a24ae", "metadata_sha256": "15a66fcfdb3e58192d20d8bf564969db13eea5ab956ad13c8578cece6ccd2756", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-ca535127960ed63a": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 35}, "identity": ["clinker production", "clinker", "CA-ON", "kilogram"], "inventory_sha256": "9efa18ad9688d69ae2f0e06007a90d6715a8f6e6ab7d2202624f77d9f6eba2ba", "metadata_sha256": "96835bf24c0c54f525a3afabc8410a352c57e431dea0563e65e81c7eb67a5263", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "47dfaed9a0d39997d199afc8906fea198753890872e88cddb04e7fb0f8079591",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "mill scale", "CA-ON", "kilogram"], "inventory_sha256": "5a15f6edc3f972e586de9d6ae889827865f48bcb739f35001db7d5ddaec9920b", "metadata_sha256": "d5df77f0e5ea23901d0b79b7447816295cd777ad74ee6ef94ac89b8472a89880", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-737a69cc2f8df042": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "f16789623e09aafd8d669906980855ac4db6bbce70e4890bae876caf72f6b9f5",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "mill scale", "RoW", "kilogram"], "inventory_sha256": "07e77909807920d608baa06a3a3f4ec10a587d43c5904e961c80797071a909f0", "metadata_sha256": "8b0bae001bf9b1f3aeedc7e03c163c1884a7acae8e570c9b42921605783b8de1", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-92823eeae822db4f": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 28, "production": 1, "technosphere": 23}, "identity": ["clinker production", "clinker", "CH", "kilogram"], "inventory_sha256": "fc8778e18447d339a9c72e3f9c6da3a475d0a8c0dffd5e355e2a56ea0b41e344", "metadata_sha256": "952c7557c8bd4914daf8900b3abed3ac5f399b3928447c65425604c070f558b1", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "bc5e0c607a4e6fc5e06a9356ee6a67a7249566e4dd9afb13496d44872ac69ac1",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "pyrite ash", "CH", "kilogram"], "inventory_sha256": "e242986703df9c1e582999f90ec4ab3afd85d0636f5253a74fa1a40f00e8a4de", "metadata_sha256": "b75cfc9101ac909e1994c3221bdc1959fd0109344d443338544abf55d0c205f2", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-9b72c11b79912313": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 45}, "identity": ["clinker production", "clinker", "Europe without Switzerland", "kilogram"], "inventory_sha256": "e007a9d51b13e28f6fd8f79e8633244efdd137e17f3490c0e53b31e5b325b0eb", "metadata_sha256": "bc28d1e4ff550575e44975ad4dbb59ffcfa75648d076fd35db3bd63a2b585f1f", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "cf867ae0a9d2d43bc9cd305cd47c3af238e67e185a5e7bf63e0d0626508425d7",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "pyrite ash", "Europe without Switzerland", "kilogram"], "inventory_sha256": "39f8cb6a0d442de99ee866ece2c074a9837ffd2ada3127d00470320abba8384a", "metadata_sha256": "2c2af6773454d0a5c0f2b4ec7e8d299f1c5217e59e9ecf4b9fd39a9fb6be8b30", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-0d21b492ee5a1dde": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "0553304e9ab6ffc8ba6c9845c39828791b196d4189c8519adab473e22dda0bb0",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "pyrite ash", "RoW", "kilogram"], "inventory_sha256": "6999b24d191d78101c8d853a6dd3403e044bbdaa447b32fcc7dfe6f8a9e76387", "metadata_sha256": "4e2f1f5156931780b9c727557839670b091d78cbbb6bc7df3d63df62a2114b30", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-2fcdbf6e0c918ddc": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 32, "production": 1, "technosphere": 25}, "identity": ["clinker production", "clinker", "US", "kilogram"], "inventory_sha256": "ebdd076b38195f03518e6b4c0bb304c90031bca6fe85381fb7b993c71f19d66a", "metadata_sha256": "4ae5564ed056829474924e208a0d01e26ced698cdf846393821f3ba24c205ae9", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "e67151302e068b07972a5dff714615093513f31a4717de6172fc6ca24767796d",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "pyrite ash", "US", "kilogram"], "inventory_sha256": "8a440da790b3e085f5d73465b13578d18dbca2181bf1fecd21629beba8624bae", "metadata_sha256": "d37b5798603fbde7886971be72cdbb94c33f2eef4f775f3f92a729e44684330b", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-2ed2b090bec55f2d": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 96, "production": 1, "technosphere": 209}, "identity": ["clinker production", "clinker", "RoW", "kilogram"], "inventory_sha256": "28a9eb55579dfcc5edf30a3c04183b8afc05d45de1accfb3b17216bba1a2ce41", "metadata_sha256": "4c2f27826c3115dadad049ba5524110995b50027325afbff94cdcc8a73368c86", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "2efa5fea6409edb4d76101eaf277e060acbacb6f0cd97a784e5ea1722ddba8c2",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production", "zinc slag", "RoW", "kilogram"], "inventory_sha256": "49cccbcc278d1d9489041664ac0641ba97ac73a9d713c64cd78c3686d0dfb39a", "metadata_sha256": "140d1b06a7b415ab6a50ff60a5004255ac52ba7b1241b0a72677faf5aff839e7", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-babd8bde218f10a5": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 49, "production": 1, "technosphere": 39}, "identity": ["clinker production, average", "clinker", "CA", "kilogram"], "inventory_sha256": "892ca6e4011aa2005b7166b71baa2fe0c1ffbefc3534e1d8d63c1ad20e02b237", "metadata_sha256": "42177ab048044402b36f5c160d2e3b907c63d50abd1d94ce7aa07b9dc185ecee", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "d872bf3bbc391e00a3706a877a80454e1617e25eb80e3a2905de8a759488c1ea",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["clinker production, average", "copper slag", "CA", "kilogram"], "inventory_sha256": "11497d733c5ffb24dd9af76484b1a5ec542bc0db9166c5e36d60ff632bd30ef7", "metadata_sha256": "fce4af95481953c908a059d043d0bfa747f6d937dc40b070d0c119e8a20a48cc", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-fb61dedd40dd311d": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"production": 1, "technosphere": 16}, "identity": ["concrete production, 25MPa, for building construction, for interior use, with cement ZN/D, with <30% RC-M aggregates", "concrete, 25MPa", "CH", "cubic meter"], "inventory_sha256": "5a52ae98580526d2c18a151eec87f51ca38daef98394f051303c1d61757affaf", "metadata_sha256": "5dc395d8cc7f7d5e44662cd9926882825fd5ae49e9a2f170d0c7a150c09ad4c8", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "f4f3457e1322e54b827fc6c08c5ca9930c4137d5fdb3a560488b00c77a88b4b1",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["concrete production, 25MPa, for building construction, for interior use, with cement ZN/D, with <30% RC-M aggregates", "waste mixed aggregates, from demolition", "CH", "kilogram"], "inventory_sha256": "185f47e7121cae61ac19365ccf1f133c4ec59431a8da62fb6900a0676d407bfb", "metadata_sha256": "38f2ca9d05ad0bb347fdbef7fe8240d9fb51130b58cfbb9876bac65296e51a14", "reference_outputs": [[-1.0, true]]}}
+    },
+    "bp-e7ba3ba1e46cb181": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"production": 1, "technosphere": 16}, "identity": ["concrete production, 30MPa, for building construction, for interior use, with cement ZN/D, with 30% RC-M aggregates", "concrete, 30MPa", "CH", "cubic meter"], "inventory_sha256": "83ff6fc1b2f2ed47d6186b8a274f5efe2502e20b07803d8ba7cf431b86fcbbe8", "metadata_sha256": "4651e3bde973c5cdaed973c8cfc05c45cd1227860ad0e019b2d6f0fadc8c2277", "reference_outputs": [[1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "mineral residue acceptance handover",
+      "fingerprint": "353de40684927561aa22c4ca0afcf4c1c078b953ea5d1880ae2200bd1d90d01f",
+      "reason": "This exact mineral residue is accepted into a construction-material process. Its negative one-kilogram reference is the only exchange. The paired positive product from the same publisher activity retains the actual manufacturing inventory. Represent only the receiving handover as a positive service per kilogram, with one sign change on the fixed release reference basis. This does not supply the material, grant a credit, model real treatment as impact-free or replace a mixed market, landfill or preprocessing operation. Give each material a distinct endpoint; do not transfer approval to other residues, treatment routes or releases. Evidence: Exact read-only ecoinvent 3.12 cut-off negative receiving reference and the associated positive construction-material inventory.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["concrete production, 30MPa, for building construction, for interior use, with cement ZN/D, with 30% RC-M aggregates", "waste mixed aggregates, from demolition", "CH", "kilogram"], "inventory_sha256": "7746f008f4242be41cd418f5fe91201f0d00fb0e59b4184c192baee6578de5d2", "metadata_sha256": "030802f475112d782d750bc2e2efccca45d5994514557502d58b4077c2620b09", "reference_outputs": [[-1.0, true]]}}
+    },
     "bp-2ae3a8c2223860bc": {
       "confidence": "high",
       "dependency_witnesses": [{"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 10}, "identity": ["autoclaved aerated concrete block production", "autoclaved aerated concrete block", "IN", "kilogram"], "inventory_sha256": "2be91621c2378974abc29e83bc81ddd57841cac9d51f16ac579b5e879cd2d5b0", "metadata_sha256": "f5c0bb98733ebfc29e4319ac98ee7335e54d137da5ab4b2b715d531bdbb0ee35", "reference_outputs": [[1.0, true]], "role": "source"}],

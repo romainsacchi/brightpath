@@ -6588,6 +6588,38 @@ def test_hard_coal_ash_acceptance_flips_the_sign_once_without_approving_markets(
     assert {i.details["disposition"] for i in findings} == {"unresolved"}
 
 
+def test_mineral_residue_handovers_preserve_mass_and_keep_each_residue_distinct():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    keys = [key for key, row in decisions.items() if row.get("family") == "mineral residue acceptance handover"]
+    assert len(keys) == 22
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -n} for n, k in enumerate(keys, 1)))
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    parent, *handover_datasets = result.value.data
+    by_material = {item["reference product"]: item for item in handover_datasets}
+    assert len(by_material) == len(handover_datasets) == 9
+    for n, key in enumerate(keys, 1):
+        decision = decisions[key]
+        exchange = parent["exchanges"][n]
+        material = decision["witnesses"]["source"]["identity"][1]
+        assert (exchange["reference product"], exchange["amount"], exchange["unit"]) == (material, n, "kilogram")
+        handover = by_material[material]
+        assert exchange["input"][1] == handover["code"]
+        assert handover["brightpath_conversion"]["zero_burden"] is True
+        assert [(x["type"], x["amount"]) for x in handover["exchanges"]] == [("production", 1)]
+        (main_product,) = decision["dependency_witnesses"]
+        assert main_product["role"] == "source" and main_product["reference_outputs"] == [[1, True]]
+        assert sum(main_product["exchange_counts"].values()) > 1
+    assert doc.data == before
+
+    other = foreground({**rule("bp-c5407f595d926a99")["source"], "type": "technosphere", "amount": -1})
+    blocked = execute_background_migration(other, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is other
+
+
 @pytest.mark.parametrize(
     "rule_id,reason",
     [

@@ -25512,6 +25512,15 @@ open because they also carry freight and nonempty treatment routes.
 `Ecoinvent 3.9 changes, fly ash as a negative concrete reference <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=61>`_,
 `Ecoinvent 3.12 fly-ash brick production, hard-coal-ash reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/19863/lci>`_.
 
+Twenty-two further acceptance records cover nine distinct mineral residues
+used in clinker, cement and concrete production. Each residue keeps its
+own receiving service so a kilogram of slag does not become a kilogram of
+sludge or demolition aggregate. These helpers contain only a reference
+exchange. The matched construction-material inventories still carry their
+operating exchanges and no freight, fuel substitution, recovery credit or
+standalone waste-treatment approval is added.
+`Ecoinvent 3.11 changes, secondary inputs to clinker production <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=140>`_.
+
 Steel-residue markets and recovery handoffs
 -------------------------------------------
 
