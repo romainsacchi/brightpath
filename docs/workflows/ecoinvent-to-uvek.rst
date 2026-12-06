@@ -17284,10 +17284,21 @@ native UVEK kilogram. The only other explicitly named native anode
 slime comes from Swedish electronic waste and is not an alternative
 for primary copper. The older CLIC screening scores for the Chinese
 tellurium record are not validation of the current strict route.
-The link stays open pending evidence of the native product's
-composition and moisture. No helper can recover that information
-from the allocated resource flows.
+The 3.10 elemental-balance revision corrected exchange amounts and
+properties in the copper chain, including electrorefining inputs and
+slag from slime processing. A shared reference to the older copper
+inventory does not establish that the current products have the same
+composition. The Swiss critical-metals study identifies the raw,
+dewatered slime before acid leaching and distinguishes it from the
+subsequent calcine and telluride. Its process diagram is not a
+specification for the exact UVEK record. The local UVEK reference
+exchange has no composition or moisture properties. The link stays
+open pending an assay or a documented material balance for that
+supplier's kilogram and an explanation of its resource corrections.
+No helper can recover that information from the allocated resource flows.
 `Ecoinvent 3.7 change report, section 7.2.1 and exchange renames <https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=54>`_,
+`Ecoinvent 3.10 change report, copper elemental balancing <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116>`_,
+`Swiss FOEN critical-metals study, Phase II, figure 16 <https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65>`_,
 `Paschalidou et al., section 2.1, raw anode slime <https://doi.org/10.3390/su18126273>`_,
 `Chinese tellurium CLIC record, 16 November 2026 screening <https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/>`_.
 

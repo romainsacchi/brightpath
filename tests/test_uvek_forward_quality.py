@@ -4582,6 +4582,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-28c7b95964b6b9bd", "reject", id="cotton-finishing-includes-dyeing"),
         pytest.param("bp-35d107c23927f323", "reject", id="cotton-finishing-market-includes-dyeing"),
         pytest.param("bp-aa8b741825dce67b", "pending", id="anode-slime-grade-and-allocation"),
+        pytest.param("bp-429ceb894fe308a7", "pending", id="primary-anode-slime-producer-grade"),
         pytest.param("bp-e13cda86901e7d49", "outside_foreground_scope", id="waste-steel-market-unreviewed-retirement"),
         pytest.param("bp-5628eae0217325fa", "outside_foreground_scope", id="single-stroke-unreviewed-use"),
         pytest.param("bp-4e81495c8b5f7c25", "reject", id="market-for-one-stroke-versus-two"),
