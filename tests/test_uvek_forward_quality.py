@@ -16695,3 +16695,46 @@ def test_delivered_clay_kaolin_and_indian_river_sand_cannot_use_old_candidates()
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_single_producer_liquid_chemical_markets_use_reviewed_native_plant_without_helper():
+    endpoints = {
+        "bp-c3b1beea5639b3e3": "Propylene glycol, liquid, at plant",
+        "bp-fc82dcc3d3185026": "Allyl chloride, from reacting propylene and chlorine, at plant",
+        "bp-1de3542379924d2f": "Allyl chloride, from reacting propylene and chlorine, at plant",
+    }
+    amounts = (1.25, 0.75, 2.5)
+    original = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "dose"}
+            for key, amount in zip(endpoints, amounts, strict=True)
+        )
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange, name, amount in zip(parent["exchanges"][1:], endpoints.values(), amounts, strict=True):
+        assert exchange["name"] == exchange["reference product"] == name
+        assert (exchange["amount"], exchange["unit"], exchange["formula"]) == (amount, "kilogram", "dose")
+
+
+def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
+    cases = {
+        "bp-73e8940744b37a10": "native candidate only covers the conventional plant",
+        "bp-19970a05738136f6": "different products",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
