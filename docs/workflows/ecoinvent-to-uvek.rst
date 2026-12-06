@@ -15216,15 +15216,22 @@ carbonate decision.
 `Swedish government inquiry SOU 2008:19, appendix 2, pp. 104–105 <https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/att-slutforvara-langlivat-farligt-avfall-i_gwb319/html/>`_,
 `Rönnskär scrubber design study, sections 2.2.2 and 4.4.1 <https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf>`_.
 
-The six Rönnskär smelter inventories use the same pellet supplier label
-for a negative heat demand. For each metal output, the ratio of the
-published heat and electricity credits matches the original annual
-co-production ratio. The original study allocates by economic value.
-Boliden identifies local district heating as the outlet for recovered
-process heat. The audit asks which allocation or substitution approach
-the later foregrounds intend, and which district heat service the
-credit would displace if retained.
-`Sanjuan-Delmás et al., smelter allocation, SM-C rows 26–27 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+The six Rönnskär metal inventories purchase European gaseous chlorine.
+Their reviewed links use the native European membrane-cell chlorine
+dataset and preserve the total kilograms across the ecoinvent version
+migration split. Approval is limited to those purchases.
+`Sanjuan-Delmás et al., original inventory, SM-B row 71 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`RAWCLIC metal workbooks, row 86 in each of the six metal sheets <https://zenodo.org/records/15075067>`_.
+
+The same six records also carry negative heat and sulphur dioxide
+exchanges. The original study allocates by economic value, so reporting
+these co-products does not establish a substitution credit. The archived
+heat-to-electricity numbers reproduce the original MWh-to-MWh ratio,
+but the archive labels heat in MJ and electricity in kWh. If the original
+energy ratio was intended, the heat amount would need a factor of 3.6.
+The heat and sulphur dioxide exchanges remain blocked pending review of
+both the intended accounting and the products they would displace.
+`Sanjuan-Delmás et al., smelter allocation, SM-C rows 25–27 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Rönnskär heat recovery and district heating <https://www.boliden.com/news/waste-heat-from-boliden-ronnskar-to-heat-over-5000-more-homes/>`_.
 
 The Taranto sinter inventory reports hydrated lime separately from

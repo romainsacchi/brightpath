@@ -2770,6 +2770,125 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sulfur dioxide, liquid",
+        "sulfur dioxide, liquid",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The six negative liquid sulfur dioxide exchanges have the same sulfur dioxide-to-electricity quantity ratio as the original annual co-product outputs. They are not reagent purchases. The original study allocates by economic value and does not establish the product displaced by these negative links. Confirm the later allocation or substitution treatment and the exported SO2 grade before assigning an avoided supplier.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 54,
+          "archived_amount": -0.08145511391389366,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 54,
+          "archived_amount": -0.02443784213810168,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 54,
+          "archived_amount": -0.3184788267654654,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 54,
+          "archived_amount": -7.963510931319651,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 54,
+          "archived_amount": -0.2298071177062115,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 54,
+          "archived_amount": -0.0314616323137283,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-C, rows 25–26)",
+        "https://zenodo.org/records/15075067 (six Rönnskär sheets, rows 114–115)",
+        "https://zenodo.org/records/24278693 (six archived negative sulfur dioxide amounts)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for lubricating oil",
         "lubricating oil",
         "RoW",
@@ -8352,7 +8471,7 @@
         "megajoule"
       ],
       "archived_amount_sign": -1,
-      "basis": "The six Rönnskär records have the same heat-to-power ratio as the original smelter's co-produced energy. The study uses economic allocation and Boliden identifies local district heating as the outlet for recovered process heat. The later RAWCLIC model records a negative small pellet boiler demand. Confirm the intended allocation or substitution approach and, if retaining the credit, which local district heat it displaces.",
+      "basis": "The six Rönnskär records have the same numerical heat-to-power ratio as the original smelter outputs, which are both reported in MWh. The archive labels the unchanged heat numbers megajoules and the electricity numbers kilowatt-hours. If the original ratio was intended, the heat line is missing the kWh-to-MJ factor of 3.6. The original study uses economic allocation, while the archived negative small-pellet-boiler link represents a credit. Confirm the unit and intended allocation or substitution before deciding which local district heat, if any, to displace.",
       "links": [
         {
           "consumer_id": 4505,
