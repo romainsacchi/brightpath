@@ -17065,6 +17065,24 @@ on the refining stage and its shared slag question.
 `IEA PVPS Task 12, Resource Use Footprints of Residential PV Systems, section 2.3 and Appendix A <https://iea-pvps.org/wp-content/uploads/2022/03/Report_IEA_PVPS_T12-22-2022-ResourceUseFootprintsResidentialPV.pdf>`_,
 `Paschalidou et al., sections 2.4 and 2.5 <https://doi.org/10.3390/su18126273>`_.
 
+The ecoinvent 3.7 change report confirms that the earlier
+silver-and-tellurium anode-slime market was the predecessor of the
+current market. The same release revised the copper and slime
+inventories and added gold and selenium to the downstream recovery
+model. This establishes continuity of the supplied material, but not
+continuity of the grade or allocation assumptions. A 2015–2019 survey
+of 18 refineries gives a useful grade benchmark, not an assay of the
+native UVEK kilogram. The only other explicitly named native anode
+slime comes from Swedish electronic waste and is not an alternative
+for primary copper. The older CLIC screening scores for the Chinese
+tellurium record are not validation of the current strict route.
+The link stays open pending evidence of the native product's
+composition and moisture. No helper can recover that information
+from the allocated resource flows.
+`Ecoinvent 3.7 change report, section 7.2.1 and exchange renames <https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=54>`_,
+`Paschalidou et al., section 2.1, raw anode slime <https://doi.org/10.3390/su18126273>`_,
+`Chinese tellurium CLIC record, 16 November 2026 screening <https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/>`_.
+
 The battery, printed-circuit, metal and chemical inventories reuse the
 native aqueous hydrogen peroxide supply for 16 purchases on the active
 peroxide mass basis. The recorded amounts carry forward through the
