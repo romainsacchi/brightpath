@@ -95735,10 +95735,10 @@
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 10},"identity": ["transport, freight, aircraft, dedicated freight, long haul","transport, freight, aircraft, long haul","GLO","ton kilometer"],"inventory_sha256": "e9752bc138759c466b1317dbf7f1096a25844a579e7e7b1a4ff57433344317fc","metadata_sha256": "8a21342b43cbb320207dd108d365cecb869d6a07e9511bc8743e72746f467dc1","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "air freight transport distance class and fleet",
+      "disposition": "reject",
+      "family": "mixed air freight needs a dedicated freighter branch",
       "fingerprint": "7febab2f4d1e22ad890efde364da26bfd2d9938dc518694307cdda21490607b9",
-      "reason": "About 47% of the source freight service uses dedicated cargo aircraft. UVEK models belly cargo carried on passenger aircraft. Evidence is needed for using belly freight to represent the mixed service.",
+      "reason": "Both references measure freight tonne-kilometres, but the global source market has a substantial dedicated cargo fleet. The native candidate allocates passenger flights to belly cargo and cannot represent the dedicated branch. The native candidate lowers the particulate-matter formation score by about 44% in a standalone EF 3.1 screen. Comparison of climate scores alone would miss this difference and does not establish that the two operating models are interchangeable. The public GLEC method supplies separate greenhouse-gas intensities, not the full aircraft, airport, fuel and direct emission inventories needed for a dedicated service helper. Do not replace the market with a pure belly service or scale the latter by a carbon factor. Separate, evidence-backed belly approvals remain unchanged. Evidence: exact local service and market inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf#page=13 (section 5.2 and Table 5.1); https://sri-lci.ecoinvent.org/files/sectorial_report_sri_glo_air_transport_v2.pdf (sections 2–5); https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3_23_10_24_B.pdf#page=93 (air freight default factors).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, aircraft, long haul","transport, freight, aircraft, long haul","GLO","ton kilometer"],"inventory_sha256": "43a9c24530e303e440684276a64919b6a84b69dd5224d79a556977e6fa37a90d","metadata_sha256": "91ff170ed7df26fc4f256938c4a234b2e244a9a91407f7c2d18b6e147209372b","reference_outputs": [[1.0,true]]
         },
@@ -135536,16 +135536,17 @@
       }
     },
     "bp-36e1b201b46ce41c": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["transport, freight, aircraft, belly-freight, very short haul","transport, freight, aircraft, very short haul","GLO","ton kilometer"],"inventory_sha256": "1eb99be645245292c6b3c5228587e590e69523419b5e2f602d9c083a1c7e17cd","metadata_sha256": "d3db771e9cfec76e5196aba7530db77181298eac63a8c62ec08771e6c1a23352","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 10},"identity": ["transport, freight, aircraft, dedicated freight, very short haul","transport, freight, aircraft, very short haul","GLO","ton kilometer"],"inventory_sha256": "fd5998a8c2b846e21f466e55d3d3fac744d4cfc07badb043f142b3022bd81dc7","metadata_sha256": "039e967b46e204a1a09251479978b6e6423267a4d7917c537f7056fd6a9cf214","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "air freight transport distance class and fleet",
+      "disposition": "keep",
+      "family": "predominantly passenger belly cargo on flights below 800 km",
       "fingerprint": "ea51c7893ffda12024c1ab2ae74256d5b34ef3becd9963c86fe9a8ae0956ef58",
-      "reason": "About 10% of the source freight service uses dedicated cargo aircraft. UVEK models belly cargo carried on passenger aircraft. Evidence is needed for using belly freight to represent the mixed service.",
+      "reason": "Both suppliers move one tonne-kilometre by aircraft in the below-800 km class. The 750 km UVEK service is a medium-confidence proxy for this generic market, which is predominantly passenger belly freight. The minor dedicated freighter share is not represented explicitly. In a within-ecoinvent sensitivity check, running the whole market as belly freight changed climate and non-renewable energy by about 3%, and acidification and particulate matter by less than 4%. This does not validate score equivalence: the native climate result is about 11% higher and land use about 80% higher, with different fleet, loading, allocation and airport assumptions. Retain the signed tonne-kilometres without distance rescaling. Do not use this decision to approve dedicated-only freight or the distinct 800–1,500 km source class. Evidence: exact local service and market inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf#page=13 (section 5.2 and Table 5.1); https://sri-lci.ecoinvent.org/files/sectorial_report_sri_glo_air_transport_v2.pdf (sections 2–5); https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3_23_10_24_B.pdf#page=93 (air freight default factors).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, aircraft, very short haul","transport, freight, aircraft, very short haul","GLO","ton kilometer"],"inventory_sha256": "890290a933174c657a21ba1983d698d2a03691b6858c0597ddb9c8de70489aef","metadata_sha256": "3111b269ecf3f5ebad35866bc93375cb0783c782a4bcce1cbf97ef4d3f220d07","reference_outputs": [[1.0,true]]
         },
@@ -135934,10 +135935,10 @@
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 12},"identity": ["transport, freight, aircraft, belly-freight, medium haul","transport, freight, aircraft, medium haul","GLO","ton kilometer"],"inventory_sha256": "8d8bfcaf0d2c035e7d2231efc17d49af626b7ba5513480a141befc663fab79d6","metadata_sha256": "f9528054e0e06c3accd40706f1d07b20c180eb8dc44a77417e969d3aedeaf420","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "air freight transport distance class and fleet",
+      "disposition": "reject",
+      "family": "mixed air freight needs a dedicated freighter branch",
       "fingerprint": "997de7797fbc0c3213e1193fa86fb01d60c479f43e25ddf8fa78fb00d6682a6d",
-      "reason": "About 25% of the source freight service uses dedicated cargo aircraft. UVEK models belly cargo carried on passenger aircraft. Evidence is needed for using belly freight to represent the mixed service.",
+      "reason": "Both references measure freight tonne-kilometres, but the global source market has a substantial dedicated cargo fleet. The native candidate allocates passenger flights to belly cargo and cannot represent the dedicated branch. The native candidate lowers the particulate-matter formation score by about 37% in a standalone EF 3.1 screen. Comparison of climate scores alone would miss this difference and does not establish that the two operating models are interchangeable. The public GLEC method supplies separate greenhouse-gas intensities, not the full aircraft, airport, fuel and direct emission inventories needed for a dedicated service helper. Do not replace the market with a pure belly service or scale the latter by a carbon factor. Separate, evidence-backed belly approvals remain unchanged. Evidence: exact local service and market inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf#page=13 (section 5.2 and Table 5.1); https://sri-lci.ecoinvent.org/files/sectorial_report_sri_glo_air_transport_v2.pdf (sections 2–5); https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3_23_10_24_B.pdf#page=93 (air freight default factors).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, aircraft, medium haul","transport, freight, aircraft, medium haul","GLO","ton kilometer"],"inventory_sha256": "a1221f0c50327b8bba93663874224a9d37f74a3e41e84d03240b9c80d274dcaf","metadata_sha256": "4143f33c22cb1f24db7367b5ee831f03d05b7853ef41a5b318d5882a0b37d38b","reference_outputs": [[1.0,true]]
         },
@@ -599379,10 +599380,10 @@
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 10},"identity": ["transport, freight, aircraft, dedicated freight, very short haul","transport, freight, aircraft, very short haul","GLO","ton kilometer"],"inventory_sha256": "fd5998a8c2b846e21f466e55d3d3fac744d4cfc07badb043f142b3022bd81dc7","metadata_sha256": "039e967b46e204a1a09251479978b6e6423267a4d7917c537f7056fd6a9cf214","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "air freight transport distance class and fleet",
+      "disposition": "reject",
+      "family": "mixed air freight needs a dedicated freighter branch",
       "fingerprint": "4bbe2c4331850fe03f73824bd90af14525db4a54b0b8cd7d4e8075a1017de920",
-      "reason": "About 36% of the source freight service uses dedicated cargo aircraft. UVEK models belly cargo carried on passenger aircraft. Evidence is needed for using belly freight to represent the mixed service.",
+      "reason": "Both references measure freight tonne-kilometres, but the global source market has a substantial dedicated cargo fleet. The native candidate allocates passenger flights to belly cargo and cannot represent the dedicated branch. The source connector combines all four distance classes, including a separate 800–1,500 km class. The native average is dominated by long-haul passenger services, so it also changes the distance distribution. The native candidate lowers the particulate-matter formation score by about 42% in a standalone EF 3.1 screen. Comparison of climate scores alone would miss this difference and does not establish that the two operating models are interchangeable. The public GLEC method supplies separate greenhouse-gas intensities, not the full aircraft, airport, fuel and direct emission inventories needed for a dedicated service helper. Do not replace the market with a pure belly service or scale the latter by a carbon factor. Separate, evidence-backed belly approvals remain unchanged. Evidence: exact local service and market inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf#page=13 (section 5.2 and Table 5.1); https://sri-lci.ecoinvent.org/files/sectorial_report_sri_glo_air_transport_v2.pdf (sections 2–5); https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3_23_10_24_B.pdf#page=93 (air freight default factors).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["transport, freight, aircraft, all distances to generic market for transport, freight, aircraft, unspecified","transport, freight, aircraft, unspecified","GLO","ton kilometer"],"inventory_sha256": "71353ad1f43ac95b87387f478f3babc91bbf3a9ac60a0cd57db002da303274f7","metadata_sha256": "0afbaf28c6ff616bd9e8ca7cdeb84b5dcbb4057fdda74b4f4a156db6aa4f2beb","reference_outputs": [[1.0,true]]
         },

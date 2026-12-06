@@ -7343,6 +7343,37 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_very_short_air_freight_proxy_does_not_extend_to_dedicated_or_other_mixed_flights():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = ("bp-36e1b201b46ce41c", "bp-c3b334e5ce03400a")
+    exchanges = [{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in approved]
+    doc = foreground(*exchanges)
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert doc.data == original
+    freight = [e for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"]
+    assert [(e["name"], e["amount"], e["unit"]) for e in freight] == [
+        ("Transport, aircraft, freight, short-haul", 2.5, "ton kilometer"),
+    ] * len(approved)
+
+    rejected = (
+        "bp-0335e9fcc1357582",
+        "bp-e66a35b79107f770",
+        "bp-372a43969b58923b",
+        "bp-25ba567c5cfa1540",
+        "bp-fdf839a2f647c6a9",
+    )
+    blocked_doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in rejected))
+    result = execute_background_migration(blocked_doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is blocked_doc and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+
+
 def test_hardwood_chip_furnace_does_not_replace_average_storage_market():
     rejected = ("bp-77cadacc4019cd7e", "bp-10f7f3c4e2d48da1", "bp-b77722de6fe8d419")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.2} for key in rejected))

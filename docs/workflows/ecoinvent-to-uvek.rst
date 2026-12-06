@@ -24140,7 +24140,16 @@ below 800 km. The retained links document the different fleets, load and
 emission assumptions, and the way UVEK represents aircraft maintenance
 through additional manufacturing demand. Dedicated cargo links are rejected
 because the UVEK freight model represents cargo carried on passenger flights.
-Mixed freight markets are pending. The airport link is rejected because the
+The generic market below 800 km uses the same UVEK short-haul proxy with
+medium confidence. It mostly carries freight on passenger flights.
+Replacing its smaller dedicated freight share with belly freight in
+ecoinvent changed climate and non-renewable energy scores by about 3%.
+The native proxy still differs in fleet, allocation and airport assumptions,
+including an approximately 80% higher land-use score in the standalone
+comparison. The medium-haul, long-haul and all-distance mixed links are
+rejected because their dedicated freighter share has no equivalent native
+service. The all-distance link also uses a different mix of flight lengths.
+The airport link is rejected because the
 ecoinvent airport bundles lifetime operation and disposal, which UVEK models
 in separate datasets. See the
 `UVEK air transport inventory report, sections 2.2 and 5.2–5.5 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf>`_
