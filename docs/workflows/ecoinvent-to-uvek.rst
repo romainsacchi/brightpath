@@ -18278,6 +18278,22 @@ material and mass basis.
 `ETH wood-to-SNG inventory, Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82>`_,
 `Ma et al., Shandong steel study <https://doi.org/10.1016/j.jenvman.2018.07.027>`_.
 
+The same Shandong inventory (4583) records a separate manganese(III)
+oxide purchase alongside two ferromanganese inputs. BrightPath keeps
+the recorded oxide mass and links it to native UVEK Mn2O3. Both producers
+in the ecoinvent 3.12 global market already match the native roasting
+process at the plant gate. The native model does not supply global
+market freight or reproduce the same regional energy and inputs. A
+16-category screen found that the omitted freight contributes less than
+0.36% to each of the partial steel scores. The supplier change itself
+moves climate change by about -1%, water use by -9% and ionising radiation
+by +30%. These figures compare only matched positive background inputs,
+not full steel footprints. The approval applies only to this recorded
+purchase. It does not confirm the plant's exact commercial grade or
+approve the whole global market. The separate magnesium issue remains.
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 69–71 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses
 secondary copper cathode and keeps separate wire drawing. The SHIFT6m

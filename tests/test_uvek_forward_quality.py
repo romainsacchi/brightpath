@@ -14815,3 +14815,42 @@ def test_scoped_global_ethyl_acetate_purchases_keep_each_solvent_dose(version, s
         issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in blocked.report.issues
     )
+
+
+def test_shandong_manganese_oxide_uses_native_mn2o3_without_changing_the_dose():
+    key = "bp-853511a523eb9ea1"
+    (scope,) = uvek_quality.load_uvek_quality_review()["decisions"][key]["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    original = foreground().replace(
+        context=InventoryContext(
+            FormatProfile("brightway_excel"), BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+        ),
+        data=[
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(key)["source"], "type": "technosphere", "amount": 0.0069},
+                ],
+            }
+        ],
+    )
+    catalog = PackageCatalogProvider()
+    before = deepcopy(original.data)
+    converted = execute_background_migration(
+        original, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert converted.succeeded, [(issue.code, issue.message) for issue in converted.report.issues]
+    _, purchase = converted.value.data[0]["exchanges"]
+    assert purchase["name"] == purchase["reference product"] == "Manganese oxide (Mn2O3), at plant"
+    assert (purchase["location"], purchase["unit"], purchase["amount"]) == ("CN", "kilogram", 0.0069)
+    assert original.data == before
+
+    other_buyer = original.replace(data=[{**before[0], "code": "different-manganese-oxide-purchase"}])
+    blocked = execute_background_migration(other_buyer, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is other_buyer and not blocked.report.changes
+    assert any(
+        issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )

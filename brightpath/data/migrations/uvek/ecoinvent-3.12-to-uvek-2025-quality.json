@@ -1,5 +1,196 @@
 {
   "decisions": {
+    "bp-853511a523eb9ea1": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 62
+          },
+          "identity": [
+            "manganese(III) oxide production",
+            "manganese(III) oxide",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "35d9ff7d2fc388f77b7413966dd373f0a4eed1ae08d4d3031a3e85b3554f6d5b",
+          "metadata_sha256": "e80baed075da696c8a80fa2bf423b27e5ba4ae8268f8b2bc4639c61bd441e58d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "manganese(III) oxide production",
+            "manganese(III) oxide",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "2bc92ce392a218fde2a9e232faeb92d8fad5d3e9cf62256c34bda86a89d149a4",
+          "metadata_sha256": "f3950884d9d702555fa4a5d1eca1f84b709b833a11955f2498a120021bf08c90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
+          "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market group for transport, freight, lorry, diesel, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
+          "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, sea, container ship, heavy fuel oil",
+            "transport, freight, sea, container ship, heavy fuel oil",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
+          "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb",
+          "metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Scoped manganese(III) oxide purchase in Shandong steel",
+      "fingerprint": "dde04122dfd1bbd6c7196b8a1551e416370fb102b7dc80e2cf54d030b98d65ab",
+      "foregrounds": [
+        {
+          "code": "rawclic-reviewed-0259",
+          "identity": [
+            "refining of steel in shandong, china",
+            "steel",
+            "CN-SD",
+            "kilogram"
+          ]
+        }
+      ],
+      "reason": "The archived Shandong steel workbook row 71 buys manganese(III) oxide by compound mass, separately from the two ferromanganese inputs. Keep that authored chemical and quantity, not an inferred manganese ore, manganese dioxide or alloy. No plant assay or particular commercial grade is confirmed. Both regional producers feeding the exact global 3.12 cut-off market already have verified plant-gate correspondences to the same native Mn2O3 produced by roasting concentrate. The native model is CN-labelled, patent-based and has different regional energy and upstream inputs. It omits the global market delivery. The omitted freight is less than 0.36% of each of the 16 screened Shandong positive-input scores. The native substitution changes those partial scores by about -1.2% for climate change, -8.9% for water use and +30% for ionising radiation. These are sensitivity results for matched positive background inputs, not a comparison of complete steel footprints or proof of impact equivalence. Approve use of the native material only for this archived Shandong foreground, without an assumed freight helper. No other manganese exchanges or supplier approvals change. Evidence: https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong rows 69–71) | https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/ (CLIC 4583) | Exact local ecoinvent 3.12 cut-off market and both producers, exact UVEK 2025 Mn2O3 producer, and a read-only 16-category EF 3.1 positive-background-input screen.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for manganese(III) oxide",
+            "manganese(III) oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "4320ca6be2127da2ddae14428f79da678237469276faeab7a2010ce6b5c83cec",
+          "metadata_sha256": "446a376a4d627e17853af58881b2002ce1ef1fd34af8f6e0c0a60c923ed2076a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Manganese oxide (Mn2O3), at plant",
+            "Manganese oxide (Mn2O3), at plant",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "779ba28cabe9a2cd44bcbda915ab360b6340bb1f6733a0f6cb0f3c41506c4609",
+          "metadata_sha256": "cc100df548ec2b54c7258e1525d3ca2ca47aae6ad030fb4820ebdb6eb282318a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-a526637dbb91dc55": {
       "dependency_witnesses": [
         {
