@@ -262,11 +262,6 @@ def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references()
         "bp-b64925fd304386a4",
         "bp-ddc8945d9e126129",
         "bp-23c4138b6cbaf174",
-        "bp-2a9bf2e65093ff5e",
-        "bp-b8d55e82354006e5",
-        "bp-44816f7ea7619c2c",
-        "bp-f2002b0b120cade1",
-        "bp-d2bf06c3fd992ac5",
         "bp-e8bfc6aa2675a27f",
         "bp-892292079acb28f3",
         "bp-8a33b5519c9fefc1",
@@ -289,6 +284,63 @@ def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references()
         ]
         assert exchange["amount"] == i
     assert doc.data == before
+
+
+def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
+    keys = (
+        "bp-054ee08b911dedc4",
+        "bp-8ae068099d4df9dd",
+        "bp-2a9bf2e65093ff5e",
+        "bp-44816f7ea7619c2c",
+        "bp-61ddaa84c67b44b5",
+        "bp-a0fca8088246a261",
+        "bp-b8d55e82354006e5",
+        "bp-d2bf06c3fd992ac5",
+        "bp-dbd7f297e47be6e9",
+        "bp-f2002b0b120cade1",
+        "bp-24b7150da059f09b",
+        "bp-5b8870937f5c5812",
+    )
+    resin = ["Polystyrene, expandable, at plant"] * 2 + ["RER", "kilogram"]
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    for key in keys:
+        decision = decisions[key]
+        assert decision["disposition"] == "reject"
+        assert any(w["identity"] == resin and w["role"] == "target" for w in decision["dependency_witnesses"])
+    demands = {key: {**rule(key)["source"], "type": "technosphere", "amount": 1} for key in keys}
+    doc = foreground(*demands.values())
+    fields = ("name", "reference product", "location", "unit")
+    for key, code, exchange_identity in (
+        (
+            "bp-24b7150da059f09b",
+            "55de5042e33c01694ad578b0abaa1ea0",
+            ("perovskite wafer cleaning", "perovskite wafer, cleaned", "DE", "square meter"),
+        ),
+        (
+            "bp-5b8870937f5c5812",
+            "726ddbeec5aa409d8dc4f0862f2869dd",
+            ("direct air capture system, sorbent-based, 100ktCO2", "direct air capture system", "RER", "unit"),
+        ),
+    ):
+        identity = dict(zip(fields, exchange_identity, strict=True))
+        doc = doc.replace(
+            data=[
+                *doc.data,
+                {
+                    **identity,
+                    "code": code,
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, dict(demands[key])],
+                },
+            ]
+        )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes and doc.data == before
+    assert {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.details.get("disposition") == "reject"
+    } == set(keys)
 
 
 def test_reviewed_heat_references_keep_useful_megajoules_without_another_profile_fallback():
@@ -10165,7 +10217,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-cdf8909801f26981", 2, "Rock wool, packed, at plant", 10),
         ("bp-2e7ddf81cc3b0901", 2, "Plywood, outdoor use, at plant", 3),
         ("bp-faac75627a6aa952", 1.2, "Alkyd paint, white, 60% in H2O, at plant", 3),
-        ("bp-5b8870937f5c5812", 2, "Polystyrene foam slab, market mix, at regional storage", 1),
         ("bp-0a7001a49cb20a0f", 1.2, "Alkyd paint, white, 60% in solvent, at plant", 2),
         ("bp-f6f59e6dec650096", 2, "Aluminium, secondary, from old scrap, at plant", 9),
         ("bp-491823c78ac7cf2d", -2, "Disposal, concrete, 5% water, to construction waste landfill", 5),
@@ -10423,7 +10474,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-1386bf062baff22f", 2, "Packaging, corrugated board, mixed fibre, single wall, at plant", 33),
         ("bp-a565c3865fb33f66", 2, "EUR-flat pallet", 2),
         ("bp-533134d2fbe5ce77", 2, "Ethanol from ethylene, at plant", 8),
-        ("bp-24b7150da059f09b", 2, "Polystyrene foam slab, at plant", 1),
         ("bp-3061ee8db0089307", -2, "Disposal, expanded polystyrene, 5% water, to municipal incineration", 1),
         ("bp-f81d1bb7e5bd73d9", -2, "Disposal, packaging cardboard, 19.6% water, to municipal incineration", 11),
         ("bp-692c847ae507b0de", -2, "Disposal, building, polyethylene/polypropylene products, to final disposal", 8),
@@ -15188,7 +15238,6 @@ def test_refrigerant_waste_review_keeps_venting_and_hazardous_incinerator_gate()
         ("bp-4460a6ac3f5e4c5c", "Polypropylene, granulate, at plant", "RER", "kilogram"),
         ("bp-e7d2c2cbd99a3a86", "Polyethylene terephthalate, granulate, bottle grade, at plant", "RER", "kilogram"),
         ("bp-48a75853414a7d9f", "Aluminium oxide, at plant", "RER", "kilogram"),
-        ("bp-dbd7f297e47be6e9", "Polystyrene, extruded (XPS), HFC-134a blown, at plant", "RER", "kilogram"),
         ("bp-abec815d7f125535", "Water supply network", "CH", "kilometer"),
         ("bp-b74fcabe43dda1b4", "Electricity, low voltage, at grid", "CA", "kilowatt hour"),
         ("bp-3f45fa073edba76d", "CEM II, A cement, at plant", "CH", "kilogram"),

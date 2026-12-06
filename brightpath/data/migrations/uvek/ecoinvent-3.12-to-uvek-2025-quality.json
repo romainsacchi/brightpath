@@ -18688,10 +18688,14 @@
       }
     },
     "bp-054ee08b911dedc4": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "expanded polystyrene foam recycled content",
       "fingerprint": "b46952601569726d7bf60a4cd1e0e6ccd61df81a14f8da10aca6fbd33da3670d",
-      "reason": "Both inventories supply the same slab density and 45% recycled content. The source uses a global collected scrap market. UVEK uses a Swiss scrap reference linked to recovered building insulation. The equivalence of the scrap supply and collection remains open.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: Both inventories supply the same slab density and 45% recycled content. The source uses a global collected scrap market. UVEK uses a Swiss scrap reference linked to recovered building insulation. The equivalence of the scrap supply and collection remains open. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 26},"identity": ["polystyrene foam slab production, 45% recycled","polystyrene foam slab","RoW","kilogram"],"inventory_sha256": "88f30e91a7729e9cddcb47252f5a5cda9179742802b3021d13acf396df374913","metadata_sha256": "82ddca8797c4200b898f6f7b59c07ec8c564f8a4d6bfd806751f6cabbf64ec2d","reference_outputs": [[1.0,true]]
         },
@@ -96543,19 +96547,14 @@
       }
     },
     "bp-24b7150da059f09b": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "perovskite wafer cleaning and packaging",
-      "fingerprint": "7460a50124bd3362233c0536a29a06e9d358814661b4fc192eb9a7e44c8628be",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (CLIC archive record 338)",
-        "Exact UVEK 2025 and ecoinvent 3.12 cut-off reference flow and functional scope"
-      ],
-      "foregrounds": [
-        {"code": "55de5042e33c01694ad578b0abaa1ea0","identity": ["perovskite wafer cleaning","perovskite wafer, cleaned","DE","square meter"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "reason": "The wafer-cleaning inventory uses finished polystyrene foam slab for wafer packaging. The native European producer combines expandable polystyrene with foaming and supplies the finished EPS slab. Use the original packaging mass and keep its waste as a separate treatment. The European production model and plant-gate boundary differ from the global delivered market.",
+      "disposition": "reject",
+      "family": "perovskite wafer cleaning and packaging",
+      "fingerprint": "7460a50124bd3362233c0536a29a06e9d358814661b4fc192eb9a7e44c8628be",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The wafer-cleaning inventory uses finished polystyrene foam slab for wafer packaging. The native European producer combines expandable polystyrene with foaming and supplies the finished EPS slab. Use the original packaging mass and keep its waste as a separate treatment. The European production model and plant-gate boundary differ from the global delivered market. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for polystyrene foam slab","polystyrene foam slab","GLO","kilogram"],"inventory_sha256": "eb2f6366dcf80642f50a3620564b65187f66dbc20a1f3202de9793253fcc0bc5","metadata_sha256": "230aa1e0111c51c1ea19bd27fd449ab8f4c11e6df11292ed2d5a06aad2a5fc20","reference_outputs": [[1.0,true]]
         },
@@ -109032,11 +109031,14 @@
       }
     },
     "bp-2a9bf2e65093ff5e": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "0e5de8263646f835b538bc33258347b87369ec18006532129b294251ff102c77",
-      "reason": "The RoW producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. Native material supply, grid, freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The RoW producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. Native material supply, grid, freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 22},"identity": ["polystyrene production, extruded, CO2 blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "0b7dcd66b6b57251f4d89dbd5016c1ede5f3d2d7c01cae277050a9f109bc2b62","metadata_sha256": "02b3fda27bf25950c474bb4059ace22ad447218f1272797d7c37a1ab2a20850f","reference_outputs": [[1.0,true]]
         },
@@ -171407,11 +171409,14 @@
       }
     },
     "bp-44816f7ea7619c2c": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "dcc38621e77cf01d1387be88010d12f212ed09f25ddd1fad940492f8d653a6a7",
-      "reason": "The RoW producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional inputs, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The RoW producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional inputs, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 21},"identity": ["polystyrene production, extruded, HFC-134a blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "34e773594e0b2fc1a775c8891cb6015a002c3431a024559f8742a5b18635ebc6","metadata_sha256": "46a04b1e3bea4d54cc1223c28a443ed16bde4b97efd409448e3ff2a011d7f87c","reference_outputs": [[1.0,true]]
         },
@@ -225836,15 +225841,16 @@
       }
     },
     "bp-5b8870937f5c5812": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "expanded polystyrene insulation board",
-      "fingerprint": "bf2e0bdf10b8eef94a0c01798e814921ddfa9af68e2ca0b1e2662e732308665f",
-      "foregrounds": [
-        {"code": "726ddbeec5aa409d8dc4f0862f2869dd","identity": ["direct air capture system, sorbent-based, 100ktCO2","direct air capture system","RER","unit"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Polystyrene foam slab, at plant","Polystyrene foam slab, at plant","RER","kilogram"],"inventory_sha256": "1283b8172c56a7632cc6a4939ed38b79b9915ba2da5b06d640bfaea17c5ac144","metadata_sha256": "fae7655181847f405b0f1a4dd8f8ac9a4650af816864408581667ba2c63612d0","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "reason": "The sorbent capture plant uses a mass of perimeter insulation board in its process unit. The Swiss supplied foam slab includes expanded polystyrene granulate, board manufacture, packing and regional freight. Preserve the board mass. The native EPS grade differs in thermal conductivity and density and uses its own regional distribution. The CLIC inventory specifies no installed area or equivalent thermal resistance.",
+      "disposition": "reject",
+      "family": "expanded polystyrene insulation board",
+      "fingerprint": "bf2e0bdf10b8eef94a0c01798e814921ddfa9af68e2ca0b1e2662e732308665f",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The sorbent capture plant uses a mass of perimeter insulation board in its process unit. The Swiss supplied foam slab includes expanded polystyrene granulate, board manufacture, packing and regional freight. Preserve the board mass. The native EPS grade differs in thermal conductivity and density and uses its own regional distribution. The CLIC inventory specifies no installed area or equivalent thermal resistance. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for polystyrene foam slab for perimeter insulation","polystyrene foam slab for perimeter insulation","GLO","kilogram"],"inventory_sha256": "475de11c9f46fac52872e6ec6bd02d943113c6e6d3f6db7fdb8418d3d5e1a112","metadata_sha256": "96b9db47d5bd8056b2211314cbdd5514f9788c46ccd6acba9eea952e48014e80","reference_outputs": [[1.0,true]]
         },
@@ -239603,7 +239609,6 @@
       }
     },
     "bp-61ddaa84c67b44b5": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetone, liquid","acetone, liquid","RER","kilogram"],"inventory_sha256": "537eff1508e2fd7a5c2a0d74e5dd794949be53a1ee50d1b03c9498dc23ab4e89","metadata_sha256": "b675eb5ca46a00a26697e8653c891dc332a8896b82d2d18e123e3bec5a69feae","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -239622,10 +239627,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "European XPS foam production",
       "fingerprint": "71b55ae00373dff25d82529aa3c8db56e944386da1c6d161ed159dc6e36390e6",
-      "reason": "Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of acetone and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of acetone and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 9},"identity": ["polystyrene production, extruded, CO2 blown","polystyrene, extruded","RER","kilogram"],"inventory_sha256": "2948822e965d9ec4e1e5dc41b14899586fc30c44b8d8fef611ed92fb3a611a5a","metadata_sha256": "7474787d35ff7c1e6168108fb5cb03d9060cd75be5a4d481ad4254a3eedc1040","reference_outputs": [[1.0,true]]
         },
@@ -338978,10 +338983,14 @@
       }
     },
     "bp-8ae068099d4df9dd": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "expanded polystyrene foam recycled content",
       "fingerprint": "9b5aad4ef79af740e47a0a90f3c477d732c2247deefa1ef37119cb559cff0a61",
-      "reason": "Both references supply expanded polystyrene slab from primary resin. The source uses non-European resin and the global foaming service. The suitability of the European feedstock and foaming model for that region still needs evidence.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: Both references supply expanded polystyrene slab from primary resin. The source uses non-European resin and the global foaming service. The suitability of the European feedstock and foaming model for that region still needs evidence. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["polystyrene foam slab production","polystyrene foam slab","RoW","kilogram"],"inventory_sha256": "d2b2f4b20192b404bd6d25055ac0043cf7ce02fb7db8abf46ef3671c60fa9181","metadata_sha256": "d32c1b3973c0eeef42e603011d6c924c2998735c764576843fdbe89a09db5732","reference_outputs": [[1.0,true]]
         },
@@ -389484,7 +389493,6 @@
       }
     },
     "bp-a0fca8088246a261": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for 1,1-difluoroethane","1,1-difluoroethane","GLO","kilogram"],"inventory_sha256": "2612f1ca501c67adea44074942fd3b88280981c5786a3a0b5c6007ed487b2fee","metadata_sha256": "882cb929b360183089b7c2d1049922254286a7ca41e9e4fbd8d1cd6e653d02a6","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -389499,10 +389507,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "European XPS foam production",
       "fingerprint": "72c5d34cbb05c12c6799744c3852f36865c1ff6203a51183c9f2e8f34b29c5af",
-      "reason": "Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of the blowing agent and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of the blowing agent and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["polystyrene production, extruded, HFC-152a blown","polystyrene, extruded","RER","kilogram"],"inventory_sha256": "44c49dd92bcaaeb1080db7bf77a2bec049f080f609971aeee22c0d7cd947e846","metadata_sha256": "127fa2b4ec8b3c9f48e22d720854eba70bd73b1bf30ee32862ba931e8bc3d00c","reference_outputs": [[1.0,true]]
         },
@@ -444127,11 +444135,14 @@
       }
     },
     "bp-b8d55e82354006e5": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "eccbe28421a83c122259e9a5067a8dab20f268832ce95b70f67e2603917b0dd3",
-      "reason": "The Quebec producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. It does not reproduce the Quebec grid or resin supply. Native freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The Quebec producer retains the same CO2-blown uncut extrusion, resin, blowing agents, electricity and direct releases as the reviewed source design. Reuse the matching European production proxy. It does not reproduce the Quebec grid or resin supply. Native freight, water return and waste heat reporting differ. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-61ddaa84c67b44b5. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 9},"identity": ["polystyrene production, extruded, CO2 blown","polystyrene, extruded","CA-QC","kilogram"],"inventory_sha256": "b585542382616cb6a970906ff76c2a935249f775d8449e30bf6971a08c2203af","metadata_sha256": "1908db115e3812dd3996ca5387eea3b9cd3ee1ef98c7e5a3fd90f063e045cff1","reference_outputs": [[1.0,true]]
         },
@@ -504126,11 +504137,14 @@
       }
     },
     "bp-d2bf06c3fd992ac5": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "f569f27d6d98523d51fe543c23b9e3a2adf434dbdb95111312423d3cf4da0ceb",
-      "reason": "The RoW producer retains the same HFC-152a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional suppliers, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-a0fca8088246a261.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The RoW producer retains the same HFC-152a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses different regional suppliers, freight and water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-a0fca8088246a261. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 20},"identity": ["polystyrene production, extruded, HFC-152a blown","polystyrene, extruded","RoW","kilogram"],"inventory_sha256": "b435bb5edbf6098fd93c4ba8e6bce2e0f2f6981abf27231846f18be357578907","metadata_sha256": "5437d3b2c3c51072425c686c3016547876f0288f41246245dad4ada4b9f9c01e","reference_outputs": [[1.0,true]]
         },
@@ -524888,7 +524902,6 @@
       }
     },
     "bp-dbd7f297e47be6e9": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polystyrene, expandable","polystyrene, expandable","RER","kilogram"],"inventory_sha256": "05f5bff392bc3b57275af12a117b037f4f7e351b36f550fb405b5ab876c7ab54","metadata_sha256": "9f53686387efebb3eccc632f61fe99455bb79c5ebfe8862017b24ded62be1e89","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -524903,10 +524916,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "European XPS foam production",
       "fingerprint": "964aa865d446d38dc0319d5bc07b779ba0ea73eacdb95b8cb2458d6f1c3c1fbb",
-      "reason": "Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of the blowing agent and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: Both European inventories supply extruded polystyrene from the same documented blowing-agent process and exclude cutting. Resin, blowing agents and electricity agree per kilogram, as do the reported releases of the blowing agent and styrene. UVEK uses different linked suppliers and freight, changes the compartment split of returned water and reports waste heat. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["polystyrene production, extruded, HFC-134a blown","polystyrene, extruded","RER","kilogram"],"inventory_sha256": "bc405821f6556d86f6a388e492ebb8bc7e788bf163181f07671cae0d0211ac7b","metadata_sha256": "9f4cfa950e20d1e38efa41e8d89a11fa6c53804bd66828044003a73aff1c0aec","reference_outputs": [[1.0,true]]
         },
@@ -577397,11 +577410,14 @@
       }
     },
     "bp-f2002b0b120cade1": {
-      "confidence": "medium",
-      "disposition": "keep",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 453,"production": 1,"technosphere": 10},"identity": ["Polystyrene, expandable, at plant","Polystyrene, expandable, at plant","RER","kilogram"],"inventory_sha256": "353f7077a8dc92d08ceb6f12d15125f5a3016056f824cc1a27795a8616acc20d","metadata_sha256": "38357d0171307cab2fe5793b9269c27cae84fcd6c4dca0f99039a926171005b6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
       "family": "extruded polystyrene foam and blowing agent",
       "fingerprint": "58c7a24115c42b4c7cc0cf964b177b4071bf07737f37e09e1b49c120ce4fef29",
-      "reason": "The Quebec producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses European inputs, different freight, and its own water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9.",
+      "reason": "The exact UVEK candidate uses expandable polystyrene resin as a principal material input. The linked native resin inventory records an unreconciled release of over sixteen cubic metres of water to air per kilogram of resin. This is an upstream physical inventory anomaly, not a consequence of BrightPath scaling, a foam density difference, or a choice of impact method. The matching public resin profile and the local inventory do not justify a guessed unit correction. Block this replacement until a corrected resin inventory or a defensible foam supplier is available. Prior comparison before the resin check: The Quebec producer retains the same HFC-134a-blown uncut extrusion, resin, blowing agent, electricity and direct releases as the reviewed source design. UVEK preserves the blowing-agent grade and its manufacturing releases but uses European inputs, different freight, and its own water and heat reporting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing European decision bp-dbd7f297e47be6e9. Evidence: exact local UVEK 2025 expandable resin and foam product links; https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and release sections); https://www.volca.run/reliability/published/v0.16.1/bafu-2025-v1/ecological-scarcity-2021/water-resources--evaporated/ (independent check flags the same native resin).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["polystyrene production, extruded, HFC-134a blown","polystyrene, extruded","CA-QC","kilogram"],"inventory_sha256": "902cafc0b9e0b2bce803335b6c0cfd0b0738217105bc567710d5866961b94445","metadata_sha256": "012ea5e504e596d0669ea225ac820c6493da3e17eb6b876f139211d0c6a7216a","reference_outputs": [[1.0,true]]
         },
