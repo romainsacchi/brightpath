@@ -415,13 +415,32 @@ def _identity(record):
     return name, product, location, _canonical_unit(unit)
 
 
-def reviewed_candidates(resource, source):
-    """Index the operation and rule selected for the exact source release."""
+def reviewed_candidates(resource, source, *, identities=None):
+    """Index the exact release's candidate rules, optionally for the requested suppliers only."""
+    operations = ("replace", "delete", "disaggregate")
+    if identities is not None:
+        identities = set(identities)
+        # Filter before choosing profile-specific signs, including replacements that
+        # become deletions. Match units after selection so aliases behave the same.
+        prefixes = {identity[:3] for identity in identities}
+        resource = {
+            **resource,
+            **{
+                operation: [
+                    rule
+                    for rule in resource.get(operation, ())
+                    if _technosphere_identity(rule["source"])[:3] in prefixes
+                ]
+                for operation in operations
+            },
+        }
     selected = select_profile_sign_rules(resource, source)
     index = defaultdict(list)
-    for operation in ("replace", "delete", "disaggregate"):
+    for operation in operations:
         for rule in selected.get(operation, ()):
-            index[_identity(rule["source"])].append((operation, rule))
+            identity = _identity(rule["source"])
+            if identities is None or identity in identities:
+                index[identity].append((operation, rule))
     return index
 
 
@@ -535,7 +554,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
     issues = []
     native_alternatives, approved_recipes = {}, {}
     if used:
-        index = reviewed_candidates(resource, source)
+        index = reviewed_candidates(resource, source, identities=used)
         decisions = load_uvek_quality_review()["decisions"]
         for identity, uses in used.items():
             candidates = index.get(identity, ())

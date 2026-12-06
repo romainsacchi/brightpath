@@ -392,6 +392,42 @@ def test_generic_dried_paddy_does_not_replace_regional_farming_or_basmati():
     } == set(rejected)
 
 
+def test_candidate_filter_keeps_profile_deletions_and_same_identity_ambiguity():
+    source = {"name": "Supplier", "reference product": "Material", "location": "GLO", "unit": "kg"}
+    requested = ("Supplier", "Material", "GLO", "kilogram")
+    delete = {
+        "id": "profile-deletion",
+        "source": source,
+        "reference_flow_sign_review": {
+            "evidence": [],
+            "profiles": [
+                {
+                    "source_profile": {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"},
+                    "operation": "delete",
+                    "review_ref": "approved",
+                }
+            ],
+        },
+    }
+    resource = {
+        "replace": [delete, {**delete, "id": "second", "reference_flow_sign_review": {}}],
+        "delete": [{"id": "wrong-unit", "source": {**source, "unit": "megajoule"}}],
+        "disaggregate": [{"id": "different-supplier", "source": {**source, "name": "Other supplier"}}],
+    }
+    before = deepcopy(resource)
+    for profile in (UVEK_IMPORT_SOURCE, TechnosphereProfile("ecoinvent", "3.11", "cutoff")):
+        all_candidates = uvek_quality.reviewed_candidates(resource, profile)
+        filtered = uvek_quality.reviewed_candidates(resource, profile, identities={requested})
+        assert filtered == {requested: all_candidates[requested]}
+        assert len(filtered[requested]) == 2
+    assert all_candidates[requested][0][1]["reference_flow_sign_review"]["status"] == "unresolved"
+    assert uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE, identities={requested})[requested][-1] == (
+        "delete",
+        {"id": "profile-deletion", "source": source, "approved_omission": True, "review_ref": "approved"},
+    )
+    assert resource == before
+
+
 def test_reviewed_heat_references_keep_useful_megajoules_without_another_profile_fallback():
     keys = ("bp-258dc65ea1d5be21", "bp-beb4404bd4a00452")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3.5} for key in keys))
