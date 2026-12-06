@@ -92,6 +92,14 @@ def test_regional_industrial_producers_keep_grade_and_coproduct_reference():
         "bp-2e53b9a2c67e0ed8",
         "bp-570069ce5c01b6d1",
         "bp-5047164bcd4ffcca",
+        "bp-e65b4653a6dc5bc9",
+        "bp-011ffba3405f116e",
+        "bp-cd6c70896dbe1312",
+        "bp-cfcd8036baf24c1f",
+        "bp-6d707cf18634a914",
+        "bp-ae54cc43760717bb",
+        "bp-d3645ef7bdd6aea6",
+        "bp-5ac814935391dd7b",
     )
     fields = ("name", "reference product", "location", "unit")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

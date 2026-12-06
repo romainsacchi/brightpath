@@ -23640,6 +23640,19 @@ native supplier changes the ester or drops freight of the finished product.
 Methyl methacrylate stays open until the native profile's treatment of the
 two acid recovery routes is verified.
 
+Eight further regional production and service links reuse reviewed native
+suppliers. Two cover construction of a fertiliser-grade phosphoric acid
+factory and a sewage-sludge digester, not their operation. Two cover
+offset and gravure box converting and keep carton-board stock separate.
+The four remaining links cover sodium cyanide, ethylene bromide, ethylene
+carbonate and ferric chloride at the plant. The ferric chloride kilogram
+is active material in a 40 percent solution, not a kilogram of solution.
+The exact ecoinvent regional variants had the same input totals by
+commodity and the same direct releases as their reviewed counterparts.
+The UVEK suppliers retain their own regional materials, utilities,
+freight and treatment assumptions. These decisions do not extend to
+delivered markets or add any helper inventories.
+
 The global ethyl acetate market remains blocked for CLIC 342 (perovskite
 cell deposition) and 3925 (laboratory ionic liquid). The four exchanges
 buy positive kilograms of the same solvent. The laboratory workbook

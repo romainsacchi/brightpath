@@ -2160,10 +2160,11 @@
       }
     },
     "bp-011ffba3405f116e": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "digester construction supply geography under review",
       "fingerprint": "382181b7bf273249add95491b8c7e574424563fa838279f15f5f161eca004b18",
-      "reason": "The rest-of-world construction uses the same digester design and operating life as the Swiss UVEK plant. Its cement and other construction inputs come from local or regional markets. The suitability of replacing those supply locations is still uncertain.",
+      "reason": "The RoW construction retains the Swiss sewage-sludge digester design, grouped bill of materials and plant and machinery lifetimes. The native reference is one completed digester, not sludge treatment or biogas output. Swiss construction materials, freight and end-of-life routes differ from the source regional supply mix. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-4b7cc587c6504360.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge","RoW","unit"],"inventory_sha256": "b6d6ef191bede65a497f6c460091687b7a9a5849e3d88dfbe663987a58b748f5","metadata_sha256": "9dc432aa7648197e40e6ee6383b927480c392e4b45791fb2bb1d22fc46784f1e","reference_outputs": [[1.0,true]]
         },
@@ -211491,10 +211492,11 @@
       }
     },
     "bp-5ac814935391dd7b": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "active ferric chloride and solution concentration",
       "fingerprint": "c0ebb9f9014faaeb637577ff6d96a5143836c9670643b6de5699af77ee85a830",
-      "reason": "Both references supply the same active ferric chloride. The source specifies a distinct regional process or delivered market. The Swiss manufacturing and final delivery proxy still needs evidence.",
+      "reason": "The RoW producer retains the Swiss reference model for a positive kilogram of active iron(III) chloride supplied as a 40 percent aqueous solution. Iron scrap, gaseous chlorine and hydrochloric acid serve the same process functions. Swiss sourcing, freight and sludge treatment differ from the source. No concentration multiplier or downstream delivery is justified. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-d2870068e3b700cf.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 22},"identity": ["iron(III) chloride production, product in 40% solution state","iron(III) chloride, without water, in 40% solution state","RoW","kilogram"],"inventory_sha256": "0a4aae7fcf0c566b74d8d4f6cd0b0453ceeb0a114d2e5d7f28da7b61546cbb33","metadata_sha256": "4c5d970fbb9c5044f01c0d4afd668eefd7b42005bce770bf98ece045ed09c940","reference_outputs": [[1.0,true]]
         },
@@ -256879,10 +256881,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical production at the plant",
       "fingerprint": "4fc2dbb0caa76a2b6e4a1183112a3ee775c63ae18f10871a7ca0f30336f8b3e7",
-      "reason": "Both supply sodium cyanide at the plant. The primary reactant inputs agree in function. Energy, freight and coefficients differ. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The RoW producer retains the documented cyanide neutralisation route using hydrogen cyanide and sodium hydroxide and supplies the same positive kilogram of sodium cyanide at the plant. The European native inventory has different reagent sources, electricity, heat, freight and wastewater assumptions. It is not a delivered market or a cyanide solution by total mass. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-26748cd9299bac49.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 16},"identity": ["sodium cyanide production","sodium cyanide","RoW","kilogram"],"inventory_sha256": "c2199961420ac856f42c970b237eb498489631e696cc3008d0a871a6010f9085","metadata_sha256": "9ddda84e8fe46849dd4364d983c5b146b5c88c59710496400879f83cc5432ae6","reference_outputs": [[1.0,true]]
         },
@@ -406432,10 +406435,11 @@
       }
     },
     "bp-ae54cc43760717bb": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "regional ethylene bromide production",
       "fingerprint": "d36e5ffea4356b5aa6cb025b9db22fcf6eacc89db26ebacf18ffd862f9ab0314",
-      "reason": "The source supplies ethylene bromide from multiple regional ethylene inputs. UVEK uses European ethylene and a European electricity model. Evidence is still needed that this represents the source’s regional feedstock and utilities.",
+      "reason": "The RoW producer retains the European reaction model with bromine and ethylene and the same positive kilogram of liquid 1,2-dibromoethane at the plant. The native process uses European ethylene and power rather than the source regional mix and represents heat and wastewater differently. This does not approve a delivered market or a different brominated compound. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-26a4991a88ee9593.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 35},"identity": ["ethylene bromide production","ethylene bromide","RoW","kilogram"],"inventory_sha256": "91d2d7a37129d4d8480e63317cb2d1a7ac8befcfd61b35d7e46828d26069940a","metadata_sha256": "27df0692c3d9ef2e3a5ae62bd467a82a32106837ca0b2709623f5fe41c7b9123","reference_outputs": [[1.0,true]]
         },
@@ -478022,10 +478026,11 @@
       }
     },
     "bp-cd6c70896dbe1312": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "carton-board box converting service",
       "fingerprint": "4e3b42d003948611c173abbcc0aa59da0c5e7f2db7dc422040754ee177c1f3f4",
-      "reason": "Both references supply the same offset converting operation and leave carton-board stock separate. The Swiss heat and electricity inventory needs evidence as a proxy for the source region.",
+      "reason": "The RoW converter retains the Swiss offset printing service for one kilogram with carton-board stock excluded and the same converting yield. The native process uses Swiss power, heat and waste routing instead of the source regional mix. Do not use this link for finished boxes or gravure conversion. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-86dac48330d93de8.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 45},"identity": ["carton board box production service, with offset printing","carton board box production, with offset printing","RoW","kilogram"],"inventory_sha256": "d37cf40d48b1f38c52c60b6f4f018d12e9cfa1c4a6dfbfc955f808eb1fb1e2d8","metadata_sha256": "c8f8156d65e3a91a9766b1feb0adf036a7a1a529775bff982e745bd4d231dc92","reference_outputs": [[1.0,true]]
         },
@@ -482825,10 +482830,11 @@
       }
     },
     "bp-cfcd8036baf24c1f": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "carton-board box converting service",
       "fingerprint": "5aa6a51bba6473053a9a8643753ae3cc1a44d8a45099056c5fa698a8833ddb2a",
-      "reason": "Both references supply the same gravure converting operation and leave carton-board stock separate. The Swiss heat and electricity inventory needs evidence as a proxy for the source region.",
+      "reason": "The RoW converter retains the Swiss gravure printing service for one kilogram with carton-board stock excluded and the same converting yield. The native process uses Swiss power, heat and waste routing instead of the source regional mix. Do not use this link for finished boxes or offset conversion. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-88ccf42911fcb2b9.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 27},"identity": ["carton board box production service, with gravure printing","carton board box production, with gravure printing","RoW","kilogram"],"inventory_sha256": "932b89d2cfcdb327e819b1b3463ccb147aee68be1d33b888bb24c1b15ec843fe","metadata_sha256": "5b31a25c7be47a81951283c19bfe61639ad46d9a738ffda430b113e5a35b6982","reference_outputs": [[1.0,true]]
         },
@@ -490297,10 +490303,11 @@
       }
     },
     "bp-d3645ef7bdd6aea6": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "regional ethylene carbonate production",
       "fingerprint": "cac9bd955dbb889c7ca4a97d90058e786768b143c24bc4b1fd33b0069e49e300",
-      "reason": "Both inventories produce ethylene carbonate from ethylene oxide and carbon dioxide. UVEK uses Chinese electricity and European ethylene oxide. Its suitability for the rest-of-world feedstock and energy supply still needs evidence.",
+      "reason": "The RoW producer retains the patent-based route from ethylene oxide and carbon dioxide and the same positive kilogram of ethylene carbonate. The reviewed native plant models Chinese electricity with European precursor supplies, Swiss heat and catalyst disposal, and its own freight. Those are background differences, not evidence of the exact source plant location. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-934c7eda94252969.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["ethylene carbonate production","ethylene carbonate","RoW","kilogram"],"inventory_sha256": "988c892226d7c109bad2d34b67575d5aaa6405340eec9f4c8e9fc6e002c23dfc","metadata_sha256": "7691fbe4534857c1ae5764d8101687308e2164ce82ae9272d1e8099229c8e480","reference_outputs": [[1.0,true]]
         },
@@ -532981,10 +532988,11 @@
       }
     },
     "bp-e65b4653a6dc5bc9": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "fertiliser acid plant infrastructure",
       "fingerprint": "c53baa3039148523c4e11c270bb48a736340bbd6c376352d29773d3f2b4b7844",
-      "reason": "Both references concern fertiliser acid plant construction. The target uses a US aggregate. Confirm the equipment coverage and capacity of the foreign construction supply.",
+      "reason": "The RoW construction repeats the US fertiliser-grade acid plant design and grouped construction inputs for one plant. The documented capacity is on an active phosphoric acid basis and the lifetime and pilot-equipment uncertainty are shared. UVEK uses US aggregate infrastructure inputs instead of local concrete and waste routes. This is a design proxy, not acid supply or plant operation. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-004ffacc8c96755d.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 28},"identity": ["phosphoric acid factory construction, fertiliser grade","phosphoric acid factory, fertiliser grade","RoW","unit"],"inventory_sha256": "fef226a5386653164ed0781d43a5313edcbe9cabcc3d50133002ac5f42aa51bf","metadata_sha256": "414e79f5a3478e8af616fc8d6b1bdabba4bb3e097bfc2338431e1943aa4eab2b","reference_outputs": [[1.0,true]]
         },
