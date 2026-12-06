@@ -11289,6 +11289,8 @@ The original market also covers collection and additional routes.
 The same diaphragm's zirconia is a particulate filler that helps wet
 the coating. The native bulk zirconia used for ceramic synthesis
 does not document particle size or additional powder finishing.
+The Zirfon-type literature explicitly uses zirconia nanopowder in
+the coating slurry, so a nominal oxide match alone is insufficient.
 Keep the diaphragm's zirconia link open until its powder basis is
 verified. This does not change the existing zirconia approvals for
 other ceramic inventories.
@@ -12797,6 +12799,25 @@ delivery. This does not identify the actual zirconium compound or
 supplier in the cameras, and it does not extend to zirconia coatings or
 stabilized ceramics. Other camera links still block full conversion.
 `SHIFT6m original LCI deposit, rear and front camera proxy, exchange 39 <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The revised solid oxide electrolyzer stack (2068) and the GENESIS
+fuel-cell plant (4314) also reuse native Australian zirconia. Both
+exchanges are for zirconium dioxide before ceramic manufacturing.
+In the electrolyzer stack, the separate oxide masses reproduce
+the specified 8 mol% yttria composition. In GENESIS, adding the
+zirconia in the separate yttria-stabilized zirconia recipe to the
+direct oxide purchase reproduces the archived total. The conversion
+preserves those positive masses and keeps yttria, manufacturing
+electricity and other foreground operations separate. The native plant
+does not supply a finished stabilized ceramic and omits customer
+delivery from the global market. In the supplier-only EF 3.1 screen,
+that freight accounts for at most 2.73% of the source scores.
+Production differences are larger. For example, the native
+ionising-radiation score is about 6.7 times the source score and its
+water-use score is about 45% of the source score. These are supplier
+comparisons, not full-stack results.
+`CLIC SOEC stack revision 1.0.1, materials and changes <https://clic.psi.ch/datasets/electrolyzer-production-1mwe-soec-stack/versions/1.0.1/>`_,
+`GENESIS 2050 SOFC-bat workbook, SOFC rows 45–46 and 62–64 <https://zenodo.org/records/8250228>`_.
 
 The SHIFT6m light-emitting diode (4114) also uses funnel glass and
 electronic-grade silicon from its through-hole diode material proxy.

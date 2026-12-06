@@ -10781,6 +10781,8 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-746b4e34afee8858", "3.9", 0),
         ("bp-746b4e34afee8858", "3.9", 1),
         pytest.param("bp-746b4e34afee8858", "3.12", 3, id="shift-camera-zirconia"),
+        pytest.param("bp-746b4e34afee8858", "3.9", 4, id="soec-stack-zirconia-precursor"),
+        pytest.param("bp-746b4e34afee8858", "3.12", 5, id="genesis-sofc-zirconia-precursor"),
         ("bp-0d8a6f1f99941aa5", "3.10", 1),
         ("bp-0d8a6f1f99941aa5", "3.10", 3),
         ("bp-0d8a6f1f99941aa5", "3.10", 4),
