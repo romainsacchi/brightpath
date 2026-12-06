@@ -22760,16 +22760,16 @@ The liquid oxygen and nitrogen links lose onward freight when they replace
 a delivered market with an at-plant cryogenic process.
 `Antonini et al. (2020) <https://doi.org/10.1039/D0SE00222D>`__.
 
-The liquid-nitrogen producers for Africa and for North America outside
-Quebec use the native European cryogenic plant as a
-medium-confidence production proxy. The conversion preserves the
-kilograms of liquid nitrogen at the plant gate. The native plant
+The liquid-nitrogen producers for Africa, North America outside Quebec,
+Latin America, China and Asia without China use the native European
+cryogenic plant as a medium-confidence production proxy. The conversion
+preserves the kilograms of liquid nitrogen at the plant gate. The native plant
 allocates more electricity per kilogram and uses a different grid and
 coproduct allocation. This does not approve delivered nitrogen, gaseous
-nitrogen or venting. Five production links remain open, including the
-Quebec nitrogen and oxygen suppliers. The European proxy has much higher
-screened climate scores than those two source inventories, which use
-a different electricity background.
+nitrogen or venting. The Quebec nitrogen and oxygen candidates are
+rejected. The main region-specific input is provincial electricity, which
+the European plant would replace. The European candidates have much
+higher screened climate scores for these two suppliers.
 
 A supplier-only sensitivity check replaced the native plant's European
 electricity with the nearest native regional grid while holding every
@@ -22780,9 +22780,18 @@ close to the source while the water-use ratio moved farther away. The
 Canadian national grid did not represent Quebec's supply for either
 gas. This check isolates the grid effect. It does not establish an
 equivalent inventory for liquefaction energy, cooling water or coproduct
-allocation. The five links therefore remain pending.
-`Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74>`_,
+allocation. The approved production links are for the liquid product,
+not for matching the original electricity or impact scores.
+`Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63>`_,
 `EIGA air-gas carbon footprint methodology <https://www.eiga.eu/uploads/documents/DOC167.pdf>`_.
+
+The four potassium hydroxide outputs from the combined chlor-alkali
+inventories are about 86% dry compound on the reference mass basis.
+Their allocated inventories are dominated by sodium chloride inputs.
+The native stored potassium hydroxide
+represents a dedicated potassium chloride brine route with freight, not
+the joint source allocation. The approved links for dedicated potassium
+hydroxide production are unchanged.
 
 The direct New Zealand high-voltage link is rejected. The native
 generation mix has no geothermal generation and accounts for only

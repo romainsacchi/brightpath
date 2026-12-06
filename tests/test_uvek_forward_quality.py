@@ -820,15 +820,14 @@ def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plan
 
 
 def test_cryogenic_liquid_nitrogen_proxy_keeps_venting_and_quebec_separate():
-    approved = ("bp-0743ef540a6475a1", "bp-936b530ada0211fc")
-    pending = (
+    approved = (
+        "bp-0743ef540a6475a1",
+        "bp-936b530ada0211fc",
         "bp-0609aa66140d78c3",
-        "bp-172c5a2030e62910",
-        "bp-47acaddf53e4b135",
         "bp-70ffc6ea45614b15",
         "bp-de1bbbbfc2593d87",
     )
-    venting = "bp-bd681b2ebb238e65"
+    blocked_keys = ("bp-172c5a2030e62910", "bp-47acaddf53e4b135", "bp-bd681b2ebb238e65")
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in approved))
@@ -841,14 +840,39 @@ def test_cryogenic_liquid_nitrogen_proxy_keeps_venting_and_quebec_separate():
     ] * len(approved)
     assert doc.data == original
 
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in (*pending, venting)))
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in blocked_keys))
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
     assert {
         i.details["rule_id"]: i.details["disposition"]
         for i in blocked.report.issues
         if i.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(pending, "pending") | {venting: "reject"}
+    } == dict.fromkeys(blocked_keys, "reject")
+
+
+def test_dedicated_potassium_brine_supply_does_not_replace_joint_chlor_alkali_output():
+    approved = ("bp-31140265effa5e54", "bp-29fb12731244e43c")
+    blocked_keys = ("bp-a20a617eacdde6fc", "bp-f47789fa8b1850fe", "bp-800debd32d5849c6", "bp-8c6d42bf9b451959")
+    inputs = [{**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in approved]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    assert [(x["name"], x["unit"], x["amount"]) for x in result.value.data[0]["exchanges"][1:]] == [
+        ("Potassium hydroxide, at regional storage", "kilogram", 1.5)
+    ] * len(approved)
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in blocked_keys))
+    before = deepcopy(mixed.data)
+    blocked = execute_background_migration(mixed, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is mixed and mixed.data == before and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked_keys, "reject")
 
 
 def test_wet_bauxite_is_not_replaced_by_a_kilogram_of_unverified_ore():

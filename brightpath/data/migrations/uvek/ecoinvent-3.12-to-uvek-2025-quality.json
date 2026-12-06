@@ -13588,10 +13588,11 @@
       }
     },
     "bp-0609aa66140d78c3": {
-      "disposition": "pending",
-      "family": "cryogenic industrial gas versus delivery or venting",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional generic liquid nitrogen from cryogenic separation",
       "fingerprint": "ba3c17b5c3d8df9e263bbcd1f9ad563bf5be2d3bac64b874b46d5808ab702c59",
-      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Latin American power supply and the native European power-intensive process give very different water use and freshwater eutrophication. Neither is a measured product specification, and regional supply evidence is still missing. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 127% of the source and water use is 14%. Its freshwater eutrophication score is 6.38 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
+      "reason": "The regional source uses the same cryogenic liquefaction model as the approved European source. Its exact facility demand, electricity total and direct exchanges match the European producer. Its electricity providers are regionalized. The UVEK plant supplies a positive kilogram of the same generic liquid nitrogen and uses its own allocation, European electricity and rail freight. Use it as a plant-gate commodity proxy, not a reconstruction of the source region’s electricity or an approval for gaseous nitrogen, venting, a specified purity or onward delivery. The native EF 3.1 climate score is 127% of the source and water use is 14%. Its freshwater eutrophication score is 6.38 times the source. These are supplier-model differences, not a quantity correction. Evidence: exact local 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63 (regionalized industrial gas plants).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","RLA","kilogram"],"inventory_sha256": "28b040dbc05d223e3fa4c1db066e8e253e36d35386704f0491e665c81784f295","metadata_sha256": "01c0762e3efd5ceaf0206f8094b30058d3e714215e33fda932021485b01acacd","reference_outputs": [[1.0,true]]
         },
@@ -54008,10 +54009,10 @@
       }
     },
     "bp-172c5a2030e62910": {
-      "disposition": "pending",
-      "family": "cryogenic industrial gas versus delivery or venting",
+      "disposition": "reject",
+      "family": "Quebec cryogenic gas cannot use the generic European power model",
       "fingerprint": "5d8ab3aeedf19873a89e68fd86e2bb570d796bbbf56001a3d74120b492ed5455",
-      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Quebec supply uses a distinct low-carbon electricity background. The screened climate score of the European plant is more than five times the source, and the native inventory does not provide an equivalent regional power option. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 528% of the source and water use is 4%. Its freshwater eutrophication score is 33.79 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
+      "reason": "The candidate supplies the same liquid product and kilogram from cryogenic separation. The source uses the specifically modeled Quebec electricity supply and the plant is essentially an electricity demand at the supplier boundary. The European product replaces the main region-specific operating input. It does not preserve the Quebec scenario. Reject this default link, without ruling out a future independently reviewed Quebec-powered or foreground-specific model. The native EF 3.1 climate score is 528% of the source and water use is 4%. Its freshwater eutrophication score is 33.79 times the source. These are supplier-model differences, not a quantity correction. Evidence: exact local 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63 (regionalized industrial gas plants).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","oxygen, liquid","CA-QC","kilogram"],"inventory_sha256": "d8fde63655a42c9cadcfc5a092aec2884fcef47609eb99a6022fce5e75ef0a02","metadata_sha256": "e7f3296d995aa4b29e5ce2cccfb3d3b78925795e284eaefa5e786b19a89224e7","reference_outputs": [[1.0,true]]
         },
@@ -168994,10 +168995,10 @@
       }
     },
     "bp-47acaddf53e4b135": {
-      "disposition": "pending",
-      "family": "cryogenic industrial gas versus delivery or venting",
+      "disposition": "reject",
+      "family": "Quebec cryogenic gas cannot use the generic European power model",
       "fingerprint": "ac7de135d64db7ef483e7295c41536f2a530d0c607bfae36aadc8f41796e2f0d",
-      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Quebec supply uses a distinct low-carbon electricity background. The screened climate score of the European plant is more than five times the source, and the native inventory does not provide an equivalent regional power option. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 1410% of the source and water use is 11%. Its freshwater eutrophication score is 90.25 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
+      "reason": "The candidate supplies the same liquid product and kilogram from cryogenic separation. The source uses the specifically modeled Quebec electricity supply and the plant is essentially an electricity demand at the supplier boundary. The European product replaces the main region-specific operating input. It does not preserve the Quebec scenario. Reject this default link, without ruling out a future independently reviewed Quebec-powered or foreground-specific model. The native EF 3.1 climate score is 1410% of the source and water use is 11%. Its freshwater eutrophication score is 90.25 times the source. These are supplier-model differences, not a quantity correction. Evidence: exact local 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63 (regionalized industrial gas plants).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","CA-QC","kilogram"],"inventory_sha256": "5b160f037ee2653e2ea0ae6d609992d5a965f9d9a9132cdd55b29dc51d48df8f","metadata_sha256": "b9322de28fb4db3a2f2854df8d176f9fd1be05eb021c2519f67db1c3fee4cc7f","reference_outputs": [[1.0,true]]
         },
@@ -268175,10 +268176,11 @@
       }
     },
     "bp-70ffc6ea45614b15": {
-      "disposition": "pending",
-      "family": "cryogenic industrial gas versus delivery or venting",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional generic liquid nitrogen from cryogenic separation",
       "fingerprint": "2f4695ea509d436730e328afc46ee48bd9a5c41bcec7aacddcf86958dff4549a",
-      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Asian source electricity gives substantially higher climate and particulate matter burdens. No regional native air-separation plant was verified, and the European model does not represent that power supply. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 47% of the source and water use is 23%. Its freshwater eutrophication score is 2.23 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
+      "reason": "The regional source uses the same cryogenic liquefaction model as the approved European source. Its exact facility demand, electricity total and direct exchanges match the European producer. Its electricity providers are regionalized. The UVEK plant supplies a positive kilogram of the same generic liquid nitrogen and uses its own allocation, European electricity and rail freight. Use it as a plant-gate commodity proxy, not a reconstruction of the source region’s electricity or an approval for gaseous nitrogen, venting, a specified purity or onward delivery. The native EF 3.1 climate score is 47% of the source and water use is 23%. Its freshwater eutrophication score is 2.23 times the source. These are supplier-model differences, not a quantity correction. Evidence: exact local 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63 (regionalized industrial gas plants).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","CN","kilogram"],"inventory_sha256": "366d814adfd84018fef575b204a2a2d19132416311a9f57979eda69bc05be05c","metadata_sha256": "e39e98abc2c5a0426b5e86f1149721da4c32eaf53bc434dbde830f863be48148","reference_outputs": [[1.0,true]]
         },
@@ -303073,10 +303075,10 @@
       }
     },
     "bp-800debd32d5849c6": {
-      "disposition": "pending",
-      "family": "potassium hydroxide and storage",
+      "disposition": "reject",
+      "family": "allocated chlor-alkali potash is not dedicated stored potash",
       "fingerprint": "a5992218b228bed43b2fdef56682b0e9c8ae25f48303061cf36b0e7e84cca81c",
-      "reason": "The source supplies potassium hydroxide from a separate geography or as a chlor-alkali coproduct. The recovery process, allocation and native regional storage proxy need further evidence.",
+      "reason": "The source reports a wet kilogram containing about 86 percent dry potassium hydroxide. It allocates this output from a combined chlor-alkali inventory dominated by sodium chloride inputs. The small allocated potassium chloride input is not a standalone recipe and must not be interpreted as its actual plant consumption. The UVEK candidate models dedicated potassium chloride brine electrolysis and regional storage freight. It does not preserve the source’s joint operating and allocation boundary. Do not assume equal active mass or use a concentration factor to bypass that difference. Retain the separately approved dry potassium-brine production links. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=7 (separate brine routes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","potassium hydroxide","RoW","kilogram"],"inventory_sha256": "64c150403da3f1aeef422526b42e77bbd2dc423e4958732c0849db8d395cb807","metadata_sha256": "a2db583bd106496b39fb3112c303499b287e472be2ed57a2586bb7e04edbd133","reference_outputs": [[1.0,true]]
         },
@@ -331410,10 +331412,10 @@
       }
     },
     "bp-8c6d42bf9b451959": {
-      "disposition": "pending",
-      "family": "potassium hydroxide and storage",
+      "disposition": "reject",
+      "family": "allocated chlor-alkali potash is not dedicated stored potash",
       "fingerprint": "274679931c71cb6d3889854883f8ea9d5a8919c934be4ebd39d317bcd42ae262",
-      "reason": "The source supplies potassium hydroxide from a separate geography or as a chlor-alkali coproduct. The recovery process, allocation and native regional storage proxy need further evidence.",
+      "reason": "The source reports a wet kilogram containing about 86 percent dry potassium hydroxide. It allocates this output from a combined chlor-alkali inventory dominated by sodium chloride inputs. The small allocated potassium chloride input is not a standalone recipe and must not be interpreted as its actual plant consumption. The UVEK candidate models dedicated potassium chloride brine electrolysis and regional storage freight. It does not preserve the source’s joint operating and allocation boundary. Do not assume equal active mass or use a concentration factor to bypass that difference. Retain the separately approved dry potassium-brine production links. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=7 (separate brine routes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","potassium hydroxide","US","kilogram"],"inventory_sha256": "4ff142dde8c233621267cff3d81e5444f6e1eabd5d0aae4d7f92edb120cd25f8","metadata_sha256": "9066f52960e278ceddad16b7e8f0ad622f3541c05bb0ceb4a5214cd31f7a6e7e","reference_outputs": [[1.0,true]]
         },
@@ -379432,10 +379434,10 @@
       }
     },
     "bp-a20a617eacdde6fc": {
-      "disposition": "pending",
-      "family": "potassium hydroxide and storage",
+      "disposition": "reject",
+      "family": "allocated chlor-alkali potash is not dedicated stored potash",
       "fingerprint": "88399b39fab12ef7c9a7204816c131525ae278ac83dbd09c0e585e85dca82def",
-      "reason": "The source supplies potassium hydroxide from a separate geography or as a chlor-alkali coproduct. The recovery process, allocation and native regional storage proxy need further evidence.",
+      "reason": "The source reports a wet kilogram containing about 86 percent dry potassium hydroxide. It allocates this output from a combined chlor-alkali inventory dominated by sodium chloride inputs. The small allocated potassium chloride input is not a standalone recipe and must not be interpreted as its actual plant consumption. The UVEK candidate models dedicated potassium chloride brine electrolysis and regional storage freight. It does not preserve the source’s joint operating and allocation boundary. Do not assume equal active mass or use a concentration factor to bypass that difference. Retain the separately approved dry potassium-brine production links. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=7 (separate brine routes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","potassium hydroxide","RER","kilogram"],"inventory_sha256": "9d19baf4ecc27d567a94c8bc7b5696d86cb2d83dd61bce67397f745d148cd249","metadata_sha256": "cc79f54c33ce7b319fb6240a5125a9f38b2a5149fdd1ef02c3ece56637b308ba","reference_outputs": [[1.0,true]]
         },
@@ -517532,10 +517534,11 @@
       }
     },
     "bp-de1bbbbfc2593d87": {
-      "disposition": "pending",
-      "family": "cryogenic industrial gas versus delivery or venting",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional generic liquid nitrogen from cryogenic separation",
       "fingerprint": "df637bbd08ba02b388279128d7c2aaad4563b92d210b77c111cdede1674363fb",
-      "reason": "The source and candidate supply the same liquid commodity at the plant gate. The Asian source electricity gives substantially higher climate and particulate matter burdens. No regional native air-separation plant was verified, and the European model does not represent that power supply. Leave the regional link pending for a substantiated production proxy or an exact foreground use. The native EF 3.1 climate score is 45% of the source and water use is 22%. Its freshwater eutrophication score is 0.57 times the source. These are supplier-model differences, not a quantity correction. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references, electricity inputs and supplier-only EF 3.1 screen. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74 (section 5.2.5, industrial gases regionalisation). | https://www.eiga.eu/uploads/documents/DOC167.pdf (distinguishes liquefaction, coproduct allocation and delivery for air gases).",
+      "reason": "The regional source uses the same cryogenic liquefaction model as the approved European source. Its exact facility demand, electricity total and direct exchanges match the European producer. Its electricity providers are regionalized. The UVEK plant supplies a positive kilogram of the same generic liquid nitrogen and uses its own allocation, European electricity and rail freight. Use it as a plant-gate commodity proxy, not a reconstruction of the source region’s electricity or an approval for gaseous nitrogen, venting, a specified purity or onward delivery. The native EF 3.1 climate score is 45% of the source and water use is 22%. Its freshwater eutrophication score is 0.57 times the source. These are supplier-model differences, not a quantity correction. Evidence: exact local 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=63 (regionalized industrial gas plants).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 40},"identity": ["industrial gases production, cryogenic air separation","nitrogen, liquid","Asia without China","kilogram"],"inventory_sha256": "baf265553df437b99a1404c32d8ca61202631e4dc0517f967e65706248ef241e","metadata_sha256": "957145405b979d5e94f007be1900123b503bc50c11f13ecd45e6ef005f8e5aca","reference_outputs": [[1.0,true]]
         },
@@ -569435,10 +569438,10 @@
       }
     },
     "bp-f47789fa8b1850fe": {
-      "disposition": "pending",
-      "family": "potassium hydroxide and storage",
+      "disposition": "reject",
+      "family": "allocated chlor-alkali potash is not dedicated stored potash",
       "fingerprint": "bd9ac4e2b848964fe587e7a5b72a61602df13cfb685e6cfcd5742760de084c64",
-      "reason": "The source supplies potassium hydroxide from a separate geography or as a chlor-alkali coproduct. The recovery process, allocation and native regional storage proxy need further evidence.",
+      "reason": "The source reports a wet kilogram containing about 86 percent dry potassium hydroxide. It allocates this output from a combined chlor-alkali inventory dominated by sodium chloride inputs. The small allocated potassium chloride input is not a standalone recipe and must not be interpreted as its actual plant consumption. The UVEK candidate models dedicated potassium chloride brine electrolysis and regional storage freight. It does not preserve the source’s joint operating and allocation boundary. Do not assume equal active mass or use a concentration factor to bypass that difference. Retain the separately approved dry potassium-brine production links. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=7 (separate brine routes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 56},"identity": ["chlor-alkali electrolysis, average production","potassium hydroxide","RER","kilogram"],"inventory_sha256": "15894d7d255a9171f29d2a854210c48efa184785e5555625c5d4279cd4f6299a","metadata_sha256": "c37c86251e13d530487506bf69ee616ce6ad0b0530f8b61247d24a76e16555a5","reference_outputs": [[1.0,true]]
         },
