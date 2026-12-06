@@ -18874,6 +18874,12 @@ inventories and retained exactly the same passing inventory IDs as
 all foreground dependencies. The supplier mapping and foreground
 rename evidence changed; the archive and workbook evidence did not.
 
+The pinned replay at ``fbf74a2`` again retained the same passing
+inventory IDs, with 4,390 individual passes and 3,706 passes with all
+dependencies. The brine market gained a general match, but its two
+recorded CLIC uses stayed blocked on the foreground quantity basis. The
+same archive and original workbooks were used.
+
 For a mapping change limited to identified foregrounds, replay those
 foregrounds and their dependencies. Merge their new audit results into
 the previous archive audit and recalculate downstream coverage from the
@@ -22681,7 +22687,7 @@ the eight-grid sample is checked. Icelandic links are rejected where the
 native mix omits geothermal generation and the traced electricity supply
 falls short of the reference output.
 
-Twenty-one alpine reservoir links retain the same generation service. The
+Twenty-two alpine reservoir links retain the same generation service. The
 ecoinvent inventories already use Swiss dam data, and the underlying gravel,
 cement and construction diesel quantities per generated kilowatt-hour are
 similar. UVEK shares some burdens with pumped storage and uses different
@@ -22691,6 +22697,21 @@ the main pumping input to Swiss electricity. It also blocks the regional
 1–3 MW onshore wind links that substitute both the Swiss wind resource and a
 farm mix that includes 3.4 MW turbines.
 `UVEK wind energy inventories, section 4 <https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true>`__
+
+Jammu and Kashmir is the one additional match in the review of 23
+regional Alpine reservoir records. Its ecoinvent inventory reuses the
+Swiss engineering and water assumptions, and its modelled lake
+occupation is about 13% below the candidate's. The UVEK match is a
+generation proxy, not a local reservoir model. Its EF 3.1 climate and
+water-use scores are about 24% and 94% lower, and its land-use score
+changes sign. The remaining 22 candidates do not preserve the encoded
+regional land or water profile. For example, the Peruvian source uses
+local evaporation data from a group of power plants, and Argentina has
+different reservoir occupation and turbine-water requirements. In the
+other Indian cases, the Swiss proxy would remove distinct modelled
+lake occupation and land transformation. These decisions concern
+the inventory boundary and regional assumptions, not a score threshold.
+`Flury and Frischknecht, Alpine reservoir unit process <https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49>`_.
 
 Seven boiling-water reactor links retain a shared plant model and substantially
 the same direct radioactive releases by isotope and compartment. The linked

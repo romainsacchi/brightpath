@@ -1903,6 +1903,41 @@ def test_lng_storage_helpers_keep_shipped_gas_and_add_only_native_storage():
     assert doc.data == before
 
 
+def test_alpine_reservoir_proxy_does_not_erase_distinct_regional_land_or_water():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = "bp-3249a1b794956e5d"
+    rejected = {
+        key
+        for key, decision in uvek_quality.load_uvek_quality_review()["decisions"].items()
+        if decision.get("family") == "Alpine reservoir candidate loses regional land or water inputs"
+    }
+    assert len(rejected) == 22
+    assert {"bp-06d33840e71d00fb", "bp-a27be6d81817f030", "bp-af7ae232d4abe71e", "bp-0ae741600d110e5f"} <= rejected
+
+    doc = foreground({**rule(approved)["source"], "type": "technosphere", "amount": 2.1})
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Electricity, hydropower, at reservoir power plant, alpine region",
+        "RER",
+        "kilowatt hour",
+        2.1,
+    )
+    assert doc.data[0]["exchanges"][1]["amount"] == 2.1
+
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in sorted(rejected)))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        i.details["rule_id"]: i.details["disposition"]
+        for i in result.report.issues
+        if i.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [

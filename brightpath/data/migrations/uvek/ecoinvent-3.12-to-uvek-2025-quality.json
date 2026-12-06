@@ -13643,22 +13643,12 @@
       }
     },
     "bp-06d33840e71d00fb": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "aaa3439ed816ebddd8ae69de2d4f4f2ae6cfa87ab38966514e927b06e2b917ba",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-CT","kilowatt hour"],"inventory_sha256": "2c8645643069a6b452478e5a8b8f4b9bdcbae7f83aa4f27587f0df5e611a4ea8","metadata_sha256": "76b3949862fe4668d90b821cf2ad54e8cf789df77f921a2364cf28d25bd746c7","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 3.5e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-CT","kilowatt hour"],"inventory_sha256":"2c8645643069a6b452478e5a8b8f4b9bdcbae7f83aa4f27587f0df5e611a4ea8","metadata_sha256":"76b3949862fe4668d90b821cf2ad54e8cf789df77f921a2364cf28d25bd746c7","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-06da854330640715": {
       "disposition": "reject",
@@ -23079,22 +23069,12 @@
       }
     },
     "bp-0ae741600d110e5f": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "8fa03c2305b7226dc8c1ab4e50e4b44ad47375afca3af2f7dcb51346a8264193",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","AR","kilowatt hour"],"inventory_sha256": "a0a5479edb4ba32822149c33a731c5529c52af23060e6c615cc919c6027f8b2f","metadata_sha256": "2800a0c05f50f4a47814d3049bd4f6712039a7f101b0974cab9fa82ba105e4c0","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 17 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The Argentinian model also differs markedly in occupied reservoir volume and water passed through turbines. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","AR","kilowatt hour"],"inventory_sha256":"a0a5479edb4ba32822149c33a731c5529c52af23060e6c615cc919c6027f8b2f","metadata_sha256":"2800a0c05f50f4a47814d3049bd4f6712039a7f101b0974cab9fa82ba105e4c0","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-0ae9704726fb96ee": {
       "disposition": "reject",
@@ -116681,22 +116661,13 @@
       }
     },
     "bp-3249a1b794956e5d": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
-      "fingerprint": "237d76a8a821d2feeff17d4afb8f9d2a626da5983ad162aca0fa912601cdabff",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-JK","kilowatt hour"],"inventory_sha256": "78b46028942be183ae1f22342f942497c7aac41965d906129aced91c0fab363a","metadata_sha256": "7362335e2daa542230ce84a7b24fffa41e344b04bb01c278c5494736151d30cf","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","CH","kilowatt hour"],"inventory_sha256":"89820f906ac13b2dcb28ad4769d2f466fe1e6d138ba38210b39388807947c941","metadata_sha256":"62a4f6bfa3ad5c494509559844f5e5b3fe17e3a5f608031dcce9771d0a38013b","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional Alpine reservoir generation with a comparable physical land basis",
+      "fingerprint": "69181b6df85f71c64f071c5155bd420f4692da2e46e68d1337ecf6174ba4fba4",
+      "reason": "Jammu and Kashmir’s model uses the same Swiss reservoir engineering, turbine-water and direct-emissions assumptions as the Swiss ecoinvent generation record. Its regional lake occupation is about 13% below the native Alpine model, unlike the other reviewed regional cases. Both supply high-voltage electricity at the generator, without a pumping-electricity input or network delivery. UVEK shares reservoir burdens with pumped storage, uses different water throughput and evaporation, and records different land transformation categories and direct gas releases. At equal kWh, the local EF 3.1 screen gives about 24% lower climate impact and 94% lower water use, and its land-use indicator changes sign. This is a technology proxy on the same electricity basis, not a local dam model or environmental equivalence. Preserve the kWh and add no helper. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-JK","kilowatt hour"],"inventory_sha256":"78b46028942be183ae1f22342f942497c7aac41965d906129aced91c0fab363a","metadata_sha256":"7362335e2daa542230ce84a7b24fffa41e344b04bb01c278c5494736151d30cf","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-324c25eb07c7625a": {
       "disposition": "reject",
@@ -139817,22 +139788,12 @@
       }
     },
     "bp-3be50edcc10a3fbf": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "ac3338fd58c7aa632c6c9dc68f4d227464ef480b45f8fb56de2968d2eaeb1cfb",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-AP","kilowatt hour"],"inventory_sha256": "daa7cba4529c6f329acb527f57b44a17359f583b9513b38e672fcbcafb85e405","metadata_sha256": "f191dbcbd3c00563ea309ef8365f737c5e8f1a2b81456e68ef322091605c3bfd","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 58 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-AP","kilowatt hour"],"inventory_sha256":"daa7cba4529c6f329acb527f57b44a17359f583b9513b38e672fcbcafb85e405","metadata_sha256":"f191dbcbd3c00563ea309ef8365f737c5e8f1a2b81456e68ef322091605c3bfd","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-3be7e1e6e7879933": {
       "disposition": "reject",
@@ -147253,22 +147214,12 @@
       }
     },
     "bp-3ee540cd102cc64f": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "0915894b242481eb407d7d67bdcdacde51d4e0bd4bda61afdb0e9b998e785f95",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-GJ","kilowatt hour"],"inventory_sha256": "e2df0b6e93f761b5e41c216a8a09d41e8bfe5bd98e7f944f4d4460241e2e6da8","metadata_sha256": "041cf945fbccb4d8ad91214574f7303667054df579019ba937c646263ef266a9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 2.6e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-GJ","kilowatt hour"],"inventory_sha256":"e2df0b6e93f761b5e41c216a8a09d41e8bfe5bd98e7f944f4d4460241e2e6da8","metadata_sha256":"041cf945fbccb4d8ad91214574f7303667054df579019ba937c646263ef266a9","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-3ee5ec557e58fb6c": {
       "disposition": "reject",
@@ -169922,22 +169873,12 @@
       }
     },
     "bp-48b8346ce995c9ad": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "7fdf9434cd82ce6c8bf481e8c0315441f1039ba454454da4cc91369992b23557",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-ML","kilowatt hour"],"inventory_sha256": "e6755079aca7f96f05cc8ab97cfe6b1a2c241664f2e29eb8d7ea80bfc8a443f9","metadata_sha256": "74d99ae9721d927d985d0ed7f038494166309cd20cbb8b4c043b4a790bf0d87c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 3.8e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-ML","kilowatt hour"],"inventory_sha256":"e6755079aca7f96f05cc8ab97cfe6b1a2c241664f2e29eb8d7ea80bfc8a443f9","metadata_sha256":"74d99ae9721d927d985d0ed7f038494166309cd20cbb8b4c043b4a790bf0d87c","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-48ba135fa6aa04b2": {
       "disposition": "reject",
@@ -171632,22 +171573,12 @@
       }
     },
     "bp-4950b7dadf2ab60e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "f03c2cca9e1fe4a8be07bbe338c9a20b827b370a25baf9a70f61903a153b8fc2",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-PB","kilowatt hour"],"inventory_sha256": "0f284768f18cc82f5398ccceef3f5339e936d5a29be41b7ea80cd1360b24b8cc","metadata_sha256": "fcc2a77f380ce43c164e53cf918ee0bede5a5a4fbccb622956694fa0c9ad6837","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 74 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-PB","kilowatt hour"],"inventory_sha256":"0f284768f18cc82f5398ccceef3f5339e936d5a29be41b7ea80cd1360b24b8cc","metadata_sha256":"fcc2a77f380ce43c164e53cf918ee0bede5a5a4fbccb622956694fa0c9ad6837","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-49518441ca77d9bd": {
       "confidence": "medium",
@@ -177066,22 +176997,12 @@
       }
     },
     "bp-4b7e43eee360f1ea": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "69a424f17e54ddc2f87be95a44bd68a1a0f5297ccce6cf89bfe96d273e2b0fb8",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-OR","kilowatt hour"],"inventory_sha256": "59227e7d9fed92d18a8be02c9852d2681b9f3ffdaf01db7cb36b69fab27e59a5","metadata_sha256": "9b889849c99b58ddd2b68f2babd26ecba4a8869cc056557c88591f44a5140254","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 47 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-OR","kilowatt hour"],"inventory_sha256":"59227e7d9fed92d18a8be02c9852d2681b9f3ffdaf01db7cb36b69fab27e59a5","metadata_sha256":"9b889849c99b58ddd2b68f2babd26ecba4a8869cc056557c88591f44a5140254","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-4b80fd024c8ed615": {
       "disposition": "reject",
@@ -178541,22 +178462,12 @@
       }
     },
     "bp-4c24a6ce52022fe1": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "3d1a7634eaf9329353e620ed5a686dc3c25cbf961c5e4d15c869c77a33e3c5b0",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-RJ","kilowatt hour"],"inventory_sha256": "3cdce991b67bf7a46ad2f5370bb010d27be5401aa89a8112913978e12ac366b3","metadata_sha256": "aad4816f6d67a30b7d10e5e2e7b5fbfe2719ade6f74e515a8b2bc1fa4d6ffc5c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 86 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-RJ","kilowatt hour"],"inventory_sha256":"3cdce991b67bf7a46ad2f5370bb010d27be5401aa89a8112913978e12ac366b3","metadata_sha256":"aad4816f6d67a30b7d10e5e2e7b5fbfe2719ade6f74e515a8b2bc1fa4d6ffc5c","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-4c2560d313fd1953": {
       "disposition": "reject",
@@ -193057,22 +192968,12 @@
       }
     },
     "bp-52aeb8e15405118e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "f94bc692838c3700080c658bac91bc5f61c4fc829a9fe0c49c787d1e6850c2d4",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MP","kilowatt hour"],"inventory_sha256": "879f52e282813b3e8d149c0703733fc0407b26411047ba32d14730f1e5c6e311","metadata_sha256": "c68c5acf26fd54ed17f3c581c39474d1dc294f2940eb3503fe3f49e7ee481a87","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 43 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MP","kilowatt hour"],"inventory_sha256":"879f52e282813b3e8d149c0703733fc0407b26411047ba32d14730f1e5c6e311","metadata_sha256":"c68c5acf26fd54ed17f3c581c39474d1dc294f2940eb3503fe3f49e7ee481a87","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-52b0cedb4f96dfb3": {
       "disposition": "reject",
@@ -196147,22 +196048,12 @@
       }
     },
     "bp-5450955ee59ee5a5": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "7c1b68f1ffb5b6804de705c87c760d520b56290922de510447aeb9b35a0017d1",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-JH","kilowatt hour"],"inventory_sha256": "e4790036f2fdc8cb880fef45a450dd996e1cabc4600cf931fa175b540ac801b3","metadata_sha256": "c92173f978f9dba4ad7524c9ed17fef8446963e0dac1400a73e315311a77c372","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 7.4e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-JH","kilowatt hour"],"inventory_sha256":"e4790036f2fdc8cb880fef45a450dd996e1cabc4600cf931fa175b540ac801b3","metadata_sha256":"c92173f978f9dba4ad7524c9ed17fef8446963e0dac1400a73e315311a77c372","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-5451bb0c16d488b8": {
       "disposition": "reject",
@@ -208021,22 +207912,12 @@
       }
     },
     "bp-5909ccebfded1305": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "1f0954744e4e5fe1092ad8d54935a5a8e1e7043ec0854e31ae1bc24ae4f802e2",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-KA","kilowatt hour"],"inventory_sha256": "705d4e4e5345e71c4039137b4fe222f6fa792952e3266508896f0c5e4dd435aa","metadata_sha256": "d6e042e937c784e9d8712ae956468b7fc3eef526943c2589e3eec6a8b08b541f","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 7.4 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-KA","kilowatt hour"],"inventory_sha256":"705d4e4e5345e71c4039137b4fe222f6fa792952e3266508896f0c5e4dd435aa","metadata_sha256":"d6e042e937c784e9d8712ae956468b7fc3eef526943c2589e3eec6a8b08b541f","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-590c0745f4874ef2": {
       "disposition": "reject",
@@ -234566,22 +234447,12 @@
       }
     },
     "bp-649bb423b7dc008a": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "d087117449e740b60249e799f4c7e394c76dd5f4c5215e274ea7a24ffaa23496",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-HP","kilowatt hour"],"inventory_sha256": "36ad8da250770c8b5d7657471d9475023e61f35e99552c93018e3998dd5d81d7","metadata_sha256": "58f20fb19ea68f0b9434237ff3713a9f2266638ebc459c5859c2b998de35239e","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 11 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-HP","kilowatt hour"],"inventory_sha256":"36ad8da250770c8b5d7657471d9475023e61f35e99552c93018e3998dd5d81d7","metadata_sha256":"58f20fb19ea68f0b9434237ff3713a9f2266638ebc459c5859c2b998de35239e","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-64a1ebbcf48aa8b1": {
       "dependency_witnesses": [
@@ -269607,22 +269478,12 @@
       }
     },
     "bp-7262176e1c6e46e1": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "f01b2402bcc63d4a4fcefc94bde3a8a411002df7bf8b536180478169e5d81f5a",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-AS","kilowatt hour"],"inventory_sha256": "5b715dc2b2b867c9b9fadd4633a2222a954e16150db7d3abb496b901cd46a2c1","metadata_sha256": "6b8393607dfd9c3dc9ff92bd87af2a275ee159d6a334fff737afea6cc7273928","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 1.4e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-AS","kilowatt hour"],"inventory_sha256":"5b715dc2b2b867c9b9fadd4633a2222a954e16150db7d3abb496b901cd46a2c1","metadata_sha256":"6b8393607dfd9c3dc9ff92bd87af2a275ee159d6a334fff737afea6cc7273928","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-72626e4436bc581c": {
       "dependency_witnesses": [
@@ -302352,22 +302213,12 @@
       }
     },
     "bp-8070e125da44ff6f": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "ead39c6754195294b3ac973837e367a70cbb10fb0e0aaf0615ce93886e599e50",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MH","kilowatt hour"],"inventory_sha256": "cdb25370c8722548e7f00cc13e6d7695c8743e4e7d05e402be0c23d55b061b38","metadata_sha256": "6e8f3734d3c3a879722f21837eefb18f849bc98ee3a73687608d5aa580d6395c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 23 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MH","kilowatt hour"],"inventory_sha256":"cdb25370c8722548e7f00cc13e6d7695c8743e4e7d05e402be0c23d55b061b38","metadata_sha256":"6e8f3734d3c3a879722f21837eefb18f849bc98ee3a73687608d5aa580d6395c","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-80712dba646e2d7e": {
       "dependency_witnesses": [
@@ -326516,22 +326367,12 @@
       }
     },
     "bp-8b395b94e86e3502": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "8329759bb26d19eedef8e211e6c9b7adca4d8d3b04c3925f7ebc42fb5e0ab12d",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-KL","kilowatt hour"],"inventory_sha256": "8b6089de1c8cd0a70965095ddc53dcec5bd4789f6b4d28df4859839341482716","metadata_sha256": "39deae5d1ea69b8450e17bc67d8bbb47d2ff4ba1d6f92d57b7e0b5e0d9c2458c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 2.7 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-KL","kilowatt hour"],"inventory_sha256":"8b6089de1c8cd0a70965095ddc53dcec5bd4789f6b4d28df4859839341482716","metadata_sha256":"39deae5d1ea69b8450e17bc67d8bbb47d2ff4ba1d6f92d57b7e0b5e0d9c2458c","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-8b3ad1ce5c4da7d1": {
       "confidence": "medium",
@@ -345414,22 +345255,12 @@
       }
     },
     "bp-93aa5af9154f356e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "d9fa3686faab9738344b541ee8c929757601678cd0dc17aad96b2f98615484a4",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-NL","kilowatt hour"],"inventory_sha256": "a0b3b6eedbec239437bc16cbafd5950b2f1bbe4d779d2f115dfbb8cab6ebe629","metadata_sha256": "36a18fe500e461643fd5ae4c5c29f894f199af5cbd621411fb51dc13c69915f5","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 4.9e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-NL","kilowatt hour"],"inventory_sha256":"a0b3b6eedbec239437bc16cbafd5950b2f1bbe4d779d2f115dfbb8cab6ebe629","metadata_sha256":"36a18fe500e461643fd5ae4c5c29f894f199af5cbd621411fb51dc13c69915f5","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-93b51d3f676afb03": {
       "disposition": "reject",
@@ -378851,22 +378682,12 @@
       }
     },
     "bp-a27be6d81817f030": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "dee848c83b09e5af8bd191a60dc10a7d0b12a2d6ce23cd9ce54fa3e3dbab3942",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-TN","kilowatt hour"],"inventory_sha256": "21199e36b404f9df129dc625bb65744d85471154b7d96c387fef2cbd92abe00b","metadata_sha256": "5270e02f57285b77e87ebeddfb698c45f55828e2f6ee49193bcfb8dccb8f65ab","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is about 17 times lower than the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-TN","kilowatt hour"],"inventory_sha256":"21199e36b404f9df129dc625bb65744d85471154b7d96c387fef2cbd92abe00b","metadata_sha256":"5270e02f57285b77e87ebeddfb698c45f55828e2f6ee49193bcfb8dccb8f65ab","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-a27de2d699d9f408": {
       "disposition": "reject",
@@ -408996,22 +408817,12 @@
       }
     },
     "bp-af7ae232d4abe71e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "07cb63d9ad59f4287990f990eff0c01c030657ae28b7359617b0623716ba45d0",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","PE","kilowatt hour"],"inventory_sha256": "89bf35535bcdc356c7d46de882f27db052f3b1c48bf5d9f68f7206ac63e7fec0","metadata_sha256": "76b2b551be4b28a380c8db253923b868867bccb9f7664415daf26786721a7cb2","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source adjusts its inventory for nine Peruvian stations. Its direct evaporation per kWh is about 86 times the candidate’s and the native model cannot represent that local water balance. Its EF 3.1 water-use score is about 85 times the native candidate’s. Do not substitute the unadjusted Alpine water model or treat water passed through turbines as consumed water. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","PE","kilowatt hour"],"inventory_sha256":"89bf35535bcdc356c7d46de882f27db052f3b1c48bf5d9f68f7206ac63e7fec0","metadata_sha256":"76b2b551be4b28a380c8db253923b868867bccb9f7664415daf26786721a7cb2","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-af7b24b387e5c0ad": {
       "disposition": "reject",
@@ -416385,22 +416196,12 @@
       }
     },
     "bp-b2b0b8937aef1c74": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "946cf56de9cdebeb4242d25154b71ac37637cb5b2b5166343ac58cbabf0ee123",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MN","kilowatt hour"],"inventory_sha256": "a7fb68dd39840594bb44fe50582a6bf8cf2a953b47ed071eef2a6d79ad45a933","metadata_sha256": "3db5a0f5a04c3a4f4feddc2eb4501e3fea0ad585c6466f50c907ebd0d3d99c7d","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 1.3e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-MN","kilowatt hour"],"inventory_sha256":"a7fb68dd39840594bb44fe50582a6bf8cf2a953b47ed071eef2a6d79ad45a933","metadata_sha256":"3db5a0f5a04c3a4f4feddc2eb4501e3fea0ad585c6466f50c907ebd0d3d99c7d","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-b2b3baea17428aa4": {
       "disposition": "reject",
@@ -474616,22 +474417,12 @@
       }
     },
     "bp-cc0801224b1a612c": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "bed7694d8307db541f16abcb68b5133ca927c853ac237541e112140a82fe156e",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-UP","kilowatt hour"],"inventory_sha256": "8fed8e27c40ec19c3c92b731a10ca5294719a5014e6c74c93aafe1e3e85c4322","metadata_sha256": "e6158f024ab51f605f604dec84978e938181683dd4993746196eb7ba8b34457a","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 1.7e+02 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-UP","kilowatt hour"],"inventory_sha256":"8fed8e27c40ec19c3c92b731a10ca5294719a5014e6c74c93aafe1e3e85c4322","metadata_sha256":"e6158f024ab51f605f604dec84978e938181683dd4993746196eb7ba8b34457a","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-cc08055f875226c3": {
       "disposition": "reject",
@@ -521663,22 +521454,12 @@
       }
     },
     "bp-e128ec0152cd62d2": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "92ac8a493cf43560a13492cf7dc649301951a3289cbbbf5af7c2aa3380223b66",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-UT","kilowatt hour"],"inventory_sha256": "9ada279cb36f6e3e7c40095897b0783f3e1e47804a835769438ec77ad6b3ffce","metadata_sha256": "22acd237ad53eff7a86ed2555608e2cbe4b55c5aa6b2242038b5594ea46da5bf","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 13 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-UT","kilowatt hour"],"inventory_sha256":"9ada279cb36f6e3e7c40095897b0783f3e1e47804a835769438ec77ad6b3ffce","metadata_sha256":"22acd237ad53eff7a86ed2555608e2cbe4b55c5aa6b2242038b5594ea46da5bf","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-e131c63353039521": {
       "disposition": "reject",
@@ -583253,22 +583034,12 @@
       }
     },
     "bp-fc1fc608714d5969": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256": "34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256": "4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256": "97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256": "6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "pending",
-      "family": "regional reservoir assumptions under review",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for hydropower plant, reservoir, alpine region","hydropower plant, reservoir, alpine region","GLO","unit"],"inventory_sha256":"34237c3ef02d13fd5495080c981f9f9ef0acd4bf1cce2705754b244ead9e84ef","metadata_sha256":"4add88bcccec70dd1949358a6c0b39713215d7c9a0b738fea3147700e83e19eb","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Reservoir hydropower plant, alpine region","Reservoir hydropower plant, alpine region","RER","unit"],"inventory_sha256":"97c068b46aaee8da3399edbd30f706b28ae491a5251707c8fa7edb3de5c13eff","metadata_sha256":"6bc6c00fb8c6d160b34af87a0d5b4d3a0d23168c9db3b27a4e911063351c0ed3","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "reject",
+      "family": "Alpine reservoir candidate loses regional land or water inputs",
       "fingerprint": "f27056a90cb3776a90692aff9f9fc9c419c6bb2f7d78fcd285167bb64d6c2b20",
-      "reason": "Both represent alpine reservoir generation. The source carries location-specific reservoir assumptions such as water throughput or inundated area. The UVEK representative mix uses its own allocation with pumped storage. Evidence is still needed that it represents the source reservoir conditions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-BR","kilowatt hour"],"inventory_sha256": "1bd06b1187e8487f380fbf4948d9cccf8ee07f94abe75688b99ce74dfb6e61df","metadata_sha256": "896f26f898c17b18b0fdc032666d7da51203d293e6248e52e1c766c5b323a492","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256": "8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256": "2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The source and the European UVEK candidate both provide one high-voltage kilowatt-hour at an alpine reservoir generator without grid delivery. The source defines regional reservoir land occupation and transformation separately. Its artificial lake occupation per kWh is 1.2e+03 times the candidate’s. The native model would replace these regional land assumptions with a constant Swiss reservoir allocation. The loss of the regional physical inventory is the reason to reject this candidate, not a threshold applied to LCIA scores. There is no reviewed native regional alternative or reproducible local-land adjustment in the mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/2617 (Swiss reservoir reference generation model) | https://www.dflca.ch/inventories/Hintergrund/Flury_2012-hydroelectric-power-generation.pdf#page=49 (native Alpine reservoir model and turbine use) | Read-only exact 3.12 cut-off and UVEK 2025 inventory comparison, with per-kWh EF 3.1 screening.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":3},"identity":["electricity production, hydro, reservoir, alpine region","electricity, high voltage","IN-BR","kilowatt hour"],"inventory_sha256":"1bd06b1187e8487f380fbf4948d9cccf8ee07f94abe75688b99ce74dfb6e61df","metadata_sha256":"896f26f898c17b18b0fdc032666d7da51203d293e6248e52e1c766c5b323a492","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":3},"identity":["Electricity, hydropower, at reservoir power plant, alpine region","Electricity, hydropower, at reservoir power plant, alpine region","RER","kilowatt hour"],"inventory_sha256":"8f4cc6d444efbb13b5eddb7dec68200ebb53f8a8fa1ae475dab5abc8ac2d7cb6","metadata_sha256":"2fae9b582a544b3551427ef358dfef196341d4d1b66026b0d9ea2813ef7d503d","reference_outputs":[[1.0,true]]}}
     },
     "bp-fc21ac7cb64a6eda": {
       "disposition": "reject",
