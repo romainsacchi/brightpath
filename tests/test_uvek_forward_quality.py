@@ -2146,16 +2146,6 @@ def test_row_solvent_coproducts_match_reviewed_production_gates():
     assert original.data == before
 
 
-def test_row_solvent_review_does_not_approve_named_producer_regions():
-    pending = ("bp-788cdab19546201d", "bp-cbe6f3ebe9e6559f", "bp-346e59d2eaa6a83a")
-    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in pending))
-    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
-    findings = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert {issue.details["rule_id"] for issue in findings} == set(pending)
-    assert all(issue.details["disposition"] == "pending" for issue in findings)
-
-
 def test_row_naphtha_coproducts_preserve_the_named_plant_gate_output():
     cases = {
         "bp-0fc39ac0f49383fa": "bp-81d3cbdf40b2d867",
@@ -2606,7 +2596,7 @@ def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     assert {issue.details["rule_id"] for issue in blocked} == set(ids)
     assert {issue.details["disposition"] for issue in blocked} == {"reject"}
     reasons = {issue.details["rule_id"]: issue.message for issue in blocked}
-    assert all("solid furnace slag" in reasons[key] for key in landfill_links)
+    assert all("chromium VI" in reasons[key] and "native proxy is withdrawn" in reasons[key] for key in landfill_links)
     assert "same rejected" in reasons[indian_market] and "rest-of-world treatment" in reasons[indian_market]
 
 
@@ -2681,14 +2671,15 @@ def test_reviewed_ferrochromium_purchases_use_only_the_corrected_plant(owner_ind
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
 
 
-def test_public_landfarming_recipes_keep_the_waste_amount_and_distinct_soils():
+@pytest.mark.parametrize("direction", [-1, 1], ids=["waste-demand", "treatment-credit"])
+def test_public_landfarming_recipes_keep_the_waste_amount_and_distinct_soils(direction):
     groups = (
         (("bp-74209bb3aff5ad90", "bp-59a11c7a85ee3532"), "industrial", 0.00005, 19),
         (("bp-263e52a8ecb636b1", "bp-3fa9e166438f7344", "bp-eff6b97ccd0a4c41"), "agricultural", 0.0001949, 23),
     )
     ids = [key for group, *_ in groups for key in group]
     original = foreground(
-        *({**rule(key)["source"], "type": "technosphere", "amount": -i - 0.5} for i, key in enumerate(ids))
+        *({**rule(key)["source"], "type": "technosphere", "amount": direction * (i + 0.5)} for i, key in enumerate(ids))
     )
     before = deepcopy(original.data)
     result = execute_background_migration(
@@ -2698,7 +2689,7 @@ def test_public_landfarming_recipes_keep_the_waste_amount_and_distinct_soils():
     activity, *helpers = result.value.data
     assert original.data == before
     exchanges = activity["exchanges"][1:]
-    assert [e["amount"] for e in exchanges] == [i + 0.5 for i in range(len(exchanges))]
+    assert [e["amount"] for e in exchanges] == [-direction * (i + 0.5) for i in range(len(exchanges))]
     names = [e["name"] for e in exchanges]
     assert names[:2] == [names[0]] * 2
     assert names[2:] == [names[-1]] * 3
@@ -3741,14 +3732,8 @@ def test_provisional_foil_recipe_is_bound_to_the_exact_recipe_and_owner(monkeypa
     assert not recipes
 
 
-@pytest.mark.parametrize(
-    "rule_id, amount, supplier",
-    [
-        ("bp-c18ecb96190b0d92", -2, "Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill"),
-        ("bp-17557527b93c3bc6", 3, "Transport, freight, lorry, fleet average"),
-    ],
-)
-def test_vanadium_landfill_and_freight_use_scoped_native_suppliers(rule_id, amount, supplier):
+def test_vanadium_freight_uses_the_scoped_native_supplier():
+    rule_id, amount, supplier = "bp-17557527b93c3bc6", 3, "Transport, freight, lorry, fleet average"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     alternative = next(
         alternative
@@ -3773,6 +3758,54 @@ def test_vanadium_landfill_and_freight_use_scoped_native_suppliers(rule_id, amou
     assert result.value.data[0]["exchanges"][1]["name"] == supplier
     assert result.value.data[0]["exchanges"][1]["amount"] == abs(amount)
     assert not any(loss.code == "migration.technosphere_information_loss" for loss in result.report.losses)
+
+
+@pytest.mark.parametrize(
+    "rule_id, name, product, code, amount",
+    [
+        (
+            "bp-48a25254b225ab37",
+            "vanadium pentoxide bearing cast iron, production",
+            "vanadium pentoxide bearing cast iron",
+            "7fbfb934cfe474030f109b470e2a7971",
+            -0.007272727272727272,
+        ),
+        (
+            "bp-c18ecb96190b0d92",
+            "vanadium slag production",
+            "vanadium slag",
+            "7e96da2b80521f2dace4460c79f852ec",
+            -0.07830342577487764,
+        ),
+    ],
+    ids=["clic-1407", "clic-1417"],
+)
+def test_weber_furnace_dust_stays_rejected_in_formerly_approved_foregrounds(rule_id, name, product, code, amount):
+    identity = {"name": name, "reference product": product, "location": "ZA", "unit": "kilogram"}
+    technology = BackgroundContext(TechnosphereProfile("ecoinvent", "3.9", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(
+        data=[
+            {
+                **identity,
+                "code": code,
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        ],
+        context=InventoryContext(FormatProfile("brightway_excel"), technology),
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    assert any(
+        issue.code == "migration.uvek_supplier_quality_blocked"
+        and issue.details["rule_id"] == rule_id
+        and issue.details["disposition"] == "reject"
+        for issue in result.report.issues
+    )
 
 
 @pytest.mark.parametrize(
@@ -6100,7 +6133,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-65a0ab4bcd82b8da", "pending", id="row-epichlorohydrin-calcium-chloride-geography"),
         pytest.param("bp-41b36451d9fa0f9d", "reject", id="row-deicer-branch-needs-delivery"),
         pytest.param("bp-8a7cb1408b6bb4e2", "reject", id="european-deicer-branch-needs-delivery"),
-        pytest.param("bp-ced4a1dbd4adf5f2", "pending", id="row-solvay-calcium-chloride-geography"),
         pytest.param("bp-3c2b1bb9a5488f86", "reject", id="minas-gerais-eucalyptus-not-swiss-fuelwood"),
         pytest.param("bp-4ce53d07e92e5283", "reject", id="sao-paulo-eucalyptus-not-swiss-fuelwood"),
         pytest.param("bp-a94831633b479fb4", "reject", id="goias-eucalyptus-not-swiss-fuelwood"),
@@ -6181,7 +6213,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-c3bb30501743d935", "pending", id="conflicting-ether-identity"),
         pytest.param("bp-1b83f56994805f6e", "reject", id="delivered-kerosene-to-refinery"),
         pytest.param("bp-1b6dd6da296fc949", "reject", id="diesel-market-group-to-refinery"),
-        pytest.param("bp-a43a93d9866cf2e7", "pending", id="unverified-low-sulfur-diesel-grade"),
         pytest.param("bp-c980781e54b85738", "reject", id="ridge-planting-to-conventional"),
         pytest.param("bp-881629da969a1724", "reject", id="ridge-planting-market-to-conventional"),
         pytest.param("bp-3ad5dd86fa355199", "reject", id="no-till-planting-to-conventional"),
@@ -6211,8 +6242,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-81a681f3cf44064c", "reject", id="polypropylene-mix-to-incineration"),
         pytest.param("bp-0329b6ad1f417fd3", "reject", id="pet-collection-container-to-construction-sorting"),
         pytest.param("bp-434f170fb4106a3a", "reject", id="eaf-dust-landfill-chromium-balance"),
-        pytest.param("bp-121a07b9bf0b887a", "pending", id="canadian-rolling-sludge-helper-loss"),
-        pytest.param("bp-0c8337f4e655b1fc", "pending", id="row-rolling-sludge-helper-loss"),
+        pytest.param("bp-121a07b9bf0b887a", "outside_foreground_scope", id="canadian-rolling-sludge-helper-scope"),
+        pytest.param("bp-0c8337f4e655b1fc", "outside_foreground_scope", id="row-rolling-sludge-helper-scope"),
         pytest.param("bp-f06cc703900ba298", "reject", id="mapochs-bof-landfill-chromium-balance"),
         pytest.param("bp-7ec4c65942aab8ac", "reject", id="coffee-beans-to-green-beans"),
         pytest.param("bp-873a146cd1f1cff2", "reject", id="geothermal-well-design"),
@@ -6223,7 +6254,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-022d78942b6494f8", "pending", id="kiln-dried-wood-moisture-basis"),
         pytest.param("bp-aeeae707214f2a76", "reject", id="printer-service-omits-paper"),
         pytest.param("bp-571453801c5138e3", "reject", id="mixed-fluting-market-to-semichemical"),
-        pytest.param("bp-3d94bf6dd62d8f21", "pending", id="kraft-pulp-bleaching-and-fibre-grade"),
+        pytest.param("bp-3d94bf6dd62d8f21", "reject", id="kraft-pulp-bleaching-and-fibre-grade"),
         pytest.param("bp-f9ef4bec009e76cd", "reject", id="wood-ash-treatment-mix-to-landfarming"),
         pytest.param("bp-2e7ddf81cc3b0901", "outside_foreground_scope", id="plywood-without-reviewed-outdoor-grade"),
         pytest.param("bp-72626e4436bc581c", "reject", id="bark-market-helper-adds-chipping"),
@@ -6244,11 +6275,11 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-bd2302bb093b13bc", "reject", id="hdpe-flakes-helper-to-fleece-and-pet"),
         pytest.param("bp-bf7fa62b102a6da2", "reject", id="paperboard-helper-to-coal-tailings"),
         pytest.param("bp-ed4b9610676d0def", "reject", id="sweet-corn-to-mature-grain"),
-        pytest.param("bp-2d674fadd2e2f6ad", "pending", id="maize-grain-moisture-basis"),
+        pytest.param("bp-2d674fadd2e2f6ad", "reject", id="maize-grain-moisture-basis"),
         pytest.param("bp-ada2fb05dd98d3b5", "pending", id="strawberry-plastic-disposal-quantity"),
         pytest.param("bp-a93c8cf9424d4ba0", "reject", id="bale-mass-and-wrapping"),
         pytest.param("bp-effc55a36474d7e7", "reject", id="planting-omits-starter-fertiliser-application"),
-        pytest.param("bp-3b891dcb97531d0d", "pending", id="no-till-planting-service"),
+        pytest.param("bp-3b891dcb97531d0d", "reject", id="no-till-planting-service"),
         pytest.param("bp-baa9ce13e9c294d6", "reject", id="cerium-oxide-to-metallic-alloy"),
         pytest.param("bp-95b53b1a07c1aecd", "reject", id="oxide-heavy-market-to-metallic-alloy"),
         pytest.param("bp-53cae62566faa4d4", "reject", id="mixed-ingot-to-refined-gold"),
@@ -6270,7 +6301,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f213645e93d8945d", "reject", id="foreign-gas-cogeneration-to-swiss-power-plant"),
         pytest.param("bp-c6fff7eac5f8eadc", "reject", id="liquefied-gas-target-omits-tanker-freight"),
         pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
-        pytest.param("bp-5f47a79a76605ea6", "pending", id="regasification-and-seasonal-storage"),
         pytest.param("bp-7dcb70227d0f36f6", "reject", id="heavy-fuel-oil-market-delivery"),
         pytest.param("bp-333cf74abb0d212c", "pending", id="lubricating-oil-additive-grade"),
         pytest.param("bp-c8a821585aba5f93", "reject", id="spent-cartridge-to-printed-toner"),
@@ -6304,7 +6334,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-e3eafa8222d4f0ad", "reject", id="permanent-grassland-gains-arable-rotation"),
         pytest.param("bp-683d6e05ea549fe7", "reject", id="shavings-market-loses-delivery"),
         pytest.param("bp-3c3b11b24c7478fa", "reject", id="synthetic-rutile-to-mined-rutile"),
-        pytest.param("bp-a2a791528192369e", "pending", id="polyether-polyol-molecular-weight"),
+        pytest.param("bp-a2a791528192369e", "reject", id="polyether-polyol-molecular-weight"),
         pytest.param("bp-87fd0ea7deb3ec13", "reject", id="foaming-agent-to-expansion-service"),
         pytest.param("bp-81ec656e43c4e395", "reject", id="larger-methane-recovery-digester-to-smaller-plant"),
         pytest.param("bp-4433b0151d6fc8e4", "outside_foreground_scope", id="low-level-waste-repository-haul"),
@@ -6820,7 +6850,6 @@ def test_reviewed_produced_water_preserves_receiving_environment(rule_id, target
     [
         ("bp-b656a3a902368ef7", "Disposal, building, concrete gravel, to sorting plant"),
         ("bp-55e0e197b736ad20", "xx Disposal, building, plaster-cardboard sandwich, to sorting plant"),
-        ("bp-263e52a8ecb636b1", "Disposal, wood ash mixture, pure, 0% water, to landfarming"),
         ("bp-1b73b04ee979ad9d", "Disposal, wood pole, chrome preserved, 20% water, to municipal incineration"),
         ("bp-13a532f36bfb8290", "Disposal, refinery sludge, 89.5% water, to hazardous waste incineration"),
         ("bp-1bf35cb1c8a899c7", "Disposal, building, mineral wool, to sorting plant"),
@@ -7024,7 +7053,6 @@ def test_helper_with_rejected_dependency_is_blocked(rule_id):
         ("bp-ca995e98ccd053d9", "weighted mix of plants from several countries"),
         ("bp-231a6fe1214ce33d", "regional fuel supply and conversion basis"),
         ("bp-47ea4dee22c42b4c", "installed capacity per kilowatt-hour"),
-        ("bp-ee7569541c837dc9", "includes gas backup as part of the supplied megajoule"),
         ("bp-2414037c19710ffd", "loses the original heating mix"),
         pytest.param("bp-17db590bbdbf21c8", "one tenth of a cubic metre", id="mixed-biogas-reference"),
     ],
@@ -7231,7 +7259,7 @@ def test_swiss_tillage_keeps_hectares_and_reports_emission_differences():
         pytest.param("bp-2beb1e580714d176", "includes delivery of the active ingredient", id="glyphosate-at-factory"),
         pytest.param("bp-2fe925b88a8d0c69", "long-distance air leg with road freight", id="indium-air-freight"),
         pytest.param("bp-dd444350291f9f44", "a different compound", id="barium-oxide-is-not-boric-oxide"),
-        pytest.param("bp-e3788ef3079fb11f", "different cations", id="aluminium-chloride-is-not-ammonium-chloride"),
+        pytest.param("bp-e3788ef3079fb11f", "not ammonium chloride", id="aluminium-chloride-is-not-ammonium-chloride"),
         pytest.param("bp-76550e671c6cacbd", "different chemical substances", id="methyl-chloride-is-not-iodide"),
         pytest.param("bp-7eacb18b103a3ef8", "a global electricity mix", id="regional-liquid-aluminium-power"),
     ],
@@ -7400,7 +7428,6 @@ def test_reviewed_european_pet_group_keeps_signed_demand_and_complete_children()
     [
         ("bp-589020f3e574cfff", "uncontrolled-disposal-"),
         ("bp-d7a94a46cfdb03b5", "bottom-ash-market-"),
-        ("bp-c18ecb96190b0d92", "residual-landfill-"),
         ("bp-616869dc2e042b00", "industrial-landfarming-"),
         ("bp-21a2b3b92e5d07fd", "steel-residue-landfill-"),
     ],
@@ -9193,7 +9220,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-4fdb7f9aa7160e11", 2, "Sodium hydroxide, 50% in H2O, membrane cell, at plant", 1),
         ("bp-2ff13efabe033fe6", 2, "Aluminium alloy, AlMg3, at plant", 35),
         ("bp-b043b36bd61e9dec", 2, "Electricity, medium voltage, certified electricity, at grid", 18),
-        ("bp-9631689d95e48031", 2, "Capacitor, electrolyte type, > 2cm height, at plant", 3),
+        ("bp-9631689d95e48031", 2, "Capacitor, electrolyte type, > 2cm height, at plant", 4),
         ("bp-6a28470ccbdeb181", 2, "Printed wiring board, through-hole, lead-containing surface, at plant", 3),
         ("bp-20d1279c4fa891d8", 2, "Magnesium-alloy, AZ91, at plant", 9),
         ("bp-7694b6f0ead2001f", 2, "Iron-nickel-chromium alloy, at plant", 9),
@@ -9388,7 +9415,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-533134d2fbe5ce77", 2, "Ethanol from ethylene, at plant", 8),
         ("bp-24b7150da059f09b", 2, "Polystyrene foam slab, at plant", 1),
         ("bp-3061ee8db0089307", -2, "Disposal, expanded polystyrene, 5% water, to municipal incineration", 1),
-        ("bp-f81d1bb7e5bd73d9", -2, "Disposal, packaging cardboard, 19.6% water, to municipal incineration", 10),
+        ("bp-f81d1bb7e5bd73d9", -2, "Disposal, packaging cardboard, 19.6% water, to municipal incineration", 11),
         ("bp-692c847ae507b0de", -2, "Disposal, building, polyethylene/polypropylene products, to final disposal", 8),
         ("bp-2a8273407fa573a2", -2, "Disposal, building, reinforced concrete, to final disposal", 1),
         ("bp-be182e9d014bc190", -2, "Disposal, polyethylene, 0.4% water, to municipal incineration", 15),
@@ -9646,6 +9673,8 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
     scope = decision["foregrounds"]
     assert len(scope) == foregrounds
     latest_reviewed = {
+        "bp-9631689d95e48031",
+        "bp-f81d1bb7e5bd73d9",
         "bp-d79552cf92e20874",
         "bp-a50439c1a11df652",
         "bp-995a85c7009a9601",
