@@ -6791,7 +6791,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         ],
         pytest.param("bp-425e83aab0494a65", "reject", id="peruvian-low-sulfur-diesel-grade"),
         pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
-        pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
+        pytest.param("bp-51f22b672bf6a6ff", "reject", id="chinese-pressure-water-reactor-changes-cooling-scope"),
         *[
             pytest.param(rule_id, "reject", id=f"polyol-grade-{grade}")
             for rule_id, grade in (
@@ -16207,3 +16207,33 @@ def test_genesis_pem_load_cable_and_polyamide_preserve_reviewed_components(year)
             for issue in rejected.report.issues
         )
         assert document.data == before
+
+
+def test_regional_pressure_water_plants_cannot_use_the_german_inventory():
+    # Separate continental and national coverage, including candidates with
+    # different freshwater scores. The German producer itself is retained.
+    rejected = (
+        "bp-629c50cca475988f",
+        "bp-b95a43b65945b1cd",
+        "bp-19e60b8e678510fd",
+        "bp-3b8e539e0b81adba",
+        "bp-fdc3b079716fa61c",
+    )
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    denied = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in rejected))
+    before = deepcopy(denied.data)
+    blocked = execute_background_migration(denied, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is denied and denied.data == before
+    assert not blocked.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in rejected}
+
+    local = foreground({**rule("bp-704ff4f092173df8")["source"], "type": "technosphere", "amount": 2.5})
+    approved = execute_background_migration(local, TARGET, provider, policy)
+    assert approved.succeeded, approved.report.to_json()
+    _, exchange = approved.value.data[0]["exchanges"]
+    assert (exchange["location"], exchange["unit"], exchange["amount"]) == ("DE", "kilowatt hour", 2.5)

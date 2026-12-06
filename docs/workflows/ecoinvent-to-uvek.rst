@@ -27684,3 +27684,17 @@ remains blocked until the amount is reconciled. Neither archived
 record is edited.
 `GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
 `CLIC archive, records 4283 and 4301 <https://zenodo.org/records/24278693>`_.
+
+The German pressurized-water reactor inventory is not approved for
+34 other regional generation records. These records deliver the same
+kilowatt-hour before grid delivery, but the German model has 31 direct
+isotope and receiving-compartment combinations against 49 in the source
+inventory. None of the shared pairs agrees within 2% on that basis.
+Cooling also differs. The source inventories record withdrawal, return
+and evaporation, while the German inventory has river withdrawal and a
+return but no explicit vapour flow. Withdrawal and consumption cannot be
+compared by looking at one exchange alone. Comparisons of the complete
+suppliers support rejecting this candidate, but cannot establish a
+correction factor. The same-country approvals are unchanged.
+`IAEA, cooling withdrawal and return <https://www-pub.iaea.org/MTCD/Publications/PDF/P1569_web.pdf#page=34>`_,
+`Pfister et al., water flows in ecoinvent <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/103122/Pfister_2015_Waterinecoinvent3_reprint.pdf?sequence=5>`_.
