@@ -1947,12 +1947,50 @@ def test_bilateral_natural_gas_imports_preserve_origin_destination_and_net_energ
     assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == targets
     assert doc.data == before
 
-    transit_rule = "bp-18e1573aeda3245d"
-    transit = foreground({**rule(transit_rule)["source"], "type": "technosphere", "amount": 1})
+
+def test_transit_only_gas_reuses_the_exporting_market_without_adding_transport():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = {
+        key: entry
+        for key, entry in decisions.items()
+        if entry.get("family") == "transit-only gas transfer reuses the exporter high-pressure market"
+    }
+    assert len(cases) == 57
+    assert "bp-18e1573aeda3245d" in cases  # Belgium's supplying market, not the German consumer mix.
+    exchanges, targets = [], []
+    native = "Natural gas, high pressure, at consumer"
+    for key, entry in cases.items():
+        source = rule(key)["source"]
+        origin = source["name"].removeprefix("natural gas, high pressure, import from ")
+        assert origin != source["location"]
+        assert entry["confidence"] == "medium"
+        amount = (len(exchanges) + 1) / 4
+        exchanges.append({**source, "type": "technosphere", "amount": amount})
+        targets.append((native, native, origin, "megajoule", 36 * amount))
+    provider = PackageCatalogProvider()
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [
+        (e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]
+    ] == targets
+    assert doc.data == before
+
+    unmatched = (
+        "bp-1a08c13d3b65dae4",  # Rest of Europe has only a foreground-specific approval.
+        "bp-496e89e9b0cce173",  # The German approval is also foreground-specific.
+        "bp-294494ebbe01c943",  # The Swiss exporter and transit activity use different energy bases.
+    )
+    transit = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unmatched))
     blocked = execute_background_migration(transit, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is transit and not blocked.report.changes
-    (issue,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
-    assert (issue.details["rule_id"], issue.details["disposition"]) == (transit_rule, "reject")
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(unmatched, "reject")
 
 
 def test_delivered_natural_gas_preserves_pressure_location_and_net_energy():
