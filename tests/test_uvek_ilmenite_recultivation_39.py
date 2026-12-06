@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -107,7 +108,9 @@ def test_explicit_source_proxy_and_land_reference_are_recorded():
 def test_replay_is_atomic_and_keeps_the_specific_restoration_service(drift):
     from scripts.review_uvek_ilmenite_recultivation_39 import apply_ilmenite_recultivation_39_review
 
-    r = deepcopy(load_uvek_technosphere_resource())
+    r = compiled_authoring_stage_resource(
+        "review_uvek_ilmenite_recultivation_39", "apply_ilmenite_recultivation_39_review"
+    )
     rule = next(a for a in r["replace"] if a["id"] == ACTIVE_ROWS[0]["rule_id"])
     if drift == "parent":
         rule["confidence"] = 0.01

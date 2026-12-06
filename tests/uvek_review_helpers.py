@@ -25,11 +25,16 @@ def historical_forward_resource():
     return deepcopy(_historical_forward())
 
 
-def _historical_cutoff_resource():
+@lru_cache(maxsize=1)
+def _historical_cutoff_template():
     from scripts.scope_uvek_system_models import cutoff_uvek_resource
 
     catalogs = Path(__file__).resolve().parents[1] / "brightpath/data/export/reference_catalogs"
     return cutoff_uvek_resource(_historical_forward(), catalogs)
+
+
+def _historical_cutoff_resource():
+    return deepcopy(_historical_cutoff_template())
 
 
 @lru_cache(maxsize=1)
@@ -56,7 +61,7 @@ def pre_clic_review_resource():
     return normalize_migration_resource(resource)
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=2)
 def _compiled_authoring_stage(module_name, function_name):
     """Capture a real generator stage before subsequent decisions alter its rules."""
     from scripts.generate_uvek_migration_resources import apply_pilot_reviews

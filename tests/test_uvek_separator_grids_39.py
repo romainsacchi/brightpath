@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -141,7 +142,7 @@ def test_primary_reference_basis_and_no_extra_grid_or_country_helpers():
 def test_replay_is_atomic_without_expanding_scope(drift):
     from scripts.review_uvek_separator_grids_39 import apply_separator_grids_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_separator_grids_39", "apply_separator_grids_39_review")
     if drift:
         next(r for r in resource["replace"] if r["id"] == ROWS[0]["rule_id"])["confidence"] = 0.01
     before = deepcopy(resource)

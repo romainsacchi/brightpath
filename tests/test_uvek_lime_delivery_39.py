@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
@@ -104,7 +105,7 @@ def test_earlier_38_binding_and_frozen_recipe_closure_remain_exact():
 def test_replay_is_atomic_and_rejects_changed_prior_recipe(drift):
     from scripts.review_uvek_lime_delivery_39 import apply_lime_delivery_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_lime_delivery_39", "apply_lime_delivery_39_review")
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])["conversion_factor"] = 2
     elif drift == "old_recipe":

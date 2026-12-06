@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -100,7 +101,8 @@ def test_unreviewed_profiles_do_not_receive_the_39_scope(version, model, row):
 
 
 def test_frozen_native_service_boundaries_and_unchanged_rules_are_explicit():
-    rules = {r["id"]: r for r in load_uvek_technosphere_resource()["replace"]}
+    resource = compiled_authoring_stage_resource("review_uvek_euro_v_freight_39", "apply_euro_v_freight_39_review")
+    rules = {r["id"]: r for r in resource["replace"]}
     for row in ACTIVE_ROWS:
         assert rules[row["rule_id"]] == row.get("compiled_rule", row["original_rule"])
         assert row["source_witness"]["reference_amounts"] == [row["conversion_factor"]]
@@ -141,7 +143,7 @@ def test_conditional_native_weights_keep_only_euro_v_and_their_size_duty_mix():
 def test_euro_v_replay_remains_atomic_and_idempotent(drift):
     from scripts.review_uvek_euro_v_freight_39 import apply_euro_v_freight_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_euro_v_freight_39", "apply_euro_v_freight_39_review")
     row = REFINEMENT["records"][0]
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == row["rule_id"])["confidence"] = 0.01

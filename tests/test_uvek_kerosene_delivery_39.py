@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -108,13 +109,15 @@ def test_complete_kerosene_delivery_boundary_is_not_refinery_only():
 def test_replay_is_atomic_and_does_not_inherit_changed_fuel_boundaries(drift):
     from scripts.review_uvek_kerosene_delivery_39 import apply_kerosene_delivery_39_review
 
-    r = deepcopy(load_uvek_technosphere_resource())
+    r = compiled_authoring_stage_resource("review_uvek_kerosene_delivery_39", "apply_kerosene_delivery_39_review")
     rule = next(a for a in r["replace"] if a["id"] == ROW["rule_id"])
     later = json.loads((DATA_DIR / "export/uvek_metals_38_native_services_review.json").read_text())
     overlay = next(x for x in later["records"] if x["rule_id"] == ROW["rule_id"])
-    assert rule == overlay["rule"] and overlay["original_rule"] == ROW["compiled_rule"]
+    assert rule == overlay["original_rule"] == ROW["compiled_rule"]
     # The earlier authoring step must still refuse a later reviewed parent.
-    with pytest.raises(ValueError):
+    rule.clear()
+    rule.update(deepcopy(overlay["rule"]))
+    with pytest.raises(ValueError, match="parent changed"):
         apply_kerosene_delivery_39_review(r)
     rule.clear()
     rule.update(deepcopy(overlay["original_rule"]))
