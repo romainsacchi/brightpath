@@ -2109,6 +2109,22 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4406, 6607, [1, 5], ["nonionic polyacrylamide", "boron-bearing residues"]),
         (4409, 6610, [1, 4], ["nonionic polyacrylamide", "boron-bearing residues"]),
         (4447, 6648, [7, 11, 21], ["28% solution", "natural gas by mass", "butyl xanthate"]),
+        *[
+            (
+                consumer_id,
+                publication,
+                [16, 30, 54, 56],
+                ["green liquor separately", "sodium disulfite", "not reagent purchases", "factor of 3.6"],
+            )
+            for consumer_id, publication in [
+                (4505, 6706),
+                (4632, 6833),
+                (4923, 7124),
+                (4944, 7145),
+                (4959, 7160),
+                (5032, 7233),
+            ]
+        ],
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (

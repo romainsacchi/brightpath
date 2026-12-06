@@ -15223,6 +15223,16 @@ migration split. Approval is limited to those purchases.
 `Sanjuan-Delmás et al., original inventory, SM-B row 71 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `RAWCLIC metal workbooks, row 86 in each of the six metal sheets <https://zenodo.org/records/15075067>`_.
 
+These records also purchase ferrous sulphate. UVEK's native European
+iron sulphate supplies the right compound on a plant-gate basis. The
+ecoinvent European market includes downstream lorry, rail and barge
+freight. The published foreground shows a separate electric rail entry
+but does not assign it to this purchase or give a delivered route for the
+reagent. Neither dropping the market freight nor adding the existing
+Japan-specific delivery scenario is supported for the six Swedish uses.
+`Sanjuan-Delmás et al., original inventory, SM-B row 70 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`RAWCLIC metal workbooks, rows 22 and 85 <https://zenodo.org/records/15075067>`_.
+
 The same six records also carry negative heat and sulphur dioxide
 exchanges. The original study allocates by economic value, so reporting
 these co-products does not establish a substitution credit. The archived
