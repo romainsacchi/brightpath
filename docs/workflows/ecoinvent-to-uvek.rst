@@ -23451,9 +23451,9 @@ candidates use chemical synthesis.
 `ecoinvent molecular-sieve separation inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export>`_,
 `Capello et al., petrochemical solvent routes <https://doi.org/10.1007/s11367-009-0094-4>`_.
 
-Five rest-of-world chemical producers reuse the reviewed UVEK
-plant-gate suppliers. The two formic-acid links keep the separate
-butane oxidation and methyl formate routes. The two cumene links
+Four rest-of-world chemical producers reuse the reviewed UVEK
+plant-gate suppliers. The approved formic-acid link uses the native
+methyl formate route. The two cumene links
 use the native liquid product with the same alkylation feedstocks.
 They do not preserve a named catalyst, direct emissions, or the UOP
 coproduct. The dimethylformamide link preserves the main reactants
@@ -23468,12 +23468,14 @@ basis.
 `ecoinvent formic acid production <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6203/documentation>`_,
 `ecoinvent 3.11 change report, cumene technologies <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=91>`_.
 
-Eleven other regional acid links remain blocked after reusing the
-European process comparison. The exact ecoinvent references represent
-active acid mass without added water. Eight specify glacial acetic
-acid. Neither native route specifies the grade, and the UVEK
+Fifteen acid links share unresolved native grades. Eleven regional
+links were already pending. Four older European or rest-of-world
+approvals used the same exact native references and are now pending
+as well. The ecoinvent references represent active acid mass without
+added water. Ten specify glacial acetic acid. Neither native acetic
+acid route specifies the grade, and the UVEK
 acetaldehyde route allocates a joint process with acetic anhydride
-instead of modelling dedicated acid production. For the three formic
+instead of modelling dedicated acid production. For the five formic
 acid links, the native source report describes crude acid and further
 distillation to about 98%, but does not identify the mass basis used
 for the allocated output. No concentration factor or helper is

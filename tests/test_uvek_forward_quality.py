@@ -863,9 +863,9 @@ def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalizati
 
 def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
     expected = {
-        "acetic acid grade unconfirmed for native butane oxidation": 4,
-        "acetic acid grade unconfirmed for native acetaldehyde oxidation": 4,
-        "formic acid active mass unconfirmed for native butane oxidation": 3,
+        "acetic acid grade unconfirmed for native butane oxidation": 5,
+        "acetic acid grade unconfirmed for native acetaldehyde oxidation": 5,
+        "formic acid active mass unconfirmed for native butane oxidation": 5,
     }
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     cases = {key: entry for key, entry in decisions.items() if entry.get("family") in expected}
@@ -974,9 +974,8 @@ def test_row_naphtha_coproducts_preserve_the_named_plant_gate_output():
     } == set(other)
 
 
-def test_row_chemical_producers_keep_product_mass_and_separate_formic_routes():
+def test_row_chemical_producers_keep_product_mass_and_methyl_formate_route():
     cases = {
-        "bp-190b0b6d9d680bf5": "Formic acid from butane, at plant",
         "bp-26c32708224a1f95": "Formic acid from methyl formate, at plant",
         "bp-49db98574684df9d": "Cumene, at plant",
         "bp-afc9db4bfd12c8f8": "Cumene, at plant",

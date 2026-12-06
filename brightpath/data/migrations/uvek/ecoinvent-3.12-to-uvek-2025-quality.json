@@ -58178,20 +58178,12 @@
       }
     },
     "bp-190b0b6d9d680bf5": {
-      "confidence": "medium",
-      "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"}
-      ],
-      "disposition": "keep",
-      "family": "RoW reviewed chemical at plant",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "pending",
+      "family": "formic acid active mass unconfirmed for native butane oxidation",
       "fingerprint": "fa36d1134894906d78f7f849d67965dcd50340a3d0846f562dd147a101b85e35",
-      "reason": "Retain the positive kilogram of formic acid coproduct from butane oxidation at the gate. The rest-of-world ecoinvent inventory and its reviewed European counterpart have matching foreground input totals and direct emissions, with different regional suppliers. The native route uses Swiss refinery propane–butane and does not preserve the original wastewater-treatment exchange. The result is a product-mass proxy, not a specified aqueous solution. The UVEK supplier scores 52% of the RoW climate change result and 24% of its particulate matter result in the EF 3.1 screen. No claim is made about identical regional sourcing, finished-product delivery or matching impact scores. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1233/documentation | Exact read-only local ecoinvent 3.12 cut-off RoW and RER, and UVEK 2025 inventories; supplier EF 3.1 screen.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 56},"identity": ["acetic acid production, from n-butane oxidation","formic acid","RoW","kilogram"],"inventory_sha256": "28c31836f0161d64ae7b27989313c8b646f3981e8b0e04d2a4ad48eae4d602e9","metadata_sha256": "8348087f84066f26786fce8a5a98b151df26cf1a9a9a33220e4db30f1fe5893a","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256": "625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256": "d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of pure formic acid without added water. The legacy butane route describes crude formic acid containing water and other impurities and further distillation that can yield about 98% formic acid. Its mass allocation table does not say whether the reported kilogram is corrected to pure acid or measured at either of those grades. Neither a one-to-one mapping nor a concentration factor is supported. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1 and 12.9).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":23,"production":1,"technosphere":56},"identity":["acetic acid production, from n-butane oxidation","formic acid","RoW","kilogram"],"inventory_sha256":"28c31836f0161d64ae7b27989313c8b646f3981e8b0e04d2a4ad48eae4d602e9","metadata_sha256":"8348087f84066f26786fce8a5a98b151df26cf1a9a9a33220e4db30f1fe5893a","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","reference_outputs":[[1.0,true]]}}
     },
     "bp-190ba0da1a3fe2f4": {
       "dependency_witnesses": [
@@ -192101,17 +192093,11 @@
       }
     },
     "bp-524ba89ebdb1506f": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "route-specific organic acid",
+      "disposition": "pending",
+      "family": "formic acid active mass unconfirmed for native butane oxidation",
       "fingerprint": "a5224c46353777481b4b49e808384ccc46d2f98a96177f0371a47d4dc0b6ae10",
-      "reason": "Both European references supply formic acid from butane oxidation by product mass. The UVEK inventory uses different process energy, feedstock amounts, and where applicable a different allocation to the coproduct.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","formic acid","RER","kilogram"],"inventory_sha256": "9c44164f08d1ac7611d020975077f6bb8bb8c621dc868e7fccd5cad33b6a0841","metadata_sha256": "6bdde87b7529f433260c0567b18125733db600c5d604d3f4e9c77cc62e03def6","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256": "625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256": "d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of pure formic acid without added water. The legacy butane route describes crude formic acid containing water and other impurities and further distillation that can yield about 98% formic acid. Its mass allocation table does not say whether the reported kilogram is corrected to pure acid or measured at either of those grades. Neither a one-to-one mapping nor a concentration factor is supported. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1 and 12.9).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","formic acid","RER","kilogram"],"inventory_sha256":"9c44164f08d1ac7611d020975077f6bb8bb8c621dc868e7fccd5cad33b6a0841","metadata_sha256":"6bdde87b7529f433260c0567b18125733db600c5d604d3f4e9c77cc62e03def6","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","reference_outputs":[[1.0,true]]}}
     },
     "bp-524fbd8154feea8b": {
       "dependency_witnesses": [
@@ -214565,17 +214551,11 @@
       }
     },
     "bp-5b8bf003a8715609": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "route-specific organic acid",
+      "disposition": "pending",
+      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
       "fingerprint": "839a81878c54c73ee7029fac60ee10f3e9cdf59576b1a08d10654efd787d79bb",
-      "reason": "Both European references supply acetic acid from acetaldehyde oxidation by product mass. The UVEK inventory uses different process energy, feedstock amounts, and where applicable a different allocation to the coproduct.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "737af80b74b6a6c1d4e598bfd60895de0cea745576bd9209eca47aca1440cf1e","metadata_sha256": "bd213fe00ab43ee2534cc8c9aa7f7ab1d108c089b29fa4a91d32567c654fc119","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["xx Acetic acid from acetaldehyde, at plant","xx Acetic acid from acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "24662be82850c7fe218b8dc9047790cd4ee39be74337562a0b0c82518c69fdde","metadata_sha256": "1b7f9163da9614ae9db765ec9c684839affc302b021884a2b7c223752706021a","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":4},"identity":["acetic acid production, from acetaldehyde oxidation","acetic acid","RER","kilogram"],"inventory_sha256":"737af80b74b6a6c1d4e598bfd60895de0cea745576bd9209eca47aca1440cf1e","metadata_sha256":"bd213fe00ab43ee2534cc8c9aa7f7ab1d108c089b29fa4a91d32567c654fc119","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":10},"identity":["xx Acetic acid from acetaldehyde, at plant","xx Acetic acid from acetaldehyde, at plant","RER","kilogram"],"inventory_sha256":"24662be82850c7fe218b8dc9047790cd4ee39be74337562a0b0c82518c69fdde","metadata_sha256":"1b7f9163da9614ae9db765ec9c684839affc302b021884a2b7c223752706021a","reference_outputs":[[1.0,true]]}}
     },
     "bp-5b8c937d3fb21468": {
       "confidence": "medium",
@@ -515302,17 +515282,11 @@
       }
     },
     "bp-de78e8182f6edec9": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "route-specific organic acid",
+      "disposition": "pending",
+      "family": "acetic acid grade unconfirmed for native butane oxidation",
       "fingerprint": "3da058a2dc19d74259df1c2ade379e0cfe341a3ebe496f0ad622cb6fabaec9ba",
-      "reason": "Both European references supply acetic acid from butane oxidation by product mass. The UVEK inventory uses different process energy, feedstock amounts, and where applicable a different allocation to the coproduct.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "d51ffdf27252eee59f41796b1da71d54dc574beb39a909a544dca0aaca267bb8","metadata_sha256": "c7d55cb230139a285504f631f4e07c8971718fa4027ee10dad5c96bcad435f63","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["xx Acetic acid from butane, at plant","xx Acetic acid from butane, at plant","RER","kilogram"],"inventory_sha256": "c6f2df8b7022d7b3abf3d2417e872e64625f83532cf0f97a7726128bb8d0486b","metadata_sha256": "f2f99b1b2ae1f5e3664e92882cb6495e21db92ef39bf15e55f8c1057e3e69aad","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","acetic acid","RER","kilogram"],"inventory_sha256":"d51ffdf27252eee59f41796b1da71d54dc574beb39a909a544dca0aaca267bb8","metadata_sha256":"c7d55cb230139a285504f631f4e07c8971718fa4027ee10dad5c96bcad435f63","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetic acid from butane, at plant","xx Acetic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"c6f2df8b7022d7b3abf3d2417e872e64625f83532cf0f97a7726128bb8d0486b","metadata_sha256":"f2f99b1b2ae1f5e3664e92882cb6495e21db92ef39bf15e55f8c1057e3e69aad","reference_outputs":[[1.0,true]]}}
     },
     "bp-de78ec894df3775f": {
       "dependency_witnesses": [
