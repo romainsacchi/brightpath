@@ -15225,6 +15225,19 @@ an independently supported collagen-based adhesive supply. The existing
 commodity-organics basket covers generic chemical allowances.
 `Sanjuan-Delmás et al., Rönnskär original inventory, SM-B row 64 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_.
 
+Four inputs in each of the six Rönnskär inventories share a generic
+inorganic-chemical link in RAWCLIC. Their source rows distinguish lead
+oxide flux, Ekoflock 91 polyaluminium chloride, metallic iron powder,
+and pyrite. The published masses match the RAWCLIC rows after applying
+the same scaling as the neighbouring soda and iron sulfate purchases.
+Keep all 24 exchanges blocked and preserve their quantities. The generic
+UVEK basket does not supply these four materials. The Ekoflock product
+sheet specifies a 9.3% aluminium solution, but a compatible production
+inventory still needs review.
+`Sanjuan-Delmás et al., original inventory, SM-B rows 65–66, 69 and 80 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`RAWCLIC metal workbooks, rows 80–81, 84 and 95 <https://zenodo.org/records/15075067>`_,
+`Ekoflock 91 product sheet, Appendix A3 <https://publications.lib.chalmers.se/records/fulltext/127934.pdf#page=88>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link

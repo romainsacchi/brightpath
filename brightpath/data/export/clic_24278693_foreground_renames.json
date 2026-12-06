@@ -2770,6 +2770,483 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Rönnskär smelter inventory calls this an input of lead oxide flux. The RAWCLIC workbook uses the generic inorganic basket instead. The original model used a primary-lead proxy, which does not establish the oxide grade or its manufacture. Keep this blocked until an oxide supply and basis can be verified.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 20,
+          "archived_amount": 8.957660209669738e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 20,
+          "archived_amount": 2.687441900358394e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 20,
+          "archived_amount": 3.502327818428978e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 20,
+          "archived_amount": 0.0008757513380210822,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 20,
+          "archived_amount": 2.527200534458648e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 20,
+          "archived_amount": 3.459851670035829e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 65)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 80)",
+        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Rönnskär inventory names Ecofloc 91, a polyaluminium chloride coagulant, and distinguishes it from iron sulfate and other chemicals. The generic inorganic basket and ammonium chloride do not represent this reagent. The matched Ekoflock 91 product sheet specifies an aqueous product with 9.3% aluminium by weight. The smelter workbook does not state the assay basis separately, and a production inventory compatible with this solution still needs review.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 21,
+          "archived_amount": 8.155508131370738e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 21,
+          "archived_amount": 2.44678339632704e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 21,
+          "archived_amount": 0.0003188696862054402,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 21,
+          "archived_amount": 0.007973284307636254,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 21,
+          "archived_amount": 0.0002300891530372291,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 21,
+          "archived_amount": 3.15002442243276e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 66)",
+        "https://publications.lib.chalmers.se/records/fulltext/127934.pdf#page=88 (Appendix A3, Ekoflock 91 product sheet)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 81)",
+        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Rönnskär inventory specifies iron powder, distinct from the subsequent iron sulfate purchase. The generic chemical basket, iron sulfate and iron-ore pellets cannot supply metallic powder. Keep the exchange blocked pending a powder supply with a documented production route.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 24,
+          "archived_amount": 2.718502710456913e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 24,
+          "archived_amount": 8.155944654423467e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 24,
+          "archived_amount": 0.0001062898954018134,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 24,
+          "archived_amount": 0.002657761435878751,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 24,
+          "archived_amount": 7.669638434574303e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 24,
+          "archived_amount": 1.05000814081092e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 69)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 84)",
+        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Rönnskär inventory specifies pyrite, the iron disulfide mineral. The RAWCLIC generic inorganic basket, pyrite ash and iron sulfate cannot stand for that feed. The concentrate grade and an equivalent mineral supply remain unverified.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 35,
+          "archived_amount": 0.001087401084182765,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 35,
+          "archived_amount": 0.0003262377861769387,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 35,
+          "archived_amount": 0.004251595816072535,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 35,
+          "archived_amount": 0.10631045743515,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 35,
+          "archived_amount": 0.003067855373829721,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 35,
+          "archived_amount": 0.0004200032563243679,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 80)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 95)",
+        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of inert waste, sanitary landfill",
         "inert waste",
         "RoW",

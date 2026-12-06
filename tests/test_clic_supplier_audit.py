@@ -1591,7 +1591,7 @@ def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(s
     exchange = {
         **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
         "type": "technosphere",
-        "amount": review.get("archived_amount", float(sign)),
+        "amount": link.get("archived_amount", review.get("archived_amount", float(sign))),
     }
     latest = {
         link["consumer_id"]: {
@@ -2118,8 +2118,17 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 30, 54, 56],
-                ["green liquor separately", "sodium disulfite", "not reagent purchases", "factor of 3.6"],
+                [16, 20, 21, 24, 30, 35, 54, 56],
+                [
+                    "green liquor separately",
+                    "lead oxide flux",
+                    "a polyaluminium chloride coagulant",
+                    "iron powder",
+                    "sodium disulfite",
+                    "the iron disulfide mineral",
+                    "not reagent purchases",
+                    "factor of 3.6",
+                ],
             )
             for consumer_id, publication in [
                 (4505, 6706),
