@@ -6554,6 +6554,40 @@ def test_cutoff_recovered_heat_uses_one_handover_and_leaves_waste_references_sep
     assert {i.details["disposition"] for i in findings} == {"reject"}
 
 
+def test_hard_coal_ash_acceptance_flips_the_sign_once_without_approving_markets():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    keys = [key for key, row in decisions.items() if row.get("family") == "hard coal ash acceptance handover"]
+    assert len(keys) == 41
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -n} for n, k in enumerate(keys, 1)))
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    parent, handover = result.value.data
+    demands = parent["exchanges"][1:]
+    assert [(x["amount"], x["unit"]) for x in demands] == [(n, "kilogram") for n in range(1, len(keys) + 1)]
+    assert {x["input"][1] for x in demands} == {handover["code"]}
+    assert handover["brightpath_conversion"]["recipe_id"] == "cutoff-hard-coal-ash-coprocessing-handover-312"
+    assert handover["brightpath_conversion"]["zero_burden"] is True
+    assert [(x["type"], x["amount"]) for x in handover["exchanges"]] == [("production", 1)]
+    assert doc.data == before
+    for key in keys:
+        row = decisions[key]
+        assert row["witnesses"]["source"]["reference_outputs"] == [[-1, True]]
+        (main_product,) = row["dependency_witnesses"]
+        assert main_product["role"] == "source" and main_product["reference_outputs"] == [[1, True]]
+        assert sum(main_product["exchange_counts"].values()) > 1
+
+    markets = ("bp-2553566a161cdbc3", "bp-daed85adc1fa3b47")
+    market_input = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -1} for k in markets))
+    blocked = execute_background_migration(market_input, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is market_input and not blocked.report.changes
+    findings = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert {i.details["rule_id"] for i in findings} == set(markets)
+    assert {i.details["disposition"] for i in findings} == {"unresolved"}
+
+
 @pytest.mark.parametrize(
     "rule_id,reason",
     [

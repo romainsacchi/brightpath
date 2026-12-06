@@ -25500,6 +25500,18 @@ be established from their reference and metadata.
 `Ecoinvent 3.10 changes, sanitary landfill and net energy, p. 83 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=83>`_,
 `Doka, landfill gas energy recovery, section 6.5 <https://www.doka.ch/13_III_Landfills.pdf#page=67>`_.
 
+Forty-one hard-coal-ash acceptance records use a single helper for the
+handover into cement, clinker, concrete, aerated blocks and fly-ash
+bricks. Each exact ash reference is empty apart from its negative
+one-kilogram reference exchange. The construction-material output from
+the same original activity carries the manufacturing inventory. The
+helper expresses the receiving service as a positive quantity once.
+It supplies neither ash nor cement and is not a substitute for landfill
+or a mixed treatment market. The Austrian and Swiss markets remain
+open because they also carry freight and nonempty treatment routes.
+`Ecoinvent 3.9 changes, fly ash as a negative concrete reference <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=61>`_,
+`Ecoinvent 3.12 fly-ash brick production, hard-coal-ash reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/19863/lci>`_.
+
 Steel-residue markets and recovery handoffs
 -------------------------------------------
 
