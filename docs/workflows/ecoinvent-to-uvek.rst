@@ -15074,16 +15074,26 @@ radiation score by about 50%, lower freshwater ecotoxicity by about
 46%, and lower water use by about 33%. Those comparisons exclude direct
 releases and wastes. Verify the flocculant grade and formulation before
 reusing the helper or choosing a narrower model.
+The exact ecoinvent market normalizes to dry active polymer, and its
+producer is an idealized acrylamide homopolymer. This establishes the
+modelled mass basis, despite the missing commercial product specification.
+Anionic polyacrylamide works in published nickel hydroxide precipitation
+tests at 2.2–9.4 mg/L. The workbook gives 13.7 mg/kg of wastewater,
+roughly 13.7 mg/L at water-like density. Those trials do not identify
+the polymer or establish treatment performance at the nickel sulfate
+facilities. The existing helper uses a dry anionic copolymer. The open
+question is whether that formulation is a suitable proxy, not whether
+the archived kilogram should be interpreted as polymer solution.
 `BAT4EVER source workbook, 0.Ni row 460 <https://zenodo.org/records/12724733>`_,
-`Nickel Institute, public nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_.
+`Nickel Institute, public nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
+`Nickel electroplating wastewater trials, sections 2.5 and 3.2 <https://doi.org/10.1371/journal.pone.0345965>`_.
 
-The Chinese recycled copper cathode inventory (4477) uses the existing
-UVEK ammonium thiocyanate producer. The original workbook records the
-same positive mass. The producer uses the same production route but
-stops at the plant gate. The source market's final delivery contributes
-at most 5% of its score across the screened EF 3.1 categories. The barium
-sulfide input remains unresolved.
-`RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
+The old scoped ammonium thiocyanate approval for Chinese recycled
+copper cathode (4477) has been withdrawn. The matching source
+inventory identifies the input as thiourea. The direct approval for
+production of actual ammonium thiocyanate is unaffected.
+`RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`TianGong NGL secondary copper inventory <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_.
 
 The Chinese manganese inventory (4682) still needs a sodium dichromate
 supplier. The only native UVEK 2025 plant for the substance has two direct

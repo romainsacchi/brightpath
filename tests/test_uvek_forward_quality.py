@@ -583,6 +583,32 @@ def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
     assert original.data == before
 
 
+def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalization():
+    exchange = {**rule("bp-42956ad6e6ba88f9")["source"], "type": "technosphere", "amount": 0.000075}
+    identity = {
+        "name": "copper production and refining, cathode, from scrap recycling",
+        "reference product": "copper, cathode",
+        "location": "CN",
+        "unit": "kilogram",
+    }
+    doc = foreground(exchange).replace(
+        data=[
+            {
+                **identity,
+                "code": "rawclic-reviewed-0153",
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        ]
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    (issue,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert issue.details["rule_id"] == "bp-42956ad6e6ba88f9"
+    assert issue.details["disposition"] == "reject" and "thiourea" in issue.message
+    assert doc.data == before
+
+
 def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
     expected = {
         "acetic acid grade unconfirmed for native butane oxidation": 4,
@@ -2022,7 +2048,11 @@ def test_shift_tantalum_capacitor_uses_direct_pig_iron_and_grade_specific_powder
             "bp-0796f98112cdcbb6",
             "Boric acid, anhydrous, powder, at plant",
             "RER",
-            {"farming and supply of eucalyptus", "nickel production, in gansu, china, through gfem"},
+            {
+                "electricity production, nuclear, small modular reactor (smr)",
+                "farming and supply of eucalyptus",
+                "nickel production, in gansu, china, through gfem",
+            },
         ),
         (
             "bp-e318b0d0853d1965",
@@ -2044,12 +2074,6 @@ def test_shift_tantalum_capacitor_uses_direct_pig_iron_and_grade_specific_powder
             {"copper cathode production and refining, pyrometallurgical"},
         ),
         (
-            "bp-42956ad6e6ba88f9",
-            "Ammonium thiocyanate, at plant",
-            "GLO",
-            {"copper production and refining, cathode, from scrap recycling"},
-        ),
-        (
             "bp-8c6d4dad8974f59a",
             "Heat, hard coal, at cogen, allocation exergy",
             "US",
@@ -2065,7 +2089,6 @@ def test_shift_tantalum_capacitor_uses_direct_pig_iron_and_grade_specific_powder
         "maize-starch",
         "palm-ae11",
         "sodium-silicate",
-        "ammonium-thiocyanate",
         "nickel-coal-heat",
     ],
 )

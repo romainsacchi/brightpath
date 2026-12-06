@@ -155797,7 +155797,6 @@
       }
     },
     "bp-42956ad6e6ba88f9": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {
           "exchange_counts": {
@@ -155822,26 +155821,15 @@
           "role": "source"
         }
       ],
-      "disposition": "keep",
-      "family": "ammonium thiocyanate for copper cathode recycling",
+      "disposition": "reject",
+      "family": "thiourea mislabelled as ammonium thiocyanate in reviewed copper foreground",
       "fingerprint": "d6c8a07d017f8aabe48319c31429b7d80bbce103900cd211c10a0952c28ddd38",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC 4477, publication 6678, exchange 6)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap, row 25)",
         "Exact local source and native endpoint checks. Reuse of the producer approval bp-0f3aee971797c461. Read-only EF 3.1 screen of final freight and matched foreground background demands."
       ],
-      "foregrounds": [
-        {
-          "code": "rawclic-reviewed-0153",
-          "identity": [
-            "copper production and refining, cathode, from scrap recycling",
-            "copper, cathode",
-            "CN",
-            "kilogram"
-          ]
-        }
-      ],
-      "reason": "The RAWCLIC copper scrap recycling inventory buys ammonium thiocyanate by mass. The existing native producer uses the same chemical identity and ammonia–carbon disulfide manufacture on the same active-mass basis as the source market producer. Keep the recorded kilograms. Native UVEK uses different utility and incoming freight assumptions and ends at the plant gate. Source final delivery is at most 5% of the market score in the EF 3.1 screen. Replacing the input changes each screened score for eight matched direct background demands by less than 0.07%. One unmatched input and foreground emissions are not included in that comparison.",
+      "reason": "The original approval was limited to CLIC 4477 and treated the workbook label as a purchase of ammonium thiocyanate. The corresponding NGL inventory identifies the 0.075 g per kilogram exchange as thiourea. Its amount reproduces workbook row 25 on the same basis as the adjacent fluxes, acids and utilities. A native producer of ammonium thiocyanate may still match that substance for verified uses, but cannot fill this scope; thiourea and ammonium thiocyanate are distinct structural isomers. The generic delivered market also cannot use the old scoped greenhouse and freight comparison as an approval. No other foreground was approved by this rule. Evidence: https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (the corresponding secondary copper process); https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap row 25).",
       "witnesses": {
         "source": {
           "exchange_counts": {
