@@ -5076,6 +5076,9 @@ def test_swiss_tillage_keeps_hectares_and_reports_emission_differences():
         pytest.param("bp-2beb1e580714d176", "includes delivery of the active ingredient", id="glyphosate-at-factory"),
         pytest.param("bp-2fe925b88a8d0c69", "long-distance air leg with road freight", id="indium-air-freight"),
         pytest.param("bp-dd444350291f9f44", "a different compound", id="barium-oxide-is-not-boric-oxide"),
+        pytest.param("bp-e3788ef3079fb11f", "different cations", id="aluminium-chloride-is-not-ammonium-chloride"),
+        pytest.param("bp-76550e671c6cacbd", "different chemical substances", id="methyl-chloride-is-not-iodide"),
+        pytest.param("bp-7eacb18b103a3ef8", "a global electricity mix", id="regional-liquid-aluminium-power"),
     ],
 )
 def test_chemical_product_and_delivery_mismatches_stop_migration(rule_id, reason):

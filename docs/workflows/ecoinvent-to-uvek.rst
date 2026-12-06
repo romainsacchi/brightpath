@@ -11019,6 +11019,26 @@ methylaluminium sesquichloride dependencies still have open links.
 `Pallas et al., sections 2.3 and 2.6.3 <https://doi.org/10.1007/s11367-020-01791-z>`_,
 `Jungbluth et al., operating inventories in chapter 14 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf>`_.
 
+The original S7 table for methyl aluminium sesquichloride (330)
+distinguishes the intended feedstock from its database proxy. It specifies
+0.262 kg of 4N aluminium per kg of product and uses European primary
+liquid aluminium to model it. The archived CLIC row retains that proxy
+and notes the change of name. The native UVEK liquid aluminium model
+documents neither 4N purity nor any separate refining to achieve it.
+Its smelter also draws from the global aluminium-industry electricity
+mix. Neither this model nor the solid primary aluminium supply establishes
+a 4N match. A later study's use of wrought alloy does not establish a
+different grade for the earlier CLIC record. Keep the positive mass and
+leave the link blocked pending a supply model for the original grade.
+The same original table lists aluminium chloride and methyl chloride as
+distinct purchases. Ammonium chloride and methyl iodide cannot satisfy
+them. A published anhydrous aluminium chloride model is a lead for
+reviewing a separate helper, not an approval of the current link.
+`Pallas et al., original supplementary material, S7 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-020-01791-z/MediaObjects/11367_2020_1791_MOESM1_ESM.docx>`_,
+`CLIC methyl aluminium sesquichloride, archived input comments <https://clic.psi.ch/datasets/methyl-aluminum-sesquichloride-production/versions/1.0.0/>`_,
+`Martulli, Table 52 <https://documentserver.uhasselt.be/bitstream/1942/42084/1/PhD%20Thesis_AlessandroMartulli_final.pdf#page=189>`_,
+`Niazi et al., supplementary Table S5 <https://doi.org/10.1021/acssuschemeng.3c04135>`_.
+
 The alkaline-electrolyzer diaphragm model (3711) sends its full nominal
 tap-water volume to average treatment and accounts for spent solvent
 and solids separately. Reuse the European delivered tap-water supply
