@@ -14128,8 +14128,30 @@ def test_ronnskar_dry_carbonate_scope_does_not_cover_green_liquor():
         )
 
 
-def test_bat4ever_copper_beneficiation_maps_only_the_published_generic_auxiliary():
-    rule_id = "bp-1d21220403ae07ee"
+@pytest.mark.parametrize(
+    "rule_id,amount,comment,target_name,target_location",
+    [
+        (
+            "bp-1d21220403ae07ee",
+            0.0276,
+            "Source 0.Cu!A44; published amount 0.0276 kilogram. "
+            "Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+            "Chemicals inorganic, at plant",
+            "GLO",
+        ),
+        (
+            "bp-e9ef5ee03d6520f5",
+            -0.00411,
+            "Source 0.Cu!A52; published amount -0.00411 kilogram. Source comment: [G4090] "
+            "Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+            "Molybdenum, at regional storage",
+            "RER",
+        ),
+    ],
+)
+def test_bat4ever_copper_beneficiation_maps_only_the_published_exchange(
+    rule_id, amount, comment, target_name, target_location
+):
     owner = {
         "name": "sulfide ore beneficiation",
         "reference product": "copper concentrate from sulfide copper ore (pyrometallurgy)",
@@ -14139,9 +14161,8 @@ def test_bat4ever_copper_beneficiation_maps_only_the_published_generic_auxiliary
     purchase = {
         **rule(rule_id)["source"],
         "type": "technosphere",
-        "amount": 0.0276,
-        "comment": "Source 0.Cu!A44; published amount 0.0276 kilogram. "
-        "Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+        "amount": amount,
+        "comment": comment,
     }
     dataset = {
         **owner,
@@ -14155,13 +14176,14 @@ def test_bat4ever_copper_beneficiation_maps_only_the_published_generic_auxiliary
     assert result.succeeded, result.report.to_json()
     (converted,) = result.value.data
     _, reagent = converted["exchanges"]
-    assert reagent["name"] == reagent["reference product"] == "Chemicals inorganic, at plant"
-    assert (reagent["location"], reagent["unit"], reagent["amount"]) == ("GLO", "kilogram", 0.0276)
+    assert reagent["name"] == reagent["reference product"] == target_name
+    assert (reagent["location"], reagent["unit"], reagent["amount"]) == (target_location, "kilogram", amount)
     assert doc.data[0]["exchanges"][1] == purchase
 
     for wrong in (
         {**dataset, "code": "another-copper-process"},
-        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "comment": "PAC coagulant"}]},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "comment": "Different supplier use"}]},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": -amount}]},
         {**dataset, "exchanges": [*dataset["exchanges"], dict(purchase)]},
     ):
         invalid = doc.replace(data=[wrong])
