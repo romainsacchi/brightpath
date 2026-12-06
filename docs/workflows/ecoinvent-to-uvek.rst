@@ -2710,6 +2710,19 @@ nonhazardous rubber disposal keep their recorded quantities.
 `CLIC micro-Si laminate <https://clic.psi.ch/datasets/photovoltaic-laminate-micro-si-at-plant/>`_,
 `CLIC micro-Si panel <https://clic.psi.ch/datasets/photovoltaic-panel-micro-si-at-plant/>`_.
 
+The direct 3.12 route also reuses the native exergy-allocated Jakobsberg
+engine for the rest-of-world engine record and its global heat market.
+Both of the market's suppliers model the same named Swiss cogenerator.
+The market adds neither delivery nor heat losses. UVEK uses Swiss rather
+than international low-pressure gas. Direct stack CO₂ and nitrogen oxides
+are close after ecoinvent's source scaling correction, but the native
+supplier's EF 3.1 climate score is about 10% higher and its water-use score
+is more than eleven times as high. The mapping keeps the useful megajoules
+and does not extend to links that include heat-pump or oil-boiler output.
+`FOEN natural-gas inventories, distinct engine, module and system records
+<https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=31>`_,
+`Ecoinvent 3.11 change report, section 16.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=191>`_.
+
 The oil and gas study names 52.5 Portland cement, processed barite,
 processed bentonite, lignite from the mine, organic and inorganic chemical
 proxies, and lubricating oil. UVEK supplies the named materials. The well

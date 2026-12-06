@@ -1667,6 +1667,26 @@ def test_aircraft_class_label_does_not_approve_the_legacy_manufacturing_model(ru
     assert "fleet-weighted" in finding.message and "aircraft-testing fuel" in finding.message
 
 
+@pytest.mark.parametrize("rule_id", ["bp-11d3d074fc339bd5", "bp-32a6b8320dbc70de"])
+def test_jakobsberg_engine_heat_uses_the_native_exergy_reference(rule_id):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 3.75})
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (activity,) = result.value.data
+    exchange = activity["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["location"], exchange["amount"]) == (
+        "Heat, at cogen 160kWe Jakobsberg, allocation exergy",
+        "megajoule",
+        "CH",
+        3.75,
+    )
+    combined = foreground({**rule("bp-8789c93bfe9dbbae")["source"], "type": "technosphere", "amount": 3.75})
+    blocked = execute_background_migration(combined, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is combined
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [
