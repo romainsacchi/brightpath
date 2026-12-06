@@ -432,7 +432,7 @@ def test_carbon_spent_pot_lining_maps_to_cement_stabilisation_not_dross():
     assert doc.data == original
 
 
-@pytest.mark.parametrize("rule_id", ["bp-67f8423a34757c5d", "bp-5f62f68fb445bf91", "bp-cd0d149812e04170"])
+@pytest.mark.parametrize("rule_id", ["bp-67f8423a34757c5d", "bp-cd0d149812e04170"])
 def test_spent_pot_lining_market_does_not_inherit_gate_treatment_approval(rule_id):
     doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2})
     original = deepcopy(doc.data)
@@ -6690,7 +6690,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-205c5c0f21315d1f", "reject", id="whey-protein-concentrate-loses-delivery"),
         pytest.param("bp-518c921b0044e8a2", "reject", id="mechanical-oil-purification-gains-esterification"),
         pytest.param("bp-72b9cab2b9e8e400", "pending", id="aerated-block-grade-unverified"),
-        pytest.param("bp-e1f9beee71423e42", "reject", id="deinking-ash-market-loses-collection"),
         pytest.param(
             "bp-a0ab98820bad5589", "outside_foreground_scope", id="radioactive-waste-market-loses-treatment-routes"
         ),
@@ -7266,6 +7265,40 @@ def test_swiss_nickel_slag_market_keeps_collection_and_landfill():
     assert {e["type"] for e in helper["exchanges"]} == {"production", "technosphere"}
 
 
+def test_swiss_waste_collection_uses_the_reviewed_treatment_for_each_residue():
+    cases = {
+        "bp-0493280bc8381938": "Disposal, decarbonising waste, 30% water, to residual material landfill",
+        "bp-275fb6b590d57893": "Disposal, ash from paper prod. sludge, 0% water, to residual material landfill",
+        "bp-3d722e5bec5aacaf": "Disposal, filter dust Al electrolysis, 0% water, to residual material landfill",
+        "bp-5f62f68fb445bf91": "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill",
+        "bp-984c823d7e6de115": "Disposal, average incineration residue, 0% water, to residual material landfill",
+        "bp-b3d0883187b67679": "Disposal, pollutants from rail ballast, 0% water, to residual material landfill",
+        "bp-de309cf26e006494": "Disposal, cement, hydrated, 0% water, to residual material landfill",
+        "bp-e1f9beee71423e42": "Disposal, ash from deinking sludge, 0% water, to residual material landfill",
+    }
+    exchanges = [
+        {**rule(key)["source"], "type": "technosphere", "amount": -n / 2}
+        for n, key in enumerate(cases, 1)
+    ]
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    foreground_data, *helpers = result.value.data
+    assert len(helpers) == len(cases)
+    by_code = {helper["code"]: helper for helper in helpers}
+    for (key, native), old, new in zip(cases.items(), exchanges, foreground_data["exchanges"][1:], strict=True):
+        assert (new["unit"], new["amount"]) == ("kilogram", -old["amount"])
+        helper = by_code[new["input"][1]]
+        if key == "bp-984c823d7e6de115":
+            assert helper["brightpath_conversion"]["recipe_id"] == "clic-collected-average-incineration-residue-landfill"
+        assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in helper["exchanges"][1:]] == [
+            (native, "CH", "kilogram", 1),
+            ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer", 0.05),
+        ]
+    assert doc.data == before
+
+
 @pytest.mark.parametrize("amount", [-3, 2])
 def test_underground_sludge_treatment_preserves_signed_demand(amount):
     selected = rule("bp-ffd63ead1f01081f")
@@ -7287,7 +7320,6 @@ def test_underground_sludge_treatment_preserves_signed_demand(amount):
     "rule_id,reason",
     [
         ("bp-82dbca814b39f333", "fractions assigned to other methods"),
-        ("bp-275fb6b590d57893", "discard the inbound delivery service"),
         ("bp-7ec5e2d3fa0dc597", "freight exchanges are for outgoing residues"),
         ("bp-c29072abf5b7be27", "feed before incineration"),
         ("bp-afc2272c106327aa", "different named treatment methods"),
