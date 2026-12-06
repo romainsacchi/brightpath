@@ -13,7 +13,7 @@ from brightpath.migrations.schema import intern_review
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_PATH = "brightpath/data/export/uvek_archived_unreferenced_reviews.json"
-ARCHIVE_SHA256 = "7c91cb945f525abb88e8074fb9f3f396332d8d4e27495277cf0dd8276b445f5d"
+ARCHIVE_SHA256 = "94f11a0f81d70bb213ce83602d796a07f99780f172901608cdd4953fc084094f"
 RECIPE_ARCHIVE_PATH = "brightpath/data/export/uvek_archived_unreferenced_recipes.json"
 RECIPE_ARCHIVE_SHA256 = "8fe3a28d59f7548116ae5c1e356e6643678c732c34bc2f9318a1fc3448aa4575"
 SALT_POND_MACHINE_RULE = "bp-9e135fbcb0ded21f"

@@ -257,8 +257,8 @@
       "name": "ecoinvent-3.x-to-uvek-2025-technosphere",
       "path": "uvek/ecoinvent-to-uvek-2025.json",
       "schema_version": 3,
-      "sha256": "7fd5a73723c734dbdef674e9739d58c61bc5f9f877de545a9ae2b9865a023887",
-      "size": 39387783,
+      "sha256": "c3ae39e23c54492ad4bafa4dfe3726932e0658950c02b097148473d852dbc233",
+      "size": 39380876,
       "source_id": "",
       "status": "active",
       "target_id": ""
