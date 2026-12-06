@@ -8706,6 +8706,9 @@ def test_plastic_conversion_uses_the_same_material_boundary(rule_id, amount, dis
         ("bp-511888b7076dcccb", "reject", "trisodium orthophosphate"),
         ("bp-4313a47a17ab2080", "reject", "does not preserve the separate market delivery"),
         ("bp-1fbe2f8a366c90d7", "reject", "lacks the original mix, collection and final delivery"),
+        ("bp-7b25ba9a5d7952c4", "reject", "remove the residue production burden"),
+        ("bp-9de59575300b1c1f", "reject", "remove the residue production burden"),
+        ("bp-dad862e4e32f7006", "reject", "remove the residue production burden"),
     ],
 )
 def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_id, disposition, reason):
@@ -8723,7 +8726,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
         ("bp-e34a0a81f4b9a854", "counts active NaOCl"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
-        ("bp-7b25ba9a5d7952c4", "Verify the cubic metre basis"),
     ],
 )
 def test_unresolved_supplier_specification_blocks_conversion(rule_id, reason):

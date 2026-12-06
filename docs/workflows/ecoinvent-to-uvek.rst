@@ -24735,13 +24735,20 @@ Matching uncoated oriented strand board and average-glue particleboard
 retain their factory-gate links. The native inventories include input
 freight and model post-consumer wood and biogenic resources differently.
 The ecoinvent panel markets include separate transport of finished boards.
-The retained Swedish-to-Swedish bundled energy wood links keep the species and dry-mass basis, and
-Brazilian Paraná pine residue retains the same kiln-dried sawmill product.
-The wood wool residue links remain open while the reference volumes at
-different moisture contents are checked. The dry wood ash links retain
+The retained Swedish-to-Swedish bundled energy wood links keep the
+species and dry-mass basis, and Brazilian Paraná pine residue retains
+the same kiln-dried sawmill product. The dry wood ash links retain
 their specified disposal routes through municipal incineration or
 sanitary landfill. `UVEK wood inventory report, sections 1.2, 2.6 and 4.2
 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`_.
+
+The three wood-wool residue links do not use the old native
+cubic-metre record. It carries only a biogenic resource correction,
+while the ecoinvent residue carries part of wood-wool production.
+The current native record does include that production and measures
+the residue by dry kilogram. It is a better candidate once a traceable
+conversion of the exact source dry cubic metre is established.
+`Werner, current dry-mass wood-wool residue inventory <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=180>`_.
 
 For rest-of-world extruded fired brick, use the European fired-brick
 plant. Both inventories come from the same factory study and cover
