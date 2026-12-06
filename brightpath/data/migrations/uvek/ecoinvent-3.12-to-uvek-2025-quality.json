@@ -16665,10 +16665,10 @@
       }
     },
     "bp-08343f53da322af8": {
-      "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "disposition": "reject",
+      "family": "delivered asparagus market is not generic cultivation",
       "fingerprint": "72a813a530b5915952f74c56399c273bbfc00c2bd617affc2802618d393d2dbc",
-      "reason": "The source market supplies a named asparagus grade and models onward delivery. The UVEK inventory models a particular farm system. The variety, cultivation origin and delivery stage need confirmation.",
+      "reason": "The global market delivers fresh green asparagus and includes refrigerated freight and losses. The nominated Swiss inventory supplies generic conventional asparagus from cultivation and does not carry market refrigeration or the delivery loss. The source producer is Swiss despite the global label, but replacing the market with Swiss production would still remove the cold-chain and loss model. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for green asparagus","green asparagus","GLO","kilogram"],"inventory_sha256": "ad4f102b8e93acf28cee3df52d132870a3259c06ac990c2f556bd1ac536d47cd","metadata_sha256": "90819b01609002d3cc498070c20376853ce3bcc5f1f2236ef305bb89da1b21ab","reference_outputs": [[1.0,true]]
         },
@@ -45381,9 +45381,9 @@
     },
     "bp-142872ec5b1a645d": {
       "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "family": "white asparagus cultivar and blanching review",
       "fingerprint": "99551ea3cf02906548972427a3812bafcf516d3f711c50cbe033a17368db6677",
-      "reason": "The source records a specific asparagus colour and cultivation system. The UVEK inventory describes conventional asparagus in Switzerland. Evidence that it preserves the named grade and farm provenance is missing.",
+      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["white asparagus production","white asparagus","FR","kilogram"],"inventory_sha256": "8d57689e3b718954bfe5317a6f251a77efefbf9e70252d65b3159f94cd35918f","metadata_sha256": "a0e900210c9eb7911dab77d5556f6fc2c4e80c41a496bf6d7666cd85301ab631","reference_outputs": [[1.0,true]]
         },
@@ -46077,9 +46077,9 @@
     },
     "bp-147f6815647188a7": {
       "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "family": "white asparagus cultivar and blanching review",
       "fingerprint": "932c1b3c79699a3230d501627335f4148b93828fb40a2e25581887c74d55e49f",
-      "reason": "The source records a specific asparagus colour and cultivation system. The UVEK inventory describes conventional asparagus in Switzerland. Evidence that it preserves the named grade and farm provenance is missing.",
+      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 169},"identity": ["white asparagus production","white asparagus","RoW","kilogram"],"inventory_sha256": "7c29d2f20efc8d8872c8826a1cff6b577e63a2ca4938fa4f6852c3b84b507ae8","metadata_sha256": "be66bd51494bc621405609e521b5c31af225cf1759bf8dde8672520b77abb777","reference_outputs": [[1.0,true]]
         },
@@ -197967,9 +197967,9 @@
     },
     "bp-54f59fc92712b738": {
       "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "family": "white asparagus cultivar and blanching review",
       "fingerprint": "d24dcbc0074d76c4c8a46fa94fe36b2890446a56b6f612713505e6014f748c60",
-      "reason": "The source records a specific asparagus colour and cultivation system. The UVEK inventory describes conventional asparagus in Switzerland. Evidence that it preserves the named grade and farm provenance is missing.",
+      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 32},"identity": ["white asparagus production","white asparagus","CN","kilogram"],"inventory_sha256": "fd0411bd278798da67cd028fab8a60abc664d1861ae262ce28537e4c811d168d","metadata_sha256": "4575ab2b9b888fa22a720d090d733df2d7ef1a1fb4695e6042825dc4cf24d8d4","reference_outputs": [[1.0,true]]
         },
@@ -210851,9 +210851,9 @@
     },
     "bp-5a7832a71391a35c": {
       "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "family": "Swiss green asparagus and storage review",
       "fingerprint": "80c34ecba7b30002a91befe9db362e29ea48b3f7e9f9d479297187ca175de343",
-      "reason": "The source records a specific asparagus colour and cultivation system. The UVEK inventory describes conventional asparagus in Switzerland. Evidence that it preserves the named grade and farm provenance is missing.",
+      "reason": "The ecoinvent dataset is Swiss integrated production despite its global label. It supplies green asparagus after a short storage period and includes heated seedling production. The Swiss target models conventional asparagus with open-field seedlings and does not identify the colour or separate cold storage. Confirm the Swiss model represents green asparagus and check whether its storage boundary is suitable before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 48},"identity": ["green asparagus production","green asparagus","GLO","kilogram"],"inventory_sha256": "4e9f8ce85ac12a17b1963f34bf279f025fcd451974fbb57803f23fd90db8e42c","metadata_sha256": "3ceafcaddae51082a0df6a24d694e993f41c697ca894d5b5022aeebd6055394a","reference_outputs": [[1.0,true]]
         },
@@ -416060,10 +416060,10 @@
       }
     },
     "bp-b29bf27c32f3f2aa": {
-      "disposition": "pending",
-      "family": "asparagus crop and cultivar",
+      "disposition": "reject",
+      "family": "delivered asparagus market is not generic cultivation",
       "fingerprint": "6aef8bb6a5b881e633a06bd7ae28ebea0b55a241686e91074a3488e0407b674e",
-      "reason": "The source market supplies a named asparagus grade and models onward delivery. The UVEK inventory models a particular farm system. The variety, cultivation origin and delivery stage need confirmation.",
+      "reason": "The global market delivers fresh white asparagus and includes refrigerated freight and losses. The nominated Swiss inventory supplies generic conventional asparagus from cultivation and does not carry market refrigeration or the delivery loss. The market is mainly supplied by China, with additional French, Peruvian and rest-of-world supply. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for white asparagus","white asparagus","GLO","kilogram"],"inventory_sha256": "fe491c798fd49a3bbdbb6c81758030c7f03988ab5bd39cb10336b192e99978ff","metadata_sha256": "e3d4501309c1ea76b965327263b28a85bd2e15794f7e3f4234cc11d40defdd44","reference_outputs": [[1.0,true]]
         },

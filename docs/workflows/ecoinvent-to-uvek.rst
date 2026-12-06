@@ -18930,6 +18930,18 @@ dependencies. The brine market gained a general match, but its two
 recorded CLIC uses stayed blocked on the foreground quantity basis. The
 same archive and original workbooks were used.
 
+The pinned replay at ``4c8b134`` tested all 4,731 published records with
+the same archive and vehicle and Premise workbook evidence. Exactly the
+same 4,390 records passed individually and the same 3,706 passed with
+their dependencies. All four workbook dependencies and four native
+workbook counterparts were still verified. A new wastewater review for
+ammonium paratungstate (4987) changed the findings for that inventory and
+four dependent inventories. None of the five passed in either replay.
+The subsequent diesel, planting and seedling reviews changed 33 supplier
+decisions. None of those rule IDs or source supplier identities appears in
+this replay's observed exchanges. The pinned run itself was not repeated
+with those changes.
+
 For a mapping change limited to identified foregrounds, replay those
 foregrounds and their dependencies. Merge their new audit results into
 the previous archive audit and recalculate downstream coverage from the
@@ -23092,6 +23104,13 @@ open while the type of planting stock and differences in delivery are checked.
 The global strawberry seedling market is not mapped to the European unheated
 nursery. That would remove the heated share of the supply and drop delivery.
 See the `FOEN strawberry and asparagus inventory report <https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35>`_.
+
+The global markets for edible green and white asparagus are also rejected
+as links to Swiss cultivation. The market records include refrigerated
+delivery and losses. The source green asparagus producer is Swiss, despite
+its global label, but it specifies green spears and includes short storage.
+It and the three white asparagus producers remain open while the grade and
+coverage of the native conventional cultivation models are checked.
 
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
