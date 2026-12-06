@@ -22758,6 +22758,22 @@ The kiln-dried Paraná pine link remains pending because the source specifies
 market helper is blocked because it would replace some unchipped bark with
 processed bark chips.
 
+The legacy class-II forestry harvesting service in the rest of Europe and
+the rest of the world uses one shared helper. The UVEK catalog says
+``year``, but the public inventory and the matching amounts of diesel,
+machine use and transport describe one productive machine-hour. The helper
+keeps the caller's hours without applying an annual conversion or adding
+another fuel or machine input. In the standalone EF 3.1 comparison, the
+native service gives 4–7% lower climate scores, about half the
+particulate-matter formation score and close to four times the water-use
+score. It is a work-hour correspondence, not score equivalence.
+The newer Finnish productive hour is not substituted because the larger
+machine changes fuel, mobilisation and exhaust. Whole-machine purchases
+also stay blocked where the market mixes machine classes or the native
+equipment does not represent the source metal retirement services.
+`Swiss forestry report, section 2.3 and Annex A.5 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152>`_,
+`Ecoinvent 3.12 forestry update <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136>`_.
+
 The rest-of-world board coproducts and Québec soft-fibreboard bark now
 use their matching European board lines. The exact source inventories
 retain similar wood, heat and electricity quantities to their European

@@ -7343,6 +7343,39 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_forestry_harvester_keeps_productive_hours_without_converting_the_native_year_label():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = ("bp-6d6e837c0489598c", "bp-d8128bf0bdda00ba")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert doc.data == original
+    migrated, helper = result.value.data
+    assert helper["unit"] == "hour"
+    assert [(e["name"], e["unit"], e["amount"]) for e in migrated["exchanges"][1:]] == [
+        (helper["name"], "hour", 2.5),
+    ] * len(approved)
+    production, native = helper["exchanges"]
+    assert (production["type"], production["unit"], production["amount"]) == ("production", "hour", 1)
+    assert (native["name"], native["location"], native["unit"], native["amount"]) == (
+        "Harvesting, forestry harvester",
+        "RER",
+        "year",
+        1,
+    )
+
+    rejected = ("bp-7c4874ebf7b28630", "bp-1855d04d13515d9f", "bp-cbbd9a33d8a172b1", "bp-985b73a258a2a13c")
+    blocked_doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in rejected))
+    result = execute_background_migration(blocked_doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is blocked_doc and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+
+
 def test_very_short_air_freight_proxy_does_not_extend_to_dedicated_or_other_mixed_flights():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()

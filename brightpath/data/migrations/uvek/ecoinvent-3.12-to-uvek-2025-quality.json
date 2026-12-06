@@ -62392,10 +62392,18 @@
       }
     },
     "bp-1855d04d13515d9f": {
-      "disposition": "pending",
-      "family": "forestry harvester equipment",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Iron scrap, at plant","Iron scrap, at plant","RER","kilogram"],"inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406","metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste steel","waste steel","CH","kilogram"],"inventory_sha256": "7ef78854c222fee66da0c18ca99b12668b21b6cd29e46770345a140b66c9e179","metadata_sha256": "d65a54958dbabc0ec64e452a0e4d9a71882dc822c199e5baf6f4e376b6386d30","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste steel","waste steel","RoW","kilogram"],"inventory_sha256": "fb6c1fb84f4532c3c99ab7d2b7aef59f636086cc5b7d27eea0d73706369c2686","metadata_sha256": "fce75e007e46161ae8957ac00985ff2ceb3284fa9484c4347b1955cacc004694","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "legacy forestry harvester equipment with different metal retirement",
       "fingerprint": "553b2fe53cd04888f5bcefa7fdfe3218b309c134a410bda53a4436acdcdd34db",
-      "reason": "Both references manufacture a forestry harvester. The source covers manufacture, maintenance and disassembly. The corresponding UVEK machine specifications must be established because the exchange counts machines and the bills of materials differ.",
+      "reason": "The source and native equipment use the same legacy class-II design and matching major material quantities. The source sends discarded steel to physical treatment including landfill, with separate aluminium and copper treatment. The native inventory models a positive demand for prepared iron scrap, not those discarded-metal treatment services. Reject the whole-equipment substitution without treating the waste as recycled stock or adding an unsupported recovery credit. The separate hour of operation is reviewed on its own boundary, including its capital-model approximation. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 123},"identity": ["forestry harvester production","forestry harvester","RoW","unit"],"inventory_sha256": "ef03654c1043692c4ef5cdd31821bf95ad7ebdc9381421571009241c972542e3","metadata_sha256": "cc67373be758658f5b4c11838e7c444649ce0656c9f9fe9262abd91a62b8aae2","reference_outputs": [[1.0,true]]
         },
@@ -265426,14 +265434,21 @@
       }
     },
     "bp-6d6e837c0489598c": {
-      "disposition": "reject",
-      "family": "forest machinery operation versus IP access",
-      "fingerprint": "ca2746d1f47699c7bdd4939665daa829e5bddcc59017b582ac436125660d518b",
-      "reason": "The source supplies an hour of harvesting, forestry harvester. UVEK supplies operation of an IP access network. The activities and equipment differ.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Harvesting, forestry harvester","Harvesting, forestry harvester","RER","year"],"inventory_sha256": "8137650965606d5b812c6b7978196f4edce3ff59de71b0b316936a939b668a04","metadata_sha256": "23aefc90be410ff2b1919872019b2e7dd9406bab2858e7fab460bc496a420b73","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 28},"identity": ["Forestry harvester, at plant","Forestry harvester, at plant","RER","unit"],"inventory_sha256": "45f345389f2e2bc2b8dcbef2a20a479635858d878173bcdfe782678d0de68ba0","metadata_sha256": "4d78e30a8357edd49e5dd18476d64f18f4b2d3950049c52ca49d94c39796894b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for forestry harvester","forestry harvester","GLO","unit"],"inventory_sha256": "75150233c512ac802fc5dc1db3b73ddb025846ea3e8919f73c55a95fb8e0d0f2","metadata_sha256": "9dfadfb5cd5ac8a6f2efd1d8251b133aeba53f97e95f2a8e01924179c25ed9d6","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "productive machine-hour on a legacy class-II forestry harvester",
+      "fingerprint": "bebf8be9c9e9410e0b76700f94f0e465ffdb22daa041ee996bb7e03e7953af16",
+      "reason": "The historical IP-network candidate is rejected. The published Swiss inventory documents this legacy class-II service per productive hour and the native UVEK quantities confirm that basis, despite the catalog label year. The shared helper links one reference with no annual conversion. Diesel, machine use and mobilisation agree to rounding. The native service substitutes a European machine for the source global capital market and retains its own diesel, rapeseed oil, oil treatment and exhaust inventory. The rest-of-Europe operation already uses Swiss low-sulfur diesel. This preserves work hours, not output in cubic metres or an equivalent impact score. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["harvesting, forestry harvester","harvesting, forestry harvester","RoE","hour"],"inventory_sha256": "fed9af3d6fbeb49beaaf929e6d16f97bc11e3ccbab8c5a1d70a58692f8e0381f","metadata_sha256": "d106197b4804f0794aeaed6339339d62a3829f2fc91d9d8364d917bf40ed12c4","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use of IP access network, shares per hour","Use of IP access network, shares per hour","CH","hour"],"inventory_sha256": "75ad6c19190136adc8a065f50810923f163819cbc60dae2bdb951499677a83bf","metadata_sha256": "ad143d0a1544eaa093b2f593e7404fda933be07d4fce93a67b2363fe8f212be9","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -302698,10 +302713,18 @@
       }
     },
     "bp-7c4874ebf7b28630": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Harvesting, forestry harvester","Harvesting, forestry harvester","RER","year"],"inventory_sha256": "8137650965606d5b812c6b7978196f4edce3ff59de71b0b316936a939b668a04","metadata_sha256": "23aefc90be410ff2b1919872019b2e7dd9406bab2858e7fab460bc496a420b73","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 28},"identity": ["Forestry harvester, at plant","Forestry harvester, at plant","RER","unit"],"inventory_sha256": "45f345389f2e2bc2b8dcbef2a20a479635858d878173bcdfe782678d0de68ba0","metadata_sha256": "4d78e30a8357edd49e5dd18476d64f18f4b2d3950049c52ca49d94c39796894b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for forestry harvester","forestry harvester","GLO","unit"],"inventory_sha256": "75150233c512ac802fc5dc1db3b73ddb025846ea3e8919f73c55a95fb8e0d0f2","metadata_sha256": "9dfadfb5cd5ac8a6f2efd1d8251b133aeba53f97e95f2a8e01924179c25ed9d6","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "forest machinery operation versus IP access",
+      "family": "Finnish high-power harvester operation is not a legacy class-II hour",
       "fingerprint": "fc197a93d8ec266ff87bcdf33c0065319d8c0adfe57d6a624f04f6137031253b",
-      "reason": "The source supplies an hour of harvesting, forestry harvester. UVEK supplies operation of an IP access network. The activities and equipment differ.",
+      "reason": "Reject the historical IP-network proxy. The real UVEK forest service is an hour of class-II harvesting despite its year label. The Finnish service specifies a 210 kW machine, longer service life and a different fuel, mobilisation and exhaust basis per productive hour. Neither copying the legacy hourly service nor scaling it by fuel use preserves these inputs and emissions. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 5},"identity": ["harvesting, forestry harvester","harvesting, forestry harvester","FI","hour"],"inventory_sha256": "764dec6d39c4aab0257cda4b87a080e61df127460eb77619e4531df974018b8d","metadata_sha256": "f20e06278b2c37f106f6027d8b5f206fcc805e5f26a3b100ad10f376e0911d36","reference_outputs": [[1.0,true]]
         },
@@ -365444,10 +365467,18 @@
       }
     },
     "bp-985b73a258a2a13c": {
-      "disposition": "pending",
-      "family": "forestry harvester equipment",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Iron scrap, at plant","Iron scrap, at plant","RER","kilogram"],"inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406","metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 123},"identity": ["forestry harvester production","forestry harvester","RoW","unit"],"inventory_sha256": "ef03654c1043692c4ef5cdd31821bf95ad7ebdc9381421571009241c972542e3","metadata_sha256": "cc67373be758658f5b4c11838e7c444649ce0656c9f9fe9262abd91a62b8aae2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 32},"identity": ["forestry harvester production","forestry harvester","FI","unit"],"inventory_sha256": "029cf186d93357e8684146c86cd3ddef777559eeb5027f05d0968e8924a8d706","metadata_sha256": "4be56bbd02586710988b9589dc8f9e510f52287aa56a002a1d55fb180b21a11b","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "market mixes the legacy and Finnish forestry harvester builds",
       "fingerprint": "18af0e57cd18b53bf4b7369a2a321aa56c73088958f8c542b7ca1fbbb5c003f7",
-      "reason": "The global market combines Finnish and other harvester manufacture. The source producers use a documented machine size and reference lifetime. Confirm that the capacity and lifetime of the UVEK European machine represent those requirements before replacing one unit.",
+      "reason": "The global market mixes two equipment builds without separate delivery exchanges. Most supply comes from the heavier Finnish model. The native class-II model has a different machine mass and service life from the Finnish branch, and does not reproduce the market mix. Do not increase the native unit coefficient or add operating diesel to an equipment purchase. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for forestry harvester","forestry harvester","GLO","unit"],"inventory_sha256": "75150233c512ac802fc5dc1db3b73ddb025846ea3e8919f73c55a95fb8e0d0f2","metadata_sha256": "9dfadfb5cd5ac8a6f2efd1d8251b133aeba53f97e95f2a8e01924179c25ed9d6","reference_outputs": [[1.0,true]]
         },
@@ -485165,10 +485196,14 @@
       }
     },
     "bp-cbbd9a33d8a172b1": {
-      "disposition": "pending",
-      "family": "forestry harvester equipment",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Iron scrap, at plant","Iron scrap, at plant","RER","kilogram"],"inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406","metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Finnish high-power forestry harvester equipment",
       "fingerprint": "da1f110c51f2ddcefb370a65492f164b071cc5cb661aa5888b64b6167b55adfd",
-      "reason": "Both references manufacture a forestry harvester. The source covers manufacture, maintenance and disassembly. The corresponding UVEK machine specifications must be established because the exchange counts machines and the bills of materials differ.",
+      "reason": "Both references count a machine, but the Finnish model is a 210 kW harvester with a heavier equipment bill and longer productive service life. The native design is the documented class-II model. The Finnish inventory also uses Finnish cogeneration heat for manufacturing, while UVEK uses European gas heat. Simple mass or operating-hour scaling would not recover the Finnish bill or its treatment flows. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 32},"identity": ["forestry harvester production","forestry harvester","FI","unit"],"inventory_sha256": "029cf186d93357e8684146c86cd3ddef777559eeb5027f05d0968e8924a8d706","metadata_sha256": "4be56bbd02586710988b9589dc8f9e510f52287aa56a002a1d55fb180b21a11b","reference_outputs": [[1.0,true]]
         },
@@ -512623,14 +512658,21 @@
       }
     },
     "bp-d8128bf0bdda00ba": {
-      "disposition": "reject",
-      "family": "forest machinery operation versus IP access",
-      "fingerprint": "c487e9c183e331de722cd8b31cf9f75eee34e894f3e328f871450948a6503c10",
-      "reason": "The source supplies an hour of harvesting, forestry harvester. UVEK supplies operation of an IP access network. The activities and equipment differ.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Harvesting, forestry harvester","Harvesting, forestry harvester","RER","year"],"inventory_sha256": "8137650965606d5b812c6b7978196f4edce3ff59de71b0b316936a939b668a04","metadata_sha256": "23aefc90be410ff2b1919872019b2e7dd9406bab2858e7fab460bc496a420b73","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 28},"identity": ["Forestry harvester, at plant","Forestry harvester, at plant","RER","unit"],"inventory_sha256": "45f345389f2e2bc2b8dcbef2a20a479635858d878173bcdfe782678d0de68ba0","metadata_sha256": "4d78e30a8357edd49e5dd18476d64f18f4b2d3950049c52ca49d94c39796894b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for forestry harvester","forestry harvester","GLO","unit"],"inventory_sha256": "75150233c512ac802fc5dc1db3b73ddb025846ea3e8919f73c55a95fb8e0d0f2","metadata_sha256": "9dfadfb5cd5ac8a6f2efd1d8251b133aeba53f97e95f2a8e01924179c25ed9d6","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "productive machine-hour on a legacy class-II forestry harvester",
+      "fingerprint": "22476ccbac6ff961c3477d643295e718d6ae6b1dbebe524cf4fccbadfb01281a",
+      "reason": "The historical IP-network candidate is rejected. The published Swiss inventory documents this legacy class-II service per productive hour and the native UVEK quantities confirm that basis, despite the catalog label year. The shared helper links one reference with no annual conversion. Diesel, machine use and mobilisation agree to rounding. The native service substitutes a European machine for the source global capital market and retains its own diesel, rapeseed oil, oil treatment and exhaust inventory. The rest-of-world operation has regional fuel and lorry suppliers and higher direct nitrogen oxides. This preserves work hours, not output in cubic metres or an equivalent impact score. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=18 (section 2.3.1, class II harvester and lifetime boundary). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=152 (published UVEK data for one productive machine-hour). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (version 3.12 Finnish forestry update). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["harvesting, forestry harvester","harvesting, forestry harvester","RoW","hour"],"inventory_sha256": "ac20bae7694a98b8d6af2ce4b1738d628b48487de1795a82da0276c0baf5148a","metadata_sha256": "0129b403f6c5c6cdc7b96697b6dc2ffc6eaef5c0d9277478c1b21b6a303ba514","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use of IP access network, shares per hour","Use of IP access network, shares per hour","CH","hour"],"inventory_sha256": "75ad6c19190136adc8a065f50810923f163819cbc60dae2bdb951499677a83bf","metadata_sha256": "ad143d0a1544eaa093b2f593e7404fda933be07d4fce93a67b2363fe8f212be9","reference_outputs": [[1.0,true]]
         }
       }
     },
