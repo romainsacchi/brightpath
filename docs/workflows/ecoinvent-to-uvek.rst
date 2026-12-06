@@ -22756,8 +22756,27 @@ Seven boiling-water reactor links retain a shared plant model and substantially
 the same direct radioactive releases by isotope and compartment. The linked
 UVEK spent-fuel inventories send a larger share to reprocessing. The
 retained links record that difference along with the different fuel
-and cooling-water assumptions. Pressure-water reactor links with unresolved
-plant or fuel-cycle geography remain pending.
+and cooling-water assumptions.
+
+The French and Swiss pressure-water reactors and the German boiling-water
+reactor now link to UVEK's same-country, same-technology producers. Each
+supplies high-voltage electricity before grid delivery. The direct
+radioactive-release records agree within 2% by isotope and compartment.
+The background models still differ in cooling-water accounting, fuel
+supply and spent-fuel handling. Ecoinvent sends spent fuel to a global
+treatment market, while UVEK buys conditioning or reprocessing services
+directly. In the EF 3.1 screen, UVEK water-use
+scores are roughly 6–7% of the source scores, while ionising radiation
+scores are roughly two to two-and-a-half times the source scores. These
+are supplier comparisons, not corrections or interchangeable impact
+results. The links preserve the caller's electricity quantity.
+
+The US and Chinese cases have nearer country-level candidates, but
+remain open. The US candidate uses Swiss plant and waste modules.
+The Chinese candidate uses seawater for cooling, and neither candidate
+preserves the source's direct radioactive-release inventory. Other
+plant or fuel-cycle geography questions also remain open.
+`Dones et al., historical Swiss and European nuclear inventory models <https://www.ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=79>`_.
 
 Seventeen hard-coal and lignite electricity links retain generation in the
 same country and from the same fuel. The UVEK model combines power-only

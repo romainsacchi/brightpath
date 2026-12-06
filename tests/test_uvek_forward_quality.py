@@ -4604,6 +4604,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f0423c6b21eb78db", "pending", id="finnish-birch-residue-chips-need-feedstock-proof"),
         pytest.param("bp-3c3075a694bc1e5a", "pending", id="finnish-pine-residue-chips-need-feedstock-proof"),
         pytest.param("bp-d6b32cdf57caade7", "pending", id="finnish-spruce-residue-chips-need-feedstock-proof"),
+        pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
+        pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
         pytest.param("bp-e13cda86901e7d49", "outside_foreground_scope", id="waste-steel-market-unreviewed-retirement"),
         pytest.param("bp-5628eae0217325fa", "outside_foreground_scope", id="single-stroke-unreviewed-use"),
         pytest.param("bp-4e81495c8b5f7c25", "reject", id="market-for-one-stroke-versus-two"),
@@ -6653,6 +6655,14 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
             "xx Calcium chloride, from hypochlorination of allyl chloride, at plant",
             "active calcium chloride",
         ),
+        *[
+            (rule_id, 2, f"Electricity, nuclear, at power plant {technology} water reactor", f"native {loc} producer")
+            for rule_id, technology, loc in (
+                ("bp-8117384d902eaac5", "pressure", "FR"),
+                ("bp-932a46769177b4c4", "pressure", "CH"),
+                ("bp-7ee2b78246789b95", "boiling", "DE"),
+            )
+        ],
     ],
 )
 def test_documented_modelling_differences_allow_direct_conversion(rule_id, amount, name, model_difference):
@@ -11464,6 +11474,14 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
             "kilometer",
         ),
         ("bp-fd137df844b7ee89", "Transmission network, electricity, high voltage", "CH", "kilometer"),
+        *[
+            (rule_id, f"Electricity, nuclear, at power plant {technology} water reactor", loc, "kilowatt hour")
+            for rule_id, technology, loc in (
+                ("bp-8117384d902eaac5", "pressure", "FR"),
+                ("bp-932a46769177b4c4", "pressure", "CH"),
+                ("bp-7ee2b78246789b95", "boiling", "DE"),
+            )
+        ],
         ("bp-4591e06aab54c64b", "Maintenance, passenger car", "RER", "unit"),
         (
             "bp-9256dc1991c9a4a7",
