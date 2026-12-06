@@ -1012,6 +1012,20 @@ def test_wood_chip_cogeneration_preserves_output_without_delivery(rule_id, name,
     assert doc.data == original
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    ("bp-f7edeb84c8c45c0b", "bp-df515bc7f89a635c", "bp-7755b80bb128a539", "bp-f495faafeb822300"),
+    ids=("europe-mono", "rest-of-world-mono", "europe-multi", "rest-of-world-multi"),
+)
+def test_legacy_silicon_cells_cannot_use_updated_models_by_area_alone(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

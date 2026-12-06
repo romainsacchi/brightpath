@@ -24189,6 +24189,15 @@ The mapping preserves module area, not nominal power or electricity
 yield. Frame and glass quantities, energy and regional sourcing differ.
 `IEA PVPS life-cycle inventories, section 3.2 and Table 22 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf>`_.
 
+The four older mono- and multicrystalline cell production links stay
+blocked. The newer native cells use substantially thinner wafers and a
+different manufacturing and waste model. The larger inorganic residue
+is part of the published inventory, not a sign or unit error. Matching
+cell area alone does not establish the same electrical rating. No
+area scaling or waste correction has been applied.
+`Jungbluth et al., legacy cell characteristics <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=80>`_,
+`IEA PVPS, updated cells and manufacturing waste, Tables 15–17 <https://iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=34>`_.
+
 Two amorphous-silicon panel links also preserve physical area. Both
 inventories describe a United Solar triple-junction panel with the same
 laminate, aluminium and steel basis. The source study distinguishes the
