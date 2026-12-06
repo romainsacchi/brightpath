@@ -2736,6 +2736,31 @@ or helper datasets.
 `Jakobsberg engine, module, system and distribution boundaries, section 14.2
 <https://www.ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=164>`_.
 
+The six Québec and rest-of-world flat-plate solar heat records retain
+the Swiss model's collector sizes, solar input, installed equipment
+use and total pump electricity per megajoule. They link to the three
+corresponding historical UVEK models and keep hot water for a
+one-family house, combined heat for that building type, and hot water
+for multiple dwellings separate. Neither side includes backup heat.
+UVEK uses Swiss grid power and separately counts a maintenance trip
+and waste heat. The EF 3.1 comparison found climate scores from 56%
+lower to 3% higher, water-use scores about 0.95–2.95 times as high,
+and ionising-radiation scores about 6–20 times as high. These are
+background differences. The mapping preserves the original heat
+amounts and does not add a helper.
+`Original Swiss solar heat models, section 11 and Table 11.1
+<https://www.ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=137>`_,
+`Comparison of the original and updated collector sizes
+<https://esu-services.ch/fileadmin/download/publicLCI/stucki-2010-Solar-Collector.pdf#page=5>`_.
+
+The Swiss, Québec and rest-of-world evacuated-tube records also have
+a separate native solar-only match. The previous candidate supplied
+part of its heat from gas backup. The replacement excludes backup heat
+and retains the same collector size, amount of equipment, solar energy
+input and pump electricity per megajoule. As with the flat-plate models,
+the native model has its own electricity supply and maintenance
+transport and reports waste heat. It does not add a helper.
+
 The oil and gas study names 52.5 Portland cement, processed barite,
 processed bentonite, lignite from the mine, organic and inorganic chemical
 proxies, and lubricating oil. UVEK supplies the named materials. The well

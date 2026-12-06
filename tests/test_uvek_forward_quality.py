@@ -1774,6 +1774,45 @@ def test_secondary_anode_slime_market_links_directly_to_the_refinery(rule_id, am
     assert exchange["amount"] == amount == original.data[0]["exchanges"][1]["amount"]
 
 
+def test_legacy_solar_heat_preserves_collector_building_and_service():
+    groups = {
+        "flat plate collector, one-family house, for hot water": (
+            "bp-16eabd63bc51db2b",
+            "bp-4c848861f0f4bee9",
+        ),
+        "flat plate collector, one-family house, for combined system": (
+            "bp-ab983eea6a10443e",
+            "bp-99d8feb07aebb331",
+        ),
+        "flat plate collector, multiple dwelling, for hot water": (
+            "bp-415c6aa421ae4d48",
+            "bp-d7b06e834bc89f45",
+        ),
+        "tube collector, one-family house, for combined system": (
+            "bp-3a4573ac94753f50",
+            "bp-6feb390ccb6778ab",
+            "bp-ee7569541c837dc9",
+        ),
+    }
+    expected = [(key, f"xxx Heat, at {group}") for group, keys in groups.items() for key in keys]
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": number + 1.5}
+        for number, (key, _) in enumerate(expected)
+    ]
+    document = foreground(*inputs)
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["reference product"], e["location"], e["unit"]) for e in converted["exchanges"][1:]] == [
+        (target, target, "CH", "megajoule") for _, target in expected
+    ]
+    assert [e["amount"] for e in converted["exchanges"][1:]] == [e["amount"] for e in inputs]
+    assert document.data == before
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [
