@@ -4682,6 +4682,19 @@ It does not establish an independent displaced supplier.
 `Ecoinvent strontium carbonate coproduct documentation <https://ecoquery.ecoinvent.org/3.9.1/cutoff/dataset/24969>`_,
 `Sodium sulfate upcycling, life-cycle assessment boundary <https://doi.org/10.1038/s41467-026-72286-y>`_.
 
+The NCASI alternative-production model estimates energy from reaction
+and heat-up calculations. It is not a measured sodium sulfide plant
+inventory. The Tongling proposal describes a 45% product from a
+different supply route. Its public notice gives design capacity, not
+an operating inventory or evidence that it displaces the recovered
+salt. Ningxia's assessment reports that the historical sodium sulfide
+line had stopped production when the assessment was prepared. Its
+historical emissions remain useful comparisons, but the nameplate
+capacity is not the output from the monitored period.
+`NCASI Technical Bulletin 984, section 3.2.2 <https://ncasi.org/wp-content/uploads/2015/08/tb984.pdf#page=32>`_,
+`Tongling environmental assessment notice <https://sthjj.tl.gov.cn/tlssthjj/hpgzcygs/pc/content/content_1961350718675542016.html>`_,
+`Ningxia Aos Chemical assessment, Table 2.3-1 <https://www.nxzw.gov.cn/zwgk/bmxxgkml/sthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202410/P020241010601816325541.pdf>`_.
+
 `UNIDO inorganic chemicals report, sodium sulphide section <https://www.unido.org/publications/ot/9637308/pdf>`_,
 `Ningxia Aos Chemical environmental assessment, sections 2.4.1 and 2.5.1 <https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202410/P020241010601816325541.pdf>`_,
 `Qinghai Leqing expansion assessment, Tables 4-10 to 4-12 and 4-15 to 4-18 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf>`_,
@@ -15222,6 +15235,20 @@ contained sodium chloride and does not add drying or finished-brine
 freight. Neither approval covers recovered salt from another chemical
 process, retail packaging, or a reported wet solution mass.
 `Althaus et al., chemical inventories report 8, Tables 74.4–74.6 <https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93>`_.
+
+Do not use the dry primary-salt supplier for the three chloroprene
+coproducts or the vinylidene chloride coproduct. Their modeled kilograms
+count dry sodium chloride, but the documented processes recover it in
+liquid streams. A Louisiana chloroprene site sends its spent brine to
+waste treatment. A documented vinylidene chloride process returns
+the brine to chlor-alkali production. Neither is the same as a
+commercial dry salt powder, and the cases do not establish every
+site's treatment. The separate plant-growth-regulator process remains
+pending because its salt recovery and grade are not documented.
+`US EPA, chloroprene listing background, section 3.4.2 <https://archive.epa.gov/epawaste/hazard/web/pdf/ca_lbd.pdf#page=44>`_,
+`US EPA, Denka inspection, brine disposal <https://www.epa.gov/system/files/documents/2023-11/ldd-signed-denka-2023-inspection-report-10.24.2023-jy-ld.pdf#page=9>`_,
+`US EPA, vinylidene chloride industry study, brine return <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101377C.TXT>`_,
+`FDA, GRAS Notice 1155, manufacturing section <https://www.fda.gov/media/179101/download#page=8>`_.
 
 The global ecoinvent brine market draws on those same two reviewed
 solution-mining producers and adds no delivery or losses. It maps

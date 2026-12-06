@@ -1403,15 +1403,21 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
     ]
     assert doc.data == original
 
-    uncertain = ("bp-43b6a9f0234e9538", "bp-9f6f2adde1016674")
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.3} for key in uncertain))
+    blocked_salts = {
+        "bp-43b6a9f0234e9538": "pending",
+        "bp-9f6f2adde1016674": "reject",
+        "bp-ace00364d9b1230f": "reject",
+        "bp-d7d715792d86c05a": "reject",
+        "bp-da8d14efacf69819": "reject",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.3} for key in blocked_salts))
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
     assert {
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(uncertain, "pending")
+    } == blocked_salts
 
 
 @pytest.mark.parametrize("consumer_id, publication", [(4504, 6705), (4970, 7171)])

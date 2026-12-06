@@ -159652,9 +159652,9 @@
     },
     "bp-43b6a9f0234e9538": {
       "disposition": "pending",
-      "family": "sodium chloride by supplied form",
+      "family": "salt coproduct recovery not verified for plant growth regulator",
       "fingerprint": "dd2d7802845decd4e0fb035d15db26074876709ec1be7be802115c2ee58fc2e4",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
+      "reason": "The source reports a theoretical dry sodium chloride coproduct from 1-methylcyclopropene production. The FDA manufacturing notice documents the product finishing but does not identify a recovered salt grade, isolation or sale. Do not infer that salt is either sold or discarded from this notice. The match to primary UVEK powder remains pending. Evidence: exact local source and native references and https://www.fda.gov/media/179101/download#page=8 (GRAS Notice 1155, part 2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 21},"identity": ["1-methylcyclopropene production","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "afb43ff7c43cdd21094eb9fd5b9678bee6f2993f12ed3de62d991ba566769a25","metadata_sha256": "3facfac3e2b0818cedcccc9900f6e990f3c88bf06ab464501b6a1039f3e8a843","reference_outputs": [[1.0,true]]
         },
@@ -371973,10 +371973,10 @@
       }
     },
     "bp-9f6f2adde1016674": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
+      "disposition": "reject",
+      "family": "industrial process brine is not primary dry salt",
       "fingerprint": "6b629c22e0ea05b4465510f35b6a81f172abac1bb66cc505ad7013a791541f0d",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
+      "reason": "The exact positive source output expresses the reaction salt in kilograms of dry NaCl from a stoichiometric calculation. It does not document separation and drying to produce a saleable powder. EPA documentation describes salt from this chloroprene route in the stripping wastewater. A Louisiana site inspection also documents underground injection of the commingled spent brine. This establishes a brine and waste boundary for the documented route, not a salt assay or a claim about the fate at every plant. The primary UVEK plant supplies dry salt and does not represent these streams or their recovery. Reject this substitution. Keep the primary salt and solution-mined brine approvals separate. Evidence: exact local source and native references; https://archive.epa.gov/epawaste/hazard/web/pdf/ca_lbd.pdf#page=44 (chloroprene process and wastewater); https://www.epa.gov/system/files/documents/2023-11/ldd-signed-denka-2023-inspection-report-10.24.2023-jy-ld.pdf#page=9 (Louisiana brine waste).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 8},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","JP","kilogram"],"inventory_sha256": "d6c2f8a034856219265e54cbc3cd992b0898c1fb556ddec517756b7126c7b84b","metadata_sha256": "accaefa85b948bef38b5614b174e03cbfbd1bc904ee87891e53539dbe1da30ce","reference_outputs": [[1.0,true]]
         },
@@ -404156,10 +404156,10 @@
       }
     },
     "bp-ace00364d9b1230f": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
+      "disposition": "reject",
+      "family": "industrial process brine is not primary dry salt",
       "fingerprint": "9227c53271a9f06562f24d6b6b6324c17522c4e6ffa8291cca457407bbe3548a",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
+      "reason": "The exact positive source output expresses the reaction salt in kilograms of dry NaCl from a stoichiometric calculation. It does not document separation and drying to produce a saleable powder. EPA documentation describes salt from this chloroprene route in the stripping wastewater. A Louisiana site inspection also documents underground injection of the commingled spent brine. This establishes a brine and waste boundary for the documented route, not a salt assay or a claim about the fate at every plant. The primary UVEK plant supplies dry salt and does not represent these streams or their recovery. Reject this substitution. Keep the primary salt and solution-mined brine approvals separate. Evidence: exact local source and native references; https://archive.epa.gov/epawaste/hazard/web/pdf/ca_lbd.pdf#page=44 (chloroprene process and wastewater); https://www.epa.gov/system/files/documents/2023-11/ldd-signed-denka-2023-inspection-report-10.24.2023-jy-ld.pdf#page=9 (Louisiana brine waste).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 9},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","US-LA","kilogram"],"inventory_sha256": "b35d9c50e085831c141d59848ec285989f35221bb7462cffa12b6f7d53c9e8be","metadata_sha256": "59d5f3d34343be52b3261af6174a8d98c208b17831e76f83cfa240e0ac212c77","reference_outputs": [[1.0,true]]
         },
@@ -501117,10 +501117,10 @@
       }
     },
     "bp-d7d715792d86c05a": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
+      "disposition": "reject",
+      "family": "industrial process brine is not primary dry salt",
       "fingerprint": "265a14e8a1d75ac33b8d5e4696dbdfa6b374d69a42e375ba4993b01d02ef0cbb",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
+      "reason": "The exact positive source output expresses the reaction salt in kilograms of dry NaCl from a stoichiometric calculation. It does not document separation and drying to produce a saleable powder. EPA documentation describes salt from this chloroprene route in the stripping wastewater. A Louisiana site inspection also documents underground injection of the commingled spent brine. This establishes a brine and waste boundary for the documented route, not a salt assay or a claim about the fate at every plant. The primary UVEK plant supplies dry salt and does not represent these streams or their recovery. Reject this substitution. Keep the primary salt and solution-mined brine approvals separate. Evidence: exact local source and native references; https://archive.epa.gov/epawaste/hazard/web/pdf/ca_lbd.pdf#page=44 (chloroprene process and wastewater); https://www.epa.gov/system/files/documents/2023-11/ldd-signed-denka-2023-inspection-report-10.24.2023-jy-ld.pdf#page=9 (Louisiana brine waste).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 8},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","DE","kilogram"],"inventory_sha256": "217bfcc593f9c301d9db296e8d6f653a58e5579cdbc638eadefb8f5a4ecca388","metadata_sha256": "873d10ee2b77c291231100edb33d3babfaf60e52872e4ef4478d7cdbd54387d0","reference_outputs": [[1.0,true]]
         },
@@ -507173,10 +507173,10 @@
       }
     },
     "bp-da8d14efacf69819": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
+      "disposition": "reject",
+      "family": "industrial process brine is not primary dry salt",
       "fingerprint": "0ed4cdcbacfea03b87f47207fab8d9210f7529cd4d39d4b862ee3dafcffb65a5",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
+      "reason": "The exact positive source output expresses the reaction salt in kilograms of dry NaCl from a stoichiometric calculation. It does not document separation and drying to produce a saleable powder. EPA documentation gives aqueous effluent containing sodium chloride for this process. It also describes a case where the stripped brine is returned to a chlor-alkali plant. Neither is saleable dry powder, and the routes are evidence about the product boundary rather than a universal disposal claim. The primary UVEK plant supplies dry salt and does not represent these streams or their recovery. Reject this substitution. Keep the primary salt and solution-mined brine approvals separate. Evidence: exact local source and native references; https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910169ST.TXT (process no. 139, wastewater); https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101377C.TXT (return of stripped brine).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 13},"identity": ["vinylidene chloride production, 1,1,2-trichloroethane dehydrochlorination","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "4ed128dd76756798354fbe30c750b4296fc78deba088474e756633f75ffd188a","metadata_sha256": "6ef63647328d4f2789b21b01c85c751ac37ffb9e55e4d3c83e9bc0fd5a934254","reference_outputs": [[1.0,true]]
         },
