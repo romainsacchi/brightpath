@@ -21,11 +21,12 @@ STOCK = "battery-39-manganese-dioxide-recovered-stock"
 
 def policy(approved=True):
     resource = load_uvek_technosphere_resource()
+    rules = {rule["id"]: rule for rule in resource["replace"]}
     scopes = tuple(
         compatibility_rule_fingerprint(
             resource,
             "replace",
-            row["compiled_rule"],
+            rules[row["rule_id"]],
             TechnosphereProfile(**REVIEW["source_profile"]),
             TechnosphereProfile(**REVIEW["target_profile"]),
         )
