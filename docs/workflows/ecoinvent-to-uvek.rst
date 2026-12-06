@@ -24172,9 +24172,11 @@ Two ordinary mixed-log heat links for 15–50 kW boilers now use the native
 81% heat conversion. Table 42 applies common log-combustion emission
 factors across the three capacities, which explains the shared emissions
 despite the 6 kW wording in the 50 kW metadata. The conversion keeps the
-useful megajoules and does not apply efficiency again. Four links for new
-2014 installations stay open because the native factors do not distinguish
-that group from the installed fleet.
+useful megajoules and does not apply efficiency again. The four links
+for appliances newly installed in 2014 remain blocked. Ecoinvent
+models those appliances separately from the installed fleet, while the
+native factors do not distinguish the two.
+`Ecoinvent 3.1 release notes, separate installed-stock and 2014 cases <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=29>`_,
 `FOEN heating inventories, Tables 40 and 42 and Figure 114 <https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124>`_.
 
 Six links for framed mono- and multicrystalline photovoltaic panels use
