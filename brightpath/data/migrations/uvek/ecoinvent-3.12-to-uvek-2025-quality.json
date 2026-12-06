@@ -406676,14 +406676,27 @@
       }
     },
     "bp-ab6008aec5ae4110": {
-      "disposition": "reject",
-      "family": "semiconductor compound versus elemental material",
-      "fingerprint": "9d2ab6e11e469e00ed3b200a48b91d43987a15d406717ea63983551018622f1e",
-      "reason": "The source supplies semiconductor-grade cadmium sulfide. The target supplies semiconductor-grade cadmium metal. The input to the compound and the compound itself are distinct materials.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for cadmium chloride, semiconductor-grade","cadmium chloride, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "8d48cefbfdc3624205e1b2bcb4b3d207af66f25a61ae732d856b71967e734c31","metadata_sha256": "5cf3ebeb881b2703c7f40f318dca5c8c3c1b2ef86444deb5b071f7828d3ad2ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for hydrogen sulfide","hydrogen sulfide","RER","kilogram"],"inventory_sha256": "ab24387c2bb92a85e5946c5070a244b20e2bfaebd48e54ef6d045f3b919d01d9","metadata_sha256": "0d89501956fa136130e06ee81283942a507ecae6a216bd99047e42028b0a2a6c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for hydrogen sulfide","hydrogen sulfide","RoW","kilogram"],"inventory_sha256": "6cf5484acb2b6ae1100721b7a80c7145a30fdfc0a309af7e04ea8f47666fc774","metadata_sha256": "f3496fd61556d250563e4aa77c0159c5c7ebf99743c46e2a227b3a60d60bb93a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["Cadmium chloride, semiconductor-grade, at plant","Cadmium chloride, semiconductor-grade, at plant","US","kilogram"],"inventory_sha256": "f997430ce41be98418c5cc3e998a75ea526cd50be4edf81c7e0a3e8639feb713","metadata_sha256": "12c5b06b51f404c6838e875677bc741ccdc3518a64e7b9954e07938fc1a8d79d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["Hydrogen sulphide, H2S, at plant","Hydrogen sulphide, H2S, at plant","RER","kilogram"],"inventory_sha256": "106e8dda1577768b12faa7d68e5d5f8e20e53a863cb2e318ef629b8573b5cf69","metadata_sha256": "e3cd636f31b804760da7c6a1a6396f2a0b78d86de59a1b1c0e41c65c3e897063","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "semiconductor-grade cadmium sulfide plant gate",
+      "fingerprint": "273122cb22d55d4546cb7865502e9780e8508ce3f65ccf77c481573ea9bbbd51",
+      "reason": "Replace the previous candidate, which was cadmium metal, with the actual semiconductor-grade cadmium sulphide plant. The exact rest-of-world source and the US native plant supply positive kilograms of solid CdS (CAS 1306-23-6, 99.99% purity) for thin-film use. The source describes aqueous precipitation and purification. Though the native process summary mentions cadmium and sulfuric acid, its verified incoming suppliers are semiconductor-grade cadmium chloride and hydrogen sulphide, at the same reaction-feed basis as the source. Native links include US electricity and inbound freight. Its US upstream supply and plant assumptions do not reproduce the source's rest-of-world electricity and precursor markets. Use this as a plant-gate material proxy, not as a geographic or delivered-market substitute. Leave the existing scoped US foreground approvals unchanged. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 producer references and their reaction inputs. | https://support.ecoinvent.org/ecoinvent-version-2 (Classen et al., report 10, Life Cycle Inventories of Metals). | https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf (separate semiconductor materials in thin-film inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["cadmium sulfide production, semiconductor-grade","cadmium sulfide, semiconductor-grade","RoW","kilogram"],"inventory_sha256": "1299794b884f8f281d56755638e50eecbc475a44de33cc76383208dd9edb6e7d","metadata_sha256": "6d0def9d6c6fee848ec35a95ec62bea23ad36f20294bdc79e42887bf82851d6f","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["Cadmium, semiconductor-grade, at plant","Cadmium, semiconductor-grade, at plant","US","kilogram"],"inventory_sha256": "fd2a9c9f20b50f8b4d134575df044758bc38e8759b3253c479eca5ed9dbb6c21","metadata_sha256": "e200c7cc84e5b2a0de1341734530ec9cef55c6416f05f0fe581bda3004cae721","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["Cadmium sulphide, semiconductor-grade, at plant","Cadmium sulphide, semiconductor-grade, at plant","US","kilogram"],"inventory_sha256": "3055d77c723db0b56e3f775bd5a81a32ddbf64878a5473329030859554cb4486","metadata_sha256": "4eb7afe8332788c75675b0416786fd01200744a05a7e5b337557c4cfe64643f1","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -410958,12 +410971,38 @@
     "bp-ad78e742db0946aa": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 16},"identity": ["sodium metasilicate pentahydrate production, 58% active substance, powder","sodium metasilicate pentahydrate, 58% active substance, powder","RoW","kilogram"],"inventory_sha256": "fa5ae069962d8e34f3efce66d45cb374c0107f6daf030100570e22a6afd00734","metadata_sha256": "817ab036f8be594e60675c4282e976965dca2b84e39e98aecb6ed9e7101567f0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","ZA","ton kilometer"],"inventory_sha256": "53f1305a26b0b38d2baddfd2bab47c003b991107a281a367b94fdb84ea76fd50","metadata_sha256": "cdb952058d019147ab23cbc386f62cc45eb9da10b370ba5a86e8f02e2eb465d8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","RoW","ton kilometer"],"inventory_sha256": "4e657c2aaf7fe2f1514fc9fbfd585f8a794149d5cf1858ff4e15eed3fd75931f","metadata_sha256": "c4c4d474a47a2a8d8dbde8f3a1d04f226545ce07e862c6ddb57c2fe052173a1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "delivered sodium metasilicate powder is not a plant gate",
       "fingerprint": "7d4a5c79edd086f3b0f2df71144332220768a50eb3f92639d178c61bde28162d",
-      "reason": "The source delivers sodium metasilicate pentahydrate, 58% active substance, powder to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 6.33% of climate change and at most 13.72% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
+      "reason": "The sole approved source producer supplies the same 58% active pentahydrate powder, so the material and unit do match. The UVEK European candidate models the same manufacturing stage and standard inbound road and rail. The rest-of-world market adds finished-powder distribution by road, rail and container ship which is not represented by the native plant. The delivery leg accounts for 6.33% of climate change and up to 13.72% of the 16 screened EF 3.1 scores (land use). Reject the direct delivered-market substitution, while keeping the separate plant-gate approval. Evidence: exact local market, producer and native inventory; Zah and Hischier, Table 5.7 and production boundary, https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/code%20of%20practice_ecoinvent%20version%202.pdf#page=25 (site delivery excluded at plant).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for sodium metasilicate pentahydrate, 58% active substance, powder","sodium metasilicate pentahydrate, 58% active substance, powder","RoW","kilogram"],"inventory_sha256": "e2064513c850516cd5efdd5678b8a622cd68f930641df3b061ec0c851be59128","metadata_sha256": "18edf901b765b59efd5cc12651dc03639886ad022fb25615a3a14c11f16856e6","reference_outputs": [[1.0,true]]
         },

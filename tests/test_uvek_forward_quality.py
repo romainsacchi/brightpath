@@ -1852,7 +1852,7 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     blocked_cases = {
         "bp-573719debc9486c9": "reject",  # Glycerine mix is not the synthetic-only route.
         "bp-ea511208ad000b29": "pending",  # Cadmium sulfide market lacks verified producer coverage.
-        "bp-ad78e742db0946aa": "pending",  # Sodium metasilicate has appreciable delivery.
+        "bp-ad78e742db0946aa": "reject",  # The powder plant omits appreciable customer delivery.
         "bp-1136c40ea1065437": "reject",  # Solar silicon market includes unrepresented grades.
         "bp-d6eed8333eaacc02": "reject",  # The solvent market combines two production routes.
         "bp-14686a5e16256499": "reject",  # The solid silicate plant omits customer freight.
@@ -1865,6 +1865,21 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
         for issue in outcome.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == blocked_cases
+
+
+def test_row_semiconductor_cadmium_sulfide_maps_to_the_compound_not_the_metal():
+    key = "bp-ab6008aec5ae4110"
+    assert uvek_quality.load_uvek_quality_review()["decisions"][key]["confidence"] == "medium"
+    assert rule(key)["source"]["location"] == "RoW"
+    doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": 0.003})
+    original = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert outcome.succeeded, outcome.report.to_json()
+    (_, exc) = outcome.value.data[0]["exchanges"]
+    assert exc["name"] == exc["reference product"] == "Cadmium sulphide, semiconductor-grade, at plant"
+    assert (exc["location"], exc["unit"], exc["amount"]) == ("US", "kilogram", 0.003)
+    assert doc.data == original
 
 
 def test_palm_kernel_meal_producers_use_solid_meal_but_crop_markets_fail_closed():
