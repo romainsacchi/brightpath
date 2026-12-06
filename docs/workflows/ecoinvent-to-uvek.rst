@@ -1652,8 +1652,13 @@ freight. The original table splits the purchased packaging between
 corrugated board and folding boxboard, then sends their combined mass to
 municipal incineration. The archive combines the purchase into one
 corrugated-box row and calls the disposal generic paperboard waste.
-Those two exchanges remain open.
-`Tschümperlin et al., Table 3.2 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=10>`_.
+For this exact 5 kW inverter, one two-input helper restores the recorded
+1.06 kg of corrugated board and 1.85 kg of folding boxboard. The
+matching 2.91 kg of discarded packaging goes directly to the native
+Swiss cardboard incinerator. The change preserves the foreground's
+packaging mass, freight and separate polyethylene disposal. It does
+not change the general corrugated-box or paperboard waste market rules.
+`Tschümperlin et al., Table 3.2, energy and packaging <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=11>`_.
 
 The 200 kW depot charger also discards its wooden packaging and
 reinforced foundation. The packaging mass matches ABB's wood quantity

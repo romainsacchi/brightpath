@@ -187,6 +187,16 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         if len(matches) != 1:
             continue
         ((position, exchange),) = matches
+        if review.get("restore_treatment_route") is True and not (
+            target is not None
+            and identity[0].startswith("market for ")
+            and target[0].startswith("treatment of ")
+            and target[3] == identity[3]
+            and exchange["amount"] < 0
+            and not exchange.get("formula")
+            and "corrected_amount" not in review
+        ):
+            continue
         if elementary is not None:
             if target is None and (replacement := _reviewed_elementary_release(dataset, exchange, review, link)):
                 edits[position] = (replacement, review, link)

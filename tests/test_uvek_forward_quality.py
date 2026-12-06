@@ -10032,6 +10032,47 @@ def test_clic_five_kw_inverter_restores_published_manufacturing_suppliers():
     assert source.data == original
 
 
+def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
+    purchase = {**rule("bp-1386bf062baff22f")["source"], "type": "technosphere", "amount": 2.91}
+    waste = {**rule("bp-f38d5482c341bbf5")["source"], "type": "technosphere", "amount": -2.91}
+    identity = {
+        "name": "inverter production, 5kw",
+        "reference product": "inverter, 5kW",
+        "location": "RER",
+        "unit": "unit",
+    }
+    background = BackgroundContext(TechnosphereProfile("ecoinvent", "3.9", "cutoff"), BIOSPHERE)
+    source = InventoryDocument(
+        data=[
+            {
+                **identity,
+                "code": "clic-d16950406f414f11a5c78bc7109c8ddc",
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase, waste],
+            }
+        ],
+        context=InventoryContext(FormatProfile("brightway_excel"), background),
+    )
+    original = deepcopy(source.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(source, TARGET, provider, policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    owner, helper = result.value.data
+    assert helper["name"].startswith("Paperboard packaging, for 5 kW inverter, at plant")
+    packaging, disposal = owner["exchanges"][1:]
+    assert (packaging["name"], packaging["amount"]) == (helper["name"], 2.91)
+    assert disposal["name"] == "Disposal, packaging cardboard, 19.6% water, to municipal incineration"
+    assert disposal["amount"] == 2.91
+    board = {e["name"]: e["amount"] * packaging["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert board == pytest.approx(
+        {"Corrugated board, mixed fibre, single wall, at plant": 1.06, "Folding boxboard, FBB, at plant": 1.85}
+    )
+    assert source.data == original
+    unrelated = source.replace(data=[{**original[0], "code": "unreviewed"}])
+    blocked = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unrelated
+
+
 @pytest.mark.parametrize(
     "rule_id,version,alternative_index",
     [

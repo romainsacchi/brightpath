@@ -1769,6 +1769,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1139,
         1316,
         1318,
+        1370,
         1396,
         1399,
         2060,
@@ -1785,7 +1786,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4434,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 35
+    assert len(reviews) == 36
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -1806,6 +1807,14 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}]}
         ambiguous = {**dataset, "exchanges": [exchange, exchange.copy()]}
         assert not prepare_clic_foregrounds([other, changed, ambiguous], source)
+        if review.get("restore_treatment_route"):
+            wrong_sign = {**dataset, "exchanges": [{**exchange, "amount": -exchange["amount"]}]}
+            formula = {**dataset, "exchanges": [{**exchange, "formula": "mass"}]}
+            assert not prepare_clic_foregrounds([wrong_sign, formula], source)
+            target = [*link["supplier_identity"]]
+            target[0] = "market for waste paperboard"
+            invalid = {**review, "links": [{**link, "supplier_identity": target}]}
+            assert not reviewed_exchange_edits(dataset, source, proof={"background_supplier_corrections": [invalid]})
         if review.get("restore_treatment_demand") and exchange["amount"] > 0:
             target = [*link["supplier_identity"]]
             target[2] = "CH"

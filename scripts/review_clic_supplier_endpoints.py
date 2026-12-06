@@ -21498,6 +21498,19 @@ def _reviewed_cerro_matoso_dolime():
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
+    inverter_packaging_reason = (
+        "The CLIC 5 kW inverter aggregates its two board purchases into one 2.91 kg corrugated-box row. "
+        "Table 3.2 specifies 1.06 kg mixed-fibre single-wall corrugated board and 1.85 kg folding boxboard, "
+        "both from European plant gates. Reconstruct the published grades in those proportions, retaining "
+        "the full recorded mass and separate freight and waste exchanges. The two native inventories use "
+        "their own European fibre and mill mixes. This is not a general mapping for corrugated boxes."
+    )
+    inverter_packaging_evidence = [
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/"
+        "174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=12 (Table 3.2, packaging and freight)",
+        "https://clic.psi.ch/datasets/inverter-production-5kw/ (CLIC record 1370, publication 4464)",
+        "Exact UVEK 2025 European average 5 kW inverter and both native board references.",
+    ]
     residue_reason = (
         "Three RAWCLIC nickel inventories use generic dry incineration residue as a waste proxy. Preserve "
         "one kilogram of treatment at the native Swiss residual landfill, which includes cement solidification. "
@@ -21845,6 +21858,26 @@ def reviewed_clic_recipe_alternatives():
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
         ("bp-35c7a09fc71ff9db", 4804): _reviewed_mountain_pass_separation_brine(),
+        ("bp-1386bf062baff22f", 1370): {
+            "recipe_id": "clic-five-kw-inverter-paperboard-packaging",
+            "reason": inverter_packaging_reason,
+            "evidence": inverter_packaging_evidence,
+            "recipe": {
+                "name": "Paperboard packaging, for 5 kW inverter, at plant",
+                "reference product": "paperboard packaging, for 5 kW inverter",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(name, "RER", "kilogram"), "type": "technosphere", "amount": mass / 2.91}
+                    for name, mass in (
+                        ("Corrugated board, mixed fibre, single wall, at plant", 1.06),
+                        ("Folding boxboard, FBB, at plant", 1.85),
+                    )
+                ],
+                "rationale": inverter_packaging_reason,
+                "evidence": inverter_packaging_evidence,
+            },
+        },
         "bp-3f469d7044efc437": _reviewed_liquid_industrial_epoxy_coating(),
         "bp-03942baa1554f280": {
             "recipe_id": "clic-genesis-airframe-carbon-epoxy-prepreg",

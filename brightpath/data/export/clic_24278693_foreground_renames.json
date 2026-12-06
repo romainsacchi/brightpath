@@ -3,6 +3,47 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for waste paperboard, unsorted",
+        "waste paperboard, unsorted",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -2.91,
+      "restore_treatment_route": true,
+      "archived_amount_sign": -1,
+      "basis": "Table 3.2 and the native 5 kW inverter specify Swiss municipal incineration of packaging cardboard, not an unsorted RoW waste market. Restore the exact ecoinvent treatment link for the same discarded wet mass. The version route then selects the already reviewed UVEK incinerator. Keep the archived sign at preparation and the separate freight and polyethylene disposal.",
+      "evidence": [
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=12 (Table 3.2, packaging and freight)",
+        "https://clic.psi.ch/datasets/inverter-production-5kw/ (CLIC record 1370, publication 4464)",
+        "Exact UVEK 2025 European average 5 kW inverter and both native board references."
+      ],
+      "links": [
+        {
+          "consumer_id": 1370,
+          "consumer_publication": 4464,
+          "exchange_index": 26,
+          "supplier_identity": [
+            "treatment of waste paperboard, municipal incineration",
+            "waste paperboard",
+            "CH",
+            "kilogram"
+          ],
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "clic-d16950406f414f11a5c78bc7109c8ddc",
+            "identity": [
+              "inverter production, 5kw",
+              "inverter, 5kW",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for gadolinium oxide",
         "gadolinium oxide",
         "GLO",
