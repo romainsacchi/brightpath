@@ -24524,6 +24524,21 @@ delivery explains only a small share of the source supplier score.
 `GENESIS 2050 SOFC-bat assembled workbook, SOFC row 195 <https://zenodo.org/records/8250228>`_,
 `RAWCLIC aluminium workbook, PR9 row 28 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+Six proposed mine-gate links from the UK, Czech Republic, Poland,
+Norway, Indonesia and the rest of the world to Australian hard coal
+are rejected. Both sides supply a kilogram of prepared hard coal.
+The Australian comment appears to misprint 20.1 MJ/kg as 120.1.
+The documented value is the gross heating value of raw coal and is
+used to adjust the resource extraction, not the net heating value of
+the prepared product. It cannot be used to scale the kilograms in
+a foreground. The four European source inventories use underground
+mine infrastructure only, whereas the Australian proxy includes
+open-cast mining as well. It also does not represent Indonesian
+production or a rest-of-world supply. No helper or fuel conversion
+factor is added. The Australian-to-Australian link is unchanged.
+`UVEK solid fossil fuel inventory, mine dataset comments <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96>`_,
+`TNO coal mining inventory, Table 1, raw coal adjustment <https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6>`_.
+
 Four nickel inventories buy useful heat from hard-coal cogeneration
 in megajoules, separately from electricity and other heat sources.
 The two BAT4EVER Canadian low-case inventories (3880 and 3882)

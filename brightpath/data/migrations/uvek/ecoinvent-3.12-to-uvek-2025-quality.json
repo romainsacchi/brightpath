@@ -147283,10 +147283,10 @@
       }
     },
     "bp-3eed2c93472355ee": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "c1c1cc426208b6c4fda0222efcbeba5ed3b56896abacb1787d52a32f42984cc8",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses underground mine infrastructure only. The Australian candidate brings in both open-cast and underground infrastructure and an Australian supply chain. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 8},"identity": ["hard coal mine operation and hard coal preparation","hard coal","GB","kilogram"],"inventory_sha256": "bb8894092cb68288fa915ee3019a600797de940ddd17701229caf3ce145f9ea9","metadata_sha256": "74735cf60a2e4714e0260ee6a0f173e7d6727dd59499e22284fbd9ca02c882c6","reference_outputs": [[1.0,true]]
         },
@@ -209362,10 +209362,10 @@
       }
     },
     "bp-59d65fbc575ff4ce": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "6a7d40522870ae98f63da26acf3c9db972c0aae1d6128cfa3ab7faa820087fcd",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses both mine types, but the Australian candidate is not evidence of equivalent rest-of-world sourcing, mine methane and preparation. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 91},"identity": ["hard coal mine operation and hard coal preparation","hard coal","RoW","kilogram"],"inventory_sha256": "28fdcda6bce85e826949720bd58a3d92f8ea7a9c3f0ee21584d57886fe5d7c6e","metadata_sha256": "4f067dd7abdfeae6d865f26b02f3a2ef5f0839c9a8997469c6dc5802f67ebacc","reference_outputs": [[1.0,true]]
         },
@@ -288409,10 +288409,10 @@
       }
     },
     "bp-79dd716af64e854c": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "8458b8a14f7ef061260f23fa490c8fa2d89d18b318d69a7a2724ce6eb901656e",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses underground mine infrastructure only. The Australian candidate brings in both open-cast and underground infrastructure and an Australian supply chain. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["hard coal mine operation and hard coal preparation","hard coal","CZ","kilogram"],"inventory_sha256": "effda0dc84c72d509f888ab9305a05e724f6e1e6eae976dd137fe5433c3b539e","metadata_sha256": "38d663af04c47ae107530ae4020da0795746fe61bdfdfd92adcfe51956ef36b8","reference_outputs": [[1.0,true]]
         },
@@ -306422,10 +306422,10 @@
       }
     },
     "bp-824abdaf104a51b9": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "d1e018dc7ee93a2257d615e382a6adec9a2949b8e768789ea5c49a822b7ed019",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses underground mine infrastructure only. The Australian candidate brings in both open-cast and underground infrastructure and an Australian supply chain. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["hard coal mine operation and hard coal preparation","hard coal","PL","kilogram"],"inventory_sha256": "d42c80d483bf479bfc6a83748a7869cb29771455e005c40961286fff9569275b","metadata_sha256": "ad0b1bd71323fdda08303439db4dc7465506389f63aeb6acbeca7e42633809c2","reference_outputs": [[1.0,true]]
         },
@@ -353975,10 +353975,10 @@
       }
     },
     "bp-97cc52e2e3c43911": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "262ada42970186496e227ff78791acbfc12390acf163bf28b6dde98153f803d5",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses both mine types, but the Australian candidate is not evidence of equivalent Indonesian production, mine methane and preparation. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 9},"identity": ["hard coal mine operation and hard coal preparation","hard coal","ID","kilogram"],"inventory_sha256": "8f7dcc1f6cfffb2801d10bd1cdd67cd9ceda11762c73fe75fb8955e6e4565b2f","metadata_sha256": "2f0ee6fb8f68ed74a327241c1f3ec782945d5350877e091e9da8914dbd59877f","reference_outputs": [[1.0,true]]
         },
@@ -362209,10 +362209,10 @@
       }
     },
     "bp-9b58eae7dce87c71": {
-      "disposition": "pending",
-      "family": "hard-coal heating value basis",
+      "disposition": "reject",
+      "family": "Australian hard-coal mine is not a general regional substitute",
       "fingerprint": "e61fc5c986ed18f79684e1ea898f84ff77a031a202488d668ac0e6f4bf145e2e",
-      "reason": "Both cover mining and preparation of usable hard coal. The native Australian dataset has a conflicting heating-value statement, while the source records specify their own heating basis. Equivalent fuel energy per kilogram needs confirmation.",
+      "reason": "Both references supply a positive kilogram of prepared hard coal at the mine. The apparent 120.1 MJ/kg typo is in the gross heating value used to normalize the raw extraction resource. The cited 20.1 MJ/kg and 1.05 normalization refer to raw coal, not to the net heating value of the prepared product. The local source has a separate net heating value on its prepared reference. The Australian reference does not supply that property. No fuel conversion factor is justified by comparing the two values. The source uses underground mine infrastructure only. The Australian candidate brings in both open-cast and underground infrastructure and an Australian supply chain. Reject the generic Australian substitution without changing the reviewed Australian-to-Australian link. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and mine inputs; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=96 (mine inventory comments); https://publications.tno.nl/publication/34632065/0M29IB/o10027.pdf#page=6 (raw-coal adjustment, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 8},"identity": ["hard coal mine operation and hard coal preparation","hard coal","NO","kilogram"],"inventory_sha256": "b4cebe51ddf9c3517d4e3e951a63182718308c538df4fa7d9eddc33d15d6765f","metadata_sha256": "6ebf086cb2f526c6ffeddb492d999e6401a2bd111078debae1d5a654dcf7bada","reference_outputs": [[1.0,true]]
         },
