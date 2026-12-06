@@ -241863,19 +241863,95 @@
     },
     "bp-66972cc5748124fd": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for sodium chloride, powder",
+            "sodium chloride, powder",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
+          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
+          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "pending",
-      "family": "hypochlorite reference mass basis needs confirmation",
+      "family": "hypochlorite from a specified membrane-cell production route",
       "fingerprint": "58fed274ef990a1188c2d2bed3e95472dd3c3e357915d42f4eb9d08c469bc225",
-      "reason": "The source properties specify one kilogram of active hypochlorite, excluding solution water. The native reference is named as a 15 percent solution, while the historic documentation estimates some inputs per kilogram of active material. Confirm how the native reference was normalized before converting a signed amount.",
+      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","RoW","kilogram"],"inventory_sha256": "423526a026078c17323db19dab32d92c4ef278f9806da86e546527a3ad597c87","metadata_sha256": "d7e6c5001aba2d53d24d659ae713e735688622b3ce810791761cd77032acb201","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 57,
+            "production": 1,
+            "technosphere": 91
+          },
+          "identity": [
+            "chlor-alkali electrolysis, membrane cell",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "423526a026078c17323db19dab32d92c4ef278f9806da86e546527a3ad597c87",
+          "metadata_sha256": "d7e6c5001aba2d53d24d659ae713e735688622b3ce810791761cd77032acb201",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -448723,19 +448799,95 @@
     },
     "bp-c08e71d9f23a775e": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for sodium chloride, powder",
+            "sodium chloride, powder",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
+          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
+          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "pending",
-      "family": "hypochlorite reference mass basis needs confirmation",
+      "family": "hypochlorite from a specified membrane-cell production route",
       "fingerprint": "a9e545174ec351f123628b75d6fc44bccf3047e7edc6366bc6c0e6567def8d03",
-      "reason": "The source properties specify one kilogram of active hypochlorite, excluding solution water. The native reference is named as a 15 percent solution, while the historic documentation estimates some inputs per kilogram of active material. Confirm how the native reference was normalized before converting a signed amount.",
+      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","US","kilogram"],"inventory_sha256": "59616f44d8cf818e61b893aefefcc57c98feeb727d6924b07cbcda59c7658c62","metadata_sha256": "25744e6d195a8f0859a7c1e8a7f5a144024da5379423861739e7a4b3ed52e024","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 57,
+            "production": 1,
+            "technosphere": 38
+          },
+          "identity": [
+            "chlor-alkali electrolysis, membrane cell",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "59616f44d8cf818e61b893aefefcc57c98feeb727d6924b07cbcda59c7658c62",
+          "metadata_sha256": "25744e6d195a8f0859a7c1e8a7f5a144024da5379423861739e7a4b3ed52e024",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -475069,20 +475221,106 @@
       }
     },
     "bp-cc1cb75b69fb6c61": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for sodium chloride, powder",
+            "sodium chloride, powder",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
+          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
+          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hypochlorite reference mass basis needs confirmation",
-      "fingerprint": "30796bd2cddecaf974cb7d0077426db6f4bef6cad6d9c79495de1b504071a1ae",
-      "reason": "The source properties specify one kilogram of active hypochlorite, excluding solution water. The native reference is named as a 15 percent solution, while the historic documentation estimates some inputs per kilogram of active material. Confirm how the native reference was normalized before converting a signed amount.",
+      "disposition": "keep",
+      "family": "European average plant-gate sodium hypochlorite on an active mass basis",
+      "fingerprint": "77d270d61ff2d9c4d47f934dac48a0890488866b076fd96ba1c08f6869f86b64",
+      "mass_basis": {
+        "evidence": [
+          "https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
+          "Exact ecoinvent 3.12 cut-off European average production reference flow dry mass, wet mass and water properties; exact UVEK 2025 native model and signed output"
+        ],
+        "quantity": "kilograms of active sodium hypochlorite",
+        "source_mass_fraction": 1,
+        "target_mass_fraction": 0.15
+      },
+      "reason": "The exact European average chlor-alkali product reference is one kilogram of active NaOCl, excluding water. The legacy dataset described by STOWA supplies a kilogram of 15% solution, and its published caustic input and process heat agree with the exact native model. Preserve active NaOCl mass by supplying 1/0.15 kg of solution per source kilogram. Both are European plant-gate outputs and make hypochlorite by reacting chlorine with caustic. UVEK models captured chlorine and its own caustic supply rather than the allocated European cell mix, and has different utility sourcing, wastewater releases and coproduct accounting. This is a generic chemical production proxy, not an approval of a specified cell technology, customer delivery, or a foreground whose recorded dose already includes solution water. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat) | Exact ecoinvent 3.12 cut-off European average production reference flow dry mass, wet mass and water properties; exact UVEK 2025 native model and signed output",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 56},"identity": ["chlor-alkali electrolysis, average production","sodium hypochlorite, without water, in 15% solution state","RER","kilogram"],"inventory_sha256": "f29ebfe1a9b8b91a6f290f1b8cd75520843bbeab692990da68967dfcad495791","metadata_sha256": "398ad5ef0ed1ed7fefceb9621388cde1c18cc156b467134d124ec132b8626724","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 60,
+            "production": 1,
+            "technosphere": 56
+          },
+          "identity": [
+            "chlor-alkali electrolysis, average production",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "f29ebfe1a9b8b91a6f290f1b8cd75520843bbeab692990da68967dfcad495791",
+          "metadata_sha256": "398ad5ef0ed1ed7fefceb9621388cde1c18cc156b467134d124ec132b8626724",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -526718,19 +526956,95 @@
     },
     "bp-e34a0a81f4b9a854": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for sodium chloride, powder",
+            "sodium chloride, powder",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
+          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "Sodium hydroxide, 50% in H2O, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
+          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "pending",
-      "family": "hypochlorite reference mass basis needs confirmation",
+      "family": "hypochlorite from a specified membrane-cell production route",
       "fingerprint": "c13ea217daabd8f872d3a92fe6d9c68323f4b76406a1a8024af02a02efeddb16",
-      "reason": "The source properties specify one kilogram of active hypochlorite, excluding solution water. The native reference is named as a 15 percent solution, while the historic documentation estimates some inputs per kilogram of active material. Confirm how the native reference was normalized before converting a signed amount.",
+      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","RER","kilogram"],"inventory_sha256": "585d58dd0eb364ce6bcec029bdade170b8245b4a9590b46f8708d66a7f99211a","metadata_sha256": "e60d04711d00227b6ba4347b711853f3df1114a1f286183c470504cf538de8f4","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 57,
+            "production": 1,
+            "technosphere": 55
+          },
+          "identity": [
+            "chlor-alkali electrolysis, membrane cell",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "585d58dd0eb364ce6bcec029bdade170b8245b4a9590b46f8708d66a7f99211a",
+          "metadata_sha256": "e60d04711d00227b6ba4347b711853f3df1114a1f286183c470504cf538de8f4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

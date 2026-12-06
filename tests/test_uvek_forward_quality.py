@@ -66,6 +66,26 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_average_european_hypochlorite_preserves_active_mass_without_approving_markets():
+    key = "bp-cc1cb75b69fb6c61"
+    catalog = PackageCatalogProvider()
+    doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": 0.3})
+    original = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    exchange = result.value.data[0]["exchanges"][1]
+    assert exchange["name"] == "Sodium hypochlorite, 15% in H2O, at plant"
+    assert exchange["amount"] == pytest.approx(2)
+    assert exchange["amount"] * 0.15 == pytest.approx(original[0]["exchanges"][1]["amount"])
+    assert doc.data == original
+
+    for unreconciled in ("bp-172446e59949fefa", "bp-e34a0a81f4b9a854"):
+        other = foreground({**rule(unreconciled)["source"], "type": "technosphere", "amount": 0.3})
+        blocked = execute_background_migration(other, TARGET, catalog, MigrationPolicy.permissive())
+        assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+
+
 def test_finished_corrugated_boxes_use_native_box_production_without_approving_delivery():
     approved = ("bp-e964ee7b7e36d480", "bp-21e85fb613c5fbf0")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

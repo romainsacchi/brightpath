@@ -14810,6 +14810,18 @@ The screen excludes direct emissions and unmatched links.
 `González-Campo et al., Table 1, water-treatment rows <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`_,
 `RAWCLIC gold workbook, PR10 rows 12 and 18 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
+The Peruvian gold inventory (4539) also buys tap water in three
+separate workbook rows. The UVEK catalog has no Peruvian tap-water
+reference. Its Colombian entry draws on Peruvian electricity, but the
+location on the supply itself is Colombia and the water withdrawal and
+loss exchanges do not identify a country in the imported inventory.
+The electricity link alone does not establish a Peruvian water service.
+The three purchases stay blocked. Keep the separate water network and
+reverse-osmosis components unchanged. Do not extend the older
+European tap-water proxy to this 3.12 route.
+`RAWCLIC gold workbook, PR10_Au_PE_OpenPit, rows 27, 29, 37, 44 and 48 <https://zenodo.org/records/15075067>`_,
+`IEA PVPS, regionalised water inventories and accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf>`_.
+
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the
@@ -19672,6 +19684,20 @@ Its rest-of-world share stays blocked rather than being collapsed into
 the European supply.
 `Thonemann et al., GENESIS inventories and workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
 `Published CLIC archive, records 4142, 4283 and 4301 <https://zenodo.org/records/24278693>`_.
+
+The generic ecoinvent 3.12 European average plant-gate hypochlorite
+producer supplies one kilogram of active NaOCl. The STOWA report
+identifies the legacy native reference as one kilogram of 15% solution
+and shows caustic and process heat inputs within 1.5% of the UVEK
+inventory. The mapping therefore uses 6.67 kg of solution per kilogram
+of active NaOCl, with no helper. UVEK uses captured chlorine and its
+own caustic supply rather than the source's allocated chlor-alkali mix.
+This approval does not cover a specified membrane process, the
+delivered RoW market, or archived doses already measured as solution.
+The two aircraft records and the Chinese copper record use that RoW
+market and remain blocked.
+`STOWA, section 4.21 and figure 25 <https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46>`_,
+`CLIC archive, records 4283, 4301 and 4511 <https://zenodo.org/records/24278693>`_.
 
 The 2050 aircraft fuel-cell plant (4301) inherits a membrane quantity
 error from the assembled GENESIS workbook. The engineering table gives
