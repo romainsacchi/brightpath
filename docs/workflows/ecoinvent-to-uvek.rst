@@ -23619,12 +23619,20 @@ The plastics review retains the expansion service, with polymer supplied
 separately, and the matching factory processes for glazing sealant and
 steam-cracked propylene. Regional propylene mixes remain blocked when they
 include substantial supply from coal, methanol or propane dehydrogenation.
-The native polyether polyol inventory gives no molecular-weight grade, so
-the proposed links for specific short- and long-chain grades remain open.
+The eight generic links from specified short- and long-chain polyether
+polyols to the native aggregate are rejected. The older PlasticsEurope
+profile does not identify the shares for rigid and flexible foam. The
+newer ISOPA inventories report those grades separately. Two source
+markets simply pass the grade-specific product through without freight,
+so delivery is not the issue. A helper cannot separate the aggregate
+into grades. The previously reviewed CLIC frother uses the native
+inventory only as a manufacturing proxy and remains in scope.
 `PlasticsEurope propylene inventory
 <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=1771a376-4ca8-4652-a359-38ad04772ac4&version=00.00.001>`_,
 `Long- and short-chain polyether polyol inventories, sections 2.1 and 2.2
-<https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_.
+<https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_,
+`Franklin Associates, comparison of older polyol profiles, Addendum AD-1
+<https://p2infohouse.org/ref/47/46110.pdf#page=135>`_.
 
 The construction review retains matching farm and municipal digesters, the
 low-level waste repository structure and the corresponding wooden hall.

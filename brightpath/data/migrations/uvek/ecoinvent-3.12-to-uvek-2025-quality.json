@@ -66960,10 +66960,10 @@
       }
     },
     "bp-1c8a077c14f54076": {
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "3238cefe8d2dca11d3943b48092890e9db7218ff73a444b52540545c5446c09f",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of short-chain polyether polyol, typically used in rigid polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1065,"production": 1},"identity": ["polyether polyols production, short chain, ISOPA","polyether polyols, short chain, ISOPA","RER","kilogram"],"inventory_sha256": "c681f6c53549f701f58f539f42440feaf4b8b52d275eb4e7dd409850ea249071","metadata_sha256": "b190d24d32424f60a0486e9c29ba26e479ed8f8c227c0562d658dbfefa91ac72","reference_outputs": [[1.0,true]]
         },
@@ -146418,10 +146418,10 @@
         {"exchange_counts": {"biosphere": 1064,"production": 1},"identity": ["polyether polyols production, long chain, ISOPA","polyether polyols, long chain, ISOPA","RER","kilogram"],"inventory_sha256": "0b6940c22d868f9e53ebb1fd9b26f249c93c93b969a2bb2810304e883c49ac15","metadata_sha256": "23af0d7b1e652e5bc0210b7d624effa6f563725576397b3032b19dff08b04cca","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "f1bed79fe0a56791863fbe52c3c7976804229f65bab6025cf5d719a13338e900",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of long-chain polyether polyol, typically used in flexible polyurethane. The source market passes through the grade-specific producer and adds no separate delivery, so freight cannot explain the mismatch. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for polyether polyols, long chain, ISOPA","polyether polyols, long chain, ISOPA","RER","kilogram"],"inventory_sha256": "831dc97dfbceaad7ca24ee232d489618354ef7d46cf285762c7cdd0126d5241d","metadata_sha256": "1bdeef17f8e82af4d53f223dfc4849d4393e62c6be3ce08d7cd95d1c57bf9f9f","reference_outputs": [[1.0,true]]
         },
@@ -217049,10 +217049,10 @@
       }
     },
     "bp-5c88cbd454785bb5": {
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "c65984a12cbcdac33202f1384504b40cd711202fc4e45fed591189295567bb41",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of long-chain polyether polyol, typically used in flexible polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1064,"production": 1},"identity": ["polyether polyols production, long chain, ISOPA","polyether polyols, long chain, ISOPA","RER","kilogram"],"inventory_sha256": "0b6940c22d868f9e53ebb1fd9b26f249c93c93b969a2bb2810304e883c49ac15","metadata_sha256": "23af0d7b1e652e5bc0210b7d624effa6f563725576397b3032b19dff08b04cca","reference_outputs": [[1.0,true]]
         },
@@ -324662,10 +324662,10 @@
         {"exchange_counts": {"biosphere": 1065,"production": 1},"identity": ["polyether polyols production, short chain, ISOPA","polyether polyols, short chain, ISOPA","RER","kilogram"],"inventory_sha256": "c681f6c53549f701f58f539f42440feaf4b8b52d275eb4e7dd409850ea249071","metadata_sha256": "b190d24d32424f60a0486e9c29ba26e479ed8f8c227c0562d658dbfefa91ac72","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "5e1ea1e67b8e8c991223024f20d87d23e89a0cb3227f1f66065ddc3a79e195fe",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of short-chain polyether polyol, typically used in rigid polyurethane. The source market passes through the grade-specific producer and adds no separate delivery, so freight cannot explain the mismatch. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for polyether polyols, short chain, ISOPA","polyether polyols, short chain, ISOPA","RER","kilogram"],"inventory_sha256": "1eb58bb10af79807aecc01d489161d1b0497bd6724cb56206b14ffa86e78a45d","metadata_sha256": "2e7002876ebcd875e9ea2294cda6e9aaa7bffac134fb19df436c16aa5046f22c","reference_outputs": [[1.0,true]]
         },
@@ -357252,10 +357252,10 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 9},"identity": ["propylene oxide production, liquid","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "e23c841918fd82bea373ce1e6fcf711e06dbbbe092bcd90f5c30d341fbe29a45","metadata_sha256": "24d47d907f0481614bd431089f10c6ebafa51659ec4cb839343c3320d7de141c","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "938cbfe95d721bc7bb7531e49fdd433388a1eaec1f29438b7642183f72e48365",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of short-chain polyether polyol, typically used in rigid polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 30},"identity": ["polyether polyols production, short chain","polyether polyols, short chain","RER","kilogram"],"inventory_sha256": "d4fbf1715c51a7a71484ed779dbb55b1e453436b253ad087e4ddcc041c572ea2","metadata_sha256": "338d8525b60dc4e96b9aaf557551c2ed7ae02f3d31623173a1f0dd62a0572f75","reference_outputs": [[1.0,true]]
         },
@@ -379096,10 +379096,10 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 9},"identity": ["propylene oxide production, liquid","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "e23c841918fd82bea373ce1e6fcf711e06dbbbe092bcd90f5c30d341fbe29a45","metadata_sha256": "24d47d907f0481614bd431089f10c6ebafa51659ec4cb839343c3320d7de141c","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "0787c8bce7e16c43df7d283ce011360a8cb73340b366589b920df01c741523a3",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of long-chain polyether polyol, typically used in flexible polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 27},"identity": ["polyether polyols production, long chain","polyether polyols, long chain","RER","kilogram"],"inventory_sha256": "2ce53a53ddaa95aae8574eb04be2a6890db7e4efca0b3895789a809e87bc5b14","metadata_sha256": "6b9b015b71fe5cfa40cae67030942b2f3dc8ac427400963ecc930dbbfbe8704d","reference_outputs": [[1.0,true]]
         },
@@ -407676,10 +407676,10 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 37},"identity": ["propylene oxide production, liquid","propylene oxide, liquid","RoW","kilogram"],"inventory_sha256": "37e6cb677bcbdc74339f2c682fd11a7eeaaabf4c81db1aa09378776bb9cb2a1e","metadata_sha256": "c38c631dbcd6e1ece71ba5cffb6623c9f14f05a8ca28af6f05dd6ff3c4b7289a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "7ddf9a9bc3fb05f9964d3b6a931fc8397135c78ef42e57ad368cfbddfbe6dafc",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of long-chain polyether polyol, typically used in flexible polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 45},"identity": ["polyether polyols production, long chain","polyether polyols, long chain","RoW","kilogram"],"inventory_sha256": "f73eabce48b5119b6864699b08e9aea9d9574d9e740f69e43e2e2f0dd8e76550","metadata_sha256": "d51a3e3769268282f9cd3dbb3d2697e6d142d42e5444061d43b2eb647fec86d4","reference_outputs": [[1.0,true]]
         },
@@ -574900,10 +574900,10 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 37},"identity": ["propylene oxide production, liquid","propylene oxide, liquid","RoW","kilogram"],"inventory_sha256": "37e6cb677bcbdc74339f2c682fd11a7eeaaabf4c81db1aa09378776bb9cb2a1e","metadata_sha256": "c38c631dbcd6e1ece71ba5cffb6623c9f14f05a8ca28af6f05dd6ff3c4b7289a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native polyether polyol molecular-weight grade unverified",
+      "disposition": "reject",
+      "family": "aggregate polyols do not preserve specified chain-length grade",
       "fingerprint": "31a29cffef3c8860361af85fc7176847bd1d716eee59a6b6dcb4bbe4ab9b2088",
-      "reason": "Each source specifies a long-chain or short-chain polyether polyol, with distinct molecular-weight ranges and uses. The native aggregate is from an older industry Eco-profile and does not identify a chain-length grade. Confirm the grade coverage of that specific inventory. The audited source markets do not add separate delivery.",
+      "reason": "The exact source supplies a positive kilogram of short-chain polyether polyol, typically used in rigid polyurethane. The native European inventory uses an older aggregate PlasticsEurope profile and does not report a chain-length grade. A contemporaneous comparison confirms that the older European profiles did not distinguish the rigid- and flexible-foam shares in their polyols data. The newer ISOPA profiles define and report the two grades separately. Equal mass is not evidence for the specified grade, and a helper cannot disaggregate the native profile. Reject the generic grade-specific link. This decision does not change the explicitly reviewed CLIC frother proxy, which does not specify a polymer grade for its use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025; https://p2infohouse.org/ref/47/46110.pdf#page=135 (Franklin Associates, Addendum AD-1, older PlasticsEurope category); https://www.isopa.org/wp-content/uploads/2022/09/ISOPA-Eco-profile_Polyols_2021.pdf#page=5 (separate grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 55},"identity": ["polyether polyols production, short chain","polyether polyols, short chain","RoW","kilogram"],"inventory_sha256": "d20fee263d24981d05e3120727a50c7197a6ffac91522a9c27b9c06d10e3ee0c","metadata_sha256": "11164c974faca6804b1506888c8503190ccc00a656b481e1a4842535e01b67d3","reference_outputs": [[1.0,true]]
         },

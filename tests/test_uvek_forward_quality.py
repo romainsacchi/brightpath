@@ -4606,6 +4606,19 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-d6b32cdf57caade7", "pending", id="finnish-spruce-residue-chips-need-feedstock-proof"),
         pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
         pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
+        *[
+            pytest.param(rule_id, "reject", id=f"polyol-grade-{grade}")
+            for rule_id, grade in (
+                ("bp-1c8a077c14f54076", "short-isopa-production"),
+                ("bp-3e60022a99685f33", "long-isopa-market"),
+                ("bp-5c88cbd454785bb5", "long-isopa-production"),
+                ("bp-8a9259949b6335d0", "short-isopa-market"),
+                ("bp-992a7cf68b0013e2", "short-europe"),
+                ("bp-a2a791528192369e", "long-europe"),
+                ("bp-aee8e544886f6d9b", "long-row"),
+                ("bp-f8029bdcb230c4fe", "short-row"),
+            )
+        ],
         pytest.param("bp-e13cda86901e7d49", "outside_foreground_scope", id="waste-steel-market-unreviewed-retirement"),
         pytest.param("bp-5628eae0217325fa", "outside_foreground_scope", id="single-stroke-unreviewed-use"),
         pytest.param("bp-4e81495c8b5f7c25", "reject", id="market-for-one-stroke-versus-two"),
