@@ -21889,13 +21889,22 @@ proposed target is AE11.
 `Swiss Centre bioenergy inventory report, chapter 17 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_,
 `ERASM surfactant inventory study <https://www.erasm.org/wp-content/uploads/2017/08/170727-SLE-Summary-Paper-IJLCA-1.pdf>`_.
 
-Eight helpers preserve manufactured stock and its separate delivery. The
-20-pin ribbon cable retains the original road and rail quantities. The Swiss
-grass fibre helper retains both suppliers and their shares. The suspension
-PVC helper uses the European suspension-grade inventory. The public profile
+The delivery helpers preserve manufactured stock and its separate delivery.
+The 20-pin ribbon cable retains the original road and rail quantities.
+The suspension PVC helper uses the European suspension-grade inventory. The public profile
 confirms the grade and matches the local UVEK release amounts even though its
 capacity note refers to emulsion PVC.
 `PlasticsEurope suspension PVC profile <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=0a149b76-27a3-4209-9b00-0207ca1a44a2&version=00.00.001>`_
+
+For Swiss grass fibre, the source kilogram includes 2.1% water. The
+original allocation tables reproduce the two native producer inventories
+on a dry basis. The direct links therefore supply 0.979 kg of native
+dry fibre per source kilogram and preserve the sign. The old grass-fibre
+market helper supplied a full kilogram of dry fibre and is disabled while
+its mass and delivery basis are reconciled. The dried distillers-grains
+market helper is retained. Its maize and rye suppliers match at 8% moisture
+and its potato supplier at 10%. Its road and rail legs remain separate.
+`Bioenergy inventory, chapters 12 and 14 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
 
 The spent toner cartridge helpers and two construction-waste collection
 helpers are rejected. The former substitute toner printed on paper. The

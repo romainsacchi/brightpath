@@ -44,8 +44,7 @@ def replay_historical_uvek_reviews(request):
     if name == "test_uvek_cutoff_feed_products":
         version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
         signed_products = "test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and_components"
-        blocked_products = "test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals"
-        if request.node.originalname == blocked_products or (
+        if request.node.originalname.startswith("test_direct_312_") or (
             request.node.originalname == signed_products and version == "3.12"
         ):
             return  # These cases check the current quality ledger and hub route.

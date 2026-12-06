@@ -39,7 +39,8 @@ DIRECT_312_PRODUCERS = {
     "ethanol production from rye",
     "ethanol production from whey",
 }
-DIRECT_312_MARKETS = {"market for grass fibre"}
+DIRECT_312_MARKETS = {"market for Distiller's Dried Grains with Solubles"}
+DIRECT_312_DRY_FIBRE = {"biogas production from grass", "ethanol production from grass"}
 
 
 def batch(amount, version="3.12", *, current_route=False):
@@ -137,7 +138,7 @@ def test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and
     [
         source
         for source in [*PRODUCTS, *MARKETS]
-        if source[0] not in DIRECT_312_PRODUCERS | DIRECT_312_MARKETS
+        if source[0] not in DIRECT_312_PRODUCERS | DIRECT_312_MARKETS | DIRECT_312_DRY_FIBRE
     ],
 )
 def test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals(source):
@@ -152,6 +153,22 @@ def test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals(sou
         else "migration.uvek_supplier_quality_blocked"
     )
     assert any(issue.code == expected_code for issue in error.value.report.issues)
+    assert inventory.data == original
+
+
+@pytest.mark.parametrize("source", [s for s in PRODUCTS if s[0] in DIRECT_312_DRY_FIBRE])
+@pytest.mark.parametrize("amount", [-2, 2])
+def test_direct_312_converts_only_the_dry_fibre_mass(source, amount):
+    demand = consumer(dict(zip(FIELDS, source, strict=True)), amount)
+    original = deepcopy(demand)
+    inventory = BrightwayInventory.from_data(demand, context=contexts("ecoinvent", "3.12", "cutoff"))
+    converted = inventory.migrate_background(target_context("2025"), policy=POLICY)
+    assert len(converted.data) == 1
+    exchange = converted.data[0]["exchanges"][1]
+    assert exchange["name"] == PRODUCTS[source]["target"]["name"]
+    assert exchange["amount"] == pytest.approx(amount * 0.979)
+    assert exchange["formula"] == "(dose) * (0.979)"
+    assert exchange["unit"] == "kilogram" and exchange["location"] == "CH"
     assert inventory.data == original
 
 

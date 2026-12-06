@@ -5892,7 +5892,6 @@ def test_textile_stage_mismatches_stop_migration(rule_id, disposition, reason):
     [
         ("bp-fa3918444c810e51", "reject", "adds finished-fuel distribution"),
         ("bp-294e0aca709853b5", "reject", "does not include that added freight"),
-        ("bp-fec3588e767a07ac", "pending", "needs an explicit quantity correction"),
         ("bp-f9854463c0a8e326", "reject", "would omit the raw gas supply"),
         ("bp-810353b6afdd19d2", "reject", "replacing the main fuel"),
     ],
