@@ -16842,3 +16842,48 @@ def test_legacy_lmo_pack_and_complete_bike_are_distinct_native_products():
     for exchange, (name, unit, amount) in zip(parent["exchanges"][1:], expected.values(), strict=True):
         assert exchange["name"] == exchange["reference product"] == name
         assert (exchange["unit"], exchange["amount"], exchange["formula"]) == (unit, amount, "quantity")
+
+
+def test_reviewed_pulp_chemical_supplies_use_native_plant_once():
+    expected = {
+        "bp-ff104fcb6360596e": "Chlorine dioxide, at plant",
+        "bp-eb13cb39b0f5fbce": "Retention aids, in paper production, at plant",
+        "bp-8d2ec25ccb852299": "Sulphite, at plant",
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in expected)
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange, name in zip(parent["exchanges"][1:], expected.values(), strict=True):
+        assert exchange["name"] == exchange["reference product"] == name
+        assert (exchange["unit"], exchange["amount"], exchange["formula"]) == ("kilogram", 2.25, "mass")
+
+
+def test_unmatched_biowaste_small_boiler_heat_and_pulp_suppliers_do_not_convert():
+    cases = {
+        "bp-3265687c876ddcc2": (-1.0, "cannot turn collected material into treatment"),
+        "bp-c4d0ead5727b48e9": (1.0, "mostly cogeneration"),
+        "bp-1039d8cd20c7b48f": (1.0, "gate-only mill drops material impacts"),
+        "bp-e6d31064647d028b": (1.0, "maps both production branches to the same native coproduct"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (amount, _) in cases.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, (_, fragment) in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
