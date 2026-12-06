@@ -7056,7 +7056,7 @@ def test_a_stale_review_blocks_the_supplier(monkeypatch, stale_field):
 
 
 def test_unresolved_supplier_reports_its_exact_reference_review():
-    original = foreground({**rule("bp-9186a15d39b6f600")["source"], "amount": 2, "type": "technosphere"})
+    original = foreground({**rule("bp-ae3a127d0bb53da7")["source"], "amount": 2, "type": "technosphere"})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded
     assert result.value is original
@@ -16775,4 +16775,42 @@ def test_unmatched_regional_energy_and_ash_markets_remain_blocked():
     }
     assert issues.keys() == cases.keys()
     for key, (_, fragment) in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_foam_glass_market_uses_one_native_plate_without_archived_helper():
+    original = foreground({**rule("bp-9186a15d39b6f600")["source"], "type": "technosphere", "amount": 2.25})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    (exchange,) = parent["exchanges"][1:]
+    assert exchange["name"] == exchange["reference product"] == "Foam glass, at plant"
+    assert (exchange["amount"], exchange["unit"]) == (2.25, "kilogram")
+
+
+def test_historical_board_slag_mine_and_carbonate_helpers_remain_blocked():
+    cases = {
+        "bp-eb7032a456cbff46": "European market adds road and rail",
+        "bp-9d3c292927f103ac": "market adds regional road, rail and transoceanic freight",
+        "bp-dc22c7fb969d8fa6": "European no-burden slag producer",
+        "bp-03f7ef8484d90cd9": "no checked UVEK inventory for the complete built asset",
+        "bp-317644ebe59927ef": "not refined cobalt",
+        "bp-71ef98905f20abb5": "not lanthanum oxide",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

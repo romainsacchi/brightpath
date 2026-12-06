@@ -1,5 +1,150 @@
 {
   "decisions": {
+    "bp-71ef98905f20abb5": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 13},"identity": ["Lanthanum oxide, at plant","Lanthanum oxide, at plant","CN","kilogram"],"inventory_sha256": "5438447344e5cca3aa5ed6ff5703760cfbcd5d986137f42fa5476b69b58acf01","metadata_sha256": "42478662ef5a94404a3bb68cea0d5290353b8a9c3170d42c505878c0e41bbd86","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "scaled native metal product does not verify allocated calcium carbonate",
+      "fingerprint": "a57836d880548afaa258ae3759ab3b2e567f9a5c5bffed57ebe2a94421523712",
+      "reason": "The exact source reference is a positive kilogram of precipitated calcium carbonate, not lanthanum oxide. This is an allocated output of the upstream metal or rare earth chain, with its own assigned inventory. The archived one-input helper relabels a fraction of the native lanthanum oxide product. The native chain uses its own boundary and allocation. A scale factor from the old source model is not evidence that burdens assigned to the calcium carbonate are preserved, and the native input does not supply the carbonate. Do not use this as a direct metal link, a generic carbonate link, or a zero-burden waste handover. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://doi.org/10.1021/acssuschemeng.7b03484 (rare-earth production and allocation context).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 23},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 70% REO","calcium carbonate, precipitated","CN-SC","kilogram"],"inventory_sha256": "85a8fc601122166e714fee6d63316dc795502ca04fd5a57f5b9ff93b1fa1dbb5","metadata_sha256": "4268262161107a754ebcc3a54ce9292feefd8c7a23b8203c57e49dfcc5f1acbe","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-317644ebe59927ef": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 18},"identity": ["Cobalt, at plant","Cobalt, at plant","GLO","kilogram"],"inventory_sha256": "ec2d310e64b4ec143f974d815232dd6afca05a9f3bfa0153601878184a67a814","metadata_sha256": "739e440252eee96e23e7716c471e64069848ae1261d267c530331c8621c26143","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "scaled native metal product does not verify allocated calcium carbonate",
+      "fingerprint": "846baaadffa670c538be286db3b12e8c90983675ac968d8442270e6f7268be91",
+      "reason": "The exact source reference is a positive kilogram of precipitated calcium carbonate, not refined cobalt. This is an allocated output of the upstream metal or rare earth chain, with its own assigned inventory. The archived one-input helper relabels a fraction of the native refined cobalt product. The native chain uses its own boundary and allocation. A scale factor from the old source model is not evidence that burdens assigned to the calcium carbonate are preserved, and the native input does not supply the carbonate. Do not use this as a direct metal link, a generic carbonate link, or a zero-burden waste handover. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?stock=default&uuid=071d5149-b91b-4f4d-b245-ad620f51e795&version=00.00.000 (refined-metal product boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 237},"identity": ["cobalt production","calcium carbonate, precipitated","GLO","kilogram"],"inventory_sha256": "d4f1987893bb454fdc2bb2e85b915d1197dc50a57d2edccfd55840d3525c768c","metadata_sha256": "c6278154c60581e95110057a9041e1908f3290fbc500fb5e8edb3dfc0749b934","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-03f7ef8484d90cd9": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for building, hall","building, hall","GLO","square meter"],"inventory_sha256": "a790491ad945c5e1f7ee1594e5dfc03e980b4be9fa2aed9519bb3d05415aa528","metadata_sha256": "e7e651ca2eb4fa90f89ecb0c511e4538f47fe275642e3b8ddfdfe9720e558983","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for building, multi-storey","building, multi-storey","GLO","cubic meter"],"inventory_sha256": "5950556d70e3bf3586ed4adaa471af8ad483439bed54b8694ae132dcc39b84d7","metadata_sha256": "d4d2c34de882270a98bd05ea68d64740acd6b6e2fcd53220c6e37032f55d0288","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived Tellnes infrastructure recipe lacks independent built-area quantities",
+      "fingerprint": "3732866d06847b932c96bb523caf25b0faf8db2123df25d407602763f24a8863",
+      "reason": "One unit represents the built part of the Norwegian Tellnes hard-rock ilmenite mine: halls, multi-storey buildings, paved roads and their land occupation and transformation. It does not represent ore extraction, pit area, tailings or restoration. Native building services can represent individual works, but there is no checked UVEK inventory for the complete built asset. Public maps identify the mine and roads but do not independently confirm its required hall floor area, constructed building volume and land occupation period. The old nested helper retains source quantities and land flows. Do not reuse the separate scoped South African mine-building recipe as if it were Tellnes. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://static.ngu.no/upload/Publikasjoner/Rapporter/2015/2015_055.pdf#page=78 (Tellnes deposit and site context).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["mine construction, open cast, ilmenite from hard-rock ore","mine infrastructure, open cast, ilmenite from hard-rock ore","GLO","unit"],"inventory_sha256": "b6e1538557b3ef253b21c07dcac964f8342ebf402bf69eb58ffb3bf0de5786e9","metadata_sha256": "8156f5ff409594b8a9470f87f746f07b21165b9fcdb40b164c173791633aecc5","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-dc22c7fb969d8fa6": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 13},"identity": ["ground granulated blast furnace slag production","ground granulated blast furnace slag","US","kilogram"],"inventory_sha256": "1bff3db66e58e764f708b217b4d5378fe6d3de8a42761821cad673aa90dc6d21","metadata_sha256": "8e00df43fb958f6aaa3ec9bc5ff9e2e690e23122f3742d470aae3d435c8a6048","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 14},"identity": ["Ground granulated blast furnace slag, no burdens, at plant","Ground granulated blast furnace slag, no burdens, at plant","RER","kilogram"],"inventory_sha256": "4b35856a59649c5aff1e243c0d77862af1f470a76790b7feffcd16fed4b52e54","metadata_sha256": "2fb9f41ecd765b726b10894a3856a01503bc0f06fc84c9e2802cc4254784c86e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["Ground granulated blast furnace slag, with burdens, at plant","Ground granulated blast furnace slag, with burdens, at plant","RER","kilogram"],"inventory_sha256": "62ac8abecffdf42d73edd6b7b62a41d2ab8011c3a389b61005c9857a93877058","metadata_sha256": "4a3b9b5e0bc03117a216ae3db95712dff167b7352b9dd8a32f89043a5c4b51b8","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "European slag plus truck cannot supply the United States ground slag market",
+      "fingerprint": "db5798c9007667559244b37036e767f8b5a75ecda6ae4f3b6536d88e9650d4ca",
+      "reason": "The United States market distributes grinding-grade cement addition from its domestic slag-grinding producer and adds truck delivery. The archived helper combines the European no-burden slag producer with a freight input. It does not reproduce the domestic upstream slag and grinding model. The independently identified European variant with raw-slag burdens covers similar processing stages but remains European and does not establish the exact American slag allocation or grinding supply. Reject the historical market helper. A United States model would need separately supported raw-slag burden treatment, local grinding utilities and delivery. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://www.en.aenor.com/documents/d/guest/GlobalEPD%20EN%2015804-050%20GGBFS_ENG#page=9 (distinguishes granulation, grinding and transport).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for ground granulated blast furnace slag","ground granulated blast furnace slag","US","kilogram"],"inventory_sha256": "0f09766dd6491fea8d7a7687e76479ec08dfdacfa8bd31b1d5cfa448e8629cb3","metadata_sha256": "254aed736e9bc976d48be98ae2509a285ae042b37ad470f6155136d4e2cdebc3","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-9d3c292927f103ac": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["particleboard production, cement bonded","particleboard, cement bonded","RoW","cubic meter"],"inventory_sha256": "edb88cf96b24c45b79515ad36ab20af0b040717e1b3cde254e6c0f58c2f10a40","metadata_sha256": "6d2aeed661cedb57998555ff82bf472184a5cb4f613a1712ca6b084c1c79ac81","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Particle board, cement bonded, at plant","Particle board, cement bonded, at plant","RER","cubic meter"],"inventory_sha256": "0cb238354d224c4db636ddccc005f503f65c4d78b9e2655c39400ef10556fe06","metadata_sha256": "8993b3866fc752134303762e1cec70449551c11b181089da6015207b0fa70426","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived board market does not establish the native board grade or delivery model",
+      "fingerprint": "575296b0bd7ed4a0d6d018deb0fd99ea93facfb9b1aa8eb0704ecba16a93ccad",
+      "reason": "Both inventories name cement-bonded particleboard by cubic metre. The exact producer and native candidate are aggregate results without a linked bill of materials. The published older reference documents a nominal board formulation basis, but the native reference has no density or verified cement-to-wood recipe. The older market helper does not establish the link between those aggregate product grades. The rest-of-world market adds regional road, rail and transoceanic freight. In the source freight screen the added delivery contributes about 8% of climate change and up to 19% across the indicators (particulate matter formation). The plant candidates remain open for independent grade evidence. Do not pass the market through a gate-only board or use cement-bonded wood wool in its place. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://forum.ecoinvent.org/files/uploads/8yXFmRYl10rI.pdf#page=33 (historical cement-bonded board and nominal density).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for particleboard, cement bonded","particleboard, cement bonded","RoW","cubic meter"],"inventory_sha256": "828f53830f37971ee437a7238027af0642242edc1508f747b3e09e280a2ee2e1","metadata_sha256": "02d8a0e30cbc891ce04675a7296175897f0675f470a89801852f17d28e4a6ad4","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-eb7032a456cbff46": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["particleboard production, cement bonded","particleboard, cement bonded","RER","cubic meter"],"inventory_sha256": "5be7ac06f943299322732c98aef7de50fda49a69d572433e4bc3952a8dc7141e","metadata_sha256": "eaf43c161ca2208ba74257eb1dfbdb3a9ab2c5c9d862c0e23252f35e0a56f503","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Particle board, cement bonded, at plant","Particle board, cement bonded, at plant","RER","cubic meter"],"inventory_sha256": "0cb238354d224c4db636ddccc005f503f65c4d78b9e2655c39400ef10556fe06","metadata_sha256": "8993b3866fc752134303762e1cec70449551c11b181089da6015207b0fa70426","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived board market does not establish the native board grade or delivery model",
+      "fingerprint": "91baea0a1537a56d81cec063a00591edefbbbddc68aea4509bfe5385d9a5cef7",
+      "reason": "Both inventories name cement-bonded particleboard by cubic metre. The exact producer and native candidate are aggregate results without a linked bill of materials. The published older reference documents a nominal board formulation basis, but the native reference has no density or verified cement-to-wood recipe. The older market helper does not establish the link between those aggregate product grades. The European market adds road and rail. In the source freight screen the added delivery contributes about 4% of climate change and up to 17% across the indicators (particulate matter formation). The plant candidates remain open for independent grade evidence. Do not pass the market through a gate-only board or use cement-bonded wood wool in its place. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://forum.ecoinvent.org/files/uploads/8yXFmRYl10rI.pdf#page=33 (historical cement-bonded board and nominal density).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for particleboard, cement bonded","particleboard, cement bonded","RER","cubic meter"],"inventory_sha256": "de53ebeea4839e43156c288d66b307520de799e1420139cbcc6293a8984a207e","metadata_sha256": "a76ac0ead95b87e0dd6c42af6c7257dea6169cb80c74178581e7d8038b9e868d","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-9186a15d39b6f600": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 48},"identity": ["foam glass production","foam glass","GLO","kilogram"],"inventory_sha256": "f43f83784367a19b24fc86d9b7b59c71a912d4223f14acdec9decb6aeaa3c5bf","metadata_sha256": "e9f3677d30d37b826be304e81a9b5bda9b1fed8af91415ab6f971206a81ce933","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 49},"identity": ["foam glass production, without cullet","foam glass","GLO","kilogram"],"inventory_sha256": "ea8e894cad4ac07803b403bbb6939256a8f738a517af6437c5e3a357de507a7d","metadata_sha256": "cae7ad13d470278cc66a2c9dc70a25b84bf69e0c718170677703ccb8ffad40cd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "dominant foam-glass producer represents generic insulation with minor omissions",
+      "fingerprint": "750ae07ceb49c1f90516bc0af67b571e26092b191c73cfb25461c99fc988bebc",
+      "reason": "The global market supplies foam-glass building insulation by kilogram, predominantly from the already reviewed recycled-cullet route, with a minor virgin-glass branch and finished-product freight. Use the matching native foam-glass plate at plant for generic insulation, not loose cellular glass aggregate or a specified virgin-only process. Within the source model, replacing the market with its dominant producer alone changes climate by about 1% and the largest of 16 screened EF 3.1 midpoint scores by about 2.3%. This screen isolates the market simplification, not the total effect of switching to UVEK. The native plant uses its own glass sourcing and utilities and does not include final delivery. Do not substitute the Swiss delivered foam glass with its contractual electricity mix for this global purchase. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 local signed references and selected upstream inventories. | https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (distinguishes foam-glass plates from aggregates).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for foam glass","foam glass","GLO","kilogram"],"inventory_sha256": "2f78d20ce3a4cdbf83d99c9546b71608091d2b1aa737ff66d37c7f3db93b4f81","metadata_sha256": "e6fb844a38b0d644812542f30fd4d0fd62b6adca756dabb9d28ad0284e909727","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 28},"identity": ["Foam glass, at plant","Foam glass, at plant","RER","kilogram"],"inventory_sha256": "b7d80efb40829fc518030e5a0ca91c71eb9a729725315935565a93f10442d6cc","metadata_sha256": "a860ee7faca38ecc643791307b6614e702d8584fd78c9f4d065aaf1521f72062","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-daed85adc1fa3b47": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1},"identity": ["cement production, CEM II/B","hard coal ash","CH","kilogram"],"inventory_sha256": "b4fd20e6062feaa0d699251137652be83b56158e4bfa3f65160b8ffbca40490a","metadata_sha256": "60786fff0ba066798326e60ccedc0a0384b58150cef5d172fb3efb325239720c","reference_outputs": [[-1.0,true]],"role": "source"
