@@ -5979,6 +5979,44 @@ def test_unresolved_supplier_reports_its_exact_reference_review():
     assert "No reference-flow sign decision for the exact source profile" in finding.message
 
 
+def test_allocated_starch_and_acids_preserve_evidence_boundaries():
+    families = {
+        "allocated citric acid inventory is not standalone maize starch",
+        "specific formic acid coproduct is not a merchant production mix",
+        "generic hydrochloric acid is not the fluorochemical acid coproduct",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    blocked = {key for key, decision in decisions.items() if decision.get("family") in families}
+    assert len(blocked) == 12
+    approved = ("bp-95b184c1199be57d", "bp-470d1f0c38698c77", "bp-f6cd236a45bc3568", "bp-deed36b4058b75f3")
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(approved, (1, 2, -3, 4))
+    ]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Maize starch, at plant", "kilogram", 1),
+        ("Formic acid from methyl formate, at plant", "kilogram", 2),
+        ("Hydrochloric acid, 30% in H2O, at plant", "kilogram", -3),
+        ("Hydrochloric acid, 30% in H2O, at plant", "kilogram", 4),
+    ]
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in sorted(blocked)))
+    before = deepcopy(mixed.data)
+    rejected = execute_background_migration(mixed, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is mixed and mixed.data == before and not rejected.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in rejected.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked, "reject")
+
+
 def test_wood_and_paper_production_proxy_does_not_unlock_delivery_or_specific_fluting():
     approved = ("bp-668b901d7b92144a", "bp-b79132ee101803fa", "bp-e49a9159d6423b61")
     blocked = ("bp-b8b50c313102b2b0", "bp-e4d4800393cc4ac6", "bp-34676806b7a9ff83", "bp-70333e5d80e40fb3")

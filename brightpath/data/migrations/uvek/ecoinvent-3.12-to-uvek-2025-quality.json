@@ -16462,10 +16462,11 @@
       }
     },
     "bp-079318c72e9de3ab": {
-      "disposition": "pending",
-      "family": "formic acid from an unmatched production route",
+      "dependency_witnesses": [{"role":"target","identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},{"role":"target","identity":["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256":"8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256":"e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","exchange_counts":{"biosphere":11,"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "specific formic acid coproduct is not a merchant production mix",
       "fingerprint": "dc5f7ad8d7b9353fbea5fe91f06d4df0bb24c181fb4834db07cbe30ec3b2b491",
-      "reason": "The source supplies a formic acid co-product. UVEK uses a historical mix of butane oxidation and methyl formate production. Confirm the co-product grade and suitability of the regional native mix.",
+      "reason": "The source allocates formic acid from naphtha oxidation in an acetic acid plant. It uses a positive kilogram of active compound, not a kilogram of aqueous solution. The native formic acid plant-gate mix uses butane oxidation and a methyl-formate route. Neither native component represents the named joint process or its allocation and recovery boundary. Do not substitute the merchant mix for this exact coproduct. Evidence: exact ecoinvent 3.12 cut-off output and UVEK 2025 mix and native producer identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from naphtha oxidation","formic acid","IN","kilogram"],"inventory_sha256": "85e5c89f072857d157b39581eac5de23c340bc4fa38e262454c7eeac9d616c3e","metadata_sha256": "56aa475463978856d26bc965a03e6f27af447f733a8a03e3b0b3cf00afa3ed5f","reference_outputs": [[1.0,true]]
         },
@@ -16891,10 +16892,11 @@
       }
     },
     "bp-07ba952178ef38aa": {
-      "disposition": "pending",
-      "family": "formic acid from an unmatched production route",
+      "dependency_witnesses": [{"role":"target","identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},{"role":"target","identity":["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256":"8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256":"e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","exchange_counts":{"biosphere":11,"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "specific formic acid coproduct is not a merchant production mix",
       "fingerprint": "f876d8503fc746edc5e2b562873ae4bd6172a11ea946ade31ff63c689bf3bd4a",
-      "reason": "The source supplies a formic acid co-product. UVEK uses a historical mix of butane oxidation and methyl formate production. Confirm the co-product grade and suitability of the regional native mix.",
+      "reason": "The source models formic acid as an allocated output of the adipic-acid cyclopentanone process using a calculated yield. It uses a positive kilogram of active compound, not a kilogram of aqueous solution. The native formic acid plant-gate mix uses butane oxidation and a methyl-formate route. Neither native component represents the named joint process or its allocation and recovery boundary. Do not substitute the merchant mix for this exact coproduct. Evidence: exact ecoinvent 3.12 cut-off output and UVEK 2025 mix and native producer identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 10},"identity": ["2-cyclopentanone production, decarboxylative cyclization of adipic acid","formic acid","RoW","kilogram"],"inventory_sha256": "a0aff82ab5b1aebcfa93418d4e6bc00770fc085ac9a3599f97d698c9af1cc2bd","metadata_sha256": "4d398d44051568811b7f8d74c5fbeca040e71178129af910666f322d4291b3be","reference_outputs": [[1.0,true]]
         },
@@ -17383,10 +17385,10 @@
       }
     },
     "bp-0802d7d467d2c49a": {
-      "disposition": "pending",
-      "family": "fluorochemical acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "generic hydrochloric acid is not the fluorochemical acid coproduct",
       "fingerprint": "8d487f5935f9dcc7960686628b10651f61d4ca316408677f58d40af2e3e0445d",
-      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 75% of the source climate-change score, 88% of acidification and 163% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
+      "reason": "The exact source records an active kilogram of an acid byproduct based on a stoichiometric estimate. It does not document purified merchant acid from this line. The native plant supplies commercial acid from a different production mix and does not allocate burdens to fluorochemical acid. Do not infer grade, recovery, or displacement from the common 30 percent label. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 10},"identity": ["vinylidene fluoride production, 1-chloro-1,1-difluoroethane dehydrochlorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "d7f3df8f76112705ef6cec0fd7ad86ec5e9e2665eaa79799d60abab650e130fe","metadata_sha256": "52a9d468c806387604d3515675f63e4ede3fc46af6951ff202a1066265fcbb50","reference_outputs": [[1.0,true]]
         },
@@ -56462,10 +56464,10 @@
       }
     },
     "bp-17f078c50d73f3eb": {
-      "disposition": "pending",
-      "family": "fluorochemical acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "generic hydrochloric acid is not the fluorochemical acid coproduct",
       "fingerprint": "37a5e6925ea5d7dc4f20c5231e7c04dcdbdb7f321e8dc723ec73c85c2d458319",
-      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 122% of the source climate-change score, 81% of acidification and 147% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
+      "reason": "The exact source records an active kilogram of an acid byproduct based on a stoichiometric estimate. It does not document purified merchant acid from this line. The native plant supplies commercial acid from a different production mix and does not allocate burdens to fluorochemical acid. Do not infer grade, recovery, or displacement from the common 30 percent label. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 12},"identity": ["1-chloro-1,1-difluoroethane production, vinylidene chloride fluorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "67f368e8dcc204c9d2a69a5b3ab48b88b4e49327fadd3926c52c2f036d632065","metadata_sha256": "4a991738c13e2ed633a8921d351e09de6aa2b832ce262457bc1113d3ae1fa3ab","reference_outputs": [[1.0,true]]
         },
@@ -134138,10 +134140,10 @@
       }
     },
     "bp-390b85989699dcf7": {
-      "disposition": "pending",
-      "family": "fluorochemical acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "generic hydrochloric acid is not the fluorochemical acid coproduct",
       "fingerprint": "239e888fcb459fcadcf85c6fb01f5aa509f01dbbe3828b8ab67ed0ed8b2bbc08",
-      "reason": "The reaction gives a modeled HCl coproduct, but the description does not establish purification or commercial recovery from this specific fluorochemical line. Confirm the outgoing acid grade and recovery boundary before using a general merchant supply. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 150% of the source climate-change score, 97% of acidification and 177% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
+      "reason": "The exact source records an active kilogram of an acid byproduct based on a stoichiometric estimate. It does not document purified merchant acid from this line. The native plant supplies commercial acid from a different production mix and does not allocate burdens to fluorochemical acid. Do not infer grade, recovery, or displacement from the common 30 percent label. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 12},"identity": ["1-chloro-1,1-difluoroethane production, 1,1,1-trichloroethane fluorination","hydrochloric acid, without water, in 30% solution state","GLO","kilogram"],"inventory_sha256": "44955cd93342f2736751492256679641c5ca12f5172ce538cff2396768809033","metadata_sha256": "31cf587642c9ea69bd718835ce95bc14ec19520eaf12726ae1c2101cf7d08cad","reference_outputs": [[1.0,true]]
         },
@@ -138590,10 +138592,11 @@
       }
     },
     "bp-3acb2d1891178d8f": {
-      "disposition": "pending",
-      "family": "maize starch reported under aggregated citric acid production",
+      "dependency_witnesses": [{"role":"source","identity":["citric acid production","citric acid","RoW","kilogram"],"inventory_sha256":"b8644978728585c4ad9cb75fcf5bc806987ccb409d48cf1e3366fa72bb4c5087","metadata_sha256":"7d2eb6d734f2b7b5dba686992bd320115a19fccdf511fee12b801cef5d66a800","exchange_counts":{"production":1,"biosphere":2747},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "allocated citric acid inventory is not standalone maize starch",
       "fingerprint": "79e0151ccfde4fc1b9d6d5e317e66dc66de1a6f732806e4c66c78eab3f07f8c5",
-      "reason": "The source names maize starch as the reference and reports a cumulative inventory described as citric acid fermentation. The UVEK supplier manufactures maize starch from maize grain. The same stated moisture is supported, but the source allocation and the process that supplies the starch need confirmation.",
+      "reason": "The source declares one kilogram of maize starch at 14 percent water, but its process documentation describes the citric acid plant. More than 99 percent of matched non-reference flows are proportional to the exact citric acid output inventory in the same geography. This is evidence of the shared allocated inventory, not a separately documented maize starch mill. The native process represents a standalone starch plant with maize, wet processing and a different coproduct allocation. The proposed switch would replace the allocated process boundary, even though the product name and moisture agree. This does not decide a separately documented ordinary starch purchase. Evidence: read-only comparison of the exact 3.12 cut-off co-outputs and UVEK 2025 starch inventory; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3102/documentation (European example); https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=916fe56b-95d2-593c-94b7-309a24b5c320&version=02.01.000 (standalone maize starch boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["citric acid production","maize starch","RoW","kilogram"],"inventory_sha256": "2c01df4427ed7da4083715ec3d1b313b1b5bd23cd5b6d59e68c67c6813291960","metadata_sha256": "c8ab22406fb40759e05c7434b92cce43884bc8187edb4c1aacbe49adb5e112f6","reference_outputs": [[1.0,true]]
         },
@@ -157768,10 +157771,11 @@
       }
     },
     "bp-42bfbb1377e42c01": {
-      "disposition": "pending",
-      "family": "maize starch reported under aggregated citric acid production",
+      "dependency_witnesses": [{"role":"source","identity":["citric acid production","citric acid","RER","kilogram"],"inventory_sha256":"885a9b51fd9c11701e0a0147a5b599b9d2e9ec83afc96ff2fa5b3a8525b6fdcc","metadata_sha256":"fe59de51dc69768b3a0b624cd5516aafe5d4a14a2ca1d359a09d253de1820821","exchange_counts":{"production":1,"biosphere":2747},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "allocated citric acid inventory is not standalone maize starch",
       "fingerprint": "b288f8b25b3a1dc7f51446881343a3c5fbb4a70ec6779aa9af5202f7f3d93a99",
-      "reason": "The source names maize starch as the reference and reports a cumulative inventory described as citric acid fermentation. The UVEK supplier manufactures maize starch from maize grain. The same stated moisture is supported, but the source allocation and the process that supplies the starch need confirmation.",
+      "reason": "The source declares one kilogram of maize starch at 14 percent water, but its process documentation describes the citric acid plant. More than 99 percent of matched non-reference flows are proportional to the exact citric acid output inventory in the same geography. This is evidence of the shared allocated inventory, not a separately documented maize starch mill. The native process represents a standalone starch plant with maize, wet processing and a different coproduct allocation. The proposed switch would replace the allocated process boundary, even though the product name and moisture agree. This does not decide a separately documented ordinary starch purchase. Evidence: read-only comparison of the exact 3.12 cut-off co-outputs and UVEK 2025 starch inventory; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3102/documentation (European example); https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=916fe56b-95d2-593c-94b7-309a24b5c320&version=02.01.000 (standalone maize starch boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["citric acid production","maize starch","RER","kilogram"],"inventory_sha256": "81fdb5fcb6650dd950ead63141e590c50f5c2e52c468dd3e9da8e09ec7cfe1a5","metadata_sha256": "495bc92e8f870ab22ced2f1e810c8edc5c3e88bdd5e01675cc63e1041f25ee6c","reference_outputs": [[1.0,true]]
         },
@@ -299456,10 +299460,11 @@
       }
     },
     "bp-7e5bb0e4487d3bc3": {
-      "disposition": "pending",
-      "family": "maize starch reported under aggregated citric acid production",
+      "dependency_witnesses": [{"role":"source","identity":["citric acid production","citric acid","RNA","kilogram"],"inventory_sha256":"29439f38ab58d9c2b50bc6c96cdc45358e8416a01f8847d2ddbd46e8cf2f1670","metadata_sha256":"2c779c7f6b1265b43236f61347da657517c0a352b354f401885fd1affc300f71","exchange_counts":{"production":1,"biosphere":2747},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "allocated citric acid inventory is not standalone maize starch",
       "fingerprint": "258b5c0beded429739c162db9990469220adf151f64351805c2966b7132b6d06",
-      "reason": "The source names maize starch as the reference and reports a cumulative inventory described as citric acid fermentation. The UVEK supplier manufactures maize starch from maize grain. The same stated moisture is supported, but the source allocation and the process that supplies the starch need confirmation.",
+      "reason": "The source declares one kilogram of maize starch at 14 percent water, but its process documentation describes the citric acid plant. More than 99 percent of matched non-reference flows are proportional to the exact citric acid output inventory in the same geography. This is evidence of the shared allocated inventory, not a separately documented maize starch mill. The native process represents a standalone starch plant with maize, wet processing and a different coproduct allocation. The proposed switch would replace the allocated process boundary, even though the product name and moisture agree. This does not decide a separately documented ordinary starch purchase. Evidence: read-only comparison of the exact 3.12 cut-off co-outputs and UVEK 2025 starch inventory; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3102/documentation (European example); https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=916fe56b-95d2-593c-94b7-309a24b5c320&version=02.01.000 (standalone maize starch boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["citric acid production","maize starch","RNA","kilogram"],"inventory_sha256": "59431c0d2127429a70d5d23c380cba4042dc0c972fa0c87981625136ea6505b1","metadata_sha256": "cab6cf3ac27feeb96e16a3b7c064c34fed9e6b24f60bf45d133bae320fa7d53d","reference_outputs": [[1.0,true]]
         },
@@ -351568,10 +351573,11 @@
       }
     },
     "bp-95b6270fa8faff6f": {
-      "disposition": "pending",
-      "family": "formic acid from an unmatched production route",
+      "dependency_witnesses": [{"role":"target","identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},{"role":"target","identity":["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256":"8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256":"e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","exchange_counts":{"biosphere":11,"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "specific formic acid coproduct is not a merchant production mix",
       "fingerprint": "ea698f261d523da58e8d39d711dca26468ae4489595c7f5084066c1791c44508",
-      "reason": "The source supplies a formic acid co-product. UVEK uses a historical mix of butane oxidation and methyl formate production. Confirm the co-product grade and suitability of the regional native mix.",
+      "reason": "The source allocates formic acid from naphtha oxidation in an acetic acid plant. It uses a positive kilogram of active compound, not a kilogram of aqueous solution. The native formic acid plant-gate mix uses butane oxidation and a methyl-formate route. Neither native component represents the named joint process or its allocation and recovery boundary. Do not substitute the merchant mix for this exact coproduct. Evidence: exact ecoinvent 3.12 cut-off output and UVEK 2025 mix and native producer identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 46},"identity": ["acetic acid production, from naphtha oxidation","formic acid","RoW","kilogram"],"inventory_sha256": "e5c5ab08199f83d77038f9ac6112ae4444b004076608e2d02ceb721813643089","metadata_sha256": "1aff063850ece711af1fcdb7caaadad7f3946fec20afa8bae100f5c48b8bbc65","reference_outputs": [[1.0,true]]
         },
@@ -375706,10 +375712,11 @@
       }
     },
     "bp-a08981e2bca2c742": {
-      "disposition": "pending",
-      "family": "formic acid from an unmatched production route",
+      "dependency_witnesses": [{"role":"target","identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},{"role":"target","identity":["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256":"8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256":"e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","exchange_counts":{"biosphere":11,"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "specific formic acid coproduct is not a merchant production mix",
       "fingerprint": "88c708cc7a124959420b7f806f91ae72811217f6d758e68148bed3d5308232bc",
-      "reason": "The source supplies a formic acid co-product. UVEK uses a historical mix of butane oxidation and methyl formate production. Confirm the co-product grade and suitability of the regional native mix.",
+      "reason": "The source allocates formic acid from naphtha oxidation in an acetic acid plant. It uses a positive kilogram of active compound, not a kilogram of aqueous solution. The native formic acid plant-gate mix uses butane oxidation and a methyl-formate route. Neither native component represents the named joint process or its allocation and recovery boundary. Do not substitute the merchant mix for this exact coproduct. Evidence: exact ecoinvent 3.12 cut-off output and UVEK 2025 mix and native producer identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from naphtha oxidation","formic acid","US","kilogram"],"inventory_sha256": "82c83d112063f9e3b7d1b134d17864882cbc13d48ee9945a385bd4e7b27ccc38","metadata_sha256": "4dfec60f2c09bf3780f7871cb854ee6dded2f514f073a62040a58d4264c2402d","reference_outputs": [[1.0,true]]
         },
@@ -473450,10 +473457,11 @@
       }
     },
     "bp-ca4ae512228e7b60": {
-      "disposition": "pending",
-      "family": "formic acid from an unmatched production route",
+      "dependency_witnesses": [{"role":"target","identity":["Formic acid from butane, at plant","Formic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"625aa98f610fb242e20835df4aa95d0439ff5008e218f3e87c37df9a0336d62a","metadata_sha256":"d01210c2e1dc2858b43ee69e44b7c1a719bb2d59a01dffccc1bc7c6a99e51e89","exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},{"role":"target","identity":["Formic acid from methyl formate, at plant","Formic acid from methyl formate, at plant","RER","kilogram"],"inventory_sha256":"8b0c16ea2eebf8f75410cffe46a44cac40e1c63988f91aca72e2e1c283990e04","metadata_sha256":"e776730f1c210da35557dec1650e971f42754b09e74298b831129c465571b8f4","exchange_counts":{"biosphere":11,"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "specific formic acid coproduct is not a merchant production mix",
       "fingerprint": "3aa516cc0812b87f0b20d168d4a2924166b298c4ec88e822c9b5131ae1d88d10",
-      "reason": "The source supplies a formic acid co-product. UVEK uses a historical mix of butane oxidation and methyl formate production. Confirm the co-product grade and suitability of the regional native mix.",
+      "reason": "The source allocates formic acid from naphtha oxidation in an acetic acid plant. It uses a positive kilogram of active compound, not a kilogram of aqueous solution. The native formic acid plant-gate mix uses butane oxidation and a methyl-formate route. Neither native component represents the named joint process or its allocation and recovery boundary. Do not substitute the merchant mix for this exact coproduct. Evidence: exact ecoinvent 3.12 cut-off output and UVEK 2025 mix and native producer identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from naphtha oxidation","formic acid","UN-EASIA","kilogram"],"inventory_sha256": "b2bed2673e3b78a1961dbabfc57bc2aafb391a534f9f3ab82919f4f78b24752d","metadata_sha256": "ef0c8d485d45fc5f9a462f3011656918b8170057373da02165386539a3995597","reference_outputs": [[1.0,true]]
         },
@@ -566870,10 +566878,11 @@
       }
     },
     "bp-f3a1b2d3e771711c": {
-      "disposition": "pending",
-      "family": "maize starch reported under aggregated citric acid production",
+      "dependency_witnesses": [{"role":"source","identity":["citric acid production","citric acid","CN","kilogram"],"inventory_sha256":"a4604bca1fd17369802914c5020789691bd26dd6d01f4990d3581d7fc4252f2c","metadata_sha256":"296c102d13f96874865ef0b0fe9ceb2a39d10ada077781e7ebe753f1cfb860ec","exchange_counts":{"production":1,"biosphere":2747},"reference_outputs":[[1.0,true]]}],
+      "disposition": "reject",
+      "family": "allocated citric acid inventory is not standalone maize starch",
       "fingerprint": "d8802163a540a8558e51de2ebf006840076e3fe63b219358c4cca8b0fd16ed19",
-      "reason": "The source names maize starch as the reference and reports a cumulative inventory described as citric acid fermentation. The UVEK supplier manufactures maize starch from maize grain. The same stated moisture is supported, but the source allocation and the process that supplies the starch need confirmation.",
+      "reason": "The source declares one kilogram of maize starch at 14 percent water, but its process documentation describes the citric acid plant. More than 99 percent of matched non-reference flows are proportional to the exact citric acid output inventory in the same geography. This is evidence of the shared allocated inventory, not a separately documented maize starch mill. The native process represents a standalone starch plant with maize, wet processing and a different coproduct allocation. The proposed switch would replace the allocated process boundary, even though the product name and moisture agree. This does not decide a separately documented ordinary starch purchase. Evidence: read-only comparison of the exact 3.12 cut-off co-outputs and UVEK 2025 starch inventory; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3102/documentation (European example); https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=916fe56b-95d2-593c-94b7-309a24b5c320&version=02.01.000 (standalone maize starch boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2746,"production": 1},"identity": ["citric acid production","maize starch","CN","kilogram"],"inventory_sha256": "61ed261e5ec7f8e9a262d8bb37d24b153600c8a23bf7e4c7457f036bfe8b4379","metadata_sha256": "c2fad06c40bc9421c4581a7426a937ff8fabc5134c2c7d80c09e472597323748","reference_outputs": [[1.0,true]]
         },
@@ -574844,10 +574853,12 @@
       }
     },
     "bp-f6cd236a45bc3568": {
-      "disposition": "pending",
-      "family": "fluorochemical acid recovery or allocation unresolved",
+      "confidence": "medium",
+      "dependency_witnesses": [{"role":"source","identity":["tetrafluoroethylene production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256":"ab8c3c9f278c94a56d93bb6ea85d5caa0825cf3678920f285dd1bc41efbae4f6","metadata_sha256":"15b46a275d2e727d5d072cae202ff784b431fe7ec8c6a3d3bb75e9fc4527453e","exchange_counts":{"production":1,"technosphere":7,"biosphere":6},"reference_outputs":[[1.0,true]]}],
+      "disposition": "keep",
+      "family": "commercial hydrochloric acid coproduct from matched fluorochemical model",
       "fingerprint": "89b3a346431969b18bbddda4ec0932edf87a87332538a155bfb50834beeff47f",
-      "reason": "The source explicitly records a sold 30% acid coproduct. Confirm the regional recovery and allocation before using the native mix given the large and opposing changes in the supplier scores. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 36% of the source climate-change score, 314% of acidification and 791% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid).",
+      "reason": "Both source regions explicitly report hydrochloric acid sold as a 30 percent solution and count it by active acid mass. The rest-of-world process has the same modeled allocation fraction, input totals and direct elementary flows as the reviewed European producer after grouping equivalent regional services. The UVEK reference supplies the corresponding active kilogram of commercial acid but uses its own native mix, replacing the original fluorochemical allocation and regional suppliers. It is a product proxy, not a reproduction of that coproduct process or a claim of impact equivalence. In the exact supplier screen, the native climate, acidification and water-use scores are 36, 314 and 791 percent of the source, respectively. Preserve the recorded active mass and any caller sign. Do not apply a 30 percent multiplier or extend this to the undocumented fluorochemical acid outputs. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["tetrafluoroethylene production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "08291fa63a5a7132c77057bc96da45dff56bdf0aa66515dc01de9d6a8fc6e261","metadata_sha256": "a4d74875a4f92719c8f30cce8f49a62a13e57b5d8e0633956caa1cdf37981ff2","reference_outputs": [[1.0,true]]
         },

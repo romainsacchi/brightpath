@@ -23077,6 +23077,25 @@ plant uses a different production mix and does not model either recovery
 route. These decisions do not restrict the approved viscose coproduct link.
 `Euro Chlor eco-profile, allocation of the acid input and output <https://www.eurochlor.org/wp-content/uploads/2022/09/Eco_profile-study-update-September-2022.pdf#page=19>`_.
 
+The maize-starch outputs of four citric acid inventories retain the citric
+acid plant's allocated emissions and resource flows. More than 99% of the
+matched flows scale together across the two outputs in each geography.
+The proposed UVEK starch mill has a separate maize-processing boundary,
+so it is not used for these allocated outputs. The standalone starch
+mapping is unchanged. The formic acid mix is likewise not used for the
+five named naphtha oxidation and cyclopentanone coproduct references.
+`Ecoinvent maize starch from the citric acid inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3102/documentation>`_,
+`ProBas standalone maize starch processing <https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=916fe56b-95d2-593c-94b7-309a24b5c320&version=02.01.000>`_.
+
+The rest-of-world tetrafluoroethylene record explicitly sells its
+hydrochloric acid in 30% solution. It uses the same process-level amounts
+and coproduct allocation as the reviewed European reference. It can use
+the native merchant acid by active kilogram, with no concentration
+multiplier. UVEK replaces the source's process and allocation, and the
+climate, acidification and water-use scores differ substantially. Three
+other fluorochemical coproducts remain blocked because their records do
+not establish recovery of the same merchant acid grade.
+
 The review checks which activity carries treatment and production burdens.
 Both databases have a reference for mercury recovered from fluorescent lamps.
 Each puts the treatment inventory on the separate disposal activity, so the
