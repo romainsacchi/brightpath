@@ -22386,14 +22386,22 @@
     },
     "bp-0847c4faa3ede9ba": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, CdTe, at plant","Photovoltaic laminate, CdTe, at plant","US","square meter"],"inventory_sha256": "d2a74ad5b6c7f0d1b03e9a37d61a07a09f60d23bd41ab80ccce31fb06dfab83b","metadata_sha256": "0d0b550a295a683f100ec815aeaeba470a47c3962fa6acf38f37d117d414f36b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","US","kilowatt hour"],"inventory_sha256": "944d5e640411549c2ebf38865054ca9a77e1c978990a51e22082bded917e1bee","metadata_sha256": "a0e524d681b74e553559b771debda526aca58f644af06a3b4f7dedd72b17961b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","US","kilowatt hour"],"inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0","metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
-      "family": "thin-film photovoltaic laminate",
-      "fingerprint": "8299c3ba1a03494656d045ee8c374ee5941a7a31660df7a75f1ab66a19d90607",
-      "reason": "Both supply one square metre of factory-made cadmium telluride thin-film photovoltaic laminate in the same country. The manufacturing and material inventories can differ in design, electricity mix, efficiency and reference year.",
+      "family": "same-country framed Series 6 plant-gate laminate",
+      "fingerprint": "3b50c0bd13733c62091b07b7754946f3300bb30699e80fc7e4a62382d3dd5d5b",
+      "reason": "Use the native US Series 6 production inventory, not the older 0.72-square-metre laminate recipe. Both produce a positive square metre of finished vapour-deposited CdTe module at the factory gate, before installation or electricity generation. The Series 6 inventory preserves the aluminium-equipped large-format design, similar glass and semiconductor loadings, and country-specific manufacturing electricity. The UVEK Series 6 comments mistakenly refer to Series 4; the named references, bill of materials and public Series 6 tables identify the newer design. The older manufacturing vintage, utility demand, waste and cullet treatment differ. This is an area substitution, not a power conversion. Evidence: exact local references and electricity links; IEA PVPS T12-19:2020, section 3.3 and Series 6 tables (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=44).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 30},"identity": ["photovoltaic laminate production, CdTe","photovoltaic laminate, CdTe","US","square meter"],"inventory_sha256": "389de0af97e266e17966e0f4ba38cdbca807098ed95eed462c7bee30268b465c","metadata_sha256": "23ec57f04b782a4bb93a787a88b75288ec898b68f23060be6cd215574c1b9979","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, CdTe, at plant","Photovoltaic laminate, CdTe, at plant","US","square meter"],"inventory_sha256": "d2a74ad5b6c7f0d1b03e9a37d61a07a09f60d23bd41ab80ccce31fb06dfab83b","metadata_sha256": "0d0b550a295a683f100ec815aeaeba470a47c3962fa6acf38f37d117d414f36b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 26},"identity": ["Photovoltaic laminate, CdTe, First Solar Series 6, at plant","Photovoltaic laminate, CdTe, First Solar Series 6, at plant","US","square meter"],"inventory_sha256": "71960c42e88cecef778846adcf8d16c6c5c53e1ba6eaa4e7401bd65562909a6b","metadata_sha256": "2615549e6c013a09c51bf3c0b590c7760f1d31654c8d3e4fcbd4b62f71be3e72","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -187959,12 +187967,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Solar glass, low-iron, at regional storage","Solar glass, low-iron, at regional storage","RER","kilogram"],"inventory_sha256": "c55661add53479920c67a3330d5a68be3b651308cd75ec023bd6cdf224f7fca3","metadata_sha256": "1f184cefba26ad86f959ac46d702cd3f870615de6f9b37d90f22bf5264b0ae18","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Tempering, flat glass","Tempering, flat glass","RER","kilogram"],"inventory_sha256": "97cf6106c2db63c759d6776af546119a33fba9a75406ac03b36c479901415635","metadata_sha256": "7992f393d53ac751929245aec42ceeb9f6f383aef51e07923e718a8f90d0e414","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","CN","kilowatt hour"],"inventory_sha256": "9076b0caf50d5000480f1d91687822ef9822b31fa3324cb05be40e566602bfcc","metadata_sha256": "d1aff788654c10d9438f00287d047fcd90f3fd82ba23710caab748405803ab6f","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "CdTe laminate grade and production vintage unresolved",
+      "disposition": "reject",
+      "family": "legacy German laminate does not preserve Series 6 supply",
       "fingerprint": "9330310de6cae07fd067d4ddf9dd1a218933732bf2053c29209b5d07401b7f40",
-      "reason": "Both inventories make CdTe thin-film modules. The native laminate is an older German fabrication model. The reference area and module generation still need checking against the source First Solar inventory and its regional suppliers.",
+      "reason": "The residual production model uses a large-format framed Series 6 bill of materials and dispersed manufacturing electricity. The legacy German producer omits the Series 6 frame and represents substantially less nominal power per square metre. Neither the German legacy recipe nor a single US or Malaysian producer represents that residual production mix. Do not infer a quantity correction from power density alone. Evidence: exact local references and active supplier exchanges; legacy laminate report (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=91); IEA PVPS T12-19:2020, section 3.3 (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=44).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 104},"identity": ["photovoltaic laminate production, CdTe","photovoltaic laminate, CdTe","RoW","square meter"],"inventory_sha256": "1907720922700800c6cc6de558d9d370b7beed9f83c06584f5f15ddedbc630e1","metadata_sha256": "a832e53ca30a6ae13189ef37e5add28b212558655926af345cf4379affd62cba","reference_outputs": [[1.0,true]]
         },
@@ -370379,14 +370391,22 @@
     },
     "bp-9a3094a3cc0085e1": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, CdTe, at plant","Photovoltaic laminate, CdTe, at plant","MY","square meter"],"inventory_sha256": "37d508f4cedced0f9110220075f9326c198096905788881efb0da365218965f1","metadata_sha256": "23570e0059b19a830caf3157841b5af5d685dad267a707ef124673418c140928","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MY","kilowatt hour"],"inventory_sha256": "6ff02aac5a1acccaeafc0d571a2ebbe375429870ec23d24219eea8737a6ccdf8","metadata_sha256": "ac1c1c5aa7d8787e4cb4ed9da45a30f38f1349aefec57a0eb044442869aa97c1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","MY","kilowatt hour"],"inventory_sha256": "82f3981fa890e0819994e25f5259a95476316c69eedc2dec2c44ed56d029b940","metadata_sha256": "2563c4a84a664b26f9cf5058e25c069308c59c5b73548d0a80b916e5cac8af84","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
-      "family": "thin-film photovoltaic laminate",
-      "fingerprint": "1bc762322e422332518f07a0d43fd7a2d1e86bd85ae128c40d2a319944dc62eb",
-      "reason": "Both supply one square metre of factory-made cadmium telluride thin-film photovoltaic laminate in the same country. The manufacturing and material inventories can differ in design, electricity mix, efficiency and reference year.",
+      "family": "same-country framed Series 6 plant-gate laminate",
+      "fingerprint": "c75f7471d6c616e25bbe04c9c30714221a386fbbe540b061fd1ea770486cda01",
+      "reason": "Use the native Malaysian Series 6 production inventory, not the older 0.72-square-metre laminate recipe. Both produce a positive square metre of finished vapour-deposited CdTe module at the factory gate, before installation or electricity generation. The Series 6 inventory preserves the aluminium-equipped large-format design, similar glass and semiconductor loadings, and country-specific manufacturing electricity. The UVEK Series 6 comments mistakenly refer to Series 4; the named references, bill of materials and public Series 6 tables identify the newer design. The older manufacturing vintage, utility demand, waste and cullet treatment differ. This is an area substitution, not a power conversion. Evidence: exact local references and electricity links; IEA PVPS T12-19:2020, section 3.3 and Series 6 tables (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=44).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 29},"identity": ["photovoltaic laminate production, CdTe","photovoltaic laminate, CdTe","MY","square meter"],"inventory_sha256": "6fd03aa28589e56067fe7db0caf9724e32a756b1040bce64f056540379f313e8","metadata_sha256": "f16dd01f31f708d6fd0e4c664b7eae470bb71a6bf41630677c877363625f65c8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, CdTe, at plant","Photovoltaic laminate, CdTe, at plant","MY","square meter"],"inventory_sha256": "37d508f4cedced0f9110220075f9326c198096905788881efb0da365218965f1","metadata_sha256": "23570e0059b19a830caf3157841b5af5d685dad267a707ef124673418c140928","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 26},"identity": ["Photovoltaic laminate, CdTe, First Solar Series 6, at plant","Photovoltaic laminate, CdTe, First Solar Series 6, at plant","MY","square meter"],"inventory_sha256": "d4793aba7697d61b202946a36df55c8ffe62e5f65342e0b04cbb308764076446","metadata_sha256": "9a8a6fee261f839264be35a82ee3bf98a4547f84a6805089ccfed2cffc52144d","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -428006,12 +428026,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Solar glass, low-iron, at regional storage","Solar glass, low-iron, at regional storage","RER","kilogram"],"inventory_sha256": "c55661add53479920c67a3330d5a68be3b651308cd75ec023bd6cdf224f7fca3","metadata_sha256": "1f184cefba26ad86f959ac46d702cd3f870615de6f9b37d90f22bf5264b0ae18","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Tempering, flat glass","Tempering, flat glass","RER","kilogram"],"inventory_sha256": "97cf6106c2db63c759d6776af546119a33fba9a75406ac03b36c479901415635","metadata_sha256": "7992f393d53ac751929245aec42ceeb9f6f383aef51e07923e718a8f90d0e414","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","VN","kilowatt hour"],"inventory_sha256": "db9aaf473d629ef67e7c09158aaaa1be56fc03ab2a5b4fffbcb92ed71d7ad8b8","metadata_sha256": "8b148fd5cdfb6867891a249fd8ddcd3ca2718677969d2628764ec2809e2670ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 26},"identity": ["Photovoltaic laminate, CdTe, First Solar Series 6, at plant","Photovoltaic laminate, CdTe, First Solar Series 6, at plant","MY","square meter"],"inventory_sha256": "d4793aba7697d61b202946a36df55c8ffe62e5f65342e0b04cbb308764076446","metadata_sha256": "9a8a6fee261f839264be35a82ee3bf98a4547f84a6805089ccfed2cffc52144d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "CdTe laminate grade and production vintage unresolved",
+      "disposition": "reject",
+      "family": "legacy German laminate does not preserve Series 6 supply",
       "fingerprint": "ec54b0f38a276d979836cef86916ddb8505ae717be18629de327382b61c0ff8f",
-      "reason": "Both inventories make CdTe thin-film modules. The native laminate is an older German fabrication model. The reference area and module generation still need checking against the source First Solar inventory and its regional suppliers.",
+      "reason": "The source makes a positive square metre of large-format framed Series 6 CdTe module using Vietnamese production electricity. The proposed German producer models a smaller, lower-power-density legacy module without the Series 6 frame input. A square metre is not interchangeable simply because the semiconductor is CdTe. UVEK has the correct generation for the US and Malaysia, but neither is the Vietnamese production inventory. The published Vietnamese CLIC process is a separate foreground lead (https://clic.psi.ch/datasets/photovoltaic-laminate-production-cadmium-telluride-first-solar-series-6-3/), not an approved native supplier in this route. Evidence: exact local references and active supplier exchanges; legacy laminate report (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=91); IEA PVPS T12-19:2020, section 3.3 (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=44).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 29},"identity": ["photovoltaic laminate production, CdTe","photovoltaic laminate, CdTe","VN","square meter"],"inventory_sha256": "b793e022b778ac036edefde2a3bdf57ddbc763c4db42ba1417a7384525f05817","metadata_sha256": "646ba30b869a907a26964e35971b1da9206616da68554a6e3cd7b45b94a04179","reference_outputs": [[1.0,true]]
         },
@@ -435394,12 +435418,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Solar glass, low-iron, at regional storage","Solar glass, low-iron, at regional storage","RER","kilogram"],"inventory_sha256": "c55661add53479920c67a3330d5a68be3b651308cd75ec023bd6cdf224f7fca3","metadata_sha256": "1f184cefba26ad86f959ac46d702cd3f870615de6f9b37d90f22bf5264b0ae18","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Tempering, flat glass","Tempering, flat glass","RER","kilogram"],"inventory_sha256": "97cf6106c2db63c759d6776af546119a33fba9a75406ac03b36c479901415635","metadata_sha256": "7992f393d53ac751929245aec42ceeb9f6f383aef51e07923e718a8f90d0e414","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Photovoltaic laminate, CdTe, mix, at regional storage","Photovoltaic laminate, CdTe, mix, at regional storage","RER","square meter"],"inventory_sha256": "7fb59446930fbf495632bcde5c7b403571a9a81d4ff7722946b5692ff5f9ec3b","metadata_sha256": "84390c191c8372216685ae56d309be4d40ac31259a2f00e5206f4bf7bed408ce","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "CdTe laminate grade and production vintage unresolved",
+      "disposition": "reject",
+      "family": "legacy German laminate does not preserve Series 6 supply",
       "fingerprint": "8207139c9d4bff5fffb5a97d19a3502002ba0e2935da20ec09532dafcc828344",
-      "reason": "Both inventories make CdTe thin-film modules. The native laminate is an older German fabrication model. The reference area and module generation still need checking against the source First Solar inventory and its regional suppliers.",
+      "reason": "The measured active market links supply the newer framed CdTe module from the US, Malaysia, Vietnam and residual production. The source includes no separate active finished-module freight exchange despite its generic market description. The legacy German plant has the wrong design and cannot cover the producer mix. The native European market is mostly Series 4, adds finished-module freight to regional storage, and contains no Vietnamese supplier even though Vietnam is the largest source share. Neither is an acceptable global substitute. Evidence: exact local references and active supplier exchanges; legacy laminate report (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=91); IEA PVPS T12-19:2020, section 3.3 (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=44).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for photovoltaic laminate, CdTe","photovoltaic laminate, CdTe","GLO","square meter"],"inventory_sha256": "b492f0076ea9f21e0828867f93bc22296ecac158f7a3c7af4a139d3f6a1767aa","metadata_sha256": "f38bb8b4a05a24ef70db074b9af5af44ba18887fa98c968651b9f8756bcba3d8","reference_outputs": [[1.0,true]]
         },

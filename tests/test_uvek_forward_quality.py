@@ -16291,3 +16291,32 @@ def test_hardwood_stove_market_does_not_silently_drop_the_separate_steel_disposa
     assert not result.succeeded and result.value is original and not result.report.changes
     (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_cdte_series_six_keeps_factory_country_and_area(target):
+    routes = {"bp-0847c4faa3ede9ba": "US", "bp-9a3094a3cc0085e1": "MY"}
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in routes))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (converted,) = result.value.data
+    name = "Photovoltaic laminate, CdTe, First Solar Series 6, at plant"
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (name, loc, "square meter", 2.5) for loc in routes.values()
+    ]
+
+
+@pytest.mark.parametrize("key", ["bp-b2dd37f91db152ec", "bp-4cfc85c3538b571b", "bp-b6455edfddacf497"])
+def test_cdte_series_six_unmatched_supply_blocks_legacy_laminate(key):
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
