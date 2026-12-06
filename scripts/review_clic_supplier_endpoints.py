@@ -36,8 +36,17 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-2d9efe8f54fd84e5", 3928): (
         "The LiTFSI table reproduced in Ivanichenko Table 9 gives 0.084 kg dioxolane and 0.167 kg "
         "ethylene glycol dimethyl ether. Together they reproduce the workbook's 0.251 kg organic "
-        "solvent row. Match both components before replacing it. A generic solvent mix or only one "
-        "of the named solvents changes the declared formulation."
+        "solvent row. UVEK supplies the ether. The convertible CLIC 1164 dioxolane inventory books "
+        "a mass-balanced spent-solvent output to incineration. Deng Table S14 instead lists 0.053 litres "
+        "of waste and separate releases, with the release quantities in grams rather than the kilograms "
+        "shown in the reproduced table. Confirm the appropriate dioxolane release and treatment basis "
+        "before approving the split. A generic blend or a single solvent changes the formulation."
+    ),
+    ("bp-a008009b852d2901", 3928): (
+        "BAT4EVER 6.Electrolyte row 95 treats methyl chloride as a purchase. The ecoinvent 3.12 "
+        "adaptation labels that row generic organic chemical. Ivanichenko Table 9 lists the same "
+        "mass as a methyl chloride release to air. Confirm the intent of this foreground exchange "
+        "before selecting a supplier or changing the exchange type. The generic blend is not a match."
     ),
     **dict.fromkeys(
         (("bp-f81d1bb7e5bd73d9", rid) for rid in (4275, 4282, 4299, 4313)),

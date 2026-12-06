@@ -128,6 +128,10 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     assert "single scaling factor" in recovery_reason
     solvent = exclusions[("bp-2d9efe8f54fd84e5", 3928)]
     assert "0.084 kg dioxolane" in solvent and "0.167 kg" in solvent and "0.251 kg" in solvent
+    assert "0.053 litres" in solvent and "grams rather than the kilograms" in solvent
+    methyl_chloride = exclusions[("bp-a008009b852d2901", 3928)]
+    assert "row 95 treats methyl chloride as a purchase" in methyl_chloride
+    assert "same mass as a methyl chloride release to air" in methyl_chloride
 
 
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):

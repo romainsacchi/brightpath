@@ -26123,13 +26123,20 @@ separate exchange and does not inherit the soda ash approval.
 `Light soda ash technical specification <https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf>`_.
 
 The BAT4EVER LiTFSI inventory (3928) reuses the existing native
-lithium carbonate and bulk silica sand suppliers. The published
-LiTFSI table reproduces both purchases. BrightPath keeps the
-recorded kilograms and uses the Chilean brine carbonate and German
-quarry-and-drying models at the plant gate. The source's generic
-organic solvent row equals the sum of its named dioxolane and
-ethylene glycol dimethyl ether inputs. It stays blocked until both
-components can be represented without changing the total.
+lithium carbonate, bulk silica sand and active hydrogen fluoride
+suppliers. The published LiTFSI table reproduces all three purchases.
+BrightPath preserves the recorded kilograms and uses the native
+plant-gate models. The organic solvent row equals the sum of the
+table's dioxolane and ethylene glycol dimethyl ether inputs. UVEK
+offers the ether, and CLIC 1164 has a convertible dioxolane process.
+That process changes the waste model to a spent-solvent mass balance.
+Deng's table gives a wastewater volume and separate releases in
+grams. The reproduced dioxolane table labels those release amounts
+as kilograms. The solvent link remains blocked pending a decision
+on which dioxolane waste and emissions model to use. Separately, the
+BAT4EVER workbook buys methyl chloride, while the matching published
+table shows the same mass as a release to air. A generic organic
+chemical supply would not resolve that discrepancy.
 
 The BAT4EVER pouch-cell recycling inventory (3970) credits lithium
 carbonate and three metal sulfates. Relative to the same workbook's
@@ -26140,8 +26147,10 @@ copper and aluminium quantities also differ. A common scaling factor
 does not explain the pattern. The four salt links stay blocked until
 the recovery scenario and displaced supplies are confirmed. The
 foreground quantities are unchanged.
-`BAT4EVER workbook, 6.Electrolyte rows 94–100, 11.EoL rows 22–27 and Recycling model rows 4–10 <https://zenodo.org/records/12724733>`_,
+`BAT4EVER workbook, 6.Electrolyte rows 93–100, 11.EoL rows 22–27 and Recycling model rows 4–10 <https://zenodo.org/records/12724733>`_,
 `Ivanichenko, LiTFSI inventory Table 9 <https://digilib.k.utb.cz/bitstream/handle/10563/55208/ivanichenko_2024_dp.pdf?sequence=-1#page=46>`_,
+`Larrabide et al., LiTFSI background <https://doi.org/10.1002/aesr.202200079>`_,
+`Deng et al., supplementary Table S14 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
 `Argonne EverBatt, sections 5.3 and 6 <https://publications.anl.gov/anlpubs/2019/07/153050.pdf>`_.
 
 The European and RoW tubular particleboard links use the native
