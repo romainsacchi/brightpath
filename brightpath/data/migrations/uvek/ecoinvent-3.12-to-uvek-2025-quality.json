@@ -1,5 +1,327 @@
 {
   "decisions": {
+    "bp-02e192048b8bcd1a": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "78063be900dee0a19b8f81491e35ff7eb76791d4ccc993fa4740f84b337625c1","metadata_sha256": "e60ab0bd3dc2dc4fac68b69efeac91c6ce1884ca1d41ef37aaffc60baed43351","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "47a83bb9591c313b61bbc2122afb50b3b8abc1f33bdec11db59181a0c47c2f9a","metadata_sha256": "a597e5fc8b141598b8ddafea0b1843f701c71a64769df085367e3a801b128592","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "c5f31e557ad58e0498ab04992e3c89b76e60f524f8d4216472cf9b255f16be27",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Unsanitary landfill is the largest route. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","PE","kilogram"],"inventory_sha256": "890aeead2558fe9e852d1330b1bbf9fd01d2d8939ef3fbb3e562940887004cc1","metadata_sha256": "2cd5ff39dcca49492065e68cbb29cf93dc1b5be69e65732894fd3d96a0de9e17","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-0b6d5ab1f2786ae4": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["concrete production, 20MPa, for building construction, with cement, Portland","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "c5803702faec0afe7a76fb9606f5a480e90aafbca954d6c5221784870e288a93","metadata_sha256": "d34e7fde2f53d045273cdab44ce5c39d87e37ac67051cdda752f135396065795","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["concrete production, 20MPa, for building construction, with cement, type ICo","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "cd8908720550981093663e99864dea274e0f6cb0c756f025456e4fb674ace13a","metadata_sha256": "393a0bf7b9164f66c4e7a79ff5cb3911c9e55be6ce811edf89fa3acf3f7926eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["concrete production, 20MPa, for building construction, with cement, type IP","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "5e0312d6d95e2dcca4ba182a187e48aae565289f22ee9c363b0f76534ef45979","metadata_sha256": "f52adbdf88af8020d15af0c29b436c670ec8503e389049187d04ae847cecbe29","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["concrete production, 20MPa, self-construction, for building construction, with cement, Portland","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "9e97962dd45becb78c02e912fcca9717bcd8c7c2b157f5d86e1dcb986090c9a9","metadata_sha256": "d288d192033f63410f6a4dd8d3a7159ab2c12a573c837c7036d1be0f28e9a1f3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["concrete production, 20MPa, self-construction, for building construction, with cement, type ICo","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "2c20a5f15312bb1ae516b97f43d87cb48687012628689964290a95a6377d6723","metadata_sha256": "f3497096af93f6d4a328016f3cb01dd380088ea1ed8e6239b3bf210f27f4edea","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["concrete production, 20MPa, self-construction, for building construction, with cement, type IP","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "5a9d0e63bd0578aee70e7f7b85f9b55e7c06281e3cfdc5d4cfb0753971a51226","metadata_sha256": "93b698e847cdd19fa0a41645c3ed54bde81c53f2db94378434268c08dba123f6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","PE","cubic meter"],"inventory_sha256": "245c4ac90c2259dac6aa6c53dfcfc252c050077a679a95aaeb6794a5ffb409ef","metadata_sha256": "a004a61e9c631ac20925023b0bd5fcf6c712f1d4a751e3a824a01da166b96006","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for concrete, 20MPa","concrete, 20MPa","PE","cubic meter"],"inventory_sha256": "64ce82d6545179b4e9c37861ecef4a26b31c8602d127e5b0ae6e5c612ecf77c0","metadata_sha256": "276b09c4095c5e68e5b0f08c85a5707380c84ccdfcde2a00c81e0937f0088158","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","RoW","ton kilometer"],"inventory_sha256": "7de09039b86f8db0888ae3ef143f2559d51241dd24c059884300b6b27bcab4f3","metadata_sha256": "58722ab82b3847e78eb12000ac93f6027550533d6fa9b273299693625f5acac6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "64a57db6c007c0ab03235452df924c210f7412f0343862f2f0a3c2427073adbe",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market supplies the 20MPa grade via the delivered national market. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","PE","cubic meter"],"inventory_sha256": "f0747b2010c523ef07b6dbee41b8b391816079cde54ab4b80b82f931aff35b18","metadata_sha256": "9c76905988c65b4d23742dd3c2db62c76ab86189a52124a46abda71a8ccf8a71","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-0bc0bfd91c107b89": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "8e55b08857797b977d5eb55543a7af784ced453de47f7418834018f2002b24c9","metadata_sha256": "ef6ca7604a9c1f1d718f370fc498bf2650f01720b3d5b3cd99667431c3569c80","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "41fbc3e9ea4a5d883cde6edfca665004ea15a52af67a7e2202acc46e4e26e5e4","metadata_sha256": "063d17a46199122f50cb465d0b6254c76b1bbe1500df8e4d5b07eb1811d67ccb","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "c77317495efbe8c61eb30a6abb46a7cf9e824c80b748a1f800174185e1cc3b2f",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Open dumping is the largest route. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","IN","kilogram"],"inventory_sha256": "db865110cbd416732b7823b34486b3bd93896a64c172d98fbf3893f795b8b88b","metadata_sha256": "e081f85bf5b9f40847e73037ff97ee60117b0c70b36158b79d71c291f5423e25","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-31ac9406c0c4a96b": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 28},"identity": ["treatment of waste glass, municipal incineration","waste glass","GLO","kilogram"],"inventory_sha256": "d696480422cc1569ad32c3820da119e69fad186b8348f4b63b5b094925b9b02f","metadata_sha256": "b9a8408b382aecd409e3862989d36690aec0326f171d9374db58b85f5961b668","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "8e55b08857797b977d5eb55543a7af784ced453de47f7418834018f2002b24c9","metadata_sha256": "ef6ca7604a9c1f1d718f370fc498bf2650f01720b3d5b3cd99667431c3569c80","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "41fbc3e9ea4a5d883cde6edfca665004ea15a52af67a7e2202acc46e4e26e5e4","metadata_sha256": "063d17a46199122f50cb465d0b6254c76b1bbe1500df8e4d5b07eb1811d67ccb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 5},"identity": ["Disposal, glass, 0% water, to municipal incineration","Disposal, glass, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "872eee9a1686f22460b192704c4135b9d9afa81cd9ec956dff75c93db4fe5896","metadata_sha256": "d15de48b55a008b47733610bb376c3653b2c3a82008ae299680a484d9e625329","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "43b704ec64ccf0f54b6623320f5523a680fbe92e38c0438279f48a3dc25d9bbf",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Unsanitary landfill is the largest route. The small incineration branch can use a native glass incineration service, not the rest of the mix. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","BR","kilogram"],"inventory_sha256": "198a9f6fd9cdb25f95d0c4d07de5596159c90de13276695771616eaf6e6b93f3","metadata_sha256": "48765112eade949671fb12a9fceeeff9959ebbda3aa0abd3a6d6885e3d86e3d2","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-453f35f6f692ebf8": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["concrete production, 20MPa, with cement, CEM II/B-V","concrete, 20MPa","ZA","cubic meter"],"inventory_sha256": "a7be59132c4273ede056b4fb4c7370a279678dddfd0e8328224529704c9b3684","metadata_sha256": "3461fe24678a1e49075f975f2804aa5c04c71bb50902899f4511ca7b8e138600","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["concrete production, 25MPa, for building construction, with cement, CEM II/B-V","concrete, 25MPa","ZA","cubic meter"],"inventory_sha256": "300898ed6e90b457bd21f109c5dc1c7995e72e47655a187952b31cdcc6d861a6","metadata_sha256": "9de5ddbcbe3a5db8cece99aaffda616a0dfc14125363ceb6bf7591f8a0c39442","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["concrete production, 30MPa, with cement, CEM II/B-V","concrete, 30MPa","ZA","cubic meter"],"inventory_sha256": "a145d6b18223808d5dd28e0dd1e9c952c6c2d4fe03060c31f3b645c3227df7ed","metadata_sha256": "bab21a668e3fcbfe90e8134d7bb7a6ddc9fa0fd7e0cdce8366892cd5c244a717","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["concrete production, 35MPa, with cement, CEM II/B-V","concrete, 35MPa","ZA","cubic meter"],"inventory_sha256": "74fc37a3e62a15eac652d2f615d8e869d3b76f93edbd61e7dbf1b06dfab84e2a","metadata_sha256": "f1bcf6c3a4c756ebeb22a4678d85881205e6a07eebf2a19f1b51d817e08dd566","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","ZA","cubic meter"],"inventory_sha256": "62f7aafddc4d2d273eb932e255f1f6eb25ddf94aaa6b4e8a39752ab737426760","metadata_sha256": "e2de14ee749a45d5267e173b99d15b28354094bfe8322c74b0ab2f23171889b8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 20MPa","concrete, 20MPa","ZA","cubic meter"],"inventory_sha256": "c089cbede317c57383bb5c4caf7933683c31ba4d8debc2fa7005598516a706da","metadata_sha256": "d01142b3d7159f09ebb2994bde3685d747229f97ec5c747bb5bc114f87dad9f3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 25MPa","concrete, 25MPa","ZA","cubic meter"],"inventory_sha256": "53b577674db7c673d70b13c7486b62799d6b185982d5c92fa2c9c973f6459f00","metadata_sha256": "5a96f99ced418b90ac8d32b034449b1f2a87b9689eae7e693963abaa557c1a7c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 30MPa","concrete, 30MPa","ZA","cubic meter"],"inventory_sha256": "08a3b0feaf7db3f6a9366c5da3fcec685126773e5b87c636f831eee083989c00","metadata_sha256": "c801d071dc4ffdf40852344e44a1a9b6dd8d2d63cb3b94a5e402365f51b64fe2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 35MPa","concrete, 35MPa","ZA","cubic meter"],"inventory_sha256": "bbe8396211fde25afecdf3d3191faf87fe61da753a633f518f1b73d6b87d973a","metadata_sha256": "a0a4eebb1b6d6c64c468d4ccd8f73d25507a3119e34c28df83caf5860f7b3a96","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "02e694ac10bfdf18ac5cb5ce0bf31a22a9aae377c1d344fb15c5f3b2bbf09fed",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market blends multiple strength grades and delivers the concrete. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","ZA","cubic meter"],"inventory_sha256": "cfa44e72d5e83e87be11d1b25ff7266fd5327867188956110eb39f69a3c92295","metadata_sha256": "8f855bc3e00af806ac690c39680c87f775110b8fc7ecc2fa0ed69821f9b4e5be","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-75e4960f6918d019": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["concrete production, 20MPa, for building construction, with cement, ART","concrete, 20MPa","CO","cubic meter"],"inventory_sha256": "69355ea0cd4361608db538f5185dac3d960082d8ff953df71a3c62dd8aff31e2","metadata_sha256": "e55a8dbabb26b4f2885704f88abd33957a4d9db8ac7a99f52870f462e6e5acac","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["concrete production, 20MPa, self-construction, for building construction, with cement, type general use","concrete, 20MPa","CO","cubic meter"],"inventory_sha256": "e5fc0aa2eff846feec869799a9a5721ac6d82a53f1c589d65d01a4237e524dc1","metadata_sha256": "a5a145bf531929f410b28e5d236ec7576758dccd54f4dea83fa375fc26e4a113","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","CO","cubic meter"],"inventory_sha256": "7392a6d00a6286f3946aeef3f03d6f75669daafc81013e4a956092f5d4f8f872","metadata_sha256": "d528b1e73ecc714ebe43228a0f1445bd073ce9b62005c3de93142dc6455dafd3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for concrete, 20MPa","concrete, 20MPa","CO","cubic meter"],"inventory_sha256": "53768de70f4654db9e06402d2a602be758d41070f7d89515d80a8eaade3e1e81","metadata_sha256": "77af0fdc97e744a76b92dfa5d1505588b4187a6060f63f4f5e73fb8d5f4cb659","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","RoW","ton kilometer"],"inventory_sha256": "7de09039b86f8db0888ae3ef143f2559d51241dd24c059884300b6b27bcab4f3","metadata_sha256": "58722ab82b3847e78eb12000ac93f6027550533d6fa9b273299693625f5acac6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "d5d44cf361e8e2d82cf8c7c559c296408b206c45b1acfa8d113ecbe8d4ab299f",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market supplies the 20MPa grade via the delivered national market. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","CO","cubic meter"],"inventory_sha256": "03b8e410e98241bd9500648bf61ef233faef296bf639e34ef7d0bd7109ceb5e2","metadata_sha256": "20732bc930fce94697e3e000bcbfac7e3a13164d3a5db65aa0c7705e9c588cb6","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-783b6a217b6be465": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "8e55b08857797b977d5eb55543a7af784ced453de47f7418834018f2002b24c9","metadata_sha256": "ef6ca7604a9c1f1d718f370fc498bf2650f01720b3d5b3cd99667431c3569c80","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "41fbc3e9ea4a5d883cde6edfca665004ea15a52af67a7e2202acc46e4e26e5e4","metadata_sha256": "063d17a46199122f50cb465d0b6254c76b1bbe1500df8e4d5b07eb1811d67ccb","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "8fcf9824e8214d104c128723a60b9a3f901e8e9eddde00b568480032e7415007",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Unsanitary landfill is the largest route. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","CO","kilogram"],"inventory_sha256": "939b82f602e843e35d45a069e065d6db9b1bb307c8cc6020f62885ab4599ff2c","metadata_sha256": "24b13646c32c6b836a269672c1237e72a9957415b713519c918af69e464320e4","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-83f75651eb0ac89d": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "41fbc3e9ea4a5d883cde6edfca665004ea15a52af67a7e2202acc46e4e26e5e4","metadata_sha256": "063d17a46199122f50cb465d0b6254c76b1bbe1500df8e4d5b07eb1811d67ccb","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "5d711a1b7bb1bb9f3257b850a7b62007c011b3d83a6de3e713ebd30025677d59",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Unsanitary landfill is the largest route. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste glass","waste glass","CY","kilogram"],"inventory_sha256": "a0de8fb61bfbce3f0eb8a50a4bbb908fc73c3600a1bf0d45e7aefbf11ef65495","metadata_sha256": "9be378841972b8ef60b30708059f7cddb153a5119ea7949c5e30186a8143f86a","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-a578aa9b9a8e4a7b": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 25MPa, for building construction, with cement, CP III","concrete, 25MPa","BR","cubic meter"],"inventory_sha256": "00f91b8452d4c39543d8c5dca552ce650c045917d7a85c5e1c8d81f3f0aba051","metadata_sha256": "ffb392587f7850d85b720d8d5850085831fa8f150ef01bd1ec12c6b5c5bcdae2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 25MPa, for building construction, with cement, CP-II-E","concrete, 25MPa","BR","cubic meter"],"inventory_sha256": "ea103bd3fbd71e30a69c3d1ac06cc44cd7cbb0393ef92a6ea5dee5bbbda2906c","metadata_sha256": "1b73c82c2bc6b24042b0759895f8e76ce9610953a97af7bd61758846ca9946ac","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 25MPa, for building construction, with cement, CP-II-F","concrete, 25MPa","BR","cubic meter"],"inventory_sha256": "445a6971699cb29c164bccb86a3fe3528fb7de38f4de3664b83c71f559023200","metadata_sha256": "54a208e7bf737a2395628543b0f0ae3dfa143f0c66e9a65cc8f668688090fb24","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 30MPa, for building construction, with cement, CP III","concrete, 30MPa","BR","cubic meter"],"inventory_sha256": "cb089cc10075c28158fc9d658aeae0ee5ef8fbefb6b9c149aab2f823284a7dd8","metadata_sha256": "46e77d3cca9a5b71ae422d2b116015c9adcc3e704fe38cd4f0a94e5d26c48813","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 30MPa, for building construction, with cement, CP-II-E","concrete, 30MPa","BR","cubic meter"],"inventory_sha256": "41f386f98e9eca13a16503390499b5d2a9db7f8ce87b618a5a8801e7c712d4b2","metadata_sha256": "ddafe38c7a7d7590cbe510fbafd3170e20d9f92bb7922be78cbed9ecb4a8e89b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 30MPa, for building construction, with cement, CP-II-F","concrete, 30MPa","BR","cubic meter"],"inventory_sha256": "a3b976bb6ecf336981ebfcbb023c6b6184d04a5c1bb179327c59574ad329d770","metadata_sha256": "96fa905d721c7def2558b8cda96504268756d5b0a35acfefbe18eea588031b69","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 35MPa, for building construction, with cement, CP III","concrete, 35MPa","BR","cubic meter"],"inventory_sha256": "3cc65eef5441febf50cea90fc6b297f58e4fdf4e6eb60f0c673114950a3b8ceb","metadata_sha256": "d3e266812a8d57f280842601161001c752f4c961ae61cf745339872009d2e2fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 35MPa, for building construction, with cement, CP-II-E","concrete, 35MPa","BR","cubic meter"],"inventory_sha256": "1321b92357db9c3506c676d85df5dc77f0ff1681cead61312500f261923a5d26","metadata_sha256": "ae57e1baf7c1568fec5d235b0ccdf5daaddd5d853e63f0143a3a5dc09748bf0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["concrete production, 35MPa, for building construction, with cement, CP-II-F","concrete, 35MPa","BR","cubic meter"],"inventory_sha256": "2cb08316bc1b5e66931b003d4b3745a89f8b13e1590d4da794782ca95c9646f0","metadata_sha256": "35b73311232c31805c4b9dd8ae56b90b33d746626fc0392d196db510ca6c3c34","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","BR","cubic meter"],"inventory_sha256": "1d9442c7df2e13ae62ff579ddfe10a7563e972f04b1f6f33410392380a83defb","metadata_sha256": "60d0950417218151403c4ebbfda381bd1db4131e48c638b480fae1c59d435d2a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 25MPa","concrete, 25MPa","BR","cubic meter"],"inventory_sha256": "dfd7d3c4186c153e53479a44572ff8f44b7406fd14d26a8789b448be9aa8e2fb","metadata_sha256": "b8a247c94e4828a112fc41787f4b9720b5d68bb0e5251277b6399ca1b91d5f62","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 30MPa","concrete, 30MPa","BR","cubic meter"],"inventory_sha256": "7a3c8c7bc2d9072120c9378eda185cadc2449c7d139c1718077e5ac9c42537d0","metadata_sha256": "74e3517a1a58a74597c7619b064ed58f9bb5406695369f8ff3652a764fc3d030","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 35MPa","concrete, 35MPa","BR","cubic meter"],"inventory_sha256": "5b5037e7b8a277d023d2ecd63871f4132b0e837a96f1f182ec3c76a699e7718a","metadata_sha256": "8594a3ef839daa7638aa901867ec95a55fd2e42d7bbf5b00ef555aeba8800818","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2ad2aeb29b29dcfc3f60323da2e7cc594f14ae4d9737b5af32e28a02911d189e","metadata_sha256": "a0cec853b77bdac37f6e79717fc818f65a88a9e0e3160e50a4ea5e5f61f42077","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "381f743427e28354c87a97ca12750e1f42e30b23ebc6e055a992bad2ee44560f",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market blends multiple strength grades and delivers the concrete. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","BR","cubic meter"],"inventory_sha256": "387476b131bec5fffa715ea1feabddfc795bbe67b5676b610bc9e1b8bb573010","metadata_sha256": "058acbcdf1c0a564ef1f98f707f8ea21360c09ce6f6b5ee461055fcdcf2b7c58","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-bdee08670ea583a0": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["concrete production, 25-30MPa, with cement, Portland","concrete, 25-30MPa","IN","cubic meter"],"inventory_sha256": "943f1290d955aea04046ebfc155e6f002815a00da4a9641445a9b626ab5285ba","metadata_sha256": "c7eb4e6794149fc52a57bb93583df1c4568b92e85bb781837793f866a098bfad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","IN","cubic meter"],"inventory_sha256": "0c4dacc836a7330432cacc2708c45e6f6c331f98558bcb8821ae590e9fabb079","metadata_sha256": "f0b68cccaf35144352c789bf252b9a569483b32e4ff29c07fae4214141943e1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 25-30MPa","concrete, 25-30MPa","IN","cubic meter"],"inventory_sha256": "dbeb07f69760c1ae79c4212e48e402a74d1710d20ba34f52eed807fdd82f4c1d","metadata_sha256": "edc5fb0a22d6cce5ec024a9043b6a949979d4f8247e48d60edce00fd7b0e447e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "c847b6504cb1a15ee25f11b3b2cfe8e13c167aa9c4af3c68949bf5502b8732ed",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market supplies the 25-30MPa grade via the delivered national market. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","IN","cubic meter"],"inventory_sha256": "3071d289b90dd062e22089dd09af85bf93c0d54b11eaec6935d26c7b4adaccba","metadata_sha256": "86fd12550ef4070cb31736599e353aa8c2729195197165bb590f83964ad8ed65","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-c8b7333fe3c890eb": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["concrete production, 20MPa, with cement, Portland","concrete, 20MPa","CA-QC","cubic meter"],"inventory_sha256": "3c1c164ecc72e10df804283a1d178af894d5b1a6f3e51006d5fcb92d3a3bd053","metadata_sha256": "1d09ac6832abc1aa9743592986e3af66e0cf3cc5cd494156c52736e009d92da3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["concrete production, 20MPa, with cement, Portland","concrete, 20MPa","North America without Quebec","cubic meter"],"inventory_sha256": "abe1333dbf14801bdfbe312602dea0567d8f3fcb300bb23adbdad56834384205","metadata_sha256": "4f13f255f21d2ee8cd06b39d98af5698fb14f9b533d55a1037dd213ca9906a5a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["concrete production, 25MPa, for building construction, for interior use, with cement, Portland","concrete, 25MPa","CA-QC","cubic meter"],"inventory_sha256": "fd965a141e463155ed474dcb9ac43e155df252b48776fbe12061b983b26c8cf6","metadata_sha256": "7663472c2ab190f0b2d23c2926251c65554e2b6ee400ac5d322be7034c09ca07","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["concrete production, 25MPa, for building construction, for interior use, with cement, Portland","concrete, 25MPa","North America without Quebec","cubic meter"],"inventory_sha256": "1f4650c47e05c257d7ad1507ca9fba6b58a8f6e393750e81a49e40f8e6e51db3","metadata_sha256": "206d7b8ca9a557a76d36a5863a90b1156cf95eedd8653d3a6b0169d12fc1ab72","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["concrete production, 30-32MPa, with cement, Portland","concrete, 30-32MPa","CA-QC","cubic meter"],"inventory_sha256": "5ce761fb2f54e604914f8df3a1a1f03eaf1a0931ce8a6c001434f78bc029cf00","metadata_sha256": "8eddcd811f0418202fe21e24b06ea779fb86a7816ed34e505627346c50503d05","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["concrete production, 30-32MPa, with cement, Portland","concrete, 30-32MPa","North America without Quebec","cubic meter"],"inventory_sha256": "e4703a888d456f95d51ac11bdda9fd8bcdf638b30f698503900044e32485fbe4","metadata_sha256": "c32cc0dc395ba2107896ca8d7171db4579376413c6b7de756f0db5c78ff04954","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["concrete production, 35MPa, for civil engineering, for exterior use, with cement, Portland","concrete, 35MPa","CA-QC","cubic meter"],"inventory_sha256": "e8e7beed74ab59c531affe00034bbed02d2034071927971e08a03441bd1a7dd9","metadata_sha256": "b1121d20255ec6492131fabd048c16b8658dca167045ad91b2814cfb5f9e90fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["concrete production, 35MPa, for civil engineering, for exterior use, with cement, Portland","concrete, 35MPa","North America without Quebec","cubic meter"],"inventory_sha256": "60a4177d891e4dc351bbcc493d8e8deee04aea3547daeed53d4dd97573195b54","metadata_sha256": "0c4ec57be0329c8f43ca1129d5d94e14e8054df5dc27f1e5b5a2bb5652dc4860","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["concrete, all types to generic market for concrete, normal strength","concrete, normal strength","RNA","cubic meter"],"inventory_sha256": "04f346314840cd2e0e00cf535f5ac446a1f5ec5039d22d4cc070ca455098ca2f","metadata_sha256": "6903b0aeb07e7c77d3aa2f0254c583b9c4423bed574beea8bbcfb786ae876f0f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for concrete, 20MPa","concrete, 20MPa","RNA","cubic meter"],"inventory_sha256": "cd009328a673f0b05ccde961209dc353859b64d13ba1591c4bad3dbdf0613da8","metadata_sha256": "a067ee13cd68fc3d19b1b1acc8abf55b57e84c8ca9e603c3479480735e0d954c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for concrete, 25MPa","concrete, 25MPa","RNA","cubic meter"],"inventory_sha256": "6b3cb3be7ad1d1e0a6eabade40705e00ccc383473e8e48bf3cdda5e414342f34","metadata_sha256": "19f5b4a5b11515d4217ef457d7431d3960f3d40aff036438d3d3de40b4129caf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for concrete, 30-32MPa","concrete, 30-32MPa","RNA","cubic meter"],"inventory_sha256": "e4ed6ee78d9d18d637f19e0c07871d663e3f9af980686f49f8fb6a025fe06347","metadata_sha256": "29e3cab92482a480378cd5de6d394937d49e27f2e367caa48a0492fae7c30184","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for concrete, 35MPa","concrete, 35MPa","RNA","cubic meter"],"inventory_sha256": "a3a5048ae24b2d1cffcd58a77952aa4a8d0d426e013f310b0e2db5536ef57796","metadata_sha256": "2006cd89a6afe1e9e6132acd129675043238c19620a49ba84646bd43561c7d7c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","RoW","ton kilometer"],"inventory_sha256": "4e657c2aaf7fe2f1514fc9fbfd585f8a794149d5cf1858ff4e15eed3fd75931f","metadata_sha256": "c4c4d474a47a2a8d8dbde8f3a1d04f226545ce07e862c6ddb57c2fe052173a1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older ready-mix recipe substitutes Swiss concrete without independent delivery",
+      "fingerprint": "20180e644f4f4663c64a03fcaf69f0a686a7a69827ee11eb1e2a74aae4141059",
+      "reason": "One cubic metre of normal-strength ready-mix is supplied through a pass-through selector with no freight at that level. Delivery and grade are in its underlying markets. This market blends multiple strength grades and delivers the concrete. Some source branches explicitly use rail as well as road freight. The archived recipe substitutes a single Swiss CEM I plant-gate mix for the regional grade and cement choices, and repeats source freight coefficients. The Swiss product confirms ordinary concrete but not the exact national mix or an independent delivery model. Reject the archived recipe for 3.12 without removing previously reviewed scoped concrete links. Evidence: exact grade-market and native plant checks, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=60 (concrete grade markets) and https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128 (section 6.2, Swiss production boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","RNA","cubic meter"],"inventory_sha256": "7ea416de3a6b786b94a849b80bc4bcf6d6c9dd219cc59b46a2a7752ec88ebfde","metadata_sha256": "a351104e55e4aa43352c37f16ff13b5b2f22eff8942aadc1e4c154fa09686265","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-d10bb437e67418c5": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "78063be900dee0a19b8f81491e35ff7eb76791d4ccc993fa4740f84b337625c1","metadata_sha256": "e60ab0bd3dc2dc4fac68b69efeac91c6ce1884ca1d41ef37aaffc60baed43351","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "47a83bb9591c313b61bbc2122afb50b3b8abc1f33bdec11db59181a0c47c2f9a","metadata_sha256": "a597e5fc8b141598b8ddafea0b1843f701c71a64769df085367e3a801b128592","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "older waste glass market lacks native uncontrolled disposal routes",
+      "fingerprint": "f4ca1944512d913fb61fe35c87c4f8a81f0330ff588e76f1264d247aa8c6cc4c",
+      "reason": "This 3.12 market takes one kilogram of waste glass and models regional collection and disposal. Unsanitary landfill is the largest route. No independent native open-dump, open-burning or unsanitary-landfill treatment was verified. The 3.9 recipe reconstructs source routes and cannot be carried forward as an independent UVEK model. Do not move discarded glass into recycling or controlled Swiss landfill to fill the gap. Evidence: exact treatment and freight witnesses and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (regional waste disposal mix).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","ZA","kilogram"],"inventory_sha256": "318da28b5953cd9dcccad0f98ddef6d25a002ddc566cee06f012263591f6fcd7","metadata_sha256": "1b13f040476ec50cbe128405b310634745295766aebd860572d1d277804ae18b","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-01b5e3ad5dc11b83": {
       "dependency_witnesses": [
         {
@@ -9814,24 +10136,33 @@
       }
     },
     "bp-032568045f46593e": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, waste polystyrene","bottom ash, MSWI, waste polystyrene","GLO","kilogram"],"inventory_sha256": "c4908c73c5626464e5c15bdcaf26fe935c7ef2ea834ceec50b807611f6dbfe5d","metadata_sha256": "d6d5e6007fadde35a880abee03affdab02fdd54f56f01577395b91f36274e323","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for residues, MSWI, waste polystyrene","residues, MSWI, waste polystyrene","GLO","kilogram"],"inventory_sha256": "521ea0d974459544d81840eaa0d00c79d9967b1f49e432056c214b4cfe5d1edf","metadata_sha256": "dccba25898c7a13f44d65177d0d0a477a5697ef0cbc6d50ebbdb13e87d96865b","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, polystyrene, 0.2% water, to municipal incineration","Disposal, polystyrene, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291","metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polystyrene plastics as building waste, to municipal waste incineration","Disposal, polystyrene plastics as building waste, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "19740050801e2b9ee2da6981a021c9e6feb24f23cf8771f8f97295918cf29f22","metadata_sha256": "6d2f562dbadd42656af01921c74bfb1492e7d368176703ff67ec4b77b3b89d37","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 65,"production": 1,"technosphere": 4},"identity": ["treatment of bottom ash, MSWI, waste polystyrene, slag compartment","bottom ash, MSWI, waste polystyrene","GLO","kilogram"],"inventory_sha256": "4a0e1fa3583e0d05c044b984303f8238f553a93db05a383e19f1be4d971d51c5","metadata_sha256": "ee875d21d3ec98ccf59147f5e30949f1f1587f8534d3e738dd0778d1cf6afb45","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 65,"production": 1,"technosphere": 6},"identity": ["treatment of residues, MSWI, waste polystyrene, residual material landfill","residues, MSWI, waste polystyrene","GLO","kilogram"],"inventory_sha256": "6cd49c33e46ffd58ba393dde045cb843eb8dc13706f9eef025ab958d99f57964","metadata_sha256": "b9a7fdb40c3cc996350b33e00b9a42876b296abb6bc38a7ddce03e2bcfb4b236","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "polystyrene-collection-boundary",
-      "fingerprint": "a8ce45b00ea817ac9adca63f093307dcdec2a470d44f42c6c00ac8792715ae25",
-      "reason": "The source is a municipal incineration gate treatment for a kilogram of polystyrene. The selected native construction-waste wrapper adds a lorry leg for the original plastic on top of direct incineration. The FAE variant also has a separate extracted residue absent from the target.",
+      "disposition": "keep",
+      "family": "polystyrene incineration at the gate without collection",
+      "fingerprint": "f4d5b6c5d6af8aae9f0d24de08fef25a0c6549329db7c8d67d49fbbbc24cbf7b",
+      "reason": "Both models treat ordinary polystyrene at 0.2% moisture at a municipal incinerator, without incoming collection. The native accounts for slag and stabilized fly-ash residues in separate landfill stages and keeps its own auxiliary inputs and residue transport. The direct fossil carbon dioxide checks agree, but electricity, contaminant handling and residue burdens are not interchangeable. Keep a one-for-one change of reference sign on the wet kilogram. This is not expanded polystyrene, a market, or the separate fly-ash extraction variant. Evidence: Exact source and target signed waste references, material identity and downstream treatment checks. | https://www.doka.ch/13_II_WasteIncineration.pdf#page=16 (incoming collection excluded, ash disposal included).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 39},"identity": ["treatment of waste polystyrene, municipal incineration","waste polystyrene","GLO","kilogram"],"inventory_sha256": "e3dad4d7198343350b312d1c58e58b29b58e089d745d86704eb2d119ac4850b9","metadata_sha256": "e803f50b80ae4cdde884387a0f5126dcd24bea19b891bc0b9ee5a251f0d3bd60","reference_outputs": [[-1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polystyrene plastics as building waste, to municipal waste incineration","Disposal, polystyrene plastics as building waste, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "19740050801e2b9ee2da6981a021c9e6feb24f23cf8771f8f97295918cf29f22","metadata_sha256": "6d2f562dbadd42656af01921c74bfb1492e7d368176703ff67ec4b77b3b89d37","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, polystyrene, 0.2% water, to municipal incineration","Disposal, polystyrene, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291","metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -63151,20 +63482,25 @@
       }
     },
     "bp-19ac4a42313c92b9": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, waste glass","bottom ash, MSWI, waste glass","GLO","kilogram"],"inventory_sha256": "54c6db9c6c5789ef5ba74d1fb5e92c8f706cf08e7bf8269bb79dd64e12bf2c32","metadata_sha256": "5fb6976096771a01e6fb7aacce69f8c23d3204a9ec059eacfc520f7f2c32c5cc","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 5},"identity": ["Disposal, glass, 0% water, to municipal incineration","Disposal, glass, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "872eee9a1686f22460b192704c4135b9d9afa81cd9ec956dff75c93db4fe5896","metadata_sha256": "d15de48b55a008b47733610bb376c3653b2c3a82008ae299680a484d9e625329","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, flat glass as construction waste, to municipal waste incineration","Disposal, flat glass as construction waste, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "c85e32923d66d3dd28c5e1b2b6f41e4c663b176ff9a3b9fe1ec08886aa572567","metadata_sha256": "5cc872677ff265937b1ceb7eab7bcca654801b42579ea039a7a4c243bcdb0524","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["treatment of bottom ash, MSWI, waste glass, slag compartment","bottom ash, MSWI, waste glass","GLO","kilogram"],"inventory_sha256": "9115f48d86786989dd4dd02349b54aa4fdc2e3f48e9b98a6b1ac3d0bb604b0d1","metadata_sha256": "be8e767fc8c5a2d6c4dbf7f13fec3f8ea0a27d9eae0b6ae01e22e3c4477c8ef8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "plant-gate incineration gains collection",
-      "fingerprint": "47fb207683c6c1879c9eaa81fa4ed05d47f79a0232ade22f7fbf69c5bbb079ab",
-      "reason": "The source treats glass already at the incinerator. The proposed native wrapper adds a road journey into the incinerator. The native waste-specific plant used by the market helper has a separate gate-to-treatment boundary.",
+      "disposition": "keep",
+      "family": "glass incineration at the gate without collection",
+      "fingerprint": "cf2ba632aab7e4f27197b5fedb93dd431b6e54f73a528e3b3b515f68d94b37dd",
+      "reason": "Both models treat small quantities of glass mixed into the municipal incinerator feed, not collected glass or separated glass for recycling. The selected native plant excludes incoming collection and retains electricity use and bottom-ash disposal in a slag compartment. The source nominal moisture is 2% while the native label is 0%. Keep the as-discarded kilogram at the gate, without applying an unsupported drying adjustment. The plant electricity, ash freight and leachate models differ. This is a medium-confidence treatment proxy, not a match for an outgoing electricity product or a glass market. Evidence: Exact source and target signed waste references, material identity and downstream treatment checks. | https://www.doka.ch/13_II_WasteIncineration.pdf#page=16 (incoming collection excluded, ash disposal included).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 28},"identity": ["treatment of waste glass, municipal incineration","waste glass","GLO","kilogram"],"inventory_sha256": "d696480422cc1569ad32c3820da119e69fad186b8348f4b63b5b094925b9b02f","metadata_sha256": "b9a8408b382aecd409e3862989d36690aec0326f171d9374db58b85f5961b668","reference_outputs": [[-1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, flat glass as construction waste, to municipal waste incineration","Disposal, flat glass as construction waste, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "c85e32923d66d3dd28c5e1b2b6f41e4c663b176ff9a3b9fe1ec08886aa572567","metadata_sha256": "5cc872677ff265937b1ceb7eab7bcca654801b42579ea039a7a4c243bcdb0524","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 5},"identity": ["Disposal, glass, 0% water, to municipal incineration","Disposal, glass, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "872eee9a1686f22460b192704c4135b9d9afa81cd9ec956dff75c93db4fe5896","metadata_sha256": "d15de48b55a008b47733610bb376c3653b2c3a82008ae299680a484d9e625329","reference_outputs": [[1.0,true]]
         }
       }
     },

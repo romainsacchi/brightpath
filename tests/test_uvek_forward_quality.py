@@ -6123,7 +6123,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-9547755286ac9445", "reject", id="power-line-maintenance-to-railway-bridge"),
         pytest.param("bp-08ffba2f2849a614", "reject", id="sewer-concrete-recycling-to-landfill"),
         pytest.param("bp-a55379609518ba5a", "reject", id="drilled-pile-primary-to-recycled-aggregate"),
-        pytest.param("bp-19ac4a42313c92b9", "reject", id="plant-gate-glass-incineration-gains-collection"),
         pytest.param("bp-b7606642f4256898", "outside_foreground_scope", id="mixed-plastic-treatment-unreviewed-use"),
         pytest.param("bp-4f6086064bd5f383", "reject", id="solid-coke-to-coke-oven-gas"),
         pytest.param("bp-dfd2878531975448", "reject", id="building-pv-gains-public-grid"),
@@ -13530,6 +13529,64 @@ def test_regional_plastic_waste_rejects_old_unmanaged_treatment_helpers():
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(rejected, "reject")
+
+
+def test_legacy_glass_and_ready_mix_markets_do_not_reuse_old_regional_recipes():
+    glass = (
+        "bp-31ac9406c0c4a96b",
+        "bp-783b6a217b6be465",
+        "bp-83f75651eb0ac89d",
+        "bp-0bc0bfd91c107b89",
+        "bp-02e192048b8bcd1a",
+        "bp-d10bb437e67418c5",
+    )
+    concrete = (
+        "bp-a578aa9b9a8e4a7b",
+        "bp-75e4960f6918d019",
+        "bp-bdee08670ea583a0",
+        "bp-0b6d5ab1f2786ae4",
+        "bp-c8b7333fe3c890eb",
+        "bp-453f35f6f692ebf8",
+    )
+    document = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": -2.25} for k in glass),
+        *({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in concrete),
+    )
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is document and document.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys((*glass, *concrete), "reject")
+
+
+@pytest.mark.parametrize(
+    "rule_id,target",
+    [
+        ("bp-19ac4a42313c92b9", "Disposal, glass, 0% water, to municipal incineration"),
+        ("bp-032568045f46593e", "Disposal, polystyrene, 0.2% water, to municipal incineration"),
+    ],
+)
+def test_glass_and_polystyrene_plant_gate_replacements_do_not_add_collection(rule_id, target):
+    document = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    before = deepcopy(document.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    x = dataset["exchanges"][1]
+    assert (x["name"], x["reference product"], x["location"], x["unit"], x["amount"]) == (
+        target,
+        target,
+        "CH",
+        "kilogram",
+        2.25,
+    )
+    assert document.data == before
 
 
 def test_unresolved_recipe_rejection_is_bound_to_the_reviewed_graph():

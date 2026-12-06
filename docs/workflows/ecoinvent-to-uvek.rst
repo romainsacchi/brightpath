@@ -22180,6 +22180,25 @@ unmanaged routes. They remain historical evidence and are not new
 helpers. No controlled disposal route is substituted for those routes,
 and the separately reviewed plant-gate incineration links are unchanged.
 
+Six older regional waste-glass markets likewise depend on unmanaged
+disposal and are not carried forward to 3.12. Glass and ordinary
+polystyrene already at the incinerator can instead use the corresponding
+standalone UVEK treatment. Both keep the as-discarded kilogram and add
+no incoming transport. The glass models use different nominal moisture,
+and ash and electricity accounting differ. These approvals do not cover
+bulk glass for recycling, expanded polystyrene, or fly-ash extraction.
+`Doka, municipal incineration boundaries
+<https://www.doka.ch/13_II_WasteIncineration.pdf#page=16>`_
+
+Six older normal-strength concrete recipes are also not carried forward.
+Their source selectors use regional grade markets that include delivery.
+The old recipes use the same Swiss Portland-cement concrete for every
+grade and copy source transport quantities. The local grades and
+delivery cannot be inferred from the Swiss plant inventory. Existing
+approvals that use a documented delivery scenario are unchanged.
+`Kellenberger et al., normal concrete at plant, section 6.2
+<https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=128>`_
+
 Paint-waste sorting can include both sorting and final treatment. The
 rest-of-world wall-paint sorting links are blocked because the source sends
 some of the residue to incineration and inert landfill, while the proposed
