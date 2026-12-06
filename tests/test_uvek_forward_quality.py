@@ -14646,3 +14646,49 @@ def test_whole_wastewater_markets_without_a_reviewed_water_return_block_conversi
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(rejected, "reject")
+
+
+def test_lithium_air_pack_uses_reviewed_ethanol_and_ae7_without_widening_the_market_scope():
+    suppliers = {
+        "bp-02ad72c78509d9d0": "Ethanol from ethylene, at plant",
+        "bp-ec88710374651f3c": "Ethoxylated alcohols (AE7), petrochemical, at plant",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owner = decisions["bp-02ad72c78509d9d0"]["foregrounds"][0]
+    assert decisions["bp-ec88710374651f3c"]["foregrounds"] == [owner]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchanges = [
+        {**rule(k)["source"], "type": "technosphere", "amount": amount}
+        for k, amount in zip(suppliers, (1.25, 2.5), strict=True)
+    ]
+    original = foreground().replace(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+            }
+        ]
+    )
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    result = execute_background_migration(
+        original, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (pack,) = result.value.data
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in pack["exchanges"][1:]] == [
+        (target, "RER", "kilogram", source["amount"])
+        for target, source in zip(suppliers.values(), exchanges, strict=True)
+    ]
+    assert original.data == before
+
+    outside = original.replace(data=[{**before[0], "code": "unreviewed-solvent-buyer"}])
+    blocked = execute_background_migration(outside, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(suppliers, "outside_foreground_scope")

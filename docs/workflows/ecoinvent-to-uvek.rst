@@ -13251,6 +13251,21 @@ That comparison does not cover the full foreground or validate the
 four-way split as a physical formulation.
 `GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 17–20 and 43 <https://zenodo.org/records/8250228>`_.
 
+Two more purchases in this pack (4300) keep their recorded masses.
+The tetraethyl orthosilicate recipe uses active ethanol at the 99.7%
+grade. The native ethylene hydration plant supplies that grade and
+mass basis. The nanotube recipe uses the native petrochemical AE7
+instead of the proposed coconut-only supplier, since the source AE7
+market is predominantly petrochemical. Neither link replaces the
+market's minority production routes or final freight. In the
+16-category EF 3.1 screen, the replacements changed the matched
+foreground technosphere scores by at most 0.12% for ethanol and
+0.008% for AE7. That is not a comparison of the full pack. The
+approvals apply only to this pack and do not change the other grades
+or the original division of the surfactant demand.
+`GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 17–20 and 56–87 <https://zenodo.org/records/8250228>`_,
+`ERASM, petrochemical and oleochemical AE7 grades <https://doi.org/10.1007/s11367-017-1384-x>`_.
+
 Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
 and hydrochloric acid in Deng et al. The GENESIS workbooks link those
