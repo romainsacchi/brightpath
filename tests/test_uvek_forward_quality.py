@@ -8801,9 +8801,9 @@ def test_crop_and_processing_scope_mismatches_stop_migration(rule_id, reason):
         ("bp-37a5209663c3878e", "reject", "recalculated for ecoinvent 3.12"),
         ("bp-7191a1700e0e4e8c", "reject", "as chromium(VI) in air, groundwater and soil"),
         pytest.param("bp-2aade32e2cd5a760", "reject", "whole-vehicle treatment", id="bus-manufacture-loses-disposal"),
-        pytest.param("bp-2631c898e97e5afc", "pending", "240 micrometre grade", id="sawn-wafer-thickness"),
+        pytest.param("bp-2631c898e97e5afc", "reject", "240 micrometre grade", id="sawn-wafer-thickness"),
         pytest.param(
-            "bp-69efb405ec2273f1", "pending", "substantially thinner wafer", id="mono-silicon-wafer-thickness"
+            "bp-69efb405ec2273f1", "reject", "270–300 micrometre input", id="mono-silicon-wafer-thickness"
         ),
     ],
 )
@@ -16318,5 +16318,42 @@ def test_cdte_series_six_unmatched_supply_blocks_legacy_laminate(key):
     original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
+    (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
+
+
+def test_ribbon_silicon_cells_preserve_the_factory_gate_area():
+    keys = ["bp-c55311b88f9995d3", "bp-6f6b125b6eed65e7"]
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in keys))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Photovoltaic cell, ribbon-Si, at plant", "RER", "square meter", 1.25)
+    ] * 2
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "bp-69efb405ec2273f1",
+        "bp-f1a7a1e2ce182dc7",
+        "bp-65e01152104a7451",
+        "bp-2631c898e97e5afc",
+        "bp-fc7dd28521c639d9",
+        "bp-786fd1e49048608b",
+        "bp-dae8ad96083170db",
+    ],
+)
+def test_silicon_wafer_grade_and_delivered_ribbon_cell_cannot_use_factory_gate_proxies(key):
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 1.25})
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
     (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")

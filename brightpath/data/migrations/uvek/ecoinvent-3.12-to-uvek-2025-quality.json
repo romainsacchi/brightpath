@@ -96846,12 +96846,24 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RER","square meter"],"inventory_sha256": "641685b3cdbbd46d93dd83cd709c910eabbda8c3b876d6c46d368dd979512b63","metadata_sha256": "db4a8d0706de9339db324cfbaebf939da43d8ee02f136013181913140bc31824","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RoW","square meter"],"inventory_sha256": "c7ec67b990417b979bd37b817366d5642f1d76197f53820c3fab45b79df04546","metadata_sha256": "af2a28755cf405cf138d20a8977e96a221330d79032ff893981ec19c6dac786b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","US","square meter"],"inventory_sha256": "884682e34c1f71f5566cd7d1f255204857bd925c3956e53ecd87eadc4817873e","metadata_sha256": "d737eddc744cfac518902f73029cc787fe89833dc9fbe077394905d37f4c4bf2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","CN","square meter"],"inventory_sha256": "0ca48833364ea7084004764e30dc1c78fae2b5c821f10c483f998a75bb46423d","metadata_sha256": "46a61c0d453a76014ae5b024587cca841f02f21bbc2c0121a71f691c8dcb4db9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","APAC","square meter"],"inventory_sha256": "47bf0ebc9b26a509ba87fa5a85e97fa5634cd41ea7e7ba71f960b3811e059677","metadata_sha256": "a81d9b58175605e28f50dc5cef336ebf254640aa9cbf920021cd6f24901be34e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for multi-Si wafer","multi-Si wafer","GLO","square meter"],"inventory_sha256": "8d73a118feb21df8fb7d720c1abd4d61e473d583055b086fc3dda473a7ebbea7","metadata_sha256": "6ead7d5b09f39e79dc1d8d145cd4056da47ca69aed9ea5e46caafbee599f4739","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "confirm functional substitution of different sawn wafer thicknesses",
+      "disposition": "reject",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "b076e347a045dcf7a561905c00c1fba134b781ed0ed63595ffd37d77088e6c65",
-      "reason": "Both supply a square metre of sawn multicrystalline photovoltaic wafer, but the baseline source is the 240 micrometre grade and the native update models a thinner product with substantially less silicon per area. Determine whether their downstream cell specifications and physical quantity basis permit the conversion as a drop-in replacement.",
+      "reason": "Both supply sawn multicrystalline photovoltaic wafer by area. The source is the 240 micrometre grade and the native alternatives are 180 micrometres. The linked legacy cell records specify their own thicker wafer range, which is not identical to the source producer estimate but likewise does not support the 180 micrometre substitution. The native diamond-wire wafer recipe uses no silicon-carbide slurry and only about 56% of the source cast silicon input per square metre. A mass correction would give the wrong wafer area for cell processing. Evidence: exact local wafer, silicon and cell links; legacy wafer metadata (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, updated wafer table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 22},"identity": ["multi-Si wafer production","multi-Si wafer","RER","square meter"],"inventory_sha256": "4a52b6f0998f22adf5061e9e29c18ab10b55cfc3ba396a6653f10fc10f2a7268","metadata_sha256": "4bf1d8c89043590010c1f8ce48964b733957be66be80ecf7e7a95f689d8caf6c","reference_outputs": [[1.0,true]]
         },
@@ -246949,12 +246961,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","CN","square meter"],"inventory_sha256": "16c406bc127cfd60bb69dec9038e644346b009b0dda9f4a9d2f19ff04c55b3df","metadata_sha256": "610603ccaaa35616321e38ff26a0743896e03cfb958c1db76ab5d75c544912ba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","US","square meter"],"inventory_sha256": "e7d83782ed1fc48b04345b1499c10a49555e54bd274f809a2631f119725fd00a","metadata_sha256": "be9489ba19209c771cff39e53595d3b22d105eb30782a7753b14a4558aa51999","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","APAC","square meter"],"inventory_sha256": "82c35474a90126196982da0b007d074bdc96ee4ad17dfce7db6f063e339dd3a0","metadata_sha256": "126f94a4797cda6886f14af143c44839171289d72ab6bc0ef84fd3d8a12450c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RoW","square meter"],"inventory_sha256": "ca721df4ea6725b6d5315e5bff94ac41939be7b81038997feedaaf0d6c4055a9","metadata_sha256": "1fa6ba0ea8c17263cf110677beed875960d1e639d212729fc6433d3117d5073c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RER","square meter"],"inventory_sha256": "5d5f65b0b68c483d6ae8e8d1a4dc626ec1c128097b6b7b8200b7ec743ccdf52a","metadata_sha256": "b4e67bdac96f367bc58c97e55fc5d2c8cc476fa06041846089c2378fa4906dd5","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
       "disposition": "reject",
-      "family": "finished photovoltaic material market loses downstream delivery",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "e10ec70f222dee48aefc4cec35198dfa3ffd379f0e58a4ce7a54fa590b9ef5b9",
-      "reason": "The source market carries the finished cells or wafers to its recipient. The native inventory ends at production and its freight serves the incoming materials. Changing the stage would omit that delivery.",
+      "reason": "Both inventories end at monocrystalline photovoltaic wafer manufacture and report one square metre. The source produces a 270-micrometre wafer from a slurry-based wire saw model, while the available native photovoltaic wafer is 170 micrometres thick and uses diamond wire and water. The native inventory carries only about 55% of the source single-crystal silicon input per square metre. The documented source cell manufacturers buy the wafer through the market and specify a 270–300 micrometre input. An equal-area change would substitute a different input specification. Matching silicon mass by multiplying area would also give the wrong cell area. The global market adds finished-wafer lorry and rail delivery, which the proposed production inventory does not provide. Evidence: exact local wafers, market and legacy cell consumers; Jungbluth et al., Table 6.5 (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, wafer input table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for single-Si wafer, photovoltaic","single-Si wafer, photovoltaic","GLO","square meter"],"inventory_sha256": "409941bcd8bb9b0433e1784c5477f31c12bd7e075f91f8bf9cb1aae205ef90fb","metadata_sha256": "a5f7664960e9d512a27e02878495e45eb6e298c327131f66eb1efa90b0ba6cce","reference_outputs": [[1.0,true]]
         },
@@ -257902,12 +257924,24 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 2","Treatment, sewage, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "4a9e365921dac65a2f26a2400c983016ed0bf174a26d40b481ff0afe2d8ddf1b","metadata_sha256": "4f07f4dc044c274481ac683d3d1766bd83f5d3361ce3c8fe4a4408eeaa780a96","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","CN","square meter"],"inventory_sha256": "16c406bc127cfd60bb69dec9038e644346b009b0dda9f4a9d2f19ff04c55b3df","metadata_sha256": "610603ccaaa35616321e38ff26a0743896e03cfb958c1db76ab5d75c544912ba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","US","square meter"],"inventory_sha256": "e7d83782ed1fc48b04345b1499c10a49555e54bd274f809a2631f119725fd00a","metadata_sha256": "be9489ba19209c771cff39e53595d3b22d105eb30782a7753b14a4558aa51999","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","APAC","square meter"],"inventory_sha256": "82c35474a90126196982da0b007d074bdc96ee4ad17dfce7db6f063e339dd3a0","metadata_sha256": "126f94a4797cda6886f14af143c44839171289d72ab6bc0ef84fd3d8a12450c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RoW","square meter"],"inventory_sha256": "ca721df4ea6725b6d5315e5bff94ac41939be7b81038997feedaaf0d6c4055a9","metadata_sha256": "1fa6ba0ea8c17263cf110677beed875960d1e639d212729fc6433d3117d5073c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RER","square meter"],"inventory_sha256": "5d5f65b0b68c483d6ae8e8d1a4dc626ec1c128097b6b7b8200b7ec743ccdf52a","metadata_sha256": "b4e67bdac96f367bc58c97e55fc5d2c8cc476fa06041846089c2378fa4906dd5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for single-Si wafer, photovoltaic","single-Si wafer, photovoltaic","GLO","square meter"],"inventory_sha256": "409941bcd8bb9b0433e1784c5477f31c12bd7e075f91f8bf9cb1aae205ef90fb","metadata_sha256": "a5f7664960e9d512a27e02878495e45eb6e298c327131f66eb1efa90b0ba6cce","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "confirm physical substitution of different monocrystalline wafer thicknesses",
+      "disposition": "reject",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "c40c216f9a94f4d39bbdeca3f4d9eff9e803e8897c0aaae7d6784fc362c6f56f",
-      "reason": "Both supply a square metre of single-crystalline photovoltaic wafer. The native model represents a substantially thinner wafer and a materially different silicon and wire-saw basis. Verify whether the downstream cell specification can use the updated wafer at the same area.",
+      "reason": "Both inventories end at monocrystalline photovoltaic wafer manufacture and report one square metre. The source produces a 270-micrometre wafer from a slurry-based wire saw model, while the available native photovoltaic wafer is 170 micrometres thick and uses diamond wire and water. The native inventory carries only about 55% of the source single-crystal silicon input per square metre. The documented source cell manufacturers buy the wafer through the market and specify a 270–300 micrometre input. An equal-area change would substitute a different input specification. Matching silicon mass by multiplying area would also give the wrong cell area. Evidence: exact local wafers, market and legacy cell consumers; Jungbluth et al., Table 6.5 (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, wafer input table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 22},"identity": ["single-Si wafer production, photovoltaic","single-Si wafer, photovoltaic","RER","square meter"],"inventory_sha256": "194c4210b6a235c98b1c75a13bea9d323c0f14290ca0613e0ff6577e712b0f4b","metadata_sha256": "c74c5aed52b7d67195ef7a90952d0e775e06853ae124c97dd2827f4e32ee280b","reference_outputs": [[1.0,true]]
         },
@@ -271634,6 +271668,7 @@
       }
     },
     "bp-6f6b125b6eed65e7": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for multi-Si wafer, ribbon","multi-Si wafer, ribbon","GLO","square meter"],"inventory_sha256": "80c0c3a9e9de68587f455dcc8ffb8cb38e51c2bef5f9eaff75a29b2784ed9434","metadata_sha256": "6c92f85efdabcdc4c67bdb4c63333848f495bcc0de4b7eb66c2f9217979cdeab","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -271678,12 +271713,34 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 3},"identity": ["market for wastewater from PV cell production","wastewater from PV cell production","RoW","cubic meter"],"inventory_sha256": "12d56f0f64428439c9fc4197f628215cc33f0438185326a0451dc83d6d208823","metadata_sha256": "144c356ab83fce0ba2bdbf0598fe653d856aa3c557ce475cced92996be5cf22d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 29},"identity": ["Treatment, PV cell production effluent, to wastewater treatment, class 3","Treatment, PV cell production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "83e913f37dec775ddc659c39ee790eea5159c1fbcb35212cadbe7ad488a73630","metadata_sha256": "c073aefb76e4179368643ace7b9578fd5e21fbe25f2ab47f1ef534c9e3b4fd2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for metallization paste, front side","metallization paste, front side","RoW","kilogram"],"inventory_sha256": "8c5f47f257bc1956b65c8f37111b0f5be7774843c24f5a28c9d4d1c270d06d14","metadata_sha256": "b166ddc8a75dd02536c93378bb84298e00f80c3b26dc0483e6521d2db0d74426","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Metallization paste, front side, at plant","Metallization paste, front side, at plant","RER","kilogram"],"inventory_sha256": "e6fd8e4d38fba5424df56a5750b873ec7a2f81369c7133336a0547f4c5869a0d","metadata_sha256": "8d953e2067a1fd0661cd8564bf5c7e850bf2f0a0e2e0e118e41c89dd11b2592b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for photovoltaic cell, ribbon-Si","photovoltaic cell, ribbon-Si","GLO","square meter"],"inventory_sha256": "95312bc5caa05ca1dd72019e277350c6e04f617cb488d2040f5818162017735e","metadata_sha256": "9dd03f15d125af7e773efed92b0c93f72f77a10189028e9611ac5049903cf7f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 30},"identity": ["photovoltaic panel production, ribbon-Si","photovoltaic panel, ribbon-Si","RER","square meter"],"inventory_sha256": "c330645d60a22157b615737526124b4204b4b94fa9d9dd6bcaef3873848006fe","metadata_sha256": "938feb41d2090142c8b83f367ce3e638f7ee153d05171aa66654a536be044d04","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 29},"identity": ["photovoltaic laminate production, ribbon-Si","photovoltaic laminate, ribbon-Si","RER","square meter"],"inventory_sha256": "a542ea0490a2f43856093d9c4d32b72c4a2f7a48d621c2635b68b48813505e9d","metadata_sha256": "a18066707b3eada9fba53d52d0f64c12f7b54a48846c3d703903833c632df6a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 66},"identity": ["photovoltaic panel production, ribbon-Si","photovoltaic panel, ribbon-Si","RoW","square meter"],"inventory_sha256": "9a8949755b4dff3e66b1ef92764512a9b29dd4a81e7d2604024666af86b66a03","metadata_sha256": "a07778c04a47441d6899fa8a948989ea10f11ab15814b91396d02229ac3f88cb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 65},"identity": ["photovoltaic laminate production, ribbon-Si","photovoltaic laminate, ribbon-Si","RoW","square meter"],"inventory_sha256": "2a3e77e7b7e6f44ae8ac6939aeb80347427a3caa9b3ac501107afc7d156c0b17","metadata_sha256": "00280ebce9103781ff6a28000e05aa84932ca222c9f330f4d451eb96999eafc8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, ribbon-Si, at plant","Photovoltaic laminate, ribbon-Si, at plant","RER","square meter"],"inventory_sha256": "91a549fcac64b0c255c4b158ee7b69b7ff010df64adc42e545a278b8d17d193b","metadata_sha256": "ea0a6c1c257e59a264a5b5cfc2d73ec37d5f994cd6592e8ba65224fd437e1184","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 30},"identity": ["Photovoltaic panel, ribbon-Si, at plant","Photovoltaic panel, ribbon-Si, at plant","RER","square meter"],"inventory_sha256": "356e3e1e82b9069fa3b02a67b9c5fd0e5507126ccf4e6f560a1487c5ada19f5f","metadata_sha256": "ecc5047c29b9f2dadb55b233d994fb6acce47c359b419b98a6ac4fe07e204ca8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "check ribbon-cell power per area and wafer basis",
+      "disposition": "keep",
+      "family": "matching factory-gate ribbon cell recipe on the area basis",
       "fingerprint": "d2009ce0af2a767c8ce2020dd5f0ad20df9d10546db6b9e9de90df9ee5cd5542",
-      "reason": "The original and native ribbon cells have the same nominal geometry and track corresponding wafer input, electricity and residue amounts. Their stated efficiencies and wafer thickness differ. Determine whether the output ratings are interchangeable for this area-based inventory link.",
+      "reason": "Both provide one square metre of finished 156 by 156 mm ribbon-grown silicon cells before panel assembly. The inventories preserve the same ribbon-wafer area, medium-voltage processing electricity demand, front metallization, and separately treated inorganic residue and PV effluent. The linked source and native panel and laminate inventories use the same cell area per square metre despite different nominal module power estimates. The reported cell efficiencies and wafer thicknesses differ. This approval applies to the generic positive cell area and does not guarantee the same cell thickness or rated watts, and does not cover the separate delivered cell market. The native record includes explicit material freight and its own heat, European electricity and Swiss treatment suppliers. The regionalized source retains the same manufacturing recipe but uses distributed electricity and chemical supply. The native plant stands only for the generic process, not that regional mix. Evidence: exact local cell, treatment, and panel/laminate links; Jungbluth et al., ribbon cell geometry and recipe lineage (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=80).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, ribbon-Si","photovoltaic cell, ribbon-Si","RoW","square meter"],"inventory_sha256": "83c7f4e0f52f3ebf74ecf86aea2a5d95796ee2a212a1b642fab7290fabf9adeb","metadata_sha256": "a7fbb340f8ce16598cd008aa9fec29af4ed75f65ba7b24df3e1c539eb4e30021","reference_outputs": [[1.0,true]]
         },
@@ -294008,12 +294065,22 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RER","square meter"],"inventory_sha256": "641685b3cdbbd46d93dd83cd709c910eabbda8c3b876d6c46d368dd979512b63","metadata_sha256": "db4a8d0706de9339db324cfbaebf939da43d8ee02f136013181913140bc31824","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RoW","square meter"],"inventory_sha256": "c7ec67b990417b979bd37b817366d5642f1d76197f53820c3fab45b79df04546","metadata_sha256": "af2a28755cf405cf138d20a8977e96a221330d79032ff893981ec19c6dac786b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","US","square meter"],"inventory_sha256": "884682e34c1f71f5566cd7d1f255204857bd925c3956e53ecd87eadc4817873e","metadata_sha256": "d737eddc744cfac518902f73029cc787fe89833dc9fbe077394905d37f4c4bf2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","CN","square meter"],"inventory_sha256": "0ca48833364ea7084004764e30dc1c78fae2b5c821f10c483f998a75bb46423d","metadata_sha256": "46a61c0d453a76014ae5b024587cca841f02f21bbc2c0121a71f691c8dcb4db9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","APAC","square meter"],"inventory_sha256": "47bf0ebc9b26a509ba87fa5a85e97fa5634cd41ea7e7ba71f960b3811e059677","metadata_sha256": "a81d9b58175605e28f50dc5cef336ebf254640aa9cbf920021cd6f24901be34e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
-      "family": "photovoltaic wafer market loses delivery of finished wafers",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "7c299f14123850ab373e301be6a33ae7a96793da3c7a7144d461032b7fa192ba",
-      "reason": "The source market carries finished photovoltaic wafers after their production. The native factory inventory explicitly accounts for the freight of incoming silicon and other factory inputs. It does not include the source market delivery stage.",
+      "reason": "Both supply sawn multicrystalline photovoltaic wafer by area. The source is the 240 micrometre grade and the native alternatives are 180 micrometres. The linked legacy cell records specify their own thicker wafer range, which is not identical to the source producer estimate but likewise does not support the 180 micrometre substitution. The native diamond-wire wafer recipe uses no silicon-carbide slurry and only about 56% of the source cast silicon input per square metre. A mass correction would give the wrong wafer area for cell processing. The source global market also delivers the finished wafer. Native freight for factory inputs cannot substitute for that delivery. Evidence: exact local wafer, silicon and cell links; legacy wafer metadata (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, updated wafer table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for multi-Si wafer","multi-Si wafer","GLO","square meter"],"inventory_sha256": "8d73a118feb21df8fb7d720c1abd4d61e473d583055b086fc3dda473a7ebbea7","metadata_sha256": "6ead7d5b09f39e79dc1d8d145cd4056da47ca69aed9ea5e46caafbee599f4739","reference_outputs": [[1.0,true]]
         },
@@ -470667,6 +470734,7 @@
       }
     },
     "bp-c55311b88f9995d3": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for multi-Si wafer, ribbon","multi-Si wafer, ribbon","GLO","square meter"],"inventory_sha256": "80c0c3a9e9de68587f455dcc8ffb8cb38e51c2bef5f9eaff75a29b2784ed9434","metadata_sha256": "6c92f85efdabcdc4c67bdb4c63333848f495bcc0de4b7eb66c2f9217979cdeab","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -470713,12 +470781,38 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 3},"identity": ["market for wastewater from PV cell production","wastewater from PV cell production","CH","cubic meter"],"inventory_sha256": "6efe823ce393b9daea6bc45a498996575208dfba21c87c2a7b017215752cdf79","metadata_sha256": "039ba2fc8cb3d74c599e9abbc22a1f863395ac3d45b37c14d5830c1ada492033","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 29},"identity": ["Treatment, PV cell production effluent, to wastewater treatment, class 3","Treatment, PV cell production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "83e913f37dec775ddc659c39ee790eea5159c1fbcb35212cadbe7ad488a73630","metadata_sha256": "c073aefb76e4179368643ace7b9578fd5e21fbe25f2ab47f1ef534c9e3b4fd2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for metallization paste, front side","metallization paste, front side","RER","kilogram"],"inventory_sha256": "8ae55a8dea7b3fb97f319afad52a18d2282250512e953c99abad82e081368072","metadata_sha256": "c2eb291c795aad33490560f8d17304f435eaa659252fae75e127068748afe795","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Metallization paste, front side, at plant","Metallization paste, front side, at plant","RER","kilogram"],"inventory_sha256": "e6fd8e4d38fba5424df56a5750b873ec7a2f81369c7133336a0547f4c5869a0d","metadata_sha256": "8d953e2067a1fd0661cd8564bf5c7e850bf2f0a0e2e0e118e41c89dd11b2592b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for photovoltaic cell, ribbon-Si","photovoltaic cell, ribbon-Si","GLO","square meter"],"inventory_sha256": "95312bc5caa05ca1dd72019e277350c6e04f617cb488d2040f5818162017735e","metadata_sha256": "9dd03f15d125af7e773efed92b0c93f72f77a10189028e9611ac5049903cf7f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 30},"identity": ["photovoltaic panel production, ribbon-Si","photovoltaic panel, ribbon-Si","RER","square meter"],"inventory_sha256": "c330645d60a22157b615737526124b4204b4b94fa9d9dd6bcaef3873848006fe","metadata_sha256": "938feb41d2090142c8b83f367ce3e638f7ee153d05171aa66654a536be044d04","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 29},"identity": ["photovoltaic laminate production, ribbon-Si","photovoltaic laminate, ribbon-Si","RER","square meter"],"inventory_sha256": "a542ea0490a2f43856093d9c4d32b72c4a2f7a48d621c2635b68b48813505e9d","metadata_sha256": "a18066707b3eada9fba53d52d0f64c12f7b54a48846c3d703903833c632df6a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 66},"identity": ["photovoltaic panel production, ribbon-Si","photovoltaic panel, ribbon-Si","RoW","square meter"],"inventory_sha256": "9a8949755b4dff3e66b1ef92764512a9b29dd4a81e7d2604024666af86b66a03","metadata_sha256": "a07778c04a47441d6899fa8a948989ea10f11ab15814b91396d02229ac3f88cb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 65},"identity": ["photovoltaic laminate production, ribbon-Si","photovoltaic laminate, ribbon-Si","RoW","square meter"],"inventory_sha256": "2a3e77e7b7e6f44ae8ac6939aeb80347427a3caa9b3ac501107afc7d156c0b17","metadata_sha256": "00280ebce9103781ff6a28000e05aa84932ca222c9f330f4d451eb96999eafc8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 29},"identity": ["Photovoltaic laminate, ribbon-Si, at plant","Photovoltaic laminate, ribbon-Si, at plant","RER","square meter"],"inventory_sha256": "91a549fcac64b0c255c4b158ee7b69b7ff010df64adc42e545a278b8d17d193b","metadata_sha256": "ea0a6c1c257e59a264a5b5cfc2d73ec37d5f994cd6592e8ba65224fd437e1184","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 30},"identity": ["Photovoltaic panel, ribbon-Si, at plant","Photovoltaic panel, ribbon-Si, at plant","RER","square meter"],"inventory_sha256": "356e3e1e82b9069fa3b02a67b9c5fd0e5507126ccf4e6f560a1487c5ada19f5f","metadata_sha256": "ecc5047c29b9f2dadb55b233d994fb6acce47c359b419b98a6ac4fe07e204ca8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "check ribbon-cell power per area and wafer basis",
+      "disposition": "keep",
+      "family": "matching factory-gate ribbon cell recipe on the area basis",
       "fingerprint": "1d8c3ad87fe3be50cc3551d6eb58ae3f3e795c98825cf27a7225d4a52667f568",
-      "reason": "The original and native ribbon cells have the same nominal geometry and track corresponding wafer input, electricity and residue amounts. Their stated efficiencies and wafer thickness differ. Determine whether the output ratings are interchangeable for this area-based inventory link.",
+      "reason": "Both provide one square metre of finished 156 by 156 mm ribbon-grown silicon cells before panel assembly. The inventories preserve the same ribbon-wafer area, medium-voltage processing electricity demand, front metallization, and separately treated inorganic residue and PV effluent. The linked source and native panel and laminate inventories use the same cell area per square metre despite different nominal module power estimates. The reported cell efficiencies and wafer thicknesses differ. This approval applies to the generic positive cell area and does not guarantee the same cell thickness or rated watts, and does not cover the separate delivered cell market. The native record includes explicit material freight and its own heat, European electricity and Swiss treatment suppliers. Evidence: exact local cell, treatment, and panel/laminate links; Jungbluth et al., ribbon cell geometry and recipe lineage (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=80).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, ribbon-Si","photovoltaic cell, ribbon-Si","RER","square meter"],"inventory_sha256": "5e45e8e86a7d5e6d35fd23f033798158a69bc909c9e314fcbe35d1054b6dfd2b","metadata_sha256": "a2ebce90f6846f2881f410082265e8cc7804fdc1fdd78d08f61e0e64405142d5","reference_outputs": [[1.0,true]]
         },
@@ -573498,12 +573592,24 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 2","Treatment, sewage, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "4a9e365921dac65a2f26a2400c983016ed0bf174a26d40b481ff0afe2d8ddf1b","metadata_sha256": "4f07f4dc044c274481ac683d3d1766bd83f5d3361ce3c8fe4a4408eeaa780a96","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","CN","square meter"],"inventory_sha256": "16c406bc127cfd60bb69dec9038e644346b009b0dda9f4a9d2f19ff04c55b3df","metadata_sha256": "610603ccaaa35616321e38ff26a0743896e03cfb958c1db76ab5d75c544912ba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","US","square meter"],"inventory_sha256": "e7d83782ed1fc48b04345b1499c10a49555e54bd274f809a2631f119725fd00a","metadata_sha256": "be9489ba19209c771cff39e53595d3b22d105eb30782a7753b14a4558aa51999","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Single-Si wafer, photovoltaics, at plant","Single-Si wafer, photovoltaics, at plant","APAC","square meter"],"inventory_sha256": "82c35474a90126196982da0b007d074bdc96ee4ad17dfce7db6f063e339dd3a0","metadata_sha256": "126f94a4797cda6886f14af143c44839171289d72ab6bc0ef84fd3d8a12450c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RoW","square meter"],"inventory_sha256": "ca721df4ea6725b6d5315e5bff94ac41939be7b81038997feedaaf0d6c4055a9","metadata_sha256": "1fa6ba0ea8c17263cf110677beed875960d1e639d212729fc6433d3117d5073c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, single-Si wafer","photovoltaic cell, single-Si wafer","RER","square meter"],"inventory_sha256": "5d5f65b0b68c483d6ae8e8d1a4dc626ec1c128097b6b7b8200b7ec743ccdf52a","metadata_sha256": "b4e67bdac96f367bc58c97e55fc5d2c8cc476fa06041846089c2378fa4906dd5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for single-Si wafer, photovoltaic","single-Si wafer, photovoltaic","GLO","square meter"],"inventory_sha256": "409941bcd8bb9b0433e1784c5477f31c12bd7e075f91f8bf9cb1aae205ef90fb","metadata_sha256": "a5f7664960e9d512a27e02878495e45eb6e298c327131f66eb1efa90b0ba6cce","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "confirm physical substitution of different monocrystalline wafer thicknesses",
+      "disposition": "reject",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "71f49fb31d6c46d1628690818f904872452f852b3a1c4e29c97dd75818e76773",
-      "reason": "Both supply a square metre of single-crystalline photovoltaic wafer. The native model represents a substantially thinner wafer and a materially different silicon and wire-saw basis. Verify whether the downstream cell specification can use the updated wafer at the same area.",
+      "reason": "Both inventories end at monocrystalline photovoltaic wafer manufacture and report one square metre. The source produces a 270-micrometre wafer from a slurry-based wire saw model, while the available native photovoltaic wafer is 170 micrometres thick and uses diamond wire and water. The native inventory carries only about 55% of the source single-crystal silicon input per square metre. The documented source cell manufacturers buy the wafer through the market and specify a 270–300 micrometre input. An equal-area change would substitute a different input specification. Matching silicon mass by multiplying area would also give the wrong cell area. The proposed European plant would also replace the source distributed manufacturing supply. Evidence: exact local wafers, market and legacy cell consumers; Jungbluth et al., Table 6.5 (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, wafer input table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 37},"identity": ["single-Si wafer production, photovoltaic","single-Si wafer, photovoltaic","RoW","square meter"],"inventory_sha256": "2fab45ee5d4e6fd6397ed306bed9a801eb7a0f24f3ed3f1508817b2b96e3c138","metadata_sha256": "b81d07c76d500f14f36ac93aa61786efd10c896b2c8af693f74c56be876fa594","reference_outputs": [[1.0,true]]
         },
@@ -597245,12 +597351,24 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 3},"identity": ["Wafer factory","Wafer factory","DE","unit"],"inventory_sha256": "e39cad9fc3ce69d5930e02436994995bca157c27272a8e6e5ee746ea03c9251a","metadata_sha256": "f0970c9581c7a7a977e5265e7abfe7c9e75bbf035da5ff7fa4c295570bbee7a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 32},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RER","square meter"],"inventory_sha256": "641685b3cdbbd46d93dd83cd709c910eabbda8c3b876d6c46d368dd979512b63","metadata_sha256": "db4a8d0706de9339db324cfbaebf939da43d8ee02f136013181913140bc31824","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 63},"identity": ["photovoltaic cell production, multi-Si wafer","photovoltaic cell, multi-Si wafer","RoW","square meter"],"inventory_sha256": "c7ec67b990417b979bd37b817366d5642f1d76197f53820c3fab45b79df04546","metadata_sha256": "af2a28755cf405cf138d20a8977e96a221330d79032ff893981ec19c6dac786b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","US","square meter"],"inventory_sha256": "884682e34c1f71f5566cd7d1f255204857bd925c3956e53ecd87eadc4817873e","metadata_sha256": "d737eddc744cfac518902f73029cc787fe89833dc9fbe077394905d37f4c4bf2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","CN","square meter"],"inventory_sha256": "0ca48833364ea7084004764e30dc1c78fae2b5c821f10c483f998a75bb46423d","metadata_sha256": "46a61c0d453a76014ae5b024587cca841f02f21bbc2c0121a71f691c8dcb4db9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Multi-Si wafer, at plant","Multi-Si wafer, at plant","APAC","square meter"],"inventory_sha256": "47bf0ebc9b26a509ba87fa5a85e97fa5634cd41ea7e7ba71f960b3811e059677","metadata_sha256": "a81d9b58175605e28f50dc5cef336ebf254640aa9cbf920021cd6f24901be34e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for multi-Si wafer","multi-Si wafer","GLO","square meter"],"inventory_sha256": "8d73a118feb21df8fb7d720c1abd4d61e473d583055b086fc3dda473a7ebbea7","metadata_sha256": "6ead7d5b09f39e79dc1d8d145cd4056da47ca69aed9ea5e46caafbee599f4739","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "confirm functional substitution of different sawn wafer thicknesses",
+      "disposition": "reject",
+      "family": "thin photovoltaic wafer does not meet legacy cell feed specification",
       "fingerprint": "72de273570fa9879dbb953f955754bfad37ab27d1a856f9be1f24010713f4553",
-      "reason": "Both supply a square metre of sawn multicrystalline photovoltaic wafer, but the baseline source is the 240 micrometre grade and the native update models a thinner product with substantially less silicon per area. Determine whether their downstream cell specifications and physical quantity basis permit the conversion as a drop-in replacement.",
+      "reason": "Both supply sawn multicrystalline photovoltaic wafer by area. The source is the 240 micrometre grade and the native alternatives are 180 micrometres. The linked legacy cell records specify their own thicker wafer range, which is not identical to the source producer estimate but likewise does not support the 180 micrometre substitution. The native diamond-wire wafer recipe uses no silicon-carbide slurry and only about 56% of the source cast silicon input per square metre. A mass correction would give the wrong wafer area for cell processing. The proposed European plant also does not represent the rest-of-world silicon supply. Evidence: exact local wafer, silicon and cell links; legacy wafer metadata (https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=68); IEA PVPS T12-19:2020, updated wafer table (https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf#page=31).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 38},"identity": ["multi-Si wafer production","multi-Si wafer","RoW","square meter"],"inventory_sha256": "6bd7fa7c2a81adb3639517cae14eb671170934176cc53e142c38f5f466b56c41","metadata_sha256": "6fdc28722f8b7ef1f78a2cee90853f309a38b9bd3b59e0997735dbd1c50d692b","reference_outputs": [[1.0,true]]
         },
