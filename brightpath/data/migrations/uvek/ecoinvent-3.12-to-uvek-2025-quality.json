@@ -14960,16 +14960,13 @@
       }
     },
     "bp-07735cf2064a0247": {
-      "disposition": "pending",
-      "family": "bark chips from board manufacture",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":45,"production":1,"technosphere":35},"identity":["fibreboard production, hard","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256":"30211ff9f04b82faf0b2b116a6adc5f5cc10a68aeabc05c85dfde1ef3e286798","metadata_sha256":"436005dd83e39371b164df6c417ad1fc968f14817483ecd63c5ce2beb6ba16e9","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "green bark chips from matching board line",
       "fingerprint": "2ca95fa043b937a6ba9ca127fb281c7c433280b996a35e5612b30711c0f615f6",
-      "reason": "Both references supply wet bark chips from the same board technology. The source uses a separate regional manufacturing inventory. The European energy and wood supply model needs evidence as a proxy for that production.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 39},"identity": ["fibreboard production, hard","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "159bd7a3adca45f82841f42879c4c7a4b522db8461acc22af2213d7b00142e63","metadata_sha256": "a83d8a31c649884027b7fe8e825039fcf5ece9a5e1b4064fd20d1b6cf82d91f7","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 31},"identity": ["Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "df2e0bba90731f0473ae3d7e197cac35f53707ed452356286dd74f7628ce9ee5","metadata_sha256": "96b37b993e8dd101de2883b8b742a0297e281b7443682edd9455d7bb14a83c7e","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source inventory follows the corresponding approved European board line. The physical pulpwood, aggregate heat and electricity quantities are close before geography is considered. Werner maps the European producer to this dedicated native bark co-product, on one kilogram of dry solids in physically wet chips at the board plant gate. Preserve that signed mass and do not add customer delivery. The native European grid replaces the source grid, and water, residues, resin and allocation assumptions can differ. The decision does not apply to pulp and carton bark, generic bark markets, unchipped bark, or the finished board. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43 (wood-panel products and exact European correspondence table); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=140 (green wood nomenclature); Exact read-only source, European companion and target inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":45,"production":1,"technosphere":39},"identity":["fibreboard production, hard","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"159bd7a3adca45f82841f42879c4c7a4b522db8461acc22af2213d7b00142e63","metadata_sha256":"a83d8a31c649884027b7fe8e825039fcf5ece9a5e1b4064fd20d1b6cf82d91f7","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":44,"production":1,"technosphere":31},"identity":["Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"df2e0bba90731f0473ae3d7e197cac35f53707ed452356286dd74f7628ce9ee5","metadata_sha256":"96b37b993e8dd101de2883b8b742a0297e281b7443682edd9455d7bb14a83c7e","reference_outputs":[[1.0,true]]}}
     },
     "bp-07743b179f980d67": {
       "dependency_witnesses": [
@@ -33653,16 +33650,13 @@
       }
     },
     "bp-0fca139a1f28396d": {
-      "disposition": "pending",
-      "family": "bark chips from board manufacture",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":46,"production":1,"technosphere":38},"identity":["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256":"ba11a2247c511e6f0eda4918dc7efddad0da503d0d750cffd8fdb39ebc128e53","metadata_sha256":"85441d9a545cdadafc3569f81c124cb6cc5699c2231edbe94d93e8dd8de8061d","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "green bark chips from matching board line",
       "fingerprint": "dd2c40eda798267488530bbb352663b99800330b6b8783e430d14e208af38193",
-      "reason": "Both references supply wet bark chips from the same board technology. The source uses a separate regional manufacturing inventory. The European energy and wood supply model needs evidence as a proxy for that production.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 32},"identity": ["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "939a1e05af68907a97f8ef56f8762ec6703b23a3e5a503bfc31c1c61ed89d82f","metadata_sha256": "a8c90f3e349a522391c2e833bf680d57e24f5a3ce338a9d1f912bd9c0e2139d3","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 38},"identity": ["Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "bdd16153430f76ad62e522480dad03ab567c67ffae35668e09431f62f3ba09f9","metadata_sha256": "52993150c76c37992353c5dab9fd5e9ce14d4ff670a45c4ae3a905be7402576f","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source inventory follows the corresponding approved European board line. The physical pulpwood, aggregate heat and electricity quantities are close before geography is considered. Werner maps the European producer to this dedicated native bark co-product, on one kilogram of dry solids in physically wet chips at the board plant gate. Preserve that signed mass and do not add customer delivery. The native European grid replaces the source grid, and water, residues, resin and allocation assumptions can differ. The decision does not apply to pulp and carton bark, generic bark markets, unchipped bark, or the finished board. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43 (wood-panel products and exact European correspondence table); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=140 (green wood nomenclature); Exact read-only source, European companion and target inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":46,"production":1,"technosphere":32},"identity":["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256":"939a1e05af68907a97f8ef56f8762ec6703b23a3e5a503bfc31c1c61ed89d82f","metadata_sha256":"a8c90f3e349a522391c2e833bf680d57e24f5a3ce338a9d1f912bd9c0e2139d3","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":45,"production":1,"technosphere":38},"identity":["Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"bdd16153430f76ad62e522480dad03ab567c67ffae35668e09431f62f3ba09f9","metadata_sha256":"52993150c76c37992353c5dab9fd5e9ce14d4ff670a45c4ae3a905be7402576f","reference_outputs":[[1.0,true]]}}
     },
     "bp-0fcd8bfbbf6162e6": {
       "disposition": "reject",
@@ -112529,16 +112523,13 @@
       }
     },
     "bp-30c68f95e3e857d6": {
-      "disposition": "pending",
-      "family": "bark chips from board manufacture",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":44,"production":1,"technosphere":27},"identity":["oriented strand board production","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256":"9e9dde2e937eaec7ddd8361a22b33c644d9dd55a10f47cadd043f15604ed1f0d","metadata_sha256":"2296476b9ae6f782c53bb0eca0801c017c232efbeeac8c3aba82936d76256fa6","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "green bark chips from matching board line",
       "fingerprint": "34be71f06b553ee06294fc5a5bd9271eef341395d590e041a6aaa6ba13de2524",
-      "reason": "Both references supply wet bark chips from the same board technology. The source uses a separate regional manufacturing inventory. The European energy and wood supply model needs evidence as a proxy for that production.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 38},"identity": ["oriented strand board production","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "570194e80268a3993a79fbe15761683c14ba6772ceeb06e01777b444e27c8297","metadata_sha256": "c526b24f64a504a8bdf9efdfde6c913abe67bee8ed408476b93b7233d1da3b10","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 26},"identity": ["Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "5cdcd3ba76b88507c87a84df446d1acdfda87953011022c9b4f964c34410e76b","metadata_sha256": "59190d29a45bae04cfbd0c0a402d4742537d2089c01f9f945c0298525c43a62b","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source inventory follows the corresponding approved European board line. The physical pulpwood, aggregate heat and electricity quantities are close before geography is considered. Werner maps the European producer to this dedicated native bark co-product, on one kilogram of dry solids in physically wet chips at the board plant gate. Preserve that signed mass and do not add customer delivery. The native European grid replaces the source grid, and water, residues, resin and allocation assumptions can differ. The decision does not apply to pulp and carton bark, generic bark markets, unchipped bark, or the finished board. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43 (wood-panel products and exact European correspondence table); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=140 (green wood nomenclature); Exact read-only source, European companion and target inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":48,"production":1,"technosphere":38},"identity":["oriented strand board production","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"570194e80268a3993a79fbe15761683c14ba6772ceeb06e01777b444e27c8297","metadata_sha256":"c526b24f64a504a8bdf9efdfde6c913abe67bee8ed408476b93b7233d1da3b10","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":44,"production":1,"technosphere":26},"identity":["Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"5cdcd3ba76b88507c87a84df446d1acdfda87953011022c9b4f964c34410e76b","metadata_sha256":"59190d29a45bae04cfbd0c0a402d4742537d2089c01f9f945c0298525c43a62b","reference_outputs":[[1.0,true]]}}
     },
     "bp-30c819d8efb6fd27": {
       "dependency_witnesses": [
@@ -328973,16 +328964,13 @@
       }
     },
     "bp-8c602abfed6233e8": {
-      "disposition": "pending",
-      "family": "bark chips from board manufacture",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":45,"production":1,"technosphere":46},"identity":["particleboard production, uncoated, average glue mix","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256":"0efb2bafcfdf93cb1c6dc830802de45d44a82342994a956719122b749f5cca63","metadata_sha256":"835874f78d8befbde5d82c4d213edc1d3bfd1602149dbdc74dadcf85a642b16b","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "green bark chips from matching board line",
       "fingerprint": "0c00752ac6358311c80f1130c576beaf4bf346b3d67949f4ba7c844eb2304e8e",
-      "reason": "Both references supply wet bark chips from the same board technology. The source uses a separate regional manufacturing inventory. The European energy and wood supply model needs evidence as a proxy for that production.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 48},"identity": ["particleboard production, uncoated, average glue mix","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "bc3c3b71b44e0307da23c47946097dc8133e9d326a773669c4ba00ad5461339b","metadata_sha256": "6dbd36f0df6fda38fefb6d23a4a3e62cf4dc6d9d06ed462e48c3ec1c1637802e","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 40},"identity": ["Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "c3b84b946c98890d7979a41ff01d1bd4d3d48af2fb46f4ab6b96eacb28fbca44","metadata_sha256": "a68512cbf4acdf032b1a6978ee21837f355fe84b8199dd429b32fce03f210fe2","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source inventory follows the corresponding approved European board line. The physical pulpwood, aggregate heat and electricity quantities are close before geography is considered. Werner maps the European producer to this dedicated native bark co-product, on one kilogram of dry solids in physically wet chips at the board plant gate. Preserve that signed mass and do not add customer delivery. The native European grid replaces the source grid, and water, residues, resin and allocation assumptions can differ. The decision does not apply to pulp and carton bark, generic bark markets, unchipped bark, or the finished board. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43 (wood-panel products and exact European correspondence table); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=140 (green wood nomenclature); Exact read-only source, European companion and target inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":45,"production":1,"technosphere":48},"identity":["particleboard production, uncoated, average glue mix","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"bc3c3b71b44e0307da23c47946097dc8133e9d326a773669c4ba00ad5461339b","metadata_sha256":"6dbd36f0df6fda38fefb6d23a4a3e62cf4dc6d9d06ed462e48c3ec1c1637802e","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":46,"production":1,"technosphere":40},"identity":["Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"c3b84b946c98890d7979a41ff01d1bd4d3d48af2fb46f4ab6b96eacb28fbca44","metadata_sha256":"a68512cbf4acdf032b1a6978ee21837f355fe84b8199dd429b32fce03f210fe2","reference_outputs":[[1.0,true]]}}
     },
     "bp-8c61b8a76ade0f0f": {
       "disposition": "reject",
@@ -391826,16 +391814,13 @@
       }
     },
     "bp-a7cebb0d1d065207": {
-      "disposition": "pending",
-      "family": "bark chips from board manufacture",
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":46,"production":1,"technosphere":38},"identity":["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256":"ba11a2247c511e6f0eda4918dc7efddad0da503d0d750cffd8fdb39ebc128e53","metadata_sha256":"85441d9a545cdadafc3569f81c124cb6cc5699c2231edbe94d93e8dd8de8061d","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "green bark chips from matching board line",
       "fingerprint": "70eeb44b0288c5d6185868bf2ba7054ba6ab5a503f2e6df663d0159f46aa848e",
-      "reason": "Both references supply wet bark chips from the same board technology. The source uses a separate regional manufacturing inventory. The European energy and wood supply model needs evidence as a proxy for that production.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 62},"identity": ["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "5b11abbf7e28b6968550057cbef91e30962c32e743c1ec044f507f2ca1e44ebd","metadata_sha256": "77d36cd74afbe6d28eaa084a52f753119bb1165de348180bf2871c21b46f65d5","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 38},"identity": ["Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "bdd16153430f76ad62e522480dad03ab567c67ffae35668e09431f62f3ba09f9","metadata_sha256": "52993150c76c37992353c5dab9fd5e9ce14d4ff670a45c4ae3a905be7402576f","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source inventory follows the corresponding approved European board line. The physical pulpwood, aggregate heat and electricity quantities are close before geography is considered. Werner maps the European producer to this dedicated native bark co-product, on one kilogram of dry solids in physically wet chips at the board plant gate. Preserve that signed mass and do not add customer delivery. The native European grid replaces the source grid, and water, residues, resin and allocation assumptions can differ. The decision does not apply to pulp and carton bark, generic bark markets, unchipped bark, or the finished board. Evidence: https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43 (wood-panel products and exact European correspondence table); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=140 (green wood nomenclature); Exact read-only source, European companion and target inventories.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":46,"production":1,"technosphere":62},"identity":["fibreboard production, soft, from wet & dry processes","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"5b11abbf7e28b6968550057cbef91e30962c32e743c1ec044f507f2ca1e44ebd","metadata_sha256":"77d36cd74afbe6d28eaa084a52f753119bb1165de348180bf2871c21b46f65d5","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":45,"production":1,"technosphere":38},"identity":["Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"bdd16153430f76ad62e522480dad03ab567c67ffae35668e09431f62f3ba09f9","metadata_sha256":"52993150c76c37992353c5dab9fd5e9ce14d4ff670a45c4ae3a905be7402576f","reference_outputs":[[1.0,true]]}}
     },
     "bp-a7d04c577a6c7ff3": {
       "disposition": "reject",

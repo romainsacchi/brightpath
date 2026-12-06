@@ -22003,9 +22003,9 @@ the quantities refer to different amounts of material.
 The review retains matching copper concentrate from sulphide ores, rolled
 reinforcing steel and surface-landfill treatment of coal mine spoil. It
 blocks a link from refined lead to material that still requires refining.
-The bauxite links remain open. The industry and Swiss inventory reports
-confirm the supply stage and mass reference for prepared bauxite. The
-moisture basis still needs confirmation against the wet-mass source records.
+The bauxite review confirms that the matching mine-gate links refer to
+prepared ore as shipped. It does not infer the moisture of the native
+inventory or convert the ore to dry solids.
 `European Aluminium industry report, §3.2.1 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=23>`_,
 `Swiss aluminium inventory, Table 3.1 <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf>`_
 
@@ -22028,6 +22028,15 @@ The kiln-dried Paraná pine link remains pending because the source specifies
 10% moisture and the target specifies 15% on a volume basis. The global bark
 market helper is blocked because it would replace some unchipped bark with
 processed bark chips.
+
+The rest-of-world board coproducts and Québec soft-fibreboard bark now
+use their matching European board lines. The exact source inventories
+retain similar wood, heat and electricity quantities to their European
+counterparts, although their energy and water suppliers differ. The links
+keep the dry kilograms of green bark chips at the board plant gate.
+Pulp and carton bark still need their own supplier. A sawmill feed does
+not represent those coproducts.
+`Swiss wood inventories, bark chips and board processes <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43>`_.
 
 The Rest-of-World pellet mill also supplies ordinary finished wood pellets
 by dry mass. The source uses the same sawmill-residue and chip formulation

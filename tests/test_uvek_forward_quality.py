@@ -111,6 +111,45 @@ def test_bauxite_mine_gate_keeps_shipped_ore_mass_without_adding_delivery():
     assert doc.data == original
 
 
+def test_board_bark_uses_matching_production_line_and_preserves_dry_mass():
+    expected = {
+        "bp-07735cf2064a0247": "hard fibreboard production",
+        "bp-0fca139a1f28396d": "soft fibreboard production, from wet & dry processes",
+        "bp-a7cebb0d1d065207": "soft fibreboard production, from wet & dry processes",
+        "bp-30c68f95e3e857d6": "oriented strand board production",
+        "bp-8c602abfed6233e8": "particle board production, uncoated, average glue mix",
+    }
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "bark"}
+            for key, amount in product(expected, (-2, 2))
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    for exchange, (key, amount) in zip(converted["exchanges"][1:], product(expected, (-2, 2)), strict=True):
+        name = f"Bark chips, wet, from {expected[key]}, measured as dry mass, at plant"
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "RER",
+            "kilogram",
+        )
+        assert exchange["amount"] == amount
+        assert exchange["formula"] == "bark"
+    assert doc.data == original
+
+
+@pytest.mark.parametrize("rule_id", ("bp-2d83e354f299d1c0", "bp-e3c182b5a3fd83bd"))
+def test_carton_bark_does_not_use_a_sawmill_proxy(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc
+    assert any(issue.code == "migration.uvek_supplier_quality_blocked" for issue in result.report.issues)
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
