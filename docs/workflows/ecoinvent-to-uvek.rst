@@ -23021,10 +23021,20 @@ scores are 18–20% higher and water-use scores 2.9–19.2 times as high in
 the native inventories. Terminal, shipping and upstream supply models
 differ. No helper is needed.
 
-Four other all-LNG routes remain pending. Their native import records
-include seasonal storage but replace part of the shipped gas with
-pipeline or production supply. The standalone evaporation inventory
-would instead omit storage. The Algerian tanker link to Europe is also
+Four other all-LNG routes use focused helpers for imports from the United
+Arab Emirates, Australia, Peru and Algeria to the rest-of-world region.
+Their native import records include storage but blend shipped gas with
+pipeline or production supply. Each helper uses the full LNG amount from
+the native all-LNG template, its own origin-specific evaporation supplier
+and turbine, and the seven native air releases from seasonal storage.
+It keeps the caller's cubic metres, each representing 36 net MJ, and
+adds no pipeline or customer distribution. Its EF 3.1 climate scores
+are 4–26% higher and water-use scores 1.4–18.5 times as high as the
+source at equal net energy. The modification record and reuse terms
+accompany the packaged recipes in
+``brightpath/data/migrations/uvek/lng-seasonal-storage.md``.
+
+The separate Algerian tanker link to Europe is still
 pending because the older UVEK reference uses different gas density and
 heating-value assumptions per cubic metre. See the
 `ecoinvent fuels documentation <https://support.ecoinvent.org/fuels>`_, the

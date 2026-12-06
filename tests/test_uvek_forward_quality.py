@@ -1858,12 +1858,49 @@ def test_lng_import_keeps_shipping_and_storage_on_the_source_energy_basis():
     ]
     assert doc.data == before
 
-    unreviewed = ("bp-5f47a79a76605ea6", "bp-b9bedc5cff5bbe50", "bp-c90dbd96f5b1d205", "bp-edfc81b5c64ac6fe")
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unreviewed))
-    result = execute_background_migration(doc, TARGET, provider, policy)
-    assert not result.succeeded and result.value is doc and not result.report.changes
-    blocked = {i.details["rule_id"] for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"}
-    assert blocked == set(unreviewed)
+
+def test_lng_storage_helpers_keep_shipped_gas_and_add_only_native_storage():
+    reviewed = {
+        "bp-5f47a79a76605ea6": "AE",
+        "bp-b9bedc5cff5bbe50": "AU",
+        "bp-c90dbd96f5b1d205": "PE",
+        "bp-edfc81b5c64ac6fe": "DZ",
+    }
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(reviewed, (1, 2, 3, -1), strict=True)
+    ]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    by_code = {helper["code"]: helper for helper in helpers}
+    assert len(by_code) == len(helpers) == len(reviewed)
+    for origin, original, exchange in zip(reviewed.values(), inputs, converted["exchanges"][1:], strict=True):
+        assert exchange["amount"] == original["amount"] and exchange["unit"] == "cubic meter"
+        helper = by_code[exchange["input"][1]]
+        assert helper["brightpath_conversion"]["recipe_id"] == f"uvek-lng-storage-{origin.lower()}-row"
+        assert {
+            (e["name"], e["location"], e["unit"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"
+        } == {
+            (f"Natural gas, production {origin}, at evaporation plant", "RoW", "cubic meter", 0.027781 * 36),
+            ("Natural gas, burned in gas turbine", origin, "megajoule", 0.00225 * 36),
+        }
+        (product,) = [e for e in helper["exchanges"] if e["type"] == "production"]
+        assert (product["amount"], product["unit"]) == (1, "cubic meter")
+        emissions = [e for e in helper["exchanges"] if e["type"] == "biosphere"]
+        assert len(emissions) == 7 and all(e["uncertainty type"] == 2 for e in emissions)
+        assert {e["name"] for e in emissions} == {
+            "Butane",
+            "Carbon dioxide, fossil",
+            "Ethane",
+            "Mercury II",
+            "Methane, fossil",
+            "NMVOC, non-methane volatile organic compounds",
+            "Propane",
+        }
+    assert doc.data == before
 
 
 @pytest.mark.parametrize(
