@@ -26085,3 +26085,13 @@ No fuel use or combustion is added, and separate foreground exchanges
 stay unchanged.
 `BAT4EVER source workbook, 0.Ni rows 134, 217, 296, 342 and 384 <https://zenodo.org/records/12724733>`_,
 `Oil-products distribution report, sections 2.2 and 8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf>`_.
+
+Four of those nickel records use generic municipal incineration in six
+negative waste rows. The existing Swiss incinerator matches the
+modelled waste class, moisture basis and plant-gate boundary. The
+conversion keeps each kilogram magnitude and expresses it as positive
+treatment demand. The Swiss model uses different emissions, recovery
+and ash handling. The separate positive row in the matte inventory
+remains blocked while its sign is investigated.
+`BAT4EVER source workbook, 0.Ni rows 179, 267, 313, 319, 357, 363 and 423 <https://zenodo.org/records/12724733>`_,
+`Doka's municipal waste incineration inventory <https://www.doka.ch/13_II_WasteIncineration.pdf>`_.

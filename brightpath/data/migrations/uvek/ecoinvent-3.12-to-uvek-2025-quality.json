@@ -301978,9 +301978,49 @@
     "bp-80731b3f645aa9b2": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 108,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration","Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "5acf218b0a949a2f4ff858b2a2a9432ec2967c861666518c53a97e4c85ce88e5","metadata_sha256": "a82df3648038ec43c15cdbc9c76455c6378d74018dfb8b84c67e2079c65fa9a6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 108,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration",
+            "Disposal, polyethylene terephtalate, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "5acf218b0a949a2f4ff858b2a2a9432ec2967c861666518c53a97e4c85ce88e5",
+          "metadata_sha256": "a82df3648038ec43c15cdbc9c76455c6378d74018dfb8b84c67e2079c65fa9a6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, polystyrene, 0.2% water, to municipal incineration","Disposal, polystyrene, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291","metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "Disposal, polystyrene, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291",
+          "metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -301993,12 +302033,310 @@
         "Exact UVEK 2025 low-moisture PET and solid polystyrene municipal incineration inventories"
       ],
       "foregrounds": [
-        {"code": "49e2518f93eb5ede86fc98aa1ca9e8b6","identity": ["lab safety goggles production","lab safety goggles","GLO","unit"]
+        {
+          "code": "49e2518f93eb5ede86fc98aa1ca9e8b6",
+          "identity": [
+            "lab safety goggles production",
+            "lab safety goggles",
+            "GLO",
+            "unit"
+          ]
+        }
+      ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 179)",
+            "https://zenodo.org/records/24278693 (CLIC 3880)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -0.000223,
+            "comment": "Source 0.Ni!A179; published amount -0.000223 kilogram. Published formula: =-0.00014-0.000083. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "66adfd71206e5821bace788e446b26f5",
+              "identity": [
+                "nickel sulfate production, supply sensitivity, low case",
+                "nickel sulfate",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 313)",
+            "https://zenodo.org/records/24278693 (CLIC 3882)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -0.09999999999999999,
+            "comment": "Source 0.Ni!A313; published amount -0.1 kilogram. Published formula: =-1.2/12. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "c098e59117495aaaa1ec0bd3fb82829a",
+              "identity": [
+                "nickel ore beneficiation, supply sensitivity, low case",
+                "nickel concentrate and prepared ore",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 319)",
+            "https://zenodo.org/records/24278693 (CLIC 3882)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -5.566666666666667e-05,
+            "comment": "Source 0.Ni!A319; published amount -5.56666666667e-05 kilogram. Published formula: =-0.000668/12. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "c098e59117495aaaa1ec0bd3fb82829a",
+              "identity": [
+                "nickel ore beneficiation, supply sensitivity, low case",
+                "nickel concentrate and prepared ore",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 357)",
+            "https://zenodo.org/records/24278693 (CLIC 3883)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -2.754545454545454e-05,
+            "comment": "Source 0.Ni!A357; published amount -2.75454545455e-05 kilogram. Published formula: =-0.000909/33. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "50100938085b5e568bba889ae5a872d6",
+              "identity": [
+                "nickel ore mining, supply sensitivity, low case",
+                "nickel ore",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 363)",
+            "https://zenodo.org/records/24278693 (CLIC 3883)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -2.375757575757575e-06,
+            "comment": "Source 0.Ni!A363; published amount -2.37575757576e-06 kilogram. Published formula: =-0.0000784/33. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "50100938085b5e568bba889ae5a872d6",
+              "identity": [
+                "nickel ore mining, supply sensitivity, low case",
+                "nickel ore",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 423)",
+            "https://zenodo.org/records/24278693 (CLIC 3884)",
+            "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)",
+            "Exact ecoinvent 3.12 and UVEK 2025 process references."
+          ],
+          "exchange_match": {
+            "amount": -0.00216,
+            "comment": "Source 0.Ni!A423; published amount -0.00216 kilogram. Published formula: =-0.00076-0.0014. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "686148d0a840591eb650da866c08aa2f",
+              "identity": [
+                "nickel refining, class 1, supply sensitivity, low case",
+                "nickel, class 1",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published BAT4EVER row records negative kilograms of generic municipal solid waste for incineration, separate from hazardous waste, mineral residues and tailings. Preserve the modelled mixed municipal treatment service rather than substituting a specific material. The exact original RoW treatment and the native Swiss treatment both start at the incinerator gate and use the legacy mixed waste reference at about 22.9 percent water. Apply the reference-sign change once, with no mass or moisture factor. Native incinerator, recovery, ash, emission and regional assumptions differ. The archive does not characterise the site's waste composition. Do not apply this decision to the positive matte row.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The lab goggles send one kilogram of nominally dry polycarbonate to municipal incineration. Approximate incineration at the gate with native low-moisture PET and solid polystyrene treatment. The shares are derived from the fossil carbon in the published polymer repeat-unit formulae. The estimated net heating value of the blend is about 28.8 MJ/kg, compared with the JRC value of 29.6 MJ/kg for polycarbonate. The native plant and residue models supply both treatment shares. Their direct fossil CO2 is about 2.52 kg per kg treated, about nine percent below complete oxidation of ideal polycarbonate. Additives and polymer-specific trace emissions are unverified.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 30},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","RoW","kilogram"],"inventory_sha256": "ecc78b22d35db4c6a809ddc7bc58c5a5056e33734edb2ca818ce1008a8a37a45","metadata_sha256": "782c519dd3266b9ce6e5a033632e0d4c159a38ee1635d13a48fdc41e37516468","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 90,
+            "production": 1,
+            "technosphere": 30
+          },
+          "identity": [
+            "treatment of municipal solid waste, municipal incineration",
+            "municipal solid waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "ecc78b22d35db4c6a809ddc7bc58c5a5056e33734edb2ca818ce1008a8a37a45",
+          "metadata_sha256": "782c519dd3266b9ce6e5a033632e0d4c159a38ee1635d13a48fdc41e37516468",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

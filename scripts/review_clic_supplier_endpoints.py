@@ -25,6 +25,12 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    ("bp-80731b3f645aa9b2", 3881): (
+        "BAT4EVER worksheet 0.Ni row 267 uses a positive amount against a negative waste-treatment reference. "
+        "Other nickel rows use negative quantities with this supplier, as does the matte record for its "
+        "separately listed waste services. Confirm whether the positive row is a treatment credit or has the "
+        "wrong sign. Do not apply the mixed-waste treatment approval or reverse the recorded amount."
+    ),
     ("bp-434f170fb4106a3a", 2041): (
         "Wulf Table S3 sends unalloyed electric-steel dust to landfill. The archived 3.7 market also "
         "includes clinker co-processing, whereas the migrated 3.12 market uses landfill only. "

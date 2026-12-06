@@ -121,6 +121,46 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unreviewed_signs():
+    key = "bp-80731b3f645aa9b2"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    fields = ("name", "reference product", "location", "unit")
+    scopes = uvek_quality.reviewed_native_alternatives(decision)
+    assert len(scopes) == 6
+    grouped = {}
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        assert scope["exchange_match"]["amount"] < 0
+        grouped.setdefault((owner["code"], tuple(owner["identity"])), []).append(
+            {**rule(key)["source"], "type": "technosphere", **scope["exchange_match"]}
+        )
+    assert sorted(map(len, grouped.values())) == [1, 1, 2, 2]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    for (code, owner_identity), demands in grouped.items():
+        identity = dict(zip(fields, owner_identity, strict=True))
+        dataset = {
+            **identity,
+            "code": code,
+            "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+        }
+        original = foreground().replace(data=[dataset])
+        before = deepcopy(original.data)
+        converted = execute_background_migration(original, TARGET, provider, policy)
+        assert converted.succeeded, converted.report.to_json()
+        name = "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
+        for row, demand in zip(converted.value.data[0]["exchanges"][1:], demands, strict=True):
+            assert tuple(row[field] for field in fields) == (name, name, "CH", "kilogram")
+            assert row["amount"] == -demand["amount"] and row["comment"] == demand["comment"]
+        assert original.data == before
+
+        opposite = {**demands[0], "amount": -demands[0]["amount"]}
+        unreviewed = original.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], opposite]}])
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_bat4ever_petrol_purchase_uses_regional_storage_and_stays_scoped():
     key = "bp-a3c515458cd0a130"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
