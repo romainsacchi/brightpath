@@ -25488,6 +25488,18 @@ inputs and emissions. The conversion keeps the heat amounts as recorded.
 It does not add a gas-fired heat supply, claim to model a heat network,
 or change the separately modelled waste service or electricity output.
 
+Another 122 sanitary-landfill outputs use the same helper. Each exact
+source documents a positive quantity of useful heat recovered from
+landfill gas and a positive production volume. Its paired disposal
+record still carries the treatment burdens. None of these 122 heat
+records has a nonzero downstream exchange in the exact source database,
+so this is an approval for a reported heat output, not a delivered
+market or evidence of actual off-take. Eight other records were left
+blocked because output-specific generation or positive volume could not
+be established from their reference and metadata.
+`Ecoinvent 3.10 changes, sanitary landfill and net energy, p. 83 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=83>`_,
+`Doka, landfill gas energy recovery, section 6.5 <https://www.doka.ch/13_III_Landfills.pdf#page=67>`_.
+
 Steel-residue markets and recovery handoffs
 -------------------------------------------
 

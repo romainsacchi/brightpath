@@ -6496,7 +6496,8 @@ def test_cutoff_recovered_heat_uses_one_handover_and_leaves_waste_references_sep
     reviewed = {
         key: row for key, row in decisions.items() if row.get("family") == "allocated recovered heat handover"
     }
-    assert len(reviewed) == 32
+    assert len(reviewed) == 154
+    assert sum("sanitary landfill" in row["witnesses"]["source"]["identity"][0] for row in reviewed.values()) == 122
     amounts = tuple(i if i % 2 else -i for i in range(1, len(reviewed) + 1))
     fields = ("name", "reference product", "location", "unit")
     doc = foreground(
@@ -6532,6 +6533,25 @@ def test_cutoff_recovered_heat_uses_one_handover_and_leaves_waste_references_sep
         assert uvek_quality.supplier_review(resource, previous_index[identity], decisions, previous, UVEK_IMPORT_TARGET)[
             0
         ] != "keep"
+
+    unsupported = (
+        "bp-45cbaf6cbc39dba0",  # No positive production volume
+        "bp-8249139a82d3a1a0",  # No documented useful heat for this waste
+        "bp-9c5819a4b4858150",
+        "bp-b59b75e4238d6a9d",
+        "bp-d08e69b07b02ccaa",
+        "bp-d3c905c5458caf1f",
+        "bp-ea27c87716bf3a2f",
+        "bp-f5ebedbce4f710d7",
+    )
+    blocked_input = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unsupported))
+    blocked = execute_background_migration(
+        blocked_input, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive()
+    )
+    assert not blocked.succeeded and blocked.value is blocked_input and not blocked.report.changes
+    findings = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert {i.details["rule_id"] for i in findings} == set(unsupported)
+    assert {i.details["disposition"] for i in findings} == {"reject"}
 
 
 @pytest.mark.parametrize(
