@@ -85,6 +85,29 @@ def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bar
     assert not blocked.succeeded and blocked.value is mixed
 
 
+def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
+    swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
+    regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")
+    exchanges = [{**rule(key)["source"], "type": "technosphere", "amount": i} for i, key in enumerate(swiss, 1)]
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    for i, (colour, exchange) in enumerate(zip(("brown", "green", "white"), result.value.data[0]["exchanges"][1:]), 1):
+        assert exchange["name"] == f"xx Packaging glass, {colour}, at plant"
+        assert exchange["location"] == "CH" and exchange["unit"] == "kilogram" and exchange["amount"] == i
+
+    for key in regional:
+        mixed = foreground(*exchanges, {**rule(key)["source"], "type": "technosphere", "amount": 4})
+        before = deepcopy(mixed.data)
+        blocked = execute_background_migration(mixed, TARGET, catalog, policy)
+        assert not blocked.succeeded and blocked.value is mixed and mixed.data == before
+        assert any(issue.details.get("rule_id") == key for issue in blocked.report.issues)
+
+
 def test_inert_sanitary_landfill_keeps_treatment_mass_without_approving_collection():
     key = "bp-5ec1f9f7a6103c98"
     catalog = PackageCatalogProvider()

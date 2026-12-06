@@ -22435,10 +22435,14 @@ turning, or from operating a machine to manufacturing it, blocks the link.
 The glass and construction review keeps matching float glass, coated glass,
 laminated double glazing and other production processes. Markets with separate
 outbound transport can lose delivery when linked to an at-plant record.
-Cullet-free insulation stays blocked when the target uses cullet. Swiss
-packaging glass records with aggregated emissions and no visible cullet
-share remain open, as do acrylic varnish and alkyd paint links with an
-unclear reference mass for solids and solution.
+Cullet-free insulation stays blocked when the target uses cullet. Historical
+Swiss brown, green and white packaging glass each map to the corresponding
+Swiss factory output in kilograms. The mineral-use patterns distinguish the
+colours in both databases, but do not establish the recycled content or
+equivalent water and ozone impacts. The same Swiss targets are rejected for
+the rest-of-world plants, which use different electricity and raw-material
+supply. Acrylic varnish and alkyd paint links stay open where the reference
+mass for solids and solution is unclear.
 
 The waste review retains matching construction sorting and disposal processes
 for brick, glass and paint on specified surfaces. The Swiss brick market is
