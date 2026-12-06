@@ -503,13 +503,13 @@ Supplier review results
 -----------------------
 
 The review accounts for all 26,533 supplier identities in the packaged
-ecoinvent 3.12 cut-off catalog. At ``7b66672``, the route to UVEK 2025 had
+ecoinvent 3.12 cut-off catalog. At ``53adabb``, the route to UVEK 2025 had
 5,608 generally approved links, or 21.1% of that catalog. This includes
 5,121 direct links and 487 links through helpers. Of the total, 39 had
 high confidence and 5,569 had medium confidence. Another 1,218
 identities were approved for specified foregrounds, including four at
 high confidence and 1,214 at medium confidence. The audit also counts
-18,469 rejected identities, 906 pending supplier decisions, and 332
+18,485 rejected identities, 890 pending supplier decisions, and 332
 identities without a resolved link.
 
 The pre-review crosswalk at ``898ff20`` offered 24,743 direct links and
@@ -518,8 +518,8 @@ confidence approvals. Reproduce today's counts with
 ``python -m scripts.audit_uvek_2025_quality``. Use the same command with
 ``--baseline-crosswalk`` pointing to the pinned crosswalk to compare both
 versions. With ``--brightway-root`` pointing to the matching read-only
-local inventories, the audit verified 140,174 recorded inventory
-witnesses at ``7b66672``.
+local inventories, the audit verified 140,187 recorded inventory
+witnesses at ``53adabb``.
 
 For brown, green and white packaging glass from Europe excluding Germany
 and Switzerland, use the corresponding European UVEK factory inventories
