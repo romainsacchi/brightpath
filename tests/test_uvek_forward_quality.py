@@ -248,6 +248,30 @@ def test_aluminium_cladding_does_not_change_specified_glazing_or_disposal():
     } == set(keys)
 
 
+def test_tempering_and_loose_cellulose_map_to_the_material_or_service_before_installation():
+    expected = {
+        "bp-52f4644e29be42cc": ("Tempering, flat glass", "RER", 2),
+        "bp-234fbab1cab58126": ("Tempering, flat glass", "RER", 3),
+        "bp-2d36798997c7a7e8": ("Cellulose fibres (injected) (isofloc 2012)", "CH", 4),
+        "bp-cd229cf309171e99": ("Cellulose fibres (injected) (isofloc 2012)", "CH", 5),
+    }
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount}
+            for key, (_, _, amount) in expected.items()
+        )
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["amount"]) for e in converted["exchanges"][1:]] == list(expected.values())
+    assert all(e["unit"] == "kilogram" and e["reference product"] == e["name"] for e in converted["exchanges"][1:])
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

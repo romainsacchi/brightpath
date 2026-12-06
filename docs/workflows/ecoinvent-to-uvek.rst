@@ -13540,6 +13540,14 @@ away from verification. They still require a titanium metal supply.
 `KBOB/ecobau building-material inventory, table A.1 <https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf>`_,
 `Isofloc manufacturing scope, pp. 14–18 <https://www.schreinerzwei.ch/fileadmin/pdf/Daemmung/20150610-Broschuere-Oekologie-de-mail.pdf>`_.
 
+The Swiss and Rest-of-World cellulose producers use the same Isofloc
+factory inventory directly, without going through regional storage.
+The manufacturer's 2012 study separates production of bagged fibres
+from delivery, blowing and waste treatment. The UVEK name describes
+how the material is used, not an included installation service.
+Keep the loose fibre mass. The native inventory includes packaging
+and uses its own mix of waste paper and utilities.
+
 The titanium market names sponge in its boundary text. Its actual producer
 link includes vacuum arc remelting and supplies titanium metal. The CLIC
 Chinese Kroll inventory ends at sponge and still has unresolved upstream
@@ -25751,6 +25759,16 @@ with different power and heat assumptions.
 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_,
 `ecobau, concrete inventory methodology
 <https://calc.ecobau.ch/doc/Hintergrundbericht_Oekobilanzrechner_Betonsorten_v3.pdf>`_.
+
+The Rest-of-World flat-glass tempering producer and its global market
+use the native European thermal service. Both versions of the source
+service assume the same gas heating and glass offcuts. The global
+market adds no separate freight or losses. The European UVEK service
+has the same offcut requirement and uses its own gas supply and freight
+for the glass handled. It does not supply the full sheet. Keep the
+foreground's separate glass purchase and any specified delivery. The
+newer electric Swiss plant is a different model, not the one selected.
+`Swiss Federal Office of Energy, Life Cycle Assessment of Active Glass Façades, sample glass inventory <https://pubdb.bfe.admin.ch/en/publication/download/10493#page=57>`_.
 
 The cut granite market retains transport of the slab to storage. The
 corresponding factory-gate links stay blocked because the UVEK candidate

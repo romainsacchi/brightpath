@@ -93258,20 +93258,31 @@
       }
     },
     "bp-234fbab1cab58126": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["tempering, flat glass","tempering, flat glass","RER","kilogram"],"inventory_sha256": "024b2c0d9a2e2b4f61fc9216a9c8afdf635f6c73b0e895cd1e2c614b24b0989c","metadata_sha256": "2a521ca04cb5390cb7442af53948f97445297f2ab540d0effd0a5520991a2d82","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["tempering, flat glass","tempering, flat glass","RoW","kilogram"],"inventory_sha256": "6ce5e3593f49412d0680d2481817bfcf06a9938e7828726865d23c8106d31ced","metadata_sha256": "5c756bad94bef1eb253b7a5d6196b7acd375f14b1aa41ee93002dd191e0d5987","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Tempering, flat glass","Tempering, flat glass","CH","kilogram"],"inventory_sha256": "2d79d54e34536ed4007233ad76067cfeff0fa686a0b987e8008ea56c3a645827","metadata_sha256": "704b32964341a47f897666e3a11ef5dbc05b94ed92025ebd864b5dba6c76f814","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["Flat glass, uncoated, at plant","Flat glass, uncoated, at plant","RER","kilogram"],"inventory_sha256": "a0c0ce3e86246c77c768d361e522017ad68f554518bc263a18462e38eae949af","metadata_sha256": "367f8fcea07c6eb06ba7ada41b1e3932d1d09fb57449bb39ab87e1d3ce9cca1a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "tempering modern electricity versus thermal process",
-      "fingerprint": "dce5c8bb77b3d22742fd46c0f834b9a458f11fddff89365e0754aa35b27a95b5",
-      "reason": "The target is a more recent Swiss glass tempering inventory with different electricity, sheet loss and transport. The source producers use a gas-fired tempering process. The equivalent reference scope and intended proxy need confirmation.",
+      "disposition": "keep",
+      "family": "same legacy gas-fired tempering service without the full sheet",
+      "fingerprint": "7102f0a7c5d14c851bb0f5729e2d85244db519f96086e18df44b18b415f9dc91",
+      "reason": "The global service market blends the European and Rest-of-World versions of one legacy gas-fired thermal tempering model and adds no separate freight or loss. Both the source and the selected native European reference temper a positive kilogram of glass without supplying the full glass sheet. The newer Swiss electric inventory is not the same model. The native European inventory carries the same extra raw-glass allowance, its own furnace and freight for the glass throughput, and a different treatment of residues. Its throughput freight contributes about 10% of native climate change and up to 35% of the screened EF 3.1 scores. Do not count that freight as a full onward delivery service or delete the foreground glass feed. The approval is for generic thermal tempering, not a certified pane or a specified local plant. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 services, parent links, freight notes and material losses. | https://pubdb.bfe.admin.ch/en/publication/download/10493#page=57 (thermal tempering modelled separately from glass sheet in glass façade inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for tempering, flat glass","tempering, flat glass","GLO","kilogram"],"inventory_sha256": "b62b71c4e1564c9d5419208a63bba8b69ec49e793f0419fe249b933cc33bc21b","metadata_sha256": "31a5e6f305da9b641eac59d93aa78dd5c77b871d1968ac409e21a1eb3a7b12cf","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Tempering, flat glass","Tempering, flat glass","CH","kilogram"],"inventory_sha256": "2d79d54e34536ed4007233ad76067cfeff0fa686a0b987e8008ea56c3a645827","metadata_sha256": "704b32964341a47f897666e3a11ef5dbc05b94ed92025ebd864b5dba6c76f814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Tempering, flat glass","Tempering, flat glass","RER","kilogram"],"inventory_sha256": "97cf6106c2db63c759d6776af546119a33fba9a75406ac03b36c479901415635","metadata_sha256": "7992f393d53ac751929245aec42ceeb9f6f383aef51e07923e718a8f90d0e414","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -114007,10 +114018,17 @@
       }
     },
     "bp-2d36798997c7a7e8": {
-      "disposition": "pending",
-      "family": "cellulose building insulation",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Cellulose fibres (injected), at regional storage","Cellulose fibres (injected), at regional storage","CH","kilogram"],"inventory_sha256": "50a6fb904e36a90497bc4b0e989de87231ab022ae6e5def8122328fef67b4537","metadata_sha256": "8ba48b6a088f2274d09664dc852005cd2308e7213c703ab7bbeb7470779a170b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Cellulose fibres (injected) (isofloc 2012), import, at plant","Cellulose fibres (injected) (isofloc 2012), import, at plant","CH","kilogram"],"inventory_sha256": "9c7f99e27222618b668277b38a82faf32d1eebefb613529764c2ab1eb372449b","metadata_sha256": "68c5de1caf276222bf97ad8ad2590d80abb580089c2cdc4fb8e244f9856ea035","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same Isofloc loose cellulose insulation before installation",
       "fingerprint": "4adb7cdaa0b0a0ad5fa378dba0359e8a03d9c96310beed65635c1df4ee7a84a3",
-      "reason": "Both references concern recovered-paper insulation. The ecoinvent producer excludes installation explicitly. The UVEK provider is an aggregated inventory listed as injected insulation. Its installation boundary needs to be confirmed from the underlying documentation.",
+      "reason": "Both supply one positive kilogram of loose recovered-paper insulation before blowing it into a building. The source uses the Isofloc 2012 production data and excludes packaging, delivery and blowing. The UVEK inventory is the Isofloc manufacturing entry, despite the word injected in its label. The named 2012 manufacturer study separates bagged fibre production from finished-product transport, installation and waste treatment. UVEK aggregates the production with its own recovered paper mix, packaging and utilities. It is not a source for installed insulation or a guaranteed fire-retardant formulation. Keep the loose fibre mass and any separately modelled installation or delivery unchanged. Evidence: https://www.schreinerzwei.ch/fileadmin/pdf/Daemmung/20150610-Broschuere-Oekologie-de-mail.pdf#page=8 (the 2012 Isofloc results separate bagged fibre production, finished-product transport, blowing and end of life). | https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=29 (Table A.1 reports the exact Isofloc inventory under manufacturing, separately from waste treatment). | https://ecoquery.ecoinvent.org/3.9.1/undefined/dataset/273809 (source production and exclusions). | Exact signed 3.12 cut-off and UVEK 2025 production references and regional-stock supplier chain.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["cellulose fibre production","cellulose fibre","CH","kilogram"],"inventory_sha256": "bb6b982a27aac8b5a54bc239bfe9733f1395966ee7630992498bb00f603e574b","metadata_sha256": "859b1e6acf7dea97575d00100150c21aee1b2333f1716f26cc828b4525738d97","reference_outputs": [[1.0,true]]
         },
@@ -204420,18 +204438,35 @@
       }
     },
     "bp-52f4644e29be42cc": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for waste glass sheet","waste glass sheet","RoW","kilogram"],"inventory_sha256": "2c13e5e62202c12fdbb837c24f4186ffe0637a02385ff59cb198cd1151b741df","metadata_sha256": "521ed908a0ee3356c8db99ae2afde1fe1229dfa8bb32be3e5fd1400081a66813","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Tempering, flat glass","Tempering, flat glass","CH","kilogram"],"inventory_sha256": "2d79d54e34536ed4007233ad76067cfeff0fa686a0b987e8008ea56c3a645827","metadata_sha256": "704b32964341a47f897666e3a11ef5dbc05b94ed92025ebd864b5dba6c76f814","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["Flat glass, uncoated, at plant","Flat glass, uncoated, at plant","RER","kilogram"],"inventory_sha256": "a0c0ce3e86246c77c768d361e522017ad68f554518bc263a18462e38eae949af","metadata_sha256": "367f8fcea07c6eb06ba7ada41b1e3932d1d09fb57449bb39ab87e1d3ce9cca1a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for flat glass, uncoated","flat glass, uncoated","RoW","kilogram"],"inventory_sha256": "c944dc1e9afaee0840f5413d6abfb6de7139063990d124766f43dd0f91213fae","metadata_sha256": "d7cee9ed4dbdccd79dfa02a7f17071e4ee8cca2d80b08f42548340a2dd26e35b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","CA-QC","megajoule"],"inventory_sha256": "8e767774637ecd0e3deef168a08b674b8734bb533a1394374ce2b35ca48b6c5e","metadata_sha256": "5fbffe58a6c8757ea9a11e1876e3234b5a29aa403d7b3472aa2518ecbc510c38","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 43},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","RoW","megajoule"],"inventory_sha256": "0de66e85d17d376c44620c3c3605a25500f5f927034c9d51544031491e3e082e","metadata_sha256": "e4d279b127926e16dfac7fee692576aa95ac5ffd30fe89b85b5c996be953dd0b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "tempering modern electricity versus thermal process",
-      "fingerprint": "7ba5d6f909a10481679680a6ef9b64f3fe9e8e16ec3abc7ddc79cf28f34cffcc",
-      "reason": "The target is a more recent Swiss glass tempering inventory with different electricity, sheet loss and transport. The source producers use a gas-fired tempering process. The equivalent reference scope and intended proxy need confirmation.",
+      "disposition": "keep",
+      "family": "same legacy gas-fired tempering service without the full sheet",
+      "fingerprint": "2855c7e37d3b2b69e170deb690d86005e62da35989840082582d2114e5d585a0",
+      "reason": "The Rest-of-World producer is based on the same legacy European thermal tempering model with the same offcut allowance and gas-heat requirement. Both the source and the selected native European reference temper a positive kilogram of glass without supplying the full glass sheet. The newer Swiss electric inventory is not the same model. The native European inventory carries the same extra raw-glass allowance, its own furnace and freight for the glass throughput, and a different treatment of residues. Its throughput freight contributes about 10% of native climate change and up to 35% of the screened EF 3.1 scores. Do not count that freight as a full onward delivery service or delete the foreground glass feed. The approval is for generic thermal tempering, not a certified pane or a specified local plant. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 services, parent links, freight notes and material losses. | https://pubdb.bfe.admin.ch/en/publication/download/10493#page=57 (thermal tempering modelled separately from glass sheet in glass façade inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["tempering, flat glass","tempering, flat glass","RoW","kilogram"],"inventory_sha256": "6ce5e3593f49412d0680d2481817bfcf06a9938e7828726865d23c8106d31ced","metadata_sha256": "5c756bad94bef1eb253b7a5d6196b7acd375f14b1aa41ee93002dd191e0d5987","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Tempering, flat glass","Tempering, flat glass","CH","kilogram"],"inventory_sha256": "2d79d54e34536ed4007233ad76067cfeff0fa686a0b987e8008ea56c3a645827","metadata_sha256": "704b32964341a47f897666e3a11ef5dbc05b94ed92025ebd864b5dba6c76f814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Tempering, flat glass","Tempering, flat glass","RER","kilogram"],"inventory_sha256": "97cf6106c2db63c759d6776af546119a33fba9a75406ac03b36c479901415635","metadata_sha256": "7992f393d53ac751929245aec42ceeb9f6f383aef51e07923e718a8f90d0e414","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -492777,10 +492812,17 @@
       }
     },
     "bp-cd229cf309171e99": {
-      "disposition": "pending",
-      "family": "cellulose building insulation",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Cellulose fibres (injected), at regional storage","Cellulose fibres (injected), at regional storage","CH","kilogram"],"inventory_sha256": "50a6fb904e36a90497bc4b0e989de87231ab022ae6e5def8122328fef67b4537","metadata_sha256": "8ba48b6a088f2274d09664dc852005cd2308e7213c703ab7bbeb7470779a170b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Cellulose fibres (injected) (isofloc 2012), import, at plant","Cellulose fibres (injected) (isofloc 2012), import, at plant","CH","kilogram"],"inventory_sha256": "9c7f99e27222618b668277b38a82faf32d1eebefb613529764c2ab1eb372449b","metadata_sha256": "68c5de1caf276222bf97ad8ad2590d80abb580089c2cdc4fb8e244f9856ea035","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same Isofloc loose cellulose insulation before installation",
       "fingerprint": "2419c206795a34c785bea6ab9d90bcce0a5ca35b5637e986186e87e542058d8b",
-      "reason": "Both references concern recovered-paper insulation. The ecoinvent producer excludes installation explicitly. The UVEK provider is an aggregated inventory listed as injected insulation. Its installation boundary needs to be confirmed from the underlying documentation.",
+      "reason": "Both supply one positive kilogram of loose recovered-paper insulation before blowing it into a building. The source uses the Isofloc 2012 production data and excludes packaging, delivery and blowing. The UVEK inventory is the Isofloc manufacturing entry, despite the word injected in its label. The named 2012 manufacturer study separates bagged fibre production from finished-product transport, installation and waste treatment. UVEK aggregates the production with its own recovered paper mix, packaging and utilities. It is not a source for installed insulation or a guaranteed fire-retardant formulation. The Rest-of-World source extrapolates the Swiss process. The target uses Swiss instead of the source regional energy and waste treatment mixes. Keep the loose fibre mass and any separately modelled installation or delivery unchanged. Evidence: https://www.schreinerzwei.ch/fileadmin/pdf/Daemmung/20150610-Broschuere-Oekologie-de-mail.pdf#page=8 (the 2012 Isofloc results separate bagged fibre production, finished-product transport, blowing and end of life). | https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Baumaterialien_v1_3.pdf#page=29 (Table A.1 reports the exact Isofloc inventory under manufacturing, separately from waste treatment). | https://ecoquery.ecoinvent.org/3.9.1/undefined/dataset/273809 (source production and exclusions). | Exact signed 3.12 cut-off and UVEK 2025 production references and regional-stock supplier chain.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 27},"identity": ["cellulose fibre production","cellulose fibre","RoW","kilogram"],"inventory_sha256": "ea9694af135a7b70e38e55b323a3935582d689d5b672ac63b088887a80d81785","metadata_sha256": "8e5e0176775492a0c56fa845c6ef56bcf26bc871f3f1bca4daab6d8f45a1f198","reference_outputs": [[1.0,true]]
         },
