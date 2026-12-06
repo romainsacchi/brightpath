@@ -7735,7 +7735,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
         ("bp-d2eed8d56fc802f9", "assigns 20 percent water to the reference product"),
         ("bp-7b25ba9a5d7952c4", "Verify the cubic metre basis"),
-        pytest.param("bp-f367e882041a6d50", "wet sludge mass basis", id="decarbonised-water-residue"),
     ],
 )
 def test_unresolved_supplier_specification_blocks_conversion(rule_id, reason):
@@ -14539,3 +14538,46 @@ def test_tiam_drilling_waste_reuses_treatment_recipe_with_service_sign():
     assert helper["brightpath_conversion"]["recipe_id"] == "geothermal-36-drilling-waste"
     for dependency in helper["exchanges"][1:]:
         assert dependency["product"] == dependency["reference product"]
+
+
+def test_colombian_tap_water_uses_native_delivery_with_only_the_grid_exchanged():
+    exchange = {**rule("bp-b7f9e34d30f50859")["source"], "type": "technosphere", "amount": 2.25}
+    document = foreground(exchange)
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "colombia-312-tap-water-grid-correction"
+    assert parent["exchanges"][1]["amount"] == 2.25
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    production, water, peruvian_power, colombian_power = helper["exchanges"]
+    assert (production["type"], production["amount"], production["unit"]) == ("production", 1, "kilogram")
+    assert (water["name"], water["location"], water["amount"]) == (
+        "Tap water, water balance according to MoeK 2013, at user",
+        "CO",
+        1,
+    )
+    assert all(
+        (power["name"], power["unit"]) == ("Electricity, medium voltage, at grid", "kilowatt hour")
+        for power in (peruvian_power, colombian_power)
+    )
+    assert (peruvian_power["location"], colombian_power["location"]) == ("PE", "CO")
+    assert -peruvian_power["amount"] == colombian_power["amount"] == pytest.approx(0.00039)
+    assert document.data == before
+
+
+def test_regional_water_candidates_do_not_fall_back_to_generic_european_supply():
+    rejected = ("bp-0b74355701cc3d04", "bp-db195c1b804e5a53", "bp-f367e882041a6d50")
+    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in rejected))
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is document and document.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")

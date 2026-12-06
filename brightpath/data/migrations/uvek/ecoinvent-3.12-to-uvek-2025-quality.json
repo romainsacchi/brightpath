@@ -1,5 +1,108 @@
 {
   "decisions": {
+    "bp-0b74355701cc3d04": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["tap water production, direct filtration treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "57f6df3a99365521577bb7768939c746faa8dcd685ce71be44184049ae4fedae","metadata_sha256": "3ee41a591e6f0e81c5b94fef278b72ef33f02e2e4be9e4f2048238d1fd380731","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 19},"identity": ["tap water production, conventional with biological treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "6be233faa3df8af8deecc294eb93cde53a55636d143f394f6688be5361fe72bc","metadata_sha256": "be97f1920f9afc49dacfe516a00c648413c4f5d8652dd57ea4caa9a9a4c6aded","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["tap water production, underground water without treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "05ed2f6c1ce69bacdd0f503b59d6933e9e15dd44fd9d6e3b60c44300947601c9","metadata_sha256": "7c5d8f7466dce80c6515c24122b0d7de47498796de333ea3e7c924f618362f3a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["tap water production, ultrafiltration treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "0a9ec02acaab05d637f1a5c2eef97f12c53479893b0e8abc46dbb18f59dad6b2","metadata_sha256": "87a428d62302812e3212885dcb4fbf867a3810907f7ff4fae53f4eff9f75c335","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["tap water production, microstrainer treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "e548dc3dc4fdbd11beec5f7321c1a8aef4ababfe515bec57ea785ebfa413e956","metadata_sha256": "105f8aa48b6106e21a1f623e1b839b5fda51d65a9da48880b05cc351da1257eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 21},"identity": ["tap water production, conventional treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "357e401cddc2f3627bd140484fb63474a5f08ec7b3ef42e978aa2cffe3faa455","metadata_sha256": "67bbcc3e5b08738f3f6266d8142c52b0cb535936e99828e978a8b6f04237ef16","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["tap water production, artificial recharged wells","tap water","CA-QC","kilogram"],"inventory_sha256": "8729a717c0d97c67253a11476705539807ad286a6e48205b9a3f1ff3222da23b","metadata_sha256": "7d11013c20782d4fe61000a9127357ad8c1e12932ad754cb2553673c6f3875e5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["tap water production, underground water with disinfection","tap water","CA-QC","kilogram"],"inventory_sha256": "6503a943d85b9a659c41f96eee0443df29d58d4851889d1196c4ccfb19a92c00","metadata_sha256": "e7dacee3a15d684efb1191217b92ec60d185ae4586dc305053dd96ed3e4aa524","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 9},"identity": ["tap water production, underground water with chemical treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "067c1519ec6c87d300817e06eefeea2df5c09aef1065c35ba53f12165a32fa89","metadata_sha256": "7d9c5db06be104b459f551fc76d6d24e228afbb45ef6cea858a93638f715f117","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","CA","kilogram"],"inventory_sha256": "7467116fabaa3d349bc55b4ca915ba021cbef4fd711902650b7289d4834daaac","metadata_sha256": "059169d5982f298e044b35dcee427bda8e0482d9542d42031b6fda7ff3627232","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CA","kilowatt hour"],"inventory_sha256": "ce356341630ec0cfe945cf1bbfc344dbaf2e939a24abd29ff2cb05dbf86f42ed","metadata_sha256": "347e34a11174a24cf1f7955cdb46efb39b661f0c31e309372a633e9f0536319a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CA","kilowatt hour"],"inventory_sha256": "4aaca3c6df122a6fa4e451a6d908cdddfb648438322f2a701884b583d823400d","metadata_sha256": "9f1ff90f953fcdf821d0844eec0e478d692869ae0f3bf4e2f633c5ef5d94963a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["Electricity mix","Electricity mix","CA","kilowatt hour"],"inventory_sha256": "7c1f7a89f150b4100548dba979a1c9dee18693ab2161d5fd5e5b8d77efdd63c3","metadata_sha256": "bd590e15cdab607ae83b6ec9aa1b79d892ea95cd8610abd388bd6c7217f0e798","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Quebec delivered tap water without reviewed native regional supply",
+      "fingerprint": "d295673e45ceadd19314c5d8af152a631f28425a875a671f6659ec72a2c26c29",
+      "reason": "The 3.12 Quebec market delivers water from nine regional treatment activities, predominantly surface water but also groundwater and recharge, using Quebec electricity and modelling distribution loss to groundwater. The old European at-user recipe would change both the geography of water supply and the electricity supply. The native Canadian alternative has a national grid and an unspecified water withdrawal, not a Quebec distribution and water-sourcing model. No exact Quebec native water or voltage-specific grid was found. Do not treat the national or European supplier as reviewed Quebec water. Evidence: exact local inventories and https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["market for tap water","tap water","CA-QC","kilogram"],"inventory_sha256": "ea70aa08928bcd1bcd920c7b06f4603d5b1d6c0c5f06f2578776791b7130b5e9","metadata_sha256": "2c0c58d5ba4b9ac4673d623599f0036dc4433f96b9873455804270fc3a7a6d81","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-b7f9e34d30f50859": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["tap water production, direct filtration treatment","tap water","CO","kilogram"],"inventory_sha256": "c76f0eacb4e463bd2ec356ff11daad0f3955b844d43911c3202e2ca0e270de0b","metadata_sha256": "d23fd63da9f3f6379c879677ab04c994c4ad074dcd72b8f78b79c9068b6738fd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 17},"identity": ["tap water production, conventional treatment","tap water","CO","kilogram"],"inventory_sha256": "a9d06d233a449a1fcaf9971499ced21dfe921cc1ba3fa3ef99b56d81fd7b348d","metadata_sha256": "b8c5486eeb58684a650f9f26dada5713d92f1724e9cfac83209616d353c009dc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["tap water production, underground water with disinfection","tap water","CO","kilogram"],"inventory_sha256": "67677c11b30630d0fdf45b86e41df0a777f106491c7f64f093a56ba59c78a196","metadata_sha256": "2741600cc019fc22452e04a51a171f86204e8ef00fb46e787a5c9f5541f14831","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["tap water production, underground water without treatment","tap water","CO","kilogram"],"inventory_sha256": "e981461a55a0723aaec864520b6d5cec15bb616eeb70b6a76a7df66f808a36d2","metadata_sha256": "aba4d820ca5981377523c3141467493752658ae06cf4fce20c8687742b8649e1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 19},"identity": ["tap water production, conventional with biological treatment","tap water","CO","kilogram"],"inventory_sha256": "0fc2aee1283874d97c452ca8f8ab54bdc4e5400420ff70e59d32393d78bb2cae","metadata_sha256": "836bd7a8b697fed4e9c594bdef85777553b4041f2851253091eeb475c88f23d3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","CO","kilogram"],"inventory_sha256": "c08b2add37bcd16fcab49d2e0c8f9db677c91fae33f505913f0f6e4df1009ea5","metadata_sha256": "076b88c1d8592ebbedf6bab8cd84db504972ba4e908938a191e89a08873c9289","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CO","kilowatt hour"],"inventory_sha256": "8ecd03d3f0022c693392207706ef07b8d20c840e5e58c4d6f97f63086d599e57","metadata_sha256": "7b2afc6eb2e8fef127cff44071a218a42cc186e7b0c2db3bbc96543f925f670e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CO","kilowatt hour"],"inventory_sha256": "be23df2e530f5f427a0e1e50e86f1b5c838d03d676b787043486b1c85b9281b0","metadata_sha256": "9fc0940d151ade7a576585050ec2c303435f5f34bb6c29d92500a817574edd24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Electricity mix","Electricity mix","CO","kilowatt hour"],"inventory_sha256": "5ffae50a43835886a2331419440aade118d9ddf0674c4846536eba3f4b6b0c34","metadata_sha256": "f8ec131ff94ee4193ec96b47f0e4f5635a7e27d587bc2fdf0eab3f2662bbf2eb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","PE","kilowatt hour"],"inventory_sha256": "796dc6c3a34622115c53a76d308d468cc16b98b9fb0e301feafe0191beb21f02","metadata_sha256": "c9c15c3a649868b6dc098c23b05f5e6221ad2a2fa48e4b70fbaafa685280826d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","PE","kilowatt hour"],"inventory_sha256": "37d52256eaa6b63919b9388556e27d125f0f2afedbb6629d093249c436fdf1d8","metadata_sha256": "8b953f8269026a3aad775fffa9bcf8f0b8b249e7d29d410bc3bcc1adb228c2ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Electricity mix","Electricity mix","PE","kilowatt hour"],"inventory_sha256": "1ec1ebdca5f8e392141b59c2f5a13ac46906de3dc96a0261aa71c7bef9d8cffd","metadata_sha256": "1564e1b1618b13333e9d126c5340e267c835d895f3dbe851e8bc3cffbf7595e1","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Colombian delivered tap water with native grid correction",
+      "fingerprint": "629a89876b95db94f51714d91724d1a0563fdbce2a59def6b7c406f0c656094b",
+      "reason": "The exact Colombian 3.12 market supplies municipal tap water at the user, including distribution. The native Colombian UVEK at-user inventory preserves that product and already includes treatment, pumping and network. Its only direct grid input links to Peru. Keep one kilogram of the native Colombian supply, subtract its exact Peruvian medium-voltage electricity input and add the same quantity of the separately verified Colombian medium-voltage grid supply. That quantity comes entirely from UVEK. Do not add a second network or use source inventory amounts. The generic UVEK treatment, generation technology proxies, and water withdrawal and return flows do not reproduce the Colombian plant mix or named river and groundwater flows of the source. Evidence: Exact local source and target records, including the two national grid chains and the original UVEK power link. | https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades). | https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31 (regionalised tap-water methodology).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for tap water","tap water","CO","kilogram"],"inventory_sha256": "44f59aad493bbd1b8a8e70cfcff43f305a8b2f7b1a03b9b004fdb817876d14cb","metadata_sha256": "6e5ddcb5d77c8fee5eb9d27cc5859332ff1e85821da177637ea6443489e81219","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-db195c1b804e5a53": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["tap water production, conventional treatment","tap water","PE","kilogram"],"inventory_sha256": "fa815fc8bf82a582846dfab7a96530a9bf8d33cd5b1ffadc60e42dbaa6377a57","metadata_sha256": "4cce3aac7cbe6efd3bcc2fcc6f5b0344e8e60f5b07f7f9f7e4d66b1083b52059","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["tap water production, direct filtration treatment","tap water","PE","kilogram"],"inventory_sha256": "19e782dc120d985af231855613f0ef98eb34400ce03e638c5fc92b1934f36dde","metadata_sha256": "f51bca41b5a0b7736a16f82b0a043c4a4773a0301b19a758cd2b936f5449aa81","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","CO","kilogram"],"inventory_sha256": "c08b2add37bcd16fcab49d2e0c8f9db677c91fae33f505913f0f6e4df1009ea5","metadata_sha256": "076b88c1d8592ebbedf6bab8cd84db504972ba4e908938a191e89a08873c9289","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","PE","kilowatt hour"],"inventory_sha256": "796dc6c3a34622115c53a76d308d468cc16b98b9fb0e301feafe0191beb21f02","metadata_sha256": "c9c15c3a649868b6dc098c23b05f5e6221ad2a2fa48e4b70fbaafa685280826d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","PE","kilowatt hour"],"inventory_sha256": "37d52256eaa6b63919b9388556e27d125f0f2afedbb6629d093249c436fdf1d8","metadata_sha256": "8b953f8269026a3aad775fffa9bcf8f0b8b249e7d29d410bc3bcc1adb228c2ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Electricity mix","Electricity mix","PE","kilowatt hour"],"inventory_sha256": "1ec1ebdca5f8e392141b59c2f5a13ac46906de3dc96a0261aa71c7bef9d8cffd","metadata_sha256": "1564e1b1618b13333e9d126c5340e267c835d895f3dbe851e8bc3cffbf7595e1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Peruvian delivered tap water without reviewed native regional supply",
+      "fingerprint": "6208cdc4a7b04d0a7de790a23a91f06e2c21e4d3ec924df0f68c53dfc23196ec",
+      "reason": "The 3.12 Peru market delivers tap water from two conventional surface-water treatment routes and includes Peruvian electricity, distribution and leakage. The old European at-user recipe is not Peruvian supply. The native at-user record labelled Colombia happens to use Peruvian grid electricity. That electricity link does not make it a Peruvian water supply or establish Peruvian withdrawal and return flows. No native Peru tap-water record was found. Do not use Colombian or European tap water or substitute desalinated or plant-gate water. Evidence: exact local inventories and https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for tap water","tap water","PE","kilogram"],"inventory_sha256": "a79bfe1b44144570eee7b7b6c42e52b0ddd43cdbd4dc93e43031c13cd00fbbb5","metadata_sha256": "807c3c9780dfd646de7ef782be29b6d5eb00fa6c9b520a072bafed4a8ff23748","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-2c2bc6ea684a72c4": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","AL","kilogram"],"inventory_sha256": "a613c804d66a155e199515a6d72dae73de4f4349bebfc8c2eb554558d49f30ef","metadata_sha256": "094a31db388ec97eed44260e348df77ef417a55f8cdf7cce95e11f73dc3e08cf","reference_outputs": [[-1.0,true]],"role": "source"
@@ -569455,25 +569558,15 @@
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for decarbonising waste","decarbonising waste","RoW","kilogram"],"inventory_sha256": "220d87263122d19c2a62e7f6d44a88cc3dcca39d0b4a7a1e1b72faab46b6bf49","metadata_sha256": "16ce9ebd270f5d45938ec78da387db88b973cfce57f942cbee39bda28f3fd1f5","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["market for wastewater, unpolluted","wastewater, unpolluted","RoW","cubic meter"],"inventory_sha256": "29fc4d401dcab2ec41d0b3d7ae0c22b0cfaa2205e80b26e21b4423bd818797ba","metadata_sha256": "4b056934fdc9649b70cd049cde6b934115732b7c1840b95e93df28422cb7d87a","reference_outputs": [[-1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 56},"identity": ["treatment of decarbonising waste, residual material landfill","decarbonising waste","RoW","kilogram"],"inventory_sha256": "2e9845121b32d5ac7f0d3580558d8498d5d8e399dc5e7cd81ca0f1b29319f570","metadata_sha256": "ff0bc462c27946db22b6d16d2e8d05acc7837ff82b04227a9bfc8c751cc39a06","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 84},"identity": ["treatment of wastewater, unpolluted, wastewater treatment","wastewater, unpolluted","RoW","cubic meter"],"inventory_sha256": "fb0daef96a6b9c3abfa1728a16225d3ef997809e1911a1a972f9b74325550732","metadata_sha256": "c472543fa499d101cdf2a5b5b112a53cf0300a32ed3002b5d93145b3dfb515a4","reference_outputs": [[-1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 2},"identity": ["Disposal, decarbonising waste, 30% water, to residual material landfill","Disposal, decarbonising waste, 30% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "52da42107a6e8a7e7ca049ce943aaf7949f389db984a43a2a317bb76b4a9bed4","metadata_sha256": "1277a5fefdb2164ef7f3d3d452c87b2a171562ec310a16739ac3d307ab69fdfc","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 3","Wastewater treatment plant, class 3","CH","unit"],"inventory_sha256": "fd273cd0f91bd0524a7fbc0e4e1faa1988ddcc04da5947a8b0fc1f03efcdc024","metadata_sha256": "04981f64904c11123a8a535cbb725a4cf48b46371b32964eaea9bc72283e8efb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "water-treatment-residue-basis",
+      "disposition": "reject",
+      "family": "Spanish decarbonised water without equivalent operating and waste boundary",
       "fingerprint": "fcb730f2944951b571bccd95abc351ce76dfec0e677902f30d09b06af02dab80",
-      "reason": "Both produce decarbonised surface water using corresponding treatment chemicals, and the source market adds no delivery. However, the models assign very different amounts of decarbonising residue to residual landfill and treat electricity differently. Confirm the wet sludge mass basis and what the two residue exchanges represent before approving this match.",
+      "reason": "Both candidates produce the correct grade of industrial water at the plant gate. However, both residue treatment inventories use the same wet carbonate-rich waste basis, so a wet-versus-dry conversion cannot explain the difference. The source assigns over three orders of magnitude more residue to landfill and includes a separate market for the disposal and freight of that residue. Its residue amount is an estimate borrowed from the deionised-water inventory, not a measured Spanish load. The European target also has no direct operating electricity input. The evidence does not establish equivalent coverage of operating electricity and residue handling for unrestricted use of this water producer. Reject this direct candidate, not the separately approved exact CLIC market uses. Evidence: exact source and target producers and residue treatment chain and https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["water production, decarbonised","water, decarbonised","ES","kilogram"],"inventory_sha256": "dd98ddd1ff8ae698a7134c2fc95395166f40104abc2527fc48604a0b45a2a3f9","metadata_sha256": "849070d6b8001b043bd00d1e71ec39dc101868e95d537ddd75ca1298e56443c4","reference_outputs": [[1.0,true]]
         },

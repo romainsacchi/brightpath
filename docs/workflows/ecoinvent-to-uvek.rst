@@ -27170,3 +27170,32 @@ ammonium sulfide supplier. Keep the original exchange blocked until
 its intent is confirmed.
 `RAWCLIC tungsten workbook, PR1_WC_CN row 53 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
+The Colombian 3.12 tap-water market now uses a focused helper. The
+native Colombian UVEK water inventory already includes treatment,
+pumping and delivery. Its electricity exchange points to Peru. The
+helper removes that exact UVEK electricity demand and adds the same
+quantity of verified Colombian electricity at the same voltage. It
+does not add a second water network or change the foreground's water
+demand. This is a medium-confidence match for delivered municipal tap
+water, not a reproduction of Colombian plant shares, source-specific
+water withdrawals or groundwater returns.
+
+The older European tap-water proxies are explicitly rejected for the
+Quebec and Peruvian 3.12 markets. The native Canadian dataset uses the
+national grid and does not represent Quebec's water sources or
+electricity. No native Peruvian tap-water dataset was found. Its use
+cannot be inferred from a Peruvian electricity link in a Colombian
+water inventory. This keeps the three tap-water rows in CLIC 4539
+blocked rather than silently switching them to European water.
+
+The Spanish decarbonised-water producer and its European candidate
+supply the same grade at the plant gate, but do not cover residue
+handling and operating electricity in an equivalent way. Both
+residue landfill datasets use the same 30%-water basis. This rules
+out wet versus dry mass as an explanation for the much larger
+estimated residue load modelled in the source. The direct producer
+link is rejected for unrestricted use. The separate, exact CLIC
+market approvals are unchanged.
+`ecoinvent water-supply module <https://support.ecoinvent.org/water-supply>`_,
+`IEA PVPS regionalised water accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31>`_.
