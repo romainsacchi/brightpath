@@ -2048,6 +2048,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
         (4781, 6982, [1, 6], ["calcium fluoride coproduct", "P507"]),
+        (4951, 7152, [3], ["displaced supplier or mix"]),
     ],
 )
 def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, publication, exchange_indices, reasons):

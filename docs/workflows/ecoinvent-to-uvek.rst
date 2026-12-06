@@ -4499,7 +4499,22 @@ before it can support a product-level release factor. A production
 credit still needs grade-specific throughput and a material and carbon balance that tracks
 the reductant and coproducts. This link remains the sole observed gap for
 the soda-ash strontium carbonate inventory and four dependent inventories
-(4948, 4949, 4951, 4952 and 4953).
+(4948, 4949, 4951, 4952 and 4953). The audit and runtime now identify it
+as a question about the displaced supplier and recovered grade, separate
+from the approved positive sodium sulfite purchases.
+
+The exact ecoinvent market combines dedicated sodium sulfide production
+and the strontium carbonate coproduct. In the supplier-only EF 3.1 screen,
+the latter contributes about 97% of freshwater ecotoxicity and 27% of
+climate change. Its direct strontium release accounts for almost all of
+that branch's ecotoxicity score. Replacing the whole market with dedicated
+production would change what the model credits. A recent sodium sulfate
+upcycling study uses sulfide as an internal intermediate and reports the
+inventory per kilogram of soda ash, not a sold sodium sulfide product.
+It does not establish an independent displaced supplier.
+`Ecoinvent strontium carbonate coproduct documentation <https://ecoquery.ecoinvent.org/3.9.1/cutoff/dataset/24969>`_,
+`Sodium sulfate upcycling, life-cycle assessment boundary <https://doi.org/10.1038/s41467-026-72286-y>`_.
+
 `UNIDO inorganic chemicals report, sodium sulphide section <https://www.unido.org/publications/ot/9637308/pdf>`_,
 `Ningxia Aos Chemical environmental assessment, sections 2.4.1 and 2.5.1 <https://www.nxzw.gov.cn/zwgk/bmxxgkml/ssthjj/fdzdgknr_49584/jsxmhjyxpj_49608/202410/P020241010601816325541.pdf>`_,
 `Qinghai Leqing expansion assessment, Tables 4-10 to 4-12 and 4-15 to 4-18 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf>`_,

@@ -2728,6 +2728,41 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "basis": "The RAWCLIC strontium workbook labels the negative 0.5 kg exchange a substitution credit for recovered sodium sulfide. The exact ecoinvent market is on an active Na2S mass basis and includes dedicated primary production and the coproduct from strontium carbonate. The recorded credit is close to the theoretical dry coproduct yield, but the workbook gives no assay or documentation of the supply that it physically displaces. A read-only EF 3.1 comparison shows the strontium coproduct route contributes about 97% of the market freshwater ecotoxicity score and 27% of its climate score. Replacing the entire credit with dedicated primary production would change its boundary and impact profile. Do not reuse the positive sodium sulfite mapping or infer this credit from the ingredient mass alone. Resolve the recovered grade and specify a defensible displaced supplier or mix.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (PR1_SrCO3_GLO row 33, negative substitution credit)",
+        "https://ecoquery.ecoinvent.org/3.9.1/cutoff/dataset/24969 (strontium carbonate route and coproduct)",
+        "https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Sulfide.pdf#page=2 (commercial hydrated flakes from strontium carbonate)",
+        "Exact local ecoinvent 3.12 cut-off market and independent read-only EF 3.1 comparison of both producing branches; same functional unit, excluding the CLIC foreground."
+      ],
+      "archived_identity": [
+        "market for sodium sulfide",
+        "sodium sulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.5,
+      "links": [
+        {
+          "consumer_id": 4951,
+          "consumer_publication": 7152,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0627",
+            "identity": [
+              "strontium carbonate production, soda ash route, with sodium sulfide coproduct",
+              "strontium carbonate",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "basis": "The exact 0.045 g dose per kilogram of refined copper is gelatin in the matching TianGong NGL copper inventory. The same tonne-to-kilogram conversion reproduces the surrounding fluxes, acids, utilities and several emissions in the RAWCLIC workbook. This organic chemical basket is not a technical gelatin supply. A dedicated inventory still needs a suitable technical grade, feedstock, allocation and wastewater treatment.",
       "evidence": [
         "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (NGL secondary copper inventory, per tonne of refined copper)",
