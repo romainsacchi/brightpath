@@ -137329,14 +137329,14 @@
       }
     },
     "bp-3ad5dd86fa355199": {
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "c358f8b149954bd1f3fa69e914b07d30bc5f280f129b618835de140a582b9d66",
-      "reason": "The source specifies planting without prior tillage. The UVEK two-row planter does not specify use on untilled ground. Evidence is needed on the planter setup and the soil preparation boundary.",
+      "reason": "The source requires no till planter operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by no till planter","planting, by no till planter","US","hectare"],"inventory_sha256": "5b3679bd33e724b43e2ad0f3158158dab1af59b1c66d709a1a3601eede501164","metadata_sha256": "933a4723e171a4b4d166bbfdbaefa1a4180ef56407fa6699d6bf04958bcbf663","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by no till planter","planting, by no till planter","US","hectare"],"inventory_sha256":"5b3679bd33e724b43e2ad0f3158158dab1af59b1c66d709a1a3601eede501164","metadata_sha256":"933a4723e171a4b4d166bbfdbaefa1a4180ef56407fa6699d6bf04958bcbf663","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -138904,17 +138904,17 @@
     },
     "bp-3b891dcb97531d0d": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by no till drill","planting, by no till drill","US","hectare"],"inventory_sha256": "4e322ce3f59e2505c030e5fd4bd72c6559cc6bc436756415e9b6eb379902a639","metadata_sha256": "2e651bad3e911608023b7a83be95f01d39feb4e8553f7d0ab63c964f2a6380b6","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by no till drill","planting, by no till drill","US","hectare"],"inventory_sha256":"4e322ce3f59e2505c030e5fd4bd72c6559cc6bc436756415e9b6eb379902a639","metadata_sha256":"2e651bad3e911608023b7a83be95f01d39feb4e8553f7d0ab63c964f2a6380b6","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "3fab1facb65aff28a6ae71178c7d8ecc496f87d6205e4951a55aaacd57f45dbc",
-      "reason": "The source specifies planting without prior tillage. The UVEK two-row planter does not specify use on untilled ground. Evidence is needed on the planter setup and the soil preparation boundary.",
+      "reason": "The global market passes one hectare from the US service without delivery or losses. The source requires no till drill operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for planting, by no till drill","planting, by no till drill","GLO","hectare"],"inventory_sha256": "1b9186807a1f53952aec0028145ea4f22ee0ca74b3bf526e3ffb71b9eb58b1d8","metadata_sha256": "0ae29999fe7d700b8252415a04a3e7086fab7ffc6332df4402278aad7304d0cb","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for planting, by no till drill","planting, by no till drill","GLO","hectare"],"inventory_sha256":"1b9186807a1f53952aec0028145ea4f22ee0ca74b3bf526e3ffb71b9eb58b1d8","metadata_sha256":"0ae29999fe7d700b8252415a04a3e7086fab7ffc6332df4402278aad7304d0cb","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -158528,14 +158528,15 @@
       }
     },
     "bp-43950d543b8b5327": {
-      "disposition": "pending",
-      "family": "planting method and included operations",
-      "fingerprint": "e0c26ada77479fa7fad00bfc2ba4fcf6bff86c0ad5a6579604dbfd2626d53602",
-      "reason": "The source specifies row crop planter for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "ordinary planting or sowing excludes seed",
+      "fingerprint": "6dc64ee65558fa16f4277023412459de7507359a04a34bce2d510e579f4c4eec",
+      "reason": "Use the Swiss two-row planter for generic row planting. Both cover one hectare planted, including machinery, shelter, diesel and operation emissions, without planting material or an added field operation. The smaller crew-operated native model uses about 6.4 times as much diesel per hectare. The Swiss operation is not a regional fuel mix or a model of a specified machine width, fuel rate or conservation-tillage practice. Preserve the signed hectare amount and leave seed and other field operations separate. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by row crop planter","planting, by row crop planter","US","hectare"],"inventory_sha256": "35cd05f331a0597d706ab8066549a94c7e83ae3241d0eb3bcd261bba5464e800","metadata_sha256": "c08fe9385273a62e423e36b9db339d6452f217e1728d6679d93c33fdeec6543d","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by row crop planter","planting, by row crop planter","US","hectare"],"inventory_sha256":"35cd05f331a0597d706ab8066549a94c7e83ae3241d0eb3bcd261bba5464e800","metadata_sha256":"c08fe9385273a62e423e36b9db339d6452f217e1728d6679d93c33fdeec6543d","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -314148,18 +314149,19 @@
       }
     },
     "bp-855e96a730ffa1dd": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by row crop planter","planting, by row crop planter","US","hectare"],"inventory_sha256": "35cd05f331a0597d706ab8066549a94c7e83ae3241d0eb3bcd261bba5464e800","metadata_sha256": "c08fe9385273a62e423e36b9db339d6452f217e1728d6679d93c33fdeec6543d","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by row crop planter","planting, by row crop planter","US","hectare"],"inventory_sha256":"35cd05f331a0597d706ab8066549a94c7e83ae3241d0eb3bcd261bba5464e800","metadata_sha256":"c08fe9385273a62e423e36b9db339d6452f217e1728d6679d93c33fdeec6543d","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "planting method and included operations",
-      "fingerprint": "ce83a6f3352bc55c25f5941225b5cbfa3a13b6ab2455de5792d0f276c1108f0b",
-      "reason": "The source specifies row crop planter for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "disposition": "keep",
+      "family": "ordinary planting or sowing excludes seed",
+      "fingerprint": "be22f97dcc75404f10da771732d4b49e7a8da59abbd8192084066e178fd044eb",
+      "reason": "The global market passes one hectare from the US service without delivery or losses. Use the Swiss two-row planter for generic row planting. Both cover one hectare planted, including machinery, shelter, diesel and operation emissions, without planting material or an added field operation. The smaller crew-operated native model uses about 6.4 times as much diesel per hectare. The Swiss operation is not a regional fuel mix or a model of a specified machine width, fuel rate or conservation-tillage practice. Preserve the signed hectare amount and leave seed and other field operations separate. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for planting, by row crop planter","planting, by row crop planter","GLO","hectare"],"inventory_sha256": "e494874a996676041155aebde6b04de76f264a7c676d89d9f244af17b5fa35e2","metadata_sha256": "9752101157dd1879e79169278ed90b781032896c867cccc9d25dc5b1359db65e","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for planting, by row crop planter","planting, by row crop planter","GLO","hectare"],"inventory_sha256":"e494874a996676041155aebde6b04de76f264a7c676d89d9f244af17b5fa35e2","metadata_sha256":"9752101157dd1879e79169278ed90b781032896c867cccc9d25dc5b1359db65e","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -319858,17 +319860,17 @@
     },
     "bp-881629da969a1724": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by ridge planter","planting, by ridge planter","US","hectare"],"inventory_sha256": "237ba7fda2043dc2556cfccbff399da8a8b518ed10bb6cddb9a1100a36c135ce","metadata_sha256": "3c5aad522ce06cfc29026b367ff79c14fae5a11b3801e9912076453bc16f94b1","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by ridge planter","planting, by ridge planter","US","hectare"],"inventory_sha256":"237ba7fda2043dc2556cfccbff399da8a8b518ed10bb6cddb9a1100a36c135ce","metadata_sha256":"3c5aad522ce06cfc29026b367ff79c14fae5a11b3801e9912076453bc16f94b1","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "7e6209f912ef12bf5c0eda890bd8d511d59be133bc3f5d2f943dd3c6e0a0ded9",
-      "reason": "The source specifies ridge planter for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "reason": "The global market passes one hectare from the US service without delivery or losses. The source requires ridge planter operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for planting, by ridge planter","planting, by ridge planter","GLO","hectare"],"inventory_sha256": "1c35f918c38452096547b0c0e427c515fb28f3ce45db13e3a36b86be6bf6a14b","metadata_sha256": "8280d27c30dac8750522474a513bb0a65248b236debd92591d40a0999018f8c3","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for planting, by ridge planter","planting, by ridge planter","GLO","hectare"],"inventory_sha256":"1c35f918c38452096547b0c0e427c515fb28f3ce45db13e3a36b86be6bf6a14b","metadata_sha256":"8280d27c30dac8750522474a513bb0a65248b236debd92591d40a0999018f8c3","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -445215,14 +445217,19 @@
       }
     },
     "bp-bf30e6595bc708a7": {
-      "disposition": "pending",
-      "family": "planting method and included operations",
-      "fingerprint": "a8fad49d0e255ed832ea1fb5e5c9c727b3fe8771b04d0ce323a6a7331a24be1c",
-      "reason": "The source specifies drill for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "ordinary planting or sowing excludes seed",
+      "fingerprint": "b3c2814fd5d6a59204ffc85df2afce34b3c13f97f44c536a73f70c526b415157",
+      "reason": "Use the Swiss three-metre seeder rather than the two-row planter. Both plant a hectare by machine and exclude seed, tillage and separate fertilizer application. The Swiss diesel demand per hectare is about six percent lower. The Swiss operation is not a regional fuel mix or a model of a specified machine width, fuel rate or conservation-tillage practice. Preserve the signed hectare amount and leave seed and other field operations separate. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by drill","planting, by drill","US","hectare"],"inventory_sha256": "fe76eafdc0e09821533d4ec5f191b9aa8f018ae092a200362dab6856b2e4f96f","metadata_sha256": "b171ccc1a6ee885d9aec4ebf8c2bcb4d22d17c15131966f5f93b4c9fed711fd5","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by drill","planting, by drill","US","hectare"],"inventory_sha256":"fe76eafdc0e09821533d4ec5f191b9aa8f018ae092a200362dab6856b2e4f96f","metadata_sha256":"b171ccc1a6ee885d9aec4ebf8c2bcb4d22d17c15131966f5f93b4c9fed711fd5","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Sowing","Sowing","CH","hectare"],"inventory_sha256":"9722e6e8bbf4e2b2b32ef05e97ccb3983a5f8e3d908351bc3acdd56f9c1a032f","metadata_sha256":"4dc078c3291f4a814672afef327a57a47838d97315f83e38245eefbab0119f2a","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -467292,18 +467299,21 @@
       }
     },
     "bp-c8934fe42eafc4e7": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by drill","planting, by drill","US","hectare"],"inventory_sha256": "fe76eafdc0e09821533d4ec5f191b9aa8f018ae092a200362dab6856b2e4f96f","metadata_sha256": "b171ccc1a6ee885d9aec4ebf8c2bcb4d22d17c15131966f5f93b4c9fed711fd5","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by drill","planting, by drill","US","hectare"],"inventory_sha256":"fe76eafdc0e09821533d4ec5f191b9aa8f018ae092a200362dab6856b2e4f96f","metadata_sha256":"b171ccc1a6ee885d9aec4ebf8c2bcb4d22d17c15131966f5f93b4c9fed711fd5","reference_outputs":[[1.0,true]],"role":"source"
+        },
+        {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]],"role":"target"
         }
       ],
-      "disposition": "pending",
-      "family": "planting method and included operations",
-      "fingerprint": "3f350a8b3761b14c35935cbf00693ce8a2fae8d5bcddcb464c20913a6f6b8b10",
-      "reason": "The source specifies drill for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "disposition": "keep",
+      "family": "ordinary planting or sowing excludes seed",
+      "fingerprint": "69daae03f74568c9338c6f3da6bb764885cf587ef73d9b97f138c632e02af1eb",
+      "reason": "The global market passes one hectare from the US service without delivery or losses. Use the Swiss three-metre seeder rather than the two-row planter. Both plant a hectare by machine and exclude seed, tillage and separate fertilizer application. The Swiss diesel demand per hectare is about six percent lower. The Swiss operation is not a regional fuel mix or a model of a specified machine width, fuel rate or conservation-tillage practice. Preserve the signed hectare amount and leave seed and other field operations separate. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for planting, by drill","planting, by drill","GLO","hectare"],"inventory_sha256": "ea90468440dbb2a2e53398cadf8da378f72f6c4e8d051784a60691a2f02c7c87","metadata_sha256": "d21453fe20f04abd79430110deab29c72921ceb5087476b3fe69034e1225c279","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for planting, by drill","planting, by drill","GLO","hectare"],"inventory_sha256":"ea90468440dbb2a2e53398cadf8da378f72f6c4e8d051784a60691a2f02c7c87","metadata_sha256":"d21453fe20f04abd79430110deab29c72921ceb5087476b3fe69034e1225c279","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Sowing","Sowing","CH","hectare"],"inventory_sha256":"9722e6e8bbf4e2b2b32ef05e97ccb3983a5f8e3d908351bc3acdd56f9c1a032f","metadata_sha256":"4dc078c3291f4a814672afef327a57a47838d97315f83e38245eefbab0119f2a","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -469341,14 +469351,14 @@
       }
     },
     "bp-c980781e54b85738": {
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "4204f7e1eebe82eef4657b910d3250b36401f06b0e14cf124d0bafe5a7a537a1",
-      "reason": "The source specifies ridge planter for planting one hectare. The UVEK two-row crew-operated planter needs evidence for the same seed placement and field conditions.",
+      "reason": "The source requires ridge planter operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by ridge planter","planting, by ridge planter","US","hectare"],"inventory_sha256": "237ba7fda2043dc2556cfccbff399da8a8b518ed10bb6cddb9a1100a36c135ce","metadata_sha256": "3c5aad522ce06cfc29026b367ff79c14fae5a11b3801e9912076453bc16f94b1","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by ridge planter","planting, by ridge planter","US","hectare"],"inventory_sha256":"237ba7fda2043dc2556cfccbff399da8a8b518ed10bb6cddb9a1100a36c135ce","metadata_sha256":"3c5aad522ce06cfc29026b367ff79c14fae5a11b3801e9912076453bc16f94b1","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -484763,14 +484773,14 @@
       }
     },
     "bp-d0ad25c2106b2991": {
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "4fec703b46669545ced8f92c6e3758842b5b774a9086e97ea3e72d303222e56f",
-      "reason": "The source specifies planting without prior tillage. The UVEK two-row planter does not specify use on untilled ground. Evidence is needed on the planter setup and the soil preparation boundary.",
+      "reason": "The source requires no till drill operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by no till drill","planting, by no till drill","US","hectare"],"inventory_sha256": "4e322ce3f59e2505c030e5fd4bd72c6559cc6bc436756415e9b6eb379902a639","metadata_sha256": "2e651bad3e911608023b7a83be95f01d39feb4e8553f7d0ab63c964f2a6380b6","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by no till drill","planting, by no till drill","US","hectare"],"inventory_sha256":"4e322ce3f59e2505c030e5fd4bd72c6559cc6bc436756415e9b6eb379902a639","metadata_sha256":"2e651bad3e911608023b7a83be95f01d39feb4e8553f7d0ab63c964f2a6380b6","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -496557,17 +496567,17 @@
     },
     "bp-d635d4d3d790d20b": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["planting, by no till planter","planting, by no till planter","US","hectare"],"inventory_sha256": "5b3679bd33e724b43e2ad0f3158158dab1af59b1c66d709a1a3601eede501164","metadata_sha256": "933a4723e171a4b4d166bbfdbaefa1a4180ef56407fa6699d6bf04958bcbf663","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"biosphere":21,"production":1,"technosphere":4},"identity":["planting, by no till planter","planting, by no till planter","US","hectare"],"inventory_sha256":"5b3679bd33e724b43e2ad0f3158158dab1af59b1c66d709a1a3601eede501164","metadata_sha256":"933a4723e171a4b4d166bbfdbaefa1a4180ef56407fa6699d6bf04958bcbf663","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "planting method and included operations",
+      "disposition": "reject",
+      "family": "ordinary planter does not preserve ridge or no-till operation",
       "fingerprint": "6e8423d5fcf1df6d096ac09082a2723c1eb7dbc5c0f5331ff9a0f25f6a05f499",
-      "reason": "The source specifies planting without prior tillage. The UVEK two-row planter does not specify use on untilled ground. Evidence is needed on the planter setup and the soil preparation boundary.",
+      "reason": "The global market passes one hectare from the US service without delivery or losses. The source requires no till planter operation for a positive hectare, but UVEK documents ordinary two-row planting and three-metre sowing only. The generic native machinery does not establish that the operation preserves the source soil or seedbed conditions. Reject that substitution without adding tillage, starter fertilizer or seed. The appropriate machinery and field operation would need separate review. Evidence: Exact read-only ecoinvent 3.12 cut-off field operations and UVEK 2025 planting or sowing inventory. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.10/Change%20Report%20v3.10%20-%2020231214.pdf#page=92 (separate hectare planting services). | https://directives.nrcs.usda.gov/sites/default/files2/1757514418/Subpart%20D%20%E2%80%93%20Land%20Use%20and%20Treatment%20Classes.pdf#page=7 (distinction between no-till and ridge-till).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for planting, by no till planter","planting, by no till planter","GLO","hectare"],"inventory_sha256": "8569d78c288fae1cc52d9301f2f3ba7dda5cf5385d1b8a7cf553e39065469aa6","metadata_sha256": "ff80c1cc0b1a98b039281bba30d87be347c637172443941a4d78ef99d06cd06b","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for planting, by no till planter","planting, by no till planter","GLO","hectare"],"inventory_sha256":"8569d78c288fae1cc52d9301f2f3ba7dda5cf5385d1b8a7cf553e39065469aa6","metadata_sha256":"ff80c1cc0b1a98b039281bba30d87be347c637172443941a4d78ef99d06cd06b","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Planting","Planting","CH","hectare"],"inventory_sha256": "2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256": "98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":4},"identity":["Planting","Planting","CH","hectare"],"inventory_sha256":"2a119d880f9673ef345f5982681db8827bcb68b65a6fbf3872bd1cc234cf0130","metadata_sha256":"98024ab0e2ab86ee9217bbe15f95282fdea2344a65da7d72247ab5628ad803be","reference_outputs":[[1.0,true]]
         }
       }
     },

@@ -23078,6 +23078,14 @@ and baling links that change the weight and wrapping of the reference bale.
 The market for the two-row planting service is retained because its suppliers
 perform the same operation and the market adds no transport or losses.
 
+Four additional links cover conventional row planting and drill sowing, both
+at the producer and at the corresponding market. The Swiss two-row planter
+uses about 6.4 times as much diesel per hectare as the US model, while the
+Swiss drill model uses about 6% less. These are differences in how the same
+field service is modelled, so the hectare amount is unchanged. Six links for
+ridge and no-till planting are rejected because generic planting does not
+reproduce those field operations.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights

@@ -4676,6 +4676,12 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-1b83f56994805f6e", "reject", id="delivered-kerosene-to-refinery"),
         pytest.param("bp-1b6dd6da296fc949", "reject", id="diesel-market-group-to-refinery"),
         pytest.param("bp-a43a93d9866cf2e7", "pending", id="unverified-low-sulfur-diesel-grade"),
+        pytest.param("bp-c980781e54b85738", "reject", id="ridge-planting-to-conventional"),
+        pytest.param("bp-881629da969a1724", "reject", id="ridge-planting-market-to-conventional"),
+        pytest.param("bp-3ad5dd86fa355199", "reject", id="no-till-planting-to-conventional"),
+        pytest.param("bp-d635d4d3d790d20b", "reject", id="no-till-planting-market-to-conventional"),
+        pytest.param("bp-d0ad25c2106b2991", "reject", id="no-till-drilling-to-conventional"),
+        pytest.param("bp-3b891dcb97531d0d", "reject", id="no-till-drilling-market-to-conventional"),
         pytest.param("bp-e70a2abd7edfb165", "reject", id="ethane-dominant-cracker-to-naphtha-average"),
         pytest.param("bp-6e77604ebec532a8", "outside_foreground_scope", id="copolymer-market-unreviewed-use"),
         pytest.param("bp-cfdb004f4cbee281", "pending", id="mixed-butene-thai-mixed-feed"),
@@ -11501,6 +11507,10 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
             "kilometer",
         ),
         ("bp-fd137df844b7ee89", "Transmission network, electricity, high voltage", "CH", "kilometer"),
+        ("bp-43950d543b8b5327", "Planting", "CH", "hectare"),
+        ("bp-855e96a730ffa1dd", "Planting", "CH", "hectare"),
+        ("bp-bf30e6595bc708a7", "Sowing", "CH", "hectare"),
+        ("bp-c8934fe42eafc4e7", "Sowing", "CH", "hectare"),
         *[
             (rule_id, f"Electricity, nuclear, at power plant {technology} water reactor", loc, "kilowatt hour")
             for rule_id, technology, loc in (
