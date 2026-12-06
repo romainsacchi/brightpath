@@ -78626,10 +78626,26 @@
       }
     },
     "bp-1e54d18ae4070d34": {
-      "disposition": "pending",
-      "family": "laptop operation versus internet use",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant","xx Videoconference, laptop, participant","CH","year"],"inventory_sha256": "350b6459eb974cff0ac3e3187a20a36bdce2e29a346eb1b6d3141b0a5b3b5c62","metadata_sha256": "705bcb9feacc57299f698c30db998055fda15f390af55c707510c3c90fdf142e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference","Use, computer, laptop, videoconference","CH","year"],"inventory_sha256": "971b3d4e4bfaeb04ba212340489091a395ba5a4d8f63181a3d86762b2f87f327","metadata_sha256": "008f1c309ea4220b8a558351dbbb699b5e9d7246371134a9cb86f4fd2650957e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices","Use, network access devices","CH","year"],"inventory_sha256": "ace9981f65fc6ce3c88efc2ae2f6a0da663d2e06b9bcb15142a7401d5518e405","metadata_sha256": "8ed10ec9fb520d4ba964a4e8a7ba8b8ae8666fadebeca0885f664b77ae508f71","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for internet access, videoconference, 0.7 Mbit/s","internet access, videoconference, 0.7 Mbit/s","GLO","hour"],"inventory_sha256": "b81f0043ac798ea7516f390746f45d83e34f7319e8d0b82ca553dd03d3b6fc71","metadata_sha256": "0635e47f718e4f88f0925cde31e96e928d2e967a2103fb8f903acae15c720517","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for operation, computer, laptop, video mode","operation, computer, laptop, video mode","GLO","hour"],"inventory_sha256": "1db6b9926d9bed93d92cce6e4e72278279fd5186f0ac9108e206cc8f202ca6da","metadata_sha256": "3cd43c25bb28e5e434fa715c553a19acf709deda0b00695818a535a2af8a6a08","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for operation, internet access equipment","operation, internet access equipment","GLO","hour"],"inventory_sha256": "417c243b97a6befc5c7f9498bb87af0e411a04dfd9d5e01575b8dcf5d87c70eb","metadata_sha256": "7f81077cc84a327e9cd243cd9e474fa6b0a15f8d812ae1346b948ae214fa2f57","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "regional videoconference is not generic Swiss Internet use",
       "fingerprint": "c432b027c01c8af66f41af0a290673afea2eb0383ea680cf48b5abbc9c9e962d",
-      "reason": "Both references include laptop and network operation. The source specifically models a videoconference at a defined data rate. The generic UVEK internet-use inventory needs confirmation as a proxy for the connection and network service.",
+      "reason": "Reject the generic Swiss Internet-use profile: it supplies a different data volume and network boundary, not the original videoconference service. The legacy Swiss participant process has the correct workload but regionalizes the workstation and network to Switzerland.  Even that Swiss process cuts the standalone EF 3.1 climate result by about 74%, with a different regional electricity and hardware chain. Do not generalize the Swiss approval or change the participant-hours. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","RoW","hour"],"inventory_sha256": "d2b063c8b616679f771fe9955fd83e3c26ae6a1f06d166f5963233d98216f6ab","metadata_sha256": "8a4144d8b650b3253d496c756140b36c5abf993f25dfcaf95641f17ea154b320","reference_outputs": [[1.0,true]]
         },
@@ -115077,10 +115093,26 @@
       }
     },
     "bp-2eee3c4742d29fb9": {
-      "disposition": "pending",
-      "family": "laptop operation versus internet use",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant","xx Videoconference, laptop, participant","CH","year"],"inventory_sha256": "350b6459eb974cff0ac3e3187a20a36bdce2e29a346eb1b6d3141b0a5b3b5c62","metadata_sha256": "705bcb9feacc57299f698c30db998055fda15f390af55c707510c3c90fdf142e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference","Use, computer, laptop, videoconference","CH","year"],"inventory_sha256": "971b3d4e4bfaeb04ba212340489091a395ba5a4d8f63181a3d86762b2f87f327","metadata_sha256": "008f1c309ea4220b8a558351dbbb699b5e9d7246371134a9cb86f4fd2650957e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices","Use, network access devices","CH","year"],"inventory_sha256": "ace9981f65fc6ce3c88efc2ae2f6a0da663d2e06b9bcb15142a7401d5518e405","metadata_sha256": "8ed10ec9fb520d4ba964a4e8a7ba8b8ae8666fadebeca0885f664b77ae508f71","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for internet access, videoconference, 0.7 Mbit/s","internet access, videoconference, 0.7 Mbit/s","GLO","hour"],"inventory_sha256": "b81f0043ac798ea7516f390746f45d83e34f7319e8d0b82ca553dd03d3b6fc71","metadata_sha256": "0635e47f718e4f88f0925cde31e96e928d2e967a2103fb8f903acae15c720517","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["operation, computer, laptop, video mode","operation, computer, laptop, video mode","CA-QC","hour"],"inventory_sha256": "f031b8fb8976979bfb41c672036fb408aafe7057ecbf2dcdb8bc0c1394be76b0","metadata_sha256": "dcec72b0e24ad7a1428757a86eb73eb005c13a5c0c6fc69d1311ae2251f8f928","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for operation, internet access equipment","operation, internet access equipment","GLO","hour"],"inventory_sha256": "417c243b97a6befc5c7f9498bb87af0e411a04dfd9d5e01575b8dcf5d87c70eb","metadata_sha256": "7f81077cc84a327e9cd243cd9e474fa6b0a15f8d812ae1346b948ae214fa2f57","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "regional videoconference is not generic Swiss Internet use",
       "fingerprint": "1de5c8787e6ac135f72798bcae6fb344c5e1870a4f93b6328087c22b7ff08c56",
-      "reason": "Both references include laptop and network operation. The source specifically models a videoconference at a defined data rate. The generic UVEK internet-use inventory needs confirmation as a proxy for the connection and network service.",
+      "reason": "Reject the generic Swiss Internet-use profile: it supplies a different data volume and network boundary, not the original videoconference service. The legacy Swiss participant process has the correct workload but regionalizes the workstation and network to Switzerland.  Even that Swiss process cuts the standalone EF 3.1 climate result by about 68%, with a different regional electricity and hardware chain. Do not generalize the Swiss approval or change the participant-hours. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","CA-QC","hour"],"inventory_sha256": "28e40703e5dfd15b1ccb261071f3633e184502dd861621c79ba277a8e07a2295","metadata_sha256": "11cf79b4b8831578ec3db46d3a6c56b0d2fa722e8a376052bb7ba337fcaaa575","reference_outputs": [[1.0,true]]
         },
@@ -135412,10 +135444,26 @@
       }
     },
     "bp-36ce0d392fac025e": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant, certified electricity mix","xx Videoconference, laptop, participant, certified electricity mix","CH","year"],"inventory_sha256": "7c789773453052663e37d38bda1764f53d6b6e31c78df5778eb158f973940b40","metadata_sha256": "5d8401de7316a1ec4b21eaac6cbc76f8e0cb442b362ab6d3f2f9869d1ebc9dda","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference, certified electricity mix","Use, computer, laptop, videoconference, certified electricity mix","CH","year"],"inventory_sha256": "11d5d302cb45b4bc3a70b3bab1f7043205f2ef613f0d4adeacd2af99c21f950c","metadata_sha256": "8e8f4d39dc8049b537d4353dec374d0f31aa1b3b75722207830dc4ea382c86be","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices, certified electricity","Use, network access devices, certified electricity","CH","year"],"inventory_sha256": "1062893f0cfc9b2c1f55fd8ad635a4c4c774549424aae54f83cd2b520ed660c6","metadata_sha256": "78e0e01bee9e5b4efa1e439af43a75e8354c992ee7c82ea364172af027362928","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for internet access, videoconference, 0.7 Mbit/s","internet access, videoconference, 0.7 Mbit/s","GLO","hour"],"inventory_sha256": "b81f0043ac798ea7516f390746f45d83e34f7319e8d0b82ca553dd03d3b6fc71","metadata_sha256": "0635e47f718e4f88f0925cde31e96e928d2e967a2103fb8f903acae15c720517","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for operation, computer, laptop, video mode, electricity from renewable energy products","operation, computer, laptop, video mode, electricity from renewable energy products","GLO","hour"],"inventory_sha256": "87690955bb3b9e8c93793cfeb523744b00484fa05a0260849a1d9a1ad01a72a7","metadata_sha256": "5031f91402d7e80d2949bebca9a896c44aa930805a8b51cc6b72c8dcb051f5ce","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for operation, internet access equipment, electricity from renewable energy products","operation, internet access equipment, electricity from renewable energy products","GLO","hour"],"inventory_sha256": "88b60a5f4c07de52912819deaf315c45368bfb9003a5cf7066935dabb99af6bd","metadata_sha256": "e3dfa7bd8d648821d2aefc5540dfccd872bd846f7c6e0ff3567784cd93c69815","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "laptop operation versus internet use",
+      "family": "regional videoconference is not generic Swiss Internet use",
       "fingerprint": "f7d779145cf64ed7ff95789c8e6cf6daf1dd8b509fd9b999bf4f37b3d7371fd4",
-      "reason": "The source specifies a renewable-electricity variant of laptop or videoconference use. The UVEK internet-and-laptop inventory models ordinary Swiss grid supply and drops the explicitly specified supply basis.",
+      "reason": "Reject the generic Swiss Internet-use profile: it supplies a different data volume and network boundary, not the original videoconference service. The legacy Swiss participant process has the correct workload but regionalizes the workstation and network to Switzerland. The source requires renewable power for laptop and access but models core-network electricity outside Switzerland. Do not drop certification or substitute the Swiss core network. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference, electricity from renewable energy products","operation, computer, laptop, videoconference, electricity from renewable energy products","RoW","hour"],"inventory_sha256": "5a7e53368609692f6b2cd3bf1584fe7c644dc4af1d9900b908615da7c5476f24","metadata_sha256": "7cfdfaec5ed455dd81b9933e96303c2d3987e32f7ca6e1304deb4f0a5d6a78c3","reference_outputs": [[1.0,true]]
         },
@@ -190288,26 +190336,29 @@
       }
     },
     "bp-4e233d554a5f66fd": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant","xx Videoconference, laptop, participant","CH","year"],"inventory_sha256": "350b6459eb974cff0ac3e3187a20a36bdce2e29a346eb1b6d3141b0a5b3b5c62","metadata_sha256": "705bcb9feacc57299f698c30db998055fda15f390af55c707510c3c90fdf142e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference","Use, computer, laptop, videoconference","CH","year"],"inventory_sha256": "971b3d4e4bfaeb04ba212340489091a395ba5a4d8f63181a3d86762b2f87f327","metadata_sha256": "008f1c309ea4220b8a558351dbbb699b5e9d7246371134a9cb86f4fd2650957e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices","Use, network access devices","CH","year"],"inventory_sha256": "ace9981f65fc6ce3c88efc2ae2f6a0da663d2e06b9bcb15142a7401d5518e405","metadata_sha256": "8ed10ec9fb520d4ba964a4e8a7ba8b8ae8666fadebeca0885f664b77ae508f71","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["internet access, videoconference, 0.7 Mbit/s","internet access, videoconference, 0.7 Mbit/s","CH","hour"],"inventory_sha256": "19be2de4d03310a3681d812bb80edd663d012b500c59bec8dacf357b225ef00e","metadata_sha256": "2ece05ed101b8b1bc164ccc116713177ac3beadfc2e03aaa7a7055353777e590","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["operation, computer, laptop, video mode","operation, computer, laptop, video mode","CH","hour"],"inventory_sha256": "68e1e82eade4a085a6c38f4bf6edbada62935df978584b07ef937f99035a4b3c","metadata_sha256": "c254202db7ad81f594f5bd7fd2d862c3ec7fd9a40d5b4a35bc7210793f6cd386","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["operation, internet access equipment","operation, internet access equipment","CH","hour"],"inventory_sha256": "7a351fc3b8f93335f6c5b0f4f509539c5b2c8e06527d4bfd554a254ea7c1a3ee","metadata_sha256": "6689ae0a315d9fd953a76b1f3a3cf9e403c4a55586476005b9e3a28ce4808710","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 31},"identity": ["Laptop computer, at plant","Laptop computer, at plant","GLO","unit"],"inventory_sha256": "98a780516bf112640583246c587837407947c4b336a11e53244c3973073fc5f3","metadata_sha256": "10ea44574a0070616efce55308cb0cd583a60394b60f6b8fb00de864f064c89d","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Use of core national IP network per hour","Use of core national IP network per hour","CH","hour"],"inventory_sha256": "7c5ca375578a2180aae093848c09aeeba01e8b1e0f032c3d4b5f455b76091168","metadata_sha256": "5cec84168e9f0634e5727ff6997553bba7401f20b3bfe3e9a8e1be61332203ca","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "laptop internet service with a different transfer rate",
-      "fingerprint": "6d61a6088333af46403a2e2bc4b7843e23e518dd56414e3ff571f71b4d052f51",
-      "reason": "The source specifications include the device and a defined data service. The native laptop profile uses a different volume of transferred data during that hour.",
+      "disposition": "keep",
+      "family": "Swiss videoconference participant service preserves the documented hour",
+      "fingerprint": "47c07f85f0afaa26af3c55e68fd369d0dd664d4ebc07f5135418ee6f1bf30682",
+      "reason": "Supply one participant-hour of the legacy laptop videoconference at its documented 0.7 Mbit/s. Use the matching complete native participant inventory, which includes the laptop, local access devices and IP core. The printed unit is year, but the public inventory declares hours, and the exact installed component workloads are hourly. One native reference therefore represents one hour with no calendar scaling. Do not add a separate device, network or electricity exchange. The laptop, access equipment and IP core use ordinary Swiss electricity with the native consumption mix. This corresponds to the same participant service, not a whole meeting or a current high-bandwidth generic Internet hour. Equipment, logistics and background emissions differ. The Swiss substitution changes the supplier-level climate score by about 1% and more than triples the water-use score in the standalone EF 3.1 screen. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","CH","hour"],"inventory_sha256": "c514e687309f143850d105b69b4ba1249aaf1ae290ae39a37c5303384e45a4b0","metadata_sha256": "0bbfb706642d6dbe772220b122bf0260b4924294b727843adff576808a6d5870","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Use, laptop, low intensity per hour","Use, laptop, low intensity per hour","CH","hour"],"inventory_sha256": "03703e455ace84d50fbb344263cd39c63d947877ca15ec0a91ef267c6b8ca04b","metadata_sha256": "e47929062ac29a443af16c1e70a084fdd61404f70c5ac659b9dc25422276e1bf","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -416624,6 +416675,14 @@
     },
     "bp-ae1ca6373c9e3cd6": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant","xx Videoconference, laptop, participant","CH","year"],"inventory_sha256": "350b6459eb974cff0ac3e3187a20a36bdce2e29a346eb1b6d3141b0a5b3b5c62","metadata_sha256": "705bcb9feacc57299f698c30db998055fda15f390af55c707510c3c90fdf142e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference","Use, computer, laptop, videoconference","CH","year"],"inventory_sha256": "971b3d4e4bfaeb04ba212340489091a395ba5a4d8f63181a3d86762b2f87f327","metadata_sha256": "008f1c309ea4220b8a558351dbbb699b5e9d7246371134a9cb86f4fd2650957e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices","Use, network access devices","CH","year"],"inventory_sha256": "ace9981f65fc6ce3c88efc2ae2f6a0da663d2e06b9bcb15142a7401d5518e405","metadata_sha256": "8ed10ec9fb520d4ba964a4e8a7ba8b8ae8666fadebeca0885f664b77ae508f71","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","CH","hour"],"inventory_sha256": "c514e687309f143850d105b69b4ba1249aaf1ae290ae39a37c5303384e45a4b0","metadata_sha256": "0bbfb706642d6dbe772220b122bf0260b4924294b727843adff576808a6d5870","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","RoW","hour"],"inventory_sha256": "d2b063c8b616679f771fe9955fd83e3c26ae6a1f06d166f5963233d98216f6ab","metadata_sha256": "8a4144d8b650b3253d496c756140b36c5abf993f25dfcaf95641f17ea154b320","reference_outputs": [[1.0,true]],"role": "source"
@@ -416631,10 +416690,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","CA-QC","hour"],"inventory_sha256": "28e40703e5dfd15b1ccb261071f3633e184502dd861621c79ba277a8e07a2295","metadata_sha256": "11cf79b4b8831578ec3db46d3a6c56b0d2fa722e8a376052bb7ba337fcaaa575","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "laptop operation versus internet use",
+      "disposition": "reject",
+      "family": "regional videoconference is not generic Swiss Internet use",
       "fingerprint": "6e8112569e37789c2e74275a5a82e2fd2447f195f1e43bf5d07844b82d5a5e3f",
-      "reason": "Both references include laptop and network operation. The source specifically models a videoconference at a defined data rate. The generic UVEK internet-use inventory needs confirmation as a proxy for the connection and network service.",
+      "reason": "Reject the generic Swiss Internet-use profile: it supplies a different data volume and network boundary, not the original videoconference service. The legacy Swiss participant process has the correct workload but regionalizes the workstation and network to Switzerland.  Even that Swiss process cuts the standalone EF 3.1 climate result by about 73%, with a different regional electricity and hardware chain. The market is overwhelmingly supplied by the rest-of-world model. Do not generalize the Swiss approval or change the participant-hours. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for operation, computer, laptop, videoconference","operation, computer, laptop, videoconference","GLO","hour"],"inventory_sha256": "c7290863056d0448cfb0ce9c508992e5fe447926aaba59decb601cf0dcbf5e65","metadata_sha256": "1e18fc76295339e4e338a2b7c210be3c25145938fe68a5e32b155ffbdeff525e","reference_outputs": [[1.0,true]]
         },
@@ -587507,26 +587566,31 @@
       }
     },
     "bp-f83214bb46d6a4c7": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Videoconference, laptop, participant, certified electricity mix","xx Videoconference, laptop, participant, certified electricity mix","CH","year"],"inventory_sha256": "7c789773453052663e37d38bda1764f53d6b6e31c78df5778eb158f973940b40","metadata_sha256": "5d8401de7316a1ec4b21eaac6cbc76f8e0cb442b362ab6d3f2f9869d1ebc9dda","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Use, computer, laptop, videoconference, certified electricity mix","Use, computer, laptop, videoconference, certified electricity mix","CH","year"],"inventory_sha256": "11d5d302cb45b4bc3a70b3bab1f7043205f2ef613f0d4adeacd2af99c21f950c","metadata_sha256": "8e8f4d39dc8049b537d4353dec374d0f31aa1b3b75722207830dc4ea382c86be","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, network access devices, certified electricity","Use, network access devices, certified electricity","CH","year"],"inventory_sha256": "1062893f0cfc9b2c1f55fd8ad635a4c4c774549424aae54f83cd2b520ed660c6","metadata_sha256": "78e0e01bee9e5b4efa1e439af43a75e8354c992ee7c82ea364172af027362928","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Use, IP network, videoconference","Use, IP network, videoconference","CH","year"],"inventory_sha256": "f4ff425d98925bc45bfc5ccbd4507a8c08dd145a04496c38eeaf1a409801f31b","metadata_sha256": "b8613274da301b56af281d43587cb8138c7c89edfd6705a715ea2ca1b6d974d0","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["internet access, videoconference, 0.7 Mbit/s","internet access, videoconference, 0.7 Mbit/s","CH","hour"],"inventory_sha256": "19be2de4d03310a3681d812bb80edd663d012b500c59bec8dacf357b225ef00e","metadata_sha256": "2ece05ed101b8b1bc164ccc116713177ac3beadfc2e03aaa7a7055353777e590","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["operation, computer, laptop, video mode, electricity from renewable energy products","operation, computer, laptop, video mode, electricity from renewable energy products","CH","hour"],"inventory_sha256": "c309d37d71842b04f5b3c31d3f01ddc017d50b6b59f1e91af7f83195bbd7556d","metadata_sha256": "e1365906f905218566b4e2b57471114898906b6c90ff0b706fdb80ac8a9b9285","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["operation, internet access equipment, electricity from renewable energy products","operation, internet access equipment, electricity from renewable energy products","CH","hour"],"inventory_sha256": "e6740c19f24b57c96733a074ebaae70fd1fa0955737ce49666989029d2fe5126","metadata_sha256": "e8be459432be8e5c07b25b9777c9e6b32aa6f4fb65edb5778779d85903bf324f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 31},"identity": ["Laptop computer, at plant","Laptop computer, at plant","GLO","unit"],"inventory_sha256": "98a780516bf112640583246c587837407947c4b336a11e53244c3973073fc5f3","metadata_sha256": "10ea44574a0070616efce55308cb0cd583a60394b60f6b8fb00de864f064c89d","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Use of core national IP network per hour","Use of core national IP network per hour","CH","hour"],"inventory_sha256": "7c5ca375578a2180aae093848c09aeeba01e8b1e0f032c3d4b5f455b76091168","metadata_sha256": "5cec84168e9f0634e5727ff6997553bba7401f20b3bfe3e9a8e1be61332203ca","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Electricity, certified eletricity","Electricity, certified eletricity","CH","kilowatt hour"],"inventory_sha256": "25cd514db03a7d64cf0efc77795a50987b29388ba52a68d7c8b05654f47e5d30","metadata_sha256": "519c2ba6c0b60f40ace78531a12ad2bf8e9fcc395128b8e55c1fc84f060535e6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "laptop internet service with a different transfer rate",
-      "fingerprint": "d8c1192c609308fd7fa4adbc2c8ed16fd9690a274ba06b607bdc5389dead0908",
-      "reason": "The source specifications include the device and a defined data service. The native laptop profile uses a different volume of transferred data during that hour. The original foreground also specifies the renewable electricity option.",
+      "disposition": "keep",
+      "family": "Swiss videoconference participant service preserves the documented hour",
+      "fingerprint": "b8ea8a5d4432b00628e099e88063e8b98ecf1fdc67a26f50ad2abb27b8df8db6",
+      "reason": "Supply one participant-hour of the legacy laptop videoconference at its documented 0.7 Mbit/s. Use the matching complete native participant inventory, which includes the laptop, local access devices and IP core. The printed unit is year, but the public inventory declares hours, and the exact installed component workloads are hourly. One native reference therefore represents one hour with no calendar scaling. Do not add a separate device, network or electricity exchange. Certified Swiss renewable power supplies the laptop and local access equipment, while the IP core remains on ordinary Swiss grid electricity. The generation vintage and renewable technology weights differ. This corresponds to the same participant service, not a whole meeting or a current high-bandwidth generic Internet hour. Equipment, logistics and background emissions differ. Evidence: https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15 (section 1.7 and Table 1.14: participant reference in hours; Table 1.13 covers access and IP core). | https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=12 (data rate and workload). | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=41 (separate generic laptop Internet use datasets). | Exact local ecoinvent 3.12 cut-off and UVEK 2025 participant, network and power inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["operation, computer, laptop, videoconference, electricity from renewable energy products","operation, computer, laptop, videoconference, electricity from renewable energy products","CH","hour"],"inventory_sha256": "4ad1298cf0be442a8f2e33086a8d521e098302f7007d3cae1068ce406480fb63","metadata_sha256": "1f14d1afe41387e0b5d69239ab100cc843ba13003531584501ec40993ddb1ec8","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Use, laptop, low intensity per hour","Use, laptop, low intensity per hour","CH","hour"],"inventory_sha256": "03703e455ace84d50fbb344263cd39c63d947877ca15ec0a91ef267c6b8ca04b","metadata_sha256": "e47929062ac29a443af16c1e70a084fdd61404f70c5ac659b9dc25422276e1bf","reference_outputs": [[1.0,true]]
         }
       }
     },

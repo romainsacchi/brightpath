@@ -22717,8 +22717,20 @@ transport and omit the separate direct hydrochloric acid release.
 
 The electronics review retains matching bare and mounted printed wiring
 boards by finish, mounting technology and reference unit. Their market links
-remain blocked while the scope of the native freight is unclear. A full
-electronics factory includes buildings and both mounting technologies and
+remain blocked while the scope of the native freight is unclear.
+
+The two historical Swiss laptop videoconference links map to their
+dedicated UVEK participant inventories. Both include the laptop, local
+access devices and the IP core. The published unit is an hour even though
+the catalog says year. Each helper uses one native reference per
+participant-hour, with no annual scaling or extra network inputs. Ordinary and certified
+electricity stay separate. The unqualified global, rest-of-world and
+Québec links are rejected because the Swiss network and power supply
+are not representative. The ordinary Swiss match does not imply equal
+water use or other impact scores.
+`Swiss virtual mobility study, section 1.7 <https://esu-services.ch/fileadmin/download/leuenberger-2010-VirtualMobility.pdf#page=15>`_.
+
+A full electronics factory includes buildings and both mounting technologies and
 cannot map to one mounting line. The two individual line models match, as do
 the photovoltaic inverter production links for 2.5 kW and 500 kW. The 0.5 kW
 inverter link to 500 kW is rejected.

@@ -7343,6 +7343,42 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_swiss_videoconference_hours_keep_ordinary_and_certified_electricity_separate():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = ("bp-4e233d554a5f66fd", "bp-f83214bb46d6a4c7")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert doc.data == original
+    parent, *helpers = result.value.data
+    assert len(helpers) == 2
+    assert [(e["unit"], e["amount"]) for e in parent["exchanges"][1:]] == [("hour", 3), ("hour", 3)]
+    links = {}
+    for helper in helpers:
+        prod, native = helper["exchanges"]
+        assert (helper["unit"], prod["type"], prod["amount"]) == ("hour", "production", 1)
+        assert (native["type"], native["unit"], native["amount"]) == ("technosphere", "year", 1)
+        links[helper["reference product"]] = native["name"]
+    basic = "operation, computer, laptop, videoconference"
+    assert links == {
+        basic: "xx Videoconference, laptop, participant",
+        basic + ", electricity from renewable energy products": (
+            "xx Videoconference, laptop, participant, certified electricity mix"
+        ),
+    }
+
+    rejected = ("bp-1e54d18ae4070d34", "bp-2eee3c4742d29fb9", "bp-ae1ca6373c9e3cd6", "bp-36ce0d392fac025e")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in rejected))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+
+
 def test_fava_moisture_and_virgin_glass_require_matching_reference_basis():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
