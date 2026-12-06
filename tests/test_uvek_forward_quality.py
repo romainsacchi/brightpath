@@ -121,6 +121,46 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_fibreboard_producer_links_keep_the_factory_gate_volume():
+    names = {
+        "bp-5722bc2b35180a2a": "Fibreboard, hard, at plant",
+        "bp-ad34b20ca8a7c636": "Fibreboard, soft, from wet & dry processes, at plant",
+        "bp-ff50c5797466f20b": "Fibreboard, soft, from wet & dry processes, at plant",
+    }
+    demands = tuple(product(names, (-2, 2)))
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "panel_volume"}
+            for key, amount in demands
+        )
+    )
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    for exchange, (key, amount) in zip(dataset["exchanges"][1:], demands, strict=True):
+        name = names[key]
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "RER",
+            "cubic meter",
+        )
+        assert (exchange["amount"], exchange["formula"]) == (amount, "panel_volume")
+    assert doc.data == before
+
+    for key in ("bp-65083dd1660f3e95", "bp-9da15e4bb7b90077"):
+        market = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2})
+        blocked = execute_background_migration(market, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is market and not blocked.report.changes
+        (finding,) = [
+            issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
+        ]
+        assert finding.details["disposition"] == "reject" and "distribution by road, rail and sea" in finding.message
+
+
 def test_planed_softwood_preserves_grade_and_does_not_unlock_raw_sawmill_mixes():
     approved = ("bp-014433a93330c304", "bp-62425d1005e22180")
     doc = foreground(

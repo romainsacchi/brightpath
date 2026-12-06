@@ -15302,9 +15302,19 @@ the polymer or establish treatment performance at the nickel sulfate
 facilities. The existing helper uses a dry anionic copolymer. The open
 question is whether that formulation is a suitable proxy, not whether
 the archived kilogram should be interpreted as polymer solution.
+The Dutch STOWA report distinguishes dry nonionic powder from charged
+powder and emulsions. Its dry homopolymer model estimates polymerisation
+utilities from generic assumptions and borrows an ecoinvent ethanol
+process to approximate monomer hydration. The Australian regulator
+confirms that dry powder production also includes gel cutting, drying
+and milling, but does not report utilities per kilogram. The reports
+help define the process and benchmark the candidate, but do not provide
+independent production amounts or establish the BAT4EVER formulation.
 `BAT4EVER source workbook, 0.Ni row 460 <https://zenodo.org/records/12724733>`_,
 `Nickel Institute, public nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
-`Nickel electroplating wastewater trials, sections 2.5 and 3.2 <https://doi.org/10.1371/journal.pone.0345965>`_.
+`Nickel electroplating wastewater trials, sections 2.5 and 3.2 <https://doi.org/10.1371/journal.pone.0345965>`_,
+`STOWA 2012-06, section 5.10 <https://www.stowa.nl/sites/default/files/assets/PUBLICATIES/Publicaties%202012/STOWA%202012-06.pdf#page=75>`_,
+`NICNAS acrylamide assessment, section 8.2.2 <https://www.industrialchemicals.gov.au/sites/default/files/PEC23-Acrylamide.pdf#page=46>`_.
 
 The old scoped ammonium thiocyanate approval for Chinese recycled
 copper cathode (4477) has been withdrawn. The matching source
@@ -26055,3 +26065,14 @@ In those cases the Swiss candidate changes the mix of air and kiln drying
 and, for hardwood, the dominant size class. The planed approval does not
 apply to the raw mixes.
 `Werner, wood inventory report, annex pp. 224–226 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224>`_.
+
+The RoW wet-process hardboard and the Quebec and RoW wet-and-dry
+softboard producers use the same panel formulations as their European
+UVEK counterparts. The local process comparisons confirm comparable
+energy and wastewater quantities for a cubic metre at the factory gate.
+The UVEK versions use different power, wood, inbound freight and waste
+treatment assumptions. The two delivered RoW markets cannot use these
+plant-gate candidates. The hardboard link would lose finished-panel
+freight, and the proposed softboard link would also replace the
+mixed-grade market with one wet-process product.
+`Werner, wood inventory report, sections 4.2.4–4.2.5 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59>`_.

@@ -34,10 +34,13 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "does not close. Review the waste-specific releases, moisture and separate collection before reuse."
     ),
     ("bp-656e502f8a1766b9", 3885): (
-        "The BAT4EVER wastewater workbook specifies a polyacrylamide flocculant but not concentration, "
-        "charge or commercial grade. Reusing the existing dry anionic tailings helper changes the matched "
-        "positive-input ionising radiation, freshwater ecotoxicity and water use scores by 50, 46 and "
-        "33 percent, respectively. Confirm the supplied grade and treatment role before extending approval."
+        "The BAT4EVER workbook does not identify the flocculant's commercial grade or charge. The exact "
+        "background supplier models dry active homopolymer, not an emulsion. Reusing the anionic tailings "
+        "helper changes the matched positive-input ionising radiation, freshwater ecotoxicity and water use "
+        "scores by 50, 46 and 33 percent, respectively. STOWA 2012-06 section 5.10 models dry homopolymer "
+        "using generic process-energy assumptions and an ecoinvent-derived hydration proxy. It does not "
+        "verify this wastewater formulation or independently quantify dry polymer manufacture. Keep the "
+        "anion charge and the unverified production inputs out of the approval."
     ),
     **dict.fromkeys(
         (

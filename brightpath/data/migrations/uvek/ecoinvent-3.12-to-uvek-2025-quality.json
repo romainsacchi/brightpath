@@ -203863,10 +203863,11 @@
       }
     },
     "bp-5722bc2b35180a2a": {
-      "disposition": "pending",
-      "family": "wood fibreboard",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "wet-process hard fibreboard at the factory gate",
       "fingerprint": "c639c5b850ba3d0dd2b3d99f53f4294336cc172470b2de641996404c55bde12f",
-      "reason": "Both references supply the named fibreboard grade. The source has a regional panel production inventory, and evidence that the European wood and energy mix represents it is still open.",
+      "reason": "The RoW activity documents a regionalised copy of the European Panel Federation wet-process hardboard model. The exact native RER panel uses the same uncoated hardboard technology and a positive cubic metre of finished panel, not a kilogram despite the overview table's label. Coal-dominated process heat, total electricity use and the hardboard effluent volume reconcile at the scale of the two datasets. UVEK uses different power grids, wood and residue inputs, inbound freight, effluent treatment and background links. Preserve the signed cubic metre without a density or freight factor. Do not apply the approval to the board market or the wood residues. Evidence: exact 3.12 and 2025 installed inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59 (hard and soft board grades and reference volume).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 39},"identity": ["fibreboard production, hard","fibreboard, hard","RoW","cubic meter"],"inventory_sha256": "55aa2ba09d608edff3d52e9c02d67060805b14b5434e00b34b34b4e321fc90b9","metadata_sha256": "af37b4ba59623895dd2f9f7c94ca91c8917619ef8a84cec1050e054a1e7d2a36","reference_outputs": [[1.0,true]]
         },
@@ -235171,10 +235172,10 @@
       }
     },
     "bp-65083dd1660f3e95": {
-      "disposition": "pending",
-      "family": "wood fibreboard",
+      "disposition": "reject",
+      "family": "finished hardboard delivery omitted",
       "fingerprint": "d12bfa56afaed6a3e1698ba660146233e3483ab81feb72d493c8aba4acd00cdc",
-      "reason": "The source is a delivered fibreboard mix. UVEK supplies one board grade at the panel plant. The grade, moisture and delivery scope need confirmation.",
+      "reason": "The RoW market includes finished-panel distribution by road, rail and sea. The native wet-process hardboard is a suitable production-stage match, but its freight brings materials to the factory rather than delivering finished panels. Do not execute the plant-gate candidate for the market. A separately documented delivered proxy would need the market's function and boundary. Evidence: exact 3.12 and 2025 installed inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59 (hard and soft board grades and reference volume).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for fibreboard, hard","fibreboard, hard","RoW","cubic meter"],"inventory_sha256": "5ba8dabfa24e6fb59f79abe3180831751ee65a62d148d2db6865b2b704ac47ef","metadata_sha256": "0ab6f73598b2f79c5940bd637416f9a6bb1c89b3c84bf13db65426441c2be577","reference_outputs": [[1.0,true]]
         },
@@ -367382,10 +367383,10 @@
       }
     },
     "bp-9da15e4bb7b90077": {
-      "disposition": "pending",
-      "family": "wood fibreboard",
+      "disposition": "reject",
+      "family": "mixed softboard delivery and grade not retained",
       "fingerprint": "07c61c517d66dbed7c99630e367378b08f8480499418bdfd464a800b57911ca0",
-      "reason": "The source is a delivered fibreboard mix. UVEK supplies one board grade at the panel plant. The grade, moisture and delivery scope need confirmation.",
+      "reason": "The RoW market includes wet-only and mixed-process board suppliers and finished-panel distribution by road, rail and sea. The native candidate supplies one Swiss wet-process grade at the factory gate and has no finished-board delivery. The wet-only supply cannot stand in for the mix and a plant-gate cubic metre does not replace the delivery service. A delivered mixed-grade proxy remains unresolved. Evidence: exact 3.12 and 2025 installed inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59 (hard and soft board grades and reference volume).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for fibreboard, soft","fibreboard, soft","RoW","cubic meter"],"inventory_sha256": "fae38eae677f08c14259813e3cf4543b65050ca7ab4a81bcb5a035832a0a3602","metadata_sha256": "94d943e43edd49b57b68e03b40c80cef413a42ead73232c1edbc8a6f24ce03a0","reference_outputs": [[1.0,true]]
         },
@@ -403433,10 +403434,11 @@
       }
     },
     "bp-ad34b20ca8a7c636": {
-      "disposition": "pending",
-      "family": "wood fibreboard",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "mixed-process soft fibreboard at the factory gate",
       "fingerprint": "934dc802ae111aa0403a7941ca5e49d001501fd65f5c16970be3abe17f7ef3c5",
-      "reason": "Both references supply the named fibreboard grade. The source has a regional panel production inventory, and evidence that the European wood and energy mix represents it is still open.",
+      "reason": "The Quebec activity uses the European Panel Federation wet and dry soft insulating board formulation. The exact native RER panel has the same positive factory-gate cubic metre and a matching manufacturing profile by heat fuel, electricity quantity and softboard effluent volume. It is not the wet-only Swiss soft fibreboard. The Quebec activity regionalises power, water and wood inputs. UVEK uses European power and logs, a different recovered-chip mix, inbound freight and its own waste treatment. Preserve the signed panel volume. Do not infer Quebec energy or forestry equivalence. Evidence: exact 3.12 and 2025 installed inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59 (hard and soft board grades and reference volume).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 32},"identity": ["fibreboard production, soft, from wet & dry processes","fibreboard, soft","CA-QC","cubic meter"],"inventory_sha256": "d9546642707a807b704659e4bb2accf5ee269a482f6b7c5d108508eda6a3d05e","metadata_sha256": "0d7319f1277cbcfd57cdec3b31382c518cf121379ec8a47154b911696d3ef3e9","reference_outputs": [[1.0,true]]
         },
@@ -588988,10 +588990,11 @@
       }
     },
     "bp-ff50c5797466f20b": {
-      "disposition": "pending",
-      "family": "wood fibreboard",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "mixed-process soft fibreboard at the factory gate",
       "fingerprint": "33275322ebe73c1d84378d319f9d509396e8c12c9d37d31c95b46736a12a7ba4",
-      "reason": "Both references supply the named fibreboard grade. The source has a regional panel production inventory, and evidence that the European wood and energy mix represents it is still open.",
+      "reason": "The RoW activity represents the European Panel Federation wet and dry soft insulating board technology with regionally reassigned upstream suppliers. The exact native RER reference uses the same positive cubic metre and matching per-volume heat by fuel, electricity quantity and combined softboard effluent volume. UVEK uses different power grids, wood sourcing, inbound freight and waste treatment. Preserve the panel volume and factory-gate boundary. This does not represent the delivered market or residual wood. Evidence: exact 3.12 and 2025 installed inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=59 (hard and soft board grades and reference volume).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 62},"identity": ["fibreboard production, soft, from wet & dry processes","fibreboard, soft","RoW","cubic meter"],"inventory_sha256": "cd9b33a6da1a4be2ba818657d51cae17633df8be706b8efdca1b6d43ab2ebd36","metadata_sha256": "b901e43547108bf777f00c49a64f6df6befda9c668ee083a9ae8c194ee8de2a0","reference_outputs": [[1.0,true]]
         },
