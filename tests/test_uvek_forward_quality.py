@@ -2623,7 +2623,7 @@ def test_cardboard_packaging_uses_unburned_lpg_without_reopening_the_market():
 
 
 def test_sorted_iron_scrap_accepts_generic_prepared_product_only():
-    accepted = ("bp-e4307d9cef13afb5", "bp-327d0c866d27be98")
+    accepted = ("bp-e4307d9cef13afb5", "bp-327d0c866d27be98", "bp-5035f50ce749863f")
     policy = MigrationPolicy.permissive()
     provider = PackageCatalogProvider()
     original = foreground(
@@ -2636,18 +2636,19 @@ def test_sorted_iron_scrap_accepts_generic_prepared_product_only():
     assert [(e["name"], e["location"], e["amount"]) for e in dataset["exchanges"][1:]] == [
         ("Iron scrap, at plant", "CH", 1),
         ("Iron scrap, at plant", "CH", 2),
+        ("Iron scrap, at plant", "CH", 3),
     ]
     assert original.data == before
 
-    other_grades = ("bp-5a774436be729a17", "bp-5035f50ce749863f")
-    unreviewed = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in other_grades))
+    tinplate = "bp-5a774436be729a17"
+    unreviewed = foreground({**rule(tinplate)["source"], "type": "technosphere", "amount": 1})
     blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
     assert {
         (issue.details.get("rule_id"), issue.details.get("disposition"))
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == {("bp-5a774436be729a17", "reject"), ("bp-5035f50ce749863f", "pending")}
+    } == {(tinplate, "reject")}
 
 
 def test_regional_paper_and_stone_groundwood_use_reviewed_native_grades():
@@ -3262,13 +3263,24 @@ def test_european_colored_packaging_glass_uses_the_native_factory(rule_id, color
         "kilogram",
         2.75,
     )
-    for location in ("CH", "RoW"):
-        unrelated = foreground({**exchange, "location": location})
-        blocked = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
-        assert not blocked.succeeded and blocked.value is unrelated
-        (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-        assert finding.details["disposition"] == "pending"
-        assert ("Vetropack" if location == "CH" else "non-European power") in finding.message
+    swiss = foreground({**exchange, "location": "CH"})
+    swiss_result = execute_background_migration(swiss, TARGET, provider, policy)
+    assert swiss_result.succeeded, swiss_result.report.to_json()
+    (swiss_activity,) = swiss_result.value.data
+    swiss_target = swiss_activity["exchanges"][1]
+    assert (swiss_target["name"], swiss_target["location"], swiss_target["unit"], swiss_target["amount"]) == (
+        f"xx Packaging glass, {color}, at plant",
+        "CH",
+        "kilogram",
+        2.75,
+    )
+
+    unrelated = foreground({**exchange, "location": "RoW"})
+    blocked = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unrelated and not blocked.report.changes
+    (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "reject"
+    assert "non-European electricity" in finding.message
 
 
 def test_packaged_quality_witnesses_are_complete_and_consistent():
@@ -6374,7 +6386,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-df15a2bca0e87173", "reject", id="organic-soybean-moisture-basis"),
         pytest.param("bp-dcebfe53e86d22de", "reject", id="delivered-palm-kernel-meal-to-mill"),
         pytest.param("bp-a6504f76e7b51c1f", "reject", id="bagasse-electricity-to-national-grid"),
-        pytest.param("bp-f3a1b2d3e771711c", "pending", id="starch-cumulative-fermentation-boundary"),
+        pytest.param("bp-f3a1b2d3e771711c", "reject", id="starch-cumulative-fermentation-boundary"),
         pytest.param("bp-770a13aabf4f9b10", "reject", id="beet-molasses-to-whole-beets"),
         pytest.param("bp-f851349add92ca8d", "reject", id="biodiesel-lorry-to-fleet-average"),
         pytest.param("bp-a404ac3a9fa5022c", "reject", id="ethoxylation-grade-to-ae11"),
@@ -9292,7 +9304,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-beb7fbad32b18a5f", -2, "Treatment, pig iron production effluent, class 3, excluding sewer grid", 1),
         ("bp-9f742d14ef4d8ca9", 2, "Zinc oxide, at plant", 33),
         ("bp-22b1efe936b917b7", 2, "ITO powder, for target production, at plant", 3),
-        ("bp-325c741dcd89c1fa", 2, "Silicon tetrachloride, at plant", 1),
+        ("bp-325c741dcd89c1fa", 2, "Silicon tetrachloride, at plant", 2),
         ("bp-7194283771fba104", 2, "Fluorine, liquid, at plant", 1),
         ("bp-7240a5a8b8be46e4", -2, "Treatment, wafer fabrication effluent, to wastewater treatment, class 2", 1),
         ("bp-3977d3526b1a0617", 2, "Copper oxide, at plant", 17),
