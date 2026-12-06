@@ -1867,6 +1867,62 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_delivered_natural_gas_preserves_pressure_location_and_net_energy():
+    expected = {
+        "high": {
+            "AT",
+            "BE",
+            "CZ",
+            "DK",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "HU",
+            "IE",
+            "IT",
+            "NL",
+            "NO",
+            "PL",
+            "RO",
+            "RU",
+            "SE",
+            "SK",
+        },
+        "low": {"CN", "JP", "KR", "RoE"},
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    selected = {
+        key: entry
+        for key, entry in decisions.items()
+        if entry.get("family") == "matched national delivered natural gas on net-energy basis"
+    }
+    got = {"high": set(), "low": set()}
+    exchanges = []
+    targets = []
+    for key, decision in selected.items():
+        source = rule(key)["source"]
+        pressure = "high" if source["reference product"] == "natural gas, high pressure" else "low"
+        assert source["reference product"] == f"natural gas, {pressure} pressure"
+        country = source["location"]
+        assert source["unit"] == "cubic meter"
+        assert decision["confidence"] == "medium"
+        got[pressure].add(country)
+        amount = (len(exchanges) + 1) / 4
+        exchanges.append({**source, "type": "technosphere", "amount": amount})
+        targets.append((f"Natural gas, {pressure} pressure, at consumer", country, "megajoule", amount * 36))
+    assert got == expected and len(selected) == 23
+    doc = foreground(*exchanges)
+    before = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == targets
+    assert doc.data == before
+
+
 def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
     cases = (
         ("bp-a45f636175b4b6da", "Anode, lithium-ion battery, graphite, at plant", "CN", 0.4011),

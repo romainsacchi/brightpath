@@ -1,5 +1,28 @@
 {
   "decisions": {
+    "bp-769cfa6415fa68e0": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, low pressure distribution network","pipeline, natural gas, low pressure distribution network","GLO","kilometer"],"inventory_sha256": "2e2c4863d43936c89f8c4de10694ef1f643bff7628354776068159b077608207","metadata_sha256": "b238d530b69e976e3662f0d646f974cc864575c61741fe4fc4fba4064ba9d3ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["natural gas pressure reduction, from high to low pressure","natural gas, low pressure","RoE","cubic meter"],"inventory_sha256": "83962b1aec884971042acd219218d8ed17f2a835cae64db9efc31934615d819d","metadata_sha256": "705b48bed698b52c4eaf2d2d8f84bf9d5070523e77a5758293fe32fa4b393f89","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Pipeline, natural gas, low pressure distribution network","Pipeline, natural gas, low pressure distribution network","CH","kilometer"],"inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7","metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 26},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RoE","megajoule"],"inventory_sha256": "e7952298376687ae7bfed0c3ddd0c50ed7fff3026bd876c6b260a05cfa5d6d5f","metadata_sha256": "b65147839d9afa51e0f09889af5f3a9ef0cd8fdc010f4fab92b10f850ff840c3","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "86fa680be4cabfd9dbc649a9ffc14ba3c25e7cda01f321169b1b33a1438fda91",
+      "reason": "The exact Rest-of-Europe 3.12 reference is now independently checked; no earlier release approval is inherited. The source and native RoE gas supply deliver unburned gas at low pressure, including network delivery and leakage. Both represent low-pressure delivery downstream of the high-pressure supply and its pressure reduction. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. The two regional groupings need not contain the same countries or share the same mixes. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","RoE","cubic meter"],"inventory_sha256": "ab856e314f71503563d6659423941fb6175e5df4d7eb05eebc6bc7f269cecc64","metadata_sha256": "905d84f1c1a1adf65e878f76647768eebf88de5cac2ded95176fc130a7f72ef9","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","RoE","megajoule"],"inventory_sha256": "57e2ad8d0d73121fb27dcb2227ef901336c475ba7c5f75b90c38101eeacdeea6","metadata_sha256": "6136b50730ee09b4e80f5a184887c2ca8534829eee869761f000fa00c0900f6f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-197e33c3bd9a8c05": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -7770,14 +7793,21 @@
       }
     },
     "bp-0141e131fcdbc3a6": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "de5aa8772b5fdcf4438399f97b81457b2098398cfb9c84dbef6b1facdf74e20e",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "26da1781d2553e853acdd8c7abf0772875544c1846c9322fa91f92bdaf726465",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native GB gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["market for natural gas, high pressure","natural gas, high pressure","GB","cubic meter"],"inventory_sha256": "8b076875d71178f7c7d1ab5b3d4a9915a66dd13c6e1f570593a65703cd44383c","metadata_sha256": "10cab2dc44faef575736d0bd8aa9af9b122b676b7dbaf6be74585fc1817b7e86","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","GB","cubic meter"],"inventory_sha256": "598b167785628f6f6c7fdb00ee9a1fe8dcb07470da21e018564805ce40de8cb4","metadata_sha256": "c7a1e8e89ed5e0650dd71372a6910dbe2706051b0cf3bc17a2fcd223de461336","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","GB","megajoule"],"inventory_sha256": "855797b397c0b332ccb454d7f7c9def114d9c8b5d6311416007e9cb865370236","metadata_sha256": "c239364ea14b294433b87dc75c34b7eed233cb4da4716e76296156dc26f6870e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -83264,14 +83294,21 @@
       }
     },
     "bp-20841c0140726971": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "79b52ce245b0d2a287bcf3b6ccbd3aeec3b35ff00bc2e687e6f4689c18968c61",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "3b14a3068d928e3c32108ae3df5044d287a8e2b6bca1d4c2c4bf730c7787702c",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native NO gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NO","cubic meter"],"inventory_sha256": "9cf080c028bee6ebf924d9422d21c575b4598f0e007b7ca98741351f034e6865","metadata_sha256": "418d5a82cac895692be64a435f9e2e181e47b343bf9e505e757e7cc58cfe1477","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","NO","cubic meter"],"inventory_sha256": "1682367e0a357abbb1c67b7b0bf7ecfc29a87f4ce30222bf35593bf3c3aae413","metadata_sha256": "b821ebb63b67102dbe255cb9b3e8a7c4b0f85c1631f188e63880aa8082bc69c6","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","NO","megajoule"],"inventory_sha256": "c8784ca65f56424fa7f47a499fe40bee16069d7ad8e8f1fa49ec2252462ebfa4","metadata_sha256": "1b9f45f29e4f11e2d6a2afbe043e29eea960644f782b517fe6b80feb03957d84","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -133753,14 +133790,21 @@
       }
     },
     "bp-368889aa3b856e46": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "a598dc8aa535b959c0ecdf807f8ee8ce667f7b5bf080658f2b67aa92ecaf5191",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "2def55867e1ddf71c3a8db3711e3e4c206b99f487897aa487550f95fc2bac6ce",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native NL gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NL","cubic meter"],"inventory_sha256": "27995749b1cbf9cf94cc8986722739fb79a2f2ccab513375ca4b913b50d8fb37","metadata_sha256": "18b9f69049dcf2a9828eb262ad86472fe1b36f0a0973fc90e57382addc1a8873","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","NL","cubic meter"],"inventory_sha256": "7754c01190f0ee310ca850b6242adfb1481387884c033600c65e98467cd9dcff","metadata_sha256": "6df6df360a5c67d7e590e008348273a6d964f7e6b99d89a05e02333f8455ba9b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","NL","megajoule"],"inventory_sha256": "b0df93ae2e34d4baca99ff53d7c7ae8affc4e550dcdbdcf7665482e87d8cbeb6","metadata_sha256": "429104ed5fe361aeed3f1bb2f6bfa0f77351ca3c75c670a90d26f412f186c49b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -134639,18 +134683,25 @@
       }
     },
     "bp-37022d0a3ca9a0ba": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, low pressure distribution network","pipeline, natural gas, low pressure distribution network","GLO","kilometer"],"inventory_sha256": "2e2c4863d43936c89f8c4de10694ef1f643bff7628354776068159b077608207","metadata_sha256": "b238d530b69e976e3662f0d646f974cc864575c61741fe4fc4fba4064ba9d3ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["natural gas pressure reduction, from high to low pressure","natural gas, low pressure","JP","cubic meter"],"inventory_sha256": "ea32c9f7705d323e052435e4f5ab20fae1d55c99586dea7b4811c32425f5bf17","metadata_sha256": "dd3249533e04c02b0b4714010c410fdee2b49786907306fc218b62102452f64a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Pipeline, natural gas, low pressure distribution network","Pipeline, natural gas, low pressure distribution network","CH","kilometer"],"inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7","metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","JP","megajoule"],"inventory_sha256": "aab256c8f3f7815798571ab7737f9e99fb0c0e2649fb10eec9bfbf573b828f7b","metadata_sha256": "2b10ef04fdfafbd228823a21ea44e5d4c3e0fd151559a483391d7ff4e03a9f20","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "extraction versus delivered gas or synthetic fuel",
-      "fingerprint": "375781a948d988263f42770b54532030b17312c073854e2551054efdf94179d3",
-      "reason": "The source supplies low-pressure gas after distribution to consumers. The UVEK reference is natural gas at extraction, before delivery and pressure reduction.",
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "72ea0d68cf9565157871f2f5cc5e31c89d3f58344ea221df1d0101f00ca8c318",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native JP gas supply deliver unburned gas at low pressure, including network delivery and leakage. Both represent low-pressure delivery downstream of the high-pressure supply and its pressure reduction. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","JP","cubic meter"],"inventory_sha256": "8653027e8b15fca2c50d315cb41e3922897e2aabe958a6e0f2c0f8554fdb559d","metadata_sha256": "333a13db1a2cb3330881163cd7fab47802e73431e880d3d26a96e6ef3bb16179","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","JP","cubic meter"],"inventory_sha256": "833f6d34bc6f574a4728abceb6cc1f2623995b6f6a291227b4688dedeee00db4","metadata_sha256": "3453b7b357da2aa9c030d332f72ee38a1a2fd80a6c02d64fbcc2afd7bb92eaef","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","JP","megajoule"],"inventory_sha256": "8875b3d814815352acdac63154ebb370df3da2a29f1dc0913564adf119515cca","metadata_sha256": "4e2ff40d3e4dfd7ebc3691c549bcd1e4fc8abeeed50a39016ba84a03acf3d082","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -134681,14 +134732,21 @@
       }
     },
     "bp-37109828d4435899": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "36ec8ad33a8025daa9f42c4e4bc986b1fb9206a8640325f6f36739ae7beafb02",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "9e053338a133543f88cec4a29508e30b84df2dbff3566530f1acf20d82df1bb3",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native ES gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","ES","cubic meter"],"inventory_sha256": "7584d33a92164ad93cd85a2ee3f5733142745601770315b8ad285ec7f400b8d4","metadata_sha256": "a80d1b9820bdedc4ca632beabb3a55890f24637811d85a136367daf14a5c431a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","ES","cubic meter"],"inventory_sha256": "6ecedb433ff2e5f6b5f2f68d70b29ad7f19b322ec2d6cb4318d7839891f5cf71","metadata_sha256": "a29ceb535611fc2fe5560dcba2a93f2b363d3c39e0763f8b2de935eb33284c0d","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","ES","megajoule"],"inventory_sha256": "16c9f9354bf0186c06378d97e13024d16e14f688c76949cbc1b250fc99fee53d","metadata_sha256": "4bcfe8e9d5ad05c2daf2b9ac470e309a3d9575b118e0d95599479be0d1456fc9","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -187792,14 +187850,21 @@
       }
     },
     "bp-4dadf2b3bc0040e7": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "c2ca5b0eb5a73a94811a6f3609c4f9fa8c250f6db1eaab03ee40df8ff55c7281",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "b44f0ba2e253029daac374165205bce9ecc3482513b6adb083e9dbc9a78893ec",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native GR gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["market for natural gas, high pressure","natural gas, high pressure","GR","cubic meter"],"inventory_sha256": "8f3cb9a3e8408ba265645ca96d159630e27d2868c413c23f0926d2685dfcff9e","metadata_sha256": "a81e0446125238045db300e0ac0894e89f477c3511f9a54e2329e70b12385da1","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","GR","megajoule"],"inventory_sha256": "0837914ba440abb7cf224de71e4e8c606356274ab3c6f66337e270c25fe0cd51","metadata_sha256": "8e6513c1e154d0fa6977de777198c33325e69575d648c883e7753c1f3c754f0f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -233620,14 +233685,21 @@
       }
     },
     "bp-6154b1a5e859f7cc": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "838193978b3465071f17b1f9939c10a63441afd6e1c36569e2bb52ac0f09afa3",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "7a9fb8422f63ce7c1f45d515b4122f85d7babda33273e8df14c35f2b12e088d7",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native DK gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","DK","cubic meter"],"inventory_sha256": "363a84a6a4da26a0492b07a242ee597d8d52410dd5cb927b53030c0618275689","metadata_sha256": "30c0d588963a0af0d4e6bc584b9d8d6e10fa82e38b201bbb1aaee549904e19e9","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","DK","megajoule"],"inventory_sha256": "69dc930fce3a6fc58d5219f8aff33841824aaee1d2257ace49489aaa30345b8d","metadata_sha256": "565e940fe304e7e17eddaccb0f354cd79df3dc790245086cb3ebb163550f6344","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -262501,14 +262573,21 @@
       }
     },
     "bp-6cfb199f2c8b6e2f": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "b6e8dd292178fd6415adf371c92986ed22d02ae3ce9783ee6ae58313e2943433",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "5b22be2672ed132c68cc1e5433551a73dd60be7e4dc82ae7115da0ee502ea651",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native AT gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AT","cubic meter"],"inventory_sha256": "52e02402eb66d5987d3466a80fd1abb9c3866eb2ad8f990b05b205c7c9ea53cc","metadata_sha256": "034cc8fed5a335dbab93673c0d48651a4a47637344c8212f45297ff8af17815d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","AT","megajoule"],"inventory_sha256": "9399e48ac4119a3d700cff3f2cff1005ca5b087297db5ca181dc09c367a1909f","metadata_sha256": "581fd83230b360672e84e0d655881c51041695d3abe5c27a1caadbaad1f49e11","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -303244,14 +303323,21 @@
       }
     },
     "bp-7dae4b7bd0f39e2a": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "62f4e26d559fad997a2669ea7f6b578d658a683b6233cc31ac8e3bdfc6f06e0d",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "e743431cf75eea3c7e919983bdc3f3fb52139f2d77c12ea4f159438a5f61b6af",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native CZ gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CZ","cubic meter"],"inventory_sha256": "12373018073721deee8c938074a6ca3dc6bd5e58e4a94d720da74a6fd1104aff","metadata_sha256": "a751bac31cd5f86d886db6a94cc6128e26b99c6ed3bf6c28fe281356bc90d3dd","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CZ","megajoule"],"inventory_sha256": "1e4b41af0bcdb637b54f9ee67e90bf98948d0e1af15a4973312b65b12cf5acbd","metadata_sha256": "b5cd4968f4ebe2735d932d35ad101c9491cb01623b9191c51cee4b89c4ef5c3c","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -318138,14 +318224,21 @@
       }
     },
     "bp-84504a2b53cc8a25": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "5fc6a1950d0153c34d6e417b97aa9fa786217a309c1f415e5e7fd2f55232a016",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "ef6bb3a2d62b1262d5e0a0ff350ce8a23df09c03c22435bc702403736371b2e4",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native SK gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["market for natural gas, high pressure","natural gas, high pressure","SK","cubic meter"],"inventory_sha256": "1f7c48d3af810f4abc33d2d59de89ce01ba26410278ff6977bff5664400a1abb","metadata_sha256": "7bbfa15d62a106d660650da4317c133409dd7ae8529f87b4b09f8ec8b614224d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","SK","megajoule"],"inventory_sha256": "fb717a5ec06ab45bc37f5babcb18d9b1454005d956400c9e1adfb12b962c595b","metadata_sha256": "1a7072cf90407daa9996263432734da312bdeee6873ef8fd25c50936849b49b2","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -350697,14 +350790,21 @@
       }
     },
     "bp-92e745ca9e8a0609": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "6ab6a1729206fbfbee5747d17e56cea3ed0d513ff6c45b88e31e6dac384a4999",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "b062296bb03e474521abbbb6385b753a2a2cd3a4bbef785cc18531e7c0c0ed8a",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native PL gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","PL","cubic meter"],"inventory_sha256": "aafe2e020efd7cd8be1e44d314986d3a2411b03a92b141425d85d89d2ed4cf8c","metadata_sha256": "1eb89aebba0dcb986057ccddd30bfb4e9499abc2fe9f99ea2d5ee02e76a12e0d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","PL","cubic meter"],"inventory_sha256": "6fe53c28b0588a53f82db51490ef297366fe0998d56df458d32681e5e17fa501","metadata_sha256": "25b4ab5c8eff93234f305ed22ada0f3dbb26a31208268ad9059c57bb9e285c90","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","PL","megajoule"],"inventory_sha256": "c1661af62276e9fa6ad1f2cae4e959fd3bbb1bc20b1a5491c01062cd89244d76","metadata_sha256": "066efdc2f7336f6a86fd1e5abdfe1d95ddf07b893fc7ad0975196478ba117b7d","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -362139,18 +362239,25 @@
       }
     },
     "bp-984c55e4b828d5a8": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, low pressure distribution network","pipeline, natural gas, low pressure distribution network","GLO","kilometer"],"inventory_sha256": "2e2c4863d43936c89f8c4de10694ef1f643bff7628354776068159b077608207","metadata_sha256": "b238d530b69e976e3662f0d646f974cc864575c61741fe4fc4fba4064ba9d3ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["natural gas pressure reduction, from high to low pressure","natural gas, low pressure","KR","cubic meter"],"inventory_sha256": "6d74dccda000bda696bdd9147900f36281f9246cb168a55da106bfa41be01324","metadata_sha256": "7978499cda6f76f6a4f5d86a04d136ab9d8cb56a9e4b2ff6ca57e089bb3252b3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Pipeline, natural gas, low pressure distribution network","Pipeline, natural gas, low pressure distribution network","CH","kilometer"],"inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7","metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","KR","megajoule"],"inventory_sha256": "b558173eb3e00cd782634905c4b36f2955283e437dc2ba2114d901a84d169fd7","metadata_sha256": "b241030cff1043d1dff3f27c31c1cbd9734502efd77d202e145f290a042a6538","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "extraction versus delivered gas or synthetic fuel",
-      "fingerprint": "260deff5a379d40348a3757f45224ded685957ab81035a8f13a94ae8e371ed03",
-      "reason": "The source supplies low-pressure gas after distribution to consumers. The UVEK reference is natural gas at extraction, before delivery and pressure reduction.",
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "4abe3b25d960192f5911d64ec6d95c93a1888c99893ce4bccf33937092e8b9ba",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native KR gas supply deliver unburned gas at low pressure, including network delivery and leakage. Both represent low-pressure delivery downstream of the high-pressure supply and its pressure reduction. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","KR","cubic meter"],"inventory_sha256": "193dcd3671198acedc8ff3712ee98f644c7f5e95c35f237697863e80cbfc8489","metadata_sha256": "e52a5690d49b28c66fa6bea1e7807f95170815d0b4ae43a8449143f87903f171","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","KR","cubic meter"],"inventory_sha256": "a667053d8b122871a9b1caeb19d65943ef912519033a495fec25582b76190a82","metadata_sha256": "a9aadf3bf47a88d3e800da93ede15dcf82c783026f66b43e97491c760bc76be4","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","KR","megajoule"],"inventory_sha256": "74b05c1c5edbffed3a572597419a30c8c494fc4f5ff0e60cd4c67f57f06a8cde","metadata_sha256": "995c64e353acb6884d6b0cc653f6af16514cc53ae38dc0c94723389aaec1e8d6","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -379116,14 +379223,21 @@
       }
     },
     "bp-9fc9f852ab199e2a": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "25e329e6e13d1995ff258eeaa73f62cf6470881eb769036c444b9798a3289c5d",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "2a68d8c099d23696349cce9b889b6164a790a2131b5a0075407ab32ad8734428",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native FR gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","FR","cubic meter"],"inventory_sha256": "391f030fcd8144664f20c13762dff7a4dd12ed8f1e43796672ebb1517070c54b","metadata_sha256": "eb4ae20c1c1be29bb0452e7c99407fc55f363c476c4d170dab0da43f1b52cdea","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","FR","cubic meter"],"inventory_sha256": "7a053552b0f11578538cc32da3da3d6ec07a92002c76ec411f8bc18e74246ac5","metadata_sha256": "ae50200f40bd11c566a0f0b1c82025a50e77aa72eee161cd45594783ab996617","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","FR","megajoule"],"inventory_sha256": "cacb9c7ebdd7763c1dc33eb7221fe5bbd83870ecfda99cbf3a64cf5971b02939","metadata_sha256": "9c4f11240e8e52b1e7eb08f32341ce022ee422e4ffdf03506bf32db79166cc27","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -383560,14 +383674,21 @@
       }
     },
     "bp-a18a3ec323d11127": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "1e1aad6db80bdb117ecb466a3ab5b5b50081a7588bcb13d06865fa9c131d4eb9",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "4f9e7cc7608b299fb355f357de8e6d9dd448dc8cef8bcc23097711ef6d4e960d",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native SE gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["market for natural gas, high pressure","natural gas, high pressure","SE","cubic meter"],"inventory_sha256": "7de061b6381546a4c51e2673a7c3eae247820708750541966d1384e51e42ebb2","metadata_sha256": "57771a412a127733c45f9c715f8e1de11bf6710d02998e3c0c5d42aaf636414a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","SE","megajoule"],"inventory_sha256": "a7d3144165e160798b5a11138a7abb626219cec27c9bcbca435e18e118cdc06f","metadata_sha256": "6233266f99cbb12d8d10c48163189198f50eeea0fcd31a34ef0b10454483dc1a","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -384793,14 +384914,21 @@
       }
     },
     "bp-a24ad0a992111d07": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "0f8903d0d021f3db350944b4189b9fc406754a98c875753edd87058bced054e4",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "8207821baa07caf667e393b8d13aaab9193328b47a37d200a2ae38173e13cf44",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native RO gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RO","cubic meter"],"inventory_sha256": "9fc61dc37d0aa176e10f90e76c843e138c03e480fe32a841fe6d9d67d815dd83","metadata_sha256": "327ca89434d2ee0babeb11d04ba782d8f9ea66233afbcafe10432d027798de84","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","RO","cubic meter"],"inventory_sha256": "38518b0612066a56919ca44982441b38503ddd015597aea8ea58086af2e1b8e2","metadata_sha256": "496722f8b402709206eb8a8031423a9d92cbd73d44955ddf069dce1a71118f6a","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RO","megajoule"],"inventory_sha256": "1d43e6cdb6c66e677675b807070cf3d8e33b6a884894d526d5592ce7461b99fc","metadata_sha256": "148757caf3647a19980693ee67e5d2e6169c3141b782dfad87c4548d49deefc8","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -534720,14 +534848,21 @@
       }
     },
     "bp-e36c407eaca41336": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "cc2b21b8bf769c51b7fedf03f9c37baa50c7a088205f34b5f406b925ab3db010",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "dd9e0ab8f764b6dbc2e01eaae87390bf1104619f924bed775d6b09ef78f33d6f",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native FI gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","FI","cubic meter"],"inventory_sha256": "38bcad17a630c90129992ada7723c00bafd04eb8645ea880add5624b93df1d5a","metadata_sha256": "2f777c851a67c18189aa02ac7cc9902ab7668695b11946d9f10acc603e740851","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","FI","megajoule"],"inventory_sha256": "8da49c6908936be5bf1dbd7f6c98885d068b6264084542eb1cd0bbcd0571e19c","metadata_sha256": "0cdac2935942ba96c2ee0c9d6a45882d33eb3d52dd4015005730b8a8323c99d5","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -543180,14 +543315,21 @@
       }
     },
     "bp-e777173b7f94ed0d": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "f2188c37387f4dd9e1628312444cbefc51f43ecd958b49b2da091097ff7e9367",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","GLO","kilometer"],"inventory_sha256": "2588646b1e594db8068ed1255962d05132b4c365c718572ed804728adcc2bbad","metadata_sha256": "99c88902776536c858afede148a47cde0907f0ecdafa9623d30d9ca73bb04e0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "ef557564bd1f013e90f7557f2f9d7514e81369e96000fab0719e47d944f2fa65",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native RU gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 8},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RU","cubic meter"],"inventory_sha256": "1e7def99b98b4602ab134a523b992217df77f6577a0577a4828e0a10e474fe3f","metadata_sha256": "391b6162547476b6d57d5941a55ab1fee4919e9971c3f2cf93d8553c23a26ae1","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","RU","cubic meter"],"inventory_sha256": "46359d503ad43d463f4b3693a879f063cce2f06fc03f79767db732e54dc0b4d4","metadata_sha256": "4fbd401d00b993344735bf8facb70b9a3f78ee2380b7c7c81e58657d8175c3b8","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RU","megajoule"],"inventory_sha256": "a104a297fc0f77ce47018c945eb780a855c6e91c32a2306a6599d292e2b1fb4d","metadata_sha256": "296a611c59d74c63809cec8c282b1ffd9579a2ae36b8fefdd311875b3b53494e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -545982,14 +546124,21 @@
       }
     },
     "bp-e8ee08a076d94392": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "cbf7c74c5a10977c4ee786d63a9e51204c3cc4612ebc63ea8bc5b181449f0052",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "58ecc52e989801bca18d51c84e781f19f18740470b92dd49fe1598780736fc8f",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native IT gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IT","cubic meter"],"inventory_sha256": "0a2c23eae1deb7108b555402d0ada8edb6c9785b2a2f42823e819d337e10fa39","metadata_sha256": "84a36ace597b5261ea4897c2c12f85c9a2ae2181e700d005843e6aeac9299a95","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","IT","cubic meter"],"inventory_sha256": "4fbaae7eb802b7ad7e6cc89c3aa9446215c2507d160c45eeb252298a2f271865","metadata_sha256": "1583f9f958e4682cf6be6ac6c6708f903e61b0bdc481f2fb27c88bf652aab3a6","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","IT","megajoule"],"inventory_sha256": "22d1ff8f899b7526253c4068d9c6e6dbe930cfb52d1ccc93c17c1b017bce0062","metadata_sha256": "636e65c7935eb524c7ae9acd6d82c8cbad347e6cd4ebd7abbc20c47be68faa70","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -548765,14 +548914,21 @@
       }
     },
     "bp-e9f890bf1ade78ee": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "f89a500bafb021076089a066614c696cde6b93a419ac5607df0b93604f6f649c",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "39785f5d41de117fc7227e64dcd91480ff22bf128e1bab6232eae78a43cab0e3",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native BE gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["market for natural gas, high pressure","natural gas, high pressure","BE","cubic meter"],"inventory_sha256": "148dbcac9aa7bcc04118aa2a9cd8bea72122ff04252d0757d6a12ffeaf4a3629","metadata_sha256": "a660269f70f1e7ac309fb2185a8ab5bc1b9da81c30d635d3cc70c5638e8b4275","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","BE","cubic meter"],"inventory_sha256": "b6076c8dd1bb293cc12769728753c5f37f13e5600889e16e024ee72623b24b7d","metadata_sha256": "daad27c33fde603638c024f17bae717fd69111cb02e52173b91f0bac288a59b1","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","BE","megajoule"],"inventory_sha256": "61534a64fa34ed8bcbf93848ceb659dbcf83e5955e4afcc86ebe5604ce9ab114","metadata_sha256": "f790f06682816c13c91f991961cfad1d9e91b8f6f7de7b69116b5d52179052b5","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -574746,14 +574902,21 @@
       }
     },
     "bp-f47695c8ea219e84": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "d7dca269ae3140b1954568ab1211061d2442cd8921a6781b22ef1e6dc1cacdf5",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "14263e7f5dc8ae1f424c3ae4805b410e303710abf52f51fcd3c5e071c49b2fd6",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native HU gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["market for natural gas, high pressure","natural gas, high pressure","HU","cubic meter"],"inventory_sha256": "af5041c7b321a779912da86d56a9a9279744660b6d3901e10bf0c22af33ea500","metadata_sha256": "46fe77281b3c995f7122e39ab1b60c50877f7e8c8fd6943facf352ddcd952ed2","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","HU","megajoule"],"inventory_sha256": "3247b885fa73d44e20621dfa799e544113b30be16970e8ebe9c172b749f02225","metadata_sha256": "0f0876b0b3accaec5c5e3bccea16b88d02416fbfae395e0d4ad6545505aace42","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -593512,18 +593675,25 @@
       }
     },
     "bp-fd39fcd375d07bde": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pipeline, natural gas, low pressure distribution network","pipeline, natural gas, low pressure distribution network","GLO","kilometer"],"inventory_sha256": "2e2c4863d43936c89f8c4de10694ef1f643bff7628354776068159b077608207","metadata_sha256": "b238d530b69e976e3662f0d646f974cc864575c61741fe4fc4fba4064ba9d3ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["natural gas pressure reduction, from high to low pressure","natural gas, low pressure","CN","cubic meter"],"inventory_sha256": "be074c196c9191173b3b4d971ee4416dcfcbb7b5b2bd80456fe3dadc42fcdfa2","metadata_sha256": "404427326593ae93a2adb05d5108140f40c01f7c56004f732bc8de268e65fcba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Pipeline, natural gas, low pressure distribution network","Pipeline, natural gas, low pressure distribution network","CH","kilometer"],"inventory_sha256": "220c3b38fd3fdc641470f212690a99ae48a060cfbd2729622788b44af081cbb7","metadata_sha256": "57c592a73ec6522b826fb3881a9c99474e66701d3b0cd2a43d16f5c82aed39ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CN","megajoule"],"inventory_sha256": "d6a698a14f0df0e0c9100c341548d910f8ebb30d2c346cebcb9284a1730cc4d7","metadata_sha256": "444a10560571837b0337d02b8331f04c22798e4d610135a0fd6bd73b9e57bd42","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "extraction versus delivered gas or synthetic fuel",
-      "fingerprint": "7645a990101fe2f7ccae231b263b8febded194ba9ad6e1f75a07781dc00227bf",
-      "reason": "The source supplies low-pressure gas after distribution to consumers. The UVEK reference is natural gas at extraction, before delivery and pressure reduction.",
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "152c7634ce2429a4ed5d3005b045d0257972fa69ad78554d27579fc664ab458a",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native CN gas supply deliver unburned gas at low pressure, including network delivery and leakage. Both represent low-pressure delivery downstream of the high-pressure supply and its pressure reduction. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, low pressure","natural gas, low pressure","CN","cubic meter"],"inventory_sha256": "9e491dd2eafb5019adfb55eab20c269331480b3a89332ce9d8a37f84e3971d56","metadata_sha256": "2dfac4ce72953c072ec3356b917b4afdf4e836b6af9a41b2588287e5488d8f6c","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","CN","cubic meter"],"inventory_sha256": "04e8a85259c30d28b1378f185ef4f166a0bfad3a6d1ef1c8d73d609933c16766","metadata_sha256": "3f58d0e3a88e2360480e926e19ad679284146fc756d7c3337b766e3653fbfa3d","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 2},"identity": ["Natural gas, low pressure, at consumer","Natural gas, low pressure, at consumer","CN","megajoule"],"inventory_sha256": "0885d984a8496af9c9c7dad6eecef4aac5bb738fdc1c3772b7f750bf8125eb11","metadata_sha256": "5626783462998f7da084b49cdc2b8a10df0537efdb375b9a0b72d3a20ad8acda","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -593726,14 +593896,21 @@
       }
     },
     "bp-fd45b15d8357b3fa": {
-      "disposition": "reject",
-      "family": "fuel delivery boundary",
-      "fingerprint": "73c8bcd0ea40addfe63d8320599d428e4202fdf72a20eb88904e0f50ce674575",
-      "reason": "The original high-pressure natural gas market includes distribution infrastructure, losses and the regional supply mix. The native process stops at production and omits the consumer supply boundary.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["pipeline construction, natural gas, high pressure distribution network","pipeline, natural gas, high pressure distribution network","Europe without Switzerland","kilometer"],"inventory_sha256": "6801015fccca87e28defd39151d53068f7bc79da4fe690b371b899d66be70ea9","metadata_sha256": "df64982536dcc358db6c11c479b0aefaebb9a9fb7d9d3c84417d86e86e9fcca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 22},"identity": ["Pipeline, natural gas, high pressure distribution network","Pipeline, natural gas, high pressure distribution network","CH","kilometer"],"inventory_sha256": "97e5a28aa384316efdf0a86e230a3c49afa73d7067d792ba24a2cc54ff1a5371","metadata_sha256": "424403516e022967d8b20efa911cffd0a5a29512f754339c79804f762c5aa617","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matched national delivered natural gas on net-energy basis",
+      "fingerprint": "65e3f519ffe811f420659c2b11e00fac6b5176fa39e7338db477f983668d6dbc",
+      "reason": "The prior candidate supplied gas at production and did not include customer delivery. The source and native IE gas supply deliver unburned gas at high pressure, including network delivery and leakage. The native reference ends at the high-pressure customer and does not stand for the low-pressure network. Use 36 net megajoules per recorded ecoinvent cubic metre, the documented energy of that source reference. Because the UVEK target is already per megajoule, no additional temperature or normal-volume factor applies to this energy mapping. This does not preserve a fixed physical methane volume or mass for a feedstock calculation. The native market retains its own import and production shares and uses Swiss-based network energy and emissions estimates. Keep foreground combustion separate. Do not add separate network losses or a helper. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 positive reference quantities, net calorific values and linked delivery infrastructure. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=79 (regional natural-gas markets and boundaries). | https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=43 (separate high- and low-pressure distribution, energy and leakage).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IE","cubic meter"],"inventory_sha256": "86784186b6fad64ce7d8ab1b944c323ecb6428ab6b3fb00bc1f79103ea71239b","metadata_sha256": "2087118d53dd8d7d5357d91f15f25c826cf67ee10109e03d58f4502d9cd17988","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Natural gas, at production","Natural gas, at production","AE","cubic meter"],"inventory_sha256": "37d92b10f0e8957f7433cbeafe04ac790f5d899a4c9bc1ce7001081ecb0f2347","metadata_sha256": "db6a6fb3ba1d37a5f5376ec6ecd3635b0c5d9f3f025b851c47516e561ab44814","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","IE","megajoule"],"inventory_sha256": "e4c16250ccd2c30894d0ab39480ffff61154d15ad5f7864ff582b236433002c2","metadata_sha256": "e3b33452ee134205402978ab920b39bffa5c09f5a0d468167d0c44c5a06fed61","reference_outputs": [[1.0,true]]
         }
       }
     },
