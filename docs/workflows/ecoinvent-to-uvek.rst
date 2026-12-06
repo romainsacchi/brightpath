@@ -26112,6 +26112,16 @@ non-gas sources. Neither natural gas nor a single anthracite stove
 represents that modelled mix.
 `BAT4EVER worksheet 0.Ni, rows 201, 280, 324, 341 and 365 <https://zenodo.org/records/12724733>`_.
 
+The BAT4EVER nickel matte and beneficiation inventories and the
+pouch-cell hydrometallurgy inventory reuse the European Solvay powder
+for their dry light soda ash purchases. The matte inventory also
+reuses the German quarry and drying model for bulk silica sand. Both
+links keep the purchased kilograms and use plant-gate production
+without outbound delivery. The lithium carbonate credit is a
+separate exchange and does not inherit the soda ash approval.
+`BAT4EVER source workbook, 0.Ni rows 234, 240 and 301 and 11.EoL row 16 <https://zenodo.org/records/12724733>`_,
+`Light soda ash technical specification <https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf>`_.
+
 The European and RoW tubular particleboard links use the native
 European factory-gate board. Both backgrounds use the same German
 survey and the same volume, density and moisture specification.

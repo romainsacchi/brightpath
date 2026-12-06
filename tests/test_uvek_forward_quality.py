@@ -121,6 +121,49 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_bat4ever_matte_and_recycling_keep_bulk_mineral_purchase_masses():
+    review = uvek_quality.load_uvek_quality_review()["decisions"]
+    soda_key, sand_key = "bp-bdd23386b11f2233", "bp-dbd744f486420f56"
+    names = {
+        soda_key: ("Soda, powder, at plant", "RER"),
+        sand_key: ("Silica sand, at plant", "DE"),
+    }
+    scopes = {
+        "d53c17875f585cbbaf007a2f2557775c": (soda_key, sand_key),
+        "c098e59117495aaaa1ec0bd3fb82829a": (soda_key,),
+        "bcbcbf2db1415a978da13068b6355f56": (soda_key,),
+    }
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    fields = ("name", "reference product", "location", "unit")
+    for code, keys in scopes.items():
+        (scope,) = [row for row in review[soda_key]["foregrounds"] if row["code"] == code]
+        owner = dict(zip(fields, scope["identity"], strict=True))
+        demands = [
+            {**rule(key)["source"], "type": "technosphere", "amount": index, "formula": "mineral"}
+            for index, key in enumerate(keys, 1)
+        ]
+        dataset = {
+            **owner,
+            "code": code,
+            "exchanges": [{**owner, "type": "production", "amount": 1}, *demands],
+        }
+        original = foreground().replace(data=[dataset])
+        before = deepcopy(original.data)
+        result = execute_background_migration(original, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        for key, demand, row in zip(keys, demands, result.value.data[0]["exchanges"][1:], strict=True):
+            name, region = names[key]
+            assert tuple(row[field] for field in fields) == (name, name, region, "kilogram")
+            assert (row["amount"], row["formula"]) == (demand["amount"], "mineral")
+        assert original.data == before
+
+    unrelated = foreground({**rule(soda_key)["source"], "type": "technosphere", "amount": 1})
+    blocked = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unrelated and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_bat4ever_nickel_mine_keeps_its_purchased_mining_input_but_not_the_wrong_heat():
     key = "bp-7690fca0a61ae5f3"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
