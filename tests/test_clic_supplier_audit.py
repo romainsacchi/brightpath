@@ -2156,6 +2156,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ]
         ],
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (
             4101,
@@ -2231,6 +2232,9 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         other_amount = {**exchanges[0], "amount": 0.05}
         # A positive calcium chloride purchase coexists with the mislabelled
         # negative calcium fluoride credit and must not inherit its block.
+        assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 4509:
+        other_amount = {**exchanges[0], "amount": 1}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
 
 

@@ -5774,16 +5774,28 @@ def test_regional_dimethyl_ether_and_nitrobenzene_use_the_reviewed_plant_gates()
     assert {issue.details["rule_id"] for issue in approved} == targets.keys()
     assert all(issue.details["confidence"] == "medium" for issue in approved)
 
-    barium = "bp-dd444350291f9f44"
-    oxide = foreground({**rule(barium)["source"], "type": "technosphere", "amount": 0.6377896625582049})
-    refused = execute_background_migration(oxide, TARGET, provider, policy)
-    assert not refused.succeeded and refused.value is oxide and not refused.report.changes
-    assert any(
-        issue.details.get("rule_id") == barium
-        and issue.details.get("disposition") == "reject"
-        and "not the oxide itself" in issue.message
-        for issue in refused.report.issues
+
+def test_oxide_precursor_and_copper_sulfate_hydration_cannot_be_inferred_from_names():
+    cases = {
+        "bp-dd444350291f9f44": (0.6377896625582049, "a proposed foreground correction, not a direct supplier mapping"),
+        "bp-2fe923231e331f54": (1.25, "the dominant producer description says pentahydrate"),
+    }
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (amount, _) in cases.items())
     )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, (_, reason) in cases.items():
+        assert issues[key].details["disposition"] == "reject"
+        assert reason in issues[key].message
 
 
 def test_pan_migration_preserves_methyl_acrylate_branch_quantities():

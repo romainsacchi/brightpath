@@ -2829,6 +2829,40 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for copper sulfate",
+        "copper sulfate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Table S3 records 56% copper matte as a separate flash-furnace feed, not copper sulfate, copper blister, copper concentrate or semifinished copper. The original RAWCLIC workbook puts the reported matte mass on a copper sulfate link, and CLIC identifies that link as a known mapping error. Preserve the archived amount and require a reviewed supplier for copper matte before converting this purchase.",
+      "links": [
+        {
+          "consumer_id": 4509,
+          "consumer_publication": 6710,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0185",
+            "identity": [
+              "copper production and refining, cathode, pyrometallurgical, flash furnace",
+              "copper, cathode",
+              "PL",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0003686995286861538
+        }
+      ],
+      "evidence": [
+        "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, flash-furnace matte input)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR15_Cu_PO_FlashFurnace, row 13, MD5 bb3adfa4acddc29c354df6671b148a24)",
+        "https://zenodo.org/records/24278693 (CLIC 4509, publication 6710 and B04 note)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for leachate, SLF, refinery sludge",
         "leachate, SLF, refinery sludge",
         "RoW",
