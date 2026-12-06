@@ -2829,6 +2829,77 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for mastic asphalt",
+        "mastic asphalt",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Yang Figure 1 records an asphalt input at the same dose before green anode formation, and section 3 identifies it as an anode raw material with petroleum coke and metallurgical coke. The archived mastic asphalt is a paving mixture, not the anode binder. Commercial practice uses coal tar pitch, but the study does not establish the fuel origin, distillation grade or softening point of this particular binder. UVEK refinery bitumen is not automatically equivalent. Preserve the reported amount and keep this link blocked pending an evidenced binder supplier.",
+      "links": [
+        {
+          "consumer_id": 4373,
+          "consumer_publication": 6574,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0049",
+            "identity": [
+              "green-pressing production",
+              "carbon anode, green-pressed",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.15
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 123)",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Figure 1, manufacturing input)",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4 (section 3, anode raw material)",
+        "https://link.springer.com/article/10.1007/s11837-022-05501-y (industrial anode-binder context)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6574)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for magnesium sulfate",
+        "magnesium sulfate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same additive dose as the workbook exchange labelled magnesium sulfate. Preserve the amount and keep the exchange blocked until a verified magnesium fluoride supplier on the appropriate compound basis is available. The general magnesium sulfate approval is not applicable.",
+      "links": [
+        {
+          "consumer_id": 4370,
+          "consumer_publication": 6571,
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0046",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.00279
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 52)",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4 (section 3, electrolyte additives)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=a9d48d92-9954-4e9f-bedd-87540cf3b111&version=00.01.005 (inputs, magnesium fluoride dose)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6571)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for strontium carbonate",
         "strontium carbonate",
         "GLO",
@@ -7473,7 +7544,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "RAWCLIC records a positive filter dust input in the Chinese green-pressing recipe alongside calcined coke and a separate inert-waste output. The selected market is a waste-treatment reference. Industry documentation distinguishes wastes from electrolysis gas cleaning from the recycled carbon fraction of spent anodes used in green anode manufacture. Confirm whether this row represents recycled carbon feed, a separate dust material or a treatment demand before choosing a supplier.",
+      "basis": "Yang Figure 1 labels the same positive input to roasting as collected dust and reports a separate solid-waste output. The archive links the input to a negative-reference electrolysis filter-dust landfill market, not to a supply of recovered material. Do not reverse the sign or use landfill treatment. The figure does not identify the dust collection point or composition. Carbon-rich anode material and fluoride-bearing electrolysis dust are distinct, so a substitute needs evidence for the actual recovered feed and its preparation.",
       "links": [
         {
           "consumer_id": 4373,
@@ -7496,7 +7567,8 @@
       "evidence": [
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN rows 113–126)",
         "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html (sections 2.2.2 and 2.3, anode manufacture and gas cleaning)",
-        "https://zenodo.org/records/24278693 (CLIC publication 6574)"
+        "https://zenodo.org/records/24278693 (CLIC publication 6574)",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Figure 1, dust input and separate solid-waste output)"
       ]
     },
     {

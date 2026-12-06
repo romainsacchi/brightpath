@@ -2164,6 +2164,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ["natural-gas heat value", "strontium carbonate"],
         ),
         (4242, 6443, [209], ["strontium oxide powder"]),
+        (4370, 6571, [3], ["magnesium fluoride"]),
+        (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),

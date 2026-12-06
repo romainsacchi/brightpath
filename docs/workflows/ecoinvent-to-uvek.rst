@@ -9628,8 +9628,12 @@ Customer delivery is material per kilogram of chrysotile but, at these
 two doses, contributes less than 0.01% of the impact of the electricity
 purchase alone in each screened EF 3.1 category. The general market
 remains blocked. This screen does not assess direct fibre exposure or
-occupational health.
+occupational health. The primary study describes asbestos rope for ingot
+packaging. Neither background inventory adds rope manufacture. The
+approval preserves the published compilation's mineral proxy, not a
+complete rope inventory.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 57 and 78 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+`Yang et al., casting materials <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4>`_.
 
 Eleven additional heavy oil and eleven hazardous-waste exchanges in
 the regional bauxite, alumina, anode and ingot inventories use those
@@ -18244,12 +18248,18 @@ with the native expandable-polystyrene supply. These are factors for
 the brick purchase alone, not for the whole assembly or hydrogen system.
 `KBOB material inventory background report, brick references <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/wyss-2014-PEF-Baumaterialien-v2.2plus.pdf#page=20>`_.
 
-The Chinese green-pressing inventory lists filter dust as a positive
-material input. Its background link refers to waste treatment, and
-the workbook already lists a separate inert waste output. The dust row
-needs confirmation of its material and use. Industry guidance describes
-both electrolysis gas-cleaning dust and recycled anode carbon.
+Yang's process diagram shows the same collected-dust input in the
+Chinese green-pressing inventory and a separate solid-waste output.
+Do not turn the input into a landfill demand. The diagram does not
+identify the dust composition or collection point, and industry guidance
+distinguishes electrolysis gas-cleaning dust from recycled anode carbon.
+The same diagram records an asphalt input for the anode binder. It
+does not establish its grade. Neither the archived paving mix nor
+refinery bitumen is a verified replacement for this use. Both exact
+exchanges stay blocked, as does the electrolysis exchange that labels
+magnesium fluoride as magnesium sulfate.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
 The same eight anode-paste inventories also buy pitch at the rates in
