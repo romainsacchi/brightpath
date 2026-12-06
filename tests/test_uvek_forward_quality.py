@@ -4604,6 +4604,9 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f0423c6b21eb78db", "pending", id="finnish-birch-residue-chips-need-feedstock-proof"),
         pytest.param("bp-3c3075a694bc1e5a", "pending", id="finnish-pine-residue-chips-need-feedstock-proof"),
         pytest.param("bp-d6b32cdf57caade7", "pending", id="finnish-spruce-residue-chips-need-feedstock-proof"),
+        pytest.param("bp-249d14245c0bcd9c", "reject", id="quebec-pure-glycerine-not-digestion-feed"),
+        pytest.param("bp-4691b66933a3285a", "reject", id="row-pure-glycerine-not-digestion-feed"),
+        pytest.param("bp-bc6750de7a30f33f", "reject", id="french-pure-glycerine-not-digestion-feed"),
         pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
         pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
         *[

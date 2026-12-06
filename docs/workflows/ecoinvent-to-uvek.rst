@@ -23495,13 +23495,17 @@ report, Table A.5 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_.
 The chemical review retains corresponding factory processes for
 butyrolactone, synthetic glycerine, isopropyl acetate and vinyl acetate.
 The native dimethyl sulfoxide candidate recovers solvent in a carbon-fibre
-plant, so it cannot supply virgin solvent synthesis. Glycerine from oil
-esterification remains open while the grade and mass basis are checked. The
-native inventories use the allocation from a study of lower-purity glycerine
-for biogas. `Carbon fibre manufacturing study, Figure 1
+plant, so it cannot supply virgin solvent synthesis. Three proposed
+glycerine links from used cooking oil esterification are rejected. The
+source treats its reference as pure glycerine. The exact French UVEK
+candidate supplies lower-purity glycerine to a biogas digester. Its
+dry-matter fraction is not the fraction of glycerol, and purified
+cooking oil is the input, not proof of purified glycerine at the output.
+The soybean and palm coproducts still need a confirmed native grade.
+`Carbon fibre manufacturing study, Figure 1
 <https://juser.fz-juelich.de/record/878557/files/Postprint.pdf?version=1>`_,
 `Biogas production inventory, section 8.6
-<https://www.aramis.admin.ch/Default?DocumentID=62237&Load=true>`_.
+<https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53>`_.
 
 The waste review retains corresponding treatments for pulp sludge and
 graphical paper at sanitary landfills, spent solvents at hazardous waste

@@ -86729,12 +86729,14 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 10},"identity": ["Vegetable oil, from waste cooking oil, at plant","Vegetable oil, from waste cooking oil, at plant","FR","kilogram"],"inventory_sha256": "86c2b2593b1a0499338c3993c8c246e69ea5818c50c2255afad54da44fcf2f81","metadata_sha256": "ce5e32726c46fbbe1d80ea30431ae246ab27b7d2555c7a317ea1a4f5534b06f2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":7},"identity":["Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","CH","cubic meter"],"inventory_sha256":"c18a24e4b5faea03236346284340f633c7a48edc94b3ad7231160f8986082845","metadata_sha256":"cf9599e1374109a823d05421b91cc58e0f6fd414f7f0b4fea261290ddc711bb0","reference_outputs":[[1.0,true]],"role":"target"
         }
       ],
-      "disposition": "pending",
-      "family": "glycerine from waste cooking oil has an unverified grade basis",
+      "disposition": "reject",
+      "family": "biogas-feed glycerine does not preserve pure substance basis",
       "fingerprint": "d3833f63cb55047c29c76f3f8be574e891ffef78b920761a631f7b5cd6ba8b6b",
-      "reason": "Both use separately processed waste cooking oil to make methyl ester and glycerine. The native inventory reflects lower-purity glycerine for anaerobic digestion. The source product has a dry chemical reference, and the Quebec catalyst and preparation differ. Confirm the actual output grade and whether the source includes glycerine recovery or purification.",
+      "reason": "Both activities produce glycerine alongside methyl ester from waste cooking oil. The source specifies a positive kilogram of glycerine modelled as pure, not a kilogram of digestion feedstock. The exact UVEK French supplier is linked to the vegetable-oil glycerine digestion scenario, and its allocation comes from the study of lower-purity glycerine used for biogas. The digester feed dry-matter fraction is not a glycerol assay and does not account for purification. Purified waste cooking oil is the input, not evidence that the glycerine output is purified. Reject this plant-gate substitution. Do not apply a dry-matter factor or add a helper without a measured active basis and a reviewed purification stage. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 producer and linked digestion inventory; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (section 8.6, grade and coproduct allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of used vegetable cooking oil, purified, esterification","glycerine","CA-QC","kilogram"],"inventory_sha256": "fc4a178c3f4ac66aeaf64b102af977e970a8fcf445f548faf0d35046b6c28303","metadata_sha256": "8a827dd9c24ed510e5bc57356289ced8c4f8eb07b35bb4320b978b3e2b4e7c68","reference_outputs": [[1.0,true]]
         },
@@ -165385,12 +165387,14 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 10},"identity": ["Vegetable oil, from waste cooking oil, at plant","Vegetable oil, from waste cooking oil, at plant","FR","kilogram"],"inventory_sha256": "86c2b2593b1a0499338c3993c8c246e69ea5818c50c2255afad54da44fcf2f81","metadata_sha256": "ce5e32726c46fbbe1d80ea30431ae246ab27b7d2555c7a317ea1a4f5534b06f2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":7},"identity":["Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","CH","cubic meter"],"inventory_sha256":"c18a24e4b5faea03236346284340f633c7a48edc94b3ad7231160f8986082845","metadata_sha256":"cf9599e1374109a823d05421b91cc58e0f6fd414f7f0b4fea261290ddc711bb0","reference_outputs":[[1.0,true]],"role":"target"
         }
       ],
-      "disposition": "pending",
-      "family": "glycerine from waste cooking oil has an unverified grade basis",
+      "disposition": "reject",
+      "family": "biogas-feed glycerine does not preserve pure substance basis",
       "fingerprint": "fb3e079cfc105f3690c1343c79c48e7c027f4074279d690b2541b4c5beec7d43",
-      "reason": "Both use separately processed waste cooking oil to make methyl ester and glycerine. The native inventory reflects lower-purity glycerine for anaerobic digestion. The source product has a dry chemical reference, and the Quebec catalyst and preparation differ. Confirm the actual output grade and whether the source includes glycerine recovery or purification.",
+      "reason": "Both activities produce glycerine alongside methyl ester from waste cooking oil. The source specifies a positive kilogram of glycerine modelled as pure, not a kilogram of digestion feedstock. The exact UVEK French supplier is linked to the vegetable-oil glycerine digestion scenario, and its allocation comes from the study of lower-purity glycerine used for biogas. The digester feed dry-matter fraction is not a glycerol assay and does not account for purification. Purified waste cooking oil is the input, not evidence that the glycerine output is purified. Reject this plant-gate substitution. Do not apply a dry-matter factor or add a helper without a measured active basis and a reviewed purification stage. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 producer and linked digestion inventory; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (section 8.6, grade and coproduct allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 122},"identity": ["treatment of used vegetable cooking oil, purified, esterification","glycerine","RoW","kilogram"],"inventory_sha256": "bd1481bf9b1acf7754c4f210878f56475a42bcbbf363421b448525c32a6c2a55","metadata_sha256": "361856f198eb70e1ec8336a2fcb0c2b283a96e65787d1bf8d59254a513349b8a","reference_outputs": [[1.0,true]]
         },
@@ -438032,12 +438036,14 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 10},"identity": ["Vegetable oil, from waste cooking oil, at plant","Vegetable oil, from waste cooking oil, at plant","FR","kilogram"],"inventory_sha256": "86c2b2593b1a0499338c3993c8c246e69ea5818c50c2255afad54da44fcf2f81","metadata_sha256": "ce5e32726c46fbbe1d80ea30431ae246ab27b7d2555c7a317ea1a4f5534b06f2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":7},"identity":["Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","Biogas, from glycerine, co-digestion, at storage, scenario vegetable oil","CH","cubic meter"],"inventory_sha256":"c18a24e4b5faea03236346284340f633c7a48edc94b3ad7231160f8986082845","metadata_sha256":"cf9599e1374109a823d05421b91cc58e0f6fd414f7f0b4fea261290ddc711bb0","reference_outputs":[[1.0,true]],"role":"target"
         }
       ],
-      "disposition": "pending",
-      "family": "glycerine from waste cooking oil has an unverified grade basis",
+      "disposition": "reject",
+      "family": "biogas-feed glycerine does not preserve pure substance basis",
       "fingerprint": "dcc3b28da8a86379f72dcccfd1a19fe4486570cbd732d9ff21a7652156422dab",
-      "reason": "Both use separately processed waste cooking oil to make methyl ester and glycerine. The native inventory reflects lower-purity glycerine for anaerobic digestion. The source product has a dry chemical reference, and the Quebec catalyst and preparation differ. Confirm the actual output grade and whether the source includes glycerine recovery or purification.",
+      "reason": "Both activities produce glycerine alongside methyl ester from waste cooking oil. The source specifies a positive kilogram of glycerine modelled as pure, not a kilogram of digestion feedstock. The exact UVEK French supplier is linked to the vegetable-oil glycerine digestion scenario, and its allocation comes from the study of lower-purity glycerine used for biogas. The digester feed dry-matter fraction is not a glycerol assay and does not account for purification. Purified waste cooking oil is the input, not evidence that the glycerine output is purified. Reject this plant-gate substitution. Do not apply a dry-matter factor or add a helper without a measured active basis and a reviewed purification stage. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 producer and linked digestion inventory; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (section 8.6, grade and coproduct allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 9},"identity": ["treatment of used vegetable cooking oil, purified, esterification","glycerine","FR","kilogram"],"inventory_sha256": "d5a5c9a11ca8534063e5472eba64f44470fe0ae290637534af0bf789580d8cde","metadata_sha256": "a8980a20f669e444235625f483ba0c33a386fcc3e2775b03333c99d410006de3","reference_outputs": [[1.0,true]]
         },
