@@ -13527,6 +13527,46 @@ def test_municipal_incineration_proxy_does_not_apply_to_a_country_specific_waste
 
 
 @pytest.mark.parametrize(
+    "rule_id,target",
+    [
+        ("bp-0db6aa410cffeb5e", "xx Disposal, ventilation equipment, GE 250 RH"),
+        ("bp-1832000bf1ffd0cc", "Disposal, ventilation equipment, KWLC 1200"),
+        ("bp-784d586f7bf1f49b", "Disposal, ventilation equipment, KWL 250"),
+        ("bp-91a2c6a00d8c591b", "xx Disposal, ventilation equipment, Twl-700"),
+        ("bp-a5610f50694bf488", "xx Disposal, ventilation equipment, Avent E 97"),
+    ],
+)
+def test_swiss_ventilation_disposal_uses_the_complete_native_unit_without_a_helper(rule_id, target):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    exchange = dataset["exchanges"][1]
+    assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+        target,
+        target,
+        "CH",
+        "unit",
+    )
+    assert exchange["amount"] == 2.25 and original.data == before
+
+
+@pytest.mark.parametrize("rule_id", ["bp-cd06a28b237b68b3", "bp-d156a5640ea1e214"])
+def test_swiss_ventilation_disposal_does_not_authorize_other_recycling_or_market_routes(rule_id):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "reject"
+        for issue in result.report.issues
+    )
+
+
+@pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [
         ("bp-cd714cd64a0028f4", "Textile, woven cotton, at plant", "GLO", "kilogram"),

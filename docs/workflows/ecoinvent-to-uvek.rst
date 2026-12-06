@@ -22541,6 +22541,21 @@ cannot map to one mounting line. The two individual line models match, as do
 the photovoltaic inverter production links for 2.5 kW and 500 kW. The 0.5 kW
 inverter link to 500 kW is rejected.
 
+Five Swiss end-of-life links now use native whole-unit ventilation
+treatment for the GE 250 RH, KWLC 1200, KWL 250, Twl-700 and Avent E 97.
+The native and source inventories send the same material masses per
+dismantled unit to treatment. The native sorts the steel and mineral
+wool and treats the electronics with its own routes and freight. There
+is no helper or added collection leg. Freshwater eutrophication was
+higher in the supplier comparison, mainly from the native mineral-wool
+treatment in the three units checked for contributions. These approvals
+do not cover the rest-of-world routes that recycle mineral wool rather
+than landfill it.
+`Ecoinvent v3.7 change report, ventilation equipment names
+<https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103>`_,
+`Ecoinvent, printed wiring board treatment boundary
+<https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378>`_
+
 The review also retains matching production links for capacitors, inductors,
 semiconductor-grade compounds and specified vehicle components. The matching
 copper battery foil uses copper input and copper rolling despite an erroneous

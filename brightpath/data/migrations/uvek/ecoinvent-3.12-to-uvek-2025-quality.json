@@ -30905,6 +30905,7 @@
       }
     },
     "bp-0db6aa410cffeb5e": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -30957,14 +30958,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","CH","kilogram"],"inventory_sha256": "88eecec87f5b694ced1a8c5293943f445706006df6b7edcb9d429ce673d4f62c","metadata_sha256": "17bfc162a74acff772534e8bcca7e8d90cb829eb8c604842edcb8c29e0f7f7d6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, treatment of cables","Disposal, treatment of cables","GLO","kilogram"],"inventory_sha256": "0dec3808cef4d6960e54fcf1c05fa841a8c5498d38deb97b3c41115bbcb5c5d8","metadata_sha256": "bb6769122708a1e5357f2c4e627c272dc005948e99a7a7f51547d755f8c7d2c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blower sorting and electronics collection boundaries",
-      "fingerprint": "a05e0b2462cf82bffa7d4518d4b3e6f2fd2bfa4970fcb95921eda4def102e6bf",
-      "reason": "The helper represents bulk iron sorting, mineral wool sorting and landfill, and electronic control unit treatment. The native printed wiring board treatment includes freight. Its endpoints need to be checked against the collection in the original control unit and printed wiring board markets.",
+      "disposition": "keep",
+      "family": "native Swiss disposal of the exact ventilation unit",
+      "fingerprint": "07211a1f1f3de134544a6b7d8999f9dba1cd5cc502dcddf385cca17760599a4e",
+      "reason": "Both inventories treat one Swiss GE 250 RH air-handling unit of the same construction. The same material masses per unit go to treatment, including steel, mineral wool and control electronics. The native sorts the steel, sorts and landfills mineral wool, and treats the electronics through its own plastic, wire and printed wiring board routes. The source models separate freight and background markets for those streams, including board collection outside board treatment. The native uses its own road freight and combined treatment logistics. Do not add the source collection or rebuild these native processes. The EF 3.1 screen found higher freshwater eutrophication and lower land use with the native suppliers. This mapping preserves the retired unit and its waste streams, not indicator scores. Preserve one unit with the reference sign reversal. The approval is specific to the Swiss disposal exchange, not the recycling routes in rest-of-world counterparts. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 device, sorted materials, control electronics and reference-output witnesses; EF 3.1 supplier check. | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103 (legacy ventilation equipment names). | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378 (source board collection is in the market).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of used blower and heat exchange unit, GE 250 RH","used blower and heat exchange unit GE 250 RH","CH","unit"],"inventory_sha256": "29d1af24d8c70e2e4eb19e7822c741de9d31fb6554ea12a64a20a3d87685ee74","metadata_sha256": "85bba9e774f8ef05384cd830fe6475c2deaca8e5344d359d4a61df43b4c581c1","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["xx Disposal, ventilation equipment, GE 250 RH","xx Disposal, ventilation equipment, GE 250 RH","CH","unit"],"inventory_sha256": "362ca6c55e5f9778fafee537b3c442b6ca28d29caf9c41c026ff48b224cfad23","metadata_sha256": "35658c6b1c0e52a54aba8254e19bc2901f3935692b9e395b90664879b3b68173","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -57190,6 +57199,7 @@
       }
     },
     "bp-1832000bf1ffd0cc": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -57242,14 +57252,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","CH","kilogram"],"inventory_sha256": "88eecec87f5b694ced1a8c5293943f445706006df6b7edcb9d429ce673d4f62c","metadata_sha256": "17bfc162a74acff772534e8bcca7e8d90cb829eb8c604842edcb8c29e0f7f7d6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, treatment of cables","Disposal, treatment of cables","GLO","kilogram"],"inventory_sha256": "0dec3808cef4d6960e54fcf1c05fa841a8c5498d38deb97b3c41115bbcb5c5d8","metadata_sha256": "bb6769122708a1e5357f2c4e627c272dc005948e99a7a7f51547d755f8c7d2c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blower sorting and electronics collection boundaries",
-      "fingerprint": "39ffa2e86de7cb3ea94fc73db7d0b63d99a5d745ed938471cc3da9aad261fd70",
-      "reason": "The helper represents bulk iron sorting, mineral wool sorting and landfill, and electronic control unit treatment. The native printed wiring board treatment includes freight. Its endpoints need to be checked against the collection in the original control unit and printed wiring board markets.",
+      "disposition": "keep",
+      "family": "native Swiss disposal of the exact ventilation unit",
+      "fingerprint": "2b473212cadf47aabb1fbdccc876bf2570e4993a570cfa2e9948831914c1b3bf",
+      "reason": "Both inventories treat one Swiss KWLC 1200 air-handling unit of the same construction. The same material masses per unit go to treatment, including steel, mineral wool and control electronics. The native sorts the steel, sorts and landfills mineral wool, and treats the electronics through its own plastic, wire and printed wiring board routes. The source models separate freight and background markets for those streams, including board collection outside board treatment. The native uses its own road freight and combined treatment logistics. Do not add the source collection or rebuild these native processes. The EF 3.1 screen found higher freshwater eutrophication and lower land use with the native suppliers. This mapping preserves the retired unit and its waste streams, not indicator scores. Preserve one unit with the reference sign reversal. The approval is specific to the Swiss disposal exchange, not the recycling routes in rest-of-world counterparts. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 device, sorted materials, control electronics and reference-output witnesses; EF 3.1 supplier check. | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103 (legacy ventilation equipment names). | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378 (source board collection is in the market).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of used blower and heat exchange unit, KWLC 1200","used blower and heat exchange unit KWLC 1200","CH","unit"],"inventory_sha256": "8ad149b331eea6b787fa2016769ee50102241201210af85914649f68b29ead1a","metadata_sha256": "027fb0ac01e0393318fef14ff62804fdd53a01b5588f715388eeb3926f88e755","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Disposal, ventilation equipment, KWLC 1200","Disposal, ventilation equipment, KWLC 1200","CH","unit"],"inventory_sha256": "53a631dd8b1d53297dbffa764f6fe760ff9697bfcf82cd62a70eec4a80c378da","metadata_sha256": "8bf9b2bbb6fd6d6d87065d7700fe8fea50f6111652088b51bc5ec2f5d52aabbc","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -285929,6 +285947,7 @@
       }
     },
     "bp-784d586f7bf1f49b": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -285981,14 +286000,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","CH","kilogram"],"inventory_sha256": "88eecec87f5b694ced1a8c5293943f445706006df6b7edcb9d429ce673d4f62c","metadata_sha256": "17bfc162a74acff772534e8bcca7e8d90cb829eb8c604842edcb8c29e0f7f7d6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, treatment of cables","Disposal, treatment of cables","GLO","kilogram"],"inventory_sha256": "0dec3808cef4d6960e54fcf1c05fa841a8c5498d38deb97b3c41115bbcb5c5d8","metadata_sha256": "bb6769122708a1e5357f2c4e627c272dc005948e99a7a7f51547d755f8c7d2c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blower sorting and electronics collection boundaries",
-      "fingerprint": "bd0157ee42a156f1a12090ccd1bf80557420b23179e325a8ff39e4a5c6679828",
-      "reason": "The helper represents bulk iron sorting, mineral wool sorting and landfill, and electronic control unit treatment. The native printed wiring board treatment includes freight. Its endpoints need to be checked against the collection in the original control unit and printed wiring board markets.",
+      "disposition": "keep",
+      "family": "native Swiss disposal of the exact ventilation unit",
+      "fingerprint": "f103f10e4f56dcc0730ed0e21c8a9e18bffd3dd24013e98a8202c9ce5c377bd9",
+      "reason": "Both inventories treat one Swiss KWL 250 air-handling unit of the same construction. The same material masses per unit go to treatment, including steel, mineral wool and control electronics. The native sorts the steel, sorts and landfills mineral wool, and treats the electronics through its own plastic, wire and printed wiring board routes. The source models separate freight and background markets for those streams, including board collection outside board treatment. The native uses its own road freight and combined treatment logistics. Do not add the source collection or rebuild these native processes. The EF 3.1 screen found higher freshwater eutrophication and lower land use with the native suppliers. This mapping preserves the retired unit and its waste streams, not indicator scores. Preserve one unit with the reference sign reversal. The approval is specific to the Swiss disposal exchange, not the recycling routes in rest-of-world counterparts. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 device, sorted materials, control electronics and reference-output witnesses; EF 3.1 supplier check. | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103 (legacy ventilation equipment names). | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378 (source board collection is in the market).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of used blower and heat exchange unit, KWL 250","used blower and heat exchange unit KWL 250","CH","unit"],"inventory_sha256": "5e28bee28ec07962fdea2fe5af8b04ffdb411223bbb820b3797cc49bde1b49b5","metadata_sha256": "f8e5304b87a31a02233dd62737f35cd132dd68e824f37bc9cb7b10bcc88d9d9f","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Disposal, ventilation equipment, KWL 250","Disposal, ventilation equipment, KWL 250","CH","unit"],"inventory_sha256": "3ad91cca6580b72883685fe8ea2498897bf9b8c45d4a3d7376782510f8656289","metadata_sha256": "2b5a1ca3d9b4c62743e73949461f733402ca87c20aedba0c589a8a8bb3d73194","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -343309,6 +343336,7 @@
       }
     },
     "bp-91a2c6a00d8c591b": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -343361,14 +343389,24 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","CH","kilogram"],"inventory_sha256": "88eecec87f5b694ced1a8c5293943f445706006df6b7edcb9d429ce673d4f62c","metadata_sha256": "17bfc162a74acff772534e8bcca7e8d90cb829eb8c604842edcb8c29e0f7f7d6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, polyethylene/polypropylene products, to final disposal","Disposal, building, polyethylene/polypropylene products, to final disposal","CH","kilogram"],"inventory_sha256": "8ede8779902f3927255c4edeb6b907883f82a2c4f5be29d6d3046f6317e01ee7","metadata_sha256": "13e76891cad18fd3e4bdd3b258ce738a415f59c90972148bc57da8913b71495b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, treatment of cables","Disposal, treatment of cables","GLO","kilogram"],"inventory_sha256": "0dec3808cef4d6960e54fcf1c05fa841a8c5498d38deb97b3c41115bbcb5c5d8","metadata_sha256": "bb6769122708a1e5357f2c4e627c272dc005948e99a7a7f51547d755f8c7d2c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blower sorting and electronics collection boundaries",
-      "fingerprint": "0c60611cb02a7dc0ef13eec017a8fea0181bc88bc672fbefc6bcdabc345ca0c7",
-      "reason": "The helper represents bulk iron sorting, mineral wool sorting and landfill, and electronic control unit treatment. The native printed wiring board treatment includes freight. Its endpoints need to be checked against the collection in the original control unit and printed wiring board markets.",
+      "disposition": "keep",
+      "family": "native Swiss disposal of the exact ventilation unit",
+      "fingerprint": "7d0935976ef4f0a441b1461d2ad418f0146c68d4cba5c6483e4045862c7cf43e",
+      "reason": "Both inventories treat one Swiss Twl-700 air-handling unit of the same construction. The same material masses per unit go to treatment, including steel, mineral wool and control electronics. Both include polyolefin parts in the dismantled unit. The native sorts the steel, sorts and landfills mineral wool, and treats the electronics through its own plastic, wire and printed wiring board routes. The source models separate freight and background markets for those streams, including board collection outside board treatment. The native uses its own road freight and combined treatment logistics. Do not add the source collection or rebuild these native processes. The EF 3.1 screen found higher freshwater eutrophication and lower land use with the native suppliers. This mapping preserves the retired unit and its waste streams, not indicator scores. Preserve one unit with the reference sign reversal. The approval is specific to the Swiss disposal exchange, not the recycling routes in rest-of-world counterparts. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 device, sorted materials, control electronics and reference-output witnesses; EF 3.1 supplier check. | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103 (legacy ventilation equipment names). | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378 (source board collection is in the market).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of used blower and heat exchange unit, Twl-700","used blower and heat exchange unit Twl-700","CH","unit"],"inventory_sha256": "acd1e89985c612967797003a23c42eb8acd776caa246c61a6aab32c6ed083b04","metadata_sha256": "c77bb066bd36323413450bda1cf569467b0c5a1003a604b189015b1b607c593c","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["xx Disposal, ventilation equipment, Twl-700","xx Disposal, ventilation equipment, Twl-700","CH","unit"],"inventory_sha256": "8675f72ffaff3995527ff132682977ebb57b9b5dde4ff935a9063db854419e11","metadata_sha256": "1b444d7e5ae6be166ef282ac728411dd9ab90d6848974132189e2a7f84e076c8","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -388253,6 +388291,7 @@
       }
     },
     "bp-a5610f50694bf488": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -388301,14 +388340,22 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","CH","kilogram"],"inventory_sha256": "88eecec87f5b694ced1a8c5293943f445706006df6b7edcb9d429ce673d4f62c","metadata_sha256": "17bfc162a74acff772534e8bcca7e8d90cb829eb8c604842edcb8c29e0f7f7d6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, treatment of cables","Disposal, treatment of cables","GLO","kilogram"],"inventory_sha256": "0dec3808cef4d6960e54fcf1c05fa841a8c5498d38deb97b3c41115bbcb5c5d8","metadata_sha256": "bb6769122708a1e5357f2c4e627c272dc005948e99a7a7f51547d755f8c7d2c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blower sorting and electronics collection boundaries",
-      "fingerprint": "ec09437664d1ebe423b21ee9eccf902329cddf03ff73d4bb56f8e9b7e8894df7",
-      "reason": "The helper represents bulk iron sorting, mineral wool sorting and landfill, and electronic control unit treatment. The native printed wiring board treatment includes freight. Its endpoints need to be checked against the collection in the original control unit and printed wiring board markets.",
+      "disposition": "keep",
+      "family": "native Swiss disposal of the exact ventilation unit",
+      "fingerprint": "4abcd90f0684ec1bdc1ba8e646c6ac877f52cd4d82a2d1be70819e17122cfa00",
+      "reason": "Both inventories treat one Swiss Avent E 97 air-handling unit of the same construction. The same material masses per unit go to treatment, including steel, mineral wool and control electronics. The native sorts the steel, sorts and landfills mineral wool, and treats the electronics through its own plastic, wire and printed wiring board routes. The source models separate freight and background markets for those streams, including board collection outside board treatment. The native uses its own road freight and combined treatment logistics. Do not add the source collection or rebuild these native processes. The EF 3.1 screen found higher freshwater eutrophication and lower land use with the native suppliers. This mapping preserves the retired unit and its waste streams, not indicator scores. Preserve one unit with the reference sign reversal. The approval is specific to the Swiss disposal exchange, not the recycling routes in rest-of-world counterparts. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 device, sorted materials, control electronics and reference-output witnesses; EF 3.1 supplier check. | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=103 (legacy ventilation equipment names). | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/11378 (source board collection is in the market).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["treatment of used blower and heat exchange unit, Avent E 97","used blower and heat exchange unit Avent E 97","CH","unit"],"inventory_sha256": "c5fbaee377a49890a9324df61100b83b50b31e03353a1c753ff468fc1ae9b147","metadata_sha256": "b6a2fb4d6febea58c569e2503675c78054a0c9f49e11c7cc34c5aaf0c8991d03","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["xx Disposal, ventilation equipment, Avent E 97","xx Disposal, ventilation equipment, Avent E 97","CH","unit"],"inventory_sha256": "1f094e7e515f9d476603346c3b92f7cb7d0c652c1d15c6c522d80c3731964613","metadata_sha256": "529b8b9250aada517b3fb2ebb6d7f6c44ebe3e692a78e057e68f9dbbaaf1e79e","reference_outputs": [[1.0,true]]
         }
       }
     },
