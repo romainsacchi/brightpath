@@ -1026,6 +1026,20 @@ def test_legacy_silicon_cells_cannot_use_updated_models_by_area_alone(rule_id):
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    ("bp-487336db8891f0f0", "bp-4980eeaa7e0ffe88", "bp-91f70819dd30bf08", "bp-baf5f9e1f7f05dd7"),
+    ids=("raw-with-fly-ash-extraction", "linked-swiss-with-extraction", "linked-europe", "linked-rest-of-world"),
+)
+def test_specialized_sludge_disposal_does_not_use_generic_raw_sludge_treatment(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
@@ -14487,7 +14501,7 @@ def test_cell_casing_wastewater_preserves_volume_at_the_treatment_plant_inlet():
     "rule_id,amount,target_name",
     [
         ("bp-a8996f03a32e19f9", -2, "Treatment, PV cell production effluent, to wastewater treatment, class 3"),
-        ("bp-487336db8891f0f0", -2, "Disposal, raw sewage sludge, to municipal incineration"),
+        ("bp-d392348c14cc7702", -2, "Disposal, raw sewage sludge, to municipal incineration"),
         ("bp-f1047c6df79b088d", -2, "Disposal, air filter, in exhaust air valve"),
         ("bp-711e58d0ee480768", -2, "Disposal, air filter, decentralized unit, 180-250 m3/h"),
         ("bp-ac85c3f7672a1782", -2, "Disposal, air filter, central unit, 600 m3/h"),

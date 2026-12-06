@@ -24817,6 +24817,18 @@ reviewed regional-storage or sorted-glass links.
 `Jungbluth et al., solar glass at regional storage <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=84>`_,
 `Doka, inert construction landfill models <https://www.doka.ch/05_InertLandfillsDoka2020.pdf#page=35>`_.
 
+Ordinary municipal incineration of raw sewage sludge now uses the
+native treatment for the same unfermented sludge. The negative waste
+amount becomes a positive treatment demand for the same wet mass.
+The native inventory uses Swiss auxiliary heat and handles ash
+differently. It does not cover the more specific sludge linked to
+the wastewater-treatment model or either Swiss route that includes
+fly-ash extraction. The former approval for raw sludge with fly-ash
+extraction has been withdrawn.
+`Doka, municipal incineration and residue routes <https://www.doka.ch/13_II_WasteIncineration.pdf#page=16>`_,
+`wastewater-linked sludge <https://www.doka.ch/06_WastewaterDoka2021.pdf#page=59>`_,
+`Swiss fly-ash extraction <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/29629>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.
