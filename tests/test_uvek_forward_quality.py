@@ -392,6 +392,19 @@ def test_generic_dried_paddy_does_not_replace_regional_farming_or_basmati():
     } == set(rejected)
 
 
+def test_raw_bentonite_quarry_preserves_mass_without_activating_clay():
+    keys = ("bp-21c866569e03b614", "bp-e211b4d3748c3054")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in result.value.data[0]["exchanges"][1:]] == [
+        ("Bentonite, at mine", "DE", "kilogram", 2.5),
+        ("Bentonite, at mine", "DE", "kilogram", 2.5),
+    ]
+
+
 def test_candidate_filter_keeps_profile_deletions_and_same_identity_ambiguity():
     source = {"name": "Supplier", "reference product": "Material", "location": "GLO", "unit": "kg"}
     requested = ("Supplier", "Material", "GLO", "kilogram")
@@ -7004,6 +7017,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-142872ec5b1a645d", "reject", id="white-asparagus-fr-undocumented-target-grade"),
         pytest.param("bp-147f6815647188a7", "reject", id="white-asparagus-row-undocumented-target-grade"),
         pytest.param("bp-54f59fc92712b738", "reject", id="white-asparagus-cn-undocumented-target-grade"),
+        pytest.param("bp-82c5f692866fdca9", "reject", id="quebec-barite-unverified-plant-grade"),
+        pytest.param("bp-efd70ebe8230741e", "reject", id="row-barite-unverified-plant-grade"),
         pytest.param("bp-2226fca042c3267f", "pending", id="south-african-maize-feed-delivery"),
         pytest.param("bp-1b97cd518d39c6e5", "reject", id="swiss-2014-log-heater-vintage"),
         pytest.param("bp-e7663bf9f7fe9304", "reject", id="row-2014-log-heater-vintage"),

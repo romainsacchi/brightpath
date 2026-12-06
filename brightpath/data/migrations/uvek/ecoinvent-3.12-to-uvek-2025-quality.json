@@ -89850,14 +89850,15 @@
       }
     },
     "bp-21c866569e03b614": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "activated bentonite specification",
-      "fingerprint": "65b7eab87bb8610cc091f540277bd1300254b899355858aa39381604f3feec21",
-      "reason": "Excavation and other quarry inputs agree. The source also includes soda ash treatment. The evidence does not establish whether UVEK supplies the equivalent activated grade or only extracted clay.",
+      "disposition": "keep",
+      "family": "raw bentonite quarry gate before activation",
+      "fingerprint": "a33af93f069e79cbf04bd63820b17efa30271950d6888543707dd15f20639b98",
+      "reason": "Both models describe the same German quarry case. Both outputs are one positive kilogram of raw quarry clay, before full grinding and activation. The legacy process diagram and the exact supply chain place activation in a separate downstream dataset. The newer quarry model adds estimated soda ash, but still describes raw bentonite and supplies a separate activity that explicitly performs acid and alkaline activation. The UVEK mine model keeps the excavation, transfer to processing and recultivation boundary, with different heat, power, waste treatment and conveyor proxies and no estimated soda ash input. This approval neither represents the activated grade nor covers delivery. No helper is needed. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 raw quarry and downstream activated-bentonite inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=627 (Kellenberger et al. 2007, Part XIX, sections 4.2–4.5 and Table 5.2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 11},"identity": ["bentonite quarry operation","bentonite","DE","kilogram"],"inventory_sha256": "d3d87ae7acfdc6306f4bb20691c6bf5877cdb24239945b37fd4dd1cf678c93d3","metadata_sha256": "513ddfcb8fee7cf83f2a763c7a600db424b48fafc3a14b835fd122a21e068d26","reference_outputs": [[1.0,true]]
         },
@@ -320971,10 +320972,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "barite beneficiation boundary needs confirmation",
+      "disposition": "reject",
+      "family": "regional first-marketable barite to unverified plant grade",
       "fingerprint": "956bb972281dffd097dddf57356a8763cbf5a0f0fca1f1b3231db24297caf198",
-      "reason": "The source delivers first marketable barite after beneficiation. The native reference uses a rough mining estimate, with the same recorded excavation and lorry quantities. Confirm the native estimate includes enough beneficiation to deliver the same marketable mineral grade.",
+      "reason": "The Quebec source describes a positive kilogram of first-marketable barite and explicitly takes ore to washing. The native estimate includes mining, power and short lorry freight but does not identify a washing or concentration yield or the minimum saleable density or purity. The electricity amount and a plant-gate label cannot establish what grade is supplied. Primary barite can range from saleable crude ore to beneficiated product. Do not turn the separately reviewed European drilling-fluid proxy into a general approval for other geographies and unspecified uses. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories. | https://www.usgs.gov/centers/national-minerals-information-center/barite-statistics-and-information (first marketable product and grade). | https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf (historic plant proxy used for drilling).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["barite production","barite","CA-QC","kilogram"],"inventory_sha256": "10c9f63337e40eec8e8adafe809a742f92201d285155093c835f9d7df86ece76","metadata_sha256": "47afacc4160a7c1a367cfff99e3eb2580b79d6cc0391217384f89233ea3d75a2","reference_outputs": [[1.0,true]]
         },
@@ -539811,14 +539812,15 @@
       }
     },
     "bp-e211b4d3748c3054": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "activated bentonite specification",
-      "fingerprint": "25546764163ad782985af629beea00b1af8e942e7a60bdc22c294d74ce781120",
-      "reason": "Excavation and other quarry inputs agree. The source also includes soda ash treatment. The evidence does not establish whether UVEK supplies the equivalent activated grade or only extracted clay.",
+      "disposition": "keep",
+      "family": "raw bentonite quarry gate before activation",
+      "fingerprint": "1beaeaebffcb389c54616516f9d1da52e40c885ddee7bcc58667922de9cd7804",
+      "reason": "The rest-of-world source extrapolates the German quarry model and regionalises energy and water inputs. Use the German UVEK model as a quarry-technology proxy, not as a regional average. Both outputs are one positive kilogram of raw quarry clay, before full grinding and activation. The legacy process diagram and the exact supply chain place activation in a separate downstream dataset. The newer quarry model adds estimated soda ash, but still describes raw bentonite and supplies a separate activity that explicitly performs acid and alkaline activation. The UVEK mine model keeps the excavation, transfer to processing and recultivation boundary, with different heat, power, waste treatment and conveyor proxies and no estimated soda ash input. This approval neither represents the activated grade nor covers delivery. No helper is needed. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 raw quarry and downstream activated-bentonite inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=627 (Kellenberger et al. 2007, Part XIX, sections 4.2–4.5 and Table 5.2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 111},"identity": ["bentonite quarry operation","bentonite","RoW","kilogram"],"inventory_sha256": "ef6f6ba45fc36e008f627e8c0d2203bce0c483243227b71e593dd3de69a548bd","metadata_sha256": "b165269d49d25cea2e6d68d13ab493bd31d55f5884bd01ad26312e6d71d29ada","reference_outputs": [[1.0,true]]
         },
@@ -572105,10 +572107,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "barite beneficiation boundary needs confirmation",
+      "disposition": "reject",
+      "family": "regional first-marketable barite to unverified plant grade",
       "fingerprint": "787f4e91ea1f6277431283f26d3b8fc3fceddddc806122508a67f76e49b03e5e",
-      "reason": "The source delivers first marketable barite after beneficiation. The native reference uses a rough mining estimate, with the same recorded excavation and lorry quantities. Confirm the native estimate includes enough beneficiation to deliver the same marketable mineral grade.",
+      "reason": "The rest of world source describes a positive kilogram of first-marketable barite and explicitly takes ore to washing. The native estimate includes mining, power and short lorry freight but does not identify a washing or concentration yield or the minimum saleable density or purity. The electricity amount and a plant-gate label cannot establish what grade is supplied. Primary barite can range from saleable crude ore to beneficiated product. Do not turn the separately reviewed European drilling-fluid proxy into a general approval for other geographies and unspecified uses. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories. | https://www.usgs.gov/centers/national-minerals-information-center/barite-statistics-and-information (first marketable product and grade). | https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf (historic plant proxy used for drilling).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["barite production","barite","RoW","kilogram"],"inventory_sha256": "21d550379bf940fe515de7f0ecd981ea4a64daa38344257782862b2161b9a1db","metadata_sha256": "885d8531f6ed585b5e36d4aaccf0c4569589ee8051d0faedbc519c5c4218fd77","reference_outputs": [[1.0,true]]
         },
