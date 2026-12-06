@@ -23155,6 +23155,16 @@ useful megajoules and does not apply efficiency again. Four links for new
 that group from the installed fleet.
 `FOEN heating inventories, Tables 40 and 42 and Figure 114 <https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124>`_.
 
+Six links for framed mono- and multicrystalline photovoltaic panels use
+the corresponding European UVEK panels. The published inventory and
+the exact UVEK exchanges confirm that the panels include aluminium
+frames, despite the word ``laminate`` in their descriptions. The native
+unframed laminates lack the frame alloy. The two global ecoinvent markets
+buy from regional producers and do not add separate freight or losses.
+The mapping preserves module area, not nominal power or electricity
+yield. Frame and glass quantities, energy and regional sourcing differ.
+`IEA PVPS life-cycle inventories, section 3.2 and Table 22 <https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf>`_.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights

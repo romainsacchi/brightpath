@@ -5947,7 +5947,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
     "rule_id,reason",
     [
         ("bp-2528ceec9ef5882a", "nominal panel power ratings differ"),
-        ("bp-576f7e2395394ee3", "include the equivalent frame"),
         ("bp-e34a0a81f4b9a854", "excluding solution water"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
@@ -11566,6 +11565,12 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
         ("bp-8dc8e546e43f3c83", "Grain maize IP, at feed mill", "CH", "kilogram"),
         ("bp-7bc77a2367a75001", "Heat, mixed logs, at furnace 50kW", "CH", "megajoule"),
         ("bp-550eaa558abe7884", "Heat, mixed logs, at furnace 50kW", "CH", "megajoule"),
+        ("bp-2655e3483021fa36", "Photovoltaic panel, single-Si, at plant", "RER", "square meter"),
+        ("bp-576f7e2395394ee3", "Photovoltaic panel, single-Si, at plant", "RER", "square meter"),
+        ("bp-5b8a8577d4201a28", "Photovoltaic panel, single-Si, at plant", "RER", "square meter"),
+        ("bp-99d15e6c8c774cfb", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
+        ("bp-8821fe6788881041", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
+        ("bp-3d53a5543a357664", "Photovoltaic panel, multi-Si, at plant", "RER", "square meter"),
         *[
             (rule_id, f"Electricity, nuclear, at power plant {technology} water reactor", loc, "kilowatt hour")
             for rule_id, technology, loc in (
