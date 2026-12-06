@@ -974,6 +974,23 @@ def test_reviewed_silane_uses_only_the_pinned_pure_silane_producer():
         assert not audit.matches_reviewed_clic_producer(source, (target[0], "silicon tetrachloride", *target[2:]))
 
 
+def test_strontium_carbonate_reuses_the_published_compound_mass_market_in_the_audit():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item for item in proof["foreground_market_reviews"] if any(link["supplier_id"] == 4948 for link in item["links"])
+    ]
+    assert [(link["consumer_id"], link["exchange_index"]) for link in review["links"]] == [(3652, 2), (4314, 18)]
+    for link in review["links"]:
+        assert link["supplier_publication"] == 7149
+        assert link["archived_identity"][1:] == link["supplier_identity"][1:] == [
+            "strontium carbonate", "GLO", "kilogram"
+        ]
+        assert link["archived_amount"] > 0
+    assert not any(link["supplier_id"] == 4948 for link in reviewed_clic_market_links())
+
+
 def test_reviewed_workbook_supplier_restores_the_migrated_pressure_and_keeps_the_demand(monkeypatch, tmp_path):
     proof = json.loads(audit.PREMISE_LINKS.read_bytes())
     (correction,) = proof["supplier_corrections"]
@@ -2146,6 +2163,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [33, 47],
             ["natural-gas heat value", "strontium carbonate"],
         ),
+        (4242, 6443, [209], ["strontium oxide powder"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),

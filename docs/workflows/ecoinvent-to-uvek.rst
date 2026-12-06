@@ -4607,6 +4607,22 @@ avoided-production credit.
 `RAWCLIC strontium workbook, sheet PR1_SrCO3_GLO, rows 32–33 <https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx>`_,
 `SCRREEN strontium factsheet, processing section <https://scrreen.eu/wp-content/uploads/2023/12/SCRREEN2_factsheets_STRONTIUM-update.pdf>`_.
 
+For the SOEC contact ceramic (3652) and GENESIS fuel-cell plant (4314),
+the audit uses the published global RAWCLIC strontium carbonate market
+(4948). The SOEC recipe calls for the carbonate itself, and the GENESIS
+workbook uses it to make strontium nitrate. The replacement preserves
+the kilograms of compound, not kilograms of contained strontium. It
+uses the published celestite and soda-ash route without separate final
+delivery. It is not enabled for routine Premise conversion because the
+market's production chain still has an unresolved sodium sulfide credit.
+The A100 purchase (4242) is excluded. The original workbook specifies
+strontium oxide powder, and its mass was retained under the carbonate
+label. BrightPath flags that specific supplier mismatch.
+`CLIC contact ceramic, synthesis and materials <https://clic.psi.ch/datasets/contact-ceramic-production-lanthanum-strontium-manganite-la08sr02mno3/versions/1.0.0/>`_,
+`GENESIS assembled workbook, SOFC rows 79, 93 and 123 <https://zenodo.org/records/8250228>`_,
+`RAWCLIC strontium workbook, Sr_Market_GLO rows 3–12 <https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx>`_,
+`A100 inventory workbook, UPR row 759 <https://doi.org/10.1016/j.eiar.2026.108525>`_.
+
 The workbook identifies the negative sodium sulfide demand as a credit for
 substituting the co-product. Its magnitude is close to the theoretical
 yield on a dry sodium sulfide basis. The original row gives no assay.

@@ -1720,6 +1720,65 @@
   ],
   "foreground_market_reviews": [
     {
+      "basis": "The SOEC contact ceramic explicitly uses dry strontium carbonate in its nominal synthesis. The GENESIS fuel-cell workbook uses the same reagent to make strontium nitrate and the flattened workbook reconciles the archived dose. The published global RAWCLIC market supplies one kilogram of strontium carbonate, not contained strontium, from the celestite and soda-ash route. Reuse its modeled chemical supply on the unchanged positive kilograms. It has no separate final freight, unlike the replaced ecoinvent market. Its production mix and treatment of the sodium sulfide coproduct differ. The sodium sulfide credit still blocks the shared published production chain. This approval does not change that credit or allow the route to execute without its dependencies. It does not establish ceramic-grade purity or apply to strontium oxide.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/contact-ceramic-production-lanthanum-strontium-manganite-la08sr02mno3/versions/1.0.0/ (nominal SrCO3 synthesis input)",
+        "https://zenodo.org/records/8250228 (2050 SOFC-bat assembled workbook, SOFC rows 79, 93 and 123)",
+        "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (Sr_Market_GLO rows 3–12 and PR1_SrCO3_GLO rows 31–46)",
+        "https://zenodo.org/records/24278693 (supplier 4948 and users 3652, 4314); exact local ecoinvent 3.12 cut-off market"
+      ],
+      "links": [
+        {
+          "consumer_id": 3652,
+          "consumer_publication": 5765,
+          "exchange_index": 2,
+          "archived_identity": [
+            "market for strontium carbonate",
+            "strontium carbonate",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 0.13420468074687047,
+          "supplier_id": 4948,
+          "supplier_publication": 7149,
+          "supplier_key": [
+            "clic-28271e41d145",
+            "rawclic-reviewed-0624"
+          ],
+          "supplier_identity": [
+            "market for strontium carbonate, 2023 supply mix",
+            "strontium carbonate",
+            "GLO",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 4314,
+          "consumer_publication": 6515,
+          "exchange_index": 18,
+          "archived_identity": [
+            "market for strontium carbonate",
+            "strontium carbonate",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 4.55012964,
+          "supplier_id": 4948,
+          "supplier_publication": 7149,
+          "supplier_key": [
+            "clic-28271e41d145",
+            "rawclic-reviewed-0624"
+          ],
+          "supplier_identity": [
+            "market for strontium carbonate, 2023 supply mix",
+            "strontium carbonate",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
       "use_published_producer": true,
       "verified_reference_grade": true,
       "premise_runtime": true,
@@ -2768,6 +2827,39 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for strontium carbonate",
+        "strontium carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 5.673684210526315e-06,
+      "basis": "The original A100 UPR row names strontium oxide powder. Its input grams and five-percent loss reproduce the archived kilograms of SrO, but the archive links strontium carbonate at that mass. The global carbonate supply reviewed for ceramic feed is not a match. Confirm the actual oxide powder supply or a documented route and mass basis. Keep the archived amount and do not substitute carbonate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.eiar.2026.108525 (original A100 LCA workbook, UPR table and diagram, row 759)",
+        "https://zenodo.org/records/24278693 (CLIC 4242, publication 6443, exchange 209)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4242,
+          "consumer_publication": 6443,
+          "exchange_index": 209,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "194c4d08271d5b5e85a16475c060e4a4",
+            "identity": [
+              "graphics processing unit production, NVIDIA A100, 40 GB, SXM",
+              "graphics processing unit, NVIDIA A100, 40 GB, SXM, at factory gate",
+              "TW",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for chemical, inorganic",
