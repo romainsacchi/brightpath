@@ -13074,6 +13074,10 @@ flax input. Both flax inventories supply unspun fibre after extraction.
 The French production proxy uses its own cultivation and co-product
 modelling. The plant-gate links keep the workbook quantities. Yarn
 production described in the underlying study belongs to a later stage.
+In a screen of the matched positive background inputs, this flax link
+changes the climate score by about -1%, land use by -5% and water use
+by -39% in both airframes. This is not a full comparison of the airframes
+or a validation of the native cultivation model.
 The engineering workbooks identify the remaining composite inputs.
 The carbon-fibre row combines structural material and a reusable mould.
 The polyurethane line represents a Ureol tooling board, not the
@@ -13085,6 +13089,25 @@ for each airframe and keeps the archived quantities unchanged.
 `GENESIS engineering worksheets, Manufacturing, Table 1.1 <https://zenodo.org/records/8155003>`_,
 `Ramachandran et al., flax fibre and vacuum bagging, Figure 2 <https://doi.org/10.1016/j.jmapro.2023.01.068>`_,
 `Alliance for European Flax-Linen and Hemp, mapping of fibre stages <https://allianceflaxlinenhemp.eu/fr/document_resources/13/telecharger>`_.
+
+The proposed general market links for flax shives, flax straw, hemp
+hurds, loose straw and palm kernel meal are rejected. They would omit
+finished-product delivery, and some also change or leave unclear the
+material's moisture and handling basis. Delivery alone accounts for
+about 59% of the flax shives climate score. The native flax straw
+reference states 15% moisture instead of the source's 10%. The general
+long scutched flax and hemp stem links remain open pending confirmation
+of the native fibre moisture and the hemp retting step, respectively.
+This does not change the two generic reinforcement approvals above.
+`Alliance scutching stages and resulting products <https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023>`_.
+
+The Malaysian and rest-of-world oil-mill producer links now use native
+solid palm kernel meal, not palm kernel oil. The native and source
+inventories use the same underlying mill process and different
+coproduct allocation. The native process uses Malaysian fruit inputs
+and ends at the mill. The rest-of-world mapping is a production proxy,
+not an estimate of the regional mix or delivery to customers.
+`EarthShift Global, palm-mill coproducts and allocation <https://earthshiftglobal.com/client_media/files/pdf/Frying%20Oils%20Comparative.pdf#page=8>`_.
 
 Three battery high-voltage systems, seven vehicle battery packs, a PEM
 electrolyzer stack gasket and a bus pantograph use the existing UVEK

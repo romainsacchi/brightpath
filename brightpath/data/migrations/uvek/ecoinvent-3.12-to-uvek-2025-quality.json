@@ -38707,7 +38707,7 @@
         {"code": "bb0db534e02aaf7faf973b9bba9cc9dc","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","RER","unit"]
         }
       ],
-      "reason": "The two GENESIS 2050 biofibre recipes purchase generic flax fibre by mass before composite manufacture. The source producers stop at fibre extraction from retted straw. The native French inventory supplies long scutched flax fibre as the bulk reinforcement proxy on the same kilogram basis. It uses different cultivation, fibre separation and co-product modelling. Keep the positive fibre quantities and separate resins and manufacturing exchanges. The native supply ends at scutching and has no specified finished fibre delivery, yarn or fabric.",
+      "reason": "The two GENESIS 2050 biofibre recipes purchase generic flax fibre by mass before composite manufacture. The source producers stop at fibre extraction from retted straw. The native French inventory supplies long scutched flax fibre as the bulk reinforcement proxy on the same kilogram basis. It uses different cultivation, fibre separation and co-product modelling. Keep the positive fibre quantities and separate resins and manufacturing exchanges. The native supply ends at scutching and has no specified finished fibre delivery, yarn or fabric. In the 16-category EF 3.1 screen of matched positive airframe background inputs, the replacement changed the climate score by about -1%, land use by -5% and water use by -39% in the two reviewed airframes. This is a check of the reinforcement proxy, not a complete airframe footprint, validation of the native cultivation model or approval for procurement with a specified moisture basis.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for fibre, flax","fibre, flax","GLO","kilogram"],"inventory_sha256": "05c71669f51ed8c7852da5d8904ec9c3fbb2fdca6ab49e98b1fa29bddde29b8d","metadata_sha256": "48640230fa5c6c6b8f6de097aa2e5e56dff1fca0bd9699e903fca2e3e5cff612","reference_outputs": [[1.0,true]]
         },
@@ -132081,10 +132081,16 @@
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for photovoltaic panel, a-Si","photovoltaic panel, a-Si","GLO","square meter"],"inventory_sha256":"d1acf82f0787219d527d31cd5eb254ab3294a989e087eecd6737d09340c9a5c8","metadata_sha256":"e23fc201c157c11076d8631bb8e0fb2eff9d423b62282e6abc42f705655adbcb","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":6},"identity":["Photovoltaic panel, a-Si, at plant","Photovoltaic panel, a-Si, at plant","US","square meter"],"inventory_sha256":"01fb8dcab74f835c0e94f84de26d6ffb55829fe451181f5bc6c5b9e9ae683807","metadata_sha256":"45939b6793df982b3802b85831b41c1b946bdc45399af7c71c4a72a04c28fd08","reference_outputs":[[1.0,true]]}}
     },
     "bp-3634f8f4dbdb8b52": {
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 4},"identity": ["decorticated fibre production, hemp","hemp hurd","FR","kilogram"],"inventory_sha256": "49e8d734cad1db0a11ca218beaf0e66af81b4384e8983f44e38020a97b882aca","metadata_sha256": "3cbf78e3e821418f017316de516ea512cb71ded6bc888f2be6148d9b296e8fd3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered crop product cannot use the proposed plant-gate model",
       "fingerprint": "da79d102cd7e087e17c413787159b41aa3befb3c1d844d68027c4e8acc965fda",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The market supplies the separated woody core after French hemp decortication, at a defined wet product mass. The native aggregate has no documented moisture or process description for its hurds and does not establish the separate onward haul. Reject the native aggregate as an unrestricted substitute for the delivered hurd. No moisture correction is inferred. Finished-product freight accounts for about 8.0% of source climate change and up to 35.9% across the 16 screened EF 3.1 scores (human toxicity: carcinogenic). Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hemp hurd","hemp hurd","FR","kilogram"],"inventory_sha256": "b06cd1d32c44e4c1d66dfef66a4d7c7ddbf041cb0b65a739d42831e22f2c59a0","metadata_sha256": "c8cdfbc294f1e3cdad766f6e3fb6e7e7b61a537a15c7c7fae1d14960fa925704","reference_outputs": [[1.0,true]]
         },
@@ -165020,10 +165026,16 @@
       }
     },
     "bp-43fa524d372c0166": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "99f2650fab7ef91c170a1e12b993e75964acc0be1bd96a5ef5a20690eb7d5a78","metadata_sha256": "4573b7e696bff33b67473c87041b685e89b17d50f3fb31745797af0247cdec21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
       "family": "delivered crop-derived product mapped to a production inventory",
       "fingerprint": "666938791cb582508308cebc1e2670677b8bb45427fed87db53aaf79637065fc",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open. Finished-product freight accounts for about 2.6% of source climate change and up to 5.9% across the 16 screened EF 3.1 scores (human toxicity: carcinogenic). The native candidate is an aggregate for which the recorded elementary crop-occupation exchanges are small, and the exact model does not identify cultivation allocation. The EF 3.1 land-use result is far smaller than the source score. The score alone does not establish missing land occupation or a unit error. The functional unit is 12% moisture in the source. Verify the native scutched fibre reference and cultivation model before a general approval. The two existing GENESIS reinforcement approvals are separate. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fibre, flax, long, scutched","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "a2fb6bb955d54591d8463e64e4d34bc244c2326f70bd6d3e8646e2e410180f09","metadata_sha256": "938ebb3e0843da7a2f207fc162f1ef1b60880103953bb48013c6cd545336c1c4","reference_outputs": [[1.0,true]]
         },
@@ -268562,10 +268574,16 @@
       }
     },
     "bp-6f5f8c32f2522aa5": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 19},"identity": ["hemp stem production, dew-retted","hemp stem, dew-retted","FR","kilogram"],"inventory_sha256": "fa45fcd07f4b1e341d3f4a94aa99cade4df2d4c0e621981566aa9f4d16a69a95","metadata_sha256": "321a3e7b30ba9bf98d66de4f81df7da9239526147b3080200f5a6171ca5538c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "pending",
       "family": "delivered crop-derived product mapped to a production inventory",
       "fingerprint": "a17d90621d51697a8f9ca0431f9680af599552f173e3f504d6cd5aa435668229",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open. Finished-product freight accounts for about 1.5% of source climate change and up to 3.4% across the 16 screened EF 3.1 scores (ozone depletion). The native candidate is an aggregate for which the recorded elementary crop-occupation exchanges are small, and the exact model does not identify cultivation allocation. The EF 3.1 land-use result is far smaller than the source score. The score alone does not establish missing land occupation or a unit error. The two hemp stem references agree on 15% moisture. Confirm that the native farm output already includes dew-retting, independently of the small contribution from transport. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hemp stem, dew-retted","hemp stem, dew-retted","FR","kilogram"],"inventory_sha256": "80053044fc15dbb2c17986b718d9076ef1f5ab1dfbb2b03ced9d4d7e8ae0691a","metadata_sha256": "3aabc06da6b0203dcd615f07dfcbb9168af9197e2e10eb32bcebb8b7a7933003","reference_outputs": [[1.0,true]]
         },
@@ -291264,10 +291282,16 @@
       }
     },
     "bp-78a8a8c9446502e1": {
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["flax straw production, dew-retted","flax straw, dew-retted","RER","kilogram"],"inventory_sha256": "2a48a2bfc8180b4bcd9925b9d01d88ae31d5d5e848b23c09b1c5d63c8450b43c","metadata_sha256": "a9e7f6b5f78f24fe88aca0e82465acbdbececfc88aa105a8dd2af901f6b7f1c2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 4","transport, freight, lorry, 16-32 metric ton, diesel, EURO 4","RER","ton kilometer"],"inventory_sha256": "99164e5b5000afa392e6579e75c0e06df17f63fff4a4d5dcb695e0b78f960ef0","metadata_sha256": "17d950accf1f790b4b47379918fe630488f15de18ecd50510cf36855fe860ff3","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered crop product cannot use the proposed plant-gate model",
       "fingerprint": "39b07c03e2ca2442e3e7c5afad4aac27f3fc671dda8801b9a618655f2b75593f",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The market supplies already dew-retted textile flax straw to scutching at 10% moisture. The native French cultivation inventory states 15% moisture and does not document the retted output or delivery. A one-for-one kilogram replacement changes the dry fibre-bearing mass. Correcting only the mass would not verify retting or remedy the delivery and cultivation boundary. Reject the current unrestricted link. Finished-product freight accounts for about 3.3% of source climate change and up to 7.9% across the 16 screened EF 3.1 scores (human toxicity: carcinogenic). Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for flax straw, dew-retted","flax straw, dew-retted","RER","kilogram"],"inventory_sha256": "bb08ad8ff9fba3e9f2f13cad667249ee699296cc5d4dc7a137f937f960206aa2","metadata_sha256": "81531adeb47429b1d447557fd4df122e703be7a22648a479f3f2904db4a19952","reference_outputs": [[1.0,true]]
         },
@@ -419174,14 +419198,23 @@
       }
     },
     "bp-b147971ba6c7803e": {
-      "disposition": "reject",
-      "family": "palm kernel meal mapped to the oil coproduct",
-      "fingerprint": "de1fb72cc8fc25c23259e19899ab1b208eaf78c7d424c79d84df1903454116ee",
-      "reason": "The source reference is solid palm kernel meal for feed. The native reference is the separate palm kernel oil coproduct. A shared mill does not make the two outputs interchangeable.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["Palm kernel oil, at oil mill","Palm kernel oil, at oil mill","MY","kilogram"],"inventory_sha256": "042c753b23529c21a92aa5f0cd3f41297cf1b266b42d60fdce29521dc16ffc0f","metadata_sha256": "b2de4f02a24ce373cde86d66b21c20995f6fcbc60a30de9e0ef4d76a4e14d55f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for palm fruit bunch","palm fruit bunch","RoW","kilogram"],"inventory_sha256": "39708fb984aebe50d0a27fb511140940cd66f0ef8b89eea767d6414e0c5ac0b7","metadata_sha256": "cf57730c229feadc956246ee244db3a1795404abde1eb5b93611b367b7208eb0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 19},"identity": ["Palm fruit bunches, at farm","Palm fruit bunches, at farm","MY","kilogram"],"inventory_sha256": "428218c7d57247451de33d79c3f95fd96fe0b9cb7a726fc4cb209a5e766e9bcd","metadata_sha256": "b808026d7d4d4529ddd9765ca3316272f9a1b5d99654f147bac34636cd1646e8","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "palm kernel meal from the same inherited oil mill",
+      "fingerprint": "3f29f46bba286b92a9335b2454a4ee0269a78c72bbc2ca92002f31d79e1eaf75",
+      "reason": "The native endpoint supplies solid palm kernel meal from the same inherited mill model, not the separate kernel oil. The mill model includes extraction of the kernel oil and solid coproduct, mill energy and effluent. The source and native inventories identify the same mill product and boundary before finished-product delivery. Their fruit bunch, solvent and several auxiliary input loads per kilogram differ by a common factor consistent with the change in coproduct allocation, rather than a different product basis. UVEK uses the legacy economic allocation and its own cultivation, solvent, delivery of inputs and waste services. Neither endpoint represents a particular feed assay or finished-product delivery. The RoW process uses the same Malaysian mill template with regionalized inputs. The substitute does not reproduce non-Malaysian fruit sourcing. Evidence: Exact local production models and regular co-product allocation across the principal mill inputs. | https://earthshiftglobal.com/client_media/files/pdf/Frying%20Oils%20Comparative.pdf#page=8 (palm-mill coproducts and legacy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 56},"identity": ["palm oil mill operation","palm kernel meal","RoW","kilogram"],"inventory_sha256": "e9327054be5a527351b5b83bcffca78957274037a739c483556d26f39f277324","metadata_sha256": "fc3fcc220fc8013689bd8c84c2250807d2d2149cc1d35d3ad262c1649c37f6cd","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["Palm kernel oil, at oil mill","Palm kernel oil, at oil mill","MY","kilogram"],"inventory_sha256": "042c753b23529c21a92aa5f0cd3f41297cf1b266b42d60fdce29521dc16ffc0f","metadata_sha256": "b2de4f02a24ce373cde86d66b21c20995f6fcbc60a30de9e0ef4d76a4e14d55f","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["xx Palm kernel meal, at oil mill","xx Palm kernel meal, at oil mill","MY","kilogram"],"inventory_sha256": "b2b53f3c8b41af7c189ac1587580aba9a27ba19108c4a2d36f61f64c9608f3e0","metadata_sha256": "04b2a3d674c8c8afa1bd82564f12e2238d0653cf05d8d6cc03ed28cd57d6aede","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -504507,10 +504540,16 @@
       }
     },
     "bp-d69443d0b7f428f4": {
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","flax shive","RER","kilogram"],"inventory_sha256": "f5215eaa597b4adcc763f7ddd2300fc2ec511c549c7e47041db3c1a0cfde4d86","metadata_sha256": "50b3ae74fdef9d1eccd3048ea62e31b9df6958c244611e488513f169be19d045","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered crop product cannot use the proposed plant-gate model",
       "fingerprint": "39de9711adb0d366746ee74b4c8f72925bc80d8df341972d11c1c0a3218f8a76",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The market delivers flax shives after mechanical scutching. The native aggregate calls the material shives but provides no moisture or process description. Most of the source climate score comes from the shives delivery rather than their lightly allocated production. The French plant is not a proxy for the delivered shives. No delivery or moisture correction is inferred. Finished-product freight accounts for about 58.6% of source climate change and up to 76.5% across the 16 screened EF 3.1 scores (human toxicity: carcinogenic). Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for flax shive","flax shive","RER","kilogram"],"inventory_sha256": "631fd25430fd6f9d49e50389df67cb51edc094cba1ea83b667dd6f036939f515","metadata_sha256": "7bb954ee7d78ce37a7cc237eab2dcf1f3b22defc6cc4ec47454a0d2d33553726","reference_outputs": [[1.0,true]]
         },
@@ -518670,10 +518709,20 @@
       }
     },
     "bp-dcebfe53e86d22de": {
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 18},"identity": ["palm oil mill operation","palm kernel meal","MY","kilogram"],"inventory_sha256": "c76d8109a13437b6ce640bf4ab16c0b4b26b06014a1b41978964a2131a8db21f","metadata_sha256": "15ace7cc6e0db8368c130ec7d0fdaca2c34daead2421bc2da9409a2902fe25c0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 56},"identity": ["palm oil mill operation","palm kernel meal","RoW","kilogram"],"inventory_sha256": "e9327054be5a527351b5b83bcffca78957274037a739c483556d26f39f277324","metadata_sha256": "fc3fcc220fc8013689bd8c84c2250807d2d2149cc1d35d3ad262c1649c37f6cd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered crop product cannot use the proposed plant-gate model",
       "fingerprint": "e04d5da9cd13f101ce138d262c6a8368bd9833172e75de2b6a52b2bd0c780ea8",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The market mixes two regional oil-mill coproducts and adds customer road and rail delivery. The corrected native meal supplier is suitable at the mill gate, but its own freight is part of the production inventory and does not establish onward delivery. Use the newly reviewed producer links only at the mill. Reject this unrestricted market link without a reviewed delivery model. Finished-product freight accounts for about 0.9% of source climate change and up to 11.7% across the 16 screened EF 3.1 scores (energy resources: non-renewable). Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://earthshiftglobal.com/client_media/files/pdf/Frying%20Oils%20Comparative.pdf#page=8 (palm-mill coproducts and legacy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for palm kernel meal","palm kernel meal","GLO","kilogram"],"inventory_sha256": "adaad96aebc10096236aa6641056e0592f8fdbd7bae57cca18c93dc56106631c","metadata_sha256": "16e40e10aa1b9ea7769985fd2b98e47c6145a1f28aec9d84015c18bfed15d5f8","reference_outputs": [[1.0,true]]
         },
@@ -520470,10 +520519,30 @@
       }
     },
     "bp-dd5725d9c83664f5": {
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 18},"identity": ["straw production, stand-alone production","straw, stand-alone production","RoW","kilogram"],"inventory_sha256": "35839a69f73f9c5473276cfe2a509a8cea36271d7226b2f442a0436dfe01787d","metadata_sha256": "a0de2b71216088274055ed2641f69d49007e38d9b72142e34ad9b2760989e05e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered crop product cannot use the proposed plant-gate model",
       "fingerprint": "aa0e893bf945170dd58ad93e2e06ef00ea9b3834467cd69f079d30c95b22e53b",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open.",
+      "reason": "The source supplies loose straw from standalone cultivation on a dry-matter basis and includes subsequent collection and delivery. The native Swiss output is a rectangular bale without a verified dry-mass equivalent. The regional distribution of loose straw is not represented by a baled product at the cultivation boundary. Reject this whole-market substitute. Finished-product freight accounts for about 19.3% of source climate change and up to 59.9% across the 16 screened EF 3.1 scores (ecotoxicity: freshwater). Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (report 17, separate straw reference mass and field operations).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for straw, stand-alone production","straw, stand-alone production","RoW","kilogram"],"inventory_sha256": "4b9282878ac44529d3109ff351d64dee845deb201f50001892cfd66d8c0e14bc","metadata_sha256": "93704c072e6e0138b4fcd093125445788608789fe0d885035c1c447a123ab3eb","reference_outputs": [[1.0,true]]
         },
@@ -532373,14 +532442,23 @@
       }
     },
     "bp-e2a4cd6218191bdc": {
-      "disposition": "reject",
-      "family": "palm kernel meal mapped to the oil coproduct",
-      "fingerprint": "ad1d79dfb80d688a42908fa25a070f4cedf27351414849d2130f54ceea489ac9",
-      "reason": "The source reference is solid palm kernel meal for feed. The native reference is the separate palm kernel oil coproduct. A shared mill does not make the two outputs interchangeable.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["Palm kernel oil, at oil mill","Palm kernel oil, at oil mill","MY","kilogram"],"inventory_sha256": "042c753b23529c21a92aa5f0cd3f41297cf1b266b42d60fdce29521dc16ffc0f","metadata_sha256": "b2de4f02a24ce373cde86d66b21c20995f6fcbc60a30de9e0ef4d76a4e14d55f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for palm fruit bunch","palm fruit bunch","MY","kilogram"],"inventory_sha256": "c914cb5216fd11acc503eb0f26a280aeadfe5640b6cb47ac22cf5368e75da96a","metadata_sha256": "7affcbc3764fe98dd24a2238d3644ea5ad782ed46cc164de2f7b81f54c7fe6e1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 19},"identity": ["Palm fruit bunches, at farm","Palm fruit bunches, at farm","MY","kilogram"],"inventory_sha256": "428218c7d57247451de33d79c3f95fd96fe0b9cb7a726fc4cb209a5e766e9bcd","metadata_sha256": "b808026d7d4d4529ddd9765ca3316272f9a1b5d99654f147bac34636cd1646e8","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "palm kernel meal from the same inherited oil mill",
+      "fingerprint": "327de22e65428072f5f892a744d434e200f7711c41506af85bf52203823d61ff",
+      "reason": "The native endpoint supplies solid palm kernel meal from the same inherited mill model, not the separate kernel oil. The mill model includes extraction of the kernel oil and solid coproduct, mill energy and effluent. The source and native inventories identify the same mill product and boundary before finished-product delivery. Their fruit bunch, solvent and several auxiliary input loads per kilogram differ by a common factor consistent with the change in coproduct allocation, rather than a different product basis. UVEK uses the legacy economic allocation and its own cultivation, solvent, delivery of inputs and waste services. Neither endpoint represents a particular feed assay or finished-product delivery. The Malaysian regional reference and factory-gate boundary are preserved. Evidence: Exact local production models and regular co-product allocation across the principal mill inputs. | https://earthshiftglobal.com/client_media/files/pdf/Frying%20Oils%20Comparative.pdf#page=8 (palm-mill coproducts and legacy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 18},"identity": ["palm oil mill operation","palm kernel meal","MY","kilogram"],"inventory_sha256": "c76d8109a13437b6ce640bf4ab16c0b4b26b06014a1b41978964a2131a8db21f","metadata_sha256": "15ace7cc6e0db8368c130ec7d0fdaca2c34daead2421bc2da9409a2902fe25c0","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["Palm kernel oil, at oil mill","Palm kernel oil, at oil mill","MY","kilogram"],"inventory_sha256": "042c753b23529c21a92aa5f0cd3f41297cf1b266b42d60fdce29521dc16ffc0f","metadata_sha256": "b2de4f02a24ce373cde86d66b21c20995f6fcbc60a30de9e0ef4d76a4e14d55f","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["xx Palm kernel meal, at oil mill","xx Palm kernel meal, at oil mill","MY","kilogram"],"inventory_sha256": "b2b53f3c8b41af7c189ac1587580aba9a27ba19108c4a2d36f61f64c9608f3e0","metadata_sha256": "04b2a3d674c8c8afa1bd82564f12e2238d0653cf05d8d6cc03ed28cd57d6aede","reference_outputs": [[1.0,true]]
         }
       }
     },

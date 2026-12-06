@@ -1867,6 +1867,41 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_palm_kernel_meal_producers_use_solid_meal_but_crop_markets_fail_closed():
+    plant_ids = ("bp-e2a4cd6218191bdc", "bp-b147971ba6c7803e")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in plant_ids))
+    original = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("xx Palm kernel meal, at oil mill", "MY", "kilogram", 2.25),
+        ("xx Palm kernel meal, at oil mill", "MY", "kilogram", 2.25),
+    ]
+    assert doc.data == original
+
+    blocked = {
+        "bp-3634f8f4dbdb8b52": "reject",  # Delivered hemp hurd
+        "bp-d69443d0b7f428f4": "reject",  # Delivered flax shives
+        "bp-78a8a8c9446502e1": "reject",  # Retted flax straw on a different moisture basis
+        "bp-dcebfe53e86d22de": "reject",  # Delivered palm kernel meal
+        "bp-dd5725d9c83664f5": "reject",  # Delivered dry loose straw
+        "bp-43fa524d372c0166": "pending",  # Long flax fibre grade
+        "bp-6f5f8c32f2522aa5": "pending",  # Dew-retting of hemp stem
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in blocked))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == blocked
+    assert doc.data == original
+
+
 def test_6kw_log_stove_replaces_the_device_but_not_explicit_steel_waste_treatment():
     approved = {
         "bp-10becf10ab5e4814": "mixed",
@@ -6086,7 +6121,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f1fe23240ddc45e8", "reject", id="regional-phosphorus-mix-to-single-fertiliser"),
         pytest.param("bp-d274cc119a177d9b", "reject", id="monoammonium-phosphate-grade-difference"),
         pytest.param("bp-df15a2bca0e87173", "reject", id="organic-soybean-moisture-basis"),
-        pytest.param("bp-e2a4cd6218191bdc", "reject", id="palm-kernel-meal-to-kernel-oil"),
+        pytest.param("bp-dcebfe53e86d22de", "reject", id="delivered-palm-kernel-meal-to-mill"),
         pytest.param("bp-a6504f76e7b51c1f", "reject", id="bagasse-electricity-to-national-grid"),
         pytest.param("bp-f3a1b2d3e771711c", "pending", id="starch-cumulative-fermentation-boundary"),
         pytest.param("bp-770a13aabf4f9b10", "reject", id="beet-molasses-to-whole-beets"),
