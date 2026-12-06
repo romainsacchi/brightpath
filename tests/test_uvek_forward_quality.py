@@ -16662,3 +16662,36 @@ def test_propane_machine_and_north_american_ingot_do_not_use_old_proxies():
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_ilmenite_restoration_retains_the_source_limestone_restoration_proxy_by_area():
+    original = foreground({**rule("bp-24cd9f366ddc341b")["source"], "type": "technosphere", "amount": 2.25})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    (exchange,) = parent["exchanges"][1:]
+    assert exchange["name"] == exchange["reference product"] == "Recultivation, limestone mine"
+    assert (exchange["amount"], exchange["unit"]) == (2.25, "square meter")
+
+
+def test_delivered_clay_kaolin_and_indian_river_sand_cannot_use_old_candidates():
+    cases = {
+        "bp-09d503bdaf113659": "movement by road and rail",
+        "bp-7d4666b1f033a9c2": "no global finished-product delivery",
+        "bp-7ec10f36a2baad3e": "Delivery alone does not fix the extraction mismatch",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

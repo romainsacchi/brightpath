@@ -1,5 +1,90 @@
 {
   "decisions": {
+    "bp-7ec10f36a2baad3e": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, extraction from river bed","sand","IN","kilogram"],"inventory_sha256": "45f874309bac90747b1bcafab945fe28696fc51ce03ff79ffa5432112318e356","metadata_sha256": "db3005d7bd02644c9f8f1055c86467065e7f742a45d86c6ad83b5d77aef8d0d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Indian delivered river sand is not Swiss co-quarried sand",
+      "fingerprint": "2bf09d6b8b68eb1786f06b2a4f979f476e4707235eb3e0a57eaf13423cdc66b4",
+      "reason": "The Indian market delivers processed river-bed sand from the national extraction process and includes onward truck transport. The old helper adds transport to Swiss co-quarried gravel-and-sand production. Delivery alone does not fix the extraction mismatch, which includes a different site, diesel operation, processing and water inventory. Do not replace this market with Swiss quarry or storage supply as a generic mapping. No change to the approved Swiss sand market. Evidence: Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and linked inventories. | https://pawis.ch/wp-content/uploads/Hintergrundbericht-O%CC%88kobilanzrechner-Betonsorten-v2.pdf#page=13 (separate Swiss quarry supply and freight).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sand","sand","IN","kilogram"],"inventory_sha256": "452f3bd6e713bf5fc01805bf73ae59751e8dd6a00c5b02040cca877d8da5265c","metadata_sha256": "d1cf74307a754f9a2dbcb20d13065f66069af5b50d5929a6d73e9a624fa65f38","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-7d4666b1f033a9c2": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 20},"identity": ["kaolin production","kaolin","RoW","kilogram"],"inventory_sha256": "2e6acccf9cfcc15be182286cdef1b4061f26fd16081dd068dbaf20fe349c799e","metadata_sha256": "c3cabca2bac2206eefb0f3c0b3318a4fac618a4b90ef99cd17f73fcef8330937","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 11},"identity": ["kaolin production","kaolin","RER","kilogram"],"inventory_sha256": "614c182c4aa7cd40e5c89dd68a76e7d6ec24dbdfb828e4267de3e4261e4a8d27","metadata_sha256": "2632dc675cc18f63011fa50ac470659d3164d93fcd0e366d147d741b36436cb0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "6f3e37e0c3f3580d1a3283318c33bb85fe9433e0716ea2afa5ade4512e69849d","metadata_sha256": "d6eb90cad77f81932514587075a6c48f9eb9476889dc00a2254d5e6c62fc6658","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "global wet-process kaolin market does not end at the European plant",
+      "fingerprint": "1745e8b3d5b5c34417e04449ad87de9e50f84852c49d0fcd30c1fd3720fc2ea4",
+      "reason": "The global market delivers wet-beneficiated kaolin from European and rest-of-world suppliers. The native European plant provides the same mineral and beneficiation route, but models no global finished-product delivery. Do not infer equivalent global sourcing and freight from a matching mineral name. The separate wet-process plant approvals stay valid; a documented plant-gate foreground can still use them. In the read-only source screen, onward freight contributes about 4% of climate change and 12% of land use. These are contributions within the source market, not whole-inventory comparisons. Evidence: Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and linked inventories. | https://support.ecoinvent.org/market-activities (delivered market versus production).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for kaolin","kaolin","GLO","kilogram"],"inventory_sha256": "45468d97b814fcd210539c3eb8e71e81e3652afeabbc381b75f873b1173e97e7","metadata_sha256": "cec5f314d39520315a86826b20d1105f26d6f56b756d4e1f313f6744220b0a57","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 15},"identity": ["Kaolin, at plant","Kaolin, at plant","RER","kilogram"],"inventory_sha256": "b417eb0123536465e069b8ca164c6acd1fa64b154ef516c06cf93706b3c2f6a0","metadata_sha256": "7c260ee10f3c4e27bfb2324d1a1e4f51540265513e1eae5eaecd61c93cfb6d91","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-09d503bdaf113659": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 3},"identity": ["clay pit operation","clay","CH","kilogram"],"inventory_sha256": "bac52c76fde9f9cfdb0d52d47a8be3c0e07515783e575afe9f9329c4ff1e2d8a","metadata_sha256": "4b053346864dd6e34a6a063fce7cc2295f58dd18148487bcf6eddb6a0cf61b23","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss clay mine gate does not include delivered clay freight",
+      "fingerprint": "d227803ea745a0a98015e7032724ada0bec37291f8af42ccbc5c045621e9049f",
+      "reason": "The Swiss market delivers the same ordinary mined clay as the reviewed domestic pit, but adds finished clay movement by road and rail. The UVEK mine inventory stops at extraction. Its diesel equipment moves clay during mining, not to its customer. Reject the mine-gate link as a whole-market replacement and retain the same-product pit approval. In the read-only source screen, onward freight contributes about 28% of climate change and 43% of ozone depletion. These are contributions within the source market, not whole-inventory comparisons. Evidence: Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and linked inventories. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_3_final.pdf#page=26 (Swiss commodity freight). | https://support.ecoinvent.org/market-activities (delivered market versus production).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for clay","clay","CH","kilogram"],"inventory_sha256": "94c4b91b0674edc9edae63cf6977b73f1efa5bd3b74f743e966666801bdb837f","metadata_sha256": "efa1bc2d147d360e3236b7b95c0dcce82d69f6996b6d402cc50b06a00517a8d2","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["Clay, at mine","Clay, at mine","CH","kilogram"],"inventory_sha256": "0993e953439048ae41c9db8208e1ead9abb8309ad22158e141c824df54612006","metadata_sha256": "15038bb631ea472b24487f2f21fb3f97dab40ce3601636131dfabc5d44dda9a3","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-24cd9f366ddc341b": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same historic quarry restoration service and signed area",
+      "fingerprint": "0affcbdfef085479ecd94105e44da1757be34f39256f71f1e33ee4060d9fa0d8",
+      "reason": "The exact source already models ilmenite mine restoration using the Swiss limestone-mine restoration inventory. Both supply restoration per positive square metre, with the same topsoil-cover diesel requirement and the same direct land transformation from a mineral extraction site to forest. The upstream diesel machinery supply differs. Keep the area and use the native restoration once. This preserves the source model, not a claim about real ilmenite-specific habitat recovery. It does not represent mine construction, operating extraction, or a verified restoration outcome. Evidence: Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and linked inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=241 (section 6.3, quarry recultivation and diesel).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["recultivation, ilmenite mine","recultivation, ilmenite mine","GLO","square meter"],"inventory_sha256": "bd1350248f348bf8a7a4d0d3e3a0c4fb4ca29f00d444f4405a8fe4e46a86d1ee","metadata_sha256": "6f4c90a9c8e7af7370a935225a61603ca694f304b04ac859806b5e2a6aca9709","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["Recultivation, limestone mine","Recultivation, limestone mine","CH","square meter"],"inventory_sha256": "21dd2e03037640afdd0ff35ba1eae829425e4d64e14a0f989a1a79867929985e","metadata_sha256": "ab293bb767fdb0b03d84811678aa2b8ec4d5fe8032208aecff629f2101522b11","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-3e18b3af2fd06dd1": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 27},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","RoW","kilogram"],"inventory_sha256": "b703eab5c4b6fd3d5926fb5b35499c83b570a7ede41716fb2b3c4a957aa6ca35","metadata_sha256": "2ba51b2ccac39639e3d475f11a220355cf347b62fa8f52b7d3feb071e7dee50f","reference_outputs": [[1.0,true]],"role": "source"
