@@ -22077,6 +22077,21 @@ grade, a specified naphtha boiling cut, or delivered fuel.
 `ESU refinery inventory, Tables 2.1, 3.6 and 3.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=25>`_,
 `ifeu refinery model, Tables 4 and 11 <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=20>`_.
 
+Five regional producers and the global cut-off market for refinery
+gas also use the Swiss refinery-gate supplier. The global market does
+not add freight and is dominated by the European refinery model.
+Its dry- and wet-mass metadata only sum the shares of suppliers that
+report those properties. The exact supplier demands add up to one
+kilogram, so the conversion does not apply the incomplete metadata as
+a mass factor. The native gas has about 3% less heating value per
+kilogram and a different composition. The supplier-only climate score
+ranges from 7% lower to 33% higher. The water-use result is about
+14 to 23 times higher. These are kilogram matches for generic refinery
+fuel gas, not a guarantee of a specific gas composition or a proxy
+for pipeline gas, gas distribution or combustion.
+`ESU refinery inventory, Table 3.10 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=27>`_,
+`ifeu refinery model, fuel modelling and allocation <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=13>`_.
+
 The Swiss UVEK refinery inputs for crude oil, electricity and furnace fuel
 match the allocated Cressier inventory. Its report models diesel and petrol
 with 10 ppm sulfur. Five links from Swiss or European refinery models,

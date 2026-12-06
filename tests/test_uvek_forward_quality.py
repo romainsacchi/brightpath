@@ -583,6 +583,22 @@ def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
     assert original.data == before
 
 
+def test_refinery_gas_producers_and_market_preserve_the_full_demand_kilogram():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    family = "refinery fuel gas without finished gas distribution"
+    cases = {key: rule(key) for key, entry in decisions.items() if entry.get("family") == family}
+    assert {row["source"]["location"] for row in cases.values()} == {"BR", "CO", "GLO", "IN", "PE", "ZA"}
+    assert len(cases) == 6 and all(decisions[key]["confidence"] == "medium" for key in cases)
+    doc = foreground(*({**row["source"], "type": "technosphere", "amount": 2.8} for row in cases.values()))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Refinery gas, at refinery", "CH", "kilogram", 2.8)
+    ] * len(cases)
+    assert doc.data == original
+
+
 def test_regional_refinery_distillates_keep_the_named_cut_at_the_refinery_gate():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     family = "regional refinery-gate kerosene and naphtha proxies"

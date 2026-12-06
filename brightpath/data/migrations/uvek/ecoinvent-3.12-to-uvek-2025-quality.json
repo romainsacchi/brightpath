@@ -394551,10 +394551,14 @@
       }
     },
     "bp-a90a30cec5617520": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "bf186f7a38a8679288f17e3aa39188d9004a38b2bc7e2417acea2f58251a39cd",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "4af6b05f0facd93aa0753e83a58c8dae387857e0d0e209269001d8062cf30c0b",
+      "reason": "The exact CO reference is a positive kilogram of generic refinery fuel gas at the plant gate with a net heating value of 50.3 MJ/kg. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 33% higher and water use is 19 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","CO","kilogram"],"inventory_sha256": "59b485f85548edf91916d4c94ed537a635aa462e825cb33b5412c3dca29520b3","metadata_sha256": "9da20f782d0e163e82b1e64d3e24e6c69bd79aed437656f6f0ea6aa272ff13a6","reference_outputs": [[1.0,true]]
         },
@@ -488926,10 +488930,14 @@
       }
     },
     "bp-d2b4126fb6fe43a1": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "d4a0203abecdd0826b72b5e9b1db588938e0557b23901f4c37929e1336681c3e",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "a0bbd88086798f79c51b51215df5612e3b00afc5a80692fd56fd8741a487d3e2",
+      "reason": "The exact BR reference is a positive kilogram of generic refinery fuel gas at the plant gate with a net heating value of 50.3 MJ/kg. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 28% higher and water use is 23 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","BR","kilogram"],"inventory_sha256": "93be5c5391f19ac7fe120fd31db704a8660d39030ee6c703bacd9158d9b158d6","metadata_sha256": "6d33f8f88ead30bc8bb62828ab8433b99c59e1e3dd7552e3cd362352c94147c9","reference_outputs": [[1.0,true]]
         },
@@ -491302,10 +491310,14 @@
       }
     },
     "bp-d3b3f70516a2dd52": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "bc7e52f393374b50f9052845c533a18a439de46d9fcf43e045a90d3c12a56d43",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "50d3b6c52b3ca8c3d12195e0671006e70fabe887fd307896ecb956ee90ba3127",
+      "reason": "The exact IN reference is a positive kilogram of generic refinery fuel gas at the plant gate with a net heating value of 50.3 MJ/kg. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 7% lower and water use is 14 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","IN","kilogram"],"inventory_sha256": "7237b82c4a178707608f813caf8b0ce44172a43ed53689b7d1d09d2ce48c9b79","metadata_sha256": "9130c79681a48cf96b32eaac9da44c0f47f315b361aa559085b8b7389e6473d7","reference_outputs": [[1.0,true]]
         },
@@ -518376,10 +518388,14 @@
       }
     },
     "bp-df7e0de2378acdb0": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "62ccd4dd17e56370c45b3dedb0c4662a088f2b4ea9f30790377eac5328daecec",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "16330b5b27d035448c99be4e4263aa32b8adb61de480e96c4b5478a1f2fd10e3",
+      "reason": "The exact ZA reference is a positive kilogram of generic refinery fuel gas at the plant gate with a net heating value of 50.3 MJ/kg. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 4% lower and water use is 18 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","ZA","kilogram"],"inventory_sha256": "ad5abdc401bd553de66408b734bdfb623dcc3a1131f1c19fec2e10e8b21d2861","metadata_sha256": "80e1f9e1f3de1a57e4b0d1673739a7699f24ee7bffb6a077259bc83b02537588","reference_outputs": [[1.0,true]]
         },
@@ -562236,10 +562252,14 @@
       }
     },
     "bp-f25486e3250b55d9": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "dbddb105d140b04abaa0787113984a5f6d93bf93a5cd55ef71a3f92eced81be3",
-      "reason": "Both inventories supply refinery gas at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the composition and heating value of the refinery fuel-gas mixture and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "ec33003b90a53247a397b9519649bea481833991458fbe00667282f80e2201da",
+      "reason": "The exact PE reference is a positive kilogram of generic refinery fuel gas at the plant gate with a net heating value of 50.3 MJ/kg. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 2% lower and water use is 14 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","PE","kilogram"],"inventory_sha256": "5bb9a578583dd6b90ebead6a3783076d5f092f2702c880aecf6c4e07c0a1f30c","metadata_sha256": "88db8a4a7bd3e377920c0384657268734945e31fe374047c8e7894931d41cba4","reference_outputs": [[1.0,true]]
         },
@@ -562291,27 +562311,20 @@
     },
     "bp-f2637901c71c42ad": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","CO","kilogram"],"inventory_sha256": "59b485f85548edf91916d4c94ed537a635aa462e825cb33b5412c3dca29520b3","metadata_sha256": "9da20f782d0e163e82b1e64d3e24e6c69bd79aed437656f6f0ea6aa272ff13a6","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","BR","kilogram"],"inventory_sha256": "93be5c5391f19ac7fe120fd31db704a8660d39030ee6c703bacd9158d9b158d6","metadata_sha256": "6d33f8f88ead30bc8bb62828ab8433b99c59e1e3dd7552e3cd362352c94147c9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 20},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256": "df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256": "9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 61},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","RoW","kilogram"],"inventory_sha256": "ef3e4e807c711af4b4ab73a8cc7dfdfd32470a994aa799c3fad92fabe6abe3d7","metadata_sha256": "8adcd74b8d93e677b81450698ca18a28eea82308e908e1d2d13faf85dea07654","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 73,"production": 1,"technosphere": 31},"identity": ["petroleum refinery operation","refinery gas","CH","kilogram"],"inventory_sha256": "7565c3ab020c17b3eb6ebcbb137aaee7d7378936342ab2abc03193756ab8d493","metadata_sha256": "1607ed84d54c138140684a4ae52e145383c8fb811a7d6a20119685151b2f47a5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","IN","kilogram"],"inventory_sha256": "7237b82c4a178707608f813caf8b0ce44172a43ed53689b7d1d09d2ce48c9b79","metadata_sha256": "9130c79681a48cf96b32eaac9da44c0f47f315b361aa559085b8b7389e6473d7","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","PE","kilogram"],"inventory_sha256": "5bb9a578583dd6b90ebead6a3783076d5f092f2702c880aecf6c4e07c0a1f30c","metadata_sha256": "88db8a4a7bd3e377920c0384657268734945e31fe374047c8e7894931d41cba4","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["refinery gas production, petroleum refinery operation","refinery gas","ZA","kilogram"],"inventory_sha256": "ad5abdc401bd553de66408b734bdfb623dcc3a1131f1c19fec2e10e8b21d2861","metadata_sha256": "80e1f9e1f3de1a57e4b0d1673739a7699f24ee7bffb6a077259bc83b02537588","reference_outputs": [[1.0,true]],"role": "source"
-        }
+        {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["refinery gas production, petroleum refinery operation","refinery gas","CO","kilogram"],"inventory_sha256":"59b485f85548edf91916d4c94ed537a635aa462e825cb33b5412c3dca29520b3","metadata_sha256":"9da20f782d0e163e82b1e64d3e24e6c69bd79aed437656f6f0ea6aa272ff13a6","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["refinery gas production, petroleum refinery operation","refinery gas","BR","kilogram"],"inventory_sha256":"93be5c5391f19ac7fe120fd31db704a8660d39030ee6c703bacd9158d9b158d6","metadata_sha256":"6d33f8f88ead30bc8bb62828ab8433b99c59e1e3dd7552e3cd362352c94147c9","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":20},"identity":["refinery gas production, petroleum refinery operation","refinery gas","Europe without Switzerland","kilogram"],"inventory_sha256":"df39634c6acea439cc7c878782be04e3781cdeb153829b7675957d287c0d68f9","metadata_sha256":"9401ac363f57b9d8b0891ebd8f9df77a0c807e48bd03ad129c2df74c747d0dc8","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":88,"production":1,"technosphere":61},"identity":["refinery gas production, petroleum refinery operation","refinery gas","RoW","kilogram"],"inventory_sha256":"ef3e4e807c711af4b4ab73a8cc7dfdfd32470a994aa799c3fad92fabe6abe3d7","metadata_sha256":"8adcd74b8d93e677b81450698ca18a28eea82308e908e1d2d13faf85dea07654","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":73,"production":1,"technosphere":31},"identity":["petroleum refinery operation","refinery gas","CH","kilogram"],"inventory_sha256":"7565c3ab020c17b3eb6ebcbb137aaee7d7378936342ab2abc03193756ab8d493","metadata_sha256":"1607ed84d54c138140684a4ae52e145383c8fb811a7d6a20119685151b2f47a5","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["refinery gas production, petroleum refinery operation","refinery gas","IN","kilogram"],"inventory_sha256":"7237b82c4a178707608f813caf8b0ce44172a43ed53689b7d1d09d2ce48c9b79","metadata_sha256":"9130c79681a48cf96b32eaac9da44c0f47f315b361aa559085b8b7389e6473d7","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["refinery gas production, petroleum refinery operation","refinery gas","PE","kilogram"],"inventory_sha256":"5bb9a578583dd6b90ebead6a3783076d5f092f2702c880aecf6c4e07c0a1f30c","metadata_sha256":"88db8a4a7bd3e377920c0384657268734945e31fe374047c8e7894931d41cba4","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["refinery gas production, petroleum refinery operation","refinery gas","ZA","kilogram"],"inventory_sha256":"ad5abdc401bd553de66408b734bdfb623dcc3a1131f1c19fec2e10e8b21d2861","metadata_sha256":"80e1f9e1f3de1a57e4b0d1673739a7699f24ee7bffb6a077259bc83b02537588","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "329c27777b34b0f77fe592d1d656ffeab9fca2d2296e3eb20207663f25e40df3",
-      "reason": "The global source pools refinery gas from plants with different feedstocks and configurations. The Swiss target has a specific gas composition. Its use for the global mixture needs verification.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "refinery fuel gas without finished gas distribution",
+      "fingerprint": "09789fd8b24d7817b7cbf81a6e0c496805988f534f4e16c9c52e7e24b5e3dd59",
+      "reason": "The exact global cut-off market intermediates a positive kilogram of onsite refinery fuel gas, with no transport or loss exchanges. Its suppliers all use a 50.3 MJ/kg heating value and the dominant supply is based on the European refinery configuration. The market dry and wet mass metadata equal the combined share of suppliers that report those properties; the two predominant European-model supplies omit both properties but each provides a full positive kilogram. Do not scale the purchase by the incomplete aggregate properties. Use the existing Swiss refinery fuel gas for the same generic onsite energy carrier. The native net heating value is 48.7 MJ/kg, about 3% lower. Preserve the demand by mass, not by energy. The native gas composition, crude slate, refinery utilities, allocation and upstream freight differ. In the supplier-only EF 3.1 comparison, native climate change is 5% higher and water use is 15 times the source. This is not a grade- or site-specific gas composition, a delivered gas service, pipeline natural gas, or combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Table 3.10, gas properties and Cressier inventory) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (refinery gas and site fuels, regional configurations) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-ea6b2d15588f3d3b and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for refinery gas","refinery gas","GLO","kilogram"],"inventory_sha256": "4d1d73cc1b2539ff4791304a147795fa0d52fabe8f8c242ec1ce6552296f9509","metadata_sha256": "048c679cd1648ba03da801dd25c59f7c18bcee21c18a264d62ab6b52cbf9afd9","reference_outputs": [[1.0,true]]
         },
