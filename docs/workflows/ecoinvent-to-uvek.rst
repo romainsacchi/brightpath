@@ -23384,6 +23384,27 @@ burden forward. A maize helper needs an independently established
 harvest-stage grain basis rather than a generic drying adjustment.
 `Agroscope, Swiss field crop inventories and cultivation regions <https://www.agroscope.admin.ch/en/lcas-for-the-swiss-agricultural-sector>`_.
 
+The Swiss hardwood fuelwood proposal is rejected for four eucalyptus
+plantation references in Brazil and the rest of the world. The dry
+kilogram is compatible, but the Swiss harvest inputs and land model
+do not represent a eucalyptus plantation. Native Thai eucalyptus is
+plantation roundwood measured by volume, not the equivalent dry-mass
+fuelwood. The Quebec boreal sawlog proposal is also rejected. Both
+references measure green volume under bark, but the Swiss substitute
+changes the harvesting system and does not preserve the source conversion
+from extensive to intensive forest.
+
+For Finnish pine, spruce and birch residue chips, the Swedish
+same-species chips are closer than the Swiss wood mix. The Swedish
+report includes tops and branches in energy wood and models chipping
+both in the stand and at the forest road. It does not establish that
+the native chips come only from logging residues. Keep the three
+links open, with no chipping helper that would leave the feedstock
+question unanswered.
+`Ecoinvent 3.11 change report, forestry production <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=179>`_,
+`Ecoinvent 3.12 change report, Finnish chips from logging residues <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136>`_,
+`Werner, Swedish forestry and energy wood, section 2.6 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=41>`_.
+
 Matching uncoated oriented strand board and average-glue particleboard
 retain their factory-gate links. The native inventories include input
 freight and model post-consumer wood and biogenic resources differently.

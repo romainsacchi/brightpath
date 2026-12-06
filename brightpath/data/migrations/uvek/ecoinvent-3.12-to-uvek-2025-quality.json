@@ -20647,14 +20647,14 @@
       }
     },
     "bp-09d0725d2bb690e9": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
+      "disposition": "reject",
+      "family": "Swiss sawlogs do not represent Quebec boreal forestry",
       "fingerprint": "8c533facfd93ad54f1481c5d293f5c57365ad7110370b89c8869e8fbc274fbdb",
-      "reason": "The inventories supply the same form of wood at the forest road. The source models a named species or a different forest region. The suitability of the Swiss species mix and harvesting conditions as a proxy remains open.",
+      "reason": "Both supply a positive green cubic metre of logs measured under bark at a forest road. The source Quebec boreal model includes camp operation, scarification, and conversion of extensive forest to intensive forest. The Swiss proxy uses a different forest, land model, and cable and helicopter extraction. It gives less than one percent of the source land-use score in a matched EF 3.1 supplier screen. The volume basis is not the problem and a conversion factor cannot restore the boreal land and harvesting model. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["softwood forestry, mixed species, boreal forest","sawlog and veneer log, softwood, with bark, green, measured as green volume under bark","CA-QC","cubic meter"],"inventory_sha256": "980d208090eeacb315693e3ddd8e4d830f918625baf80347a8e457d81607dea5","metadata_sha256": "c968894cef75b44116a5a71fc83ae198c077599c48c35b08a19cba97d4081bc9","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":6},"identity":["softwood forestry, mixed species, boreal forest","sawlog and veneer log, softwood, with bark, green, measured as green volume under bark","CA-QC","cubic meter"],"inventory_sha256":"980d208090eeacb315693e3ddd8e4d830f918625baf80347a8e457d81607dea5","metadata_sha256":"c968894cef75b44116a5a71fc83ae198c077599c48c35b08a19cba97d4081bc9","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256": "ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256": "9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":11},"identity":["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256":"ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256":"9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -141632,14 +141632,20 @@
       }
     },
     "bp-3c2b1bb9a5488f86": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "89600fccf6fa5b0ef6c49d4d57d87c1d05869a1b4c7d9bffe28f985b76ddda93",
-      "reason": "The source supplies cleft timber from a named eucalyptus plantation. UVEK supplies a geographically distinct, mixed temperate hardwood. Evidence that it represents the source wood and plantation system is missing.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 21},"identity": ["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-MG","kilogram"],"inventory_sha256": "0d9cc476ef55b44c7ffbb37e95684c8d2b85c64aa3261d71713b8b629adb528c","metadata_sha256": "032de4a60e2d373a4a2d8fa08bde6cbfb2adbfc434b883525c4f621dabdb6ea5","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":8,"production":1,"technosphere":4},"identity":["Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","TH","cubic meter"],"inventory_sha256":"34d8d7a9a25d013624bd888c8c6f9d4a29295b054a2df10f1057fb922e20e618","metadata_sha256":"bed0af6520194b2f91fe3147c64137499881199304c20e376be5022ed9835d92","reference_outputs":[[1.0,true]],"role":"target"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256": "d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":6,"production":1},"identity":["Eucalyptus ssp., standing, under bark, u=50%, in plantation","Eucalyptus ssp., standing, under bark, u=50%, in plantation","TH","cubic meter"],"inventory_sha256":"665368c83a678ec112e3ab4a248500ea7c249d7cc0819414a1ef3a73b235fb98","metadata_sha256":"ce4a6a7d4cfb4d76670cbb26d66c5036bb76a5177eac226c63f715b65974a9aa","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss hardwood is not eucalyptus plantation fuelwood",
+      "fingerprint": "89600fccf6fa5b0ef6c49d4d57d87c1d05869a1b4c7d9bffe28f985b76ddda93",
+      "reason": "Both supply a positive dry kilogram of energy wood at the forest road, but the nominated Swiss hardwood comes from a temperate forest mix and uses cable yarding and helicopter inputs. It does not represent the eucalyptus plantation or its land occupation. The native Thai eucalyptus is a closer species group, but it is volume-based roundwood from a different plantation geography and not the dry-mass energy product. A density or moisture factor cannot preserve its production boundary on its own. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=179 (listed plantation energy-wood outputs).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":27,"production":1,"technosphere":21},"identity":["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-MG","kilogram"],"inventory_sha256":"0d9cc476ef55b44c7ffbb37e95684c8d2b85c64aa3261d71713b8b629adb528c","metadata_sha256":"032de4a60e2d373a4a2d8fa08bde6cbfb2adbfc434b883525c4f621dabdb6ea5","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256":"d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -141681,14 +141687,20 @@
       }
     },
     "bp-3c3075a694bc1e5a": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "0fad7b44cd24f39c76e492a2f8ad58fe37f98ab12533c42ee0177446722cb301",
-      "reason": "Both references supply wet chips produced at the forest road. The source specifies Finnish logging residues. Evidence is needed that the Swiss chip feedstock and forestry model represent that residue stream.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["softwood forestry, pine, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256": "17d98f665b25bbbf74d208c4593991c2652bbc953d24f580b1b65a6b93d479c3","metadata_sha256": "021c612cac4348d448e7a92197b6eaf6737af8c1d335619c085f12af9adf52bf","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":18,"production":1,"technosphere":5},"identity":["wood chipping, mobile chipper, at forest road","wood chipping, chipper, mobile, diesel, at forest road","FI","hour"],"inventory_sha256":"86d28aa7c4508e0529f62ed1fc21f4b174d3a1874dbf1407ff8d675ce560cc54","metadata_sha256":"556eaee52f0c8e8fe1cdb180969d842a5261c83a20e70bcecbc2b3047536564c","reference_outputs":[[1.0,true]],"role":"source"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e","metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":10},"identity":["Wood chips, pine, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, pine, wet, sustainable forest management, measured as dry mass, at forest road","SE","kilogram"],"inventory_sha256":"698f9ca06a4af03a62c06f45b342b2f1f5446f2db93759ada8505fc30704a713","metadata_sha256":"f2d7ebbbfa0acbcc00f137fcaab902a789ca2001aba1e3d1a7cf6fdc70624f6c","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "pending",
+      "family": "Finnish residue chips need a residue-only Nordic proxy",
+      "fingerprint": "0fad7b44cd24f39c76e492a2f8ad58fe37f98ab12533c42ee0177446722cb301",
+      "reason": "The Finnish reference isolates logging residues of pine, chipped for a positive dry kilogram at the forest road. The nominated Swiss mix is not an adequate substitute. The closer Swedish model matches the species and reference mass and its report includes tops and branches in energy-wood production. It combines in-stand and roadside chipping and does not establish that the chip output is exclusively residues rather than the broader energy-wood assortment. The Swedish option has 53% of the source land-use score and 4.5 times its water-use score in a matched EF 3.1 supplier screen. Keep the question open for a documented residue-grade use. A chipping helper cannot isolate the feedstock in an already allocated forest model. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (Finnish residue outputs). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=41 (Swedish chipping and energy assortments).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":9,"production":1,"technosphere":7},"identity":["softwood forestry, pine, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256":"17d98f665b25bbbf74d208c4593991c2652bbc953d24f580b1b65a6b93d479c3","metadata_sha256":"021c612cac4348d448e7a92197b6eaf6737af8c1d335619c085f12af9adf52bf","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e","metadata_sha256":"6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -179779,14 +179791,20 @@
       }
     },
     "bp-4ce53d07e92e5283": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "87a26d985f580d3c6c59dbbdb73f3d3b6c906c4610c516438b5c4b9a35423449",
-      "reason": "The source supplies cleft timber from a named eucalyptus plantation. UVEK supplies a geographically distinct, mixed temperate hardwood. Evidence that it represents the source wood and plantation system is missing.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 16},"identity": ["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-SP","kilogram"],"inventory_sha256": "b4f79e4e7232e17fd3de8ddab7834b73c25683760b1d082e0dfe4aaec6dec8da","metadata_sha256": "7bb67a1aaa9b25a9dd6eb7319294df183b27df8f6f322914ede7115430d060eb","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":8,"production":1,"technosphere":4},"identity":["Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","TH","cubic meter"],"inventory_sha256":"34d8d7a9a25d013624bd888c8c6f9d4a29295b054a2df10f1057fb922e20e618","metadata_sha256":"bed0af6520194b2f91fe3147c64137499881199304c20e376be5022ed9835d92","reference_outputs":[[1.0,true]],"role":"target"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256": "d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":6,"production":1},"identity":["Eucalyptus ssp., standing, under bark, u=50%, in plantation","Eucalyptus ssp., standing, under bark, u=50%, in plantation","TH","cubic meter"],"inventory_sha256":"665368c83a678ec112e3ab4a248500ea7c249d7cc0819414a1ef3a73b235fb98","metadata_sha256":"ce4a6a7d4cfb4d76670cbb26d66c5036bb76a5177eac226c63f715b65974a9aa","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss hardwood is not eucalyptus plantation fuelwood",
+      "fingerprint": "87a26d985f580d3c6c59dbbdb73f3d3b6c906c4610c516438b5c4b9a35423449",
+      "reason": "Both supply a positive dry kilogram of energy wood at the forest road, but the nominated Swiss hardwood comes from a temperate forest mix and uses cable yarding and helicopter inputs. It does not represent the eucalyptus plantation or its land occupation. The native Thai eucalyptus is a closer species group, but it is volume-based roundwood from a different plantation geography and not the dry-mass energy product. A density or moisture factor cannot preserve its production boundary on its own. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=179 (listed plantation energy-wood outputs).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":27,"production":1,"technosphere":16},"identity":["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-SP","kilogram"],"inventory_sha256":"b4f79e4e7232e17fd3de8ddab7834b73c25683760b1d082e0dfe4aaec6dec8da","metadata_sha256":"7bb67a1aaa9b25a9dd6eb7319294df183b27df8f6f322914ede7115430d060eb","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256":"d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -394761,14 +394779,20 @@
       }
     },
     "bp-a94831633b479fb4": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "ff70578aa10d05ab3f26ede048a751bbaf353edb33d37cb2a7f22c6fe52b569c",
-      "reason": "The source supplies cleft timber from a named eucalyptus plantation. UVEK supplies a geographically distinct, mixed temperate hardwood. Evidence that it represents the source wood and plantation system is missing.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 19},"identity": ["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-GO","kilogram"],"inventory_sha256": "3135762acb4cccc034c9c688cdaf0e63f59ece1220149d58a1e0da045633c806","metadata_sha256": "9c52a383c0088b4525fa2b3ea5ae439f7125f5b3c2fb4d6649d44802fad99526","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":8,"production":1,"technosphere":4},"identity":["Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","TH","cubic meter"],"inventory_sha256":"34d8d7a9a25d013624bd888c8c6f9d4a29295b054a2df10f1057fb922e20e618","metadata_sha256":"bed0af6520194b2f91fe3147c64137499881199304c20e376be5022ed9835d92","reference_outputs":[[1.0,true]],"role":"target"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256": "d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":6,"production":1},"identity":["Eucalyptus ssp., standing, under bark, u=50%, in plantation","Eucalyptus ssp., standing, under bark, u=50%, in plantation","TH","cubic meter"],"inventory_sha256":"665368c83a678ec112e3ab4a248500ea7c249d7cc0819414a1ef3a73b235fb98","metadata_sha256":"ce4a6a7d4cfb4d76670cbb26d66c5036bb76a5177eac226c63f715b65974a9aa","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss hardwood is not eucalyptus plantation fuelwood",
+      "fingerprint": "ff70578aa10d05ab3f26ede048a751bbaf353edb33d37cb2a7f22c6fe52b569c",
+      "reason": "Both supply a positive dry kilogram of energy wood at the forest road, but the nominated Swiss hardwood comes from a temperate forest mix and uses cable yarding and helicopter inputs. It does not represent the eucalyptus plantation or its land occupation. The native Thai eucalyptus is a closer species group, but it is volume-based roundwood from a different plantation geography and not the dry-mass energy product. A density or moisture factor cannot preserve its production boundary on its own. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=179 (listed plantation energy-wood outputs).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":29,"production":1,"technosphere":19},"identity":["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","BR-GO","kilogram"],"inventory_sha256":"3135762acb4cccc034c9c688cdaf0e63f59ece1220149d58a1e0da045633c806","metadata_sha256":"9c52a383c0088b4525fa2b3ea5ae439f7125f5b3c2fb4d6649d44802fad99526","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256":"d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -481977,14 +482001,20 @@
       }
     },
     "bp-cf768e11c41caab9": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "491e2a8e4f388301391856b2a2a68c0e774db1f56c30e2ce66a1156b32deae51",
-      "reason": "The source supplies cleft timber from a named eucalyptus plantation. UVEK supplies a geographically distinct, mixed temperate hardwood. Evidence that it represents the source wood and plantation system is missing.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 108},"identity": ["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "025b8936b449464d60271c76b58a9143096271418c58488d90f0d534983c19be","metadata_sha256": "fb3516513fe4c7f6e5d8391a4aaa48ab21b5a2145226954774dfeaa93cab04eb","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":8,"production":1,"technosphere":4},"identity":["Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","Roundwood, eucalyptus ssp. (SFM), under bark, u=50%, at forest road","TH","cubic meter"],"inventory_sha256":"34d8d7a9a25d013624bd888c8c6f9d4a29295b054a2df10f1057fb922e20e618","metadata_sha256":"bed0af6520194b2f91fe3147c64137499881199304c20e376be5022ed9835d92","reference_outputs":[[1.0,true]],"role":"target"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256": "d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":6,"production":1},"identity":["Eucalyptus ssp., standing, under bark, u=50%, in plantation","Eucalyptus ssp., standing, under bark, u=50%, in plantation","TH","cubic meter"],"inventory_sha256":"665368c83a678ec112e3ab4a248500ea7c249d7cc0819414a1ef3a73b235fb98","metadata_sha256":"ce4a6a7d4cfb4d76670cbb26d66c5036bb76a5177eac226c63f715b65974a9aa","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss hardwood is not eucalyptus plantation fuelwood",
+      "fingerprint": "491e2a8e4f388301391856b2a2a68c0e774db1f56c30e2ce66a1156b32deae51",
+      "reason": "Both supply a positive dry kilogram of energy wood at the forest road, but the nominated Swiss hardwood comes from a temperate forest mix and uses cable yarding and helicopter inputs. It does not represent the eucalyptus plantation or its land occupation. The source rest-of-world model includes conversion from pasture and other land uses, which the Swiss hardwood dataset does not carry. The native Thai eucalyptus is a closer species group, but it is volume-based roundwood from a different plantation geography and not the dry-mass energy product. A density or moisture factor cannot preserve its production boundary on its own. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=179 (listed plantation energy-wood outputs).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":33,"production":1,"technosphere":108},"identity":["hardwood forestry, eucalyptus ssp., planted forest management","cleft timber, green, measured as dry mass","RoW","kilogram"],"inventory_sha256":"025b8936b449464d60271c76b58a9143096271418c58488d90f0d534983c19be","metadata_sha256":"fb3516513fe4c7f6e5d8391a4aaa48ab21b5a2145226954774dfeaa93cab04eb","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","Cleft timber, hardwood, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"47288349c38aa2a9152bf2cbcce21f27e734761fd8d27fe6759e5acc1191da9e","metadata_sha256":"d97a1c0eecc6741bda917cffd4e5847ca91aa396f780b5e98ea932a3a0f71a24","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -497486,14 +497516,20 @@
       }
     },
     "bp-d6b32cdf57caade7": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "60a45082d2d98f72301834978b0259cd00ae57e14fc7e640f0e8baacc04ba6a1",
-      "reason": "Both references supply wet chips produced at the forest road. The source specifies Finnish logging residues. Evidence is needed that the Swiss chip feedstock and forestry model represent that residue stream.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["softwood forestry, spruce, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256": "35e5f3e451aa949ec1b7db8c9a608ec59c47a8ee6d126a35f9a9694769c04712","metadata_sha256": "8fe74475ca1c5c599aecdd4092651a2e1e420b6a28ceef49070556d86b0aa3f3","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":18,"production":1,"technosphere":5},"identity":["wood chipping, mobile chipper, at forest road","wood chipping, chipper, mobile, diesel, at forest road","FI","hour"],"inventory_sha256":"86d28aa7c4508e0529f62ed1fc21f4b174d3a1874dbf1407ff8d675ce560cc54","metadata_sha256":"556eaee52f0c8e8fe1cdb180969d842a5261c83a20e70bcecbc2b3047536564c","reference_outputs":[[1.0,true]],"role":"source"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e","metadata_sha256": "6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":10},"identity":["Wood chips, spruce, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, spruce, wet, sustainable forest management, measured as dry mass, at forest road","SE","kilogram"],"inventory_sha256":"7b683fa8e7ef75fe3a023e83026c774af896dda609ee23e2053c28dc64df2b04","metadata_sha256":"12a001d0162a2aad006fb809a97943f3c3304215a73a47d01aabe3437bbcb615","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "pending",
+      "family": "Finnish residue chips need a residue-only Nordic proxy",
+      "fingerprint": "60a45082d2d98f72301834978b0259cd00ae57e14fc7e640f0e8baacc04ba6a1",
+      "reason": "The Finnish reference isolates logging residues of spruce, chipped for a positive dry kilogram at the forest road. The nominated Swiss mix is not an adequate substitute. The closer Swedish model matches the species and reference mass and its report includes tops and branches in energy-wood production. It combines in-stand and roadside chipping and does not establish that the chip output is exclusively residues rather than the broader energy-wood assortment. The Swedish option has 64% of the source land-use score and 5.2 times its water-use score in a matched EF 3.1 supplier screen. Keep the question open for a documented residue-grade use. A chipping helper cannot isolate the feedstock in an already allocated forest model. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (Finnish residue outputs). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=41 (Swedish chipping and energy assortments).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":9,"production":1,"technosphere":7},"identity":["softwood forestry, spruce, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256":"35e5f3e451aa949ec1b7db8c9a608ec59c47a8ee6d126a35f9a9694769c04712","metadata_sha256":"8fe74475ca1c5c599aecdd4092651a2e1e420b6a28ceef49070556d86b0aa3f3","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, softwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"4f45ff80c7c7bfddc607f37bf56be8fb7b584712ddc7070259fe80894452a48e","metadata_sha256":"6c6e61bb825efef6a0d4c2fb2ebcb9f6b1e9615ae8a3d2b650ea89602a6c4086","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -556561,14 +556597,20 @@
       }
     },
     "bp-f0423c6b21eb78db": {
-      "disposition": "pending",
-      "family": "forest-road wood products",
-      "fingerprint": "e738a4dfed21424a50980afaa997355d0667f02a004d93f2a30297924d795dd7",
-      "reason": "Both references supply wet chips produced at the forest road. The source specifies Finnish logging residues. Evidence is needed that the Swiss chip feedstock and forestry model represent that residue stream.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["hardwood forestry, birch, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256": "2c4e5f0c302a2c7539bbae50358acd9a3a3b0e780d43b2c7fb976ffa7b6d9c12","metadata_sha256": "3ea784c83a122deaddc7bb4da737b616d3b1052a3dd6c087a7e1da61c80df1d4","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":18,"production":1,"technosphere":5},"identity":["wood chipping, mobile chipper, at forest road","wood chipping, chipper, mobile, diesel, at forest road","FI","hour"],"inventory_sha256":"86d28aa7c4508e0529f62ed1fc21f4b174d3a1874dbf1407ff8d675ce560cc54","metadata_sha256":"556eaee52f0c8e8fe1cdb180969d842a5261c83a20e70bcecbc2b3047536564c","reference_outputs":[[1.0,true]],"role":"source"
         },
-        "target": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 12},"identity": ["Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256": "ddd95f8711bd207aea2e2d3a672a938e2dcd9132f995d2e98e4b3eff7bed1347","metadata_sha256": "e71698a1f32d2ffaa7ae59416340e4f550afec5f3d9f0e9f57b7e73bd055f114","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":8},"identity":["Wood chips, birch, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, birch, wet, sustainable forest management, measured as dry mass, at forest road","SE","kilogram"],"inventory_sha256":"2d7b5574c857deff15ebbfb2376ad6e3fab731fbc4d21e2982d87e6fd14149f0","metadata_sha256":"ced5e4824dc0a5879a376645218a6fd7332fc1374365e0f06f9eeac2884dde53","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "pending",
+      "family": "Finnish residue chips need a residue-only Nordic proxy",
+      "fingerprint": "e738a4dfed21424a50980afaa997355d0667f02a004d93f2a30297924d795dd7",
+      "reason": "The Finnish reference isolates logging residues of birch, chipped for a positive dry kilogram at the forest road. The nominated Swiss mix is not an adequate substitute. The closer Swedish model matches the species and reference mass and its report includes tops and branches in energy-wood production. It combines in-stand and roadside chipping and does not establish that the chip output is exclusively residues rather than the broader energy-wood assortment. The Swedish option has 54% of the source land-use score and 3.9 times its water-use score in a matched EF 3.1 supplier screen. Keep the question open for a documented residue-grade use. A chipping helper cannot isolate the feedstock in an already allocated forest model. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 (Finnish residue outputs). | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=41 (Swedish chipping and energy assortments).",
+      "witnesses": {
+        "source": {"exchange_counts":{"biosphere":9,"production":1,"technosphere":7},"identity":["hardwood forestry, birch, sustainable forest management","forest chips, green, from logging residues, measured as dry mass","FI","kilogram"],"inventory_sha256":"2c4e5f0c302a2c7539bbae50358acd9a3a3b0e780d43b2c7fb976ffa7b6d9c12","metadata_sha256":"3ea784c83a122deaddc7bb4da737b616d3b1052a3dd6c087a7e1da61c80df1d4","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":8,"production":1,"technosphere":12},"identity":["Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road","Wood chips, hardwood, wet, sustainable forest management, measured as dry mass, at forest road","CH","kilogram"],"inventory_sha256":"ddd95f8711bd207aea2e2d3a672a938e2dcd9132f995d2e98e4b3eff7bed1347","metadata_sha256":"e71698a1f32d2ffaa7ae59416340e4f550afec5f3d9f0e9f57b7e73bd055f114","reference_outputs":[[1.0,true]]
         }
       }
     },
