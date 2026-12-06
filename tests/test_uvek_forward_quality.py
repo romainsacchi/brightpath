@@ -1600,6 +1600,31 @@ def test_unmapped_regional_inert_waste_cannot_use_the_european_approval():
     assert "No crosswalk candidate exists" in finding.message
 
 
+@pytest.mark.parametrize(
+    "rule_id, color",
+    [("bp-a87f911ed63daab5", "brown"), ("bp-da0c10e0ea5e5261", "green"), ("bp-cc68a73b8c92f512", "white")],
+)
+def test_european_colored_packaging_glass_uses_the_native_factory(rule_id, color):
+    exchange = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.75}
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    original = foreground(exchange)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (activity,) = result.value.data
+    target = activity["exchanges"][1]
+    assert (target["name"], target["location"], target["unit"], target["amount"]) == (
+        f"xx Packaging glass, {color}, at plant",
+        "RER",
+        "kilogram",
+        2.75,
+    )
+    for location in ("CH", "RoW"):
+        unrelated = foreground({**exchange, "location": location})
+        blocked = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
+        assert not blocked.succeeded and blocked.value is unrelated
+
+
 def test_packaged_quality_witnesses_are_complete_and_consistent():
     review = uvek_quality.load_uvek_quality_review()
     witnesses, count = _collect_witnesses(review)

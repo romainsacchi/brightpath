@@ -510,6 +510,20 @@ identities were approved for specified foregrounds, including four at
 high confidence and 1,214 at medium confidence. Reproduce the current
 counts with ``python -m scripts.audit_uvek_2025_quality``.
 
+For brown, green and white packaging glass from Europe excluding Germany
+and Switzerland, use the corresponding European UVEK factory inventories
+instead of the earlier Swiss candidates. The exact process inventories
+agree on the kilograms of glass, recovered glass and major mineral inputs,
+on electricity demand and on the amount of production wastewater. The
+UVEK model starts with publicly collected unsorted glass rather than a
+separate sorted-cullet market. It uses its own freight, utility sourcing
+and emissions, and its European geography does not exclude Germany and
+Switzerland. The approval does not extend to the Swiss aggregates or
+rest-of-world suppliers. No helper is needed.
+`Ecoinvent European packaging glass production boundary
+<https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6459/documentation>`_,
+`FOEN, packaging glass collection and recycling <https://www.bafu.admin.ch/en/packaging-glass>`_.
+
 To check the recorded evidence against the exact local inventories, run the
 same command with ``--brightway-root /path/to/Brightway3``. The audit opens
 both databases read-only and checks the inventory and metadata fingerprints,
