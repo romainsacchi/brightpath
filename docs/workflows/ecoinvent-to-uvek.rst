@@ -12832,6 +12832,17 @@ the United States and the rest of the world and includes delivery.
 UVEK 2025 provides zircon ore concentrate and zirconium oxide, not
 this metal. The old semiconductor gallium candidate is not a substitute.
 
+The Australian and rest-of-world mineral separation activities can use
+the native Australian zircon sand as a medium-confidence plant-gate proxy.
+Both use kilograms of dry zircon sand, not kilograms of contained metal.
+The native process changes the electricity, fuels, allocation and waste
+model. The integrated South African titania-slag operation and the global
+delivered market are excluded, because the Australian plant does not
+represent the joint smelting boundary or the finished-product freight.
+This does not clear the metal purchase for the M5 cladding inventory.
+`Gediga et al., zircon sand production <https://doi.org/10.1007/s11367-019-01619-5>`_,
+`Iluka, commercial zircon grades <https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4>`_.
+
 The public Nuss and Eckelman inventory is for a finished metal ingot.
 It estimates energy from titanium production and omits the detailed
 chlorination and hafnium-separation inventory. Lundberg describes these

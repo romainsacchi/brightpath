@@ -178273,10 +178273,11 @@
       }
     },
     "bp-4b5fb0c83206fbf1": {
-      "disposition": "pending",
-      "family": "mineral concentrate specification or mining route",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "zircon sand at the mineral separation plant",
       "fingerprint": "b315fbc820be51cdcdf7b58d425934e32b9fc13f0d7b707cd1ece0d5d094133f",
-      "reason": "Both models describe zircon recovered from heavy mineral sands. The target explicitly uses 50 percent zirconium. Equivalence of the product grade and reporting basis needs confirmation.",
+      "reason": "Both references supply one positive kilogram of separated zircon sand, not a kilogram of contained zirconium. The source records dry product and about 49.8 percent zirconium based on zirconium silicate, which agrees with the native nominal 50 percent label. This is a modelled mineral basis, not a measured impurity specification. Both include heavy-mineral concentration and separation and record direct radioactive releases. Do not infer impact equivalence, change signed kilograms or use the link for zirconia or zirconium metal. The rest-of-world reference uses a multi-country survey plant design, not a site-specific grade. The UVEK Australian proxy represents only one producing region and uses European electricity and different fuels, allocation, water and waste modelling. Use it for generic separated zircon sand, not a specified sourcing mix. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., source inventory boundary); https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4 (commercial product grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 33},"identity": ["heavy mineral sand quarry operation","zircon","RoW","kilogram"],"inventory_sha256": "7df5c658bd033791de634a901e09f96c51bb419c90273d298fb38da73c1f9461","metadata_sha256": "3c50ebea27269d4e53ab6c1cfccdab368b9912b2d7ef1ffe2870878e21a8e85e","reference_outputs": [[1.0,true]]
         },
@@ -290264,10 +290265,11 @@
       }
     },
     "bp-79edc5f9eb89a0eb": {
-      "disposition": "pending",
-      "family": "mineral concentrate specification or mining route",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "zircon sand at the mineral separation plant",
       "fingerprint": "17bbe883284efc9c04e9b6c603ebeda3b29b15a666e812712e8a7fd35ab2e06d",
-      "reason": "Both models describe zircon recovered from heavy mineral sands. The target explicitly uses 50 percent zirconium. Equivalence of the product grade and reporting basis needs confirmation.",
+      "reason": "Both references supply one positive kilogram of separated zircon sand, not a kilogram of contained zirconium. The source records dry product and about 49.8 percent zirconium based on zirconium silicate, which agrees with the native nominal 50 percent label. This is a modelled mineral basis, not a measured impurity specification. Both include heavy-mineral concentration and separation and record direct radioactive releases. Do not infer impact equivalence, change signed kilograms or use the link for zirconia or zirconium metal. The Australian reference reuses the global survey plant design with Australian electricity. The UVEK Australian separation inventory uses European electricity and different fuels, allocation, water and waste modelling. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., source inventory boundary); https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4 (commercial product grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 16},"identity": ["heavy mineral sand quarry operation","zircon","AU","kilogram"],"inventory_sha256": "974457657c5a171350dabd7fdc3b3db1950f7a54e6db3edd422cad7f3532f647","metadata_sha256": "61de0e8332a8fef9ac4c939fb8df41f3fe7b84bdebf16692cad740d83de27b6c","reference_outputs": [[1.0,true]]
         },
@@ -541061,10 +541063,10 @@
       }
     },
     "bp-e91e481299b57472": {
-      "disposition": "pending",
-      "family": "mineral concentrate specification or mining route",
+      "disposition": "reject",
+      "family": "Australian mineral separation is not integrated South African titania",
       "fingerprint": "fdf0dc62a3195768533e5d598932ccb663c00215ad2acddc7a5e68a2cfe7ea5a",
-      "reason": "Both supply zircon from heavy mineral sands. The ecoinvent source is a joint South African mining and titania-slag operation, while UVEK uses a dedicated Australian separation record. The grade and reference weight still need confirmation.",
+      "reason": "Both references account per kilogram of separated zircon sand at broadly the same modelled zirconium fraction. The South African inventory also includes an integrated smelter and allocates joint burdens across zircon and outputs including titania slag and pig iron. The native Australian activity separates heavy minerals and does not have that integrated boundary or allocation. Do not substitute it for the South African producer as a general link. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., source inventory boundary); https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4 (commercial product grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["heavy mineral sand quarry operation and titania slag production","zircon","ZA","kilogram"],"inventory_sha256": "b6d2c8f50016fb43faeca72d81d2ea605ee99ee9df06f7ffb96da6043dac5f02","metadata_sha256": "075e858b51662113e5093f385ce3a3fdce924a77627a2ca5c48f24b3993bb0d6","reference_outputs": [[1.0,true]]
         },
@@ -544061,6 +544063,16 @@
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NMC622","battery cell, Li-ion, NMC622","CN","kilogram"],"inventory_sha256": "4fc8173d590fe43b619f611a3ecf05cf30f33938939514be849af9c9166e3837","metadata_sha256": "ee0bcb439e5cc8571498724f49a9817e02083e06c81c86984950e0864e7cb6bc","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-ea3aedf71e1949d6": {
+      "disposition": "reject",
+      "family": "Australian plant is not delivered global zircon market",
+      "fingerprint": "fb142c4795cee8847666d88fe99f8f9c8cfefb9c6620a870a9b8293cf3a552aa",
+      "reason": "The global market supplies the same dry zircon sand grade from Australia, South Africa and rest-of-world producers and adds sea, road, rail and barge freight. The UVEK plant produces Australian zircon but does not supply that producer mix or its finished-product delivery. Do not multiply the mass by the zirconium fraction or drop the market boundary. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., source inventory boundary); https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4 (commercial product grades).",
+      "witnesses": {
+        "source": {"identity":["market for zircon","zircon","GLO","kilogram"],"inventory_sha256":"b4a6d1fc7e421146d804161b3936341cea7a6bbd696ae48a0217b248864456a4","metadata_sha256":"03a72cc90b4ce92d73130f727c15c470f85008954e7e69d959e12640d830d272","exchange_counts":{"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Zircon, 50% zirconium, at plant","Zircon, 50% zirconium, at plant","AU","kilogram"],"inventory_sha256":"c1039ee42b0be8cf1226928ced7879ad4076274acf650c646e28ce012a320d84","metadata_sha256":"b90c5a3b4df9551f94fa32fcc7c4cce3cf6353b15627846a0a15a2580608de47","exchange_counts":{"biosphere":16,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-ea3bb2cf58be436e": {

@@ -5979,6 +5979,35 @@ def test_unresolved_supplier_reports_its_exact_reference_review():
     assert "No reference-flow sign decision for the exact source profile" in finding.message
 
 
+def test_zircon_sand_preserves_mass_without_approving_the_integrated_or_delivered_routes():
+    approved = ("bp-79edc5f9eb89a0eb", "bp-4b5fb0c83206fbf1")
+    blocked = ("bp-e91e481299b57472", "bp-ea3aedf71e1949d6", "bp-a8da93328b311e8a")
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(approved, (1.25, -2.5))
+    ]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in result.value.data[0]["exchanges"][1:]] == [
+        ("Zircon, 50% zirconium, at plant", "AU", "kilogram", 1.25),
+        ("Zircon, 50% zirconium, at plant", "AU", "kilogram", -2.5),
+    ]
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in blocked))
+    before = deepcopy(mixed.data)
+    rejected = execute_background_migration(mixed, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is mixed and mixed.data == before and not rejected.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in rejected.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked, "reject")
+
+
 def test_exact_sulfate_and_dolomite_production_preserve_signed_kilograms():
     keys = ("bp-61027fe0527d5950", "bp-3140d15674640776")
     amounts = (-2.5, 1.25)
