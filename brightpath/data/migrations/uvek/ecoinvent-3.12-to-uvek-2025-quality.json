@@ -54175,10 +54175,10 @@
       }
     },
     "bp-142872ec5b1a645d": {
-      "disposition": "pending",
-      "family": "white asparagus cultivar and blanching review",
+      "disposition": "reject",
+      "family": "white asparagus to crop with undocumented spear grade",
       "fingerprint": "99551ea3cf02906548972427a3812bafcf516d3f711c50cbe033a17368db6677",
-      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
+      "reason": "The French farm model includes field establishment, manure application, cultivation and manual harvest of white spears. Both reference outputs are positive kilograms at the farm. The Swiss UVEK model describes average conventional asparagus without identifying spear colour. The BAFU inventory lists field film and irrigation, but neither it nor its German cultivation source identifies how the field operations represent blanching for white spears. The Swiss model also uses mineral fertiliser rather than the source model’s manure and aggregates field activity differently. The Peruvian UVEK model is based on a green-asparagus study and the Mexican model adapts that same basis. None verifies supply of the required white crop. Do not use a generic crop or add a film exchange as a substitute for a documented white-spear farm inventory. Evidence: exact read-only local inventory witnesses | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.3, Tables 6 and 8, Appendix A4) | https://mediatum.ub.tum.de/doc/1293474/1293474.pdf (section 3.1, Soode et al.) | https://unece.org/sites/default/files/2023-12/FFV-04_Asparagus_2023_e.pdf (section I on trade grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["white asparagus production","white asparagus","FR","kilogram"],"inventory_sha256": "8d57689e3b718954bfe5317a6f251a77efefbf9e70252d65b3159f94cd35918f","metadata_sha256": "a0e900210c9eb7911dab77d5556f6fc2c4e80c41a496bf6d7666cd85301ab631","reference_outputs": [[1.0,true]]
         },
@@ -54872,10 +54872,10 @@
       }
     },
     "bp-147f6815647188a7": {
-      "disposition": "pending",
-      "family": "white asparagus cultivar and blanching review",
+      "disposition": "reject",
+      "family": "white asparagus to crop with undocumented spear grade",
       "fingerprint": "932c1b3c79699a3230d501627335f4148b93828fb40a2e25581887c74d55e49f",
-      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
+      "reason": "The rest-of-world model is a production-weighted white-spear farm mix dominated by China, rather than a generic vegetable mix. Both reference outputs are positive kilograms at the farm. The Swiss UVEK model describes average conventional asparagus without identifying spear colour. The BAFU inventory lists field film and irrigation, but neither it nor its German cultivation source identifies how the field operations represent blanching for white spears. The Swiss model also uses mineral fertiliser rather than the source model’s manure and aggregates field activity differently. The Peruvian UVEK model is based on a green-asparagus study and the Mexican model adapts that same basis. None verifies supply of the required white crop. Do not use a generic crop or add a film exchange as a substitute for a documented white-spear farm inventory. Evidence: exact read-only local inventory witnesses | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.3, Tables 6 and 8, Appendix A4) | https://mediatum.ub.tum.de/doc/1293474/1293474.pdf (section 3.1, Soode et al.) | https://unece.org/sites/default/files/2023-12/FFV-04_Asparagus_2023_e.pdf (section I on trade grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 169},"identity": ["white asparagus production","white asparagus","RoW","kilogram"],"inventory_sha256": "7c29d2f20efc8d8872c8826a1cff6b577e63a2ca4938fa4f6852c3b84b507ae8","metadata_sha256": "be66bd51494bc621405609e521b5c31af225cf1759bf8dde8672520b77abb777","reference_outputs": [[1.0,true]]
         },
@@ -208957,10 +208957,10 @@
       }
     },
     "bp-54f59fc92712b738": {
-      "disposition": "pending",
-      "family": "white asparagus cultivar and blanching review",
+      "disposition": "reject",
+      "family": "white asparagus to crop with undocumented spear grade",
       "fingerprint": "d24dcbc0074d76c4c8a46fa94fe36b2890446a56b6f612713505e6014f748c60",
-      "reason": "The source supplies white asparagus and amortizes field establishment over nine years; the Swiss candidate averages eight years and does not specify asparagus colour. The documented Peruvian cultivation basis is green asparagus; the Mexican record adapts the same baseline and does not establish white asparagus. Do not assume the generic Swiss cultivation represents blanching of white spears. Confirm the crop grade and covered field operations before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
+      "reason": "The Chinese export crop model includes field establishment, manure application, cultivation and manual harvest of white spears. Both reference outputs are positive kilograms at the farm. The Swiss UVEK model describes average conventional asparagus without identifying spear colour. The BAFU inventory lists field film and irrigation, but neither it nor its German cultivation source identifies how the field operations represent blanching for white spears. The Swiss model also uses mineral fertiliser rather than the source model’s manure and aggregates field activity differently. The Peruvian UVEK model is based on a green-asparagus study and the Mexican model adapts that same basis. None verifies supply of the required white crop. Do not use a generic crop or add a film exchange as a substitute for a documented white-spear farm inventory. Evidence: exact read-only local inventory witnesses | https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.3, Tables 6 and 8, Appendix A4) | https://mediatum.ub.tum.de/doc/1293474/1293474.pdf (section 3.1, Soode et al.) | https://unece.org/sites/default/files/2023-12/FFV-04_Asparagus_2023_e.pdf (section I on trade grades).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 32},"identity": ["white asparagus production","white asparagus","CN","kilogram"],"inventory_sha256": "fd0411bd278798da67cd028fab8a60abc664d1861ae262ce28537e4c811d168d","metadata_sha256": "4575ab2b9b888fa22a720d090d733df2d7ef1a1fb4695e6042825dc4cf24d8d4","reference_outputs": [[1.0,true]]
         },
