@@ -16817,10 +16817,10 @@
       }
     },
     "bp-07b5bd2fe4c1f1c0": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "8ef677a6f57c9a62ad29292189b3a60b2fa7c0b3845ed7a4e4afa1937cf61127",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The global source is a mix of five regional extrusion services, with no physical delivery, not a European production site. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -85468,10 +85468,10 @@
       }
     },
     "bp-2361532bf01874df": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "1447681e4e04c835eb27bd99f45f14601e77466bdb67593051c06c87045d22ac",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The source is the single-layer production service in its named region. The target uses European utilities and packaging supply. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -157590,10 +157590,10 @@
       }
     },
     "bp-42b2c7d3fdf42714": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "bd0b57a0bc3787eec04632d64d949d3d8945e2f76729cb48c8b8308ca82eba43",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The source is the single-layer production service in its named region. The target uses European utilities and packaging supply. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -358028,10 +358028,10 @@
       }
     },
     "bp-98a919c7b0499d2a": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "d0a8a79f000504505bdde1d80958126f6556ece4c8c9c917f47fbad417200d9d",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The source is the single-layer production service in its named region. The target uses European utilities and packaging supply. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -507062,10 +507062,10 @@
       }
     },
     "bp-d9a52effe9ee2ee0": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "a5efe4a6727adda9e01ab20094ba68642dee8e62fb6778efb69149887749b7d5",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The source is the single-layer production service in its named region. The target uses European utilities and packaging supply. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -579459,10 +579459,10 @@
       }
     },
     "bp-f8fec16350b8c0d0": {
-      "disposition": "pending",
-      "family": "monolayer blown-film technology and foreground feed basis",
+      "disposition": "reject",
+      "family": "monolayer blown-film yield and manufacturing boundary",
       "fingerprint": "b3659f9098d2a800f73afd38c886d2c6ff1c106ddb518d8308b00bf05b8b4549",
-      "reason": "The source supplies single-layer blown-film conversion per kilogram of thermoplastic processed, excluding the principal resin charge. Its published finished-film yield is 0.9374 kilogram per kilogram of feed. The UVEK European generic extrusion service has a 0.976 kilogram finished yield and includes packaging. The UVEK documentation does not identify single-layer blown film. Verify that technology and whether the consumer models feed or finished mass before replacing this service. The global market also requires the producer mix to be reviewed.",
+      "reason": "Both references are positive kilograms of conversion service, not kilograms of finished film, and the principal resin is a separate foreground purchase. The source specifies a single-layer blown-film operation with a published finished yield of 0.9374 kg per kilogram of feed. Native generic extrusion yields 0.976 kg and includes its own reel and packaging materials. It does not document the single-layer blowing operation. A one-to-one exchange would keep service throughput but imply a different finished mass and scrap balance. Scaling the service alone would break the relation to the separate resin feed. The source is the single-layer production service in its named region. The target uses European utilities and packaging supply. Reject this default candidate without changing otherwise approved legacy generic film-extrusion mappings. A future case-specific decision needs supported technology and an explicit resin and scrap balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017 (global service and public yield); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export (French production and operation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=78 (Table 22).",
       "witnesses": {
         "source": {
           "exchange_counts": {

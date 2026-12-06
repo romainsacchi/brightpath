@@ -991,6 +991,35 @@ def test_regional_fuel_oil_preserves_generic_distillate_and_residual_supply_by_m
     ]
 
 
+def test_generic_extrusion_does_not_replace_monolayer_blown_film_service():
+    legacy = {**rule("bp-a55ec6500f17f92f")["source"], "type": "technosphere", "amount": 1.25}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    legacy_doc = foreground(legacy)
+    result = execute_background_migration(legacy_doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    exchange = result.value.data[0]["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["amount"]) == ("Extrusion, plastic film", "kilogram", 1.25)
+
+    rejected = (
+        "bp-07b5bd2fe4c1f1c0",
+        "bp-2361532bf01874df",
+        "bp-42b2c7d3fdf42714",
+        "bp-98a919c7b0499d2a",
+        "bp-d9a52effe9ee2ee0",
+        "bp-f8fec16350b8c0d0",
+    )
+    doc = foreground(legacy, *({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_legacy_polybutadiene_aggregate_does_not_replace_solution_polymerization():
     rejected = (
         "bp-141ce430df0efac8",

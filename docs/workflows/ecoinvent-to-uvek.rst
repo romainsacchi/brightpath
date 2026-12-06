@@ -22976,6 +22976,21 @@ establish the specified route. Delivered markets remain separate.
 `Legacy polybutadiene inventory, technology description <https://ecoquery.ecoinvent.org/3.8/undefined/dataset/230280>`_,
 `ecoinvent 3.12 change report, section 5.4.2 and table 17 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=68>`_.
 
+Five regional monolayer blown-film services and their global market
+cannot default to generic native film extrusion. Both suppliers count
+kilograms of feed processed. The source specifies air-bubble blowing
+and produces 0.9374 kg of film per kilogram of feed. The native job
+includes reels and packaging and models a yield of 0.976 kg. Its
+inventory does not establish the single-layer blowing operation. A
+one-for-one substitution changes the implied finished film and scrap
+mass. Changing only the service amount would leave the separate
+foreground resin purchase out of balance. The global market contains
+five regional producers and no freight, so adding delivery would not
+address the mismatch. The previously approved, yield-matched generic
+extrusion links stay in place.
+`ecoinvent monolayer service and feed-mass instructions <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/276017>`_,
+`ecoinvent French production inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275709/export>`_.
+
 The Russian and North American hard-coal markets use native regional
 storage inventories. Russia uses the native Russian supply. For North
 America the US supply represents the dominant producer in the source
