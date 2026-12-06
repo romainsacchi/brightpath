@@ -1,5 +1,141 @@
 {
   "decisions": {
+    "bp-a526637dbb91dc55": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 71,
+            "production": 1,
+            "technosphere": 50
+          },
+          "identity": [
+            "treatment of inert waste, sanitary landfill",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "a0e27d2e2e500b0d9fbbd2a775d790484490dc58127c0e6bd973f55a4fc2baa0",
+          "metadata_sha256": "10da1c3c7c6a4f62f164b7e189f49cbe02f7700b95c2c693ddaeaf9975ec1fe9",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Inert sanitary-landfill market loses material waste collection",
+      "fingerprint": "a2629fe5017e225fe48f4062bd227299f9abc5f508a2b82a6aedea898727e142",
+      "reason": "The exact rest-of-world market passes one kilogram of cement-like inert waste to the separately approved rest-of-world sanitary landfill and adds three regional lorry services for incoming collection. The native Swiss landfill provides sanitary treatment at the receiving gate, including leachate treatment. Its own freight is for leachate sludge, not collection of incoming waste. Collection contributes about 52% of the source market climate score and up to 65% across the 16 EF 3.1 categories screened. Dropping it changes a material part of the treatment service. Reject the plant-gate match for this whole market. Do not borrow the separate inert-material landfill or a generic distance. The standalone sanitary landfill approval is unchanged. The ten archived BAT4EVER and RAWCLIC uses have additional sign or waste-composition questions and remain blocked by exact foreground intent findings. Evidence: Exact ecoinvent 3.12 cut-off RoW market, its landfill and collection links, the corresponding UVEK 2025 Swiss sanitary landfill and a read-only EF 3.1 collection screen. | https://www.doka.ch/13_V_building_material_disposal.pdf#page=43 (Table 4.3, separate sanitary and inert-material landfill classes) | https://zenodo.org/records/24278693 (ten archived uses with separate waste-intent checks)",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for inert waste",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "5f57f0301567268045bf2a72eb73a72b5e6b04092b9f24991a147d3ad0986be1",
+          "metadata_sha256": "f1a6dbac4e453924f0120a61191c1a6e1ef31177f00121f199fd2b77492d4ceb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 23,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Disposal, inert material, 0% water, to sanitary landfill",
+            "Disposal, inert material, 0% water, to sanitary landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "8a13e79cbc717ae3d7c39400f3174b3aacf8938a7a83520b2961c733fb0b0879",
+          "metadata_sha256": "6aa80235d48fd0c05808fdbe37cce4db2c2d04b5cb894602d8783d150bf398c8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-0d337819eb8b4ccb": {
       "confidence": "medium",
       "dependency_witnesses": [

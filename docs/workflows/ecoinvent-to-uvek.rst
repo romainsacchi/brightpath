@@ -15837,6 +15837,18 @@ exchanges with a mineral construction landfill.
 `Türkbay et al., process and estimated waste inventory <https://doi.org/10.3390/su14031787>`_,
 `OekoRess II, Kırka mine and clay wastes <https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23>`_.
 
+The exact RoW inert waste market also used by these records now has a
+documented mapping rejection. It sends all accepted waste to a
+sanitary landfill and includes three regional lorry inputs for incoming
+collection. The native sanitary landfill is already approved at the
+receiving gate. Its own freight covers sludge from leachate treatment,
+not incoming waste. The omitted collection accounts for about 52%
+of the source market's climate score and as much as 65% in the
+16-category EF 3.1 screen. The plant alone cannot replace this market.
+The separate BAT4EVER sign and RAWCLIC waste-composition checks on
+ten archived exchanges are unchanged.
+`Doka, landfill classes, Table 4.3 <https://www.doka.ch/13_V_building_material_disposal.pdf#page=43>`_.
+
 Fourteen fermentation, ore-processing and chemical inventories reuse
 the native European liquid sulfuric acid at the factory gate. The archived
 links specify positive purchases on the generic active-acid basis. The

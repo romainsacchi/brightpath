@@ -2948,15 +2948,51 @@ def test_crosswalk_baseline_classifies_candidates_without_approving_them(candida
     assert candidate_kind(candidates) == kind
 
 
-def test_unmapped_regional_inert_waste_cannot_use_the_european_approval():
-    source = {**rule("bp-9b61f70d244c42eb")["source"], "location": "RoW"}
-    original = foreground({**source, "type": "technosphere", "amount": -2})
+def test_row_inert_waste_market_cannot_use_gate_only_sanitary_landfill():
+    key = "bp-a526637dbb91dc55"
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": -2})
+    before = deepcopy(original.data)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert not result.succeeded and result.value is original and not result.report.changes
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert finding.details["disposition"] == "unresolved"
-    assert finding.details["rule_id"] is None
-    assert "No crosswalk candidate exists" in finding.message
+    assert finding.details["disposition"] == "reject"
+    assert finding.details["rule_id"] == key
+    assert "incoming collection" in finding.message
+
+
+@pytest.mark.parametrize("consumer_id", [3971, 4406])
+def test_row_inert_waste_clic_intent_finding_remains_bound_to_the_archived_exchange(consumer_id):
+    key = "bp-a526637dbb91dc55"
+    fields = ("name", "reference product", "location", "unit")
+    source = rule(key)["source"]
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == consumer_id and review["archived_identity"] == [source[f] for f in fields]
+    ]
+    owner = link["runtime_owner"]
+    coords = dict(zip(fields, owner["identity"], strict=True))
+    exchange = {
+        **source,
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+    }
+    original = foreground().replace(
+        data=[{**coords, "code": owner["code"], "exchanges": [{**coords, "type": "production", "amount": 1}, exchange]}],
+        context=InventoryContext(
+            FormatProfile("brightway_excel"),
+            replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=owner["source_version"])),
+        ),
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
+    (finding,) = [i for i in result.report.issues if i.code == "migration.clic_supplier_intent_unresolved"]
+    assert finding.details["consumer_publication"] == link["consumer_publication"]
 
 
 @pytest.mark.parametrize(
