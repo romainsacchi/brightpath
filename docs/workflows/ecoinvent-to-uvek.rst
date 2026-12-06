@@ -24061,6 +24061,19 @@ building-waste inventory.
 `Doka landfill models, section 3
 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_.
 
+The exact rest-of-world inert-waste market has no crosswalk rule. The
+local ecoinvent inventory combines sanitary landfill for cement-like inert
+material with regional collection freight. The native Swiss sanitary
+landfill is the closest treatment candidate for that composition, but
+it does not establish the same collection model or receiving-site
+conditions. The separate Swiss construction-waste landfill represents
+mixed mineral demolition waste. The ten observed CLIC uses cover battery
+landfill fractions, aluminium-industry residues and boron processing
+waste, not verified demolition waste. The European scoped approval
+does not carry over to any of them.
+`Doka, comparison of inert, residual and sanitary landfill, Table 4.3
+<https://www.doka.ch/13_V_building_material_disposal.pdf#page=43>`_.
+
 Three BAT4EVER end-of-life scenarios (3971–3973) record positive
 kilograms for landfill and hazardous incineration even though both
 the workbook's original and the archive's current ecoinvent markets

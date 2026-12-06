@@ -433,8 +433,10 @@ def supplier_review(
     resource, candidates, decisions, source, target, *, foreground: Mapping | None = None, exchange=None
 ):
     """Resolve the disposition of an exact supplier or report why it cannot run."""
+    if not candidates:
+        return "unresolved", None, "No crosswalk candidate exists for the exact source supplier."
     if len(candidates) != 1:
-        return "unresolved", None, "The exact supplier needs one unambiguous reviewed rule."
+        return "unresolved", None, "Multiple crosswalk candidates exist for the exact source supplier."
     operation, rule = candidates[0]
     rule_id = rule["id"]
     sign_review = rule.get("reference_flow_sign_review", {})

@@ -1589,6 +1589,17 @@ def test_crosswalk_baseline_classifies_candidates_without_approving_them(candida
     assert candidate_kind(candidates) == kind
 
 
+def test_unmapped_regional_inert_waste_cannot_use_the_european_approval():
+    source = {**rule("bp-9b61f70d244c42eb")["source"], "location": "RoW"}
+    original = foreground({**source, "type": "technosphere", "amount": -2})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "unresolved"
+    assert finding.details["rule_id"] is None
+    assert "No crosswalk candidate exists" in finding.message
+
+
 def test_packaged_quality_witnesses_are_complete_and_consistent():
     review = uvek_quality.load_uvek_quality_review()
     witnesses, count = _collect_witnesses(review)
