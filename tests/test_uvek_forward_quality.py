@@ -191,6 +191,47 @@ def test_average_european_hypochlorite_preserves_active_mass_without_approving_m
         assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
 
 
+@pytest.mark.parametrize("version, owner_index", [("3.12", 0), ("3.10", 1)])
+def test_reviewed_row_hypochlorite_purchases_preserve_active_mass(version, owner_index):
+    key = "bp-172446e59949fefa"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    owner = decision["foregrounds"][owner_index]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(key)["source"], "type": "technosphere", "amount": 0.3}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
+    original = foreground(purchase).replace(
+        context=InventoryContext(FormatProfile("brightway_excel"), source),
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+            }
+        ],
+    )
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    result = execute_background_migration(
+        original, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert exchange["name"] == "Sodium hypochlorite, 15% in H2O, at plant"
+    assert (exchange["location"], exchange["unit"]) == ("RER", "kilogram")
+    assert exchange["amount"] * 0.15 == pytest.approx(purchase["amount"])
+    assert original.data == before
+
+    unreviewed = original.replace(data=[{**before[0], "code": "unreviewed-hypochlorite-purchase"}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unreviewed
+    assert any(
+        issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_finished_corrugated_boxes_use_native_box_production_without_approving_delivery():
     approved = ("bp-e964ee7b7e36d480", "bp-21e85fb613c5fbf0")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

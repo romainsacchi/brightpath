@@ -1,5 +1,302 @@
 {
   "decisions": {
+    "bp-172446e59949fefa": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 57,
+            "production": 1,
+            "technosphere": 38
+          },
+          "identity": [
+            "chlor-alkali electrolysis, membrane cell",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "59616f44d8cf818e61b893aefefcc57c98feeb727d6924b07cbcda59c7658c62",
+          "metadata_sha256": "25744e6d195a8f0859a7c1e8a7f5a144024da5379423861739e7a4b3ed52e024",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 57,
+            "production": 1,
+            "technosphere": 91
+          },
+          "identity": [
+            "chlor-alkali electrolysis, membrane cell",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "423526a026078c17323db19dab32d92c4ef278f9806da86e546527a3ad597c87",
+          "metadata_sha256": "d7e6c5001aba2d53d24d659ae713e735688622b3ce810791761cd77032acb201",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
+          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "BR",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
+          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
+          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "ZA",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638",
+          "metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RoW",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd",
+          "metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "CN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a",
+          "metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "US",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb",
+          "metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "IN",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce",
+          "metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "active sodium hypochlorite for reviewed PFSA and copper purchases",
+      "fingerprint": "131752a2f9ef8772bc01abb80b56e7a0a04275ad9ff3f94f0b7bd98085e33eb0",
+      "foregrounds": [
+        {
+          "code": "91c001abef324560dbcef691fcd40243",
+          "identity": [
+            "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+            "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+            "RER",
+            "unit"
+          ]
+        },
+        {
+          "code": "rawclic-reviewed-0187",
+          "identity": [
+            "mining and concentration of copper concentrate, in china",
+            "copper concentrate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ],
+      "mass_basis": {
+        "evidence": [
+          "https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247)",
+          "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow)",
+          "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17)",
+          "https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases)",
+          "https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25)",
+          "Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen."
+        ],
+        "quantity": "kilograms of active sodium hypochlorite",
+        "source_mass_fraction": 1,
+        "target_mass_fraction": 0.15
+      },
+      "reason": "Keep the recorded active NaOCl in exactly the reviewed 2040 GENESIS ionomer and RAWCLIC copper-concentration purchases. Weber’s downloadable model underlying the 2040 recipe explicitly uses a cut-off supplier counted without water. The copper author workbook specifies the active-mass market directly and retains it after version migration. Use the native UVEK 15% solution at 1/0.15 kilograms of solution per kilogram of active NaOCl. No other dose or chemical is changed. The source is a delivered US and rest-of-world membrane-cell mix. The European target uses captured chlorine and its own caustic supply up to the factory gate. Neither foreground selects the cell route as a technical requirement or specifies a supplier site. In a 16-category EF 3.1 source-market screen, final freight accounts for less than 2% in every category. This supports omitting modelled final freight for these purchases, not assuming equivalent upstream impacts or delivering European chemical to China. The 2050 GENESIS purchase stays outside this approval because its ionomer dose inherits a documented foreground scaling error. Evidence: https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247) | https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow) | https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17) | https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases) | https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25) | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "market for sodium hypochlorite, without water, in 15% solution state",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "be3698d37147adcc1ea054c77d3dae0ec481b89174aaa01e14a856475dbc5e68",
+          "metadata_sha256": "a0da8f133d9a4abb660c7cd7f12a859cef6608792be063aec26f49c7b826b229",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "Sodium hypochlorite, 15% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-0b74355701cc3d04": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["tap water production, direct filtration treatment","tap water","CA-QC","kilogram"],"inventory_sha256": "57f6df3a99365521577bb7768939c746faa8dcd685ce71be44184049ae4fedae","metadata_sha256": "3ee41a591e6f0e81c5b94fef278b72ef33f02e2e4be9e4f2048238d1fd380731","reference_outputs": [[1.0,true]],"role": "source"

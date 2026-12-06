@@ -19961,10 +19961,26 @@ of active NaOCl, with no helper. UVEK uses captured chlorine and its
 own caustic supply rather than the source's allocated chlor-alkali mix.
 This approval does not cover a specified membrane process, the
 delivered RoW market, or archived doses already measured as solution.
-The two aircraft records and the Chinese copper record use that RoW
-market and remain blocked.
 `STOWA, section 4.21 and figure 25 <https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46>`_,
 `CLIC archive, records 4283, 4301 and 4511 <https://zenodo.org/records/24278693>`_.
+
+Two RoW market purchases now have separate, medium-confidence approvals.
+The 2040 aircraft ionomer recipe (4283) follows Weber's published
+model, whose downloadable inventory uses a cut-off supplier that
+counts active NaOCl without its carrier water. The Chinese copper
+concentrate workbook (4511) explicitly selects the same active-mass
+market, and the identity carries forward from ecoinvent 3.10. The
+mapping supplies 6.67 kg of native 15% solution per kg of active
+chemical, with no helper. The European plant uses captured chlorine
+instead of the source market's membrane-cell mix and does not model
+finished-product delivery. In the source market, that delivery was
+less than 2% of the supplier score in each of 16 EF 3.1 categories.
+The approval preserves the chemical dose in the two published models.
+It does not locate their suppliers in Europe or equate the production
+impacts.
+`Weber et al., Nafion model and supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`GENESIS 2040 PEM workbook, Manufacturing row 247 <https://zenodo.org/records/8155003>`_,
+`RAWCLIC copper workbook, PR16_Cu_CN_Pyro row 17 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
 The 2050 aircraft fuel-cell plant (4301) inherits a membrane quantity
 error from the assembled GENESIS workbook. The engineering table gives
@@ -19977,8 +19993,10 @@ corrected, that input would be about 1.509 kg on the same published
 hypochlorite basis. Catalyst-layer PFSA and other PTFE uses must keep
 their original quantities, so dividing the final inventory by 1,000
 would also be wrong. The audit flags this as a foreground correction
-upstream of the supplier decision. No quantities are changed by this
-finding, and the hypochlorite concentration basis still needs review.
+upstream of the supplier decision. The recipe uses the same active
+chemical basis as the 2040 model, but the recorded 2050 dose is
+incorrect. No quantities are changed by this finding, and this
+purchase stays outside the supplier approval.
 `GENESIS engineering inventory, 2050 fuel-cell workbook, Manufacturing Table 6 <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled inventories, 2050 PEMFC cells Q175–Q176 and 2040 cells Q178–Q179 <https://zenodo.org/records/8250228>`_,
 `Published 2050 CLIC inventory, record 4301 <https://zenodo.org/records/24278693>`_.
