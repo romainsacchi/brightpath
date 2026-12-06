@@ -2136,11 +2136,19 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
 
     blocked_cases = {
         "bp-573719debc9486c9": "reject",  # Glycerine mix is not the synthetic-only route.
-        "bp-ea511208ad000b29": "pending",  # Cadmium sulfide market lacks verified producer coverage.
+        "bp-ea511208ad000b29": "reject",  # Cadmium sulfide market lacks unrestricted producer coverage.
         "bp-ad78e742db0946aa": "reject",  # The powder plant omits appreciable customer delivery.
         "bp-1136c40ea1065437": "reject",  # Solar silicon market includes unrepresented grades.
         "bp-d6eed8333eaacc02": "reject",  # The solvent market combines two production routes.
         "bp-14686a5e16256499": "reject",  # The solid silicate plant omits customer freight.
+        "bp-ccbe87e452a5b87e": "reject",  # Ammonium carbonate
+        "bp-65c80b9d82d02d75": "reject",  # Benzal chloride
+        "bp-f0e15582d9f9a80f": "reject",  # Benzyl chloride
+        "bp-591a969e924397c7": "reject",  # Chloromethyl methyl ether
+        "bp-e81eb98933e27baa": "reject",  # Cyclohexane
+        "bp-3e0f3e225f01fe70": "reject",  # Nitrobenzene
+        "bp-69044f667b2d941f": "reject",  # Propanal
+        "bp-810ad51b391baff4": "reject",  # Sodium arsenide
     }
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.4} for key in blocked_cases))
     outcome = execute_background_migration(doc, TARGET, provider, policy)

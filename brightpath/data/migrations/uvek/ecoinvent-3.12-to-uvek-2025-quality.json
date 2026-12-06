@@ -153138,17 +153138,41 @@
     },
     "bp-3e0f3e225f01fe70": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 11},"identity": ["nitrobenzene production","nitrobenzene","RAS","kilogram"],"inventory_sha256": "69b987ff3f54c6b905e652827b22aa9dcafb7d5ca951864384cdc9530bb1535a","metadata_sha256": "933e78e5e5bd26c9423ea483f897b905e675aeac1548086c8d3c17e9c3d99f64","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 17},"identity": ["nitrobenzene production","nitrobenzene","RoW","kilogram"],"inventory_sha256": "e27a08796a8b94b52d2c9050c962c8e18b2fcf0a6ef09df957ec092126e5095e","metadata_sha256": "6fe9b0d6d779d2f1932cef4e0d1e20064ca6a5e3705eb3e4de483f1f06a6244a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 9},"identity": ["nitrobenzene production","nitrobenzene","US","kilogram"],"inventory_sha256": "9daf0c18618ad32fdba60d00e62fd65775903fe35476faeed72193f18488e355","metadata_sha256": "10ea15afecf0de923338d56d33a56925087c8f81c4c765f22711b1375c3fe2ae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "48a5e348c2eb95f3c807b926d6d632a6344ba7083b50212726fded21265a29a1",
-      "reason": "The source delivers nitrobenzene to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.77% of climate change and at most 7.21% of the 16 EF 3.1 midpoint scores (land use). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of nitrobenzene delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 1.77% of source climate change and up to 7.21% across the 16 categories (land use). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for nitrobenzene","nitrobenzene","RoW","kilogram"],"inventory_sha256": "5a843214cd1cef8bfa8622622fcb4f3a74c5660ef9dae9eb87315cee46152f1f","metadata_sha256": "53b1c1ebba2f3b81d9c4edc16e69afb8f49a97f532b656f58fd660517fa5e3d3","reference_outputs": [[1.0,true]]
         },
@@ -216092,12 +216116,36 @@
     "bp-591a969e924397c7": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 27},"identity": ["chloromethyl methyl ether production","chloromethyl methyl ether","RoW","kilogram"],"inventory_sha256": "d13d09b8f61da8654b4432a85214726b8d334e5e0433f859a89219adb198159e","metadata_sha256": "11b01f7901aecba8507ad792ebbe7ac0579ef89bed9552087d25ccc590109b9b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "25eaca7d29a3bda55c0c40603823f46d64983181e55312d14348f8fe58240092",
-      "reason": "The source delivers chloromethyl methyl ether to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.42% of climate change and at most 9.53% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of chloromethyl methyl ether delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 2.42% of source climate change and up to 9.53% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for chloromethyl methyl ether","chloromethyl methyl ether","RoW","kilogram"],"inventory_sha256": "6c44ef70ee5008214743bb3ff8c543e6d436f86d94eef0e7df51503a3242b6f4","metadata_sha256": "e4dbdc5d7ae45d4d0bd00bb8aa02e3cbd887bfea59b62eac0c07afc15510dd58","reference_outputs": [[1.0,true]]
         },
@@ -246266,12 +246314,36 @@
     "bp-65c80b9d82d02d75": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 17},"identity": ["benzal chloride production","benzal chloride","RoW","kilogram"],"inventory_sha256": "645aeb1ef0ce544dc9c0da6890e6d6a45697cabd6e782070d6e64baf47f04721","metadata_sha256": "8de46fd56d8fdc363d8544c3ab629ca33df93243f61abfda21994c88c769a1b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "8a5f3e9d0e9c70ede48b76c7b8222377df85908f63b911b148c73a89c420303e",
-      "reason": "The source delivers benzal chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.06% of climate change and at most 6.72% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of benzal chloride delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 2.06% of source climate change and up to 6.72% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for benzal chloride","benzal chloride","RoW","kilogram"],"inventory_sha256": "153a316918c0021eb4925c9431f25cc853da3b78c305c28f04cfba95ce4d5a03","metadata_sha256": "7305a7a2a5e2da66958b7e3e50abbada5988fa2e012882bf3268c8d5b7fc99ea","reference_outputs": [[1.0,true]]
         },
@@ -255339,13 +255411,37 @@
     },
     "bp-69044f667b2d941f": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 42},"identity": ["propanal production","propanal","RoW","kilogram"],"inventory_sha256": "c42ff41606f56b0cfb3eed8ce2ee3745d74d6a53bc9d55657bf71076f7333573","metadata_sha256": "185616c3d48c76f0f9f4bd4af6831188f4bbd2c14735940e6ff35dd34103d58a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "625e4ff12b9b3644fd8fdd766127579d977a385ebeb035e4870c649a1dcd8106",
-      "reason": "The source delivers propanal to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.44% of climate change and at most 5.75% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of propanal delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 1.44% of source climate change and up to 5.75% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for propanal","propanal","RoW","kilogram"],"inventory_sha256": "e7dd2bca88041ae549ded47c8c10d0e64a274f3aab1fe6b95f0337d48664a0c4","metadata_sha256": "363d17a94849a895251e0b1923324f5b9e91ddd873aed0aa25b28d98988258de","reference_outputs": [[1.0,true]]
         },
@@ -313573,13 +313669,21 @@
     },
     "bp-810ad51b391baff4": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 13},"identity": ["sodium arsenide production from Imperial smelting furnace","sodium arsenide","GLO","kilogram"],"inventory_sha256": "04ea34ab1467178a08b4af0726e7c01aff4320fb7c8c71705025b9ea69028769","metadata_sha256": "174e4feea94d72384cda036634155a7c5149fe678b7c554f705d3596296da9aa","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "5016060d20705b77cd78151d774854fc6a2e4696f4adbbfef7fc07757e41fc01",
-      "reason": "The source delivers sodium arsenide to consumers. The reviewed UVEK plant has no separate freight exchanges. Verify whether final delivery is represented in its linked inputs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.91% of climate change and at most 5.58% of the 16 EF 3.1 midpoint scores (particulate matter formation). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of sodium arsenide delivered by road, rail, barge and sea. The named native factory-gate producer records no separate freight, and there is no evidence that its linked inputs include delivery of the finished chemical. In the freight-only EF 3.1 screen, delivery contributes 2.91% of source climate change and up to 5.58% across the 16 categories (particulate matter formation). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium arsenide","sodium arsenide","GLO","kilogram"],"inventory_sha256": "8d00a42d935520880429daec130b5ae234939fe0ecc3a0e7d476c6a4048098a2","metadata_sha256": "426d5b04b5cc6d0ad7a7eae7ba8cea16bbfc55100350a1a7c4f0372637cc020e","reference_outputs": [[1.0,true]]
         },
@@ -488582,12 +488686,36 @@
     "bp-ccbe87e452a5b87e": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 22},"identity": ["ammonium carbonate production","ammonium carbonate","RoW","kilogram"],"inventory_sha256": "2b57e3791a7f495afb8a7a0f290e8f5d7434754b2231654f1a2301b731bd2b59","metadata_sha256": "e6e1f569774a98b49b95b02edf0e9e6b3d54b124c494e32f965591469b327cee","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "703a1b8040d3337d522fe8a79c385624a97e9bff15e864ea7db42e095da91745",
-      "reason": "The source delivers ammonium carbonate to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.16% of climate change and at most 9.68% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of ammonium carbonate delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 2.16% of source climate change and up to 9.68% across the 16 categories (photochemical oxidant formation: human health). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for ammonium carbonate","ammonium carbonate","RoW","kilogram"],"inventory_sha256": "43c5680296e495520f10282967ae5e59c29f01af54841f7ddc16a6c47131772b","metadata_sha256": "70e6836693a23168e0d13ae1e1499a2aa7ae7d2c3827a049eb93752fabd7879b","reference_outputs": [[1.0,true]]
         },
@@ -549299,12 +549427,24 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 10},"identity": ["cyclohexane production, benzene hydrogenation, liquid phase process","cyclohexane","RER","kilogram"],"inventory_sha256": "da21ab77eb9692ee22109c8fc9afea7d4e5fbcee5c7fbae0479a8c613c3f96df","metadata_sha256": "5999559ea124c6a5ebfd089f02acc79d313f2de28403bed8411c8ae83c227a41","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 17},"identity": ["cyclohexane production, benzene hydrogenation, liquid phase process","cyclohexane","RoW","kilogram"],"inventory_sha256": "17c621d210d1813b86a56a1b6ac1396a1b1a30efd48fc7e2418b0b8a687743f3","metadata_sha256": "d62ce0358a9620057b612107263a0d083999aaae2cc904fab22b99c8df30c19a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "347d97495a365363f3328360335ee4ce3ac73820a1076c030f25cd17f1445034",
-      "reason": "The source delivers cyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 1.73% of climate change and at most 8.82% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of cyclohexane delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The global market also includes a rest-of-world producer not represented separately by this plant. In the freight-only EF 3.1 screen, delivery contributes 1.73% of source climate change and up to 8.82% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cyclohexane","cyclohexane","GLO","kilogram"],"inventory_sha256": "b2d1f4a8cc7d393e644cf101464cffe7813bcd1ffde88c9da95a11f1d79f17c7","metadata_sha256": "1649783de39f07a4850b2d2e8857a71de2610e077e9b2fc4252d20bf52457e90","reference_outputs": [[1.0,true]]
         },
@@ -554423,12 +554563,24 @@
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["cadmium sulfide production, semiconductor-grade","cadmium sulfide, semiconductor-grade","RoW","kilogram"],"inventory_sha256": "1299794b884f8f281d56755638e50eecbc475a44de33cc76383208dd9edb6e7d","metadata_sha256": "6d0def9d6c6fee848ec35a95ec62bea23ad36f20294bdc79e42887bf82851d6f","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["cadmium sulfide production, semiconductor-grade","cadmium sulfide, semiconductor-grade","US","kilogram"],"inventory_sha256": "96a0dbe44b090a232e9fd77e65676db1eab846054acdcbcb7187f4bad3df1ac3","metadata_sha256": "95d29e17eff2f2632970fc172b2aeda9453678f8a4df4ce4ac68aae99f216253","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "dcb7cd3d89fc799a4b1b823c727caac368bdfff47652f2314d1ecd5d5fff0ff0",
-      "reason": "The source delivers cadmium sulfide, semiconductor-grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.93% of climate change and at most 1.87% of the 16 EF 3.1 midpoint scores (photochemical oxidant formation: human health). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
+      "reason": "The source supplies a positive kilogram of cadmium sulfide, semiconductor-grade delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The US plant supplies the correct semiconductor-grade compound, but the US source producer is approved only for specific foreground uses. Small freight contributions do not authorize extending that approval to the entire global supply mix. In the freight-only EF 3.1 screen, delivery contributes 0.93% of source climate change and up to 1.87% across the 16 categories (photochemical oxidant formation: human health). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cadmium sulfide, semiconductor-grade","cadmium sulfide, semiconductor-grade","GLO","kilogram"],"inventory_sha256": "267fbe056f87fd1bf376c6edd8ba6c87c5f4449a5d1d88f41ea62b75e0e5dc40","metadata_sha256": "caebb08f884ddbe34de0e81d86c566524c42b8cde609a5f9c4f7851b3bd2bac2","reference_outputs": [[1.0,true]]
         },
@@ -571211,12 +571363,36 @@
     "bp-f0e15582d9f9a80f": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 17},"identity": ["benzyl chloride production","benzyl chloride","RoW","kilogram"],"inventory_sha256": "714825266abf9881e499b7d8e2271f99828cefbcbcf47cf83e4faa613fbd6f05","metadata_sha256": "b4e463bc46848a93e5407e0f978733b257523f91556204a41dec06cc0e64c071","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "chemical plant gate does not represent the delivered market",
       "fingerprint": "c4f1e4f1d4fe1b65390e5596fc85accadd08e6ef20c5b10c167f2f0f197dca33",
-      "reason": "The source delivers benzyl chloride to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.13% of climate change and at most 7.34% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test.",
+      "reason": "The source supplies a positive kilogram of benzyl chloride delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The native European plant does not preserve the rest-of-world sourcing. In the freight-only EF 3.1 screen, delivery contributes 2.13% of source climate change and up to 7.34% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for benzyl chloride","benzyl chloride","RoW","kilogram"],"inventory_sha256": "23aad36ff9cb0f7f5ede88707f20e27141fcc6d807c0efd1e7b4edab1d770311","metadata_sha256": "014dec1dfd069b432b407162f127f7d8f22e20be9a6b7ff69bd5cbe27f7412fa","reference_outputs": [[1.0,true]]
         },
