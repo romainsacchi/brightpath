@@ -1097,6 +1097,33 @@ def test_coproduct_plant_gate_mappings_preserve_the_production_route(rule_id, di
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
 
 
+@pytest.mark.parametrize("rule_id", ["bp-2f4c382157f48fec", "bp-d17aebb151582ea2"])
+def test_alkyd_paint_solids_cannot_be_replaced_by_same_mass_of_wet_paint(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
+def test_acrylic_varnish_uses_the_same_wet_kilogram_at_factory_gate():
+    doc = foreground({**rule("bp-b08527481799dce5")["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    _, exchange = dataset["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Acrylic varnish, 87.5% in H2O, at plant",
+        "RER",
+        "kilogram",
+        2,
+    )
+    assert doc.data == original
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

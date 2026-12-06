@@ -115883,10 +115883,24 @@
       }
     },
     "bp-2f4c382157f48fec": {
-      "disposition": "pending",
-      "family": "paint or varnish solids and solution basis",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for alkyd resin, long oil, without solvent, in 70% white spirit solution state","alkyd resin, long oil, without solvent, in 70% white spirit solution state","RER","kilogram"],"inventory_sha256": "be708f91e1c1f91ce75ee82ee78f3bfd42031ace1e4a5fefb280584fef3d31a7","metadata_sha256": "450b63b51d28ab5ae3b974ef5550f9fa3ff6e5af98d5c5802eb410c1b0f6c66e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for titanium dioxide","titanium dioxide","RER","kilogram"],"inventory_sha256": "b549c44252ccb2636446b2e02cb4a8569eff0578cb26fb71fe9fa4fc791dfa00","metadata_sha256": "7cc20fb88713366022eb33c832ec7462375a1686d882d009fed3d10b0e329881","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for white spirit","white spirit","GLO","kilogram"],"inventory_sha256": "cfd4f5a0dda473614877193435679004108b37edec2ab8ff3233f13fec7368e1","metadata_sha256": "cc3d987daf6b5793dece1d5f22bda5c878c37beecf382c6405b6408f3369d164","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Alkyd resin, long oil, 70% in white spirit, at plant","Alkyd resin, long oil, 70% in white spirit, at plant","RER","kilogram"],"inventory_sha256": "c645709a9f895af746e7ac903ecf4703e913b2dfda8c8323037f3bd22daaf6af","metadata_sha256": "8729f1da4292a477ee52528d853e69d83aaaee8601cefd9af3f27cfff924edf0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["White spirit, at plant","White spirit, at plant","RER","kilogram"],"inventory_sha256": "09896504b1fa78df9d72da01771b5cb63ff9c6299f6b2b53b37b3deb6e26047b","metadata_sha256": "4f6f52fce91813d7e4cb4d5fccd931b9fb29e60a4416f0552c5fa4dcf7f73e76","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "alkyd solids kilogram cannot be replaced by one kilogram of wet paint",
       "fingerprint": "8490318e51de25f3e1fece60f93490aeb1ddcd45b0757201578ba28d8c52205f",
-      "reason": "Both describe the same white long-oil alkyd formulation. The native titanium dioxide and other undiluted material quantities are about 60% of the source quantities. The listed kilogram may use a different solids or solution basis.",
+      "reason": "The exact producer reference is white solvent-based long-oil alkyd paint counted without its solvent. The native reference is the ready-to-use white-spirit paint. In the original report, 60% is the solids content, despite the ambiguous native product label. The binder, titanium dioxide and other formulation quantities confirm that a native kilogram carries only 60% of the coating mass represented by a source kilogram. A one-to-one link therefore undercounts deposited coating and introduces the carrier. The separate approval for the reviewed sorbent-capture application uses the documented mass conversion and includes solvent. Do not extend that approval to an unqualified producer link, where solvent may already be modeled separately. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and material checks | https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (section 8.3, table 8.5, solvent-borne paint formulation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["alkyd paint production, white, solvent-based, product in 60% solution state","alkyd paint, white, without solvent, in 60% solution state","RER","kilogram"],"inventory_sha256": "3da89534c494b969cda07db3ba6db276b1d42fb9bbecc1ed4085d030ae800fe6","metadata_sha256": "ed08d0c4e59b0316cd19d3ddb07fe134072e177ce035c91ea2719edf46578e74","reference_outputs": [[1.0,true]]
         },
@@ -421859,10 +421873,25 @@
       }
     },
     "bp-b08527481799dce5": {
-      "disposition": "pending",
-      "family": "paint or varnish solids and solution basis",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for acrylic binder, with water, in 54% solution state","acrylic binder, with water, in 54% solution state","RoW","kilogram"],"inventory_sha256": "db94b3a9c19d9fdf788a918962f92d93a07bff68ad6d9a60469dc30fce2c7b21","metadata_sha256": "07e0ccdca16f6d45a0ed6517c46768277cf886af2d795ce2522bcab7bc38117e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for ethylene glycol","ethylene glycol","RoW","kilogram"],"inventory_sha256": "ef7d02da91131f33c210b2885306058526b5303876f041a2ba6e25df59552613","metadata_sha256": "fa165a7a1bb0ccaece721be183384ccf3aa3fcf3bcd753d72296b651b2faeb7f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for titanium dioxide","titanium dioxide","RoW","kilogram"],"inventory_sha256": "70b9d0cb23036549b622881e070f3c901544066f8480bee0b74b08907e015752","metadata_sha256": "cb359d069c134fc321b0007603791f05207a5d1fc3be67bc6adcc9ffd17e4604","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 12},"identity": ["Acrylic binder, 34% in H2O, at plant","Acrylic binder, 34% in H2O, at plant","RER","kilogram"],"inventory_sha256": "2a92c128ea12ccae19b6ca94fa5bf979ccd137a24e609654314569fe296df0fb","metadata_sha256": "3a5f2fa5e401aa1ca651681f3c273d33feac8edcc944793036f4a63902144d5c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 341,"production": 1,"technosphere": 8},"identity": ["Ethylene glycol, at plant","Ethylene glycol, at plant","RER","kilogram"],"inventory_sha256": "1e5b6f631b97d37afdd034de2b0c44cb456df87527737eed64b948791c7a7239","metadata_sha256": "a6a6402a32fe83763b1d93fde73347705c0e3a3060d4a3eb401551f3db6d249e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Titanium dioxide, chloride process, at plant","Titanium dioxide, chloride process, at plant","RER","kilogram"],"inventory_sha256": "be80c1e43aa12f2934a19a6b993b686b7b14597960bce5573b1abb5294dcc556","metadata_sha256": "b51a2fc1c357e01a109f892b009a5f123bb16d295e58adfa339d516f3f6cdc92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same complete aqueous acrylic varnish formulation at the plant gate",
       "fingerprint": "530cd3276e59c58b79c8ae3cc1318f667e364e4af13c5bdd642b6bf7a08be805",
-      "reason": "Both describe an aqueous acrylic varnish from a common model. The source specifies 53% solution state and the native label says 87.5% in water. The product and neat-solids mass bases need confirmation.",
+      "reason": "Both exact inventories model the same complete aqueous varnish formulated with acrylic binder, titanium dioxide, glycol and water. The original table includes process water and an aqueous binder, although the legacy output is labelled 87.5% in water and its prose calls it 100% varnish. The binder, pigment and glycol balance is consistent with about 53% non-water material, and the ecoinvent 3.9 change report identifies the updated name. The newer inventory differs slightly in batch normalization, not by the factor implied by the labels. Keep the wet kilogram unchanged. The UVEK proxy uses European upstream supplies, its own water accounting and separate incoming freight. This applies to the same finished formulation at the plant gate, not a dry-solids purchase, a different acrylic formulation, or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and material checks | https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (section 90.4 and table 90.9, original wet formulation) | https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=13 (updated reference names).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["acrylic varnish production, with water, in 53% solution state","acrylic varnish, with water, in 53% solution state","RoW","kilogram"],"inventory_sha256": "4fefedb108e2cfb52074348a5b86b79c3faa119059da47402ea9227e895f0c72","metadata_sha256": "09c8d9dac75d05e9d22adc3d96452ac135340d485c46d75d45cbb3ecab379782","reference_outputs": [[1.0,true]]
         },
@@ -497961,10 +497990,24 @@
       }
     },
     "bp-d17aebb151582ea2": {
-      "disposition": "pending",
-      "family": "paint or varnish solids and solution basis",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for alkyd resin, long oil, without solvent, in 70% white spirit solution state","alkyd resin, long oil, without solvent, in 70% white spirit solution state","RoW","kilogram"],"inventory_sha256": "454518c255b5e82ab96a6005ffe66c5cc4b632655f43b4ecc7743b5f1d7ee8ff","metadata_sha256": "6cff4e3aaf826644bba6cca73e80c064358cabfc9efbb27c9377fb710b4d82df","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for titanium dioxide","titanium dioxide","RoW","kilogram"],"inventory_sha256": "70b9d0cb23036549b622881e070f3c901544066f8480bee0b74b08907e015752","metadata_sha256": "cb359d069c134fc321b0007603791f05207a5d1fc3be67bc6adcc9ffd17e4604","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for white spirit","white spirit","GLO","kilogram"],"inventory_sha256": "cfd4f5a0dda473614877193435679004108b37edec2ab8ff3233f13fec7368e1","metadata_sha256": "cc3d987daf6b5793dece1d5f22bda5c878c37beecf382c6405b6408f3369d164","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Alkyd resin, long oil, 70% in white spirit, at plant","Alkyd resin, long oil, 70% in white spirit, at plant","RER","kilogram"],"inventory_sha256": "c645709a9f895af746e7ac903ecf4703e913b2dfda8c8323037f3bd22daaf6af","metadata_sha256": "8729f1da4292a477ee52528d853e69d83aaaee8601cefd9af3f27cfff924edf0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["White spirit, at plant","White spirit, at plant","RER","kilogram"],"inventory_sha256": "09896504b1fa78df9d72da01771b5cb63ff9c6299f6b2b53b37b3deb6e26047b","metadata_sha256": "4f6f52fce91813d7e4cb4d5fccd931b9fb29e60a4416f0552c5fa4dcf7f73e76","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "alkyd solids kilogram cannot be replaced by one kilogram of wet paint",
       "fingerprint": "b8e1bff3426ef1d8c751c2795054b170437e6eb9756844e51e8efa367e01b09e",
-      "reason": "Both describe the same white long-oil alkyd formulation. The native titanium dioxide and other undiluted material quantities are about 60% of the source quantities. The listed kilogram may use a different solids or solution basis.",
+      "reason": "The exact producer reference is white solvent-based long-oil alkyd paint counted without its solvent. The native reference is the ready-to-use white-spirit paint. In the original report, 60% is the solids content, despite the ambiguous native product label. The binder, titanium dioxide and other formulation quantities confirm that a native kilogram carries only 60% of the coating mass represented by a source kilogram. A one-to-one link therefore undercounts deposited coating and introduces the carrier. The separate approval for the reviewed sorbent-capture application uses the documented mass conversion and includes solvent. Do not extend that approval to an unqualified producer link, where solvent may already be modeled separately. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and material checks | https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (section 8.3, table 8.5, solvent-borne paint formulation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["alkyd paint production, white, solvent-based, product in 60% solution state","alkyd paint, white, without solvent, in 60% solution state","RoW","kilogram"],"inventory_sha256": "2c03eaf0634dbbcccfcc6c21a38553e6f6c9c3dc32b6db2a0fd77dfef1d75bf2","metadata_sha256": "c54d0872d02d3e0ecd8fc228f6f1e3f0a9d53e29c548933f1e88e6527cc90f71","reference_outputs": [[1.0,true]]
         },
