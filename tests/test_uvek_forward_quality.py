@@ -9918,6 +9918,52 @@ def test_gansu_matte_quicklime_approval_does_not_cover_mining_lime(record, minin
     )
 
 
+def test_a100_uses_distinct_wafer_proxies_without_approving_euv():
+    rule_id = "bp-fb36b57c4751ac7d"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = {
+        row["exchange_match"]["comment"].split(";", 1)[0]: row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if "exchange_match" in row
+    }
+    assert len(approvals) == 32
+    memory, logic = (approvals[f"Source UPR row {source_row}"] for source_row in (475, 480))
+    (owner,) = memory["foregrounds"]
+    assert logic["foregrounds"] == [owner]
+    identity_keys = ("name", "reference product", "location", "unit")
+    identity = dict(zip(identity_keys, owner["identity"], strict=True))
+    source = dict(zip(identity_keys, decision["witnesses"]["source"]["identity"], strict=True))
+    purchases = [{**source, **row["exchange_match"], "type": "technosphere"} for row in (memory, logic)]
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN))
+    assert result.succeeded, [(issue.code, issue.details.get("disposition")) for issue in result.report.issues]
+    for actual, purchase, row in zip(result.value.data[0]["exchanges"][1:], purchases, (memory, logic), strict=True):
+        assert [actual[key] for key in identity_keys] == row["target_witness"]["identity"]
+        assert (actual["amount"], actual["comment"]) == (purchase["amount"], purchase["comment"])
+    assert doc.data == before
+
+    euv = {
+        **purchases[1],
+        "amount": 0.000826,
+        "comment": (
+            "Source UPR row 469; source type MC; source module 'Wafer; silicon substrate, 75 masks, 7 nm EUV "
+            "lithography; Taiwan, TW'; cached amount 0.000826 mm2. Generic fabricated IC wafer; source 7 nm "
+            "area retained because ecoinvent has no node-specific provider."
+        ),
+    }
+    unreviewed = doc.replace(data=[{**dataset, "exchanges": [production, *purchases, euv]}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is unreviewed
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_ferromolybdenum_uses_documented_pellets_and_quicklime():
     ore, lime = "bp-432926f797c65cd6", "bp-aaad45c466e08242"
     reviews = uvek_quality.load_uvek_quality_review()["decisions"]

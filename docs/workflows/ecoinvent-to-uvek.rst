@@ -12628,6 +12628,22 @@ approximates the A100 primary module and the two generic purchases.
 `Wulf et al., refuelling station, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`_,
 `Falk et al., A100 unit-process workbook, row 685 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_.
 
+The A100 inventory (4242) also uses a single generic ecoinvent wafer
+market for three wafer technologies. The original workbook distinguishes
+them and confirms that the archived amounts are already in square metres,
+despite the copied mm2 source notes. Reuse the UVEK memory wafer for
+the two 22 nm VRAM exchanges and the logic wafer for the 30 exchanges
+for 45 nm power-management chips. This keeps the reported area, including
+separately listed foreground losses, and is not a match to the specific
+Taiwanese fab or its mask counts. UVEK uses its own factory yield, inputs,
+and regional electricity. The two 7 nm EUV GPU wafer purchases remain
+blocked because the generic logic inventory does not establish that
+technology. The separate soldering exchanges also remain blocked. The
+workbook describes reflow soldering services while the CLIC translation
+includes only the mass of the paste.
+`Falk et al., A100 unit-process workbook, rows 469–643 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`UVEK ICT inventory report, section 8.1 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=65>`_.
+
 The French and European EPR inventories also retain six original
 supplier names in their exchange metadata. They reuse acetylene at
 regional storage, liquid carbon dioxide, generic cement, coated flat
