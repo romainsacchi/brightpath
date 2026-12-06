@@ -26,6 +26,20 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
     **dict.fromkeys(
+        ((rule_id, 3970) for rule_id in ("bp-a9d3eaa7a7b04898", "bp-c18af03acca016b9", "bp-8fa6bb43a07f3b4e")),
+        "BAT4EVER 11.EoL rows 22–27 credit named recovered products on a per-kilogram battery basis. "
+        "The worksheet's nickel sulfate, cobalt sulfate, manganese sulfate and lithium carbonate values "
+        "are about 39% lower, 28% lower, 47% higher and 37% lower, respectively, than the Recycling model "
+        "tab. Neither a single scaling factor nor the product names establish the intended recovery "
+        "scenario or displaced supplies. Keep the published amounts and leave these credits blocked.",
+    ),
+    ("bp-2d9efe8f54fd84e5", 3928): (
+        "The LiTFSI table reproduced in Ivanichenko Table 9 gives 0.084 kg dioxolane and 0.167 kg "
+        "ethylene glycol dimethyl ether. Together they reproduce the workbook's 0.251 kg organic "
+        "solvent row. Match both components before replacing it. A generic solvent mix or only one "
+        "of the named solvents changes the declared formulation."
+    ),
+    **dict.fromkeys(
         (("bp-f81d1bb7e5bd73d9", rid) for rid in (4275, 4282, 4299, 4313)),
         "The original GENESIS battery-pack packaging worksheet routes paperboard to Swiss municipal "
         "incineration but describes 100% collection and recycling in the same row. Its scaled mass agrees "

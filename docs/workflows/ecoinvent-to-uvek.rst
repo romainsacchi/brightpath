@@ -26122,6 +26122,28 @@ separate exchange and does not inherit the soda ash approval.
 `BAT4EVER source workbook, 0.Ni rows 234, 240 and 301 and 11.EoL row 16 <https://zenodo.org/records/12724733>`_,
 `Light soda ash technical specification <https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf>`_.
 
+The BAT4EVER LiTFSI inventory (3928) reuses the existing native
+lithium carbonate and bulk silica sand suppliers. The published
+LiTFSI table reproduces both purchases. BrightPath keeps the
+recorded kilograms and uses the Chilean brine carbonate and German
+quarry-and-drying models at the plant gate. The source's generic
+organic solvent row equals the sum of its named dioxolane and
+ethylene glycol dimethyl ether inputs. It stays blocked until both
+components can be represented without changing the total.
+
+The BAT4EVER pouch-cell recycling inventory (3970) credits lithium
+carbonate and three metal sulfates. Relative to the same workbook's
+Recycling model tab, the exported lithium carbonate, nickel sulfate
+and cobalt sulfate credits are about 37%, 39% and 28% lower, and the
+manganese sulfate credit is about 47% higher. Its separate
+copper and aluminium quantities also differ. A common scaling factor
+does not explain the pattern. The four salt links stay blocked until
+the recovery scenario and displaced supplies are confirmed. The
+foreground quantities are unchanged.
+`BAT4EVER workbook, 6.Electrolyte rows 94–100, 11.EoL rows 22–27 and Recycling model rows 4–10 <https://zenodo.org/records/12724733>`_,
+`Ivanichenko, LiTFSI inventory Table 9 <https://digilib.k.utb.cz/bitstream/handle/10563/55208/ivanichenko_2024_dp.pdf?sequence=-1#page=46>`_,
+`Argonne EverBatt, sections 5.3 and 6 <https://publications.anl.gov/anlpubs/2019/07/153050.pdf>`_.
+
 The European and RoW tubular particleboard links use the native
 European factory-gate board. Both backgrounds use the same German
 survey and the same volume, density and moisture specification.

@@ -122,6 +122,12 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     extractant = exclusions[("bp-7ef361e0dafa8736", 4781)]
     assert "P507 extractant" in extractant and "separate kerosene" in extractant
     assert "no verified supply for its two main feedstocks" in extractant
+    recycling_rules = ("bp-a9d3eaa7a7b04898", "bp-c18af03acca016b9", "bp-8fa6bb43a07f3b4e")
+    (recovery_reason,) = {exclusions[(key, 3970)] for key in recycling_rules}
+    assert "11.EoL rows 22–27" in recovery_reason and "Recycling model" in recovery_reason
+    assert "single scaling factor" in recovery_reason
+    solvent = exclusions[("bp-2d9efe8f54fd84e5", 3928)]
+    assert "0.084 kg dioxolane" in solvent and "0.167 kg" in solvent and "0.251 kg" in solvent
 
 
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):
