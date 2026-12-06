@@ -104061,10 +104061,22 @@
       }
     },
     "bp-299f1e9422e1c88b": {
-      "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetaldehyde","acetaldehyde","GLO","kilogram"],"inventory_sha256": "7768f2d14fd6c941feb5497647f5d2a6300315bd998a54bb4dd5231f8098f306","metadata_sha256": "b26ab6506ee0b9e84bbafb44f1b269560d7852c277401de9d32f2a8d3ebf1e8d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["Acetaldehyde, at plant","Acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "4c26c09414751589a46f52a9ce166ff6ea39faf1c5bab1f5cee5adac1ac54f88","metadata_sha256": "e8a3c5d3db70c88700c7a36bdebafffb4068b7c564640c43f68879edd8d2e528","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "glacial acid route is not anhydride-driven coproduct inventory",
       "fingerprint": "2b4b436eebc18817699c3eeeb29ecaaf4f6dcaedf6f552053b063226da560cdc",
-      "reason": "The US source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
+      "reason": "The source plant makes glacial acetic acid from acetaldehyde as its primary product. The exact UVEK kilogram is a minor coproduct from an older acetaldehyde oxidation system designed to maximise acetic anhydride. Sutter describes removal of reaction water and distillation in that joint process, but does not document the acid coproduct reaching a glacial sales specification. The target also contains a solvent input not present in the source, and the utilities and mass allocation reflect the joint plant. This is not just a difference in heat use or regional suppliers. Do not use this candidate for dedicated production of glacial acid or infer a purification or dilution factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (section 6.6 and tables 6.10–6.11, joint acetic anhydride and acid production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","US","kilogram"],"inventory_sha256": "a9bf8107317de9cacabdbf8fee38e487c298d101f1c42c278ba3f3ccb08f4996","metadata_sha256": "bbf19ce4fbf09f5b6daef54b8353bdd4d350f16c2bd6dd273d20ef84ab0b619e","reference_outputs": [[1.0,true]]
         },
@@ -125724,12 +125736,18 @@
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for propylene carbonate","propylene carbonate","GLO","kilogram"],"inventory_sha256": "529b671ddaae4a2750d4a3aafab68a2f4c5d5835e7bd2f4140e4a4a883d4d266","metadata_sha256": "cee8a1335d5f6c847dab6dfd04d1210a177da9c387ce7ff16f1aed054e12e772","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Propylene oxide, liquid, at plant","Propylene oxide, liquid, at plant","RER","kilogram"],"inventory_sha256": "47247df7ee42a50fcbab1beb7d416679ba624f3742386a6e6256b0392a97d083","metadata_sha256": "d77982660c189e70dd37991bdab03dc294c4a86fe75f2231537b334ee5539c7a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for ethanol, without water, in 99.7% solution state, from ethylene","ethanol, without water, in 99.7% solution state, from ethylene","RoW","kilogram"],"inventory_sha256": "4a19cdda352ed326a70a04d60734eb112b2922d201e0f378016a340f97cfe3a0","metadata_sha256": "56a3978fd5f17ca84b6bff9a55816c765b7a7b9fdbe146082b63dbbb8143086b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "reactive-distillation glycol is not dedicated propylene-oxide production",
       "fingerprint": "696f68c394d51daabc26ec4febd64a6ffcb8ef33dba53ed7e38e04c91ce5d83f",
-      "reason": "The source supplies purified propylene glycol as a coproduct. The chemical identifier in its description belongs to the other product. UVEK supplies liquid propylene glycol through propylene oxide. Its grade and the suitability of this European route for the source region need confirmation.",
+      "reason": "Both references supply liquid 1,2-propanediol by kilogram. The source documentation lists diethyl carbonate’s identifier because the text is shared, but the exact reference is the purified glycol coproduct. The native model is undiluted commercial glycol made from propylene oxide. It does not model the joint carbonate plant, its different feedstocks, or its allocated burdens. This is a different production route, not a wrong product name. Match the European rejection of the same co-production route. The separate approvals for generic glycol produced from propylene oxide are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://doi.org/10.1021/ie402923p (purified propylene glycol coproduct) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275637/documentation (exact cut-off reference and finishing).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 49},"identity": ["diethyl carbonate production, via reactive distillation","propylene glycol, liquid","RoW","kilogram"],"inventory_sha256": "39a40c127f7c36741be4ab7c22d1960b08c13cf0489fc91ee208ef36804cb61d","metadata_sha256": "31b8dde90efbdd266df540e1db8611ac50d7b682c7ea42c598120fd80915a47b","reference_outputs": [[1.0,true]]
         },
@@ -132642,10 +132660,20 @@
       }
     },
     "bp-35ce346d639d7417": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IN","kilogram"],"inventory_sha256": "700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256": "8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native butane oxidation",
+      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
       "fingerprint": "3ece362e94b3c3f5ad1dd4f1b48aae9efff8b2f960dea44530c7c8ecd2be0855",
-      "reason": "The IN source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
+      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "1a6e6cfc97615979f706f59ec7eb976dc9ccc48f9ec66d8a5d807fc60914aa96","metadata_sha256": "35b2e304275f00366c7b8c3d7be13eab8b302bbb98436526c2ce9b604a540619","reference_outputs": [[1.0,true]]
         },
@@ -163914,10 +163942,20 @@
       }
     },
     "bp-42cf7e5870ac43db": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","US","kilogram"],"inventory_sha256": "0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256": "271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native butane oxidation",
+      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
       "fingerprint": "e82e4af6cc82e0e3affffc75011ef3dee4067b659d89beec10ce99c9443c415f",
-      "reason": "The US source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
+      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","US","kilogram"],"inventory_sha256": "2ddb242fa4b2b3103c071ac8ce123bd666d35e9297957364393bf02b56a03a64","metadata_sha256": "1bbec27e8dbee6f721e58503ab3cc528cc0c9b11f7720cad6711ae7551d56142","reference_outputs": [[1.0,true]]
         },
@@ -209098,12 +209136,18 @@
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for propylene carbonate","propylene carbonate","GLO","kilogram"],"inventory_sha256": "529b671ddaae4a2750d4a3aafab68a2f4c5d5835e7bd2f4140e4a4a883d4d266","metadata_sha256": "cee8a1335d5f6c847dab6dfd04d1210a177da9c387ce7ff16f1aed054e12e772","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Propylene oxide, liquid, at plant","Propylene oxide, liquid, at plant","RER","kilogram"],"inventory_sha256": "47247df7ee42a50fcbab1beb7d416679ba624f3742386a6e6256b0392a97d083","metadata_sha256": "d77982660c189e70dd37991bdab03dc294c4a86fe75f2231537b334ee5539c7a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for ethanol, without water, in 99.7% solution state, from ethylene","ethanol, without water, in 99.7% solution state, from ethylene","RoW","kilogram"],"inventory_sha256": "4a19cdda352ed326a70a04d60734eb112b2922d201e0f378016a340f97cfe3a0","metadata_sha256": "56a3978fd5f17ca84b6bff9a55816c765b7a7b9fdbe146082b63dbbb8143086b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "reactive-distillation glycol is not dedicated propylene-oxide production",
       "fingerprint": "2ef4527447e35ba34d1aa4dd06dd7fc21c1e98d690dd842e436824b517446324",
-      "reason": "The source supplies purified propylene glycol as a coproduct. The chemical identifier in its description belongs to the other product. UVEK supplies liquid propylene glycol through propylene oxide. Its grade and the suitability of this European route for the source region need confirmation.",
+      "reason": "Both references supply liquid 1,2-propanediol by kilogram. The source documentation lists diethyl carbonate’s identifier because the text is shared, but the exact reference is the purified glycol coproduct. The native model is undiluted commercial glycol made from propylene oxide. It does not model the joint carbonate plant, its different feedstocks, or its allocated burdens. This is a different production route, not a wrong product name. Match the European rejection of the same co-production route. The separate approvals for generic glycol produced from propylene oxide are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://doi.org/10.1021/ie402923p (purified propylene glycol coproduct) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275637/documentation (exact cut-off reference and finishing).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 5},"identity": ["diethyl carbonate production, via reactive distillation","propylene glycol, liquid","CN","kilogram"],"inventory_sha256": "8acf9e4b9feefafda555903978dc3b8a151734e6a2a2c1bc034cf0ac1806cf9d","metadata_sha256": "8cf2e4a22044cbcc50156b6b1d25aecee5c9d86f660fd6fb70e57dc235563563","reference_outputs": [[1.0,true]]
         },
@@ -222861,11 +222905,28 @@
       }
     },
     "bp-5b8bf003a8715609": {
-      "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetaldehyde","acetaldehyde","GLO","kilogram"],"inventory_sha256": "7768f2d14fd6c941feb5497647f5d2a6300315bd998a54bb4dd5231f8098f306","metadata_sha256": "b26ab6506ee0b9e84bbafb44f1b269560d7852c277401de9d32f2a8d3ebf1e8d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RER","megajoule"],"inventory_sha256": "6f013bbd90182fac87ec5be13419bb37632eb542d1b35e663c0381a3e9d48b84","metadata_sha256": "10a278b56a4e0249dec4452789ddbef951e8efba34ca6ec1f253325e1c66ec10","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["Acetaldehyde, at plant","Acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "4c26c09414751589a46f52a9ce166ff6ea39faf1c5bab1f5cee5adac1ac54f88","metadata_sha256": "e8a3c5d3db70c88700c7a36bdebafffb4068b7c564640c43f68879edd8d2e528","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "glacial acid route is not anhydride-driven coproduct inventory",
       "fingerprint": "839a81878c54c73ee7029fac60ee10f3e9cdf59576b1a08d10654efd787d79bb",
-      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
-      "witnesses": {"source":{"exchange_counts":{"biosphere":17,"production":1,"technosphere":4},"identity":["acetic acid production, from acetaldehyde oxidation","acetic acid","RER","kilogram"],"inventory_sha256":"737af80b74b6a6c1d4e598bfd60895de0cea745576bd9209eca47aca1440cf1e","metadata_sha256":"bd213fe00ab43ee2534cc8c9aa7f7ab1d108c089b29fa4a91d32567c654fc119","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":10},"identity":["xx Acetic acid from acetaldehyde, at plant","xx Acetic acid from acetaldehyde, at plant","RER","kilogram"],"inventory_sha256":"24662be82850c7fe218b8dc9047790cd4ee39be74337562a0b0c82518c69fdde","metadata_sha256":"1b7f9163da9614ae9db765ec9c684839affc302b021884a2b7c223752706021a","reference_outputs":[[1.0,true]]}}
+      "reason": "The source plant makes glacial acetic acid from acetaldehyde as its primary product. The exact UVEK kilogram is a minor coproduct from an older acetaldehyde oxidation system designed to maximise acetic anhydride. Sutter describes removal of reaction water and distillation in that joint process, but does not document the acid coproduct reaching a glacial sales specification. The target also contains a solvent input not present in the source, and the utilities and mass allocation reflect the joint plant. This is not just a difference in heat use or regional suppliers. Do not use this candidate for dedicated production of glacial acid or infer a purification or dilution factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (section 6.6 and tables 6.10–6.11, joint acetic anhydride and acid production).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "737af80b74b6a6c1d4e598bfd60895de0cea745576bd9209eca47aca1440cf1e","metadata_sha256": "bd213fe00ab43ee2534cc8c9aa7f7ab1d108c089b29fa4a91d32567c654fc119","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["xx Acetic acid from acetaldehyde, at plant","xx Acetic acid from acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "24662be82850c7fe218b8dc9047790cd4ee39be74337562a0b0c82518c69fdde","metadata_sha256": "1b7f9163da9614ae9db765ec9c684839affc302b021884a2b7c223752706021a","reference_outputs": [[1.0,true]]
+        }
+      }
     },
     "bp-5b8c937d3fb21468": {
       "confidence": "medium",
@@ -283999,10 +284060,22 @@
       }
     },
     "bp-74ece06a86a0d950": {
-      "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetaldehyde","acetaldehyde","GLO","kilogram"],"inventory_sha256": "7768f2d14fd6c941feb5497647f5d2a6300315bd998a54bb4dd5231f8098f306","metadata_sha256": "b26ab6506ee0b9e84bbafb44f1b269560d7852c277401de9d32f2a8d3ebf1e8d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["Acetaldehyde, at plant","Acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "4c26c09414751589a46f52a9ce166ff6ea39faf1c5bab1f5cee5adac1ac54f88","metadata_sha256": "e8a3c5d3db70c88700c7a36bdebafffb4068b7c564640c43f68879edd8d2e528","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "glacial acid route is not anhydride-driven coproduct inventory",
       "fingerprint": "4ff83d075058daac33d93e0de2c350500e5e2a2df039f612a628d0f315a50db4",
-      "reason": "The UN-EASIA source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
+      "reason": "The source plant makes glacial acetic acid from acetaldehyde as its primary product. The exact UVEK kilogram is a minor coproduct from an older acetaldehyde oxidation system designed to maximise acetic anhydride. Sutter describes removal of reaction water and distillation in that joint process, but does not document the acid coproduct reaching a glacial sales specification. The target also contains a solvent input not present in the source, and the utilities and mass allocation reflect the joint plant. This is not just a difference in heat use or regional suppliers. Do not use this candidate for dedicated production of glacial acid or infer a purification or dilution factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (section 6.6 and tables 6.10–6.11, joint acetic anhydride and acid production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 10},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "93044273bbc0dbff617b0687f5709cd8ac7e7b62639818801f9d6000b56f8546","metadata_sha256": "16523d1d64dd40f1c86cd979b6fbc0063fb302430af1971e3d8bca7543c9ac24","reference_outputs": [[1.0,true]]
         },
@@ -302595,10 +302668,46 @@
       }
     },
     "bp-7c1d8f1d34d8ad4b": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","BR","kilogram"],"inventory_sha256": "e2414c5e9ab9ffc3944088ee82462fb55c57eb7de6e4e42d71cf7aa2e985b5f0","metadata_sha256": "8f0fa084bbe4e2a0f217350661f96d725e379c62db3dfb46f81d2dd3429b4dfb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IR","kilogram"],"inventory_sha256": "f3a11318bfdc9dbfcd8732757904ce49a7eb1fa99b4da0c482d0d9b13c14a44c","metadata_sha256": "eaeb72f98c6d6bc1c6606a31aebf91c303292bc4a4f85f3d4763e12a9c139213","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","CA","kilogram"],"inventory_sha256": "6b5a1cb31924198d1b7011169c2d4d64f78aade8fedcce92c4f00e2f123129f4","metadata_sha256": "c7f08e5be66c072b3771a7269ac16cd4756c67d353ae3570faa7ffdc67e97734","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","QA","kilogram"],"inventory_sha256": "e70f88b0419e46b21cd2364b293d5be5af86cb55d9a601eadfaca56714f4abed","metadata_sha256": "d8cea840e2f7f18038bbaed5bf5a11a74c9482fe4077e4ea9abecc210e00853b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","TH","kilogram"],"inventory_sha256": "c73afd400026027b75fd4f84ed5e513c213f5c4b3c6aa57c116785bfe1c0a1b9","metadata_sha256": "bc5ede5c7d76ed0a690a57ce43336ad896b9a7d6bb7c444f0277bc807509d6f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","KW","kilogram"],"inventory_sha256": "0ad1fc60e8815b5861a6e80ab7682ede4f7b315ad7f2410b710c6c7b76b2ad98","metadata_sha256": "659773d6846aacf5eeb914deb445f6734c415a653f2d8b71d7aa2b62c19cb71f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","AU","kilogram"],"inventory_sha256": "cf71701a48d6191f606d8d3b7fd16b0a4d9f38e3acb2a33badcdcff005b5322c","metadata_sha256": "8eb59c5835f6eee2620db177cff6a36fa81012065577c10a791d1613c5ea7226","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","MX","kilogram"],"inventory_sha256": "a2a59ff5fc8fd4f8ea4f583e7acf6b6d655fed53cf3fc4b2c6472990814a8ca2","metadata_sha256": "634621e8643a3c1d5bf9bf73dd39b9d72f73aac309d2c4c584f4c0361eaa33d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IQ","kilogram"],"inventory_sha256": "9e2763c0750c11645f020e9765df170387277b70598f7bce0fa80196614abfdb","metadata_sha256": "2824363bb4fc14f1e003b50b901c4176960dbd453f346d830c159263607dbc2f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","DZ","kilogram"],"inventory_sha256": "493a36af4d1c219437c8ed89c4143c2e7d2d5e5dd992696b47e209c2ba0a82a3","metadata_sha256": "cb7dfb5ead5cd3d93feebdadf97418cb026292a0fed087b6e300855f7fd143e0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","NG","kilogram"],"inventory_sha256": "e88b756bf806b8870a1c719125ccf12a30cb10d21790a593e82b6f3f959eca2e","metadata_sha256": "47276f947097ec4e91aa5b02f850852605d9599c84f6e85db131c444cae2d452","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","SA","kilogram"],"inventory_sha256": "30b20db11a24069c5ac2a2633d997adcde1955e558790a2b479fe76655fce91e","metadata_sha256": "e97b3040603a34ea40d917feca4eb58f089ac67902525d53affd7b9c866c4c57","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","AE","kilogram"],"inventory_sha256": "38a4a0f500eb0f92d69439ca1320dddb214be3c895e6696e1c009c7b65a2ba65","metadata_sha256": "5ffd2b4456a1ad1bce4f4c2ccd802c1ea653ff1f014b6ef85f54b1d7c9dc71d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","AR","kilogram"],"inventory_sha256": "590fc067776656ac4114c7cd7b973c41cdb3d7f38fbf177811959e4811815274","metadata_sha256": "c6ffb4106b14d53bae25c6c8435cff555cc846335d7ac186d1f423b3e4cb894a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native butane oxidation",
+      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
       "fingerprint": "94a544a71414f5441f5db8f19d3000e77ee8b7832fddfa503fe86de831620e53",
-      "reason": "The RoW source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
+      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 56},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "e60b8e8102cfa1accdbc427bcd65eec941e411687157be6bbfa11a43fcad5160","metadata_sha256": "63ebdf1c1fbf7edeb353d52879167278a4825600c5136b3c167ca1194b39d7ec","reference_outputs": [[1.0,true]]
         },
@@ -311105,10 +311214,22 @@
       }
     },
     "bp-8045b423a15ab643": {
-      "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetaldehyde","acetaldehyde","GLO","kilogram"],"inventory_sha256": "7768f2d14fd6c941feb5497647f5d2a6300315bd998a54bb4dd5231f8098f306","metadata_sha256": "b26ab6506ee0b9e84bbafb44f1b269560d7852c277401de9d32f2a8d3ebf1e8d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["Acetaldehyde, at plant","Acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "4c26c09414751589a46f52a9ce166ff6ea39faf1c5bab1f5cee5adac1ac54f88","metadata_sha256": "e8a3c5d3db70c88700c7a36bdebafffb4068b7c564640c43f68879edd8d2e528","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "glacial acid route is not anhydride-driven coproduct inventory",
       "fingerprint": "f324cbce1b6c2f7bd6a5d766f737d40d5f18d2e58406c08e757a66465e3cdb51",
-      "reason": "The RoW source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
+      "reason": "The source plant makes glacial acetic acid from acetaldehyde as its primary product. The exact UVEK kilogram is a minor coproduct from an older acetaldehyde oxidation system designed to maximise acetic anhydride. Sutter describes removal of reaction water and distillation in that joint process, but does not document the acid coproduct reaching a glacial sales specification. The target also contains a solvent input not present in the source, and the utilities and mass allocation reflect the joint plant. This is not just a difference in heat use or regional suppliers. Do not use this candidate for dedicated production of glacial acid or infer a purification or dilution factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (section 6.6 and tables 6.10–6.11, joint acetic anhydride and acid production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 41},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "eb01a3528fff0c02c2ea3c1a5cfe2bb07831f81ddaae92527de8a21375e4417b","metadata_sha256": "f811f357f347444cdf79cb1a7bdf069f760c415cb49ad28784bf854d5d664672","reference_outputs": [[1.0,true]]
         },
@@ -320456,10 +320577,20 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste tin sheet, sanitary landfill", "heat, district or industrial, other than natural gas", "EC", "megajoule"], "inventory_sha256": "7f01773f688659523a1d649f417f98cf0bd9e50135271b60d580d9c910313fc1", "metadata_sha256": "14aab38ce1c190efbf26fb5d96d8289b1bb5a3c30aceca2f63a30afa97ccbc38", "reference_outputs": [[1.0, true]]}}
     },
     "bp-840054050f3c6183": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native butane oxidation",
+      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
       "fingerprint": "69e442646a74062d58de37d4873c1e3834024b01cad4a56c630b4b0dab25e285",
-      "reason": "The UN-EASIA source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
+      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "9a9f1c58dd07407d9c38f42daa6fb535fec7cb5ef3634d96c65007d62c8d9555","metadata_sha256": "9ba48cf94a8fe96a459349a0153a50fe5244e35bf6e5587054f3f34da31cc1ca","reference_outputs": [[1.0,true]]
         },
@@ -483459,12 +483590,18 @@
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for propylene carbonate","propylene carbonate","GLO","kilogram"],"inventory_sha256": "529b671ddaae4a2750d4a3aafab68a2f4c5d5835e7bd2f4140e4a4a883d4d266","metadata_sha256": "cee8a1335d5f6c847dab6dfd04d1210a177da9c387ce7ff16f1aed054e12e772","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Propylene oxide, liquid, at plant","Propylene oxide, liquid, at plant","RER","kilogram"],"inventory_sha256": "47247df7ee42a50fcbab1beb7d416679ba624f3742386a6e6256b0392a97d083","metadata_sha256": "d77982660c189e70dd37991bdab03dc294c4a86fe75f2231537b334ee5539c7a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for ethanol, without water, in 99.7% solution state, from ethylene","ethanol, without water, in 99.7% solution state, from ethylene","RoW","kilogram"],"inventory_sha256": "4a19cdda352ed326a70a04d60734eb112b2922d201e0f378016a340f97cfe3a0","metadata_sha256": "56a3978fd5f17ca84b6bff9a55816c765b7a7b9fdbe146082b63dbbb8143086b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "reactive-distillation glycol is not dedicated propylene-oxide production",
       "fingerprint": "f3e3dc620ec3c546a428a4ee735f7ebc4b01e2d254d4ce5c87c46827d41d26a8",
-      "reason": "The source supplies purified propylene glycol as a coproduct. The chemical identifier in its description belongs to the other product. UVEK supplies liquid propylene glycol through propylene oxide. Its grade and the suitability of this European route for the source region need confirmation.",
+      "reason": "Both references supply liquid 1,2-propanediol by kilogram. The source documentation lists diethyl carbonate’s identifier because the text is shared, but the exact reference is the purified glycol coproduct. The native model is undiluted commercial glycol made from propylene oxide. It does not model the joint carbonate plant, its different feedstocks, or its allocated burdens. This is a different production route, not a wrong product name. Match the European rejection of the same co-production route. The separate approvals for generic glycol produced from propylene oxide are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://doi.org/10.1021/ie402923p (purified propylene glycol coproduct) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/275637/documentation (exact cut-off reference and finishing).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 5},"identity": ["diethyl carbonate production, via reactive distillation","propylene glycol, liquid","US","kilogram"],"inventory_sha256": "613a53d1b05c17306847990bf80f31fe4771f6a9e6deda1015c3289a2bace7c4","metadata_sha256": "f50e2797826ed813eef3f82c67fbd8e1c2ca05b7fccf0bbdefdac9d317402e72","reference_outputs": [[1.0,true]]
         },
@@ -527960,11 +528097,28 @@
       }
     },
     "bp-de78e8182f6edec9": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for butane","butane","RU","kilogram"],"inventory_sha256": "b12505ae393af17585ffa8b81ab012ea845a39cf1dff09a62b2f6bd73b1b919a","metadata_sha256": "e0df0f4eb68fadc445a4f31a21b886bdac1e927134bab835c93d4532370cc976","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RER","megajoule"],"inventory_sha256": "6f013bbd90182fac87ec5be13419bb37632eb542d1b35e663c0381a3e9d48b84","metadata_sha256": "10a278b56a4e0249dec4452789ddbef951e8efba34ca6ec1f253325e1c66ec10","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native butane oxidation",
+      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
       "fingerprint": "3da058a2dc19d74259df1c2ade379e0cfe341a3ebe496f0ad622cb6fabaec9ba",
-      "reason": "The local reference witnesses confirm the same unresolved native kilogram as the regional follow-up. A shared chemical name or a related process does not establish the form of the supplied product. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK coproduct shares the named n-butane oxidation route. The legacy yield and mass allocation do not specify whether the allocated kilogram is glacial acid or a less concentrated product. This link is withdrawn until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.2 and 12.9).",
-      "witnesses": {"source":{"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","acetic acid","RER","kilogram"],"inventory_sha256":"d51ffdf27252eee59f41796b1da71d54dc574beb39a909a544dca0aaca267bb8","metadata_sha256":"c7d55cb230139a285504f631f4e07c8971718fa4027ee10dad5c96bcad435f63","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetic acid from butane, at plant","xx Acetic acid from butane, at plant","RER","kilogram"],"inventory_sha256":"c6f2df8b7022d7b3abf3d2417e872e64625f83532cf0f97a7726128bb8d0486b","metadata_sha256":"f2f99b1b2ae1f5e3664e92882cb6495e21db92ef39bf15e55f8c1057e3e69aad","reference_outputs":[[1.0,true]]}}
+      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "d51ffdf27252eee59f41796b1da71d54dc574beb39a909a544dca0aaca267bb8","metadata_sha256": "c7d55cb230139a285504f631f4e07c8971718fa4027ee10dad5c96bcad435f63","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["xx Acetic acid from butane, at plant","xx Acetic acid from butane, at plant","RER","kilogram"],"inventory_sha256": "c6f2df8b7022d7b3abf3d2417e872e64625f83532cf0f97a7726128bb8d0486b","metadata_sha256": "f2f99b1b2ae1f5e3664e92882cb6495e21db92ef39bf15e55f8c1057e3e69aad","reference_outputs": [[1.0,true]]
+        }
+      }
     },
     "bp-de78ec894df3775f": {
       "dependency_witnesses": [
@@ -601893,10 +602047,22 @@
       }
     },
     "bp-fef1ccef53021fc4": {
-      "disposition": "pending",
-      "family": "acetic acid grade unconfirmed for native acetaldehyde oxidation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for acetaldehyde","acetaldehyde","GLO","kilogram"],"inventory_sha256": "7768f2d14fd6c941feb5497647f5d2a6300315bd998a54bb4dd5231f8098f306","metadata_sha256": "b26ab6506ee0b9e84bbafb44f1b269560d7852c277401de9d32f2a8d3ebf1e8d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 10},"identity": ["Acetaldehyde, at plant","Acetaldehyde, at plant","RER","kilogram"],"inventory_sha256": "4c26c09414751589a46f52a9ce166ff6ea39faf1c5bab1f5cee5adac1ac54f88","metadata_sha256": "e8a3c5d3db70c88700c7a36bdebafffb4068b7c564640c43f68879edd8d2e528","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "glacial acid route is not anhydride-driven coproduct inventory",
       "fingerprint": "fcb1382fe9eaeb132869f156356656f8c1cd442a37699bab2772e27c7e32b7fe",
-      "reason": "The IN source and its exact European ecoinvent peer share the core production quantities and direct emissions. Their local suppliers and factory link can differ. The exact ecoinvent reference is a kilogram of active acid and the process specifies glacial purity. The generic product description mentions the common 98% application but does not put that water in the reference kilogram. The UVEK dataset allocates a joint acetaldehyde oxidation process that also makes acetic anhydride. The newer ecoinvent inventory instead models acetic acid as the product of a dedicated oxidation and purification process. The UVEK output grade and whether the finishing meets the glacial specification are not established. The new region remains blocked until the positive kilogram basis and any required grade are confirmed in UVEK. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106 (section 7.7.3); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 6.6 and 6.10).",
+      "reason": "The source plant makes glacial acetic acid from acetaldehyde as its primary product. The exact UVEK kilogram is a minor coproduct from an older acetaldehyde oxidation system designed to maximise acetic anhydride. Sutter describes removal of reaction water and distillation in that joint process, but does not document the acid coproduct reaching a glacial sales specification. The target also contains a solvent input not present in the source, and the utilities and mass allocation reflect the joint plant. This is not just a difference in heat use or regional suppliers. Do not use this candidate for dedicated production of glacial acid or infer a purification or dilution factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (section 6.6 and tables 6.10–6.11, joint acetic anhydride and acid production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 4},"identity": ["acetic acid production, from acetaldehyde oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "d3e3fd23d9140ae3d8df8376c978398d9de9f2bc2027ac5dcf85176f4fc91057","metadata_sha256": "4b8ea8e7c30ac4f4f3262bc0c620abd0b73e785c42bf0287781454c48485df07","reference_outputs": [[1.0,true]]
         },

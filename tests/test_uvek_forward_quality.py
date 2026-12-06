@@ -1074,6 +1074,29 @@ def test_chemical_market_delivery_requires_separate_review(rule_id, disposition)
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
 
 
+@pytest.mark.parametrize(
+    "rule_id, disposition",
+    [
+        pytest.param("bp-330ba7bbfa7c7958", "reject", id="carbonate-glycol-row"),
+        pytest.param("bp-56390036041ba273", "reject", id="carbonate-glycol-cn"),
+        pytest.param("bp-caa4af4949af4db5", "reject", id="carbonate-glycol-us"),
+        pytest.param("bp-5b8bf003a8715609", "reject", id="glacial-acid-europe"),
+        pytest.param("bp-299f1e9422e1c88b", "reject", id="glacial-acid-us"),
+        pytest.param("bp-74ece06a86a0d950", "reject", id="glacial-acid-east-asia"),
+        pytest.param("bp-8045b423a15ab643", "reject", id="glacial-acid-row"),
+        pytest.param("bp-fef1ccef53021fc4", "reject", id="glacial-acid-india"),
+        pytest.param("bp-de78e8182f6edec9", "pending", id="butane-acid-grade"),
+    ],
+)
+def test_coproduct_plant_gate_mappings_preserve_the_production_route(rule_id, disposition):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
