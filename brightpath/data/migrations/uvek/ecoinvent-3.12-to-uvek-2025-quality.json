@@ -237675,14 +237675,18 @@
       }
     },
     "bp-65a0ab4bcd82b8da": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":11},"identity":["xx Calcium chloride, from hypochlorination of allyl chloride, at plant","xx Calcium chloride, from hypochlorination of allyl chloride, at plant","RER","kilogram"],"inventory_sha256":"6e2ed8ce2d3b548744dc5952f325d3f768cc423f76051990096974bec33e160b","metadata_sha256":"7976e18995999d3552a3efe256a42556fd1ecfa491f3fecb3d402a241dfdceaa","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
       "disposition": "pending",
       "family": "active calcium chloride and de-icing equivalence",
       "fingerprint": "967da2bb716ce691267bc3b096d9cfe9f21715d73dc4debd8877ef43a70f8e74",
-      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation.",
+      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation. A route-specific legacy native European coproduct exists and fits the European ecoinvent model. It is not a rest-of-world inventory. The source RoW model has a separate non-European heat, power, chlorine and water supply. Review the intended foreground geography before applying that proxy. Evidence: exact read-only models and https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["epichlorohydrin production from allyl chloride","calcium chloride","RoW","kilogram"],"inventory_sha256": "3388a778d4e5f4ccbcde1486ad93ea447e790e8a5817cb633e0e3b0586ecd586","metadata_sha256": "e45e7369477b736f4ba3514b6fa8684521ebcd955b98d4f3b9d87c368948ea41","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":6,"production":1,"technosphere":20},"identity":["epichlorohydrin production from allyl chloride","calcium chloride","RoW","kilogram"],"inventory_sha256":"3388a778d4e5f4ccbcde1486ad93ea447e790e8a5817cb633e0e3b0586ecd586","metadata_sha256":"e45e7369477b736f4ba3514b6fa8684521ebcd955b98d4f3b9d87c368948ea41","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -345959,14 +345963,19 @@
       }
     },
     "bp-9416aed6d9c4fa3f": {
-      "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
-      "fingerprint": "5025c1ae490ee2631aac7ebad6cbdb19fbf03fffe61ba80c05c818ee22e22c9d",
-      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "European calcium chloride from allyl chloride hypochlorination",
+      "fingerprint": "0d424d5dacc15f34ec95a9226c94005788310a82cf89739c59ca06095c5564f3",
+      "reason": "Both European inventories supply the calcium chloride coproduct from manufacturing epichlorohydrin by hypochlorination of allyl chloride. The source describes slurry but accounts for one positive kilogram of active calcium chloride, not one kilogram of solution and not the treatment of a waste. The UVEK inventory preserves that coproduct boundary. Its allocated allyl chloride, quicklime and chlorine requirements and several wastewater flows run about fifteen percent above the source on the same reference basis. It uses its own energy and explicitly models incoming freight. Its xx label flags the age of the inventory. Use the route-specific positive kilogram, not the Solvay coproduct. Preserve the caller amount, including any separate water or downstream delivery. Evidence: Exact read-only ecoinvent 3.12 cut-off calcium chloride output and UVEK 2025 European hypochlorination inventory. | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation (calcium chloride co-product). | https://www.ccalc.org.uk/downloads/Manual_CCaLC_PVC_V2.0.pdf#page=189 (earlier European co-product inventory, distinguished from Solvay). | https://esu-services.ch/bafu2025/ (2025 inventories marked for update remain usable in that release).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 11},"identity": ["epichlorohydrin production from allyl chloride","calcium chloride","RER","kilogram"],"inventory_sha256": "d499a186aa42f281e3408f12bc70574563bc06e164538d08a2a3634a23a730ef","metadata_sha256": "14824254aae7f493193e80e03f636c6ec1aaef61b4a7ac64b3a43c98a8cf8e01","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":6,"production":1,"technosphere":11},"identity":["epichlorohydrin production from allyl chloride","calcium chloride","RER","kilogram"],"inventory_sha256":"d499a186aa42f281e3408f12bc70574563bc06e164538d08a2a3634a23a730ef","metadata_sha256":"14824254aae7f493193e80e03f636c6ec1aaef61b4a7ac64b3a43c98a8cf8e01","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":6,"production":1,"technosphere":11},"identity":["xx Calcium chloride, from hypochlorination of allyl chloride, at plant","xx Calcium chloride, from hypochlorination of allyl chloride, at plant","RER","kilogram"],"inventory_sha256":"6e2ed8ce2d3b548744dc5952f325d3f768cc423f76051990096974bec33e160b","metadata_sha256":"7976e18995999d3552a3efe256a42556fd1ecfa491f3fecb3d402a241dfdceaa","reference_outputs":[[1.0,true]]
         }
       }
     },

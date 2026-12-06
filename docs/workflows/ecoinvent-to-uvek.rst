@@ -18557,6 +18557,19 @@ consumers and all 44 downstream inventories identified in the archive.
 `Caucharí–Olaroz operating report, sections 15.5.1 and 18.3.2 <https://www.sec.gov/Archives/edgar/data/1440972/000106299326005797/exhibit99-1.htm>`_,
 `Caucharí–Olaroz feasibility report, section 21.3.2 <https://www.sec.gov/Archives/edgar/data/1440972/000119312518012399/d478086dex9951.htm>`_.
 
+The European calcium chloride output from epichlorohydrin production now
+uses the UVEK coproduct from the same allyl chloride process, not
+calcium chloride from soda production. The source describes a slurry but
+reports its calcium chloride on an active-mass basis. The UVEK model has
+the corresponding positive kilogram and plant boundary. Its allocated
+feedstocks and several wastewater flows are about fifteen percent higher
+per kilogram, and it uses different utility suppliers and incoming freight.
+The UVEK label marks an older inventory that is still usable in the 2025
+release. The rest-of-world link remains open because its sourcing differs.
+`Ecoinvent calcium chloride coproduct documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation>`_,
+`CCaLC inventory manual, European calcium chloride routes <https://www.ccalc.org.uk/downloads/Manual_CCaLC_PVC_V2.0.pdf#page=189>`_,
+`ESU-services, UVEK 2025 inventory update labels <https://esu-services.ch/bafu2025/>`_.
+
 The Caucharí–Olaroz sulfate-removal workbook buys calcium chloride by
 kilogram and records the reverse-osmosis water required to make the
 solution separately. The native UVEK supplier provides dry calcium

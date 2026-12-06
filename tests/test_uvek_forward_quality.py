@@ -4592,6 +4592,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-2d674fadd2e2f6ad", "reject", id="maize-at-harvest-not-dried-grain"),
         pytest.param("bp-8ab1f5d522098eca", "pending", id="organic-pea-harvest-helper-needs-farm-proxy"),
         pytest.param("bp-142d89709609798a", "pending", id="spring-wheat-harvest-helper-needs-farm-proxy"),
+        pytest.param("bp-65a0ab4bcd82b8da", "pending", id="row-epichlorohydrin-calcium-chloride-geography"),
         pytest.param("bp-e13cda86901e7d49", "outside_foreground_scope", id="waste-steel-market-unreviewed-retirement"),
         pytest.param("bp-5628eae0217325fa", "outside_foreground_scope", id="single-stroke-unreviewed-use"),
         pytest.param("bp-4e81495c8b5f7c25", "reject", id="market-for-one-stroke-versus-two"),
@@ -6634,6 +6635,12 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
             2,
             "Transport, freight, rail, diesel, without particle filter",
             "Austrian traction consumption",
+        ),
+        (
+            "bp-9416aed6d9c4fa3f",
+            2,
+            "xx Calcium chloride, from hypochlorination of allyl chloride, at plant",
+            "active calcium chloride",
         ),
     ],
 )
