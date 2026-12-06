@@ -17244,6 +17244,11 @@ to the powerplant. The three CCS power-plant dismantling inventories
 polyethylene and retain their separate landfill demand. All seven links
 preserve the waste mass as a positive treatment demand. The native
 incinerator uses its own moisture, energy recovery and residue model.
+The separate paperboard rows remain blocked. Their scaled quantities
+match the original workbooks, but those rows select municipal
+incineration and describe complete collection and recycling. The
+polyethylene rows do not carry that recycling claim. Do not infer the
+paperboard treatment from the polyethylene mapping.
 `GENESIS 2040 assessment, battery packaging treatment <https://zenodo.org/records/8155003>`_,
 `GENESIS 2050 assessment, battery packaging treatment <https://zenodo.org/records/8250228>`_,
 `Published CLIC archive, power-plant dismantling and aircraft powerplants <https://zenodo.org/records/24278693>`_.
@@ -26106,3 +26111,14 @@ dominated by coal-stove heat and also includes oil, wood and other
 non-gas sources. Neither natural gas nor a single anthracite stove
 represents that modelled mix.
 `BAT4EVER worksheet 0.Ni, rows 201, 280, 324, 341 and 365 <https://zenodo.org/records/12724733>`_.
+
+The European and RoW tubular particleboard links use the native
+European factory-gate board. Both backgrounds use the same German
+survey and the same volume, density and moisture specification.
+The Swiss report describes urea-formaldehyde adhesive in the board
+and uses a melamine-formaldehyde background supply in its inventory.
+That difference is in the model, not the documented board grade.
+The conversion preserves cubic metres. Energy, wood sourcing, inbound
+transport and waste treatment still differ.
+`Rüter and Diederichs, section 3.2.14 <https://literatur.thuenen.de/digbib_extern/dn050490.pdf#page=227>`_,
+`Werner, complementary wood inventories, Tables 15-1 through 15-4 <https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=94>`_.

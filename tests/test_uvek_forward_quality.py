@@ -230,6 +230,29 @@ def test_bat4ever_petrol_purchase_uses_regional_storage_and_stays_scoped():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_tubular_particleboard_preserves_the_published_volume():
+    keys = ("bp-0567557ac4a7bb37", "bp-4337e0f30aa3ea25")
+    demands = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "board_volume"}
+        for key, amount in product(keys, (-2, 2))
+    ]
+    original = foreground(*demands)
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    name = "Tubular particleboard, at plant"
+    for exchange, demand in zip(dataset["exchanges"][1:], demands, strict=True):
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "RER",
+            "cubic meter",
+        )
+        assert (exchange["amount"], exchange["formula"]) == (demand["amount"], "board_volume")
+    assert original.data == before
+
+
 def test_fibreboard_producer_links_keep_the_factory_gate_volume():
     names = {
         "bp-5722bc2b35180a2a": "Fibreboard, hard, at plant",

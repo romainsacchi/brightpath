@@ -10856,6 +10856,7 @@
       }
     },
     "bp-0567557ac4a7bb37": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","GLO","unit"],"inventory_sha256": "e8769a6a42d0e7e8cf5badaa6d164093652d8d217273b0d154cc30fef405a4df","metadata_sha256": "e2d261d517897a53426c9aa006a9d1666dc81ddfb00286afc56fdd0e0390b015","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -10892,10 +10893,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fb43fcf84b34ba729312db7a5a22bd2f0a05bd8ac44e38480d2f409149fd9b17","metadata_sha256": "34c8e6a74e372a3660024b4b3619084e7d2b4d1c40473049474300878d011858","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "tubular particleboard grade and density need confirmation",
       "fingerprint": "1d10877b9d5281292627294db2d426c25cca24e3e7bf659a0533e107360e16a2",
-      "reason": "Both produce tubular particleboard per cubic metre, but use different resin models. The native record does not establish the density or intended moisture grade. Verify the board specification and whether the resin change reflects a different grade or a modeling choice within the same specification.",
+      "reason": "The European ecoinvent particleboard and native UVEK model use the same German survey and the same lightweight extruded board at the factory gate. The source study and the Swiss report define the board as 272 kg per cubic metre at 6 percent water by mass with urea-formaldehyde binder. The exact UVEK inventory matches the report's modelling table, which substitutes a melamine-formaldehyde background resin for the documented urea-formaldehyde adhesive. This is a modelling difference rather than a distinct board grade. The native model uses different upstream energy, wood, freight and waste assumptions. Retain the signed cubic metre without a density factor or downstream delivery. Evidence: https://literatur.thuenen.de/digbib_extern/dn050490.pdf#page=227 (section 3.2.14); https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=94 (Tables 15-1 to 15-4 and exact model check).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 25},"identity": ["tubular particleboard production","tubular particleboard","RER","cubic meter"],"inventory_sha256": "763308610b22c329c3b2c4273180c89e2a9e00cd718d98bcfc507d2457405708","metadata_sha256": "f1c355de433a258a45efd169bb73c3ca9ed82c396b54a63714388031d6b26d11","reference_outputs": [[1.0,true]]
         },
@@ -157212,6 +157213,7 @@
       }
     },
     "bp-4337e0f30aa3ea25": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 5000kW","furnace, wood chips, with silo, 5000kW","GLO","unit"],"inventory_sha256": "e8769a6a42d0e7e8cf5badaa6d164093652d8d217273b0d154cc30fef405a4df","metadata_sha256": "e2d261d517897a53426c9aa006a9d1666dc81ddfb00286afc56fdd0e0390b015","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -157260,10 +157262,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fb43fcf84b34ba729312db7a5a22bd2f0a05bd8ac44e38480d2f409149fd9b17","metadata_sha256": "34c8e6a74e372a3660024b4b3619084e7d2b4d1c40473049474300878d011858","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "tubular particleboard grade and density need confirmation",
       "fingerprint": "8cea308af0feb5d7f586bf0915b008a6f1ab135b319519d5fa828ec9bfe0f8d2",
-      "reason": "Both produce tubular particleboard per cubic metre, but use different resin models. The native record does not establish the density or intended moisture grade. Verify the board specification and whether the resin change reflects a different grade or a modeling choice within the same specification.",
+      "reason": "The RoW ecoinvent particleboard and native UVEK model use the same German survey and the same lightweight extruded board at the factory gate. The source study and the Swiss report define the board as 272 kg per cubic metre at 6 percent water by mass with urea-formaldehyde binder. The exact UVEK inventory matches the report's modelling table, which substitutes a melamine-formaldehyde background resin for the documented urea-formaldehyde adhesive. This is a modelling difference rather than a distinct board grade. The native model uses different upstream energy, wood, freight and waste assumptions. Retain the signed cubic metre without a density factor or downstream delivery. Evidence: https://literatur.thuenen.de/digbib_extern/dn050490.pdf#page=227 (section 3.2.14); https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=94 (Tables 15-1 to 15-4 and exact model check).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 41},"identity": ["tubular particleboard production","tubular particleboard","RoW","cubic meter"],"inventory_sha256": "bf552b67a32ca20eea3b6f87749ba44bd45e06406802d76d1d299872e68d2f76","metadata_sha256": "cd71316946692e55b4069d480c2c5c5df4c5438cb743dac58b3b31718acb2267","reference_outputs": [[1.0,true]]
         },

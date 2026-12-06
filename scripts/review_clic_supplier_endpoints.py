@@ -25,6 +25,13 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    **dict.fromkeys(
+        (("bp-f81d1bb7e5bd73d9", rid) for rid in (4275, 4282, 4299, 4313)),
+        "The original GENESIS battery-pack packaging worksheet routes paperboard to Swiss municipal "
+        "incineration but describes 100% collection and recycling in the same row. Its scaled mass agrees "
+        "with the archive. Confirm which service the authors intend before applying an incineration or "
+        "recycling mapping. The separate polyethylene rows do specify incineration.",
+    ),
     ("bp-80731b3f645aa9b2", 3881): (
         "BAT4EVER worksheet 0.Ni row 267 uses a positive amount against a negative waste-treatment reference. "
         "Other nickel rows use negative quantities with this supplier, as does the matte record for its "
