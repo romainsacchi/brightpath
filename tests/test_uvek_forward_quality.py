@@ -1839,6 +1839,33 @@ def test_mineral_packing_services_are_not_finished_products():
     assert document.data == before
 
 
+def test_lng_import_keeps_shipping_and_storage_on_the_source_energy_basis():
+    reviewed = {"bp-1b083d3dacc5f6c4": "US", "bp-22b67cc32016b3c1": "TT", "bp-61ed77f63bf98b6e": "NG"}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(reviewed, (2, 3.5, 1), strict=True)
+    ]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (f"Natural gas, production {origin}, at long-distance pipeline", "RoE", "megajoule", exchange["amount"] * 36)
+        for origin, exchange in zip(reviewed.values(), inputs, strict=True)
+    ]
+    assert doc.data == before
+
+    unreviewed = ("bp-5f47a79a76605ea6", "bp-b9bedc5cff5bbe50", "bp-c90dbd96f5b1d205", "bp-edfc81b5c64ac6fe")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unreviewed))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    blocked = {i.details["rule_id"] for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"}
+    assert blocked == set(unreviewed)
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [

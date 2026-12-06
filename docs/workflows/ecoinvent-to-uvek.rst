@@ -23010,11 +23010,25 @@ pipeline transport and turbine combustion. It also retains venting with the
 same gas withdrawal and release quantities, and the signed conversion for
 sweet-gas flaring at 36 MJ per cubic metre of the reviewed flare inventory.
 It rejects liquefied natural gas links that switch the country of origin or
-drop tanker freight. Imports that would move seasonal storage outside the
-linked inventory remain pending. The Algerian tanker link to Europe is also
+drop tanker freight. European imports from the United States, Trinidad
+and Tobago, and Nigeria use the corresponding origin-specific UVEK
+import stage. Although its name says long-distance pipeline, these three
+inventories model only LNG and include seasonal storage. The conversion
+uses the source's declared 36 net MJ per standard cubic metre and the
+native energy reference. It does not claim that physical gas volumes at
+different reference temperatures are interchangeable. The EF 3.1 climate
+scores are 18–20% higher and water-use scores 2.9–19.2 times as high in
+the native inventories. Terminal, shipping and upstream supply models
+differ. No helper is needed.
+
+Four other all-LNG routes remain pending. Their native import records
+include seasonal storage but replace part of the shipped gas with
+pipeline or production supply. The standalone evaporation inventory
+would instead omit storage. The Algerian tanker link to Europe is also
 pending because the older UVEK reference uses different gas density and
 heating-value assumptions per cubic metre. See the
 `ecoinvent fuels documentation <https://support.ecoinvent.org/fuels>`_, the
+`ecoinvent change report, section 5.3.3.4 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=73>`_,
 `earlier UVEK gas transport report, Table 3.1 <https://esu-services.ch/fileadmin/download/publicLCI/bussa-2021-LCI%20for%20the%20gas%20distribution.pdf>`_,
 and the `updated UVEK gas supply reports <https://www.bafu.admin.ch/dam/fr/sd-web/9dlKQYinQXmb/reports_lci_crude_oil_natural_gas_plastic.zip>`_.
 
