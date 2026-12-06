@@ -44,6 +44,28 @@ def foreground(*exchanges):
     )
 
 
+@pytest.mark.parametrize("version", ["2025", "2026"])
+@pytest.mark.parametrize(
+    "rule_id,amount",
+    [
+        ("bp-fb36b57c4751ac7d", 2),  # Wafer market
+        ("bp-c7c88174c5f11ce8", 2),  # Sodium hypochlorite market
+        ("bp-ef0d29b6fa71b9c8", -2),  # Swiss mineral oil waste market
+        ("bp-dc3ac2fe6b0e61bf", -2),  # Rest-of-world mineral oil waste market
+    ],
+)
+def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rule_id, amount, version):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    before = deepcopy(doc.data)
+    target = BackgroundContext(TechnosphereProfile("uvek", version, "cutoff"), BIOSPHERE)
+    result = execute_background_migration(doc, target, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == before
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in result.report.issues
+    )
+
+
 def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references():
     keys = (
         "bp-9b5b8f494e27ba44",

@@ -77,6 +77,12 @@ def authored_uvek_review(monkeypatch, request):
     monkeypatch.setattr(migration, "_plan_background_migration", plan_authored)
     monkeypatch.setattr(execution, "forward_uvek_contexts", lambda source, target: ())
     legacy_authoring_steps = {
+        "test_uvek_deferred_naocl": ("review_uvek_deferred_naocl", "apply_deferred_naocl_review"),
+        "test_uvek_deferred_wafer": ("review_uvek_deferred_wafer", "apply_deferred_wafer_review"),
+        "test_uvek_deferred_waste_markets": (
+            "review_uvek_deferred_waste_markets",
+            "apply_deferred_waste_markets_review",
+        ),
         "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
         "test_uvek_heat_38_corrections": (
