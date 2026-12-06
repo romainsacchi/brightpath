@@ -13165,6 +13165,22 @@ halocarbon. It supplies no evidence about the actual extinguisher charge.
 `UPM, uncoated woodfree paper for manuals and laser printing <https://prod-upmpaper.solitaonline.fi/siteassets/images/products--services/paper-catalog/public/upm_office_presentation_en_230906.pdf>`_,
 `Federal Office for the Environment, HFC-152a chemical identity <https://www.bafu.admin.ch/en/aerosol-dispensers>`_.
 
+European and Rest-of-World recycled newsprint production now reuse the
+Swiss UVEK newsprint mill at medium confidence. Both source references
+and the native model make newsprint from deinked recovered paper and
+some primary wood. The Rest-of-World record uses the European mill
+technology with different upstream suppliers. The conversion keeps
+the kilograms and mill-gate boundary. The Swiss model uses a different
+fibre mix, electricity and residue treatment. Supplier-only EF 3.1
+comparisons show much lower land use and freshwater eutrophication,
+mainly because of differences in forestry and coal-mining residues.
+This is a product match, not a like-for-like regional impact estimate.
+The two delivered newsprint markets are not approved for that same
+substitution. They include a separate virgin-newsprint supply share
+and finished-product distribution.
+`Swiss newsprint inventory and deinking process <https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/>`_,
+`Perlen Papier, recycling and deinking <https://www.perlen.ch/en/sustainability/recycling-cycle/>`_.
+
 Four Rest-of-World woodfree paper producers copy their corresponding
 European formulations. Keep coated and uncoated grades separate, and
 preserve whether the mill makes pulp on site or buys it. The exact

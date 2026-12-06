@@ -3140,10 +3140,11 @@
       }
     },
     "bp-0108b04cda1a4de0": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "newsprint",
       "fingerprint": "99f4052458fb1b4bc0f8f0056ca4210fcb7f548e29517b7cc594ac93fb158635",
-      "reason": "The source mill makes deinked pulp from recovered newspaper. UVEK uses a broader recovered-paper input and models a Swiss newsprint mill. The regional fibre supply and energy still need to be reconciled.",
+      "reason": "Both unit processes supply recycled newsprint at the mill gate in positive kilograms. The source uses deinked newspaper and virgin wood. The native Swiss plant deinks a broader recovered-paper feed and uses a different raw wood mix, grid, mill fuels, incoming freight and residue treatment. The rest-of-world record copies the European mill process with regionalized upstream inputs. Use this as a medium-confidence mill-gate material proxy, without changing the amount. This does not extend to virgin-grade newsprint or a delivered regional market. The supplier-only EF 3.1 screen shows large land-use and freshwater eutrophication changes driven mainly by background forestry and mine-residue models. Do not treat the inventory results as interchangeable. Evidence: exact local ecoinvent 3.12 and UVEK 2025 inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (Swiss newsprint production and deinking); https://www.perlen.ch/en/sustainability/recycling-cycle/ (Swiss mill, recycled graphic paper and deinking).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 105},"identity": ["paper production, newsprint, recycled","paper, newsprint","RoW","kilogram"],"inventory_sha256": "3a755d5987195b4c04cd90d1b324a4542e38f78af67b74ea7e065dc6cc052f03","metadata_sha256": "e70a4ef419912d5dcf9536ef1a394130f519de6b348cb7aabbaf92c41a56c16e","reference_outputs": [[1.0,true]]
         },
@@ -114522,10 +114523,15 @@
       }
     },
     "bp-3115b728b66597a2": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":161,"production":1,"technosphere":130},"identity":["paper production, newsprint, virgin","paper, newsprint","RoW","kilogram"],"inventory_sha256":"8b55ec9801f448df01077549fc40e297463fc46d91f830666b58d60fd1f3a9d6","metadata_sha256":"ba49d1313f55188fd42bd85dc87c542d6c02fcac189bdcc8b56ce7f40059c29f","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":104,"production":1,"technosphere":105},"identity":["paper production, newsprint, recycled","paper, newsprint","RoW","kilogram"],"inventory_sha256":"3a755d5987195b4c04cd90d1b324a4542e38f78af67b74ea7e065dc6cc052f03","metadata_sha256":"e70a4ef419912d5dcf9536ef1a394130f519de6b348cb7aabbaf92c41a56c16e","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":70,"production":1,"technosphere":31},"identity":["paper production, newsprint, virgin","paper, newsprint","CA-QC","kilogram"],"inventory_sha256":"57d4e600f1a53e8a978dd70b3b4d827989dc12c6f1bb24cec267cba0db491081","metadata_sha256":"f9256881fb4391a461ceff1fb02ad1c874d502502ebb08000bd053bee5ea7b91","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "newsprint",
       "fingerprint": "24f825db2593965f871931523ef6d2e29d9bb0e75760fb51bfd01cc515e98d97",
-      "reason": "The source delivers newsprint from a regional market. The proposed Swiss producer relies on recovered fibre. Confirm the supplied fibre mix, regional coverage and delivery before applying this proxy.",
+      "reason": "The source supplies delivered mixed newsprint. It combines regional recycled and virgin-grade production and adds road and rail freight, with sea freight in the rest-of-world market. The target is one Swiss recycled-newsprint mill, not a delivered market. It uses some primary fibre but does not represent the separate virgin-grade supplier mix or customer delivery. Do not replace the whole delivered basket with one mill. Evidence: exact local ecoinvent 3.12 market and UVEK 2025 mill inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (Swiss newsprint production and deinking); https://www.perlen.ch/en/sustainability/recycling-cycle/ (Swiss mill, recycled graphic paper and deinking).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for paper, newsprint","paper, newsprint","RoW","kilogram"],"inventory_sha256": "77615b94a92587b448a366353750961bb9a4f6fef261cfda7c195e5877be6c65","metadata_sha256": "5690e9722639cf2a5b6c5ade3f055a2bd13806788ab7b97a6baecf9429d70f98","reference_outputs": [[1.0,true]]
         },
@@ -278942,10 +278948,11 @@
       }
     },
     "bp-759094c19f69f9af": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "newsprint",
       "fingerprint": "b2386569268302de3d0c59eafafff13f87d011356f0d500cc74a722701cfa049",
-      "reason": "The source mill makes deinked pulp from recovered newspaper. UVEK uses a broader recovered-paper input and models a Swiss newsprint mill. The regional fibre supply and energy still need to be reconciled.",
+      "reason": "Both unit processes supply recycled newsprint at the mill gate in positive kilograms. The source uses deinked newspaper and virgin wood. The native Swiss plant deinks a broader recovered-paper feed and uses a different raw wood mix, grid, mill fuels, incoming freight and residue treatment. Use this as a medium-confidence mill-gate material proxy, without changing the amount. This does not extend to virgin-grade newsprint or a delivered regional market. The supplier-only EF 3.1 screen shows large land-use and freshwater eutrophication changes driven mainly by background forestry and mine-residue models. Do not treat the inventory results as interchangeable. Evidence: exact local ecoinvent 3.12 and UVEK 2025 inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (Swiss newsprint production and deinking); https://www.perlen.ch/en/sustainability/recycling-cycle/ (Swiss mill, recycled graphic paper and deinking).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 55},"identity": ["paper production, newsprint, recycled","paper, newsprint","Europe without Switzerland","kilogram"],"inventory_sha256": "5c08940848a0ed8c803095605509818c802e72fd3cce8b284ee9688a5dac8ad3","metadata_sha256": "536839ebffe8a910ec9973e527c58184a2b0ae72cfa48c2a6dc0de88d6f50d71","reference_outputs": [[1.0,true]]
         },
@@ -508818,10 +508825,15 @@
       }
     },
     "bp-db378a3c15d309de": {
-      "disposition": "pending",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":76,"production":1,"technosphere":45},"identity":["paper production, newsprint, recycled","paper, newsprint","CH","kilogram"],"inventory_sha256":"8a150981a1a4e700f97b1689b48aaa3caa033147e08f6ab4f37490762be86a6a","metadata_sha256":"8809e4abf0e04cf7d4c2fb5dd821f19b89f9b254fcb9ca2be6b6060b103b92cf","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":101,"production":1,"technosphere":26},"identity":["paper production, newsprint, virgin","paper, newsprint","RER","kilogram"],"inventory_sha256":"ea3fb91a39b93863fee71dd6284294598fc38eaf7ea0ec0e393ce03b57a267e5","metadata_sha256":"5c3e2be6ffd0bd563c7a33d2b64e1702344520c1ce08b9ec550cd38c1068d175","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":104,"production":1,"technosphere":55},"identity":["paper production, newsprint, recycled","paper, newsprint","Europe without Switzerland","kilogram"],"inventory_sha256":"5c08940848a0ed8c803095605509818c802e72fd3cce8b284ee9688a5dac8ad3","metadata_sha256":"536839ebffe8a910ec9973e527c58184a2b0ae72cfa48c2a6dc0de88d6f50d71","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "reject",
       "family": "newsprint",
       "fingerprint": "9cf9413ad138cd659142de7e168d907a8a982f8627f3a8828ce84c4fed9356ee",
-      "reason": "The source delivers newsprint from a regional market. The proposed Swiss producer relies on recovered fibre. Confirm the supplied fibre mix, regional coverage and delivery before applying this proxy.",
+      "reason": "The source supplies delivered mixed newsprint. It combines regional recycled and virgin-grade production and adds road and rail freight, with sea freight in the rest-of-world market. The target is one Swiss recycled-newsprint mill, not a delivered market. It uses some primary fibre but does not represent the separate virgin-grade supplier mix or customer delivery. Do not replace the whole delivered basket with one mill. Evidence: exact local ecoinvent 3.12 market and UVEK 2025 mill inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (Swiss newsprint production and deinking); https://www.perlen.ch/en/sustainability/recycling-cycle/ (Swiss mill, recycled graphic paper and deinking).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for paper, newsprint","paper, newsprint","RER","kilogram"],"inventory_sha256": "5fcfa1ea3a4f1a2230b17a0831af1afa67e08e52b59067e7d08f084dfce39a09","metadata_sha256": "fa6c548bec02536d00e8730fc3f9bf9e79405e5829c28da39968e15e6729b74a","reference_outputs": [[1.0,true]]
         },

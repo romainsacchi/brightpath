@@ -1143,6 +1143,29 @@ def test_woodfree_and_melamine_paper_keep_grade_and_mill_boundary():
     assert [exchange["amount"] for exchange in mapped] == list(range(1, len(suppliers) + 1))
 
 
+def test_recycled_newsprint_matches_at_mill_gate_without_approving_delivered_markets():
+    producers = {"bp-759094c19f69f9af", "bp-0108b04cda1a4de0"}
+    markets = {"bp-db378a3c15d309de", "bp-3115b728b66597a2"}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    source = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.75} for key in sorted(producers)))
+    before = deepcopy(source.data)
+    mapped = execute_background_migration(source, TARGET, provider, policy)
+    assert mapped.succeeded and source.data == before
+    assert [
+        (exc["name"], exc["location"], exc["unit"], exc["amount"]) for exc in mapped.value.data[0]["exchanges"][1:]
+    ] == [("Paper, newsprint, at plant", "CH", "kilogram", 2.75)] * 2
+
+    source = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.75} for key in sorted(markets)))
+    blocked = execute_background_migration(source, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is source and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    } == markets
+
+
 def test_generic_suppliers_do_not_replace_recycled_paper_or_styrene_route_toluene():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     keys = {"bp-3873ccb2d814eea8", "bp-9268829344340d0d", "bp-a66e75548a7e148b"}
