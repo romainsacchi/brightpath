@@ -9621,6 +9621,16 @@ the UVEK 2025 audit with its dependencies.
 `RAWCLIC aluminium workbook, heavy oil and hazardous waste exchanges <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute inventory, regional and global product sheets, rows 44 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
 
+Only two published Chinese aluminium-refining exchanges (4370 and 4371)
+can use the native chrysotile plant in place of the delivered market.
+They keep their recorded amounts and every other foreground exchange.
+Customer delivery is material per kilogram of chrysotile but, at these
+two doses, contributes less than 0.01% of the impact of the electricity
+purchase alone in each screened EF 3.1 category. The general market
+remains blocked. This screen does not assess direct fibre exposure or
+occupational health.
+`RAWCLIC aluminium workbook, PR9_Al_CN rows 57 and 78 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 Eleven additional heavy oil and eleven hazardous-waste exchanges in
 the regional bauxite, alumina, anode and ingot inventories use those
 same suppliers. Seven other exchanges match the International Aluminium

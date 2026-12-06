@@ -1386,6 +1386,44 @@ def test_regional_refinery_distillates_keep_the_named_cut_at_the_refinery_gate()
     assert doc.data == original
 
 
+def test_clic_chrysotile_reuses_the_plant_only_for_the_two_published_aluminium_exchanges():
+    key = "bp-7ebbb21cbb5b6425"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    assert decision["confidence"] == "medium"
+    alternatives = decision["native_alternative"]
+    assert {a["foregrounds"][0]["code"] for a in alternatives} == {"rawclic-reviewed-0046", "rawclic-reviewed-0047"}
+    assert {a["exchange_match"]["amount"] for a in alternatives} == {8.999999999999999e-05, 0.00011}
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for approval in alternatives:
+        (owner,) = approval["foregrounds"]
+        fields = ("name", "reference product", "location", "unit")
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        exchange = {**rule(key)["source"], "type": "technosphere", **approval["exchange_match"], "custom": "preserve"}
+        dataset = {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+        }
+        doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+        before = deepcopy(doc.data)
+        outcome = execute_background_migration(doc, TARGET, provider, policy)
+        assert outcome.succeeded, outcome.report.to_json()
+        assert len(outcome.value.data) == 1
+        link = outcome.value.data[0]["exchanges"][1]
+        assert tuple(link[f] for f in fields) == tuple(approval["target_witness"]["identity"])
+        assert (link["amount"], link["custom"]) == (exchange["amount"], "preserve")
+        assert doc.data == before
+
+        changed_amount = doc.replace(
+            data=[{**dataset, "exchanges": [dataset["exchanges"][0], {**exchange, "amount": exchange["amount"] * 2}]}]
+        )
+        changed_owner = doc.replace(data=[{**dataset, "code": "unreviewed-aluminium"}])
+        for unreviewed in (changed_amount, changed_owner):
+            blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+            assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+            assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     approved = {
