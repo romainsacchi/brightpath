@@ -1867,6 +1867,43 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
+    cases = (
+        ("bp-a45f636175b4b6da", "Anode, lithium-ion battery, graphite, at plant", "CN", 0.4011),
+        ("bp-487660780788dc2f", "Separator, lithium-ion battery, at plant", "CN", 0.053655),
+        ("bp-e6c0494c59f30a9a", "Polyethylene, LDPE, granulate, at plant", "RER", 0.07329),
+    )
+    identity = {
+        "name": "battery cell, li-ion supply",
+        "reference product": "battery cell, li-ion",
+        "location": "GLO",
+        "unit": "kilogram",
+    }
+    exchanges = [{**identity, "type": "production", "amount": 1}]
+    exchanges.extend({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    owner = {**identity, "code": "2248e649f79f5c2687f06b4fc254b503", "exchanges": exchanges}
+    doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    moved = execute_background_migration(doc, TARGET, provider, policy)
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, location, "kilogram", amount) for _, name, location, amount in cases
+    ]
+    assert doc.data == before
+
+    unrelated = doc.replace(data=[{**owner, "code": "unreviewed-battery-cell"}])
+    blocked = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unrelated and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in blocked.report.issues
+        if issue.details.get("disposition") == "outside_foreground_scope"
+    } == {key for key, *_ in cases}
+
+
 def test_lmo_cell_and_finished_cathode_keep_distinct_boundaries():
     cases = (
         ("bp-197e33c3bd9a8c05", "Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant", 0.8),
@@ -9328,7 +9365,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-306e342d86e38934", 2, "Power supply unit, at plant", 1),
         ("bp-3048233792ab5feb", 2, "Transport, freight, rail", 30),
         ("bp-c0d7c6c294f74d24", 2, "Polyethylene, LDPE, granulate, at plant", 8),
-        ("bp-e6c0494c59f30a9a", 2, "Polyethylene, LDPE, granulate, at plant", 7),
+        ("bp-e6c0494c59f30a9a", 2, "Polyethylene, LDPE, granulate, at plant", 8),
         ("bp-dc15e7975dcb2364", 2, "Polyethylene, LDPE, granulate, at plant", 7),
         ("bp-a4bc31958488c3a2", 2, "Polyethylene, LDPE, granulate, at plant", 7),
         ("bp-34edf668d9203c6d", 2, "Polyethylene, LDPE, granulate, at plant", 8),
