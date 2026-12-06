@@ -1,5 +1,154 @@
 {
   "decisions": {
+    "bp-3e18b3af2fd06dd1": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 27},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","RoW","kilogram"],"inventory_sha256": "b703eab5c4b6fd3d5926fb5b35499c83b570a7ede41716fb2b3c4a957aa6ca35","metadata_sha256": "2ba51b2ccac39639e3d475f11a220355cf347b62fa8f52b7d3feb071e7dee50f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 16},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","IAI Area, Gulf Cooperation Council","kilogram"],"inventory_sha256": "0b1fca01a634f29057c7226b38a1062f9e32d50d564382438cb469f645f39f4c","metadata_sha256": "c282a0cc3c388b2369b90f937570dabd19d7239fbdb355545eeb6a1421c558f2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 19},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","CN","kilogram"],"inventory_sha256": "846ca208c43e82456e8fdf795d0c3368bb289e0652854c0687717dda6913b8ee","metadata_sha256": "84f6fe905ab71fdc6f34b38f923a86f33aa0dc8c9b6eac51ef8016dc3dce6b99","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","IAI Area, South America","kilogram"],"inventory_sha256": "e0125fcd52440ddc585d9894e5cfece0e784015a87bb9c91beaaf137a3ea5b53","metadata_sha256": "4ba7ed297bed618338531723c397b927b8a6a1d546b6275c8ac126710601be74","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 18},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","CA","kilogram"],"inventory_sha256": "763ac46fe25766d43ea2ec2e5ccf0e41b74f4dedfa6a89d806a2cd48624bc6c6","metadata_sha256": "bfd4dcd7cd4ffd84bfd10050e137e8f4f130d1e332c4119576d6546e955de3bc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","UN-OCEANIA","kilogram"],"inventory_sha256": "d0f0b9ff532b5accdb4c9ce5cb71d7b018b0c71dabe0a7a6354c7aa4587c270f","metadata_sha256": "b7b73f67759f2b9783de85f6d99ecb9f7b8b1b2d475305ab5cf85f37f2c1b4a5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","IAI Area, Asia, without China and GCC","kilogram"],"inventory_sha256": "5dd571bb56566c820b0e8a81bdba47b89d5b0bf57a924f75b4984aeebf51259b","metadata_sha256": "f857997c8cf76ad1aca569cf8a49ec87fb0068e1c473103096c7f5cc99199d53","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 20},"identity": ["aluminium production, primary, ingot","aluminium, primary, ingot","IAI Area, Western and Central Europe","kilogram"],"inventory_sha256": "14644c01dd9068e07eaa2267baab20e394d1075d58ef0896357e639b2cef5e62","metadata_sha256": "98589810d27ef15aaecd830dc14bd160590e2f3eec54eb65d525c1e10bd337bd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "6f3e37e0c3f3580d1a3283318c33bb85fe9433e0716ea2afa5ade4512e69849d","metadata_sha256": "d6eb90cad77f81932514587075a6c48f9eb9476889dc00a2254d5e6c62fc6658","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 18},"identity": ["Aluminium, primary, liquid, at plant","Aluminium, primary, liquid, at plant","RER","kilogram"],"inventory_sha256": "8746488f08c668228ad96060020870638d11f1ca4ef3392ce14d3d18444e4d41","metadata_sha256": "c088c3f69ea38f6033947b88867c73a7dd259f13b48c6197cedf7211a0cbf584","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "European cast-house production does not supply the North American ingot market",
+      "fingerprint": "98530bfd50e919021841df8e48c45c4a778cedf8ab8255db4a1de650b11b6e21",
+      "reason": "Both supply a positive kilogram of primary aluminium ingot. The North American market includes Canadian supply and several international imports, plus road, rail, sea and inland-waterway delivery. The UVEK candidate is a single European production mix ending at the cast-house gate. The region and industrial electricity mix are material to primary aluminium electrolysis. Neither the European gate inventory nor a generic global metal proxy preserves the specific regional consumption mix and delivery. Keep separate approvals for European production and other aluminium markets unchanged. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 signed references and directly linked local inventories. | https://www.aluminum.org/sites/default/files/2022-10/102.1_EPD_AA_Primary_Ingot.pdf (North American supply, imports and producer geography). | https://international-aluminium.org/landing/aluminium-carbon-footprint-faqs/ (regional electricity and primary metal boundaries).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for aluminium, primary, ingot","aluminium, primary, ingot","IAI Area, North America","kilogram"],"inventory_sha256": "7228b6870a3933b65337fdf095d3f4f744dfeeca7123fc99392e3a5f90dcbd3d","metadata_sha256": "d883fc47e3cb0af1507415824c3d1db128e5023134c7a464d926d4732b837bbf","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 17},"identity": ["Aluminium, primary, at plant","Aluminium, primary, at plant","RER","kilogram"],"inventory_sha256": "53207f3ef6cc5a7c4c65c6f26ea8812a744a465065a953a9c25904a9613140a8","metadata_sha256": "9c2da65149859c157127c43de436593efcfa8f345ad68d300fa29877a2ab4946","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-c2d08833986ab3cf": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for building machine","building machine","GLO","unit"],"inventory_sha256": "dbfd0f076e25e257667fc31f0d68733f240abfe8ede120ce2ee34b0599bacbbe","metadata_sha256": "7c63e0a16e1daf58ad2936deb97e65e75dd9fd54c6bcf77a0112dd558aacb5e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["Building machine","Building machine","RER","unit"],"inventory_sha256": "c58c95bdbc64d67ade18d74c102ffee8e6eab8eaf385c97a5986b86b30be1da5","metadata_sha256": "ce5ac419415b11d613811fd7c8fc13b624d020b96f9002451ae7b7e62535593e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 18},"identity": ["Diesel, at regional storage","Diesel, at regional storage","CH","kilogram"],"inventory_sha256": "d46d30106019cb0e4e2ff580968fb1173b170ce914fd90273f776811755044ee","metadata_sha256": "2f0580485ca25dee797c96e2c60b0f687806f9023c07f00684036bfc5949f453","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Lubricating oil, at plant","Lubricating oil, at plant","RER","kilogram"],"inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e","metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 4},"identity": ["Propane,butane, burned in boiler condensing modulating 50kW","Propane,butane, burned in boiler condensing modulating 50kW","CH","megajoule"],"inventory_sha256": "65ea52bf002c5bcee778f129a7a2505ec009255f2b4eacb7b1b02cbfcf00d62d","metadata_sha256": "fb3b26bdd79ace64ba5e3d69e8b96a90432188abf2e52b5fff549472c51bab3c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "diesel machinery does not preserve specified propane combustion",
+      "fingerprint": "5ad603d6b3fd9b52e2ac117758dccdf31565bd2b62bc3d9e8bc570acf7416c89",
+      "reason": "Both links model operation of a building machine per megajoule of fuel, with machine, lubricant and exhaust included. The source specifies propane and LPG off-road exhaust. The candidate burns diesel and models Swiss diesel machinery with diesel-specific emissions and particulate controls. Matching the energy unit and machine type does not preserve the purchased fuel or exhaust. The native LPG boiler is stationary heat, not machine operation; using it as a direct mapping would also omit machine operation and the applicable engine exhaust. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 signed references and directly linked local inventories. | https://iir.umweltbundesamt.de/2026/appendices/appendix2.3-hm-from-mobile-sources (fuel-specific non-road emission factors).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 24},"identity": ["propane, burned in building machine","propane, burned in building machine","GLO","megajoule"],"inventory_sha256": "3dd91c4c80ce8dc62c00bfba6e74642bf3ff241236f90e4f2849c52d2b99043b","metadata_sha256": "d1649b1fd5a2e0643f7efd8c9a9a8d0bbbaae04aa21eda0ce1c4b5382d5ce83e","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-7a3bce81ec325a28": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 114},"identity": ["liquid crystal display production, minor components, auxilliaries and assembly effort","liquid crystal display, minor components, auxilliaries and assembly effort","GLO","kilogram"],"inventory_sha256": "7fbfbe46be18bc972a383e1bdc5f7703b81e0d8751a3f2eb29814302e01b3e4a","metadata_sha256": "87b4667c15b68bfae01a0e82d22ca77b2e790a12dedbf76c136d3d81bae12d8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for backlight, for liquid crystal display","backlight, for liquid crystal display","GLO","kilogram"],"inventory_sha256": "b7aa7291d5dbf6b46dd22b4a96be082690d6db24dc6485edaaad8d961aba00f6","metadata_sha256": "293bb69a45db140ee9f7d30ef3aafd4b30949cc70dbef96bd259f24265c95857","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["market for copper, cathode","copper, cathode","GLO","kilogram"],"inventory_sha256": "d975fe76648f33d9ff210ab5e9920ecff9fa8750d31fee519a3d1f4971dfe6d8","metadata_sha256": "04370149325a5078fa3d150f04f2522ea2511e2ee988d9036c14726028933ad4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for glass, for liquid crystal display","glass, for liquid crystal display","GLO","kilogram"],"inventory_sha256": "8ca1ddb726e2e4cf3a9668502080b44adf82c47715937583299ba6e3d50ffc46","metadata_sha256": "d7b817e701c835ff3e50a4a624c72aa537e3b80eb3d17671af539754673338dd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for injection moulding","injection moulding","GLO","kilogram"],"inventory_sha256": "7f1b1b975911504b235b475ba91ef9b7436ee34d73eb8b1ca673e1a56d42a0e0","metadata_sha256": "67811e13d5102bf7f3f734c24cf67e3b857af291aef58438bafd45f61c82ee82","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for integrated circuit, logic type","integrated circuit, logic type","GLO","kilogram"],"inventory_sha256": "06b4235520fc80400ed514e4ad02e2cef9136cfa8a86ed010ecd11e6f5d277f3","metadata_sha256": "eba23e37c307b6fcb7fb8a2c57f944e2fca25eb57ade04c52e077048f3f96ece","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for liquid crystal display, minor components, auxilliaries and assembly effort","liquid crystal display, minor components, auxilliaries and assembly effort","GLO","kilogram"],"inventory_sha256": "9f3714ce30f95fa3ed6f9b06abcddae155196196da5cf183cb663955c51f7d3f","metadata_sha256": "92815769e4d574daaefc617fe31b36810e86a248d7b5ba866982239bc50da1d0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for nylon 6","nylon 6","RER","kilogram"],"inventory_sha256": "6c9108a1d24e9921411576ead4c71427edfc254120840929b96ac30b87c5c8f8","metadata_sha256": "e2c3ff681cc97811958b4a01f49077f447fc5bcb76bd88b39fe48726ff8d9954","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for nylon 6","nylon 6","RoW","kilogram"],"inventory_sha256": "65bb803276bca70673d8a3eee4add20acb64db65c8c2a606e0ae629c7720cab2","metadata_sha256": "35c7d452094e0e67902f8dd797a1f24062e4e8a4d71d2a03598070ef15093c6b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for polycarbonate","polycarbonate","RER","kilogram"],"inventory_sha256": "5ded7615a40ea29d3a99aefa4b9057646929c9b72f586d1b4c1631707624ae95","metadata_sha256": "363dc3a1dd87a55b2ac70ccec884a9f7c382fd520ae97e26f349ac00b442c3e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for polycarbonate","polycarbonate","RoW","kilogram"],"inventory_sha256": "59d860bbea68c8a185b3e49763b2143d410742c14f1deaa5befc68b2acd10421","metadata_sha256": "79862f99a750e3f0fd545f7499e0ac398b9ea844e19b83d13babb6a274316345","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, surface mounted, unspecified, Pb containing","printed wiring board, surface mounted, unspecified, Pb containing","GLO","kilogram"],"inventory_sha256": "dd33cfa73d6f885a480c55cb6c129273344306e1c258a6cda408573dd08e4b85","metadata_sha256": "dceeec0734c44e1e961d0d86c81a5f48d86bff971ab95176146f586b7c9197e9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, surface mounted, unspecified, Pb free","printed wiring board, surface mounted, unspecified, Pb free","GLO","kilogram"],"inventory_sha256": "c24626763cce1ac1f23a90bc360ab31fa92c2c5ef0ed3e5302f304e6733ba78f","metadata_sha256": "0e5cc2662a43a3f29dde245d60df0444c86099aac3ba5ab296e7e525de058d60","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, through-hole mounted, unspecified, Pb containing","printed wiring board, through-hole mounted, unspecified, Pb containing","GLO","kilogram"],"inventory_sha256": "4a9089dd93552cd3c19039401ef42a49f8d65bf33af4ec5c2dce134dfe9339bf","metadata_sha256": "d21dffb7bce118becd6a396295969afd5ab98940cfac11b1b64f66cc8b717dfa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for printed wiring board, through-hole mounted, unspecified, Pb free","printed wiring board, through-hole mounted, unspecified, Pb free","GLO","kilogram"],"inventory_sha256": "6fa66237568c69fdf7ec328aaa3d1e66aaa1ae11409288c938bb9ada3065f18b","metadata_sha256": "60d6a51a671c179251cf3f52ed5ddb624aa5b68555596458898d882ec2aeb69f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for section bar rolling, steel","section bar rolling, steel","GLO","kilogram"],"inventory_sha256": "50abb308777bb16feb576fdfb6d7cdd0eefa1d7c9067bc733515577c21fde57e","metadata_sha256": "04c88f25367e53c11127bfb6c0282e985db3a2d60a45abea60862706abab2fc3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sheet rolling, copper","sheet rolling, copper","GLO","kilogram"],"inventory_sha256": "b88ea8a902e0fab2c2e18b7783600337152788e4b8dd1500c562b39788e92dcc","metadata_sha256": "7dadbc63cb20e826df8809a2866da8d3cb4b50d07f5520dd1cbca5af404fa21b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sputtering, indium tin oxide, for liquid crystal display","sputtering, indium tin oxide, for liquid crystal display","GLO","cubic meter"],"inventory_sha256": "875e7dd5ee40bc22aca558152c541da9aad11e9f71bb512fb09c82062a927f5f","metadata_sha256": "bf062f3e492c4544d62cefcccc07000bd26511ef9e08b647ff05b552d92a82c9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, chromium steel 18/8, hot rolled","steel, chromium steel 18/8, hot rolled","GLO","kilogram"],"inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22","metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for synthetic rubber","synthetic rubber","GLO","kilogram"],"inventory_sha256": "ba656cdc0ccff4e68972e0043cf128ffc80e423f23233618c9d7a20a64cbfd36","metadata_sha256": "c6dd20fa0543ccda70ae411fde95e1d583749e7760d1a125dc4a3269a3f30a16","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 49},"identity": ["Assembly, LCD module, at plant","Assembly, LCD module, at plant","GLO","kilogram"],"inventory_sha256": "e1da6950113fc6902a3b6b023918bf6738185b33a092640cce99ff03be6727bf","metadata_sha256": "f8c7c10743e2b5200b525d7486ccfae06b9b1f2b5cff76b01f94ef6afa0384f3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 32},"identity": ["Backlight, LCD screen, at plant","Backlight, LCD screen, at plant","GLO","kilogram"],"inventory_sha256": "a5cc4c1f3e895b7c35358bfccf0954f2e9078e279af7077461d39559353f9335","metadata_sha256": "ac1ca293327ebf13b5e2e2f002c6a74715e643992c7f1f401fcbd8d670a1d858","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Chromium steel 18/8, at plant","Chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc","metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["Copper, primary, at refinery","Copper, primary, at refinery","GLO","kilogram"],"inventory_sha256": "4302ff288c1f634897a7d1858705d24c229afdf2e4984d138061557869904232","metadata_sha256": "2d7356e9356e1fea76a43de7fec75ca4b5f6861ef09a0672cffcf3112147598c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 17},"identity": ["Injection moulding","Injection moulding","RER","kilogram"],"inventory_sha256": "f09114a18d1501db8dbc9d87b512627b090ba7dfe59889afd85661de198f2f3e","metadata_sha256": "e3b9274c37f0f0775f3a88d793be84910ab1e954c6703cc62d6d4a87af284cf0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 18},"identity": ["Integrated circuit, IC, logic type, at plant","Integrated circuit, IC, logic type, at plant","GLO","kilogram"],"inventory_sha256": "94a70610a51983aaa1669ed0ae24ef0b934537c3a587217874e13616cc87b7de","metadata_sha256": "a4928f240a9c40776539431137324b2fab4ea3a00163a704c51eb3ac19bc74d7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 26},"identity": ["LCD glass, at plant","LCD glass, at plant","GLO","kilogram"],"inventory_sha256": "37e5d331945c5976867b0ede35d219ea32648474e1fb6e2b0c0a41bda4b98ed3","metadata_sha256": "4d697a88c5aa19738bffa24268884858ecdf33e89ba4cfaea4cfcf9a17624476","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 139,"production": 1,"technosphere": 8},"identity": ["Nylon 6, at plant","Nylon 6, at plant","RER","kilogram"],"inventory_sha256": "6bcd7488d2f2a4a553e4c65c81bbf81631306bbb6d327a25d237215f672b1e9d","metadata_sha256": "5a149fc66e220b4708e20a4b71cf66e89dc4c53537670a15091bfd6d375625a3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Polycarbonate, at plant","Polycarbonate, at plant","RER","kilogram"],"inventory_sha256": "04b947f7a3e70ac6432c4aa7d7ea3a932adcf0b23475f4b9535c6fd3eccb6732","metadata_sha256": "43b016b65a9e9455c78cb460f2af5199ffa48c3d2e4a05e58c4cef0f258dbfb7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Printed wiring board, mixed mounted, unspec., solder mix, at plant","Printed wiring board, mixed mounted, unspec., solder mix, at plant","GLO","kilogram"],"inventory_sha256": "7baf8370031a9a11efb0a783e17644839341ab2879e9aec247adf87c40c30530","metadata_sha256": "bb0885f0f641784dbc7d081a591aa3d7b6e1ce6939b9e67b87d560791fb2bef8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Section bar rolling, steel","Section bar rolling, steel","RER","kilogram"],"inventory_sha256": "5dacdbbf2f679ed62816f5b2b5ab8b0bd12ba78dc2c1b507cfe7c20f643c066d","metadata_sha256": "fa1853c073936cf813ee5d86318859cba1410288009397a67b3c0dd097ad5ffd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 15},"identity": ["Sheet rolling, copper","Sheet rolling, copper","RER","kilogram"],"inventory_sha256": "4e7b1d3a846f9d0e8dacbe213391a8df4cb0e188ef6cd96b82c247a9a5ed22ce","metadata_sha256": "6fb05cfa5e9e68cbabd4dc238573214b35c53a24a38172b4b7c6d225c8dad957","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Sputtering, ITO, for LCD","Sputtering, ITO, for LCD","RER","cubic meter"],"inventory_sha256": "0ae7352e11da077f9edc1b11f7f5f591d46c28d71057640e36cbbe7b93c0ef8e","metadata_sha256": "f03376594834dbf8cfb99e59cfedf1c0f8c50ed57d7a314fb5fbb7f645f35938","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same unmounted TFT-LCD module at factory gate",
+      "fingerprint": "b38a507c04cf3d63d1a0ef953baed70dd89f1f4880798c346646a397b0a8a9f6",
+      "reason": "The name unmounted refers to the module before it is built into a monitor. The exact 3.12 source already purchases the full module assembly effort in a separate input; it is not an unassembled kit. The UVEK module includes the equivalent assembly step and the same legacy 15-inch TFT-LCD bill of materials. The major backlight, glass, logic circuit, polymers and combined populated-board masses match. UVEK uses revised electricity and process energy, upstream materials and board mix, and its own direct-emissions and wastewater accounting. Map one kilogram to one kilogram as a legacy module proxy, without adding assembly again or using it for a complete monitor, a modern display design or a mobile panel. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 signed references and directly linked local inventories. | https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (sections 8.5.14–8.5.17 distinguish assembly, module and complete monitor).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 19},"identity": ["liquid crystal display production, unmounted","liquid crystal display, unmounted","GLO","kilogram"],"inventory_sha256": "905645c91e5f4ef264ed525792abaab691b7feded34106f87e0ede4dd9688315","metadata_sha256": "d79430f0c95ab395aec2ce927496ad39908cee305c5f38e1823f8684e1b0f29c","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["LCD module, at plant","LCD module, at plant","GLO","kilogram"],"inventory_sha256": "076c50a060536b332d4d5a170789481a22e163d9cb3c5593cdc7526915c6ac0f","metadata_sha256": "fe6773dda0dce083809f06a9a12022cb92fac11f2a29c85088c943684ed44c4e","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-d18c2cde59fa010a": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for spent activated carbon, granular","spent activated carbon, granular","GLO","kilogram"],"inventory_sha256": "ce86fad6557f78c85d1b9792a755c4b8c907829e0c6d95d85b3e93971f278af0","metadata_sha256": "0ba41f3d9e5c3c9c2dffdada979caa2b1dd7d2602ed5750def6cca9cf10d7722","reference_outputs": [[1.0,true]],"role": "source"

@@ -16628,3 +16628,37 @@ def test_archived_granular_carbon_recipes_cannot_supply_fresh_or_reactivated_pro
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_legacy_unmounted_lcd_uses_complete_native_module_without_extra_assembly():
+    original = foreground(
+        {**rule("bp-7a3bce81ec325a28")["source"], "type": "technosphere", "amount": 2.5, "formula": "mass"}
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    (exchange,) = parent["exchanges"][1:]
+    assert exchange["name"] == exchange["reference product"] == "LCD module, at plant"
+    assert (exchange["amount"], exchange["unit"], exchange["formula"]) == (2.5, "kilogram", "mass")
+
+
+def test_propane_machine_and_north_american_ingot_do_not_use_old_proxies():
+    cases = {
+        "bp-c2d08833986ab3cf": "candidate burns diesel",
+        "bp-3e18b3af2fd06dd1": "European production mix ending at the cast-house gate",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
