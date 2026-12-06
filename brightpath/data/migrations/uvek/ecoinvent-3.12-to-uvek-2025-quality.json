@@ -94246,10 +94246,36 @@
       }
     },
     "bp-24f2729d67f04011": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","KR","kilogram"],"inventory_sha256": "3d94bef709244bdf07c68e102e782832df815095f1f45787b93025a84edccb24","metadata_sha256": "82b11341f4c388f0a8534776b3fc92e05d1a844fc0561d30bd18ede60d7687ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","IN","kilogram"],"inventory_sha256": "065be54bdd147d895914340d2f84032e7cbac69dc2992b1f5cf2686aee425d75","metadata_sha256": "fcf51c0548fe9edef1c0cd2da0685df876536f30845a3c34d902842161510dc0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","JP","kilogram"],"inventory_sha256": "12990cc3ee7495792abc8ab036296b9372f32653ede4aae61cde551a8e9625f0","metadata_sha256": "880c360cd6e3e012aa7a3bbfa85d34abbf2388bdcf887091f26e0035de9b1448","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","US","kilogram"],"inventory_sha256": "5a6f83f0f49e9acd55d359f00b3ddd1ed417e0fa22c9fa36fdf858610ec63702","metadata_sha256": "6f42d95abf8d0d548a320315ed3698b28dff42c32ef0eef8c70cd32fc59bc60b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","SA","kilogram"],"inventory_sha256": "1465b66e489b10999d653e9f408350f94e52281136be12195039007a89128f71","metadata_sha256": "e24bdc1abd429060c516b25a4e800f91c145af5f5e28590e6c2986c11b3e890b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ethylene oxide","ethylene oxide","RoW","kilogram"],"inventory_sha256": "99e48c4f6ad2a2b3b2ba73d51c06b10366fb52ecabbd6401baf58291a2a0f478","metadata_sha256": "4c5f7a018c9ebfa4c40dacbaf37179e23a5bb7ae9c6072fa509f4cfc940666a5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","CA","kilogram"],"inventory_sha256": "cc44ababc181ac633eb6e7ffc66af8cb4dc779451c9e4d0d5e3bc217a53b62b2","metadata_sha256": "0bfaec98d3b33285a88517ba5f43705925693fa9ca852a2d30b2ba4bddfbeca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","CN","kilogram"],"inventory_sha256": "78cda8cceecd8d773681a91662cbe0351e12f5bf6ab5d9bcce9b329a88aead11","metadata_sha256": "351021f32ffe8a3d60d499791f83605bfc7393e948f8d28ff25e9209ff93ab6c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","TW","kilogram"],"inventory_sha256": "d7e6b029147731fc51659bc2bbdcaadf910357f2cf844988d1fc935eb2061cf0","metadata_sha256": "715ae2605f0cd453c3e7697c3502874b2415b99cc5cbd9c524d66d971e1f7b2c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 23},"identity": ["fatty alcohol production, from palm oil","fatty alcohol","RoW","kilogram"],"inventory_sha256": "c666a707b0b37e8797460cf61d401ffc4569ff5ae53ea3cbdab8dcf5e837a9d1","metadata_sha256": "694fab019619787ae7ccb51261533d670a0a61e5fb2f6f2899510aa0d741fda9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 7},"identity": ["Ethylene oxide, at plant","Ethylene oxide, at plant","RER","kilogram"],"inventory_sha256": "8f0bedb7248746fa55126273bec71041362f7968cc3a1fe35a80f778403088c8","metadata_sha256": "d4d4aa67214e45321101ec503b5044a5bda70006ea87fef4494c96912dcb9f7d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 10},"identity": ["Fatty alcohol, from palm oil, at plant","Fatty alcohol, from palm oil, at plant","RER","kilogram"],"inventory_sha256": "4b2f0acacd4918e3a854374424fe210968a853f6a95c293e8d2362ee1a4d3781","metadata_sha256": "b2b39a96a384bf1bfe1ff9f576bf4385bbb4a44b5b84bbc6e66978fb87a67c91","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "reject",
       "family": "higher-ethoxylate surfactant grade mapped to AE11",
       "fingerprint": "a148af331df3b790758009097dd3ccd1ef4b2331cf47e101e1c967384d86e0e1",
-      "reason": "The source specifies more than 20 ethoxylation units. The target is AE11. The different ethylene oxide inputs support the distinction in the product grades.",
+      "reason": "The source supplies a high-ethoxylation C16–C18 surfactant made with palm-derived fatty alcohol. Its producer notes spell out eleven units but label the grade AE21. The actual ratio of ethylene oxide to fatty alcohol is consistent with more than twenty units and rules out eleven on a simple incorporation basis. It does not establish a precise commercial grade or distribution. The candidate is an AE11 palm-alcohol product. The shared palm feedstock does not make this lower-ethoxylation grade equivalent. ERASM documents the matching European C16–C18 grade at 100% active substance, using palm and tallow precursors. Its public fact sheet gives aggregate results and does not give the foreground quantities needed to rebuild the reaction and its utilities and wastes against native suppliers. An aggregate European factory-gate inventory is useful as a benchmark but does not by itself reproduce the source palm-only process or global delivered mix. Retain the rejection and require a separately reviewed grade-specific inventory before approving a replacement. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and precursor checks | https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf#page=2 (active substance, European precursor boundary and inventory scope) | https://www.erasm.org/wp-content/uploads/2017/08/170727-SLE-Summary-Paper-IJLCA-1.pdf#page=20 (aggregated inventory availability).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 24},"identity": ["ethoxylated alcohol (AE>20) production, palm oil","ethoxylated alcohol (AE>20)","RoW","kilogram"],"inventory_sha256": "fd52310f2345045b4662e72c87fab2a8c284535302081b963e9c091e37c596b4","metadata_sha256": "e4fb8460e129b9d2e2d51e6dbca07be64372ca68fd7b4cc65b34b25d2a964f7a","reference_outputs": [[1.0,true]]
         },
@@ -392913,10 +392939,20 @@
       }
     },
     "bp-a404ac3a9fa5022c": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for ethylene oxide","ethylene oxide","RER w/o RU","kilogram"],"inventory_sha256": "ef9ef1c5b8494f8c5fb006f29c17d5e859716a80fd9676f45745b960adc805fc","metadata_sha256": "16abb4f42f1d939530d17ff7bf8b631b1eb09ecbbb76ebd3ac680168d8739d1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["fatty alcohol production, from palm oil","fatty alcohol","RER","kilogram"],"inventory_sha256": "f68e0a9c322dd0dff2b5fc75129839ebfa319e46c57475dd976f2fc139436671","metadata_sha256": "f940705e6f17481fd2c9d99933d6337e15ca9a79a5a356245ba9e4879d35c8ac","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 7},"identity": ["Ethylene oxide, at plant","Ethylene oxide, at plant","RER","kilogram"],"inventory_sha256": "8f0bedb7248746fa55126273bec71041362f7968cc3a1fe35a80f778403088c8","metadata_sha256": "d4d4aa67214e45321101ec503b5044a5bda70006ea87fef4494c96912dcb9f7d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 10},"identity": ["Fatty alcohol, from palm oil, at plant","Fatty alcohol, from palm oil, at plant","RER","kilogram"],"inventory_sha256": "4b2f0acacd4918e3a854374424fe210968a853f6a95c293e8d2362ee1a4d3781","metadata_sha256": "b2b39a96a384bf1bfe1ff9f576bf4385bbb4a44b5b84bbc6e66978fb87a67c91","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "reject",
       "family": "higher-ethoxylate surfactant grade mapped to AE11",
       "fingerprint": "98b6e0aa229ed09cecd04d35e6a6bce14028158b72e345a6acb2a82bbb3dbe90",
-      "reason": "The source specifies more than 20 ethoxylation units. The target is AE11. The different ethylene oxide inputs support the distinction in the product grades.",
+      "reason": "The source supplies a high-ethoxylation C16–C18 surfactant made with palm-derived fatty alcohol. Its producer notes spell out eleven units but label the grade AE21. The actual ratio of ethylene oxide to fatty alcohol is consistent with more than twenty units and rules out eleven on a simple incorporation basis. It does not establish a precise commercial grade or distribution. The candidate is an AE11 palm-alcohol product. The shared palm feedstock does not make this lower-ethoxylation grade equivalent. ERASM documents the matching European C16–C18 grade at 100% active substance, using palm and tallow precursors. Its public fact sheet gives aggregate results and does not give the foreground quantities needed to rebuild the reaction and its utilities and wastes against native suppliers. An aggregate European factory-gate inventory is useful as a benchmark but does not by itself reproduce the source palm-only process or global delivered mix. Retain the rejection and require a separately reviewed grade-specific inventory before approving a replacement. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and precursor checks | https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf#page=2 (active substance, European precursor boundary and inventory scope) | https://www.erasm.org/wp-content/uploads/2017/08/170727-SLE-Summary-Paper-IJLCA-1.pdf#page=20 (aggregated inventory availability).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["ethoxylated alcohol (AE>20) production, palm oil","ethoxylated alcohol (AE>20)","RER","kilogram"],"inventory_sha256": "ba53a9bb50e22f5339e0d67f582a40390e105b30d3b62cb4839727ca0a077949","metadata_sha256": "365c741d1c34cf2d831b3d8abccf1b4805a743c4d2bbe2013cce31971a497924","reference_outputs": [[1.0,true]]
         },
@@ -516602,10 +516638,52 @@
       }
     },
     "bp-d9aed37a6d25789d": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 24},"identity": ["ethoxylated alcohol (AE>20) production, palm oil","ethoxylated alcohol (AE>20)","RoW","kilogram"],"inventory_sha256": "fd52310f2345045b4662e72c87fab2a8c284535302081b963e9c091e37c596b4","metadata_sha256": "e4fb8460e129b9d2e2d51e6dbca07be64372ca68fd7b4cc65b34b25d2a964f7a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 6},"identity": ["ethoxylated alcohol (AE>20) production, palm oil","ethoxylated alcohol (AE>20)","RER","kilogram"],"inventory_sha256": "ba53a9bb50e22f5339e0d67f582a40390e105b30d3b62cb4839727ca0a077949","metadata_sha256": "365c741d1c34cf2d831b3d8abccf1b4805a743c4d2bbe2013cce31971a497924","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","KR","kilogram"],"inventory_sha256": "3d94bef709244bdf07c68e102e782832df815095f1f45787b93025a84edccb24","metadata_sha256": "82b11341f4c388f0a8534776b3fc92e05d1a844fc0561d30bd18ede60d7687ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","IN","kilogram"],"inventory_sha256": "065be54bdd147d895914340d2f84032e7cbac69dc2992b1f5cf2686aee425d75","metadata_sha256": "fcf51c0548fe9edef1c0cd2da0685df876536f30845a3c34d902842161510dc0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","JP","kilogram"],"inventory_sha256": "12990cc3ee7495792abc8ab036296b9372f32653ede4aae61cde551a8e9625f0","metadata_sha256": "880c360cd6e3e012aa7a3bbfa85d34abbf2388bdcf887091f26e0035de9b1448","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","US","kilogram"],"inventory_sha256": "5a6f83f0f49e9acd55d359f00b3ddd1ed417e0fa22c9fa36fdf858610ec63702","metadata_sha256": "6f42d95abf8d0d548a320315ed3698b28dff42c32ef0eef8c70cd32fc59bc60b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","SA","kilogram"],"inventory_sha256": "1465b66e489b10999d653e9f408350f94e52281136be12195039007a89128f71","metadata_sha256": "e24bdc1abd429060c516b25a4e800f91c145af5f5e28590e6c2986c11b3e890b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ethylene oxide","ethylene oxide","RoW","kilogram"],"inventory_sha256": "99e48c4f6ad2a2b3b2ba73d51c06b10366fb52ecabbd6401baf58291a2a0f478","metadata_sha256": "4c5f7a018c9ebfa4c40dacbaf37179e23a5bb7ae9c6072fa509f4cfc940666a5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","CA","kilogram"],"inventory_sha256": "cc44ababc181ac633eb6e7ffc66af8cb4dc779451c9e4d0d5e3bc217a53b62b2","metadata_sha256": "0bfaec98d3b33285a88517ba5f43705925693fa9ca852a2d30b2ba4bddfbeca4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","CN","kilogram"],"inventory_sha256": "78cda8cceecd8d773681a91662cbe0351e12f5bf6ab5d9bcce9b329a88aead11","metadata_sha256": "351021f32ffe8a3d60d499791f83605bfc7393e948f8d28ff25e9209ff93ab6c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","TW","kilogram"],"inventory_sha256": "d7e6b029147731fc51659bc2bbdcaadf910357f2cf844988d1fc935eb2061cf0","metadata_sha256": "715ae2605f0cd453c3e7697c3502874b2415b99cc5cbd9c524d66d971e1f7b2c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 23},"identity": ["fatty alcohol production, from palm oil","fatty alcohol","RoW","kilogram"],"inventory_sha256": "c666a707b0b37e8797460cf61d401ffc4569ff5ae53ea3cbdab8dcf5e837a9d1","metadata_sha256": "694fab019619787ae7ccb51261533d670a0a61e5fb2f6f2899510aa0d741fda9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for ethylene oxide","ethylene oxide","RER w/o RU","kilogram"],"inventory_sha256": "ef9ef1c5b8494f8c5fb006f29c17d5e859716a80fd9676f45745b960adc805fc","metadata_sha256": "16abb4f42f1d939530d17ff7bf8b631b1eb09ecbbb76ebd3ac680168d8739d1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["fatty alcohol production, from palm oil","fatty alcohol","RER","kilogram"],"inventory_sha256": "f68e0a9c322dd0dff2b5fc75129839ebfa319e46c57475dd976f2fc139436671","metadata_sha256": "f940705e6f17481fd2c9d99933d6337e15ca9a79a5a356245ba9e4879d35c8ac","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 7},"identity": ["Ethylene oxide, at plant","Ethylene oxide, at plant","RER","kilogram"],"inventory_sha256": "8f0bedb7248746fa55126273bec71041362f7968cc3a1fe35a80f778403088c8","metadata_sha256": "d4d4aa67214e45321101ec503b5044a5bda70006ea87fef4494c96912dcb9f7d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 10},"identity": ["Fatty alcohol, from coconut oil, at plant","Fatty alcohol, from coconut oil, at plant","RER","kilogram"],"inventory_sha256": "6f5ef6f296494d8203842d4385b93919b40c0d43fbd381092a2f21eca9532f07","metadata_sha256": "241d0180efb238d574954877cc1cae17eb8da1d8a21501087228b53f80905ea0","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "reject",
       "family": "long-chain ethoxylated alcohol replaced by AE3",
       "fingerprint": "aabea8548cbd9f40c4bd0311cf199c186676b1cc8330e7ee32be66f0bf55c954",
-      "reason": "The source specifies more than twenty ethoxy units and the target specifies AE3. These different degrees of ethoxylation define different surfactant grades.",
+      "reason": "The source supplies a high-ethoxylation C16–C18 surfactant made with palm-derived fatty alcohol. Its producer notes spell out eleven units but label the grade AE21. The actual ratio of ethylene oxide to fatty alcohol is consistent with more than twenty units and rules out eleven on a simple incorporation basis. It does not establish a precise commercial grade or distribution. The candidate is an AE3 coconut-alcohol product, and the global source adds separately modeled delivery. The archived CLIC exchanges that request this market cannot be served by the shorter-chain grade. ERASM documents the matching European C16–C18 grade at 100% active substance, using palm and tallow precursors. Its public fact sheet gives aggregate results and does not give the foreground quantities needed to rebuild the reaction and its utilities and wastes against native suppliers. An aggregate European factory-gate inventory is useful as a benchmark but does not by itself reproduce the source palm-only process or global delivered mix. Retain the rejection and require a separately reviewed grade-specific inventory before approving a replacement. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 producer and precursor checks | https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf#page=2 (active substance, European precursor boundary and inventory scope) | https://www.erasm.org/wp-content/uploads/2017/08/170727-SLE-Summary-Paper-IJLCA-1.pdf#page=20 (aggregated inventory availability).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ethoxylated alcohol (AE>20)","ethoxylated alcohol (AE>20)","GLO","kilogram"],"inventory_sha256": "ad35c41f395513e136c9edf0f78fffc666933a2f5540a88826a29f115ac29047","metadata_sha256": "14b94e51d9a08f4360ae85217023a3c246d5a994abc8567239619d3a27c0de61","reference_outputs": [[1.0,true]]
         },

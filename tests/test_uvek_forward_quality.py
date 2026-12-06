@@ -6737,6 +6737,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-770a13aabf4f9b10", "reject", id="beet-molasses-to-whole-beets"),
         pytest.param("bp-f851349add92ca8d", "reject", id="biodiesel-lorry-to-fleet-average"),
         pytest.param("bp-a404ac3a9fa5022c", "reject", id="ethoxylation-grade-to-ae11"),
+        pytest.param("bp-24f2729d67f04011", "reject", id="rest-of-world-ethoxylation-grade-to-ae11"),
         pytest.param("bp-93122109eb8b07cc", "pending", id="glycerine-row-soybean-geography-unverified"),
         pytest.param("bp-d6841441db21346d", "pending", id="glycerine-row-palm-geography-unverified"),
         pytest.param(
