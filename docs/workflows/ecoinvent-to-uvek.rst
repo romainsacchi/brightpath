@@ -24575,6 +24575,20 @@ documented. It remains pending for the global market.
 `European iron and steel BAT reference, Table 3.2 <https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121>`_,
 `FOEN steel inventories, Tables 2 and 3 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18>`_.
 
+The same sinter process supplies European UVEK pig iron, which in
+turn supplies the reviewed cast iron. Removing just the two sinter
+self-inputs from the calculation matrix, without changing either
+database, lowers the supplier-only pig-iron EF 3.1 climate, water-use,
+land-use and particulate-matter scores by about 10%, 13%, 13% and
+22%, respectively. The corresponding changes for cast iron are about
+8%, 5%, 7% and 15%. The global UVEK pig-iron score changes by less
+than 0.2% in every screened indicator. This isolates the effect of
+the European loop and does not establish a corrected inventory or
+justify replacing a European process with the global one. The four
+iron mappings preserve the original kilograms and explicitly record
+the inherited UVEK issue.
+`FOEN steel inventory, pig-iron model and allocation <https://www.bafu.admin.ch/dam/fr/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=27>`_.
+
 The plastics review retains the expansion service, with polymer supplied
 separately, and the matching factory processes for glazing sealant and
 steam-cracked propylene. Regional propylene mixes remain blocked when they

@@ -952,6 +952,28 @@ def test_iron_sinter_checks_return_fines_and_reference_moisture():
         assert explanation in findings[key].message
 
 
+def test_pig_and_cast_iron_retain_mass_and_record_native_sinter_dependency():
+    suppliers = {
+        "bp-185442779381ca78": "Pig iron, at plant",
+        "bp-4829e1b1b6a6a061": "Pig iron, at plant",
+        "bp-9a7e41a299b5edcb": "Pig iron, at plant",
+        "bp-dcaaea2ffff22dec": "Cast iron, at plant",
+    }
+    review = uvek_quality.load_uvek_quality_review()["decisions"]
+    sinter = {"role": "target", **review["bp-0b777be472022fd9"]["witnesses"]["target"]}
+    for key in suppliers:
+        assert sinter in review[key]["dependency_witnesses"]
+        assert "inherit this native background issue" in review[key]["reason"]
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in suppliers))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (name, "RER", "kilogram", 2.25) for name in suppliers.values()
+    ]
+
+
 def test_reviewed_generic_cogeneration_supply_preserves_plant_gate_heat():
     approved = ("bp-d07c1276d4e6b9c6", "bp-dc26396b393e0cea", "bp-e20dbe82e1da3e77")
     lignite = ("bp-0bdaab2bdba46647", "bp-5004c68190bfe22e", "bp-c0eaad7bd0ea0ec5")
