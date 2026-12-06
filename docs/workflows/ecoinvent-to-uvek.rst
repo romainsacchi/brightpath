@@ -23112,6 +23112,13 @@ its global label, but it specifies green spears and includes short storage.
 It and the three white asparagus producers remain open while the grade and
 coverage of the native conventional cultivation models are checked.
 
+Six producer links for processed wheat and maize feed now use Swiss
+feed-mill proxies. They preserve the same crop, organic grade where
+specified, and fresh-weight kilogram. Regional grain sourcing, energy
+and freight differ. Four related market links stay open because the
+source markets add delivery from the mill to consumers, whereas the
+native freight entries do not identify the leg they represent.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights

@@ -4690,6 +4690,10 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-b29bf27c32f3f2aa", "reject", id="white-asparagus-market-to-cultivation"),
         pytest.param("bp-5a7832a71391a35c", "pending", id="swiss-green-asparagus-grade-and-storage"),
         pytest.param("bp-54f59fc92712b738", "pending", id="white-asparagus-blanching"),
+        pytest.param("bp-2226fca042c3267f", "pending", id="south-african-maize-feed-delivery"),
+        pytest.param("bp-334fb58af21610e5", "pending", id="swiss-wheat-feed-delivery"),
+        pytest.param("bp-71b4c2284642b508", "pending", id="swiss-maize-feed-delivery"),
+        pytest.param("bp-90dd6306470dc07c", "pending", id="swiss-pea-feed-delivery"),
         pytest.param("bp-e70a2abd7edfb165", "reject", id="ethane-dominant-cracker-to-naphtha-average"),
         pytest.param("bp-6e77604ebec532a8", "outside_foreground_scope", id="copolymer-market-unreviewed-use"),
         pytest.param("bp-cfdb004f4cbee281", "pending", id="mixed-butene-thai-mixed-feed"),
@@ -11519,6 +11523,12 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
         ("bp-855e96a730ffa1dd", "Planting", "CH", "hectare"),
         ("bp-bf30e6595bc708a7", "Sowing", "CH", "hectare"),
         ("bp-c8934fe42eafc4e7", "Sowing", "CH", "hectare"),
+        ("bp-4451693922cc2958", "Wheat organic, at feed mill", "CH", "kilogram"),
+        ("bp-6324928fd2679a2c", "Wheat IP, at feed mill", "CH", "kilogram"),
+        ("bp-99f290a7611e96b6", "Wheat IP, at feed mill", "CH", "kilogram"),
+        ("bp-87e3e397c1d22f6a", "Grain maize IP, at feed mill", "CH", "kilogram"),
+        ("bp-dad51f1ed98b584d", "Grain maize IP, at feed mill", "CH", "kilogram"),
+        ("bp-8dc8e546e43f3c83", "Grain maize IP, at feed mill", "CH", "kilogram"),
         *[
             (rule_id, f"Electricity, nuclear, at power plant {technology} water reactor", loc, "kilowatt hour")
             for rule_id, technology, loc in (

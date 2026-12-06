@@ -81444,14 +81444,18 @@
       }
     },
     "bp-2226fca042c3267f": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":7},"identity":["maize grain, feed production","maize grain, feed","ZA","kilogram"],"inventory_sha256":"3df2f31e9de09ef0f77266483011a4bd5ba9c4ef4492c61a11334a2298d469be","metadata_sha256":"c651ccfe6f8c0ea51d45343673b3362fa6de5c6272755960c1c8c27bba2d8b73","reference_outputs":[[1.0,true]],"role":"source"
+        }
+      ],
       "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "family": "processed feed grain delivery leg review",
       "fingerprint": "a99d659faf1e70c0b2052834f52482020c03121f9e29eaa47c8fcf06d7576f98",
-      "reason": "The source market supplies delivered maize grain feed. The UVEK producer already models some transport. The provenance and onward delivery legs need to be verified.",
+      "reason": "The market buys one kilogram of processed maize feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source road delivery is South African; Swiss truck freight is not evidence of equivalent onward delivery.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for maize grain, feed","maize grain, feed","ZA","kilogram"],"inventory_sha256": "ad7a7ae60ec536b039dd6017d0280252543e960a06a3cba9a210d17e775188d4","metadata_sha256": "4d48fca5a0410ae1310fbd5c897a6f56d312dfd9a482d21df3d958eafae9af47","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":2},"identity":["market for maize grain, feed","maize grain, feed","ZA","kilogram"],"inventory_sha256":"ad7a7ae60ec536b039dd6017d0280252543e960a06a3cba9a210d17e775188d4","metadata_sha256":"4d48fca5a0410ae1310fbd5c897a6f56d312dfd9a482d21df3d958eafae9af47","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -119183,14 +119187,18 @@
       }
     },
     "bp-334fb58af21610e5": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["wheat grain, feed production, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9bf45989de563641c8d0e3ee8eba55c8f8ad69b827b79fc4af7519b358a5b4a4","metadata_sha256":"99f5974e07555dee9f37eb1b6fc55c715221736051e0c404ac9aa17301d3daf6","reference_outputs":[[1.0,true]],"role":"source"
+        }
+      ],
       "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "family": "processed feed grain delivery leg review",
       "fingerprint": "d46585b1a57e4e3cc5c98008a829479c5d54ab715e196bfea46d8a436ba80d8b",
-      "reason": "The source market supplies delivered wheat grain feed. The UVEK producer already models some transport. The provenance and onward delivery legs need to be verified.",
+      "reason": "The market buys one kilogram of processed wheat feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for wheat grain, feed, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "1aedb2ca090564ca37897d5df28ff98bb194325dc61b7cbc0d333bd5c3415a59","metadata_sha256": "8e25d98060cc60557e33f6f765f4a928397b3afcba0fbccb8327c4c227b0d727","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for wheat grain, feed, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"1aedb2ca090564ca37897d5df28ff98bb194325dc61b7cbc0d333bd5c3415a59","metadata_sha256":"8e25d98060cc60557e33f6f765f4a928397b3afcba0fbccb8327c4c227b0d727","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 11},"identity": ["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256": "44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256": "f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256":"44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256":"f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -160352,14 +160360,15 @@
       }
     },
     "bp-4451693922cc2958": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "18e68a6dfdb8b1b94f343fb1b6226109571426b58fc2ab363e1224a781693b05",
-      "reason": "Both references supply processed wheat grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed wheat feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss organic wheat rather than the global organic procurement mix. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 10},"identity": ["wheat grain, feed production, organic","wheat grain, feed, organic","GLO","kilogram"],"inventory_sha256": "29d129156340b02b20397f3e4e1000a1936370106f026057c79ece5ee6d53b36","metadata_sha256": "a53bc0c363de65541370fe029cc990a96227a80a59b260bf1930c721c2e46057","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":10},"identity":["wheat grain, feed production, organic","wheat grain, feed, organic","GLO","kilogram"],"inventory_sha256":"29d129156340b02b20397f3e4e1000a1936370106f026057c79ece5ee6d53b36","metadata_sha256":"a53bc0c363de65541370fe029cc990a96227a80a59b260bf1930c721c2e46057","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 10},"identity": ["Wheat organic, at feed mill","Wheat organic, at feed mill","CH","kilogram"],"inventory_sha256": "b0542aa21d090551cdd5733b63eaa06b013c8505d4664ff28b2606074349b9a7","metadata_sha256": "ce499f8c512a788bb8aa92505016fbe42fe1570d4185d42f22b16e05abf4259d","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":10},"identity":["Wheat organic, at feed mill","Wheat organic, at feed mill","CH","kilogram"],"inventory_sha256":"b0542aa21d090551cdd5733b63eaa06b013c8505d4664ff28b2606074349b9a7","metadata_sha256":"ce499f8c512a788bb8aa92505016fbe42fe1570d4185d42f22b16e05abf4259d","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -230898,14 +230907,15 @@
       }
     },
     "bp-6324928fd2679a2c": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "3d8a4bc34a20cb3dfd9ce87d8c6779805dc4d85771f9c0b59c0e89def775f1a8",
-      "reason": "Both references supply processed wheat grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed wheat feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss integrated and extensive wheat instead of the source grain procurement mix. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["wheat grain, feed production","wheat grain, feed","CA-QC","kilogram"],"inventory_sha256": "aaf02897c6c5eaa7d8c60fc9c5b8d4e641ebb82da47ccca1f1d7e89b6890d781","metadata_sha256": "abac4908c509c9efbcfa1046bebb37fa902cae143ec4bfef4beb9d25802be44b","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["wheat grain, feed production","wheat grain, feed","CA-QC","kilogram"],"inventory_sha256":"aaf02897c6c5eaa7d8c60fc9c5b8d4e641ebb82da47ccca1f1d7e89b6890d781","metadata_sha256":"abac4908c509c9efbcfa1046bebb37fa902cae143ec4bfef4beb9d25802be44b","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 11},"identity": ["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256": "44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256": "f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256":"44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256":"f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -268266,14 +268276,18 @@
       }
     },
     "bp-71b4c2284642b508": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["maize grain, feed production, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"4aedc799082b46e8f261e4cd25d035f19e72c2222da1297caf25fbed43c4e430","metadata_sha256":"a14636ce4a378cd9057470b7fd5ec0c256eec679486c0b2e5353309d272d5fa5","reference_outputs":[[1.0,true]],"role":"source"
+        }
+      ],
       "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "family": "processed feed grain delivery leg review",
       "fingerprint": "d60742b487b1f1bda54ed04c1949f4cf3e1ea4490a1ce92bab032e7de9fde866",
-      "reason": "The source market supplies delivered maize grain feed. The UVEK producer already models some transport. The provenance and onward delivery legs need to be verified.",
+      "reason": "The market buys one kilogram of processed maize feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for maize grain, feed, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "e79b798e8787ce0a1aa533aa25438c06ae13d068d769870e5b5a6bd18fd94470","metadata_sha256": "f43b3e2825f10b234a83ab7b3c3bd8084f0f26324345b3ac4495c3e80c2500cf","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for maize grain, feed, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"e79b798e8787ce0a1aa533aa25438c06ae13d068d769870e5b5a6bd18fd94470","metadata_sha256":"f43b3e2825f10b234a83ab7b3c3bd8084f0f26324345b3ac4495c3e80c2500cf","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -319005,14 +319019,15 @@
       }
     },
     "bp-87e3e397c1d22f6a": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "76c0c472d78fe1274d4b345b310a9b767e956cc2441ec1361396dc88f2901d70",
-      "reason": "Both references supply processed maize grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed maize feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss integrated maize instead of the source grain procurement mix. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling). | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13494/documentation (reference function of the rest-of-world maize feed mill).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["maize grain, feed production","maize grain, feed","CA-QC","kilogram"],"inventory_sha256": "95cbe4c12432e41c621244212e4f6ce8b47ed43decd5fb27f4664ddbabba1c7a","metadata_sha256": "036f236ad812c978f0945ea51801844317c43a528c2e4221f694cb6db2a22118","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["maize grain, feed production","maize grain, feed","CA-QC","kilogram"],"inventory_sha256":"95cbe4c12432e41c621244212e4f6ce8b47ed43decd5fb27f4664ddbabba1c7a","metadata_sha256":"036f236ad812c978f0945ea51801844317c43a528c2e4221f694cb6db2a22118","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -332575,14 +332590,15 @@
       }
     },
     "bp-8dc8e546e43f3c83": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "0d345a12626e0ede11deded28b0ab6b0723342941dd7d5873a87e2220225e530",
-      "reason": "Both references supply processed maize grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed maize feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss integrated maize instead of the source grain procurement mix. The South African mill uses non-gas heat, more process water and a separate equipment input. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling). | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13494/documentation (reference function of the rest-of-world maize feed mill).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["maize grain, feed production","maize grain, feed","ZA","kilogram"],"inventory_sha256": "3df2f31e9de09ef0f77266483011a4bd5ba9c4ef4492c61a11334a2298d469be","metadata_sha256": "c651ccfe6f8c0ea51d45343673b3362fa6de5c6272755960c1c8c27bba2d8b73","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":7},"identity":["maize grain, feed production","maize grain, feed","ZA","kilogram"],"inventory_sha256":"3df2f31e9de09ef0f77266483011a4bd5ba9c4ef4492c61a11334a2298d469be","metadata_sha256":"c651ccfe6f8c0ea51d45343673b3362fa6de5c6272755960c1c8c27bba2d8b73","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -339687,14 +339703,18 @@
       }
     },
     "bp-90dd6306470dc07c": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256":"b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs":[[1.0,true]],"role":"source"
+        }
+      ],
       "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "family": "processed feed grain delivery leg review",
       "fingerprint": "11f84e554350bca486ad6c186d81888e328e42581b6e10355db19dc6113166d2",
-      "reason": "The source market supplies delivered protein pea feed. The UVEK producer already models some transport. The provenance and onward delivery legs need to be verified.",
+      "reason": "The market buys one kilogram of processed protein pea feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256": "c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256": "091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256":"091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256": "5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256": "41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256":"5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256":"41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -358901,14 +358921,15 @@
       }
     },
     "bp-99f290a7611e96b6": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "7b45dabbb7aebe3cd12b112442d26a7c6c0e7ed185c0fc0d7019cec7619b03d4",
-      "reason": "Both references supply processed wheat grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed wheat feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss integrated and extensive wheat instead of the source grain procurement mix. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 27},"identity": ["wheat grain, feed production","wheat grain, feed","RoW","kilogram"],"inventory_sha256": "bfe13e3a898ad012241df8fc76ee3cddc54fc57d167bb2550a76327fcb674078","metadata_sha256": "bd56f5cf80905588f578f997b289c930972e35e809271a654dd0068532744839","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":27},"identity":["wheat grain, feed production","wheat grain, feed","RoW","kilogram"],"inventory_sha256":"bfe13e3a898ad012241df8fc76ee3cddc54fc57d167bb2550a76327fcb674078","metadata_sha256":"bd56f5cf80905588f578f997b289c930972e35e809271a654dd0068532744839","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 11},"identity": ["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256": "44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256": "f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256":"44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256":"f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -507129,14 +507150,15 @@
       }
     },
     "bp-dad51f1ed98b584d": {
-      "disposition": "pending",
-      "family": "harvested grain versus processed feed",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "processed feed grain at mill",
       "fingerprint": "81bad4bf4fa16bcd025ef0276462656411962de0413a9072dbb71852f0e1e3d9",
-      "reason": "Both references supply processed maize grain feed. A Swiss mill and farm supply model needs evidence as a regional proxy.",
+      "reason": "Both references supply one fresh-weight kilogram of processed maize feed at the mill, with one grain input basis, process heat and electricity, process water and wastewater treatment. The native mill uses Swiss integrated maize instead of the source grain procurement mix. The target uses Swiss mill utilities and models upstream freight explicitly. Treat this as a regional production proxy, not as a substitute for a specified origin, delivery, unprocessed grain or mixed ration. Preserve the signed fresh-weight kilogram. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling). | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13494/documentation (reference function of the rest-of-world maize feed mill).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 54},"identity": ["maize grain, feed production","maize grain, feed","RoW","kilogram"],"inventory_sha256": "cbc6d4f255631695af10846203d6930a677be1ba71cb1daeebe6c29a0a4c4967","metadata_sha256": "b4a8134416338e386d556ca010333024a037c97f577fbcb7e1b811936ea796dd","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":54},"identity":["maize grain, feed production","maize grain, feed","RoW","kilogram"],"inventory_sha256":"cbc6d4f255631695af10846203d6930a677be1ba71cb1daeebe6c29a0a4c4967","metadata_sha256":"b4a8134416338e386d556ca010333024a037c97f577fbcb7e1b811936ea796dd","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256": "0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256": "9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
         }
       }
     },
