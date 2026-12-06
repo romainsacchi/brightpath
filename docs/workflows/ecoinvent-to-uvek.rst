@@ -22701,8 +22701,10 @@ Swiss factory output in kilograms. The mineral-use patterns distinguish the
 colours in both databases, but do not establish the recycled content or
 equivalent water and ozone impacts. The same Swiss targets are rejected for
 the rest-of-world plants, which use different electricity and raw-material
-supply. Acrylic varnish and alkyd paint links stay open where the reference
-mass for solids and solution is unclear.
+supply. The separately named brown, green and white glass made without
+cullet also stays blocked. The same-colour Swiss aggregates cannot establish
+zero recycled glass in the batch. Acrylic varnish and alkyd paint links stay
+open where the reference mass for solids and solution is unclear.
 
 The waste review retains matching construction sorting and disposal processes
 for brick, glass and paint on specified surfaces. The Swiss brick market is
@@ -24643,11 +24645,13 @@ landfill and open burning that the proposed Swiss incineration link omits.
 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
 
 The review retains Swiss integrated and organic fava beans with matching
-grain moisture and drying. Canadian and rest-of-world fava beans remain
-open because the ecoinvent reference water content conflicts with the
-stated drying endpoint. Transport to the buyer remains part of the crop
-market. The feed mill links remain open while the native scope of freight
-is established.
+grain moisture and drying. The four proposed Canadian and rest-of-world
+plant-gate links are rejected. The ecoinvent records describe grain dried
+below 16% moisture, but the reference property says 20% water. The Swiss
+candidate contains 13% water. A one-to-one swap or an inferred dry-mass
+factor would not resolve the conflicting source reference. Transport to the
+buyer remains part of the crop market. The feed mill links remain open while
+the native scope of freight is established.
 
 Swiss wheat, protein peas and maize also have harvest-stage references
 that exclude drying. The nearest Swiss UVEK crop records include it.

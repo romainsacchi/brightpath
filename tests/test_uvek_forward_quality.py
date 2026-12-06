@@ -7343,6 +7343,36 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_fava_moisture_and_virgin_glass_require_matching_reference_basis():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    approved = ("bp-ccd427a85b80414b", "bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in approved))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert [(e["name"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (rule(key)["target"]["name"], "kilogram", 2.5) for key in approved
+    ]
+
+    glass = ("bp-09f73e428070a640", "bp-0d9d11e8624b9285", "bp-65d8d6d4f01be10f")
+    beans = ("bp-208792e019e59d13", "bp-ba1b590970380813", "bp-d2eed8d56fc802f9", "bp-f58f7c04c395f2cb")
+    rejected = (*glass, *beans)
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    blocked = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert set(blocked) == set(rejected)
+    assert all(issue.details["disposition"] == "reject" for issue in blocked.values())
+    assert all("made without cullet" in blocked[key].message for key in glass)
+    assert all("does not preserve the documented dry mass" in blocked[key].message for key in beans)
+
+
 def test_cumenesulfonate_does_not_map_to_inorganic_salts():
     rejected = ("bp-b754156ec9e348cf", "bp-88c1df5f9a354646", "bp-f51f76c3f274816c")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.0002} for key in rejected))

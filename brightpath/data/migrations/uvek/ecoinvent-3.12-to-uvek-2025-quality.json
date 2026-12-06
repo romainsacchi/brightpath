@@ -26675,10 +26675,14 @@
       }
     },
     "bp-09f73e428070a640": {
-      "disposition": "pending",
-      "family": "cullet-free packaging glass against aggregated target",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["packaging glass production, brown","packaging glass, brown","CH","kilogram"],"inventory_sha256": "7c9d6c11256474474f692c1e6b0a83ee5ed3f58dbc447a0b21d1520241e4aa1c","metadata_sha256": "b28cbf27158f2584152ac9e2c0579adc586368eb1ecbeb02dee887a3f261eb1e","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "virgin-only glass is not a Swiss aggregate with unknown cullet share",
       "fingerprint": "72adaf37fe87cab0f653b17ce826fe42ad8dbb36e6fd99586421032ec9296bce",
-      "reason": "The source intentionally represents virgin-only packaging glass for this colour. The native Swiss record is aggregated with no documentation for the cullet share. The material route needs verification.",
+      "reason": "The source provides a kilogram of brown packaging glass deliberately made without cullet. The inspected process uses virgin minerals and no cullet supplier. The native same-colour factory record is an aggregated inventory with no separable batch materials or cullet share. Its use for the historical Swiss colour does not establish virgin-only production. The published Swiss industry studies distinguish actual cullet-bearing production from modelled virgin and all-cullet cases. They cannot identify this native aggregate as a zero-cullet case. Do not use this target for a virgin-only specification or remove an inferred cullet share from its elementary flows. Evidence: exact local inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (section 3.3.1, Swiss glass production scenarios); https://esu-services.ch/fileadmin/download/doublet-2012-masterarbeit.pdf#page=48 (Vetropack virgin mineral calculation for brown and white glass); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=125 (separate ordinary and cullet-free datasets).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 57},"identity": ["packaging glass production, brown, without cullet","packaging glass, brown","GLO","kilogram"],"inventory_sha256": "0f4d8d43b2624c3796fa382d2714ecac10bd7d6d8bfe6a043dcacfd8530bb02e","metadata_sha256": "82e4eceac7423d49f381c08fb6fa3587535f6cc2f26d0ea8d1d68710e31f444a","reference_outputs": [[1.0,true]]
         },
@@ -35216,10 +35220,14 @@
       }
     },
     "bp-0d9d11e8624b9285": {
-      "disposition": "pending",
-      "family": "cullet-free packaging glass against aggregated target",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["packaging glass production, green","packaging glass, green","CH","kilogram"],"inventory_sha256": "16ca79c3875291e206f74e228519ea36bf40d3f6e7efff2d60740879fd64e0bb","metadata_sha256": "da4fb339bc34d2d94600211e62f950f0e6d071e314f50152b1d4760bf0dad12d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "virgin-only glass is not a Swiss aggregate with unknown cullet share",
       "fingerprint": "58443e46843096e2cf333719d1051e0aafa8861657d42794a578830b1eafe3fd",
-      "reason": "The source intentionally represents virgin-only packaging glass for this colour. The native Swiss record is aggregated with no documentation for the cullet share. The material route needs verification.",
+      "reason": "The source provides a kilogram of green packaging glass deliberately made without cullet. The inspected process uses virgin minerals and no cullet supplier. The native same-colour factory record is an aggregated inventory with no separable batch materials or cullet share. Its use for the historical Swiss colour does not establish virgin-only production. The published Swiss industry studies distinguish actual cullet-bearing production from modelled virgin and all-cullet cases. They cannot identify this native aggregate as a zero-cullet case. Do not use this target for a virgin-only specification or remove an inferred cullet share from its elementary flows. Evidence: exact local inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (section 3.3.1, Swiss glass production scenarios); https://esu-services.ch/fileadmin/download/doublet-2012-masterarbeit.pdf#page=48 (Vetropack virgin mineral calculation for brown and white glass); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=125 (separate ordinary and cullet-free datasets).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 57},"identity": ["packaging glass production, green, without cullet","packaging glass, green","GLO","kilogram"],"inventory_sha256": "08016da91bc55ccb5f9a693efceb8da32b82ab3693d9aa9f457155ee0b4d1dee","metadata_sha256": "b1f321581ce47d683c3a769b594d1ff54133222fc789f90a53328910ce98fa9c","reference_outputs": [[1.0,true]]
         },
@@ -83907,31 +83915,13 @@
     },
     "bp-208792e019e59d13": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for combine harvesting","combine harvesting","GLO","hectare"],"inventory_sha256": "9d178b0a98af0e3bbb1c3209035a4b20f7fce843634475460aa709a8a553689e","metadata_sha256": "7fe7179e600108ddf085d55c00e41498f0cc95e28ec2dc60e2e0bb804fbdc3d5","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fava bean seed, for sowing","fava bean seed, for sowing","GLO","kilogram"],"inventory_sha256": "5d42b4728b9e2e838459bf3df3550d6d9403b69b2af72b3443a325e9754c1916","metadata_sha256": "2daf57bafa15512299a3b73789ecc23351412270e66f6a947cc0cad061befb15","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Combine harvesting","Combine harvesting","CH","hectare"],"inventory_sha256": "000ac0ba1098fc32bb020ca7eb1bc4e79848b7ca2b98a86a6d884da652d6af43","metadata_sha256": "77145f550908c8142a5a7fecdddf891ce13b71409002649f81a2771697eafc35","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Grain drying, low temperature","Grain drying, low temperature","CH","kilogram"],"inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de","metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 19},"identity": ["fava bean production, Swiss integrated production, at farm","fava bean, Swiss integrated production","CH","kilogram"],"inventory_sha256": "a1ebebbfde89ee82e23821ac7fe0afd29fa016809eb916b53f80a1dcecd52c89","metadata_sha256": "14fc61d499d68baabd1a7ff2a402b3ab92f7c638f4ce2f2b6253ea0719426d91","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "fava bean wet reference mass conflicts with drying endpoint",
+      "disposition": "reject",
+      "family": "Canadian dried fava bean reference mass is internally inconsistent",
       "fingerprint": "0feb6a41859b5ef5c690bb8382c5a5777a32ff72b9dedc99668d4655a91ecf11",
-      "reason": "Both inventories supply dried fava beans. The source describes less than 16 percent water after drying but assigns 20 percent water to the reference product. The native Swiss integrated process specifies 13 percent and uses different field and drying operations. Resolve the actual dry mass per reference kilogram before considering substitution.",
+      "reason": "Both references supply fava beans at the farm gate. The Canadian crop description states that the grain has been dried to below 16% moisture, but the exact exchange assigns 20% water by wet mass. Prairie grower guidance distinguishes the wetter harvest window from the lower safe-storage level. It supports the drying description but does not establish a precise moisture value for that kilogram. The native Swiss crop explicitly reports 13% moisture and uses a different drying and field-operation model. The proposed one-to-one swap does not preserve the documented dry mass. Do not pick a dry-mass factor from either the contradictory property or the drying ceiling. The separate Swiss integrated approval matches the 13% model and stays available. Evidence: exact local inventories; https://pulsecanada.com/uploads/resources/Pulse-Canada-Faba-Bean-Life-Cycle-Assessment.pdf#page=3 (survey and drying scope); https://saskpulse.com/resources/post-harvest-and-long-term-storage-of-pulses/ (fava harvest and storage moisture).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 91,"production": 1,"technosphere": 27},"identity": ["fava bean production","fava bean","RoW","kilogram"],"inventory_sha256": "869da661df0290ddbf8c384588db58245ded1c7f8adc7cc4464a8dd46b781e30","metadata_sha256": "e2a2dacdf255928acf7e45690aae861e235672bf2ee72af66965c12eb7f0aa22","reference_outputs": [[1.0,true]]
         },
@@ -246195,10 +246185,14 @@
       }
     },
     "bp-65d8d6d4f01be10f": {
-      "disposition": "pending",
-      "family": "cullet-free packaging glass against aggregated target",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["packaging glass production, white","packaging glass, white","CH","kilogram"],"inventory_sha256": "f6cde5ce98316410373bf1c85a53e71053e5b98f2aaad277ee16110c943f2423","metadata_sha256": "d6dcc6abe645aad2826fe112e2de9a3c91cd7e306b5d7371a5aec4565ce3ff68","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "virgin-only glass is not a Swiss aggregate with unknown cullet share",
       "fingerprint": "0ef01259c01e39b6980e426e325f641a26a62681bf677ef3448ca9f145b1324b",
-      "reason": "The source intentionally represents virgin-only packaging glass for this colour. The native Swiss record is aggregated with no documentation for the cullet share. The material route needs verification.",
+      "reason": "The source provides a kilogram of white packaging glass deliberately made without cullet. The inspected process uses virgin minerals and no cullet supplier. The native same-colour factory record is an aggregated inventory with no separable batch materials or cullet share. Its use for the historical Swiss colour does not establish virgin-only production. The published Swiss industry studies distinguish actual cullet-bearing production from modelled virgin and all-cullet cases. They cannot identify this native aggregate as a zero-cullet case. Do not use this target for a virgin-only specification or remove an inferred cullet share from its elementary flows. Evidence: exact local inventories; https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/ (section 3.3.1, Swiss glass production scenarios); https://esu-services.ch/fileadmin/download/doublet-2012-masterarbeit.pdf#page=48 (Vetropack virgin mineral calculation for brown and white glass); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=125 (separate ordinary and cullet-free datasets).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 55},"identity": ["packaging glass production, white, without cullet","packaging glass, white","GLO","kilogram"],"inventory_sha256": "fd2e2cbecf1b4ef86f35743d3612ec5dd8e72dd4e488c0e9ccff92b136bdba00","metadata_sha256": "a75168576ce1c25cdba745ebe59fa980dd5a5a19acd6f641142469d28a0fe26d","reference_outputs": [[1.0,true]]
         },
@@ -443356,31 +443350,13 @@
     },
     "bp-ba1b590970380813": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["combine harvesting","combine harvesting","Canada without Quebec","hectare"],"inventory_sha256": "8f9e74fc01a3774dce1d459ef57371fa6b33380c2516b0c5598bf4c531eed3d0","metadata_sha256": "4c9441d928ae579cd18df13df60daf1efced2ec90b7c08b5ee2221cba1bc5de2","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fava bean seed, for sowing","fava bean seed, for sowing","GLO","kilogram"],"inventory_sha256": "5d42b4728b9e2e838459bf3df3550d6d9403b69b2af72b3443a325e9754c1916","metadata_sha256": "2daf57bafa15512299a3b73789ecc23351412270e66f6a947cc0cad061befb15","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Combine harvesting","Combine harvesting","CH","hectare"],"inventory_sha256": "000ac0ba1098fc32bb020ca7eb1bc4e79848b7ca2b98a86a6d884da652d6af43","metadata_sha256": "77145f550908c8142a5a7fecdddf891ce13b71409002649f81a2771697eafc35","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Grain drying, low temperature","Grain drying, low temperature","CH","kilogram"],"inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de","metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 19},"identity": ["fava bean production, Swiss integrated production, at farm","fava bean, Swiss integrated production","CH","kilogram"],"inventory_sha256": "a1ebebbfde89ee82e23821ac7fe0afd29fa016809eb916b53f80a1dcecd52c89","metadata_sha256": "14fc61d499d68baabd1a7ff2a402b3ab92f7c638f4ce2f2b6253ea0719426d91","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "fava bean wet reference mass conflicts with drying endpoint",
+      "disposition": "reject",
+      "family": "Canadian dried fava bean reference mass is internally inconsistent",
       "fingerprint": "a1be29f6666a2bc992c70902c6dbe47373940937ffb0bea8889ccde4f391f821",
-      "reason": "Both inventories supply dried fava beans. The source describes less than 16 percent water after drying but assigns 20 percent water to the reference product. The native Swiss integrated process specifies 13 percent and uses different field and drying operations. Resolve the actual dry mass per reference kilogram before considering substitution.",
+      "reason": "Both references supply fava beans at the farm gate. The Canadian crop description states that the grain has been dried to below 16% moisture, but the exact exchange assigns 20% water by wet mass. Prairie grower guidance distinguishes the wetter harvest window from the lower safe-storage level. It supports the drying description but does not establish a precise moisture value for that kilogram. The native Swiss crop explicitly reports 13% moisture and uses a different drying and field-operation model. The proposed one-to-one swap does not preserve the documented dry mass. Do not pick a dry-mass factor from either the contradictory property or the drying ceiling. The separate Swiss integrated approval matches the 13% model and stays available. Evidence: exact local inventories; https://pulsecanada.com/uploads/resources/Pulse-Canada-Faba-Bean-Life-Cycle-Assessment.pdf#page=3 (survey and drying scope); https://saskpulse.com/resources/post-harvest-and-long-term-storage-of-pulses/ (fava harvest and storage moisture).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 55,"production": 1,"technosphere": 15},"identity": ["fava bean production","fava bean","CA-MB","kilogram"],"inventory_sha256": "e21ef332cc880d6ead275c910396100a3a3718068879835ea001f3fcc6fbc308","metadata_sha256": "0b43ba106e7a82cc2bfd3fe9ba53cab077616d1ec34823d172aceed125c0d197","reference_outputs": [[1.0,true]]
         },
@@ -500568,31 +500544,13 @@
     },
     "bp-d2eed8d56fc802f9": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["combine harvesting","combine harvesting","Canada without Quebec","hectare"],"inventory_sha256": "8f9e74fc01a3774dce1d459ef57371fa6b33380c2516b0c5598bf4c531eed3d0","metadata_sha256": "4c9441d928ae579cd18df13df60daf1efced2ec90b7c08b5ee2221cba1bc5de2","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fava bean seed, for sowing","fava bean seed, for sowing","GLO","kilogram"],"inventory_sha256": "5d42b4728b9e2e838459bf3df3550d6d9403b69b2af72b3443a325e9754c1916","metadata_sha256": "2daf57bafa15512299a3b73789ecc23351412270e66f6a947cc0cad061befb15","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Combine harvesting","Combine harvesting","CH","hectare"],"inventory_sha256": "000ac0ba1098fc32bb020ca7eb1bc4e79848b7ca2b98a86a6d884da652d6af43","metadata_sha256": "77145f550908c8142a5a7fecdddf891ce13b71409002649f81a2771697eafc35","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Grain drying, low temperature","Grain drying, low temperature","CH","kilogram"],"inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de","metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 19},"identity": ["fava bean production, Swiss integrated production, at farm","fava bean, Swiss integrated production","CH","kilogram"],"inventory_sha256": "a1ebebbfde89ee82e23821ac7fe0afd29fa016809eb916b53f80a1dcecd52c89","metadata_sha256": "14fc61d499d68baabd1a7ff2a402b3ab92f7c638f4ce2f2b6253ea0719426d91","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "fava bean wet reference mass conflicts with drying endpoint",
+      "disposition": "reject",
+      "family": "Canadian dried fava bean reference mass is internally inconsistent",
       "fingerprint": "2450b4d4846b4cc993fa0d81ac65b179f8e3a6a3f2b47ccc16d8992fd5edac1d",
-      "reason": "Both inventories supply dried fava beans. The source describes less than 16 percent water after drying but assigns 20 percent water to the reference product. The native Swiss integrated process specifies 13 percent and uses different field and drying operations. Resolve the actual dry mass per reference kilogram before considering substitution.",
+      "reason": "Both references supply fava beans at the farm gate. The Canadian crop description states that the grain has been dried to below 16% moisture, but the exact exchange assigns 20% water by wet mass. Prairie grower guidance distinguishes the wetter harvest window from the lower safe-storage level. It supports the drying description but does not establish a precise moisture value for that kilogram. The native Swiss crop explicitly reports 13% moisture and uses a different drying and field-operation model. The proposed one-to-one swap does not preserve the documented dry mass. Do not pick a dry-mass factor from either the contradictory property or the drying ceiling. The separate Swiss integrated approval matches the 13% model and stays available. Evidence: exact local inventories; https://pulsecanada.com/uploads/resources/Pulse-Canada-Faba-Bean-Life-Cycle-Assessment.pdf#page=3 (survey and drying scope); https://saskpulse.com/resources/post-harvest-and-long-term-storage-of-pulses/ (fava harvest and storage moisture).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 82,"production": 1,"technosphere": 17},"identity": ["fava bean production","fava bean","CA-AB","kilogram"],"inventory_sha256": "4d0a207d878aa5e8b3362de61dbd5012a3e7bb55d6d1e904b59bb7fcff6b4d08","metadata_sha256": "9889044af788bc4bfad4c0203a43e883b49e090879c4685b922bebc834367a69","reference_outputs": [[1.0,true]]
         },
@@ -581226,31 +581184,13 @@
     },
     "bp-f58f7c04c395f2cb": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 3},"identity": ["combine harvesting","combine harvesting","Canada without Quebec","hectare"],"inventory_sha256": "8f9e74fc01a3774dce1d459ef57371fa6b33380c2516b0c5598bf4c531eed3d0","metadata_sha256": "4c9441d928ae579cd18df13df60daf1efced2ec90b7c08b5ee2221cba1bc5de2","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fava bean seed, for sowing","fava bean seed, for sowing","GLO","kilogram"],"inventory_sha256": "5d42b4728b9e2e838459bf3df3550d6d9403b69b2af72b3443a325e9754c1916","metadata_sha256": "2daf57bafa15512299a3b73789ecc23351412270e66f6a947cc0cad061befb15","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Combine harvesting","Combine harvesting","CH","hectare"],"inventory_sha256": "000ac0ba1098fc32bb020ca7eb1bc4e79848b7ca2b98a86a6d884da652d6af43","metadata_sha256": "77145f550908c8142a5a7fecdddf891ce13b71409002649f81a2771697eafc35","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Grain drying, low temperature","Grain drying, low temperature","CH","kilogram"],"inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de","metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "0e2d71a603e662928f41f1a79430098f11bda9b08d9ec145b60710afc47ff121","metadata_sha256": "18ad314e1226b8ab8ab04be26f0fb0e991a9619f581a930262f54919cc3ccef3","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 19},"identity": ["fava bean production, Swiss integrated production, at farm","fava bean, Swiss integrated production","CH","kilogram"],"inventory_sha256": "a1ebebbfde89ee82e23821ac7fe0afd29fa016809eb916b53f80a1dcecd52c89","metadata_sha256": "14fc61d499d68baabd1a7ff2a402b3ab92f7c638f4ce2f2b6253ea0719426d91","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "fava bean wet reference mass conflicts with drying endpoint",
+      "disposition": "reject",
+      "family": "Canadian dried fava bean reference mass is internally inconsistent",
       "fingerprint": "ba70559af46c787b64aa82cca5f1a020ff6736be64e921e66463d66abd192fbf",
-      "reason": "Both inventories supply dried fava beans. The source describes less than 16 percent water after drying but assigns 20 percent water to the reference product. The native Swiss integrated process specifies 13 percent and uses different field and drying operations. Resolve the actual dry mass per reference kilogram before considering substitution.",
+      "reason": "Both references supply fava beans at the farm gate. The Canadian crop description states that the grain has been dried to below 16% moisture, but the exact exchange assigns 20% water by wet mass. Prairie grower guidance distinguishes the wetter harvest window from the lower safe-storage level. It supports the drying description but does not establish a precise moisture value for that kilogram. The native Swiss crop explicitly reports 13% moisture and uses a different drying and field-operation model. The proposed one-to-one swap does not preserve the documented dry mass. Do not pick a dry-mass factor from either the contradictory property or the drying ceiling. The separate Swiss integrated approval matches the 13% model and stays available. Evidence: exact local inventories; https://pulsecanada.com/uploads/resources/Pulse-Canada-Faba-Bean-Life-Cycle-Assessment.pdf#page=3 (survey and drying scope); https://saskpulse.com/resources/post-harvest-and-long-term-storage-of-pulses/ (fava harvest and storage moisture).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 16},"identity": ["fava bean production","fava bean","CA-SK","kilogram"],"inventory_sha256": "860d309ada409a0591d3a7afd7c9531a79cdb7186252f84441ddfa9aaa829501","metadata_sha256": "f10be97120831e7b6bf81e55d84acb4580e965e5065fa2740383b9357b5b2913","reference_outputs": [[1.0,true]]
         },
