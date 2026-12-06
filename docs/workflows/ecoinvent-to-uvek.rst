@@ -18570,6 +18570,21 @@ release. The rest-of-world link remains open because its sourcing differs.
 `CCaLC inventory manual, European calcium chloride routes <https://www.ccalc.org.uk/downloads/Manual_CCaLC_PVC_V2.0.pdf#page=189>`_,
 `ESU-services, UVEK 2025 inventory update labels <https://esu-services.ch/bafu2025/>`_.
 
+The European and rest-of-world calcium chloride branches for de-icer
+each relabel one kilogram of delivered salt. They do not add water,
+blend salts or apply the product to a road. The proposed UVEK
+plant-gate salt would drop the delivery and replace the producer mix
+with one route, so both links are rejected. Swiss regional storage is
+a closer candidate, but its rail-led freight differs from the
+road-led European market and omits the ocean freight in the
+rest-of-world market. In a per-kilogram EF 3.1 supplier comparison,
+the storage candidate gives about 62% and 18% higher climate scores
+than the European and rest-of-world branches, respectively. Its
+water-use score is about 28% of either. These are supplier comparisons,
+not de-icing performance scores. The global de-icer market draws on
+both salts and cannot inherit a decision for either branch.
+`Ecoinvent 3.5 change report, addition of calcium chloride to de-icer supply <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23>`_.
+
 The Caucharí–Olaroz sulfate-removal workbook buys calcium chloride by
 kilogram and records the reverse-osmosis water required to make the
 solution separately. The native UVEK supplier provides dry calcium

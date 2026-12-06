@@ -153459,14 +153459,20 @@
       }
     },
     "bp-41b36451d9fa0f9d": {
-      "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
-      "fingerprint": "f43e71398f7c5d5bb9f94ed8bbbf4b4f584f6011f2541595f011cbaf6479c123",
-      "reason": "The source converts market calcium chloride into a de-icing service reference. UVEK supplies at-plant calcium chloride. The form used for de-icing and the input market delivery remain to be confirmed.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["calcium chloride to generic market for de-icer","de-icer","RoW","kilogram"],"inventory_sha256": "1be85024e0333e3805de64f64771ff574436ebeaa481598a38a26ef771faacf7","metadata_sha256": "f0331110aac6e5e5386dd1e62b9559eb9db7fb67c07b40610a615d59661451a6","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":13},"identity":["market for calcium chloride","calcium chloride","RoW","kilogram"],"inventory_sha256":"db51601a2ad3fed030b008eeec7ec133c73ca819095e5c3b100e1a051bdbb83d","metadata_sha256":"df8190decf50e6b5b1c6c311fad6ec921889257b3392d92d4febf7e2bf1beccb","reference_outputs":[[1.0,true]],"role":"source"
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Calcium chloride, CaCl2, at regional storage","Calcium chloride, CaCl2, at regional storage","CH","kilogram"],"inventory_sha256":"191664024865da0b4fce2e9af19e072c8e2f6c47061b69d05cc4950e74f89254","metadata_sha256":"2ee64e0fac6f631dd17df3de4996aa3017d7f58dd1f06d9fe5ede0bab16abd7f","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered calcium chloride branch is not plant-gate salt",
+      "fingerprint": "f43e71398f7c5d5bb9f94ed8bbbf4b4f584f6011f2541595f011cbaf6479c123",
+      "reason": "This transforming activity simply relabels one delivered positive kilogram of active calcium chloride for the generic de-icer market. It does not add water, another salt, or application service. The proposed at-plant Solvay coproduct omits the delivered boundary and replaces a producer mix with one route. The native Swiss dry salt at storage is closer but still uses different delivery and sourcing. Ocean freight is the largest modal transport demand in the source and is absent from the storage candidate. In a per-kilogram EF 3.1 supplier screen, that storage option has 118% of the source climate score and 28% of the source water-use score. The screen is not evidence of de-icing performance. Do not generalize the separately reviewed dry-salt purchases or add an unverified freight helper. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
+      "witnesses": {
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["calcium chloride to generic market for de-icer","de-icer","RoW","kilogram"],"inventory_sha256":"1be85024e0333e3805de64f64771ff574436ebeaa481598a38a26ef771faacf7","metadata_sha256":"f0331110aac6e5e5386dd1e62b9559eb9db7fb67c07b40610a615d59661451a6","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -250086,14 +250092,18 @@
       }
     },
     "bp-6a730f0b4bd5bf78": {
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":9},"identity":["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256":"995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256":"727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs":[[1.0,true]],"role":"source"
+        }
+      ],
       "disposition": "reject",
-      "family": "different use or substance replaced by Hou-process sodium carbonate",
+      "family": "sodium chloride de-icer branch is not sodium carbonate",
       "fingerprint": "4eb6af75777de5af1819d2d00ece26f958b0619a8708995d5111636b9a8311fc",
-      "reason": "The source supplies a chlorinated solvent, sodium chloride for de-icing or a sodium sulfide coproduct. The target supplies sodium carbonate from another manufacturing route. The substance and supplied function differ.",
+      "reason": "This is the sodium chloride branch of the generic de-icer market. It relabels a positive kilogram of delivered sodium chloride powder and does not model water, a mixed formulation or application. Sodium carbonate from ammonium chloride production changes both the substance and the delivered boundary. A named salt could only be reconsidered with its delivery represented. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["sodium chloride to generic market for de-icer","de-icer","GLO","kilogram"],"inventory_sha256": "e61a9f47d62ae03405bf11704557066e86e965d203fb823a1d64e5ba596bae13","metadata_sha256": "d6a599abde6dbf2866a83fd712cbd266582bedebb5c80054621467b275480297","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["sodium chloride to generic market for de-icer","de-icer","GLO","kilogram"],"inventory_sha256":"e61a9f47d62ae03405bf11704557066e86e965d203fb823a1d64e5ba596bae13","metadata_sha256":"d6a599abde6dbf2866a83fd712cbd266582bedebb5c80054621467b275480297","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Sodium carbonate from ammonium chloride production, at plant","Sodium carbonate from ammonium chloride production, at plant","GLO","kilogram"],"inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d","metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":7,"production":1,"technosphere":9},"identity":["Sodium carbonate from ammonium chloride production, at plant","Sodium carbonate from ammonium chloride production, at plant","GLO","kilogram"],"inventory_sha256":"9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d","metadata_sha256":"21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -324431,14 +324441,20 @@
       }
     },
     "bp-8a7cb1408b6bb4e2": {
-      "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
-      "fingerprint": "bbf6dfe2760c18b36493c8f925a42dea19c1eb46d57d4786a61acc9408453625",
-      "reason": "The source converts market calcium chloride into a de-icing service reference. UVEK supplies at-plant calcium chloride. The form used for de-icing and the input market delivery remain to be confirmed.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["calcium chloride to generic market for de-icer","de-icer","RER","kilogram"],"inventory_sha256": "26e8c8568ade7eeff12cf494940eeb1e3cc4790ae660f300e0fd05d08b81d5c3","metadata_sha256": "3a937f4fe63ee81fda05ea33c8ab93b5d9ee42c4e52d3775179e5633b4190316","reference_outputs": [[1.0,true]]
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for calcium chloride","calcium chloride","RER","kilogram"],"inventory_sha256":"d95b32c47d72dadf3208c2fb71adc7249b5928895022b8066bd3d1f59688f0c2","metadata_sha256":"f03be11f678b36ceeb2572b1aa924024ba0d79d1a5d4cba59151b42d6380b405","reference_outputs":[[1.0,true]],"role":"source"
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Calcium chloride, CaCl2, at regional storage","Calcium chloride, CaCl2, at regional storage","CH","kilogram"],"inventory_sha256":"191664024865da0b4fce2e9af19e072c8e2f6c47061b69d05cc4950e74f89254","metadata_sha256":"2ee64e0fac6f631dd17df3de4996aa3017d7f58dd1f06d9fe5ede0bab16abd7f","reference_outputs":[[1.0,true]],"role":"target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered calcium chloride branch is not plant-gate salt",
+      "fingerprint": "bbf6dfe2760c18b36493c8f925a42dea19c1eb46d57d4786a61acc9408453625",
+      "reason": "This transforming activity simply relabels one delivered positive kilogram of active calcium chloride for the generic de-icer market. It does not add water, another salt, or application service. The proposed at-plant Solvay coproduct omits the delivered boundary and replaces a producer mix with one route. The native Swiss dry salt at storage is closer but still uses different delivery and sourcing. Road freight leads the European delivery model, but rail leads the Swiss storage model. The source also includes barge service. In a per-kilogram EF 3.1 supplier screen, that storage option has 162% of the source climate score and 28% of the source water-use score. The screen is not evidence of de-icing performance. Do not generalize the separately reviewed dry-salt purchases or add an unverified freight helper. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
+      "witnesses": {
+        "source": {"exchange_counts":{"production":1,"technosphere":1},"identity":["calcium chloride to generic market for de-icer","de-icer","RER","kilogram"],"inventory_sha256":"26e8c8568ade7eeff12cf494940eeb1e3cc4790ae660f300e0fd05d08b81d5c3","metadata_sha256":"3a937f4fe63ee81fda05ea33c8ab93b5d9ee42c4e52d3775179e5633b4190316","reference_outputs":[[1.0,true]]
+        },
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -464626,47 +464642,53 @@
     },
     "bp-c78b152ae71bef94": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256":"dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256":"6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256":"f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256":"39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256":"8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256":"ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256":"cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256":"b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256":"d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256":"53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256":"ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256":"1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256":"142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256":"42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256":"a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256":"fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":2},"identity":["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256":"a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256":"e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256":"5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256":"cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256":"da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256":"05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":2},"identity":["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256":"2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256":"01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":2},"identity":["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256":"1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256":"8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256":"baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256":"afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":6},"identity":["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256":"d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256":"01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs":[[1.0,true]],"role":"source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts":{"production":1,"technosphere":2},"identity":["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256":"952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256":"db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs":[[1.0,true]],"role":"source"
+        },
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["sodium chloride to generic market for de-icer","de-icer","GLO","kilogram"],"inventory_sha256":"e61a9f47d62ae03405bf11704557066e86e965d203fb823a1d64e5ba596bae13","metadata_sha256":"d6a599abde6dbf2866a83fd712cbd266582bedebb5c80054621467b275480297","reference_outputs":[[1.0,true]],"role":"source"
+        },
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["calcium chloride to generic market for de-icer","de-icer","RER","kilogram"],"inventory_sha256":"26e8c8568ade7eeff12cf494940eeb1e3cc4790ae660f300e0fd05d08b81d5c3","metadata_sha256":"3a937f4fe63ee81fda05ea33c8ab93b5d9ee42c4e52d3775179e5633b4190316","reference_outputs":[[1.0,true]],"role":"source"
+        },
+        {"exchange_counts":{"production":1,"technosphere":1},"identity":["calcium chloride to generic market for de-icer","de-icer","RoW","kilogram"],"inventory_sha256":"1be85024e0333e3805de64f64771ff574436ebeaa481598a38a26ef771faacf7","metadata_sha256":"f0331110aac6e5e5386dd1e62b9559eb9db7fb67c07b40610a615d59661451a6","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
       "disposition": "reject",
-      "family": "food or bulk chemical replaced by a cell container",
+      "family": "mixed de-icer market is not a manufactured container",
       "fingerprint": "ae574a8e6f54bab342259f96059e81a340da2309820d76533192d45aa3689670",
-      "reason": "The source supplies the named crop, food or bulk chemical. The target supplies a manufactured cell container. The physical product and supply stage are different.",
+      "reason": "The global market supplies a positive kilogram of generic de-icer through both calcium chloride and sodium chloride branches. It is neither a manufactured cell container nor a single salt. A new candidate would need evidence for the actual blend, delivered boundary and any foreground-specific dissolution. Do not treat a branch as approval for the market. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for de-icer","de-icer","GLO","kilogram"],"inventory_sha256": "97ebfabfef8a54b4443731bbb7e57c545eedff60c4a707e73356f96a12cb8350","metadata_sha256": "7d1d96a6659bf27a4b6c1908979d168d9987540caa1dcbef925894e9b844213b","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"production":1,"technosphere":7},"identity":["market for de-icer","de-icer","GLO","kilogram"],"inventory_sha256":"97ebfabfef8a54b4443731bbb7e57c545eedff60c4a707e73356f96a12cb8350","metadata_sha256":"7d1d96a6659bf27a4b6c1908979d168d9987540caa1dcbef925894e9b844213b","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Cell container","Cell container","GLO","kilogram"],"inventory_sha256": "608498dc2fa15a096fefb766279c297f2e303eb81ed62e7fd3fc7ef0f2e4eb40","metadata_sha256": "7abe6b0c0241b98b2efeef6f87d934b56c0943a49c1348f9def4ca1d9f92d5fa","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"production":1,"technosphere":3},"identity":["Cell container","Cell container","GLO","kilogram"],"inventory_sha256":"608498dc2fa15a096fefb766279c297f2e303eb81ed62e7fd3fc7ef0f2e4eb40","metadata_sha256":"7abe6b0c0241b98b2efeef6f87d934b56c0943a49c1348f9def4ca1d9f92d5fa","reference_outputs":[[1.0,true]]
         }
       }
     },
@@ -480539,13 +480561,13 @@
     },
     "bp-ced4a1dbd4adf5f2": {
       "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
+      "family": "rest-of-world Solvay coproduct needs a geographic proxy",
       "fingerprint": "c49d8570a366209a389a71f1353168e927a19c12a6587c5beb077f2754c87528",
-      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation.",
+      "reason": "The exact source and proposed UVEK producer both supply a positive kilogram of active calcium chloride as a Solvay coproduct at the plant boundary. They do not have the same production geography. The exact rest-of-world model buys non-European energy and ammonia from several regions. The native one uses European energy and European or Swiss inputs. The native producer gives about 124% of the source climate score and 25% of its water-use score in a per-kilogram supplier screen. These are background modelling differences, not a mass correction. Keep the match open until an intended use supports the European proxy. The separately approved European producer remains unchanged. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf#page=23 (calcium chloride branch added to de-icer supply and changes concerning the Solvay process).",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 21},"identity": ["soda production, solvay process","calcium chloride","RoW","kilogram"],"inventory_sha256": "ddaeace59bc13717cb9c8a56d301a0150da872121d0a9b55cd1c604577d7b4c1","metadata_sha256": "e279dbb45989e19749773db828f62106203b8ffc89cabbc1cf3f0ff416b5070f","reference_outputs": [[1.0,true]]
+        "source": {"exchange_counts":{"biosphere":15,"production":1,"technosphere":21},"identity":["soda production, solvay process","calcium chloride","RoW","kilogram"],"inventory_sha256":"ddaeace59bc13717cb9c8a56d301a0150da872121d0a9b55cd1c604577d7b4c1","metadata_sha256":"e279dbb45989e19749773db828f62106203b8ffc89cabbc1cf3f0ff416b5070f","reference_outputs":[[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]]
         }
       }
     },
