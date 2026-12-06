@@ -26095,3 +26095,14 @@ and ash handling. The separate positive row in the matte inventory
 remains blocked while its sign is investigated.
 `BAT4EVER source workbook, 0.Ni rows 179, 267, 313, 319, 357, 363 and 423 <https://zenodo.org/records/12724733>`_,
 `Doka's municipal waste incineration inventory <https://www.doka.ch/13_II_WasteIncineration.pdf>`_.
+
+The BAT4EVER nickel ore mining record (3883) names the same purchased
+mining material as the approved Swiss plant-gate link. It reuses that
+link without modifying the recorded demand or other foreground inputs.
+The plant includes packaging and upstream freight, but not delivery
+to the mine. The four BAT4EVER global non-gas heat links stay blocked.
+The foreground supplies no fuel split. The underlying market is
+dominated by coal-stove heat and also includes oil, wood and other
+non-gas sources. Neither natural gas nor a single anthracite stove
+represents that modelled mix.
+`BAT4EVER worksheet 0.Ni, rows 201, 280, 324, 341 and 365 <https://zenodo.org/records/12724733>`_.

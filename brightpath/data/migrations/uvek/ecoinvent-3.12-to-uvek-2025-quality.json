@@ -280183,7 +280183,9 @@
         "https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf",
         "Read-only EF 3.1 comparison of the original whole market and just its directly linked outbound freight",
         "https://doi.org/10.1021/acs.est.2c08633 (section 3.1, quarrying contribution) (CLIC record 1818)",
-        "https://zenodo.org/records/12724733 (0.Co row 34) (CLIC record 3847)"
+        "https://zenodo.org/records/12724733 (0.Co row 34) (CLIC record 3847)",
+        "https://zenodo.org/records/12724733 (BAT4EVER worksheet 0.Ni row 341)",
+        "https://zenodo.org/records/24278693 (CLIC nickel ore mining 3883)"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0176","identity": ["copper production, hydrometallurgical, in chile","copper, cathode","CL","kilogram"]
@@ -280269,9 +280271,10 @@
         {"code": "4eb79b4d597e69b9b90c87bb924a8f72","identity": ["carbon dioxide, captured and stored, by olivine spreading on coastline","carbon dioxide, captured","RER","kilogram"]
         },
         {"code": "df2fa1b4677a5c55ba9bbad03ca820a2","identity": ["cobalt artisanal mining","mined cobalt ore","CD","kilogram"]
-        }
+        },
+        {"code": "50100938085b5e568bba889ae5a872d6", "identity": ["nickel ore mining, supply sensitivity, low case", "nickel ore", "CA", "kilogram"]}
       ],
-      "reason": "The reviewed graphite mine and 39 inventories from the Lai mining and mineral compilation use Tovex as a generic purchased blasting-material input by kilogram. The Swiss UVEK plant uses the same legacy product model as the source producers and includes packing and upstream transport. It omits the market's outbound delivery to mines. A read-only EF 3.1 check found delivery to be a minor share of source-market impacts. Retain every foreground demand, including separate workbook rows, and retain the foreground mining operations. The graphite record already uses Tovex as a study-specific proxy. The coastal olivine and BAT4EVER artisanal cobalt inventories purchase the same Tovex supply by kilogram for extraction. The coastal study identifies that product in quarrying and the BAT4EVER workbook retains it as the study's supply proxy. Reuse the existing Swiss plant with packaging and upstream inputs. Its gate omits the market's outbound freight. The foreground operation and any separately modelled releases remain separate.",
+      "reason": "The reviewed graphite mine and 39 inventories from the Lai mining and mineral compilation use Tovex as a generic purchased blasting-material input by kilogram. The Swiss UVEK plant uses the same legacy product model as the source producers and includes packing and upstream transport. It omits the market's outbound delivery to mines. A read-only EF 3.1 check found delivery to be a minor share of source-market impacts. Retain every foreground demand, including separate workbook rows, and retain the foreground mining operations. The graphite record already uses Tovex as a study-specific proxy. The coastal olivine and BAT4EVER artisanal cobalt inventories purchase the same Tovex supply by kilogram for extraction. The coastal study identifies that product in quarrying and the BAT4EVER workbook retains it as the study's supply proxy. Reuse the existing Swiss plant with packaging and upstream inputs. Its gate omits the market's outbound freight. The foreground operation and any separately modelled releases remain separate. The BAT4EVER nickel ore mining worksheet identifies the same purchased product in its low-case Canadian mining model. Use the already reviewed native supply for this exact foreground only. Keep the recorded purchase and separate mining exchanges as modelled. The Swiss plant-gate inventory includes packaging and upstream inputs but omits mine delivery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for explosive, tovex","explosive, tovex","GLO","kilogram"],"inventory_sha256": "b332a806756d108849672677c8c57f4be1e7eb19c9bd0d45508b312c50882506","metadata_sha256": "6ce3728f8a6a33ccc9b3ce188557f8f621b821218ab2c3a5608c9e29ca848c59","reference_outputs": [[1.0,true]]
         },
@@ -280789,7 +280792,7 @@
       "disposition": "reject",
       "family": "heat commodity and fuel origin",
       "fingerprint": "2cc6d63f19fd17c2b0b270c640d41bda4fb37693e7a09c9050a43b75f3f6c4ca",
-      "reason": "The source supplies a heat mix defined to exclude natural gas. The target supplies natural-gas heat.",
+      "reason": "The source supplies a heat mix defined to exclude natural gas. The target supplies natural-gas heat. The BAT4EVER nickel worksheet records useful heat by megajoule and does not specify individual fuels or equipment. The exact global market is dominated by hard-coal stove heat but also includes oil, wood and other non-gas generation. A native anthracite stove matches the largest component only and would erase the other contributors. The reviewed oil boiler used for specified ethanol storage heat does not define this blend. No gas, single-stove or oil-only proxy has verified support here. Keep the four nickel exchanges blocked pending a representative non-gas supply. Evidence: https://zenodo.org/records/12724733 (worksheet 0.Ni rows 201, 280, 324, 365) and read-only inspection of the exact ecoinvent 3.12 heat market and native UVEK 2025 suppliers.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for heat, central or small-scale, other than natural gas","heat, central or small-scale, other than natural gas","GLO","megajoule"],"inventory_sha256": "2db295819adb9b282228ed3cb1719677e51c74e20a3ea90c000d50f6835e3cd4","metadata_sha256": "ac14050397f839f85337aeab6bdf4138b39f8a58de65353364c2bd907d06559d","reference_outputs": [[1.0,true]]
         },

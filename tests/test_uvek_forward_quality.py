@@ -121,6 +121,40 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_bat4ever_nickel_mine_keeps_its_purchased_mining_input_but_not_the_wrong_heat():
+    key = "bp-7690fca0a61ae5f3"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (scope,) = [
+        row for row in decision["foregrounds"] if row["identity"][0] == "nickel ore mining, supply sensitivity, low case"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = dict(zip(fields, scope["identity"], strict=True))
+    demand = {**rule(key)["source"], "type": "technosphere", "amount": 1, "formula": "mining_input"}
+    dataset = {
+        **owner,
+        "code": scope["code"],
+        "exchanges": [{**owner, "type": "production", "amount": 1}, demand],
+    }
+    original = foreground().replace(data=[dataset])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    converted = execute_background_migration(original, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    supply = converted.value.data[0]["exchanges"][1]
+    assert [supply[field] for field in fields] == decision["witnesses"]["target"]["identity"]
+    assert (supply["amount"], supply["formula"]) == (1, "mining_input")
+    assert original.data[0]["exchanges"][1] == demand
+
+    heat = {**rule("bp-76d7635e77b9989d")["source"], "type": "technosphere", "amount": 1}
+    with_heat = original.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], heat]}])
+    blocked = execute_background_migration(with_heat, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is with_heat and not blocked.report.changes
+    assert any(
+        issue.details.get("rule_id") == "bp-76d7635e77b9989d" and "anthracite" in issue.message
+        for issue in blocked.report.issues
+    )
+
+
 def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unreviewed_signs():
     key = "bp-80731b3f645aa9b2"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
