@@ -21495,6 +21495,71 @@ def _reviewed_cerro_matoso_dolime():
     }
 
 
+def _reviewed_ronnskar_polyaluminium_chloride():
+    reason = (
+        "The Rönnskär inventory buys Ekoflock 91, a liquid polyaluminium chloride coagulant. Its nominal "
+        "9.3% aluminium and 20% chloride are consistent with a solution of 18% alumina equivalent and "
+        "roughly 45% basicity. Use Nessi's plant-gate manufacturing inventory for that grade and preserve "
+        "the recorded kilograms of solution. Convert the reported acid solution to active HCl and hydrated "
+        "alumina at 60% alumina equivalent to pure aluminium hydroxide. Include the acid's carrier water "
+        "and fill the remaining feed mass difference with deionised water. Retain separate electricity, chemical plant "
+        "heat and compressed air. Treat the non-contact cooling water as a withdrawal and equal return "
+        "because the site water balance is not reported. The European utilities and hydrochloric acid "
+        "route are proxies. Final delivery, specific cooling losses and residues are not quantified. "
+        "Do not use this recipe for the three other generic-labelled Rönnskär reagents."
+    )
+    evidence = [
+        "https://doi.org/10.1007/s11367-021-02018-5 (SM-B, row 66, Ecofloc 91)",
+        "https://zenodo.org/records/15075067 (six Rönnskär metal workbooks, row 81)",
+        "https://publications.lib.chalmers.se/records/fulltext/127934.pdf#page=88 (Appendix A3, product specification)",
+        "https://www.politesi.polimi.it/handle/10589/16004 (Nessi, Table 4.45 and pp. 264–267)",
+        "Exact UVEK 2025 material and utility reference inventories and target biosphere cooling flows.",
+    ]
+    hydroxide = 0.300 * 0.60 * (2 * 78.0036 / 101.9601)
+    acid = 0.700 * 0.32
+    return {
+        "recipe_id": "clic-ronnskar-polyaluminium-chloride-solution",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Polyaluminium chloride, 18% aluminium oxide equivalent in water, at plant",
+            "reference product": "polyaluminium chloride, 18% aluminium oxide equivalent in water",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Aluminium hydroxide, at plant", "RER", "kilogram", hydroxide),
+                    (
+                        "Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant",
+                        "RER",
+                        "kilogram",
+                        acid,
+                    ),
+                    ("Water, deionised, at plant", "CH", "kilogram", 1 - acid - hydroxide),
+                    (
+                        "Compressed air, optimised generation, <30kW, 12 bar gauge, at compressor",
+                        "RER",
+                        "cubic meter",
+                        0.016,
+                    ),
+                    ("Electricity, medium voltage, production RER, at grid", "RER", "kilowatt hour", 0.035),
+                    ("Heat, unspecific, in chemical plant", "RER", "megajoule", 0.711),
+                )
+            ]
+            + [
+                {"name": name, "type": "biosphere", "categories": categories, "unit": "cubic meter", "amount": 0.015}
+                for name, categories in (
+                    ("Water, cooling, unspecified natural origin", ["natural resource", "in water"]),
+                    ("Water", ["water"]),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -21853,6 +21918,7 @@ def reviewed_clic_recipe_alternatives():
             },
         },
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
+        ("bp-1d21220403ae07ee", 4505): _reviewed_ronnskar_polyaluminium_chloride(),
         ("bp-6d6bd5e2524913cf", 3882): _reviewed_sodium_sulfide_purchases(),
         ("bp-ac5bc38712aa35c5", 4623): _reviewed_south_china_lead_slag(),
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),

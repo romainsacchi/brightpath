@@ -2118,11 +2118,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 20, 21, 24, 30, 35, 54, 56],
+                [16, 20, 24, 30, 35, 54, 56],
                 [
                     "green liquor separately",
                     "lead oxide flux",
-                    "a polyaluminium chloride coagulant",
                     "iron powder",
                     "sodium disulfite",
                     "the iron disulfide mineral",

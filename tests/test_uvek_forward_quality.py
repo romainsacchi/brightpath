@@ -12054,6 +12054,63 @@ def test_ronnskar_dry_carbonate_scope_does_not_cover_green_liquor():
         )
 
 
+def test_ronnskar_coagulant_uses_one_wet_recipe_for_six_exact_purchases():
+    rule_id = "bp-1d21220403ae07ee"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(approvals) == 6
+    (recipe_id,) = {approval["recipe_id"] for approval in approvals}
+    recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
+    fields = ("name", "reference product", "location", "unit")
+    acid = next(item for item in recipe["inputs"] if item["name"].startswith("Hydrochloric acid"))
+    assert acid["amount"] == pytest.approx(0.224)
+    hydroxide = next(item for item in recipe["inputs"] if item["name"].startswith("Aluminium hydroxide"))
+    makeup = next(item for item in recipe["inputs"] if item["name"].startswith("Water, deionised"))
+    assert makeup["amount"] > 0.700 * 0.68
+    assert hydroxide["amount"] + acid["amount"] + makeup["amount"] == pytest.approx(1)
+    water = {item["name"]: item["amount"] for item in recipe["inputs"] if item["type"] == "biosphere"}
+    assert water == {"Water, cooling, unspecified natural origin": 0.015, "Water": 0.015}
+
+    def purchase(scope):
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        demand = {**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]}
+        return {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+        }
+
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(
+        data=[purchase(scope) for scope in approvals],
+        context=InventoryContext(FormatProfile("brightway_excel"), context),
+    )
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [(i.code, i.details.get("disposition")) for i in result.report.issues]
+    assert len(result.value.data) == 7 and doc.data == before
+    helper = next(
+        activity for activity in result.value.data if activity["reference product"] == recipe["reference product"]
+    )
+    by_code = {activity["code"]: activity for activity in result.value.data}
+    for original in before:
+        demand = by_code[original["code"]]["exchanges"][1]
+        assert demand["input"][1] == helper["code"]
+        assert demand["amount"] == original["exchanges"][1]["amount"]
+    unreviewed = deepcopy(before[0])
+    unreviewed["exchanges"].append({**unreviewed["exchanges"][1], "comment": "A different generic-labelled purchase"})
+    mixed = doc.replace(data=[unreviewed])
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed and not blocked.report.changes
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_ronnskar_peroxide_uses_solution_mass_and_other_approved_uses_keep_active_mass():
     rule_id = "bp-0b4a136d437e9565"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

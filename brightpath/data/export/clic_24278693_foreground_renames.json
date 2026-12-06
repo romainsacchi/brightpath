@@ -2895,126 +2895,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original Rönnskär inventory names Ecofloc 91, a polyaluminium chloride coagulant, and distinguishes it from iron sulfate and other chemicals. The generic inorganic basket and ammonium chloride do not represent this reagent. The matched Ekoflock 91 product sheet specifies an aqueous product with 9.3% aluminium by weight. The smelter workbook does not state the assay basis separately, and a production inventory compatible with this solution still needs review.",
-      "links": [
-        {
-          "consumer_id": 4505,
-          "consumer_publication": 6706,
-          "exchange_index": 21,
-          "archived_amount": 8.155508131370738e-05,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0181",
-            "identity": [
-              "copper cathode production and refining, pyrometallurgical",
-              "copper, cathode",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4632,
-          "consumer_publication": 6833,
-          "exchange_index": 21,
-          "archived_amount": 2.44678339632704e-05,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0308",
-            "identity": [
-              "lead production and refining, pyrometallurgical",
-              "lead, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4923,
-          "consumer_publication": 7124,
-          "exchange_index": 21,
-          "archived_amount": 0.0003188696862054402,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0599",
-            "identity": [
-              "selenium production and refining, pyrometallurgical",
-              "selenium, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4944,
-          "consumer_publication": 7145,
-          "exchange_index": 21,
-          "archived_amount": 0.007973284307636254,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0620",
-            "identity": [
-              "silver production and refining, pyrometallurgical",
-              "silver, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4959,
-          "consumer_publication": 7160,
-          "exchange_index": 21,
-          "archived_amount": 0.0002300891530372291,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0635",
-            "identity": [
-              "copper telluride production and refining, pyrometallurgical",
-              "copper telluride",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 5032,
-          "consumer_publication": 7233,
-          "exchange_index": 21,
-          "archived_amount": 3.15002442243276e-05,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0708",
-            "identity": [
-              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
-              "zinc clinker",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 66)",
-        "https://publications.lib.chalmers.se/records/fulltext/127934.pdf#page=88 (Appendix A3, Ekoflock 91 product sheet)",
-        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 81)",
-        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for chemical, inorganic",
-        "chemical, inorganic",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "basis": "The original Rönnskär inventory specifies iron powder, distinct from the subsequent iron sulfate purchase. The generic chemical basket, iron sulfate and iron-ore pellets cannot supply metallic powder. Keep the exchange blocked pending a powder supply with a documented production route.",
       "links": [
         {
@@ -11253,6 +11133,61 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The Rönnskär inventory names Ekoflock 91, a polyaluminium chloride solution. Apply the reviewed plant-gate coagulant helper to this exact wet purchase. Preserve its positive kilogram amount; the other three generic inorganic exchanges still lack suitable suppliers.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 21,
+          "archived_amount": 8.155508131370738e-05
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 21,
+          "archived_amount": 2.44678339632704e-05
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 21,
+          "archived_amount": 0.0003188696862054402
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 21,
+          "archived_amount": 0.007973284307636254
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 21,
+          "archived_amount": 0.0002300891530372291
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 21,
+          "archived_amount": 3.15002442243276e-05
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-021-02018-5 (SM-B, row 66, Ecofloc 91)",
+        "https://zenodo.org/records/15075067 (six Rönnskär metal workbooks, row 81)",
+        "https://publications.lib.chalmers.se/records/fulltext/127934.pdf#page=88 (Appendix A3, product specification)",
+        "https://www.politesi.polimi.it/handle/10589/16004 (Nessi, Table 4.45 and pp. 264–267)",
+        "Exact UVEK 2025 material and utility reference inventories and target biosphere cooling flows."
+      ]
+    },
     {
       "archived_identity": [
         "market for iron scrap, sorted, pressed",
