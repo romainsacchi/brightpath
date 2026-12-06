@@ -24398,6 +24398,25 @@ unchanged.
 `ecoinvent methyl ethyl ketone process <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93331/documentation>`_,
 `Fawer et al., commercial sodium silicate products <https://doi.org/10.1007/BF02979498>`_.
 
+Three urea-formaldehyde markets use distinct native endpoints. The
+European resin link supplies a dry kilogram, not an aqueous adhesive.
+The two foam links keep factory-made hard slabs separate from foam
+formed in place. Native manufacturing carries raw-material freight
+and its own energy and waste assumptions. It omits the extra market
+delivery, which contributes about 2–3.5% of climate change and up to
+7.3% across 16 EF 3.1 categories. The rest-of-world resin market retains
+separate overseas and inland delivery, so its direct link to the
+European plant is rejected. The named producer approvals are unchanged.
+`Building products inventory, Part XIV, figures 4.20 and 4.21 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=486>`_.
+
+Three coated and uncoated paper markets cannot use a single integrated
+mill. Each has a material share of non-integrated production, and the
+rest-of-world uncoated market also includes Quebec recycled-fibre
+grades. The separate Quebec integrated mill is not represented by the
+European production mix. These rejections leave the approved European
+coated-paper uses and exact mill links unchanged.
+`Ecoinvent pulp and paper sector documentation <https://support.ecoinvent.org/pulp-and-paper>`_.
+
 The review retains matching factory production of ethyl acetate from ethanol,
 isopropanol from propylene, methyl ethyl ketone from mixed butene, methyl
 formate from methanol and liquid propylene oxide by the chlorohydrin route.

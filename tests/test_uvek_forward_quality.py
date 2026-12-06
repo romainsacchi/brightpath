@@ -1902,6 +1902,45 @@ def test_palm_kernel_meal_producers_use_solid_meal_but_crop_markets_fail_closed(
     assert doc.data == original
 
 
+def test_urea_formaldehyde_preserves_product_form_and_paper_mill_mixes_fail_closed():
+    approved = {
+        "bp-0d4701b199000946": ("Urea formaldehyde resin, at plant", "RER"),
+        "bp-5b604cb3ae7ef907": ("xx Urea formaldehyde foam slab, hard, at plant", "CH"),
+        "bp-bf9dedec7c9b21e3": ("Urea formaldehyde foam, in situ foaming, at plant", "CH"),
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(decisions[key]["confidence"] == "medium" for key in approved)
+    catalog = PackageCatalogProvider()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in approved))
+    before = deepcopy(doc.data)
+    outcome = execute_background_migration(
+        doc, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert outcome.succeeded, outcome.report.to_json()
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in outcome.value.data[0]["exchanges"][1:]] == [
+        (name, region, "kilogram", 2.5) for name, region in approved.values()
+    ]
+    assert doc.data == before
+
+    rejected = (
+        "bp-0afd036ac989a079",  # Rest-of-world dry resin includes separate distribution.
+        "bp-274eb71e7e0de589",  # European uncoated paper combines two mill types.
+        "bp-4a50082daddf2cb2",  # Rest-of-world uncoated paper also includes recycled fibre.
+        "bp-cc986dd6f42bd087",  # Rest-of-world coated paper combines two mill types.
+        "bp-ea87014ef267d916",  # European mill does not preserve the named Quebec mill.
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in rejected))
+    before = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, catalog, MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+    assert doc.data == before
+
+
 def test_6kw_log_stove_replaces_the_device_but_not_explicit_steel_waste_treatment():
     approved = {
         "bp-10becf10ab5e4814": "mixed",

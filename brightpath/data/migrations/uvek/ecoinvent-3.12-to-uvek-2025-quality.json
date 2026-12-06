@@ -28587,10 +28587,32 @@
       }
     },
     "bp-0afd036ac989a079": {
-      "disposition": "pending",
-      "family": "delivered urea formaldehyde product mapped to plant gate",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 18},"identity": ["urea formaldehyde resin production","urea formaldehyde resin","RoW","kilogram"],"inventory_sha256": "7e06a4afabe976d77db59372ae1fc6cfeffebd245bc362f0422d9f1e93e79424","metadata_sha256": "1fa1fc2c61a7a630ef9866d19e6b59b89a939bcaa1cd7ad87e0e1aafe0252078","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered rest-of-world resin needs its own supply chain",
       "fingerprint": "d459b9bfeae09c12c59cb45a6bebd570c29465b2064f4158ea4127647d26a295",
-      "reason": "The source includes delivery of the finished resin or foam. The target is a plant-gate inventory with raw-material freight. The current evidence does not establish a correspondence for the delivered product.",
+      "reason": "The rest-of-world market supplies the same dry resin, but adds road, rail and overseas freight. The European plant has no corresponding delivery or storage. It preserves the dry product but does not represent the origin and transport assumptions of the delivered rest-of-world product. The producer approval is unchanged; reject the direct whole-market substitution. Finished-product delivery contributes 3.7% of source climate change and up to 11.5% of the screened EF 3.1 scores (land use). Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=486 (Part XIV, figures 4.20 and 4.21, distinct foam production and chemical freight).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for urea formaldehyde resin","urea formaldehyde resin","RoW","kilogram"],"inventory_sha256": "bb843c337b20f2a61c2a1eea7ec78e89f5545110bb12f78239d3b4fa28d2c1b3","metadata_sha256": "f19819da7bbd49eda75851057470ffc8f06dfda31a104906920f82ce91335467","reference_outputs": [[1.0,true]]
         },
@@ -34269,10 +34291,21 @@
       }
     },
     "bp-0d4701b199000946": {
-      "disposition": "pending",
-      "family": "delivered urea formaldehyde product mapped to plant gate",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["urea formaldehyde resin production","urea formaldehyde resin","RER","kilogram"],"inventory_sha256": "f79552275c0c4985221e43c9a6458b4ddd3b8674440e388c0a2953f44bf88a23","metadata_sha256": "a89977ea5bfd1f413d13781c2bd0c1fe704dfd40bedab9f3d106135e2cce6846","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same urea-formaldehyde product with limited delivery omitted",
       "fingerprint": "7aadba053baba40d6c4639b4da6a8ff9056c1ec487b6a19b86865aa53ecd3e14",
-      "reason": "The source includes delivery of the finished resin or foam. The target is a plant-gate inventory with raw-material freight. The current evidence does not establish a correspondence for the delivered product.",
+      "reason": "The European market supplies a positive kilogram of dry urea-formaldehyde resin from a single reviewed European plant. The UVEK plant also explicitly reports a kilogram of 100% resin and compares its urea input on the nitrogen basis. Use it for a generic resin purchase. It models its own heat, water and production emissions and carries raw-material transport, not finished-resin transport or storage. This is not a replacement for a specified water-based adhesive formulation or a delivery service. Finished-product delivery contributes 2.0% of source climate change and up to 7.2% of the screened EF 3.1 scores (land use). The native climate and water-use results are about 132% and 26% of the source market scores. This is a product correspondence, not equivalence of impact results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=486 (Part XIV, figures 4.20 and 4.21, distinct foam production and chemical freight).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for urea formaldehyde resin","urea formaldehyde resin","RER","kilogram"],"inventory_sha256": "36fd08d9e05e87c4173e9ae916d1551740dda83c9e7883929665b3509c37d5e5","metadata_sha256": "62c13f464e8ad7449c643ced384aac0a0f345008188198500455d53914f779ae","reference_outputs": [[1.0,true]]
         },
@@ -97414,10 +97447,22 @@
       }
     },
     "bp-274eb71e7e0de589": {
-      "disposition": "pending",
-      "family": "finished paper by grade and mill type",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 39},"identity": ["paper production, woodfree, uncoated, at integrated mill","paper, woodfree, uncoated","RER","kilogram"],"inventory_sha256": "77cbe2fcb762d297f7c904ec74624f9b6c3e60da2a908e37c4d8beec672b5b82","metadata_sha256": "49256dfc5552889d5baa9cb8281954001a23dd248192e3d9f5ee7e7a0464b3e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 19},"identity": ["paper production, woodfree, uncoated, at non-integrated mill","paper, woodfree, uncoated","RER","kilogram"],"inventory_sha256": "7bd22a5bf41a63570f316ae722bbbcc9d32c5ee85c8c46ef48eb3cf7aec99daf","metadata_sha256": "cbcf1b2aaf25370f1a5514e4fe034b97bd521faf51fe2ddba4d18dbf68f9bfeb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "one integrated paper mill cannot stand in for a mill mix",
       "fingerprint": "a18198e848b8d60b4f21787650397f176aac76533b1d8246b116dd9daffbac5d",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "reason": "The European market supplies the same uncoated fine paper grade from both integrated and non-integrated mills. Non-integrated mills buy pulp rather than conducting the same pulping and recovery on site, and make a material contribution to supply. The native single integrated mill cannot preserve that split. Its raw-material freight does not include finished-paper delivery. The two plant-gate approvals remain separate. Finished-product delivery contributes 3.3% of source climate change and up to 4.4% of the screened EF 3.1 scores (photochemical oxidant formation: human health). Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://support.ecoinvent.org/pulp-and-paper (graphic paper grades and mill types).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for paper, woodfree, uncoated","paper, woodfree, uncoated","RER","kilogram"],"inventory_sha256": "0c35ae8b2d6e2e7eae22acd4e3bdf84312ca1cadfc044c43d7b1fec6c4010e63","metadata_sha256": "1095abf2c3a4bcee6635c6453795a58b1ebd22153c0930c685d817105623a05b","reference_outputs": [[1.0,true]]
         },
@@ -179475,10 +179520,42 @@
       }
     },
     "bp-4a50082daddf2cb2": {
-      "disposition": "pending",
-      "family": "finished paper by grade and mill type",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 21},"identity": ["paper production, woodfree, uncoated, 50% recycled content, at non-integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "691e5bc9234afaeb573d0d14f42e763b29c6fd3e949575f841f0248c9b9a6a75","metadata_sha256": "61f637a3c2aa71c8ee6b80e3ba03c99408695b4725efbf36b62477fd65f5cf2d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 20},"identity": ["paper production, woodfree, uncoated, 100% recycled content, at non-integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "53fc071729b1c08919c708ea6b685ea02781ccf4a8f7d9aa72997c1897b27423","metadata_sha256": "7c3e973026039651d1a55f0d3d9cca86c0051876ee6c85cefaffd656ecab14ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 114},"identity": ["paper production, woodfree, uncoated, at integrated mill","paper, woodfree, uncoated","RoW","kilogram"],"inventory_sha256": "8d346524a28ae09d58a2b7262a83fb3cc26e9d4cfffa95157c7a25ac45585259","metadata_sha256": "af5c53192e66011a20782abdd12c42d8e8e326716ef41be15d70fb61ee5a9ef1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 30},"identity": ["paper production, woodfree, uncoated, at non-integrated mill","paper, woodfree, uncoated","RoW","kilogram"],"inventory_sha256": "c7c1ea3a83010248957be108b1ba190e1bca62dc24984d6abe6e29aa47ff9fb3","metadata_sha256": "cc373ba8611774ba215eabeac4982c2c52bbb5328c7f7964654d7b8ad5aa999d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 69,"production": 1,"technosphere": 42},"identity": ["paper production, woodfree, uncoated, at integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "8fade04517894d4b5445a8e8315eb21c043b2fd8f613f211869db723f3c1e28c","metadata_sha256": "98de36526f26ddee768e268fd3ee96f25224391725ba54a45ad343ce69689685","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 69,"production": 1,"technosphere": 44},"identity": ["paper production, woodfree, uncoated, 30% recycled content, at integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "59b7f3ac036f99e278424f034e2fce1d4468e47a8957e99c11fd6730a8d71dc3","metadata_sha256": "c03b0e6e4c5f648bd174adad3c122313f5a9ab48cfbd38853da7358c1cb5fb62","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "one integrated paper mill cannot stand in for a mill mix",
       "fingerprint": "e09b3b219e58bc2e4bb0f0be4b8bec1cb5a72e08a1fba23d071e4d3eb22ad790",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "reason": "The rest-of-world uncoated fine paper market mixes integrated mills, non-integrated mills and Quebec mills producing papers with specified recycled fibre. The native European integrated producer does not preserve the recycled options, pulp and mill mix, or the downstream distribution. A matching uncoated grade alone does not establish a whole-market substitute. Finished-product delivery contributes 6.5% of source climate change and up to 10.7% of the screened EF 3.1 scores (photochemical oxidant formation: human health). Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://support.ecoinvent.org/pulp-and-paper (graphic paper grades and mill types).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for paper, woodfree, uncoated","paper, woodfree, uncoated","RoW","kilogram"],"inventory_sha256": "4afdd4c473aa57c3f013be8d1c1a0965de821babf03f821b825bdd539c051f90","metadata_sha256": "910a60c4f4f6fdf43ad2be857464e6bdd42ab3d8823747e96c18dfa3b95fb049","reference_outputs": [[1.0,true]]
         },
@@ -220039,10 +220116,25 @@
       }
     },
     "bp-5b604cb3ae7ef907": {
-      "disposition": "pending",
-      "family": "delivered urea formaldehyde product mapped to plant gate",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 29},"identity": ["urea formaldehyde foam slab production, hard","urea formaldehyde foam slab, hard","RoW","kilogram"],"inventory_sha256": "aceb28a005e5f8ad84f9bf600d3c627939900ad36101de4301740887d5fb39f3","metadata_sha256": "4a70ed886f4f56fdd5e546143e4d92856078395096305148e765492409609810","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["urea formaldehyde foam slab production, hard","urea formaldehyde foam slab, hard","CH","kilogram"],"inventory_sha256": "c93dd4409be70f0b0b1211e2a64a7f6acab08ba4805cc686d501a6a4317581d3","metadata_sha256": "9b910262c01813aced67c21b745ba31e3ec880f613c13d93026c8f898dfe29bc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same urea-formaldehyde product with limited delivery omitted",
       "fingerprint": "0c8db3c6ba7a24c39ecce64fad6b078a235ce7cfe3e8e7da7f9bfab8403783f5",
-      "reason": "The source includes delivery of the finished resin or foam. The target is a plant-gate inventory with raw-material freight. The current evidence does not establish a correspondence for the delivered product.",
+      "reason": "The global market supplies hardened, factory-made foam slab from two regional versions of the same reviewed Swiss production recipe. The native reference is that slab, not in-situ foam. It preserves the positive kilogram, nominal density range, thermal conductivity and formation stage. The native plant covers its own manufacturing and raw-material freight, not delivery of the finished slab. Use it for generic slabs, not for a particular supplier, freight route or installation work. Finished-product delivery contributes 3.5% of source climate change and up to 7.2% of the screened EF 3.1 scores (eutrophication: terrestrial). The native climate and water-use results are about 80% and 28% of the source market scores. This is a product correspondence, not equivalence of impact results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=486 (Part XIV, figures 4.20 and 4.21, distinct foam production and chemical freight).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for urea formaldehyde foam slab, hard","urea formaldehyde foam slab, hard","GLO","kilogram"],"inventory_sha256": "2dbaacb83f50cab55e53024a7f997a26c195bb2130335e6ab49fdc71fef90e72","metadata_sha256": "052d1015c22241348e3d53823a578cd5a551b2c278f8e771f6798c291ee6e1e4","reference_outputs": [[1.0,true]]
         },
@@ -452610,10 +452702,25 @@
       }
     },
     "bp-bf9dedec7c9b21e3": {
-      "disposition": "pending",
-      "family": "delivered urea formaldehyde product mapped to plant gate",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["urea formaldehyde foam production, in situ foaming","urea formaldehyde foam, in situ foaming","CH","kilogram"],"inventory_sha256": "39bbeba82f7f259861b5260dd8858fa9ffcfed2100170233ec819ba61c928914","metadata_sha256": "8a9b778df9b33dd1813fd28ffdece72f75a9e2eb98b762cf1bac20f9844a7b1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 29},"identity": ["urea formaldehyde foam production, in situ foaming","urea formaldehyde foam, in situ foaming","RoW","kilogram"],"inventory_sha256": "fa6b4a7357603aec9bb3fbb85f7e81fafae89fda13309b833bfced8c814bdec5","metadata_sha256": "6d79b926cb045e2f0e9b122470298fea97f708467e17fd6e37dc78c48c9454d1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same urea-formaldehyde product with limited delivery omitted",
       "fingerprint": "b5e682d63d7facb0b473e453e9e9f1df92e70a356e11f80faa930d3379288eeb",
-      "reason": "The source includes delivery of the finished resin or foam. The target is a plant-gate inventory with raw-material freight. The current evidence does not establish a correspondence for the delivered product.",
+      "reason": "The global market uses two regional versions of the same in-situ foaming process. The native reference models the same produced foam with its nominal density and conductivity, raw-material transport and compressor for producing it in place. The source market layers generic freight onto the positive kilogram of already formed foam. The native proxy omits that leg and does not stand for shipment of preformed slabs, sale of resin alone, or separately specified construction work. Finished-product delivery contributes 3.4% of source climate change and up to 6.8% of the screened EF 3.1 scores (eutrophication: terrestrial). The native climate and water-use results are about 83% and 27% of the source market scores. This is a product correspondence, not equivalence of impact results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=486 (Part XIV, figures 4.20 and 4.21, distinct foam production and chemical freight).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for urea formaldehyde foam, in situ foaming","urea formaldehyde foam, in situ foaming","GLO","kilogram"],"inventory_sha256": "5afc17f865362cdf5a2d7210d550a57570b39ea4c90b6225452dec667b3447eb","metadata_sha256": "f555ebc5d36c3d130d413c3e7df8698b5cd21820ef292fdc14f842da8738c0d7","reference_outputs": [[1.0,true]]
         },
@@ -483309,10 +483416,34 @@
       }
     },
     "bp-cc986dd6f42bd087": {
-      "disposition": "pending",
-      "family": "finished paper by grade and mill type",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 31},"identity": ["paper production, woodfree, coated, at non-integrated mill","paper, woodfree, coated","RoW","kilogram"],"inventory_sha256": "1ad536984eb4810c060c749b9cbeffe4c024fb8486afd5026351aa6d4ca2a2c0","metadata_sha256": "58c5d1bcd127f689f07f25b6b4be4f9271cb73e801313f04521d5743409e251d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 115},"identity": ["paper production, woodfree, coated, at integrated mill","paper, woodfree, coated","RoW","kilogram"],"inventory_sha256": "803bc47404e41a5462a69557e5947f4848dc938881273db557323c0f035ac2a9","metadata_sha256": "7a76ad81ea593acedbcc33ed7e531785db20e12d8aa3d0909beabd623d5e7d85","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "one integrated paper mill cannot stand in for a mill mix",
       "fingerprint": "5683d5ada6e474bbe152b6e8f1b01f534a245dfdc9dbf237ca36faac6321fc50",
-      "reason": "The source includes delivery and the source producer or producer mix. The proposed at-plant UVEK reference also has freight inputs. The final delivery and any difference in mill type need to be reconciled before approval.",
+      "reason": "The rest-of-world market delivers coated fine paper from integrated and non-integrated mills. The native production link preserves the coated grade but represents only the integrated pulp and paper route, with raw-material freight only. Reject this single mill for the market without changing the already reviewed uses of the European coated market and producer. Finished-product delivery contributes 5.9% of source climate change and up to 10.3% of the screened EF 3.1 scores (photochemical oxidant formation: human health). Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://support.ecoinvent.org/pulp-and-paper (graphic paper grades and mill types).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for paper, woodfree, coated","paper, woodfree, coated","RoW","kilogram"],"inventory_sha256": "78096d45e5f3578dfc33a77a3d22084568845ff0420ee04a83f65194ae005654","metadata_sha256": "13179fb243827335583383171033ad985721e55a4788a73b49d466924816bdaa","reference_outputs": [[1.0,true]]
         },
@@ -549755,10 +549886,32 @@
       }
     },
     "bp-ea87014ef267d916": {
-      "disposition": "pending",
-      "family": "finished paper by grade and mill type",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CA","cubic meter"],"inventory_sha256": "4e510eadf98e5ec3951e3963bd51111bd896b3ab35e4e58c78224411f2e1b76c","metadata_sha256": "3c9d7e2802f307e3cf761172c1a04c1aa405d468f1d4d1dd17c4910451d8ed83","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["wood chips production, hardwood, at sawmill","wood chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "fa69f680c2d7305001bb82c34d9ae5564ab4a44910bf69003512701da393b1b1","metadata_sha256": "cbddc1677c84f598c38320bb5e6875646706d150df333533d24004c4049561bd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GB","kilowatt hour"],"inventory_sha256": "c9423cac0c79b403d9635cd7b0fbf9a89360010879888b239abfeb712e57aaa8","metadata_sha256": "62c281d4dd09d26a44dee7fd98b1b77a5eecfe0d64852c6602d9ee69532e5525","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production NORDEL, at grid","Electricity, medium voltage, production NORDEL, at grid","NORDEL","kilowatt hour"],"inventory_sha256": "6cbf906f146fb4ef3adf5ce311a37dc4d7ba6aa76809548e886028da5e79d0e7","metadata_sha256": "c13909ed1794c7a3b9413baa719d874ad90c267a2d10a23ba3dedc027ad98974","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Pulpwood, beech, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, beech, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "d959c6bf48d7f40df535ae5678d48edefb0800b8d512e184d6b014e891b3368c","metadata_sha256": "fbd0d1560c5250b1209f7e261f43058a81e2ba4f745166e1c6df72c734ebbb26","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["Pulpwood, birch, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, birch, sustainable forest management, measured as solid wood under bark, at forest road","SE","cubic meter"],"inventory_sha256": "a658e43c461ef08b33c1f599c400fcf1044e3497833773e8fe994bdb00994669","metadata_sha256": "1bac6177ad257451ce1ac97fa6c1e9595e0b0e3c57678668b88972a200e1c3a3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","SE","cubic meter"],"inventory_sha256": "ef1c3b1ce5ed49ca66ae1fad79f9d00f749479349ed3911eb37fce8aa6b7e740","metadata_sha256": "d24f6ce92448d71abd26ec7360654b6f2b7cfca5fb7b7e943d8c69cf46b51601","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["Pulpwood, spruce, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, spruce, sustainable forest management, measured as solid wood under bark, at forest road","SE","cubic meter"],"inventory_sha256": "4f37efd9192739efa81aeb952502b565c818ce48d106c721d533bfbf58f833ca","metadata_sha256": "f7ef12223fef19d59cd75968744f196bd7057e94faeb7ec1ef84968c0854dfba","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Pulpwood, spruce, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, spruce, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256": "e2968faf1c584b7634252bab1d86a65af305be50a8606aa3140c1867ec0eedec","metadata_sha256": "376039e73ac150e220a867bdf68d37bb9e4462f22714c5de5f2ff65a68ced078","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native European paper plant does not represent the named Quebec mill",
       "fingerprint": "4757265dd6e29af5cb77ed97457bf9a17d36149cf829d8f2ac3ad3f7e8844688",
-      "reason": "Both references supply the same finished paper grade and manufacturing stage. The separate regional mill’s fibre sourcing and energy remain to be checked against the European model.",
+      "reason": "Both plants make finished uncoated woodfree paper at an integrated mill. The exact source is a specific Quebec mill including wood handling, kraft pulping with elementary chlorine-free bleaching, on-site energy recovery, sheeting and internal wastewater treatment. The European candidate averages other mills with Nordic and German pulpwood, European and British electricity, and other waste handling. The same paper grade does not preserve the documented regional mill or its electricity and fibre chain. Reject the regional plant substitution, not the generic European finished-paper grade. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and connected production, fuel and freight inventories. | https://support.ecoinvent.org/pulp-and-paper (graphic paper grades and mill types).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 69,"production": 1,"technosphere": 42},"identity": ["paper production, woodfree, uncoated, at integrated mill","paper, woodfree, uncoated","CA-QC","kilogram"],"inventory_sha256": "8fade04517894d4b5445a8e8315eb21c043b2fd8f613f211869db723f3c1e28c","metadata_sha256": "98de36526f26ddee768e268fd3ee96f25224391725ba54a45ad343ce69689685","reference_outputs": [[1.0,true]]
         },
