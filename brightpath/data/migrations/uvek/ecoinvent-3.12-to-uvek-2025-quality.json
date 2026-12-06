@@ -44543,10 +44543,10 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "rapeseed glycerine grade and dry reference mass",
+      "disposition": "reject",
+      "family": "native rapeseed glycerine is not verified on a dry chemical basis",
       "fingerprint": "58fa52df489ba1ad9612524ffa8c6be6c7bd498cfa71c9f0127acda09a50e84e",
-      "reason": "Both model glycerine co-produced with methyl ester at a rapeseed-oil plant. The native allocation comes from a revision for lower-purity biogas feed, while the source reference is expressed on a dry chemical basis. Confirm how recovery and purification are represented before equating the kilograms. The allocation shares and freight also differ.",
+      "reason": "Both references name glycerine co-produced in rape-oil esterification. The source reference is one kilogram dry. The native record has no dry-matter assay, and its revised allocation is based on lower-purity glycerine intended for digestion. Neither matching the underlying biodiesel route nor adjusting an assumed moisture fraction establishes the same delivered chemical or its purification boundary. The Swiss source matches the broad production geography, but that does not establish a comparable product grade. Reject this link for the dry chemical reference and keep existing separately reviewed feedstock and generic glycerine decisions unchanged. In the EF 3.1 supplier screen the native inventory gives 27% of the source climate score and 4% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (allocation revision for glycerine used in biogas production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["esterification of rape oil","glycerine","CH","kilogram"],"inventory_sha256": "2722ac1dbfc02d0ff485f26499c2c7496cbf82ca6bad2ac40038ff60cf00f288","metadata_sha256": "a8bf2d615217d83adc9afa9a62989ca789c65113da9203087eceae901d127f9d","reference_outputs": [[1.0,true]]
         },
@@ -135433,12 +135433,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
+      "disposition": "reject",
+      "family": "legacy butane-oxidation acid has no verified glacial acetic-acid grade",
       "fingerprint": "3ece362e94b3c3f5ad1dd4f1b48aae9efff8b2f960dea44530c7c8ecd2be0855",
-      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "reason": "Both processes supply acetic acid from the same broad butane-oxidation route, but the ecoinvent reference expressly specifies glacial-grade product. The old UVEK co-product inventory specifies no final assay or water content. Published fractionation does not establish that product grade. The stated concentration in that legacy section is for formic acid, not acetic acid. The other native acetic-acid product explicitly contains water and does not establish a dry glacial output. Reject this candidate for the stated product specification without changing the separate approvals for ordinary acetic acid or other coproducts. In the EF 3.1 supplier screen the native inventory gives 51% of the source climate score and 96% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7); https://pubchem.ncbi.nlm.nih.gov/compound/acy (glacial grade).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","IN","kilogram"],"inventory_sha256": "1a6e6cfc97615979f706f59ec7eb976dc9ccc48f9ec66d8a5d807fc60914aa96","metadata_sha256": "35b2e304275f00366c7b8c3d7be13eab8b302bbb98436526c2ce9b604a540619","reference_outputs": [[1.0,true]]
         },
@@ -148112,12 +148116,18 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Hard coal coke production plant","Hard coal coke production plant","RER","unit"],"inventory_sha256": "359cb0629e23711393ff85661b4750a678b87fd76e1502ac53a1eccc45811e12","metadata_sha256": "fedab52bb8bdd852912af6ea6a9f88a12337c0d4869113def51f68f58c7a4f8f","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["Hard coal mix, at regional storage","Hard coal mix, at regional storage","UCTE","kilogram"],"inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643","metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 16},"identity": ["coke production, wet quenching","coal gas","CN","megajoule"],"inventory_sha256": "0359abb31cd4d90806f2ebe9f2cf6dbfcb96aa8cb38bda25a0e3795670bad68d","metadata_sha256": "335b30f3118f383ee2db8b329ae9692cf4b92c01782b6f0cc615126e71bd76e2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","CN","kilogram"],"inventory_sha256": "952e6c105e0ffe5c3c2ca8d6ac6aa3534bb3e53a287113417dff44349607abfb","metadata_sha256": "ad77a74df602a63c028c535c7757199a752a8c4cf4f6313bc8cd8bffb5349844","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional coking co-product technology unresolved",
+      "disposition": "reject",
+      "family": "generic native coke-plant tar loses modeled coal and quenching route",
       "fingerprint": "100e273460fc5225d77f81602376b244e59a8dd1a0ef46d0f79304d3b441a081",
-      "reason": "Both references supply tar recovered at a hard-coal coke plant. The native global proxy uses German operating data. The representation of the source quenching or regional process mix and its associated co-product allocation needs verification.",
+      "reason": "The source is the Chinese wet-quenching case and attributes operating inputs and releases to its coal tar. The native tar is the same broad coproduct, but uses German coal-chain and plant assumptions, a different allocation and a different releases inventory. Tar is recovered from coke-oven gas separately from quenching, yet the source assigns part of the plant-level quenching and operating inventory to the tar. The native candidate does not preserve that boundary. Reject this as an unrestricted substitution for the stated route or regional mix. Existing foreground-specific generic coal-tar approvals remain separate. In the EF 3.1 supplier screen the native inventory gives 74% of the source climate score and 8% of its particulate matter formation score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://doi.org/10.1016/j.jclepro.2014.12.102 (Chinese on-site wet and dry cases); https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=143 (gas coproduct recovery and coke quenching).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 16},"identity": ["coke production, wet quenching","coal tar","CN","kilogram"],"inventory_sha256": "824eeeb5f99dce9c7a358e030e06540a39d6fb09a3cee6bf0eb20aa8158afd6f","metadata_sha256": "4b54cee245211e6618cbbf26c9acd9ad2bab4cb5c54a438e5f90a71a115e5a34","reference_outputs": [[1.0,true]]
         },
@@ -166865,12 +166875,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
+      "disposition": "reject",
+      "family": "legacy butane-oxidation acid has no verified glacial acetic-acid grade",
       "fingerprint": "e82e4af6cc82e0e3affffc75011ef3dee4067b659d89beec10ce99c9443c415f",
-      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "reason": "Both processes supply acetic acid from the same broad butane-oxidation route, but the ecoinvent reference expressly specifies glacial-grade product. The old UVEK co-product inventory specifies no final assay or water content. Published fractionation does not establish that product grade. The stated concentration in that legacy section is for formic acid, not acetic acid. The other native acetic-acid product explicitly contains water and does not establish a dry glacial output. Reject this candidate for the stated product specification without changing the separate approvals for ordinary acetic acid or other coproducts. In the EF 3.1 supplier screen the native inventory gives 72% of the source climate score and 107% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7); https://pubchem.ncbi.nlm.nih.gov/compound/acy (glacial grade).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","US","kilogram"],"inventory_sha256": "2ddb242fa4b2b3103c071ac8ce123bd666d35e9297957364393bf02b56a03a64","metadata_sha256": "1bbec27e8dbee6f721e58503ab3cc528cc0c9b11f7720cad6711ae7551d56142","reference_outputs": [[1.0,true]]
         },
@@ -232883,12 +232897,74 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Hard coal coke production plant","Hard coal coke production plant","RER","unit"],"inventory_sha256": "359cb0629e23711393ff85661b4750a678b87fd76e1502ac53a1eccc45811e12","metadata_sha256": "fedab52bb8bdd852912af6ea6a9f88a12337c0d4869113def51f68f58c7a4f8f","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["Hard coal mix, at regional storage","Hard coal mix, at regional storage","UCTE","kilogram"],"inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643","metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","CZ","kilogram"],"inventory_sha256": "f2e189dd0f6058cd3ddadf4604107c5b60957ce078665fd44f1164360e4534de","metadata_sha256": "b9012073ee44433890c24efa7ded80107d6f07593481d30de9ed05fb278a7f65","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","SK","kilogram"],"inventory_sha256": "24f539b25428e0b8ee0b0405e5802eaa01c0bfdad3180f232727389a0c1a6922","metadata_sha256": "a349d2522ba537595075b2bdc6735c9dc4e650d48c8b50ef398d9411404b61fb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","IT","kilogram"],"inventory_sha256": "7bb680290b68071031fbacb9f2d77086e24297fd41660dfe8d4d1de04177d6d1","metadata_sha256": "aa8498f7decc9a7e07eb5878d4a1214933074b4949dedcb9bb47fc68b4dd270e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["market for hard coal","hard coal","GB","kilogram"],"inventory_sha256": "d05f8074f7482926974a4f14f9f6a930398341e9607adc1df23ceee7b832d864","metadata_sha256": "3957cc92b71c76adf24b17a328618a910a7ce781a61402242bc7c0063d699f52","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["market for hard coal","hard coal","PT","kilogram"],"inventory_sha256": "9efe963b5fff0434a8aa5933659b50d25f51458a552e0904293ae5e3ef944b8d","metadata_sha256": "ac6c45ddc30dd43f4ddac5f9598486135041a87df5b5aa16224a261285badb64","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["market for hard coal","hard coal","DK","kilogram"],"inventory_sha256": "f3c4b90370076390c43ff6814ba1f3fec87c29166189d2a5ea0841636aa2b0bb","metadata_sha256": "27301167072918e833bc37ff0a546f9096f9193898343747b9749291f9bff604","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["market for hard coal","hard coal","HR","kilogram"],"inventory_sha256": "f8ff60f397163f2d873dc77d8b25ea9d93349ce39751081109606727248aeb6d","metadata_sha256": "975fcf81d2fee101bcc826d14c9157f1020c6045830866fbdd5d5f05516051c3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","SE","kilogram"],"inventory_sha256": "0659a5aa1e66dd2715804c92315860c634178e9fed0bb13805a917420a3038c7","metadata_sha256": "8330761f10a571e9deb22469d6fd02455eddfd3817f08b6b1619acbb9ec0223e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","BG","kilogram"],"inventory_sha256": "58bce4af7f8551d76fb73887b6118a025b9e509649aaac090ff31a2924bbd3b2","metadata_sha256": "960adc75c9cdfd56c8a9d93cf95062ddbbc6a9b6357ff7b5e865e144acefc4f1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["market for hard coal","hard coal","FR","kilogram"],"inventory_sha256": "dd2b6fab10336f56860410f29631c52d9c3503abc3a74171dd569162236da4b1","metadata_sha256": "29f9bfea57ff02714f0757a14dddf6b477e8d563e0efc5f4467248b49e21118c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","RLA","kilogram"],"inventory_sha256": "85d54578b25a60c14862ea15f3fdeeeae611c6e43b0a8557db12cb760309e1bb","metadata_sha256": "a4f5e8f788ec24a5a769c05b9b482086acf729aa8bc72231fd0373da128e516c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 5},"identity": ["market for hard coal","hard coal","LV","kilogram"],"inventory_sha256": "c581fc84b9d482c2121e77277545d8256e94f0ee439af5d21c11d73881199033","metadata_sha256": "898d7ab1b83ae9e19c892910ee22aec1ae39ac7da8f40d3f1590ad8c21dd001a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["market for hard coal","hard coal","AT","kilogram"],"inventory_sha256": "43a4e1f0a43bd6d8eada4950742e898a2c8ef9e59f6a916e10bf2ce426e1b7c0","metadata_sha256": "e822591f364b4813b8528ad797c3d202c21de0a4b6c6c440ebf819b5135f4c12","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","CN","kilogram"],"inventory_sha256": "952e6c105e0ffe5c3c2ca8d6ac6aa3534bb3e53a287113417dff44349607abfb","metadata_sha256": "ad77a74df602a63c028c535c7757199a752a8c4cf4f6313bc8cd8bffb5349844","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","FI","kilogram"],"inventory_sha256": "78da718a615139cbc352115c72eb8bf4cd47bf59e602debc890997717a2376a7","metadata_sha256": "5ed9535b9cd47ac5924692871618d02df829b073e3f4266d584a2cf1576945e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","NL","kilogram"],"inventory_sha256": "8e9bc8cbf90fb462521a23f9c7cc5af5afac5a45033ccb56d55c5c04f712ffe2","metadata_sha256": "bda139fdccd2e799972cf735d2f1642905e19d373e1d6ca09e1714de634ef959","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","JP","kilogram"],"inventory_sha256": "52e783fc099be8270e748afe5faa37e9640200347ff86b03e5d4738d7c25ca74","metadata_sha256": "c542cfa7ce50f8eed8591320d05ace238cbda613732ddeafb329a32abc366a68","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["market for hard coal","hard coal","RU","kilogram"],"inventory_sha256": "6bff27d1ce0ea7d0636afdd4d8e2db3b6b802dbcd65e32f8079ec370d2ee65f2","metadata_sha256": "010abb29eed9799f673010044052b13f55eccca51364d674d2a88cdfb34b0d28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["market for hard coal","hard coal","ES","kilogram"],"inventory_sha256": "f302cd85714383c0f5421f2f9bf0d1598625ace66c5529605fb4294871ecb0ec","metadata_sha256": "a91631713b1436fcfe5864c14857d417d82d08711cd05c0553162a966d7845d4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","CH","kilogram"],"inventory_sha256": "30ad270dc0551e38d0486539d8c3e5803c4588f6259f9a9a8a1ec4afb003833f","metadata_sha256": "28a1441288b152c75b5a5abeaa19588788edc893c70d0a89348e0d4bb458de70","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 96},"identity": ["market for hard coal","hard coal","RoW","kilogram"],"inventory_sha256": "bc9e76808b007f3d2d80d7dfd9cedd00f56d8cfea87172b2f0b90b36a3a26a88","metadata_sha256": "709966577b7883d047c93317374db2a163f24a24cb05c29a7caecf140ab1a79a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","KR","kilogram"],"inventory_sha256": "fafa71e09b0aa300b56abef1f505c64be786e6bba89cfaf5c0aef6bd3d784b91","metadata_sha256": "ce9dfcd9baa9ebef6c8af0cf4e9d2614f48cb29f6718d60a7a6d70d4c46bcbf0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 5},"identity": ["market for hard coal","hard coal","EE","kilogram"],"inventory_sha256": "0496deb7c8f23699e2ac510427acc3de4555bc7b50756a5bb0e208ee0502c536","metadata_sha256": "35690bc079368aecdfd504cdeebc224263cc1ec4f847240efa4695c7d1b8382c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","BE","kilogram"],"inventory_sha256": "28b596ebf7ec526068d4a442266e04cf3087e2a252aa886ff30f264c02bc72b4","metadata_sha256": "536827e10a39d891bfb85762e97e464c18d95ad8cd804219afc443912c8cb4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","ID","kilogram"],"inventory_sha256": "0496a9f13711c7407775f9af976ca619f33a73c7145798e39a313a51fff91f51","metadata_sha256": "39e2cbab1b9c1e933e5263d8688b1fa21eaf76a0e89643a63017d88c5a46a2e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","IE","kilogram"],"inventory_sha256": "a99fc3ff84bdb8e77921041d1ec0078b8763ab4a023014e2cb47294c52b03880","metadata_sha256": "54ef809025eeac3203278b1ec4d87d470f459d95fa7bf5e90b0a2f02551cfee9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","NO","kilogram"],"inventory_sha256": "6e0e71497e1ec98c7eaaa7d4a7dba1d1a1497dc85d4cd81fff13901f1644e8f7","metadata_sha256": "b294b33b46fd4bb84ca1ea5df3e7a3fc91285c22df4d5060353a00e70d2c990e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","ZA","kilogram"],"inventory_sha256": "f9fdaca9199ee83e3cf25a9883f994d5a751dd0b939089da0f79cb6cbcee2ec6","metadata_sha256": "26f389e7af72fa9f690b4f6c6918011300a0867712933efedaecf09b91e9282d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["market for hard coal","hard coal","AU","kilogram"],"inventory_sha256": "a3dbff33cf260c94991d53e380be0989b821b05466ea976d0b3345c7855a05c1","metadata_sha256": "163628473b9be5d8d4be6ac56a0852251c7f0da92f9156c1b51b7d6591884ce4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","IN","kilogram"],"inventory_sha256": "602cb70191a589da8fcb992874090305310b903e484be7b8317ec465ef07fdf4","metadata_sha256": "76f57f47393f1da8d0b794fe22d1ee7a7d3eb6c1716508fc82d459dbbc547507","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","PL","kilogram"],"inventory_sha256": "510c2eba26f3b27b760bb2b4ca138ab976485085d6a5926d9401e55ce2b1c7c2","metadata_sha256": "115a6e8aea1d550ea109e86e539024a482fedeedf0d8a965e7e9dea7b139d3c9","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional coking co-product technology unresolved",
+      "disposition": "reject",
+      "family": "generic native coke-plant tar loses modeled coal and quenching route",
       "fingerprint": "769b2e69541c530676b7a1ccddf8f8f4bc0bffd8c964cea7fbfe2a08c3177d80",
-      "reason": "Both references supply tar recovered at a hard-coal coke plant. The native global proxy uses German operating data. The representation of the source quenching or regional process mix and its associated co-product allocation needs verification.",
+      "reason": "The source is a weighted plant inventory dominated by the Chinese wet- and dry-quenching cases. The native tar is the same broad coproduct, but uses German coal-chain and plant assumptions, a different allocation and a different releases inventory. Tar is recovered from coke-oven gas separately from quenching, yet the source assigns part of the plant-level quenching and operating inventory to the tar. The native candidate does not preserve that boundary. Reject this as an unrestricted substitution for the stated route or regional mix. Existing foreground-specific generic coal-tar approvals remain separate. In the EF 3.1 supplier screen the native inventory gives 75% of the source climate score and 13% of its particulate matter formation score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://doi.org/10.1016/j.jclepro.2014.12.102 (Chinese on-site wet and dry cases); https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=143 (gas coproduct recovery and coke quenching).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 103,"production": 1,"technosphere": 114},"identity": ["coke production","coal tar","RoW","kilogram"],"inventory_sha256": "3560a4d2742d13758a14d06237c031d8771beeb9507d811392e1be1a42208b06","metadata_sha256": "7875495e778b184da83df5026b3a5cf84a6821380168809a4825363c12a40c56","reference_outputs": [[1.0,true]]
         },
@@ -252606,95 +252682,35 @@
     },
     "bp-66972cc5748124fd": {
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 9
-          },
-          "identity": [
-            "market for sodium chloride, powder",
-            "sodium chloride, powder",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
-          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 3
-          },
-          "identity": [
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
-          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","Canada without Quebec","kilowatt hour"],"inventory_sha256": "c871f31e367133d49cc509e7b32fea0507a6777e9b096936b27adb5987b1898c","metadata_sha256": "d7e3962e6368c1734e558619106c68a1fa63a927e745c0e5fb7a09af85df5e1d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAS","kilowatt hour"],"inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4","metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hypochlorite from a specified membrane-cell production route",
+      "disposition": "reject",
+      "family": "generic hypochlorite solution does not reproduce specified membrane-cell coproduction",
       "fingerprint": "58fed274ef990a1188c2d2bed3e95472dd3c3e357915d42f4eb9d08c469bc225",
-      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
+      "reason": "The source counts active NaOCl and specifies membrane-cell chlor-alkali coproduction. The native inventory reports 15% solution and uses recovered chlorine and a different caustic supply. Converting the active kilogram to solution mass reconciles the unit, not the stated production and allocation boundary. Reject this producer mapping. This does not invalidate the already reviewed use of the native solution for a generic supplier or a specifically documented foreground purchase, where the active mass is preserved. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=57 (membrane-specific activities); https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (solution reference).",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "biosphere": 57,
-            "production": 1,
-            "technosphere": 91
-          },
-          "identity": [
-            "chlor-alkali electrolysis, membrane cell",
-            "sodium hypochlorite, without water, in 15% solution state",
-            "RoW",
-            "kilogram"
-          ],
-          "inventory_sha256": "423526a026078c17323db19dab32d92c4ef278f9806da86e546527a3ad597c87",
-          "metadata_sha256": "d7e6c5001aba2d53d24d659ae713e735688622b3ce810791761cd77032acb201",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 91},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","RoW","kilogram"],"inventory_sha256": "423526a026078c17323db19dab32d92c4ef278f9806da86e546527a3ad597c87","metadata_sha256": "d7e6c5001aba2d53d24d659ae713e735688622b3ce810791761cd77032acb201","reference_outputs": [[1.0,true]]
         },
-        "target": {
-          "exchange_counts": {
-            "biosphere": 2,
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
-          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -305860,12 +305876,18 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CA-QC","cubic meter"],"inventory_sha256": "7f75d19a8fda102520226d19875014cf5dd0cbbe4f5e655a2131ada46ec08ffc","metadata_sha256": "0ec426d7df2e6abaed532736f0de7ea31f22d96dbf5ae0d4f93b934cc5e2d6b7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
+      "disposition": "reject",
+      "family": "legacy butane-oxidation acid has no verified glacial acetic-acid grade",
       "fingerprint": "94a544a71414f5441f5db8f19d3000e77ee8b7832fddfa503fe86de831620e53",
-      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "reason": "Both processes supply acetic acid from the same broad butane-oxidation route, but the ecoinvent reference expressly specifies glacial-grade product. The old UVEK co-product inventory specifies no final assay or water content. Published fractionation does not establish that product grade. The stated concentration in that legacy section is for formic acid, not acetic acid. The other native acetic-acid product explicitly contains water and does not establish a dry glacial output. Reject this candidate for the stated product specification without changing the separate approvals for ordinary acetic acid or other coproducts. In the EF 3.1 supplier screen the native inventory gives 70% of the source climate score and 94% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7); https://pubchem.ncbi.nlm.nih.gov/compound/acy (glacial grade).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 56},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RoW","kilogram"],"inventory_sha256": "e60b8e8102cfa1accdbc427bcd65eec941e411687157be6bbfa11a43fcad5160","metadata_sha256": "63ebdf1c1fbf7edeb353d52879167278a4825600c5136b3c167ca1194b39d7ec","reference_outputs": [[1.0,true]]
         },
@@ -323776,12 +323798,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
+      "disposition": "reject",
+      "family": "legacy butane-oxidation acid has no verified glacial acetic-acid grade",
       "fingerprint": "69e442646a74062d58de37d4873c1e3834024b01cad4a56c630b4b0dab25e285",
-      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "reason": "Both processes supply acetic acid from the same broad butane-oxidation route, but the ecoinvent reference expressly specifies glacial-grade product. The old UVEK co-product inventory specifies no final assay or water content. Published fractionation does not establish that product grade. The stated concentration in that legacy section is for formic acid, not acetic acid. The other native acetic-acid product explicitly contains water and does not establish a dry glacial output. Reject this candidate for the stated product specification without changing the separate approvals for ordinary acetic acid or other coproducts. In the EF 3.1 supplier screen the native inventory gives 57% of the source climate score and 100% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7); https://pubchem.ncbi.nlm.nih.gov/compound/acy (glacial grade).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","UN-EASIA","kilogram"],"inventory_sha256": "9a9f1c58dd07407d9c38f42daa6fb535fec7cb5ef3634d96c65007d62c8d9555","metadata_sha256": "9ba48cf94a8fe96a459349a0153a50fe5244e35bf6e5587054f3f34da31cc1ca","reference_outputs": [[1.0,true]]
         },
@@ -388063,12 +388089,20 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Hard coal coke production plant","Hard coal coke production plant","RER","unit"],"inventory_sha256": "359cb0629e23711393ff85661b4750a678b87fd76e1502ac53a1eccc45811e12","metadata_sha256": "fedab52bb8bdd852912af6ea6a9f88a12337c0d4869113def51f68f58c7a4f8f","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["Hard coal mix, at regional storage","Hard coal mix, at regional storage","UCTE","kilogram"],"inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643","metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 16},"identity": ["coke production, dry quenching","coal gas","CN","megajoule"],"inventory_sha256": "42295f0df1715378b441da2459cad601c5c5bb4f6476a5a859300979dd9d1c50","metadata_sha256": "a7651680b1fa23525189dc4baa2e34c40d932c90297f392af8cc71206195badb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","CN","kilogram"],"inventory_sha256": "952e6c105e0ffe5c3c2ca8d6ac6aa3534bb3e53a287113417dff44349607abfb","metadata_sha256": "ad77a74df602a63c028c535c7757199a752a8c4cf4f6313bc8cd8bffb5349844","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 16},"identity": ["coke production, dry quenching","steam, in chemical industry","CN","kilogram"],"inventory_sha256": "e5cdf50db631c04cbb24beb556837c6fa40c7d517e36ee0dba8ea6ca74a47b96","metadata_sha256": "167f8ccc8fd824363fc60e77b7637e02fd3b8ab36629e38e49424d9e43785cd0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional coking co-product technology unresolved",
+      "disposition": "reject",
+      "family": "generic native coke-plant tar loses modeled coal and quenching route",
       "fingerprint": "861cecccd787f3f868e3ecbe1654c0dcf5ec09086bbfa686baeebc3b1a76cf5d",
-      "reason": "Both references supply tar recovered at a hard-coal coke plant. The native global proxy uses German operating data. The representation of the source quenching or regional process mix and its associated co-product allocation needs verification.",
+      "reason": "The source is the Chinese dry-quenching case and attributes operating inputs and releases to its coal tar. The native tar is the same broad coproduct, but uses German coal-chain and plant assumptions, a different allocation and a different releases inventory. Tar is recovered from coke-oven gas separately from quenching, yet the source assigns part of the plant-level quenching and operating inventory to the tar. The native candidate does not preserve that boundary. Reject this as an unrestricted substitution for the stated route or regional mix. Existing foreground-specific generic coal-tar approvals remain separate. In the EF 3.1 supplier screen the native inventory gives 79% of the source climate score and 9% of its particulate matter formation score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://doi.org/10.1016/j.jclepro.2014.12.102 (Chinese on-site wet and dry cases); https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=143 (gas coproduct recovery and coke quenching).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 16},"identity": ["coke production, dry quenching","coal tar","CN","kilogram"],"inventory_sha256": "fbb789335b2c362ba47e6521ca58de2e5b15f0e72aba23191304ef7920a3693d","metadata_sha256": "3c60dc78de74227f0b5a5b5c3d9435a2d30cb137a3fc227592fc34bdd6ece65a","reference_outputs": [[1.0,true]]
         },
@@ -463212,95 +463246,23 @@
     },
     "bp-c08e71d9f23a775e": {
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 9
-          },
-          "identity": [
-            "market for sodium chloride, powder",
-            "sodium chloride, powder",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
-          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 3
-          },
-          "identity": [
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
-          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","US","kilowatt hour"],"inventory_sha256": "944d5e640411549c2ebf38865054ca9a77e1c978990a51e22082bded917e1bee","metadata_sha256": "a0e524d681b74e553559b771debda526aca58f644af06a3b4f7dedd72b17961b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hypochlorite from a specified membrane-cell production route",
+      "disposition": "reject",
+      "family": "generic hypochlorite solution does not reproduce specified membrane-cell coproduction",
       "fingerprint": "a9e545174ec351f123628b75d6fc44bccf3047e7edc6366bc6c0e6567def8d03",
-      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
+      "reason": "The source counts active NaOCl and specifies membrane-cell chlor-alkali coproduction. The native inventory reports 15% solution and uses recovered chlorine and a different caustic supply. Converting the active kilogram to solution mass reconciles the unit, not the stated production and allocation boundary. Reject this producer mapping. This does not invalidate the already reviewed use of the native solution for a generic supplier or a specifically documented foreground purchase, where the active mass is preserved. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=57 (membrane-specific activities); https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (solution reference).",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "biosphere": 57,
-            "production": 1,
-            "technosphere": 38
-          },
-          "identity": [
-            "chlor-alkali electrolysis, membrane cell",
-            "sodium hypochlorite, without water, in 15% solution state",
-            "US",
-            "kilogram"
-          ],
-          "inventory_sha256": "59616f44d8cf818e61b893aefefcc57c98feeb727d6924b07cbcda59c7658c62",
-          "metadata_sha256": "25744e6d195a8f0859a7c1e8a7f5a144024da5379423861739e7a4b3ed52e024",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 38},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","US","kilogram"],"inventory_sha256": "59616f44d8cf818e61b893aefefcc57c98feeb727d6924b07cbcda59c7658c62","metadata_sha256": "25744e6d195a8f0859a7c1e8a7f5a144024da5379423861739e7a4b3ed52e024","reference_outputs": [[1.0,true]]
         },
-        "target": {
-          "exchange_counts": {
-            "biosphere": 2,
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
-          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -530055,12 +530017,14 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["glycerin distillate bottom, Recycled Content cut-off","glycerin distillate bottom","GLO","kilogram"],"inventory_sha256": "3c23edf6c61caadfa7077ef8832121d16946f00edbe7eddc84b1403612d4a76f","metadata_sha256": "2f2135f5b113beb27f1809ea638658e448ba35dee63a4912f428503f766f266a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "rapeseed glycerine grade and dry reference mass",
+      "disposition": "reject",
+      "family": "native rapeseed glycerine is not verified on a dry chemical basis",
       "fingerprint": "368c50b10f60776035b3638e091b2a8344ce8d2eb5ec55311bbc75e0416956c6",
-      "reason": "Both model glycerine co-produced with methyl ester at a rapeseed-oil plant. The native allocation comes from a revision for lower-purity biogas feed, while the source reference is expressed on a dry chemical basis. Confirm how recovery and purification are represented before equating the kilograms. The allocation shares and freight also differ.",
+      "reason": "Both references name glycerine co-produced in rape-oil esterification. The source reference is one kilogram dry. The native record has no dry-matter assay, and its revised allocation is based on lower-purity glycerine intended for digestion. Neither matching the underlying biodiesel route nor adjusting an assumed moisture fraction establishes the same delivered chemical or its purification boundary. The native inventory also uses Swiss plants and inputs rather than the source geography. Reject this link for the dry chemical reference and keep existing separately reviewed feedstock and generic glycerine decisions unchanged. In the EF 3.1 supplier screen the native inventory gives 25% of the source climate score and 4% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (allocation revision for glycerine used in biogas production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 34},"identity": ["esterification of rape oil","glycerine","RoW","kilogram"],"inventory_sha256": "50bc8ce8ce6eea7cdf5ac55b26307c1360b45d4ee20fafd1cda9deae009ab293","metadata_sha256": "91392cf7d7bec3ccdd185fd5b368cc09c51e287f4c5f8875e5be2f9ac0528db7","reference_outputs": [[1.0,true]]
         },
@@ -531598,12 +531562,18 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "981c4bc3e0cc7d13be4fe2caebaea7aca442db25fdb2286602c23affe29da270","metadata_sha256": "1c8bf211735260d2764b89cf538781eabfc7ad428744e74d37982724e515068c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CH","cubic meter"],"inventory_sha256": "0d1b35f24838cba08cb47cd86ea4b3a4a7bd0e13ce6a291b6d9a8d29b6e23b6d","metadata_sha256": "451672a753f0acab0697de1287e536a52383860df1a63423277e3daedd6cb441","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "n-butane acid distillation documented but glacial grade unconfirmed",
+      "disposition": "reject",
+      "family": "legacy butane-oxidation acid has no verified glacial acetic-acid grade",
       "fingerprint": "3da058a2dc19d74259df1c2ade379e0cfe341a3ebe496f0ad622cb6fabaec9ba",
-      "reason": "Both inventories model acid production by liquid-phase butane oxidation at the factory gate. The source supplies a glacial acid kilogram. Sutter confirms water removal and fractionation in the legacy co-product process and excludes shipping of finished product. The concentration stated in that section refers to formic acid, not acetic acid. The native supply uses a refinery propane/butane proxy and mass allocation across six outputs and does not report the final acetic acid concentration. Keep this link open for evidence of the acetic acid grade. Use no dilution or purification factor inferred from the formic acid figures. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and precursor checks | https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7, butane oxidation and allocation).",
+      "reason": "Both processes supply acetic acid from the same broad butane-oxidation route, but the ecoinvent reference expressly specifies glacial-grade product. The old UVEK co-product inventory specifies no final assay or water content. Published fractionation does not establish that product grade. The stated concentration in that legacy section is for formic acid, not acetic acid. The other native acetic-acid product explicitly contains water and does not establish a dry glacial output. Reject this candidate for the stated product specification without changing the separate approvals for ordinary acetic acid or other coproducts. In the EF 3.1 supplier screen the native inventory gives 74% of the source climate score and 96% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (sections 12.1–12.2 and tables 12.6–12.7); https://pubchem.ncbi.nlm.nih.gov/compound/acy (glacial grade).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 7},"identity": ["acetic acid production, from n-butane oxidation","acetic acid","RER","kilogram"],"inventory_sha256": "d51ffdf27252eee59f41796b1da71d54dc574beb39a909a544dca0aaca267bb8","metadata_sha256": "c7d55cb230139a285504f631f4e07c8971718fa4027ee10dad5c96bcad435f63","reference_outputs": [[1.0,true]]
         },
@@ -542568,95 +542538,49 @@
     },
     "bp-e34a0a81f4b9a854": {
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 9
-          },
-          "identity": [
-            "market for sodium chloride, powder",
-            "sodium chloride, powder",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74",
-          "metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 3
-          },
-          "identity": [
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "Sodium hydroxide, 50% in H2O, production mix, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703",
-          "metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PL","kilowatt hour"],"inventory_sha256": "73d86848c898c264ed485f3394dde85ada401c464162dfca61df9d5c879e2e97","metadata_sha256": "bf87838aa5942878baa860e1f0833e5f3517b704f1c31a8f4b2abdaa0a8658b6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","IT","kilowatt hour"],"inventory_sha256": "4a3f2dfb4ce4d1af4ad16f459c99440e4d270842cef8bae709cdceb7442b892c","metadata_sha256": "2837c1bcc2d50d65f2287d8742bd5d916b4ee22060da974294133938d35894cd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","FI","kilowatt hour"],"inventory_sha256": "bc83a2f12fe290712f2391fb2fe811350ffa923f81ca36cc7a4c571343fdb532","metadata_sha256": "b2437cb7d23e5d353afd58c5921fdf992aa2f292f7a98042652d7d5686264487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NO","kilowatt hour"],"inventory_sha256": "3aec849c17a87630d60dcd7eed852592925deb3a94e0fcc09939926baf734907","metadata_sha256": "8ea74c1c86414a4bb735c50832102cd1f9a7642cee8f60314f04adde85dd9557","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","DE","kilowatt hour"],"inventory_sha256": "3005a24a0cb8ef87bf617d07cb367312ea42beac955d6d21c8b32bfbbbb3e2a4","metadata_sha256": "10944411a46d191812088c1ddec811ab4393377b6b186c790e039b4f6cf8f318","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","HU","kilowatt hour"],"inventory_sha256": "17561038ab3e7fc9a8c0cf4d25feef9723c16aa25ff56436a2d0957976c788f7","metadata_sha256": "5b14abadc642fbee547cb6a87ad3266325d084f6e7fd37749a63c703edd02e5c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NL","kilowatt hour"],"inventory_sha256": "f4acb9ac9803866cfd8cedbc380ba9004c249f23b65c1c4e26cabc8e51afe0e8","metadata_sha256": "4bb7256f73bd3e5062907d94ab3022b0f956d0c15b4dd784298ff442f3ad122d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PT","kilowatt hour"],"inventory_sha256": "1f4d7ebbfc7593f4cd20dbe73b0db501b5d1840844e9b50b908b1e17c51e064d","metadata_sha256": "e6d6c3d196b21461cddd994bb04b97df9fc4e91ac01b5bdc212b5fa16d6b8f5b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CZ","kilowatt hour"],"inventory_sha256": "1a94be1b286ed9143bea07ce0888498278afd7967ab0d888496ab9a747be7118","metadata_sha256": "53ca166822a7363c9bff0d317529908e894ffe560e05d4b02ecbf8c9f3c3d97d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ES","kilowatt hour"],"inventory_sha256": "2426b84c6774c6c7f446670c6ee7ba368e4aa92901d5ac1ca80c95303cc60e2d","metadata_sha256": "6d1f2fa7ca7b0dc175ae289824a27ceb9a48724c468d3e7ac063affcf92b771b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BE","kilowatt hour"],"inventory_sha256": "753c19ebb0439e15d74bef03722818ef008af4a199fb95315abc8f5d36384ffb","metadata_sha256": "a817811613496062342944433bd316b84f96d541b502066b591e3b58c1ccad0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","GB","kilowatt hour"],"inventory_sha256": "3fbc63ddd7821f05346af32023c436bc05c49a279f4ca69c349942123f918871","metadata_sha256": "396309bbb9b26c41fe9f7e3a6a148f4b9bae01923c1ddc9ee83793c7c2052f51","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","FR","kilowatt hour"],"inventory_sha256": "a33bc7612ab9252970e5ce42f12ab11e2d5ec7318dc829500f0f04b15bbb0ea3","metadata_sha256": "0fbcabd530b8a2f3c512dde21dc425652ba7b08f3fa0bd58e929823cd0fa5755","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SE","kilowatt hour"],"inventory_sha256": "cf645c0010efbca121f3a073d1e8b1509c31c93ca42b2d69553ab6297969bf1f","metadata_sha256": "d3ae2ab16a762e410e3f3982a8ad151fbc6223827085cb02ec53150e8f8e3eda","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hypochlorite from a specified membrane-cell production route",
+      "disposition": "reject",
+      "family": "generic hypochlorite solution does not reproduce specified membrane-cell coproduction",
       "fingerprint": "c13ea217daabd8f872d3a92fe6d9c68323f4b76406a1a8024af02a02efeddb16",
-      "reason": "The exact source flow counts active NaOCl. A published inventory for the legacy UVEK model specifies 15% solution and closely matches the native caustic and heat quantities, so a kilogram-to-kilogram substitution is not appropriate. The native model uses recovered chlorine and a different caustic chain instead of the named membrane-cell supply. A generic European average production approval does not establish equivalence for the membrane route or this production geography. Review the production boundary and allocation separately. Evidence: https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (section 4.21 and figure 25, one kilogram of 15% solution, with matching caustic and process heat)",
+      "reason": "The source counts active NaOCl and specifies membrane-cell chlor-alkali coproduction. The native inventory reports 15% solution and uses recovered chlorine and a different caustic supply. Converting the active kilogram to solution mass reconciles the unit, not the stated production and allocation boundary. Reject this producer mapping. This does not invalidate the already reviewed use of the native solution for a generic supplier or a specifically documented foreground purchase, where the active mass is preserved. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=57 (membrane-specific activities); https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (solution reference).",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "biosphere": 57,
-            "production": 1,
-            "technosphere": 55
-          },
-          "identity": [
-            "chlor-alkali electrolysis, membrane cell",
-            "sodium hypochlorite, without water, in 15% solution state",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "585d58dd0eb364ce6bcec029bdade170b8245b4a9590b46f8708d66a7f99211a",
-          "metadata_sha256": "e60d04711d00227b6ba4347b711853f3df1114a1f286183c470504cf538de8f4",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "source": {"exchange_counts": {"biosphere": 57,"production": 1,"technosphere": 55},"identity": ["chlor-alkali electrolysis, membrane cell","sodium hypochlorite, without water, in 15% solution state","RER","kilogram"],"inventory_sha256": "585d58dd0eb364ce6bcec029bdade170b8245b4a9590b46f8708d66a7f99211a","metadata_sha256": "e60d04711d00227b6ba4347b711853f3df1114a1f286183c470504cf538de8f4","reference_outputs": [[1.0,true]]
         },
-        "target": {
-          "exchange_counts": {
-            "biosphere": 2,
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "Sodium hypochlorite, 15% in H2O, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
-          "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -598411,12 +598335,14 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Vegetable oil esterification plant","Vegetable oil esterification plant","CH","unit"],"inventory_sha256": "22d4f0458eb727ed8b7b690aff1a05f135d21c1f61254c71645a5a4f2b8918da","metadata_sha256": "074a98eae927da2ea1f360f23dc1464b03ea39b067745182edac97888f5da2bf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["glycerin distillate bottom, Recycled Content cut-off","glycerin distillate bottom","GLO","kilogram"],"inventory_sha256": "3c23edf6c61caadfa7077ef8832121d16946f00edbe7eddc84b1403612d4a76f","metadata_sha256": "2f2135f5b113beb27f1809ea638658e448ba35dee63a4912f428503f766f266a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "rapeseed glycerine grade and dry reference mass",
+      "disposition": "reject",
+      "family": "native rapeseed glycerine is not verified on a dry chemical basis",
       "fingerprint": "c4371c0b84539556d13c15a2f9fb732f290e4333ebe2379706ec5e6fe46ba462",
-      "reason": "Both model glycerine co-produced with methyl ester at a rapeseed-oil plant. The native allocation comes from a revision for lower-purity biogas feed, while the source reference is expressed on a dry chemical basis. Confirm how recovery and purification are represented before equating the kilograms. The allocation shares and freight also differ.",
+      "reason": "Both references name glycerine co-produced in rape-oil esterification. The source reference is one kilogram dry. The native record has no dry-matter assay, and its revised allocation is based on lower-purity glycerine intended for digestion. Neither matching the underlying biodiesel route nor adjusting an assumed moisture fraction establishes the same delivered chemical or its purification boundary. The native inventory also uses Swiss plants and inputs rather than the source geography. Reject this link for the dry chemical reference and keep existing separately reviewed feedstock and generic glycerine decisions unchanged. In the EF 3.1 supplier screen the native inventory gives 26% of the source climate score and 4% of its water use score. These are effect estimates for the candidate, not conversion factors or the reason on their own. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references and linked processes; https://esu-services.ch/fileadmin/download/stucki-2011-LCA_Biogas_v1.0.pdf#page=53 (allocation revision for glycerine used in biogas production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 11},"identity": ["esterification of rape oil","glycerine","Europe without Switzerland","kilogram"],"inventory_sha256": "f475eef3e9e7c05f3111f6562ff82547c1a83b7989175298cd9eafaec1449564","metadata_sha256": "79458344752c336c0c7fdf5688675a8a2cbc4d6ff4307f718b99304315720bd6","reference_outputs": [[1.0,true]]
         },

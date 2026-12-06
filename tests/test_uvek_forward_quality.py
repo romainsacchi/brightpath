@@ -1085,7 +1085,7 @@ def test_chemical_market_delivery_requires_separate_review(rule_id, disposition)
         pytest.param("bp-74ece06a86a0d950", "reject", id="glacial-acid-east-asia"),
         pytest.param("bp-8045b423a15ab643", "reject", id="glacial-acid-row"),
         pytest.param("bp-fef1ccef53021fc4", "reject", id="glacial-acid-india"),
-        pytest.param("bp-de78e8182f6edec9", "pending", id="butane-acid-grade"),
+        pytest.param("bp-de78e8182f6edec9", "reject", id="butane-acid-grade"),
     ],
 )
 def test_coproduct_plant_gate_mappings_preserve_the_production_route(rule_id, disposition):
@@ -6969,7 +6969,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-0855fe43ba88e1af", "reject", id="sodium-hydrosulfide-to-sodium-arsenide"),
         pytest.param("bp-a8da93328b311e8a", "reject", id="nuclear-grade-zirconium-sponge-to-gallium"),
         pytest.param("bp-85917244dd7bfdcc", "reject", id="gadolinium-oxide-to-alumina"),
-        pytest.param("bp-10aadeb3efadf22a", "pending", id="rapeseed-glycerine-reference-grade"),
+        pytest.param("bp-10aadeb3efadf22a", "reject", id="rapeseed-glycerine-reference-grade"),
         pytest.param("bp-100a3f1cc0f81374", "reject", id="pulp-sludge-market-loses-collection"),
         pytest.param("bp-e3eafa8222d4f0ad", "reject", id="permanent-grassland-gains-arable-rotation"),
         pytest.param("bp-683d6e05ea549fe7", "reject", id="shavings-market-loses-delivery"),
@@ -8925,19 +8925,19 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
 
 
 @pytest.mark.parametrize(
-    "rule_id,reason",
+    "rule_id,disposition,reason",
     [
-        ("bp-e34a0a81f4b9a854", "counts active NaOCl"),
-        ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
-        ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
+        ("bp-e34a0a81f4b9a854", "reject", "counts active NaOCl"),
+        ("bp-d1a63bc971f930f2", "pending", "unit-process description says gaseous"),
+        ("bp-a1a3d337aa03c0c5", "pending", "Confirm the intended source waste"),
     ],
 )
-def test_unresolved_supplier_specification_blocks_conversion(rule_id, reason):
+def test_unresolved_supplier_specification_blocks_conversion(rule_id, disposition, reason):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "pending")
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
     assert reason in finding.message
 
 
@@ -16966,3 +16966,32 @@ def test_named_boiling_water_generation_does_not_use_other_region_plant_proxies(
     assert all(issue.details["disposition"] == "reject" for issue in issues.values())
     assert all("national US candidate" in issues[key].message for key in us)
     assert all("do not agree on any" in issues[key].message for key in other)
+
+
+def test_named_coproduct_routes_and_chemical_grades_block_generic_proxies():
+    cases = {
+        "glacial-grade": (
+            "bp-35ce346d639d7417",
+            "bp-de78e8182f6edec9",
+            "bp-7c1d8f1d34d8ad4b",
+            "bp-840054050f3c6183",
+            "bp-42cf7e5870ac43db",
+        ),
+        "stated production and allocation boundary": ("bp-e34a0a81f4b9a854", "bp-66972cc5748124fd", "bp-c08e71d9f23a775e"),
+        "quenching and operating inventory": ("bp-5e9f6ad10d8f1cea", "bp-a0a9272b00e1276b", "bp-3b2b74ffecb604f6"),
+        "no dry-matter assay": ("bp-10aadeb3efadf22a", "bp-fb747e2d020f2735", "bp-ddc2f56713099105"),
+    }
+    keys = {key: fragment for fragment, group in cases.items() for key in group}
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in keys))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == keys.keys()
+    for key, fragment in keys.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
