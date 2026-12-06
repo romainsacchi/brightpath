@@ -30641,53 +30641,32 @@
     },
     "bp-0aad4bc42cf9b4c7": {
       "confidence": "medium",
-      "disposition": "keep",
-      "family": "LFP cathode paste solvent",
-      "fingerprint": "cf6026fe6d876a1e5fd0b4cd18fd71d5216cb4849228061b62d1516e54af57c0",
-      "foreground_scope_evidence": [
-        "https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/",
-        "https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)",
-        "Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier",
-        "https://zenodo.org/records/24278693 (Crenna electrode-coating solvent purchases in records 1216, 1226 and 1232)",
-        "https://zenodo.org/records/24278693 (records 1268, 1269, 1293, 3711 and 3898–3904)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 row 177)",
-        "https://doi.org/10.3390/batteries5020048 (Dai et al., Table 2 and electrode drying discussion)",
-        "https://doi.org/10.1149/1945-7111/abda57 (Brauns et al., Zirfon-type diaphragm preparation)",
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 2.Cathode pastes rows 34–35, 71–72, 108–109, 145–146, 182–183, 219–220, 256–257)"
-      ],
-      "foregrounds": [
-        {"code": "48974e80d11a0c7ed131e1c50b4dcb3b","identity": ["cathode paste, LFP","Cathode paste, LFP","JP","kilogram"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "77e59ed55b09c4eb0e6ce60d1f271eb1","identity": ["cathode, NMC111, for Li-ion battery","cathode, NMC111, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "1d6685eae3c99d13c24dc6ae1c665457","identity": ["cathode, NMC811, for Li-ion battery","cathode, NMC811, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "84bef19db5d558c61f57cf37973694ef","identity": ["cathode, NCA, for Li-ion battery","cathode, NCA, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "3d4d73c5168ad1e0d296127a9581aa34","identity": ["cathode, NMC622, for Li-ion battery","cathode, NMC622, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "cc25bdaf71bada6419e98d48617029a9","identity": ["cathode, NMC532, for Li-ion battery","cathode, NMC532, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "c1de89169b332e52f6ea7ab2c55ee723","identity": ["cathode, NMC955, for Li-ion battery","cathode, NMC955, for Li-ion battery","GLO","kilogram"]
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["N-methyl-2-pyrrolidone, at plant","N-methyl-2-pyrrolidone, at plant","RER","kilogram"],"inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7","metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "clic-b66c55e830a543ce9202229ebd8d3b64","identity": ["diaphragm production, alkaline electrolysis, zirconia-polysulfone with polyphenylene sulfide mesh","diaphragm, alkaline electrolysis, zirconia-polysulfone with PPS mesh","GLO","kilogram"]
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "51ad58aedfc2539f8e9ca8e04ba54f56","identity": ["self-healing cathode slurry mixing, baseline supply scenario","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "1994214020e15dbf9487f193734a49cf","identity": ["self-healing cathode slurry mixing, lithium supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "57deb51ec9e250be8a1975d7ac1718bf","identity": ["self-healing cathode slurry mixing, cobalt supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "abe0a69f08395c5e8153f3088ee00ace","identity": ["self-healing cathode slurry mixing, nickel supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "24a77e7980f0597bb5b51232743b3694","identity": ["self-healing cathode slurry mixing, cobalt supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "1c8f9805ffe75761a6b5de3ef2fcc0cd","identity": ["self-healing cathode slurry mixing, lithium supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
-        },
-        {"code": "02bda7a543585df58ea0da72cf978519","identity": ["self-healing cathode slurry mixing, nickel supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "reason": "The exact UVEK LFP cathode-paste inventory uses this solvent at the same mass per kilogram as the archived paste. Preserve the purchased mass, binding polymer and other ingredients. The European solvent inventory uses its own production and inbound freight. It ends at the plant gate and omits the source market's distribution of finished solvent. The three Crenna cathode inventories purchase the same N-methyl-2-pyrrolidone by mass as a temporary coating solvent. Use the native European plant-gate solvent, keeping the full archived purchase and the separate binder, current collector and manufacturing exchanges. European production, upstream freight and the finished-solvent delivery boundary differ. Solvent recovery and releases remain unspecified in the foreground. The NMC622, NMC532 and NMC955 pastes use purchased NMP as a temporary coating solvent. The alkaline electrolyser diaphragm uses purchased NMP as the casting solvent for phase inversion. Keep the published quantities and the separately recorded treatment, releases and utilities. The seven BAT4EVER slurry recipes buy NMP and credit recovered solvent against the same NMP market. Keep both signed kilogram exchanges and apply the new virgin solvent supplier to both, preserving the original substitution and net make-up. The European native solvent supply ends at the plant gate. It uses its own utilities and inbound freight and omits finished-solvent delivery. Recovery operations remain in the foreground as represented there.",
+      "disposition": "keep",
+      "family": "LFP cathode paste solvent",
+      "fingerprint": "6946d3d47089c81de998dd32ac4599a2500a4e9dca57582a136d2646e1162eff",
+      "foreground_scope_evidence": ["https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/","https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)","Exact UVEK 2025 Cathode paste, LFP inventory and native solvent supplier","https://zenodo.org/records/24278693 (Crenna electrode-coating solvent purchases in records 1216, 1226 and 1232)","https://zenodo.org/records/24278693 (records 1268, 1269, 1293, 3711 and 3898–3904)","https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 row 177)","https://doi.org/10.3390/batteries5020048 (Dai et al., Table 2 and electrode drying discussion)","https://doi.org/10.1149/1945-7111/abda57 (Brauns et al., Zirfon-type diaphragm preparation)","https://zenodo.org/records/12724733 (BAT4EVER workbook, 2.Cathode pastes rows 34–35, 71–72, 108–109, 145–146, 182–183, 219–220, 256–257)"],
+      "foregrounds": [{"code":"48974e80d11a0c7ed131e1c50b4dcb3b","identity":["cathode paste, LFP","Cathode paste, LFP","JP","kilogram"]},{"code":"77e59ed55b09c4eb0e6ce60d1f271eb1","identity":["cathode, NMC111, for Li-ion battery","cathode, NMC111, for Li-ion battery","GLO","kilogram"]},{"code":"1d6685eae3c99d13c24dc6ae1c665457","identity":["cathode, NMC811, for Li-ion battery","cathode, NMC811, for Li-ion battery","GLO","kilogram"]},{"code":"84bef19db5d558c61f57cf37973694ef","identity":["cathode, NCA, for Li-ion battery","cathode, NCA, for Li-ion battery","GLO","kilogram"]},{"code":"3d4d73c5168ad1e0d296127a9581aa34","identity":["cathode, NMC622, for Li-ion battery","cathode, NMC622, for Li-ion battery","GLO","kilogram"]},{"code":"cc25bdaf71bada6419e98d48617029a9","identity":["cathode, NMC532, for Li-ion battery","cathode, NMC532, for Li-ion battery","GLO","kilogram"]},{"code":"c1de89169b332e52f6ea7ab2c55ee723","identity":["cathode, NMC955, for Li-ion battery","cathode, NMC955, for Li-ion battery","GLO","kilogram"]},{"code":"clic-b66c55e830a543ce9202229ebd8d3b64","identity":["diaphragm production, alkaline electrolysis, zirconia-polysulfone with polyphenylene sulfide mesh","diaphragm, alkaline electrolysis, zirconia-polysulfone with PPS mesh","GLO","kilogram"]},{"code":"51ad58aedfc2539f8e9ca8e04ba54f56","identity":["self-healing cathode slurry mixing, baseline supply scenario","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"1994214020e15dbf9487f193734a49cf","identity":["self-healing cathode slurry mixing, lithium supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"57deb51ec9e250be8a1975d7ac1718bf","identity":["self-healing cathode slurry mixing, cobalt supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"abe0a69f08395c5e8153f3088ee00ace","identity":["self-healing cathode slurry mixing, nickel supply sensitivity, low case","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"24a77e7980f0597bb5b51232743b3694","identity":["self-healing cathode slurry mixing, cobalt supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"1c8f9805ffe75761a6b5de3ef2fcc0cd","identity":["self-healing cathode slurry mixing, lithium supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]},{"code":"02bda7a543585df58ea0da72cf978519","identity":["self-healing cathode slurry mixing, nickel supply sensitivity, high case","self-healing cathode slurry","Europe without Switzerland","kilogram"]}],
+      "reason": "The exact UVEK LFP cathode-paste inventory uses this solvent at the same mass per kilogram as the archived paste. Preserve the purchased mass, binding polymer and other ingredients. The European solvent inventory uses its own production and inbound freight. It ends at the plant gate and omits the source market's distribution of finished solvent. The three Crenna cathode inventories purchase the same N-methyl-2-pyrrolidone by mass as a temporary coating solvent. Use the native European plant-gate solvent, keeping the full archived purchase and the separate binder, current collector and manufacturing exchanges. European production, upstream freight and the finished-solvent delivery boundary differ. Solvent recovery and releases remain unspecified in the foreground. The NMC622, NMC532 and NMC955 pastes use purchased NMP as a temporary coating solvent. The alkaline electrolyser diaphragm uses purchased NMP as the casting solvent for phase inversion. Keep the published quantities and the separately recorded treatment, releases and utilities. The seven BAT4EVER slurry recipes buy NMP and credit recovered solvent against the same NMP market. Keep both signed kilogram exchanges and apply the new virgin solvent supplier to both, preserving the original substitution and net make-up. The European native solvent supply ends at the plant gate. It uses its own utilities and inbound freight and omits finished-solvent delivery. Recovery operations remain in the foreground as represented there. The native European plant supplies N-methyl-2-pyrrolidone (NMP, CAS 872-50-4). Its amine input is marked stoichiometric. The native amine and butyrolactone masses are equimolar with methylamine, not with dimethylamine. Its emissions also identify methylamine. Replace only the incorrectly linked dimethylamine with the native methylamine supplier at unchanged mass and uncertainty. Keep the native butyrolactone allocation, heat, electricity, emissions and inbound freight. No finished-solvent delivery is added. Keep the existing approvals only for the 15 reviewed solvent buyers, including their purchase and recovery-credit quantities. Evidence: Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2025 (modified inventory; attribution and change record in uvek/nmp-methylamine-correction.md). | https://www.epa.gov/sites/default/files/2017-06/documents/nmp_scope_6-22-17_0.pdf#page=59 (Figure 2-2: butyrolactone and monomethylamine produce NMP). | Exact native verification of butyrolactone and amine amounts, methylamine emissions and distinct UVEK amine identities.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for N-methyl-2-pyrrolidone","N-methyl-2-pyrrolidone","GLO","kilogram"],"inventory_sha256": "4db9d9142972653cbd1a4f00c9eda318fd820057ee6bc3b6a32e44f2eede39fe","metadata_sha256": "3eb5249d795008f0a52a5bf1493c98106a300884c35a4d64fa536c1e769f04d2","reference_outputs": [[1.0,true]]
         },
@@ -44111,62 +44090,30 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
       "family": "NMC811 cell supply for CLIC storage modules and vehicle packs",
-      "fingerprint": "690e206bf1df01fea2b719873e1aa93c76e2e3318dc6541701e81de6d67595b5",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (CLIC 2024, 3746, 3983 and 3989, positive cell purchases)",
-        "https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., component transport and alternative NMC811 cells)",
-        "https://doi.org/10.1016/j.resconrec.2026.109203 (Mercedes and Tesla pack and cell mass breakdowns)",
-        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
-        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
-        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
-        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
-        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
-        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
-        "Exact ecoinvent 3.12 cut-off cell market and read-only EF 3.1 final freight comparison"
-      ],
-      "foregrounds": [
-        {
-          "code": "0f4a1e3163fa8ea2f202065c0d61e8b7",
-          "identity": [
-            "cell module production, NMC811, for home storage system",
-            "cell module, NMC811, for home storage system",
-            "RER",
-            "kilogram"
-          ]
-        },
-        {
-          "code": "clic-8a05a75258184a37b1cdab1d0099d293",
-          "identity": [
-            "battery module production, home storage, lithium-ion, nmc811, 19.5 kwh",
-            "battery module, home storage, Li-ion, NMC811, 19.5 kWh",
-            "RER",
-            "unit"
-          ]
-        },
-        {
-          "code": "cbf828dd39ed5e00963dc813b4f59652",
-          "identity": [
-            "battery pack production, Mercedes EQS 2021, NMC811 chemistry",
-            "battery pack, Mercedes EQS 2021, NMC811 chemistry, per kWh specified capacity",
-            "GLO",
-            "kilowatt hour"
-          ]
-        },
-        {
-          "code": "a3994ab3e7e25fd582d5113887add68a",
-          "identity": [
-            "battery pack production, Tesla Model Y AWD 2022, NMC811 chemistry",
-            "battery pack, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity",
-            "GLO",
-            "kilowatt hour"
-          ]
-        }
-      ],
-      "reason": "The two home-storage module records and two commercial vehicle packs purchase complete NMC811 cells by positive mass. Reuse the public Argonne graphite-anode NMC811 cell balance and reviewed native UVEK sulfate inputs, cell materials and manufacturing utilities. Preserve the original kilograms, capacity and replacement assumptions, pack hardware, and separately modelled transport and end-of-life exchanges. Convert the published dry sodium hydroxide dose to the native 50% solution mass. The model represents a Chinese factory proxy, with generic graphite, binder, collector, casing and electrolyte choices. Its form factor and cell-specific energy are not a measurement of the Mercedes, Tesla or stationary cells. The rest-of-pack models remain separate. The stationary cases model their own international component freight. This proxy ends at the cell factory gate, replacing the global market's supplier mix and generic final delivery. Final freight contributed below 0.7% in the seven screened source-market EF 3.1 indicators. Actual battery factory purification, manufacturing losses and wastewater are unspecified.",
+      "fingerprint": "44ac2d6372571b7e7bc4487c78b921d1d6f5f465047a88a7e5807005dd67d1d4",
+      "foreground_scope_evidence": ["https://zenodo.org/records/24278693 (CLIC 2024, 3746, 3983 and 3989, positive cell purchases)","https://doi.org/10.1016/j.jclepro.2022.132899 (Jasper et al., component transport and alternative NMC811 cells)","https://doi.org/10.1016/j.resconrec.2026.109203 (Mercedes and Tesla pack and cell mass breakdowns)","https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)","https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)","https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)","https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)","https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)","https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)","Exact ecoinvent 3.12 cut-off cell market and read-only EF 3.1 final freight comparison"],
+      "foregrounds": [{"code":"0f4a1e3163fa8ea2f202065c0d61e8b7","identity":["cell module production, NMC811, for home storage system","cell module, NMC811, for home storage system","RER","kilogram"]},{"code":"clic-8a05a75258184a37b1cdab1d0099d293","identity":["battery module production, home storage, lithium-ion, nmc811, 19.5 kwh","battery module, home storage, Li-ion, NMC811, 19.5 kWh","RER","unit"]},{"code":"cbf828dd39ed5e00963dc813b4f59652","identity":["battery pack production, Mercedes EQS 2021, NMC811 chemistry","battery pack, Mercedes EQS 2021, NMC811 chemistry, per kWh specified capacity","GLO","kilowatt hour"]},{"code":"a3994ab3e7e25fd582d5113887add68a","identity":["battery pack production, Tesla Model Y AWD 2022, NMC811 chemistry","battery pack, Tesla Model Y AWD 2022, NMC811 chemistry, per kWh specified capacity","GLO","kilowatt hour"]}],
+      "reason": "The two home-storage module records and two commercial vehicle packs purchase complete NMC811 cells by positive mass. Reuse the public Argonne graphite-anode NMC811 cell balance and reviewed native UVEK sulfate inputs, cell materials and manufacturing utilities. Preserve the original kilograms, capacity and replacement assumptions, pack hardware, and separately modelled transport and end-of-life exchanges. Convert the published dry sodium hydroxide dose to the native 50% solution mass. The model represents a Chinese factory proxy, with generic graphite, binder, collector, casing and electrolyte choices. Its form factor and cell-specific energy are not a measurement of the Mercedes, Tesla or stationary cells. The rest-of-pack models remain separate. The stationary cases model their own international component freight. This proxy ends at the cell factory gate, replacing the global market's supplier mix and generic final delivery. Final freight contributed below 0.7% in the seven screened source-market EF 3.1 indicators. Actual battery factory purification, manufacturing losses and wastewater are unspecified. The solvent now links to the corrected UVEK NMP recipe without changing the recorded solvent mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery cell, Li-ion, NMC811","battery cell, Li-ion, NMC811","GLO","kilogram"],"inventory_sha256": "1d1b06d64feeb2e552bf40c3fe6287866e0591f1d8e3be7e971a07006bf0e61a","metadata_sha256": "b85f1fa8729ee7e2ec33b71cc6f1e912df618a77b1e82f6c3a92d3f2563dc5ce","reference_outputs": [[1.0,true]]
         },
@@ -50286,6 +50233,7 @@
       }
     },
     "bp-126893235cf73d5f": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["butyrolactone production, dehydrogenation of 1,4-butanediol","butyrolactone","RER","kilogram"],"inventory_sha256": "a42719e1abc18cf05ecc8a33cb80bb1944635481ac0021a6b3ba9ba4c86eb642","metadata_sha256": "3c80af2c18225f6da23757f1df18cd10b81143fde649abaa8abef821a1e8be4b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -50302,12 +50250,26 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["N-methyl-2-pyrrolidone, at plant","N-methyl-2-pyrrolidone, at plant","RER","kilogram"],"inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7","metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "n-methyl-2-pyrrolidone-feed-identity",
-      "fingerprint": "4db2a638b80137740a9197d3e4a891ec7a8d7a39d364be9269b318682199310e",
-      "reason": "Both labels identify the same solvent and share most of the model. The target input identifies a different amine than the source. Its own emission inventory still refers to methylamine. The underlying feed identity and whether the supplier link is a proxy need confirmation.",
+      "fingerprint": "17f0594010996f8b3dd7ec51d963695604067fb43fa305812dbd31dd93a7e8df",
+      "reason": "The native European plant supplies N-methyl-2-pyrrolidone (NMP, CAS 872-50-4). Its amine input is marked stoichiometric. The native amine and butyrolactone masses are equimolar with methylamine, not with dimethylamine. Its emissions also identify methylamine. Replace only the incorrectly linked dimethylamine with the native methylamine supplier at unchanged mass and uncertainty. Keep the native butyrolactone allocation, heat, electricity, emissions and inbound freight. No finished-solvent delivery is added. Both European inventories supply a positive kilogram at the production gate. Different utility estimates and feedstock freight are retained. Evidence: Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2025 (modified inventory; attribution and change record in uvek/nmp-methylamine-correction.md). | https://www.epa.gov/sites/default/files/2017-06/documents/nmp_scope_6-22-17_0.pdf#page=59 (Figure 2-2: butyrolactone and monomethylamine produce NMP). | Exact native verification of butyrolactone and amine amounts, methylamine emissions and distinct UVEK amine identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 8},"identity": ["N-methyl-2-pyrrolidone production","N-methyl-2-pyrrolidone","RER","kilogram"],"inventory_sha256": "d1c09bae0826ded693c1833d50e4baea1b5ca5a13b88cce2804f6b01383351f5","metadata_sha256": "8ec4a979b02dd1f8688c6850a4cfa5e50ea48b236048cd1954872a8211eceafc","reference_outputs": [[1.0,true]]
         },
@@ -158454,33 +158416,30 @@
         {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
       "family": "rated NMC532 rechargeable traction pack",
-      "fingerprint": "10d0cb6aff8ab854e156cbe7ed41e02c1f881c4782031bf260fb7f53d2c84f66",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
-        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
-        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
-        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
-        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
-        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
-        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
-        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
-      ],
-      "foregrounds": [
-        {
-          "code": "clic-e1323c8ace024f9b83ab436c05f62173",
-          "identity": [
-            "battery capacity supply, Li-ion MIX, static, ecoinvent 3.12",
-            "electricity storage capacity",
-            "GLO",
-            "kilowatt hour"
-          ]
-        }
-      ],
-      "reason": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass.",
+      "fingerprint": "552e5c29ef3e7a38ca576e1b73857d166284145d7cdb490fb6d19d054bb65556",
+      "foreground_scope_evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)","https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)","https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)","https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)","https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)","https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)","https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)","https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"],
+      "foregrounds": [{"code":"clic-e1323c8ace024f9b83ab436c05f62173","identity":["battery capacity supply, Li-ion MIX, static, ecoinvent 3.12","electricity storage capacity","GLO","kilowatt hour"]}],
+      "reason": "The static mix buys a complete NMC532 pack at 146 Wh/kg rated. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass. The solvent now links to the corrected UVEK NMP recipe without changing the recorded solvent mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, Li-ion, NMC532, rechargeable","battery, Li-ion, NMC532, rechargeable","GLO","kilogram"],"inventory_sha256": "f8e470e3e083b708dbfc51b5ecf1f7ff440355c33b35c447f093aefbb84d5eb7","metadata_sha256": "24fe25f507af8379b1a8e4809ffc432a1ea7f5da64e16210c35778d000eaec71","reference_outputs": [[1.0,true]]
         }
@@ -178035,33 +177994,30 @@
         {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
       "family": "rated NMC811 rechargeable traction pack",
-      "fingerprint": "49b2fe5ae0089a477ce5c35edbe44e0d5916d87310cf18f755812edb863ee1c0",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
-        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
-        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
-        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
-        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
-        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
-        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
-        "https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"
-      ],
-      "foregrounds": [
-        {
-          "code": "clic-e1323c8ace024f9b83ab436c05f62173",
-          "identity": [
-            "battery capacity supply, Li-ion MIX, static, ecoinvent 3.12",
-            "electricity storage capacity",
-            "GLO",
-            "kilowatt hour"
-          ]
-        }
-      ],
-      "reason": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass.",
+      "fingerprint": "9fd16afc8d636a26192577047da2eb11642f0dcab70dda474cc7ab4db0612edc",
+      "foreground_scope_evidence": ["https://zenodo.org/records/24278693 (record 3640, rated battery mix)","https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)","https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)","https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)","https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)","https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)","https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)","https://zenodo.org/records/7788737 (PSI vehicle report, section I.C.10, delivery scenario)"],
+      "foregrounds": [{"code":"clic-e1323c8ace024f9b83ab436c05f62173","identity":["battery capacity supply, Li-ion MIX, static, ecoinvent 3.12","electricity storage capacity","GLO","kilowatt hour"]}],
+      "reason": "The static mix buys a complete NMC811 pack at 198.8 Wh/kg rated. Argonne's graphite-only 80:10:10 cell supplies the energy basis and component masses. Model the chemistry-specific sulfate coprecipitation and calcination using Argonne's public balances. Represent the dissolved nickel and manganese sulfates by oxygen-assisted acid dissolution of refined metals. Keep all precursor burdens with the cathode and give no credit for the separated sulfate salt. Use native PVF as a proxy for PVDF. Alloy fabrication, graphite, electrolyte solvents and separator construction use native proxies. Supplier-specific wastewater and losses are unquantified. Add native enclosure, cooling and controls for the remaining pack mass, and complete the reviewed European delivery leg once. Preserve the archived pack mass, capacity share and separate spent-pack treatment. Convert the published dry NaOH requirement to the native 50% solution mass. The solvent now links to the corrected UVEK NMP recipe without changing the recorded solvent mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery, Li-ion, NMC811, rechargeable","battery, Li-ion, NMC811, rechargeable","GLO","kilogram"],"inventory_sha256": "052449f75db22213bf45710abf988727aa0ee1a0ea8a273df3095648b62aa451","metadata_sha256": "1410d0fdcca169229b66915db5269b2767271660709170338715d0c8c920fa88","reference_outputs": [[1.0,true]]
         }
@@ -339514,32 +339470,30 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
       "family": "NMC532 cell manufacture",
-      "fingerprint": "e5dca343042fbfda16a57ab942715b30b15cee26463ff572d7f5829b10db5bee",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
-        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
-        "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
-        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)",
-        "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)",
-        "https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)",
-        "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)"
-      ],
-      "foregrounds": [
-        {
-          "code": "af885111eafb0c26c2d3eb4c159f8009",
-          "identity": [
-            "battery cell production, Li-ion, NMC532",
-            "battery cell, Li-ion, NMC532",
-            "GLO",
-            "kilogram"
-          ]
-        }
-      ],
-      "reason": "Record 1267 requests a kilogram of complete NMC532 cells at a Chinese factory. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. Normalise the finished cell material balance by kilograms of cells, including their cases. The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain approximations or unquantified. Convert the published dry NaOH requirement to the native 50% solution mass.",
+      "fingerprint": "650e7ade3c018acc1a593b1aa360ccbea86adbbf0db2f01ac3d48703f00c394f",
+      "foreground_scope_evidence": ["https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)","https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)","https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)","https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx (Degen et al., NMC532 material and factory sheets)","https://data.epo.org/publication-server/rest/v1.2/publication-dates/2024-10-09/patents/EP4442649NWA1/document.pdf (metal dissolution to battery nickel sulfate solution)","https://publications.anl.gov/anlpubs/2014/11/108520.pdf (sulfate preparation energy)","https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)"],
+      "foregrounds": [{"code":"af885111eafb0c26c2d3eb4c159f8009","identity":["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","GLO","kilogram"]}],
+      "reason": "Record 1267 requests a kilogram of complete NMC532 cells at a Chinese factory. Degen's high-power cell uses graphite, the 50:30:20 oxide and an aluminium case. Use the reviewed public cell design and cathode balances with native Chinese assembly electricity. Normalise the finished cell material balance by kilograms of cells, including their cases. The factory boundary ends at the assembled cell. Keep the archived kilogram and its positive sign. The cell geometry, supplier-specific process utilities, manufacturing losses and wastewater remain approximations or unquantified. Convert the published dry NaOH requirement to the native 50% solution mass. The solvent now links to the corrected UVEK NMP recipe without changing the recorded solvent mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NMC532","battery cell, Li-ion, NMC532","CN","kilogram"],"inventory_sha256": "78db5b24345b1595c4401292ce17e67ee6a61984db6fb710a343f36852114667","metadata_sha256": "f99ce42f278025b7ac561c45188d63297b2f23b04ee0ace6c667824ebf6a2062","reference_outputs": [[1.0,true]]
         }
@@ -553852,6 +553806,7 @@
       }
     },
     "bp-e8a4381295dbb4c4": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 14},"identity": ["butyrolactone production, dehydrogenation of 1,4-butanediol","butyrolactone","RoW","kilogram"],"inventory_sha256": "9012b24317d15509981f2289e9923063cca92a14343a363e59c2dda5a7cf38b4","metadata_sha256": "d7250a2d30cc2984108d5eaf3ea38a97eb0903ceae648acdc9feabe88651e4ac","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -553868,12 +553823,26 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["N-methyl-2-pyrrolidone, at plant","N-methyl-2-pyrrolidone, at plant","RER","kilogram"],"inventory_sha256": "d8a1cd2e3ed610cc2d15d184bfaaf74a9b7bec2afaeb1c94a7adc9bf4e5f89c7","metadata_sha256": "84e06a5aa86f9a9b19eecd384f61067977affb08ba97fdd5ab653813ea033892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "n-methyl-2-pyrrolidone-feed-identity",
-      "fingerprint": "cb899aa8ce8b8475c18c1e78e1c5192d6c105430aae3ceafa97f7da96d9574e1",
-      "reason": "Both labels identify the same solvent and share most of the model. The target input identifies a different amine than the source. Its own emission inventory still refers to methylamine. The underlying feed identity and whether the supplier link is a proxy need confirmation.",
+      "fingerprint": "61b90452e94785a3a341ccd7b2c22be239233d0122815a12a1d76b096e6afeb5",
+      "reason": "The native European plant supplies N-methyl-2-pyrrolidone (NMP, CAS 872-50-4). Its amine input is marked stoichiometric. The native amine and butyrolactone masses are equimolar with methylamine, not with dimethylamine. Its emissions also identify methylamine. Replace only the incorrectly linked dimethylamine with the native methylamine supplier at unchanged mass and uncertainty. Keep the native butyrolactone allocation, heat, electricity, emissions and inbound freight. No finished-solvent delivery is added. The rest-of-world source extrapolates European production data. Use the corrected European plant as a generic manufacturing proxy, not as regional energy or delivery. Evidence: Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2025 (modified inventory; attribution and change record in uvek/nmp-methylamine-correction.md). | https://www.epa.gov/sites/default/files/2017-06/documents/nmp_scope_6-22-17_0.pdf#page=59 (Figure 2-2: butyrolactone and monomethylamine produce NMP). | Exact native verification of butyrolactone and amine amounts, methylamine emissions and distinct UVEK amine identities.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["N-methyl-2-pyrrolidone production","N-methyl-2-pyrrolidone","RoW","kilogram"],"inventory_sha256": "af306f353b2c3be72f1fed77be2d16f0777907b64ca727f274a3176471507ff0","metadata_sha256": "ae7fd3aa8dc2462a697ee477ea4af0bcb5088b0a07ed64438a5fbae67c2d7a8e","reference_outputs": [[1.0,true]]
         },
@@ -599596,23 +599565,27 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 6},"identity": ["Urea, as N, at regional storehouse","Urea, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8c9fb5d496053e8f3da2c39cec5aef5d1d1997d7fd44a38184a71a99caca3007","metadata_sha256": "88b4048461682b66db1447aa2b105abe870d4c7f65df383274d0c285040f6cd2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 6},"identity": ["Butyrolactone","Butyrolactone","GLO","kilogram"],"inventory_sha256": "f5d2197f9c80b10604dd493e383d5e0485e4f2da19f8148bf071e2866dbb1951","metadata_sha256": "ca9dd2f6c34ee8caf5c1439a39d459a723e0299fd3f6523ecacd49cfce139bd1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Dimethylamine, at plant","Dimethylamine, at plant","RER","kilogram"],"inventory_sha256": "ecb622446d34d8f967210abdddccbcd0586911464e4f5dd7a372535ea75e822e","metadata_sha256": "1dd53b2feaae267bc9257abe0e26d1b36fab2265097142ba58b192ee2370be17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["Methylamine, at plant","Methylamine, at plant","RER","kilogram"],"inventory_sha256": "181d0eed1e515be80eea9d0da0a922ef29e48aa32629d5c1e7e2d0eb43d02a17","metadata_sha256": "50c8e067339aa60c4f8a6b2ce4c987c7026888a3fc361047650f7ae0a34c771e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
-      "fingerprint": "0e40ed5e123a6560c97cf714d8fda02959f9b437f6720367f40d79a5509d5524",
-      "foreground_scope_evidence": [
-        "https://clic.psi.ch/datasets/vinyl-carbonate-2/versions/1.0.2/ (vinylene carbonate identity and full-product boundary)",
-        "https://zenodo.org/records/24278693 (record 1229, vinyl carbonate wrapper)",
-        "https://patents.google.com/patent/CN115304577A/en (example 1, steps 1 and 2, chlorination mass balance)",
-        "https://patents.google.com/patent/US8203006B2/en (example 3, fluidized-bed yield, nitrogen and HCl scrubbing)",
-        "https://patents.google.com/patent/US8071792B2/en (example 1, 99.9 percent distillation fraction)",
-        "https://webbook.nist.gov/cgi/cbook.cgi?ID=C96491&Type=HVAP (ethylene carbonate vaporization analogue)"
-      ],
-      "foregrounds": [
-        {"code": "a4173814fdaff92b50538363e2b2abf1","identity": ["vinyl carbonate","vinyl carbonate","GLO","kilogram"]
-        }
-      ],
-      "reason": "The archived vinyl carbonate wrapper buys one kilogram of the battery additive vinylene carbonate. Represent photochlorination of ethylene carbonate, fluidized-bed dehydrochlorination, and purification to 99.9 percent vinylene carbonate. Use the public chlorination mass yield, 80 percent elimination yield, and 84 percent recovery in the main purification fraction. A stoichiometric allowance represents chlorine and caustic scrubber demand for both stages, without acid recovery credit. Use the reported elimination nitrogen flow and the distillation study's urea and NMP feeds. Estimate electrical heating for the gas stage from sensible heat to 400 C and an ethylene carbonate vaporization analogue. Approximate final distillation heat with the observed 5:1 main-fraction reflux and that vaporization analogue. This plant-gate reference uses representative pilot conditions. UV load, filter aid, catalyst makeup, utility losses, brine and reject treatment, net solvent recovery and final delivery are unquantified. Keep the archived purchase and avoid a separate ethylene carbonate solvent purchase.",
+      "fingerprint": "d6e35ced9012ab8bd53b308c37643588d933274275b9d66e026b18000edeecee",
+      "foreground_scope_evidence": ["https://clic.psi.ch/datasets/vinyl-carbonate-2/versions/1.0.2/ (vinylene carbonate identity and full-product boundary)","https://zenodo.org/records/24278693 (record 1229, vinyl carbonate wrapper)","https://patents.google.com/patent/CN115304577A/en (example 1, steps 1 and 2, chlorination mass balance)","https://patents.google.com/patent/US8203006B2/en (example 3, fluidized-bed yield, nitrogen and HCl scrubbing)","https://patents.google.com/patent/US8071792B2/en (example 1, 99.9 percent distillation fraction)","https://webbook.nist.gov/cgi/cbook.cgi?ID=C96491&Type=HVAP (ethylene carbonate vaporization analogue)"],
+      "foregrounds": [{"code":"a4173814fdaff92b50538363e2b2abf1","identity":["vinyl carbonate","vinyl carbonate","GLO","kilogram"]}],
+      "reason": "The archived vinyl carbonate wrapper buys one kilogram of the battery additive vinylene carbonate. Represent photochlorination of ethylene carbonate, fluidized-bed dehydrochlorination, and purification to 99.9 percent vinylene carbonate. Use the public chlorination mass yield, 80 percent elimination yield, and 84 percent recovery in the main purification fraction. A stoichiometric allowance represents chlorine and caustic scrubber demand for both stages, without acid recovery credit. Use the reported elimination nitrogen flow and the distillation study's urea and NMP feeds. Estimate electrical heating for the gas stage from sensible heat to 400 C and an ethylene carbonate vaporization analogue. Approximate final distillation heat with the observed 5:1 main-fraction reflux and that vaporization analogue. This plant-gate reference uses representative pilot conditions. UV load, filter aid, catalyst makeup, utility losses, brine and reject treatment, net solvent recovery and final delivery are unquantified. Keep the archived purchase and avoid a separate ethylene carbonate solvent purchase. The solvent now links to the corrected UVEK NMP recipe without changing the recorded solvent mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for vinyl carbonate","vinyl carbonate","GLO","kilogram"],"inventory_sha256": "50efe3e4a810054e3eaf207b2aef1bc540cdd3a095591455669d3857d6759e4f","metadata_sha256": "11718de915ee51670d2853ddd55854c7eb8ad83347024dac953701f4f4d47fdc","reference_outputs": [[1.0,true]]
         }

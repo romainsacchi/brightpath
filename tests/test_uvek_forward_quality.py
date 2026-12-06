@@ -5245,12 +5245,30 @@ def test_bat4ever_coating_solvent_preserves_purchase_and_recovery_credit():
     )
 
     assert result.succeeded, result.report.to_json()
-    (converted,) = result.value.data
-    assert [(e["name"], e["amount"]) for e in converted["exchanges"][1:]] == [
-        ("N-methyl-2-pyrrolidone, at plant", 1.0),
-        ("N-methyl-2-pyrrolidone, at plant", -0.95),
+    converted, solvent = result.value.data
+    assert solvent["brightpath_conversion"]["recipe_id"] == "uvek-nmp-methylamine-supplier-correction"
+    assert [(e["input"][1], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (solvent["code"], 1.0),
+        (solvent["code"], -0.95),
     ]
+    amines = {e["name"]: e["amount"] for e in solvent["exchanges"] if e["type"] == "technosphere"}
+    assert amines["Methylamine, at plant"] == 0.32961
+    assert "Dimethylamine, at plant" not in amines
     assert original.data == activities
+
+
+def test_nmp_producers_share_the_same_corrected_amine_supplier():
+    keys = ("bp-126893235cf73d5f", "bp-e8a4381295dbb4c4")
+    inputs = [{**rule(key)["source"], "type": "technosphere", "amount": 2} for key in keys]
+    doc = foreground(*inputs)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    converted, solvent = result.value.data
+    assert [(e["input"][1], e["amount"]) for e in converted["exchanges"][1:]] == [(solvent["code"], 2)] * 2
+    assert [(e["name"], e["amount"]) for e in solvent["exchanges"] if e["name"] == "Methylamine, at plant"] == [
+        ("Methylamine, at plant", 0.32961)
+    ]
+    assert doc.data[0]["exchanges"][1:] == inputs
 
 
 @pytest.mark.parametrize("sludge_is_credit", [False, True])
@@ -10474,7 +10492,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-3f812af11b538e63", 2, "Lithium hexafluorophosphate, at plant", 3),
         ("bp-ae4b2ffe636d8406", 2, "Lithium hexafluorophosphate, at plant", 5),
         ("bp-6e0d9f6bffa6184f", -2, "Disposal, rubber, unspecified, 0% water, to municipal incineration", 1),
-        ("bp-0aad4bc42cf9b4c7", 2, "N-methyl-2-pyrrolidone, at plant", 15),
+        ("bp-0aad4bc42cf9b4c7", 2, "N-methyl-2-pyrrolidone, at plant, corrected methylamine supply", 15),
         ("bp-3d42ad5090eb09e4", 2, "Lithium titanate spinel, UVEK 2025 supply", 1),
         ("bp-6738809955ecd4d5", 2, "Graphite, battery grade, at plant", 3),
         ("bp-c63a1747fd444679", 2, "Carboxymethyl cellulose, powder, at plant", 10),
@@ -13955,14 +13973,17 @@ def test_clic_nmc811_modules_and_packs_purchase_cells_without_pack_hardware():
     provider = PackageCatalogProvider()
     result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
     assert result.succeeded, result.report.to_json()
-    *parents, helper = result.value.data
-    assert helper["brightpath_conversion"]["recipe_id"] == "clic-nmc811-cell-at-chinese-factory"
+    parents = result.value.data[: len(datasets)]
+    helpers = {d["brightpath_conversion"]["recipe_id"]: d for d in result.value.data[len(datasets) :]}
+    helper = helpers["clic-nmc811-cell-at-chinese-factory"]
+    solvent = helpers["uvek-nmp-methylamine-supplier-correction"]
     assert tuple(parent["exchanges"][1]["amount"] for parent in parents) == amounts
     assert {parent["exchanges"][1]["input"][1] for parent in parents} == {helper["code"]}
     purchases = {row["name"]: row["amount"] for row in helper["exchanges"] if row["type"] == "technosphere"}
     assert "Battery BoP" not in purchases
     assert all(not name.startswith("Transport, freight,") for name in purchases)
     assert purchases["Graphite, battery grade, at plant"] == pytest.approx(64.60 / 226.50)
+    assert purchases[solvent["name"]] == pytest.approx(0.019825607064017658)
     assert purchases["Sodium hydroxide, 50% in H2O, membrane cell, at plant"] == pytest.approx(
         0.890 / 0.50 * 0.949 * 89.81 / 226.50
     )

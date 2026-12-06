@@ -20389,11 +20389,9 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
         ),
     )
     inputs = [
-        {
-            **_native(name, location, unit),
-            "type": "technosphere",
-            "amount": amount * kwh_per_kg,
-        }
+        {"recipe": "uvek-nmp-methylamine-supplier-correction", "amount": amount * kwh_per_kg}
+        if name == "N-methyl-2-pyrrolidone, at plant"
+        else {**_native(name, location, unit), "type": "technosphere", "amount": amount * kwh_per_kg}
         for name, location, unit, amount in technosphere
         if amount > 0
     ]
