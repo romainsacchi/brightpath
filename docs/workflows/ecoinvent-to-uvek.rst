@@ -23598,6 +23598,19 @@ equivalence for plain, hill or mountain cultivation, and wheat also
 needs its season and grain/straw allocation checked. Those ten links
 remain open.
 
+Four other protein-pea producers already include drying at the farm.
+The Manitoba, Alberta, Saskatchewan and rest-of-world conventional
+inventories and the native Swiss proxy each supply whole peas at
+13 percent moisture without irrigation. The Prairie documentation gives
+a less-than-16-percent drying endpoint, and the exact reference
+specifies 13 percent. The links preserve the recorded product mass.
+Swiss yields, fertiliser, crop protection, field emissions, drying
+energy and freight differ. The rest-of-world organic crop is not
+included because it models irrigation and direct water flows that
+the Swiss organic candidate leaves out.
+`Manitoba field pea guide, harvest and storage <https://www.manitoba.ca/agriculture/crops/crop-management/field-peas.html>`_,
+`Swiss agricultural inventories, farm references <https://www.bafu.admin.ch/dam/de/sd-web/cUwmdOLd3hal/Schlussbericht_Marktoeffnung_LW_v1.pdf#page=106>`_.
+
 The proposed Swiss maize link is rejected. Its drying service is
 described for whole-plant pellets and is about seventeen times the
 water removal implied by the moisture difference between the two

@@ -121,6 +121,38 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_dried_pea_proxies_preserve_the_farm_gate_and_do_not_drop_irrigation():
+    approved = ("bp-03d73984d6f527d8", "bp-32ab2c6e121656f6", "bp-6963b933e9db0526", "bp-9cda98178a67d0fa")
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "peas"}
+            for key, amount in product(approved, (-2, 2))
+        )
+    )
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (dataset,) = converted.value.data
+    for exchange, demand in zip(dataset["exchanges"][1:], before[0]["exchanges"][1:], strict=True):
+        name = "Protein peas, IP, at farm"
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "CH",
+            "kilogram",
+        )
+        assert exchange["amount"] == demand["amount"] and exchange["formula"] == "peas"
+    assert doc.data == before
+
+    organic = foreground({**rule("bp-78e5ac3e6805a415")["source"], "type": "technosphere", "amount": 2})
+    blocked = execute_background_migration(organic, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is organic and not blocked.report.changes
+    (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "reject" and "irrigation" in finding.message
+
+
 def test_board_bark_uses_matching_production_line_and_preserves_dry_mass():
     expected = {
         "bp-07735cf2064a0247": "hard fibreboard production",
