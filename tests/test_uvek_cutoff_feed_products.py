@@ -32,16 +32,28 @@ from scripts.review_uvek_reference_signs import REVIEW_PATH, apply_sign_review
 POLICY = MigrationPolicy.permissive()
 VERSIONS = ["3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"]
 ROOT = Path(__file__).resolve().parents[1]
+# The other physical supply approvals are retained as historical evidence or scoped to named foregrounds.
+DIRECT_312_PRODUCERS = {
+    "ethanol production from maize",
+    "ethanol production from potatoes",
+    "ethanol production from rye",
+    "ethanol production from whey",
+}
+DIRECT_312_MARKETS = {"market for grass fibre"}
 
 
-def batch(amount, version="3.12"):
+def batch(amount, version="3.12", *, current_route=False):
     data = None
     active_products = [
         source
         for source, row in PRODUCTS.items()
         if any(p["label"] == f"ecoinvent-{version}-cutoff" for p in row["profiles"])
     ]
-    for source in [*active_products, *MARKETS]:
+    active_markets = list(MARKETS)
+    if current_route:
+        active_products = [source for source in active_products if source[0] in DIRECT_312_PRODUCERS]
+        active_markets = [source for source in active_markets if source[0] in DIRECT_312_MARKETS]
+    for source in [*active_products, *active_markets]:
         for kind, uncertainty in [("technosphere", 2), ("substitution", 3)]:
             part = consumer(dict(zip(FIELDS, source, strict=True)), amount, uncertainty, kind)
             part[0]["exchanges"][1]["caller_metadata"] = {"preserve": [1, 2]}
@@ -65,13 +77,14 @@ def batch(amount, version="3.12"):
 @pytest.mark.parametrize("release", ["2025", "native2026"])
 @pytest.mark.parametrize("amount", [-10, 0, 10])
 def test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and_components(version, release, amount):
-    data = batch(amount, version)
+    data = batch(amount, version, current_route=version == "3.12")
     before = deepcopy(data)
     result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version, "cutoff")).migrate_background(
         target_context(release), policy=POLICY
     )
     helpers = {tuple(d[f] for f in FIELDS): d for d in result.data[1:]}
-    assert len(helpers) == 5 and len(result.data) == 6
+    expected_helpers = 1 if version == "3.12" else 5
+    assert len(helpers) == expected_helpers and len(result.data) == expected_helpers + 1
     bridge = None
     if release != "2025":
         bridge = next(
@@ -117,6 +130,29 @@ def test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and
     assert not any(i.code == "migration.technosphere_omission" for i in result.last_migration_report.issues)
     assert any("wet-basis" in i.message for i in result.last_migration_report.issues)
     assert result.migrate_background(target_context(release)).data == result.data
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        source
+        for source in [*PRODUCTS, *MARKETS]
+        if source[0] not in DIRECT_312_PRODUCERS | DIRECT_312_MARKETS
+    ],
+)
+def test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals(source):
+    demand = consumer(dict(zip(FIELDS, source, strict=True)), 2)
+    original = deepcopy(demand)
+    inventory = BrightwayInventory.from_data(demand, context=contexts("ecoinvent", "3.12", "cutoff"))
+    with pytest.raises(MigrationError) as error:
+        inventory.migrate_background(target_context("2025"), policy=POLICY)
+    expected_code = (
+        "background.technosphere_link_unresolved"
+        if source[0] == "beet sugar production"
+        else "migration.uvek_supplier_quality_blocked"
+    )
+    assert any(issue.code == expected_code for issue in error.value.report.issues)
+    assert inventory.data == original
 
 
 def test_historical_recipe_replay_restores_conditional_omission_evidence_from_a_fresh_authoring_resource():
@@ -209,7 +245,8 @@ def test_changed_supplier_and_market_component_cannot_inherit_the_review():
     rule["target"]["name"] = "Unreviewed ethanol"
     with pytest.raises(ValueError, match="repeat the independent review"):
         approved_product_rule(rule)
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = historical_forward_resource()
+    validate_market_bindings(resource)
     rule = next(r for r in resource["replace"] if tuple(r["source"][f] for f in FIELDS) in PRODUCTS)
     rule["confidence"] = -1
     with pytest.raises(ValueError, match="repeat the independent review"):

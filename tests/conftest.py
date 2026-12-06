@@ -41,6 +41,14 @@ def replay_historical_uvek_reviews(request):
     name = module.__name__.rsplit(".", 1)[-1]
     if name in {"test_uvek_copper_cathode", "test_uvek_mdea_312", "test_uvek_stainless_stock"}:
         return  # These modules exercise the supported 3.12 hub route.
+    if name == "test_uvek_cutoff_feed_products":
+        version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
+        signed_products = "test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and_components"
+        blocked_products = "test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals"
+        if request.node.originalname == blocked_products or (
+            request.node.originalname == signed_products and version == "3.12"
+        ):
+            return  # These cases check the current quality ledger and hub route.
     if name == "test_uvek_sewer_grids" and request.node.originalname in {
         "test_grid_landfill_mismatch_blocks_conversion",
         "test_grid_rejection_does_not_block_owned_foreground",
