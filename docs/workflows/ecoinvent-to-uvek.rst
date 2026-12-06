@@ -18634,6 +18634,19 @@ against the full archive and labels the report as a selection.
 
    python -m scripts.audit_clic_uvek_2025 path/to/archive-directory --dry-runs --dataset-id 3758
 
+Use a completed full audit to find the records affected by a changed
+rule. The planner lists the observed users, including workbook
+dependencies, and all published consumers that depend on them. Pass
+the returned ``replay_dataset_ids`` to the audit. For a scoped rule
+whose changed foregrounds are already known, pass those IDs to the
+planner instead. It lists any unseen rules separately, since a new
+rule or an upstream change can expose uses not present in the baseline.
+The selection is a regression check, not a replacement for a full audit.
+
+.. code-block:: console
+
+   python -m scripts.plan_clic_uvek_replay before.json --rule-id bp-4458360e03e22566
+
 Compare full dry runs of the same archive by inventory ID. This reports
 newly passing and newly failing inventories separately, both individually
 and with dependencies. It reports changes in the audit evidence and exits
@@ -18642,6 +18655,16 @@ with status 1 if any previous pass is lost.
 .. code-block:: console
 
    python -m scripts.compare_clic_uvek_coverage before.json after.json
+
+The pinned full audit at ``4b6956e`` checked all 4,731 published
+inventories. Compared with ``f4c8a8e``, the individually verified
+count rose from 4,389 to 4,390, and the count with complete foreground
+dependencies rose from 3,704 to 3,706. Cardboard packaging supply
+(4084) gained both passes. Transport of cardboard packaging (4035)
+already passed individually and gained its dependency pass. No records
+lost either pass. The two audits used the same archive and workbook
+evidence, but the foreground rename evidence and migration manifest
+changed.
 
 For a mapping change limited to identified foregrounds, replay those
 foregrounds and their dependencies. Merge their new audit results into

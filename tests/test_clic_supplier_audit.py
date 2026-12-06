@@ -12,6 +12,7 @@ from brightpath.background.uvek_quality import native_alternative_factor
 from scripts import audit_clic_uvek_2025 as audit
 from scripts.audit_clic_uvek_2025 import archive_indices, dependency_coverage, inventory_fingerprint, locate_foreground
 from scripts.compare_clic_uvek_coverage import compare_coverage
+from scripts.plan_clic_uvek_replay import plan_replay
 
 
 def coverage_report(individual, complete):
@@ -30,6 +31,39 @@ def coverage_report(individual, complete):
             for key in (1, 2, 10, 11)
         },
     }
+
+
+def test_plan_replay_follows_downstream_consumers_and_workbook_cycles():
+    baseline = coverage_report({1, 2, 10, 11}, {1, 2, 10, 11})
+    baseline["migration_manifest_sha256"] = "pinned-manifest"
+    baseline["workbook_dependencies"] = {"-1": {"declared_foreground_suppliers": [1]}}
+    for key, suppliers in {"1": [-1], "2": [], "10": [1], "11": [10]}.items():
+        baseline["datasets"][key]["declared_foreground_suppliers"] = suppliers
+    baseline["priority_suppliers"] = [
+        {"rule_id": "changed", "dataset_ids": [-1], "outcome": "keep"},
+        {"rule_id": "changed", "dataset_ids": [10], "outcome": "outside_foreground_scope"},
+        {"rule_id": "unchanged", "dataset_ids": [2], "outcome": "keep"},
+    ]
+    before = deepcopy(baseline)
+    assert plan_replay(baseline, ["changed", "unseen"]) == {
+        "archive_sha256": "pinned-release",
+        "baseline_manifest_sha256": "pinned-manifest",
+        "direct_dataset_ids": [-1, 10],
+        "unseen_rule_ids": ["unseen"],
+        "replay_dataset_ids": [1, 10, 11],
+    }
+    assert plan_replay(baseline, dataset_ids=[2])["replay_dataset_ids"] == [2]
+    assert baseline == before
+    with pytest.raises(ValueError, match="dataset IDs absent"):
+        plan_replay(baseline, dataset_ids=[3])
+
+    baseline["datasets"]["1"]["declared_foreground_suppliers"].append(3)
+    with pytest.raises(ValueError, match="missing foreground"):
+        plan_replay(baseline, ["changed"])
+
+    baseline["scope"] = "selected"
+    with pytest.raises(ValueError, match="full CLIC audit"):
+        plan_replay(baseline, ["changed"])
 
 
 def test_compare_coverage_detects_losses_hidden_by_unchanged_totals():
