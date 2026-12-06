@@ -79,6 +79,38 @@ def test_spent_pot_lining_market_does_not_inherit_gate_treatment_approval(rule_i
     assert doc.data == original
 
 
+def test_bauxite_mine_gate_keeps_shipped_ore_mass_without_adding_delivery():
+    mine_ids = (
+        "bp-0561c4faf14bd459",
+        "bp-5cf4db04cd38a26c",
+        "bp-95da34175abc025e",
+        "bp-ac793ba5a0fd5d92",
+        "bp-bff882b129c16b8c",
+        "bp-c48ac00ab3bea98b",
+        "bp-e83b6976800f4dd9",
+    )
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "ore"}
+            for key, amount in product(mine_ids, (-2, 2))
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    for exchange, demand in zip(converted["exchanges"][1:], original[0]["exchanges"][1:], strict=True):
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            "Bauxite, at mine",
+            "Bauxite, at mine",
+            "GLO",
+            "kilogram",
+        )
+        assert exchange["amount"] == demand["amount"]
+        assert exchange["formula"] == demand["formula"]
+    assert doc.data == original
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

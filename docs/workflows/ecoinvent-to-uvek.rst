@@ -21917,6 +21917,18 @@ waste collection. The same distinction prevents using refractory
 second-cut gate treatment alone for the rest-of-world market.
 `International Aluminium Institute guidance <https://international-aluminium.org/resources/spl/>`_.
 
+Bauxite mine-gate links retain the mass of prepared ore as shipped,
+before transport to the refinery. The native fuel and electricity inputs
+trace back to the 2010 industry table for that output. The industry
+reports shipped mass and moisture separately from dry mined mass. The
+native ore's exact water content is not published, so the mapping does
+not convert to dry solids or imply equivalent aluminium content. The
+global UVEK inventory uses different inputs, land and water assumptions
+and does not reproduce the separate Oceania or South American mine
+surveys. No helper or outbound freight is added.
+`European Aluminium 2010 inventory, Table 3-2 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=23>`_,
+`International Aluminium Institute survey form, Mining sheet <https://international-aluminium.org/resources/iai-statistical-survey-forms-life-cycle-inventory/>`_.
+
 The spent toner cartridge helpers and two construction-waste collection
 helpers are rejected. The former substitute toner printed on paper. The
 latter use an entire sorting facility to represent a collection container.
