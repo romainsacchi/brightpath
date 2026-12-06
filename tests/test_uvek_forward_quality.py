@@ -6574,7 +6574,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-81ec656e43c4e395", "reject", id="larger-methane-recovery-digester-to-smaller-plant"),
         pytest.param("bp-4433b0151d6fc8e4", "outside_foreground_scope", id="low-level-waste-repository-haul"),
         pytest.param("bp-049d986e84e0bcff", "reject", id="delivered-butanol-to-factory-gate"),
-        pytest.param("bp-55c632e7077bb9d9", "pending", id="bromine-feedstock-unverified"),
+        pytest.param("bp-55c632e7077bb9d9", "reject", id="named-dead-sea-brine-not-matched"),
         pytest.param("bp-5671484beab0c73f", "reject", id="cold-pressed-cake-to-solvent-extracted-meal"),
         pytest.param("bp-72a3e49fc5a9d8c7", "pending", id="packaging-board-reference-grade"),
         pytest.param("bp-dcae5ed875d56036", "reject", id="dense-hou-to-light-solvay-soda"),
