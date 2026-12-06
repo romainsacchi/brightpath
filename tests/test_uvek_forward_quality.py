@@ -16448,3 +16448,41 @@ def test_recovered_glycol_stock_does_not_approve_the_delivered_market():
     assert not result.succeeded and result.value is original
     (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "outside_foreground_scope")
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_mineral_wool_collection_keeps_recycling_and_landfill_endpoints_separate(target):
+    routes = {
+        "bp-d79c1bee6a4fab03": ("swiss-mineral-wool-collection-to-recycling", ", to recycling", 0.03),
+        "bp-a02fb5e48d17b633": ("mineral-wool-collected-for-inert-landfill", "construction waste landfill", 0.08),
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.0} for key in routes))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    parent, *helpers = result.value.data
+    by_code = {h["code"]: h for h in helpers}
+    assert len(by_code) == 2
+    for exchange, (recipe, fate, freight) in zip(parent["exchanges"][1:], routes.values(), strict=True):
+        assert (exchange["unit"], exchange["amount"]) == ("kilogram", 2.0)
+        helper = by_code[exchange["input"][1]]
+        assert helper["brightpath_conversion"]["recipe_id"] == recipe
+        disposal, transport = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+        assert fate in disposal["name"] and (disposal["unit"], disposal["amount"]) == ("kilogram", 1.0)
+        assert "lorry" in transport["name"] and (transport["unit"], transport["amount"]) == ("ton kilometer", freight)
+
+
+@pytest.mark.parametrize("key", ["bp-c9b874c8b5ebebe0", "bp-6707e1ae398f54df"])
+def test_mineral_wool_mixed_markets_cannot_inherit_the_old_collection_recipe(key):
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": -2.0})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
+    assert "separate road journey" in blocked.message

@@ -1,5 +1,129 @@
 {
   "decisions": {
+    "bp-a02fb5e48d17b633": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","RoW","kilogram"],"inventory_sha256": "d61b648045883deef129348e4ab50d27518b34a21596ee6e7bd98926045801ad","metadata_sha256": "12b47d466d0f5651695fe841c27e9c8f78383f2a2f278660fee950480cd22923","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 18},"identity": ["Disposal, mineral wool, 0% water, to construction waste landfill","Disposal, mineral wool, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "d83703be58c6a8877bac3f7255acb5c1954918e8c12ddaac79298d5e0dc27089","metadata_sha256": "1144fbd914155a744a6e81782cbcf600f5586faad319b1f1430024e8515b3e46","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "native mineral-wool endpoint with separately sourced collection",
+      "fingerprint": "ebff37da26cf6c9250f5cee6e7706df27bcb06ec43b58217dc7dd6b2ab4b161b",
+      "reason": "The final-disposal market receives one kilogram of mineral wool and sends it only to inert landfill, with a separate road leg. The previously proposed helper supplied landfill without collection. Use the native UVEK construction-waste landfill at the receiving mass and add an independent published 80 km heavy-lorry scenario for rock mineral wool. The selected native landfill represents compatible dry construction insulation and includes landfill operation, infrastructure and emissions, not the incoming collection of the waste. Its native infrastructure supply freight is unchanged. The Swiss landfill and European truck stand in for the rest-of-world endpoint and road freight with a similar workload, not a measured regional landfill or fleet mix. This covers only material already assigned to final disposal, not the broader mixed market. Evidence: https://www.doka.ch/13_V_building_material_disposal.pdf#page=30 (construction-waste sorting, recycling, final disposal and their separate system boundaries) | Exact read-only ecoinvent 3.12 cut-off market and linked treatment and freight, and UVEK 2025 native suppliers. | https://www.dopki.com/epd/download/RMW_ECOSE_A2%20_Power-teK%20BD%20680_EPD-IES-0025494/EN#page=6 (power-teK BD 680 module C2, 80 km and heavy-lorry class)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste mineral wool, for final disposal","waste mineral wool, for final disposal","RoW","kilogram"],"inventory_sha256": "e309b22077d4c09b9e00761072e1028d509723cc0c6f4695bcd0e57ff4db40d9","metadata_sha256": "9fd84bcaff03aec3172e65f5e665404a372d7185bded8058392c3330ba24432b","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-6707e1ae398f54df": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 1},"identity": ["treatment of waste mineral wool, collection for final disposal","waste mineral wool","RoW","kilogram"],"inventory_sha256": "55dee80c5fcfad8b849ad4e576015184e277f8ebf16fcc74a04c68765007a8f6","metadata_sha256": "0b5a1e93bf4763b74d9edb4479b748ff99f94e5c7cfcd3ec404b4a6d0587ef5b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["treatment of waste mineral wool, sorting plant","waste mineral wool","RoW","kilogram"],"inventory_sha256": "20734bcb12b3cfdab49a00354203111e9de1e34482e9b24785c0126d732fb6fe","metadata_sha256": "64baba28ab0150c4d5cf71ed65499fd0dea4db8724e80671da974fc077d60046","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["treatment of waste mineral wool, recycling","waste mineral wool","RoW","kilogram"],"inventory_sha256": "4a283d608d491411ccfeaae77d90bd238d9a2ced13f743b767b41d1f1b246055","metadata_sha256": "2f1f82697e1e4bbe4dad70f7172d8e9101783c861ad9af00d6472016c4b0eebe","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 2},"identity": ["Disposal, building, mineral wool, to final disposal","Disposal, building, mineral wool, to final disposal","CH","kilogram"],"inventory_sha256": "4772d1bb86271e923d0c8d11c4a0382fbb3439438de43ea5c4c14643d1c24732","metadata_sha256": "988df6aa8bdc5f13ad689642d53a2751ab7c6ecb2b4ff796162f2a7df0f30b36","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["Disposal, building, mineral wool, to sorting plant","Disposal, building, mineral wool, to sorting plant","CH","kilogram"],"inventory_sha256": "2b44240746190d890b9f3923448865b8440195329eb3df7774c4911eb802adaf","metadata_sha256": "e802c91a740881c1dc42109e56ff7342ee26e17a0cdd11d8e5d37e52ccbbb3d5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["xx Disposal, building, mineral wool, to recycling","xx Disposal, building, mineral wool, to recycling","CH","kilogram"],"inventory_sha256": "b5897e20ede8fa839c75e19fbe3843490a3accf33459d9f662b6d99aab2f2ac4","metadata_sha256": "af32073a1aa025874c9ac27b9bac922db1f4077d07ba81da09b73cd81be76d54","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste mineral wool, for final disposal","waste mineral wool, for final disposal","RoW","kilogram"],"inventory_sha256": "e309b22077d4c09b9e00761072e1028d509723cc0c6f4695bcd0e57ff4db40d9","metadata_sha256": "9fd84bcaff03aec3172e65f5e665404a372d7185bded8058392c3330ba24432b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","RoW","kilogram"],"inventory_sha256": "d61b648045883deef129348e4ab50d27518b34a21596ee6e7bd98926045801ad","metadata_sha256": "12b47d466d0f5651695fe841c27e9c8f78383f2a2f278660fee950480cd22923","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed mineral-wool collection cannot inherit a landfill-only downstream route",
+      "fingerprint": "9e003f84726c480e264af3ca7929318bb89226a999266cc650bc30a2fc3ce6f4",
+      "reason": "This regional market delivers discarded mineral wool to three distinct services: recycling handover, sorting with subsequent landfill, and direct routing to final disposal. The historical helper has those treatment labels but both landfill paths still use the old landfill-only endpoint. In the exact 3.12 network the downstream final-disposal market includes a separate road journey. That journey is not the collection freight already charged at the market entrance. The candidate also uses source-specific internal coefficients from the earlier pilot. No single native disposal route preserves the service mix. Do not inherit the historical composition, use all landfill, or renormalize the routes. A finished market would need independent regional routing and separate collection/final-disposal legs. Evidence: https://www.doka.ch/13_V_building_material_disposal.pdf#page=30 (construction-waste sorting, recycling, final disposal and their separate system boundaries) | Exact read-only ecoinvent 3.12 cut-off market and linked treatment and freight, and UVEK 2025 native suppliers.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for waste mineral wool","waste mineral wool","RoW","kilogram"],"inventory_sha256": "52374012688815d33924c1c9a3d521adb92ff7e8b487c0938d7024e2eea0dafa","metadata_sha256": "10fcfbfcf62933d18b5d8a82012b04e1ee163e5c45d8aab2fe813f3e6679000f","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-c9b874c8b5ebebe0": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","Europe without Switzerland","ton kilometer"],"inventory_sha256": "a7050f5eb95d98bf5bceca2d5c2b1e1f21508b2425b8dbac3de27304fe9bb88e","metadata_sha256": "670a0cce46bdb032be63e22b729deb9841e10e1a67320f59ed80b0166df1a743","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["treatment of waste mineral wool, sorting plant","waste mineral wool","Europe without Switzerland","kilogram"],"inventory_sha256": "e8d3f56a96d28c6f971c90ae2a8050d1b34f431dffada48a84021ee8aeefb61c","metadata_sha256": "24f3b7c49b04066ebc6d083b84547c6e837fde298a893d8a6789bf064f22cf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["treatment of waste mineral wool, recycling","waste mineral wool","Europe without Switzerland","kilogram"],"inventory_sha256": "e604f13e6fc4c266f314a1bde3fc1cfdaa17fcd6b081e151bf277b4392ec81fc","metadata_sha256": "3198d21bda31542d2903a9fd1dc007ee297bf6c1709ffc673d75bd3e8a14bb7f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 1},"identity": ["treatment of waste mineral wool, collection for final disposal","waste mineral wool","Europe without Switzerland","kilogram"],"inventory_sha256": "71a93590f745ea4c457e3161fe3c657cc64bc16ec1753f3a8f59c5f6dc04f591","metadata_sha256": "aefa0ef8c8249cf1fe52ccbfb3406dab821f5569fc9d687571f5a735494b58f2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["Disposal, building, mineral wool, to sorting plant","Disposal, building, mineral wool, to sorting plant","CH","kilogram"],"inventory_sha256": "2b44240746190d890b9f3923448865b8440195329eb3df7774c4911eb802adaf","metadata_sha256": "e802c91a740881c1dc42109e56ff7342ee26e17a0cdd11d8e5d37e52ccbbb3d5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["xx Disposal, building, mineral wool, to recycling","xx Disposal, building, mineral wool, to recycling","CH","kilogram"],"inventory_sha256": "b5897e20ede8fa839c75e19fbe3843490a3accf33459d9f662b6d99aab2f2ac4","metadata_sha256": "af32073a1aa025874c9ac27b9bac922db1f4077d07ba81da09b73cd81be76d54","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 2},"identity": ["Disposal, building, mineral wool, to final disposal","Disposal, building, mineral wool, to final disposal","CH","kilogram"],"inventory_sha256": "4772d1bb86271e923d0c8d11c4a0382fbb3439438de43ea5c4c14643d1c24732","metadata_sha256": "988df6aa8bdc5f13ad689642d53a2751ab7c6ecb2b4ff796162f2a7df0f30b36","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste mineral wool, for final disposal","waste mineral wool, for final disposal","Europe without Switzerland","kilogram"],"inventory_sha256": "848efac170a51921649037924ac37b29ec23961383367e965c50aacea746699c","metadata_sha256": "24cc1ba73691fced66d761d6c5cafce551b1f7749d52f49eff3b45949d0fb468","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste mineral wool, inert material landfill","waste mineral wool, for final disposal","Europe without Switzerland","kilogram"],"inventory_sha256": "5b363ead7013885d831aa98fb28c3f674360c57051c847d4bdf595fcb8417bac","metadata_sha256": "2dd5dd707306ce007f7b5fd2b240f35f2274c434134a697195213912e4d4d475","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed mineral-wool collection cannot inherit a landfill-only downstream route",
+      "fingerprint": "7d6112be335c6d348810389703a0cc82e145fcc274232800cda8cc5a6fa66d90",
+      "reason": "This regional market delivers discarded mineral wool to three distinct services: recycling handover, sorting with subsequent landfill, and direct routing to final disposal. The historical helper has those treatment labels but both landfill paths still use the old landfill-only endpoint. In the exact 3.12 network the downstream final-disposal market includes a separate road journey. That journey is not the collection freight already charged at the market entrance. The candidate also uses source-specific internal coefficients from the earlier pilot. No single native disposal route preserves the service mix. Do not inherit the historical composition, use all landfill, or renormalize the routes. A finished market would need independent regional routing and separate collection/final-disposal legs. Evidence: https://www.doka.ch/13_V_building_material_disposal.pdf#page=30 (construction-waste sorting, recycling, final disposal and their separate system boundaries) | Exact read-only ecoinvent 3.12 cut-off market and linked treatment and freight, and UVEK 2025 native suppliers.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste mineral wool","waste mineral wool","Europe without Switzerland","kilogram"],"inventory_sha256": "b77ebf1c4519cb540b42cbe484a63d9e3e77b845f08cd877dbe09247dd80ca0d","metadata_sha256": "6db8b5791be2155057e6566edb7d342bbe2a7e1f08dc6ce931570b272820f43e","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-d79c1bee6a4fab03": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["treatment of waste mineral wool, recycling","waste mineral wool","CH","kilogram"],"inventory_sha256": "93d78500308a7b785dd9011503da86d0f0fe69113773fc06a7e97c00b036ef5c","metadata_sha256": "ad7894016964efa23f371f1bb1127cc8e12b55152b98e5084360f0fe41c89561","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["xx Disposal, building, mineral wool, to recycling","xx Disposal, building, mineral wool, to recycling","CH","kilogram"],"inventory_sha256": "b5897e20ede8fa839c75e19fbe3843490a3accf33459d9f662b6d99aab2f2ac4","metadata_sha256": "af32073a1aa025874c9ac27b9bac922db1f4077d07ba81da09b73cd81be76d54","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "native mineral-wool endpoint with separately sourced collection",
+      "fingerprint": "c54cdda1107a08a75cbed3ed96f2d1fbad9edd4920138cfaa85d660b5e83297c",
+      "reason": "The Swiss market delivers one kilogram of discarded mineral wool to the recycling handover and adds dedicated collection. The native Swiss recycling-handling unit matches all three dust-size exchanges and stops before recovery or manufacture, so it does not include collection. Add a 30 km road collection scenario using the public Swiss mineral-insulation end-of-life transport assumption as a logistics analogue, not its landfill fate. The road scenario replaces the legacy lorry and rail mix over a similar total freight workload. It is a generic collection service, not a reconstruction of the modal split or a documented recycler route. Do not add landfill, recycling manufacture or a product credit. Evidence: https://www.doka.ch/13_V_building_material_disposal.pdf#page=30 (construction-waste sorting, recycling, final disposal and their separate system boundaries) | Exact read-only ecoinvent 3.12 cut-off market and linked treatment and freight, and UVEK 2025 native suppliers. | https://www.isover.ch/de/documents/umweltproduktdeklaration/epd-isover-2025-de-pflanzlich.pdf#page=7 (Swiss end-of-life collection distance and truck class for mineral insulation; modal and distance scenario only)",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste mineral wool","waste mineral wool","CH","kilogram"],"inventory_sha256": "13d2e122e9e1c6c2566ff7b3a3af58c754ba6cf235bca33845695b2a81434ba8","metadata_sha256": "56de93d5fccd2e5a44478106f9f4f858b8054e5adda36e4d0b38b93d43509216","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-f89c94deef675ba1": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
