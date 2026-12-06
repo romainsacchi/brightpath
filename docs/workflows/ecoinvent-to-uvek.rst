@@ -24770,6 +24770,16 @@ emissions and grain-to-straw allocation. It is not evidence for delivered
 or storage-grade grain, for straw, or for the separate plain-zone link.
 `Swiss granum, moisture adjustments for feed grain <https://www.swissgranum.ch/fileadmin/user_upload/swiss-granum/dokumente/Richtlinien/Uebernahmebedingungen/2026/2026-03-12_Uebernahmebedingungen_Futtergetreide_Eiweisspflanzen_2026_D.pdf#page=6>`_.
 
+The six conventional winter barley and rye links do not use the old
+Swiss integrated production records. The newer models include a short
+cover crop grown and incorporated before the main crop. The native
+grain inventories use a separately defined production system and do
+not include that step. The small difference in grain moisture does
+not drive the decision. The organic farm-gate grain links above are
+separate decisions.
+`Nemecek and Kägi, Swiss cultivation systems and green manure <https://www.researchgate.net/profile/Thomas-Nemecek/publication/284329314_Life_cycle_inventories_of_agricultural_production_systems/links/5d95c28c458515c1d38f3551/Life-cycle-inventories-of-agricultural-production-systems.pdf#page=133>`_,
+`ecoinvent 3.11, new Swiss crop inventories <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=166>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.

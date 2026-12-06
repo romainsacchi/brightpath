@@ -954,6 +954,27 @@ def test_swiss_organic_barley_keeps_farm_gate_grain_mass(rule_id):
     assert doc.data == original
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    (
+        "bp-9bd6b60328e77b5e",
+        "bp-36edd529b5d28dde",
+        "bp-abe781dc62af9dca",
+        "bp-f368232afd15414d",
+        "bp-703952c59b419441",
+        "bp-5bfd258aea10fe74",
+    ),
+    ids=("barley-plain", "barley-hill", "barley-mountain", "rye-plain", "rye-hill", "rye-mountain"),
+)
+def test_swiss_conventional_winter_grains_do_not_use_historical_ip_model(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
