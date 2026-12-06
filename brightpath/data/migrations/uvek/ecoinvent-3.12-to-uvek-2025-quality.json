@@ -104832,10 +104832,17 @@
       }
     },
     "bp-28e6219fc92c2104": {
-      "disposition": "pending",
-      "family": "rapeseed oil extraction and delivery",
-      "fingerprint": "9b724abad4eacaa4b83b4102789b1d9dfc3f4e81424f35acd1cd76f336b28f90",
-      "reason": "The source passes through two regional oil mill supplies. The Swiss seed mix and extraction process need evidence as a proxy for that regional producer mix.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 19},"identity": ["rape oil mill operation","rape oil, crude","RoW","kilogram"],"inventory_sha256": "7ee88d6548896c0d4f604646e48caa54382ca72594ea321b35f16d24191f651a","metadata_sha256": "31a687e0a90738555bdeff7a712c7fd68d6d4c501853f9deba7e0e8a8894e004","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 8},"identity": ["rape oil mill operation","rape oil, crude","Europe without Switzerland","kilogram"],"inventory_sha256": "4b123d5eb1a34206b6e0faef21a64b0114290347b49a3d2d9f3bdec53a38e526","metadata_sha256": "569bf8f9e97fc8ea483725cc66b081bd5f1bf4abbd424fe2a44b15e849ef8e2d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "crude rapeseed oil maker-gate market without distribution",
+      "fingerprint": "2d62a8427236f77f62277497d203489be3a0bc3cbb94a3274d62d0c42ea9a227",
+      "reason": "The rest-of-world crude oil market passes the full unit through to oil mills and is almost entirely supplied by the reviewed rest-of-world producer. It does not add transport, storage or losses. Use the existing native mill-gate proxy for that producer at the same positive kilogram. This is not a substitution for the separate Swiss market including regional storage and delivery. Production geography and seed mix, allocation, wastewater and energy differ. A supplier-level screen also found substantially lower modeled water consumption and land use in the native supply. It is not a country-specific, certified cold-pressed or full solvent-extraction model. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 17.7, 17.8 and 17.14). | Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 mill, market and distribution inventories. | Supplier-only EF 3.1 and physical water release checks for the crude oil mill.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for rape oil, crude","rape oil, crude","RoW","kilogram"],"inventory_sha256": "3eb7f89c621a84da71c1db4c683ce66e4bf587d00b69d84853ea8bfb4addf08c","metadata_sha256": "30b640bed7b9dae825e99f1d74421eab8515eecc9b94aedac5fa4253fe207bf3","reference_outputs": [[1.0,true]]
         },
@@ -159446,14 +159453,21 @@
       }
     },
     "bp-3fa151187142a6f8": {
-      "disposition": "reject",
-      "family": "rapeseed oil extraction and delivery",
-      "fingerprint": "af8d2fff918d2a715dedf15e815c2d8712b233a4d962622d2fbdf26090807ca5",
-      "reason": "The source represents rapeseed-oil distribution with storage and handling after the mill. The target supplies crude oil at the mill and drops that service.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["rape oil mill operation","rape oil, crude","CH","kilogram"],"inventory_sha256": "4526a873dcf91932645a2243c4abeadb4da92f451dd15332b854548d062d1081","metadata_sha256": "8f471f8b0993dd2ae446864ebceb022d222c0e8fd592cf9b85b79d26570c8088","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Rape oil, at oil mill","Rape oil, at oil mill","CH","kilogram"],"inventory_sha256": "1f2e71b532f503e7dc006ce0892dc709a210b2177226448a78004a50220a882f","metadata_sha256": "60053575848ab5d0d45df4b836b3d3b18af8701d16ec225130ce16f3186bd822","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Swiss distribution of crude rapeseed oil",
+      "fingerprint": "f37268296db4438bd4e63793e5373c22d32afcf343cdc4ccda70b728351f2396",
+      "reason": "The Swiss ecoinvent market includes distribution of bulk crude rapeseed oil from the Swiss mill. The native Swiss regional storage supplies the same product and retains the mill, tanks, electricity and handling and rainwater services. It includes its own road and rail legs. The two inventories account differently for freight, storage heat, oil losses and waste treatment. Use the same positive kilogram of delivered crude oil. Do not substitute the undelivered mill or the refined ester. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 17.7, 17.8 and 17.14). | Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 mill, market and distribution inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 10},"identity": ["market for rape oil, crude","rape oil, crude","CH","kilogram"],"inventory_sha256": "be972d2b35632f8e19d38b38626018f74370cd3d5f1639f7043ee199be299b93","metadata_sha256": "29e6cf26e5e57f5bb27f046f2c7ce1e68720883822f479f8bfae27b72c0c621f","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Rape oil, at oil mill","Rape oil, at oil mill","CH","kilogram"],"inventory_sha256": "1f2e71b532f503e7dc006ce0892dc709a210b2177226448a78004a50220a882f","metadata_sha256": "60053575848ab5d0d45df4b836b3d3b18af8701d16ec225130ce16f3186bd822","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 11},"identity": ["Rape oil, at regional storage","Rape oil, at regional storage","CH","kilogram"],"inventory_sha256": "6ce23f745b9a546a3d04661fd4250463528d73e7dc660411181ecfbbef869739","metadata_sha256": "a2356cb04538d8bb6af43490b15adb75b6e3c9b62f9d2a51473ad300fd8acea2","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -323730,10 +323744,11 @@
       }
     },
     "bp-83f72b538cd6e092": {
-      "disposition": "pending",
-      "family": "rapeseed oil extraction and delivery",
-      "fingerprint": "a2dcd079f65c0454d0502ac4e3ddd472473d1978f44b8bf91ff23fa23cfce9fe",
-      "reason": "Both references supply crude rape oil from an oil mill. The Swiss seed mix, electricity and coproduct model need evidence as a proxy for the given region.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "crude rapeseed oil from the rest-of-world mill",
+      "fingerprint": "1d21e8548f9525f6dbc79b922056588caf2ada4124e0240258765d453ee22ce8",
+      "reason": "The exact rest-of-world inventory supplies crude, unrefined rapeseed oil and meal at the mill. Although the generic documentation describes solvent extraction, the retained rest-of-world burdens are mostly consistent with the independently reviewed pressing inventory, with much smaller nonzero solvent and heat inputs than the European solvent mill. Use the native Swiss pressing reference for the same ordinary bulk oil by mass. The native inventory does not retain those smaller solvent extraction burdens, so this is a product proxy, not an exact process match. Production geography and seed mix, allocation, wastewater and energy differ. A supplier-level screen also found substantially lower modeled water consumption and land use in the native supply. It is not a country-specific, certified cold-pressed or full solvent-extraction model. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 17.7, 17.8 and 17.14). | Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 mill, market and distribution inventories. | Supplier-only EF 3.1 and physical water release checks for the crude oil mill.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 19},"identity": ["rape oil mill operation","rape oil, crude","RoW","kilogram"],"inventory_sha256": "7ee88d6548896c0d4f604646e48caa54382ca72594ea321b35f16d24191f651a","metadata_sha256": "31a687e0a90738555bdeff7a712c7fd68d6d4c501853f9deba7e0e8a8894e004","reference_outputs": [[1.0,true]]
         },

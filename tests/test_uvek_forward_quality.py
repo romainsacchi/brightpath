@@ -343,8 +343,16 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     } == set(keys)
 
 
-def test_european_rapeseed_mill_uses_the_native_solvent_extraction_route():
-    key = "bp-c2dbf0a6df7562c0"
+@pytest.mark.parametrize(
+    "key,name,location",
+    [
+        ("bp-c2dbf0a6df7562c0", "Rape oil, at oil mill", "RER"),
+        ("bp-83f72b538cd6e092", "Rape oil, at oil mill", "CH"),
+        ("bp-28e6219fc92c2104", "Rape oil, at oil mill", "CH"),
+        ("bp-3fa151187142a6f8", "Rape oil, at regional storage", "CH"),
+    ],
+)
+def test_crude_rapeseed_oil_keeps_mill_and_delivered_boundaries_distinct(key, name, location):
     document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
     before = deepcopy(document.data)
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
@@ -353,8 +361,8 @@ def test_european_rapeseed_mill_uses_the_native_solvent_extraction_route():
     (dataset,) = result.value.data
     _, oil = dataset["exchanges"]
     assert (oil["name"], oil["location"], oil["unit"], oil["amount"]) == (
-        "Rape oil, at oil mill",
-        "RER",
+        name,
+        location,
         "kilogram",
         2.5,
     )
