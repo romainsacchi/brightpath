@@ -99,10 +99,30 @@ def authored_uvek_review(monkeypatch, request):
         },
     }
     source_version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
+    test_row = getattr(getattr(request.node, "callspec", None), "params", {}).get("row", {})
     use_original_sign_case = request.node.originalname in original_sign_cases.get(module_name, ()) or (
         module_name == "test_uvek_chemical_heat_runtime" and source_version == "3.12"
     )
-    if step := legacy_authoring_steps.get(module_name):
+    step = legacy_authoring_steps.get(module_name)
+    if (
+        module_name == "test_uvek_deferred_materials"
+        and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
+        and test_row.get("rule_id") == "bp-7c580ffe9daa9693"
+    ):
+        # This archived test targets the former bleached-paper correspondence.
+        # The active-route tests separately check the scoped unbleached paper.
+        step = ("review_uvek_deferred_materials", "apply_deferred_materials_review")
+    elif (
+        module_name == "test_uvek_deferred_concrete"
+        and request.node.originalname == "test_concrete_market_refuses_uninspected_source_versions"
+    ):
+        step = ("review_uvek_deferred_concrete", "apply_deferred_concrete_review")
+    elif (
+        module_name == "test_uvek_deferred_delivered_gas"
+        and request.node.originalname == "test_gas_uninspected_source_releases_remain_refused"
+    ):
+        step = ("review_uvek_deferred_delivered_gas", "apply_deferred_delivered_gas_review")
+    if step:
         from uvek_review_helpers import compiled_authoring_stage_resource
 
         resource = compiled_authoring_stage_resource(*step)
