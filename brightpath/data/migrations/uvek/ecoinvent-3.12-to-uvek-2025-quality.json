@@ -2787,10 +2787,11 @@
         {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 37},"identity": ["vinyl chloride production","vinyl chloride","RoW","kilogram"],"inventory_sha256": "d71bf4c163b49dc7677949cda1649a137e5276a51e53c38bc74efb80f188eb79","metadata_sha256": "3e4d9a82e092da0a7bf68b621fbd816c570febd4536ea585713bd6d17f62c8ad","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional vinyl chloride production",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional vinyl chloride passes through reviewed producers",
       "fingerprint": "aa95ce8b4994784af95096756e677151b0502f9e077f2d4ae81ec8c8da0346ea",
-      "reason": "The source market passes through its specified regional vinyl chloride producers. UVEK models European vinyl chloride monomer production. A European proxy for the source producer mix, feedstock and energy still needs evidence.",
+      "reason": "The market combines Latin American and rest-of-world variants that each already map to the same native endpoint. The exact source adds no freight, losses or other services, so mapping the market carries over the same positive kilogram of monomer as the approved producer mapping. The source uses regionalized variants of the European producer model. The native European industry survey has its own feedstock, electricity, waste treatment and methane-emission assumptions. It is a proxy for production, not an independent verification of the real regional supply mix. Evidence: exact local ecoinvent 3.12 cut-off market and producers and UVEK 2025 target; https://pvc.org/wp-content/uploads/2019/09/PlasticsEurope_Eco-profile_VCM_PVC_2015-05.pdf#page=9 (European monomer boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for vinyl chloride","vinyl chloride","RoW","kilogram"],"inventory_sha256": "f3350e89847863faa7c5bec9423af5f24c3949bf8ae5399b8749a275f365d6ec","metadata_sha256": "b4abeb205491f72048c3bc8d18940c31a1fe0f71f431640ba2a0a16383a78ab0","reference_outputs": [[1.0,true]]
         },
@@ -39462,10 +39463,10 @@
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 17},"identity": ["silicon production, solar grade, modified Siemens process","silicon, solar grade","RoW","kilogram"],"inventory_sha256": "548b49c19543318240212a96fbd21e8a0b567fe9c14db48fbb0e493029b7584f","metadata_sha256": "e07ffa72e335c40c24cc356acafbf90161fa2150470fc55aeb53818a4ba689dc","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "mixed solar-grade silicon is not one purification route",
       "fingerprint": "e9446a88cdfac1fe3c019f6edfd956ca6c43ffc199951dedd95c4fdd7d71a367",
-      "reason": "The source delivers silicon, solar grade to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. The source market mix and the particular UVEK production route also need comparison. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 0.11% of climate change and at most 0.37% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
+      "reason": "The global market includes solar-grade output assigned to electronics-grade production as well as direct modified-Siemens solar-grade production. The single native modified-Siemens plant does not cover the electronics-production share, its coproduct allocation or the complete supply geography. Freight was minor in the read-only EF v3.1 screen, but it was not the decisive mismatch. Retain the separately approved plant links. Evidence: exact local ecoinvent 3.12 cut-off market, its producer links and the UVEK 2025 plant.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for silicon, solar grade","silicon, solar grade","GLO","kilogram"],"inventory_sha256": "e4c9e11cf594c4bd40527f6e646d48d5f38fabf3768c53a10a5980985f478ac7","metadata_sha256": "c56449efb01ce75824c3fc0481f916384da7d4c075823e561ea9fddb41fdebcd","reference_outputs": [[1.0,true]]
         },
@@ -214695,10 +214696,11 @@
         {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 97},"identity": ["vinyl chloride production","vinyl chloride","Asia without China","kilogram"],"inventory_sha256": "b7301a0ddcc481462e0bde218fd5894085a2feaca12766a8bfb9cdef336e68ca","metadata_sha256": "dc396cd36f60fddd6aed422f67521f563bb2098ecd861e2d061014ef43f4d790","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional vinyl chloride production",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional vinyl chloride passes through reviewed producers",
       "fingerprint": "b6b38e2a3acdd42bfa7afac0ef7493009e5293afc98ced093cf2e1f79c3b106f",
-      "reason": "The source market passes through its specified regional vinyl chloride producers. UVEK models European vinyl chloride monomer production. A European proxy for the source producer mix, feedstock and energy still needs evidence.",
+      "reason": "The market passes through one regional producer that already maps to the same native endpoint. The exact source adds no freight, losses or other services, so mapping the market carries over the same positive kilogram of monomer as the approved producer mapping. The source uses regionalized variants of the European producer model. The native European industry survey has its own feedstock, electricity, waste treatment and methane-emission assumptions. It is a proxy for production, not an independent verification of the real regional supply mix. Evidence: exact local ecoinvent 3.12 cut-off market and producers and UVEK 2025 target; https://pvc.org/wp-content/uploads/2019/09/PlasticsEurope_Eco-profile_VCM_PVC_2015-05.pdf#page=9 (European monomer boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for vinyl chloride","vinyl chloride","Asia without China","kilogram"],"inventory_sha256": "c9a6c699bd5400252b02049dea7f4efe53caf7d430cc1231a816bca65d4479ab","metadata_sha256": "9b903a64bdc2aae89e5747064e8b3dd76cc813a58d280dc43369dc2cb598e20b","reference_outputs": [[1.0,true]]
         },
@@ -302205,10 +302207,11 @@
         {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 30},"identity": ["vinyl chloride production","vinyl chloride","RNA","kilogram"],"inventory_sha256": "e2d779aafd7957c6e5680bf4cabd90357eaa98998d08d379d1078f08178fda60","metadata_sha256": "5c90d933cfaf20f7c11c27d744c8ac577ec55596cd8a10fdeedd320aa6de1d3c","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional vinyl chloride production",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional vinyl chloride passes through reviewed producers",
       "fingerprint": "5e90b7a47c0b4aa78796322c91c54628cc6f46dd51b5f1a9b2b067dc95eb997d",
-      "reason": "The source market passes through its specified regional vinyl chloride producers. UVEK models European vinyl chloride monomer production. A European proxy for the source producer mix, feedstock and energy still needs evidence.",
+      "reason": "The market passes through one regional producer that already maps to the same native endpoint. The exact source adds no freight, losses or other services, so mapping the market carries over the same positive kilogram of monomer as the approved producer mapping. The source uses regionalized variants of the European producer model. The native European industry survey has its own feedstock, electricity, waste treatment and methane-emission assumptions. It is a proxy for production, not an independent verification of the real regional supply mix. Evidence: exact local ecoinvent 3.12 cut-off market and producers and UVEK 2025 target; https://pvc.org/wp-content/uploads/2019/09/PlasticsEurope_Eco-profile_VCM_PVC_2015-05.pdf#page=9 (European monomer boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for vinyl chloride","vinyl chloride","RNA","kilogram"],"inventory_sha256": "55778364f3b86d7cd28f4bf38430e1d786e07f14fe8e9ee12893c00b462f9135","metadata_sha256": "ba98ed0be2b3c372cff7ee23a69cb8ed1d64d662ee681ea76bf883ef43a9f6a2","reference_outputs": [[1.0,true]]
         },
@@ -364841,10 +364844,10 @@
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 17},"identity": ["methylcyclohexane production, from toluene hydrogenation","methylcyclohexane","RoW","kilogram"],"inventory_sha256": "8f4b6c78089074da682dde35bdb0af3107e85fed72f23543da58814f8dff6f89","metadata_sha256": "90270fd18c11ef98c7e19a5d6ea365f60ac4bb0a20c582374a76f7e7052e070b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical supply and customer delivery",
+      "disposition": "reject",
+      "family": "mixed methylcyclohexane supply is not one production route",
       "fingerprint": "e777cd703038c342ca64f71abdaf4c3daf5833017bf94abf52db4be7b68b56a8",
-      "reason": "The source delivers methylcyclohexane to consumers. The UVEK plant uses freight exchanges. Verify whether they cover final delivery to consumers as well as input transport. The geographic sourcing also differs. In the read-only ecoinvent 3.12 cut-off freight-only screen, customer freight accounts for 2.18% of climate change and at most 9.85% of the 16 EF 3.1 midpoint scores (eutrophication: terrestrial). This is not an impact-equivalence test. At least one producer lacks an unrestricted approval to this plant, or uses a different manufacturing route.",
+      "reason": "The global market combines methylcyclohexane from toluene hydrogenation with methylcyclohexane recovered during molecular-sieve separation of naphtha. The proposed native plant covers only the hydrogenation route. A separate reviewed native plant covers the naphtha route. This candidate also drops finished-product freight, which contributes up to 9.85 percent among the source EF v3.1 midpoint indicators. Keep both production links available. Replacing the whole market would require evidence for a representative mix and delivery. Evidence: exact local ecoinvent 3.12 cut-off market, its producer links and the two UVEK 2025 plants.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for methylcyclohexane","methylcyclohexane","GLO","kilogram"],"inventory_sha256": "3d0f7c566ef57d1e15f36200c38c16290dc142355bd76500c5f90f51e8fa02b5","metadata_sha256": "241af97c711af0e1534108e9d00bf43baa50fdb80ac1febd1ba55a086994b34b","reference_outputs": [[1.0,true]]
         },
@@ -374259,10 +374262,11 @@
         {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 28},"identity": ["vinyl chloride production","vinyl chloride","CN","kilogram"],"inventory_sha256": "876784474bffe7f4dfefa32e9a09314b2cc0da57b59f98ab4dfe0c244991fd51","metadata_sha256": "2c92e13ab5bd2696d6275a89e639e24429b6a06dbc367cac19a77a2e40de0e42","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional vinyl chloride production",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional vinyl chloride passes through reviewed producers",
       "fingerprint": "c61f4e5e707ec878ced8c161a9b3aa33b803a51848834ceadbdff07e7ca171fb",
-      "reason": "The source market passes through its specified regional vinyl chloride producers. UVEK models European vinyl chloride monomer production. A European proxy for the source producer mix, feedstock and energy still needs evidence.",
+      "reason": "The market passes through one regional producer that already maps to the same native endpoint. The exact source adds no freight, losses or other services, so mapping the market carries over the same positive kilogram of monomer as the approved producer mapping. The source uses regionalized variants of the European producer model. The native European industry survey has its own feedstock, electricity, waste treatment and methane-emission assumptions. It is a proxy for production, not an independent verification of the real regional supply mix. Evidence: exact local ecoinvent 3.12 cut-off market and producers and UVEK 2025 target; https://pvc.org/wp-content/uploads/2019/09/PlasticsEurope_Eco-profile_VCM_PVC_2015-05.pdf#page=9 (European monomer boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for vinyl chloride","vinyl chloride","CN","kilogram"],"inventory_sha256": "644824f4f3a9078a4f220a30d14bf78ddfe39ab5ba142842a2d38e1188227503","metadata_sha256": "cda6ed650b7d05b9d0336b1ac7f42abeb8ebd7046597aa932bf508f38e8aa68d","reference_outputs": [[1.0,true]]
         },

@@ -5979,6 +5979,34 @@ def test_unresolved_supplier_reports_its_exact_reference_review():
     assert "No reference-flow sign decision for the exact source profile" in finding.message
 
 
+def test_vinyl_chloride_markets_pass_through_but_mixed_supply_is_not_one_plant():
+    approved = ("bp-00cd528cea13eebe", "bp-5aeff3ecf756c5ce", "bp-7fcae938f811ff71", "bp-9fd8856f6a365bc0")
+    blocked = ("bp-1136c40ea1065437", "bp-9b93f2d3584ae3c7")
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(approved, (1, 2, 3, 4))
+    ]
+    doc = foreground(*inputs)
+    original = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Vinyl chloride, at plant", "RER", "kilogram", i) for i in range(1, 5)
+    ]
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in blocked))
+    original = deepcopy(mixed.data)
+    rejected = execute_background_migration(mixed, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is mixed and mixed.data == original and not rejected.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in rejected.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked, "reject")
+
+
 def test_zircon_sand_preserves_mass_without_approving_the_integrated_or_delivered_routes():
     approved = ("bp-79edc5f9eb89a0eb", "bp-4b5fb0c83206fbf1")
     blocked = ("bp-e91e481299b57472", "bp-ea3aedf71e1949d6", "bp-a8da93328b311e8a")

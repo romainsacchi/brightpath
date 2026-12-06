@@ -22096,6 +22096,15 @@ links stop at conversion and omit the material being processed.
 `PlasticsEurope and ECVM, vinyl chloride and PVC inventory
 <https://pvc.org/wp-content/uploads/2019/09/PlasticsEurope_Eco-profile_VCM_PVC_2015-05.pdf>`_
 
+The vinyl chloride monomer markets for China, Asia without China, North
+America and the rest of the world add no delivery. Every producer they
+use already maps to the same European factory inventory. The market
+links preserve kilograms of monomer and do not imply that regional
+electricity or feedstock mixes are equivalent. This reasoning does not
+apply to the delivered methylcyclohexane market or to the global
+solar-grade silicon market. Their proposed single-plant links would also
+drop a separate manufacturing route.
+
 The refinery sludge links distinguish hazardous-waste incineration,
 landfarming and sanitary landfill. UVEK uses different leachate treatment
 and models some freight inside the treatment. The original residue market
