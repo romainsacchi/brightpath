@@ -16486,3 +16486,29 @@ def test_mineral_wool_mixed_markets_cannot_inherit_the_old_collection_recipe(key
     (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
     assert "separate road journey" in blocked.message
+
+
+def test_material_waste_markets_refuse_wrong_routes_without_mutating_input():
+    expected = {
+        "bp-27cf83b0f4734423": "lower-moisture concrete fraction",
+        "bp-c276cc8b782b2c02": "different regional weights",
+        "bp-32fc216e24665d6f": "superseded regional routing",
+        "bp-99e45ec387fc3981": "Routing every country to Swiss incineration",
+        "bp-d3e52d5ba3e843bb": "adds a deconstruction stage",
+        "bp-72a8ad74c81bdc51": "paper-mill lime-mud composition",
+        "bp-a617a8579b052845": "solidifies mill scale with cement",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.0} for key in expected))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == expected.keys()
+    for key, fragment in expected.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

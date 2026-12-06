@@ -1,5 +1,501 @@
 {
   "decisions": {
+    "bp-a617a8579b052845": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market group for cement, unspecified","cement, unspecified","GLO","kilogram"],"inventory_sha256": "470a816c5592bb0b38e3d7fe208eb064fa21db50685555697cba51fa708a574d","metadata_sha256": "a4dd7518a32101aa0fbba684732c6d7bcb7695d0be53820a08503cf5c3a0ace8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for concrete, 25MPa","concrete, 25MPa","ZA","cubic meter"],"inventory_sha256": "53b577674db7c673d70b13c7486b62799d6b185982d5c92fa2c9c973f6459f00","metadata_sha256": "5a96f99ced418b90ac8d32b034449b1f2a87b9689eae7e693963abaa557c1a7c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for concrete, 25MPa","concrete, 25MPa","RoW","cubic meter"],"inventory_sha256": "e400aff41d4abf06fd000212ae497402797b53a68d15f9ec4342a231fe5610ac","metadata_sha256": "e44525d365ca86ec879d849ff3c526840598197c62016db8aa0323e849f636fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 25MPa","concrete, 25MPa","AT","cubic meter"],"inventory_sha256": "5d6ce10199fab55de68ba1772659f308d45c3cf55534744bb12033c75e297075","metadata_sha256": "4fe5212a03ab30b7c7f659aecafe618bb3edd9a5c2bd573a009aee23715866ab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 25MPa","concrete, 25MPa","CH","cubic meter"],"inventory_sha256": "ad4ac01a19d3bf5568c32526ebca5efc82ff298e0d6fdbfadd4df950f2f171de","metadata_sha256": "9717286742ed844b7d5593f562244a72487bbc6c4fbe6666fb6215fb13a824b1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for concrete, 25MPa","concrete, 25MPa","BR","cubic meter"],"inventory_sha256": "dfd7d3c4186c153e53479a44572ff8f44b7406fd14d26a8789b448be9aa8e2fb","metadata_sha256": "b8a247c94e4828a112fc41787f4b9720b5d68bb0e5251277b6399ca1b91d5f62","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for concrete, 25MPa","concrete, 25MPa","RNA","cubic meter"],"inventory_sha256": "6b3cb3be7ad1d1e0a6eabade40705e00ccc383473e8e48bf3cdda5e414342f34","metadata_sha256": "19f5b4a5b11515d4217ef457d7431d3960f3d40aff036438d3d3de40b4129caf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, low voltage","electricity, low voltage","GLO","kilowatt hour"],"inventory_sha256": "dc7ab2cce9218a000c823b499bb15802d7c3ae0d2bbdcb5bdd0fc7c25b033d5d","metadata_sha256": "9800ec2e54a25a73dde3adff20240310784a632ffa35aac21281c2f834654c7e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for excavation, hydraulic digger","excavation, hydraulic digger","GLO","cubic meter"],"inventory_sha256": "c669fb6aaf8fadc82f41e12b5e41547b62cc7bfdba0506bf2dffc37c8d402089","metadata_sha256": "e9f1ee161e20963ca92e4b419418454877413661ae59b4cb887859ae460af93b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for excavation, skid-steer loader","excavation, skid-steer loader","GLO","cubic meter"],"inventory_sha256": "8fce35cf09bece4d203e24e768257e265793887b92c417b0776ef9e4393decf5","metadata_sha256": "710137fd6adbbc9bea83e471137db1a5b3fd896106412614f34a3ceb42804322","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for extrusion, plastic pipes","extrusion, plastic pipes","GLO","kilogram"],"inventory_sha256": "29fd79066b344dbbad89821e8c7ecff04eeaba32aa7abbb68b607d140cb603af","metadata_sha256": "96f0db580c2dfa9ee61e9194a7d6460097b9be2c878ba8df60dd9b39d71d5048","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for gravel, round","gravel, round","CH","kilogram"],"inventory_sha256": "5daf780e13443f041ae8c0a009b2b7e17aaa99157b80dc0397bb2488625367c8","metadata_sha256": "12a755b7f51909bf5d450763469c7785622d6d248eaf24726b8e3baf92ae2f74","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for gravel, round","gravel, round","RoW","kilogram"],"inventory_sha256": "941a3c264b3a887470ca8e6775b0b74f7574c34d90dfe3d0f90181d828d99ba9","metadata_sha256": "a40092ba0b91a8b9fc2e6179681f118df2edbc2a11ac8561dc55998b0a081005","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","GLO","megajoule"],"inventory_sha256": "57a69dab4abf52b750c2a5e2576736f918940b790be925fe4f971f217199d193","metadata_sha256": "9f28da614c1c98bf1fe0f2eff5fd3ae28f602f5cefa83a2cd3cb691060d2d409","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","Europe without Switzerland","kilogram"],"inventory_sha256": "4bc50507b2c44f2c067b8dd3ccb8c5452fe83a74f74b344b10936e9acda14810","metadata_sha256": "586816aa884e3657fcc00f48e45ad725f11c2632ed6e4a9e557aa1d682203f37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for pitch","pitch","CH","kilogram"],"inventory_sha256": "bf9832a1c1539e6c30b6ded89e69e0fd70a438a3df37d06b04024c70466fb2af","metadata_sha256": "7ce2b9eca6bf9b65fbab54a5fa5693c6888dc4d57fa0972e02698a6b05cfc9ce","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for pitch","pitch","RoW","kilogram"],"inventory_sha256": "fa4cd47f3aa4f4816fb408bb1cd0d210f85120b52933aa09acd39c2cff5b2794","metadata_sha256": "c9a389595d9818453663c10c42c1a3a850c0195b743ac9aa310b3ddb8df4c3f3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for pitch","pitch","ZA","kilogram"],"inventory_sha256": "67d3b5661011bdda365e89a6c4b16f4d1cee9a483db69fde8972253ead5d5376","metadata_sha256": "552bd71f021e12db1365e9efb972de9df6158890d1299355c423fd2fa1988574","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","PE","kilogram"],"inventory_sha256": "a0c8c902efc170e2e39786226153b85e451f4ea80708f018c5377d8d6243364c","metadata_sha256": "3ece464f404cfbc0d502109dedde418e693b61bc68ab781cfe13945d9f507c38","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","IN","kilogram"],"inventory_sha256": "3c8c708c02c5e7df0640af5befc74f084180d3fea17821588f4235973cd273b4","metadata_sha256": "97f3755847deddcee4e22b6d79972b35bb7e900f3468e47524dc871c2b4d6687","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","CO","kilogram"],"inventory_sha256": "686fed9884b630c79ca1bfd828abf871b636c24b37a55236a75abbaff8f70461","metadata_sha256": "1446ecfdb2f8675d54585ac0f971fc6c557a789b6ba9857a2ba1223fbbc76377","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pitch","pitch","BR","kilogram"],"inventory_sha256": "02270749e8e1943e1f629fdaa6f8c9dfb306afe44c2a3c54ae2f377abb173718","metadata_sha256": "8fd98a26c04ee29fa4bcfe7afac76e50f63f6a50ee29fe03cd90080b1c1fac34","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","RER","kilogram"],"inventory_sha256": "8812131ed599e351a94abfce4e3e7c2c6bbfb9f524a2c9c8bb8b6f9eaa35f15e","metadata_sha256": "f57cab9f9e23ee71c0b200cb49d58548539293678d637651f00f69d1d893a4a8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","KR","kilogram"],"inventory_sha256": "ef2cd27ef6fa3ba393e3cf27ce4124bfdf960ab6edab1d3f8459e143f82d7aa5","metadata_sha256": "582fb6996c2a89eeac6c7e5c7fa15d4b6a9792c0f111039ccc88acc1959bc6fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","JP","kilogram"],"inventory_sha256": "88c30b97aa09a8dcce802bba0e4a79113fa85dcc5ead54f38cf468bfa740a8ea","metadata_sha256": "1ed4b66d0fce90116e323c72875a0c4ac5ec33294a9a22b92e4a037fcf0c7989","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","US","kilogram"],"inventory_sha256": "57830ddf89d037ef16f75361bdeda79ea35b02a9e17e486876601be6c3f7fa1c","metadata_sha256": "0f55602cef25cc5b4a29d4ca1b953724826949194152d1c0ceea210ce1ecf5d3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","IN","kilogram"],"inventory_sha256": "a96d93d1e3df99af702cf0f71aa64fd5b46b0bab30b6ae1ec9668d7f80bd36ed","metadata_sha256": "335d65cf7d25e8e3600d89bfa4e9cba725ef8efb1d341b9dbe23afdcf2f87f7a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for polyethylene, high density, granulate","polyethylene, high density, granulate","RoW","kilogram"],"inventory_sha256": "9a7b9bd7f561a9b9c8a6850baf6c0ea9685406bf96dd346dce33aae32aa163c8","metadata_sha256": "59f99459cf6dfc0717d52a563e28ebbe44a3d09999318ce518426ef8832cae60","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","CN","kilogram"],"inventory_sha256": "5ecb79b546b93ba98b770ec8b47835e590d7334c5d7b45220acb9cb8d4825387","metadata_sha256": "9072943dce4d6ad991920317cffea084ff743e5be1eafef02be214650ac5abc4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","RER","kilogram"],"inventory_sha256": "7784ceba67822db74ea9c7051ad8173548a6aea1d3853a312358066b12989cb2","metadata_sha256": "2e390d7d9e1ce2079f676e7a1f6cf22fa426000915a2071debfd55b62f1dd951","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","Asia without China","kilogram"],"inventory_sha256": "ec7098040ba39d3d06a15802af99b21da5c8f296541bc65fe34fe9c4e88ce9f8","metadata_sha256": "8cbadc79c1cd1da2c0e9fa1db0c7091886678e766e055d54f2d91d0406d14ec5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","RLA","kilogram"],"inventory_sha256": "3a53b13715cda10269e99afb39eb3c01f07e1bdb8f39666dc3e0e66c3ada4c5a","metadata_sha256": "5eb34e9e8fd227be22d6fd8c0fbcedb5e9467d463d70c7daa3286102086bd24b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","RNA","kilogram"],"inventory_sha256": "f0b0bb35e8d662c079c6bfc522f755f74e0b128caaac913c6b305a84f1a29ad6","metadata_sha256": "08f8b30ec0b3569385957d233b73d8cf4295ddcb72848aacf2b4a107d17dfbfc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","RoW","kilogram"],"inventory_sha256": "16dda68e6a20bb990a4a0b01caf5c47e0fa6c10afe25c6a4945ecfbdcb093772","metadata_sha256": "5b335a480bb300e7d4a74b0460408e9e722739387068b6c72551967e13aeda02","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polypropylene, granulate","polypropylene, granulate","RAF","kilogram"],"inventory_sha256": "b8059c0b601017d4955a9c44de1a0ce6fc6d9e26a1c52fc0418aa7578261ea1e","metadata_sha256": "1aa8938a3ab939749b80b84c2debd5a56e23a07af0115e419cbdf7aaf8ba1b00","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for polyvinyl chloride, unspecified polymerisation, weighted average","polyvinyl chloride, unspecified polymerisation, weighted average","RER","kilogram"],"inventory_sha256": "ade7df139c2f122833ae4d0dbd6e1454c4d1c34849b94606c8842e17f2a39739","metadata_sha256": "01cd82e2072bead668743fb0ceef8b862bf68d17d6f885cc8467ee0e439fbdba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for polyvinyl chloride, unspecified polymerisation, weighted average","polyvinyl chloride, unspecified polymerisation, weighted average","RoW","kilogram"],"inventory_sha256": "a376447a091113f816c6afc450b72019eb12167e3f28647fe494664964516e23","metadata_sha256": "033902aff242d915a478165b4e2b9b550753b34fd8edd17506c1a74e5c23b4a6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for reinforcing steel","reinforcing steel","GLO","kilogram"],"inventory_sha256": "65c7ac338264b6612c2254741848c19172044b16a38b512892bc29d14f232b42","metadata_sha256": "3ff44ae7f5611d926da9fc3b349443c9e8baa4d84827c9d6c5ba8816d9a617d6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sand","sand","IN","kilogram"],"inventory_sha256": "452f3bd6e713bf5fc01805bf73ae59751e8dd6a00c5b02040cca877d8da5265c","metadata_sha256": "d1cf74307a754f9a2dbcb20d13065f66069af5b50d5929a6d73e9a624fa65f38","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sand","sand","CH","kilogram"],"inventory_sha256": "09840e5cf60af405494b2bd39f15a8a9567d04f49c1a427cdaa6a80f7f572983","metadata_sha256": "48dfd354aaef877115f3245a507c6367ba75caffea664761515a5a9c5a61709d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sand","sand","BR","kilogram"],"inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa","metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for sand","sand","RoW","kilogram"],"inventory_sha256": "39f3d95bd772dc15c8b65daecf7b3ce222b1f252eb82c3097c8682d691065a2f","metadata_sha256": "1ec15b67fc8bcd35d0500818e73160f5b21b762f3faae4531e9237ee0c7afeba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, chromium steel 18/8, hot rolled","steel, chromium steel 18/8, hot rolled","GLO","kilogram"],"inventory_sha256": "7cedf55381243ed85ff81e9e4e4f45d4948bd863523e971c11a69549d3e10f22","metadata_sha256": "1fc7265865e33572e046e2625c567046d42e5aa71657e1891bb4d8e15a4a430c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for synthetic rubber","synthetic rubber","GLO","kilogram"],"inventory_sha256": "ba656cdc0ccff4e68972e0043cf128ffc80e423f23233618c9d7a20a64cbfd36","metadata_sha256": "c6dd20fa0543ccda70ae411fde95e1d583749e7760d1a125dc4a3269a3f30a16","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market group for tap water","tap water","GLO","kilogram"],"inventory_sha256": "6537e30edf57bc6ed8b5089afb2775d7e62b82cfa7ac8779c282064546502317","metadata_sha256": "20e8f091703331d9a5640b1033b127da9b7f1dad9539babd497ffddf9b659778","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 50},"identity": ["treatment of waste cement, hydrated, residual material landfill","waste cement, hydrated","RoW","kilogram"],"inventory_sha256": "f10b2a2f38e572c94bee5a96bf916e48c535b31772d1ee0d93ea8d594db915a6","metadata_sha256": "7c13d16990e93eb66f4d9aa3b0f31d0a92449a6cc2c5c0023e42177297227825","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 2},"identity": ["Disposal, cement, hydrated, 0% water, to residual material landfill","Disposal, cement, hydrated, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "006f46a2a712fc9300a21cc7baedc5b5825789de963e043dfb090d623a8e3c8b","metadata_sha256": "6adac033006c64e181bb000564a5f41bda8ea58debbec11bcfe221e356a87d8b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mill-scale residual landfill needs a supported leachate and stabilization model",
+      "fingerprint": "cb70028c6217c6b36a68f6bcc94d7eab3d54ea81513870c0dbd93a73c1ae2012",
+      "reason": "This specified residual landfill solidifies mill scale with cement and includes site services and direct releases to surface water and long-term groundwater. The historical 3.9 reconstruction copies source-related elementary coefficients and does not preserve the full active 3.12 release and operating-inventory structure. No matching native mill-scale service was located. A generic inert landfill or a different iron residue is not a substitute. Use an independently documented mill-scale stabilization and leaching model before reassessing. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Evidence of the separate phases is in the exact local 3.12 treatment and the archived 3.9 candidate.",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 48},"identity": ["treatment of mill scale, residual material landfill","mill scale","GLO","kilogram"],"inventory_sha256": "05f39d79f230dc45916c525d55a22e205a7b2ff15d3ae7c65e3502131e95d4eb","metadata_sha256": "3db9a69d93df1e84eff4130694ac71008a4ff81a21bf8a30ebdbda141caafc46","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-72a8ad74c81bdc51": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for inert material landfill","inert material landfill","GLO","unit"],"inventory_sha256": "79eaf04b2b55e8c92928edd7d44c89c2e0c3136692b522211bd003dd612bd19e","metadata_sha256": "595c61bce7dc77febf66862ff96b5a6133b7a71aaf37777d714d0f9adc6b1c26","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for process-specific burdens, inert material landfill","process-specific burdens, inert material landfill","RoW","kilogram"],"inventory_sha256": "3c4c58f261838f91739a5556cc66e438dd9bc6a91e10554b6f1c01cd403c659f","metadata_sha256": "fe2d7cd0556108fd58c0ec5b8ce0b0bbc67959caafc2ac62e7dd5280c613e9b9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for limestone residue","limestone residue","RoW","kilogram"],"inventory_sha256": "035d579876302e3825fdbd3b1aa5ff95d7ee67e476b2bd03c05ae4ed1c1d8a28","metadata_sha256": "7652a688627058c05bda5a1d395cb974e98959a25be9361c16c5d760560b710d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 55},"identity": ["sulfate pulp production, from eucalyptus, bleached","electricity, high voltage","RLA","kilowatt hour"],"inventory_sha256": "ff6e35277fb960ddf5be70a7f18b774e6d1059f32b3f451cfb7e9eaf683a2865","metadata_sha256": "bca239b15c2c739ce178f663230bce30271c006691f5e8e6cb1aece0ffc4666a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 55},"identity": ["limestone quarry operation","limestone, unprocessed","RoW","kilogram"],"inventory_sha256": "a542736eddb2570fdde8cb44faccd74ced79e18472fe45d3b7e9b67f0c407063","metadata_sha256": "fbeb5ca9ea60418e8ea26a8ecd0e29659266bb38e7e08f0d9ad7abd7d843f5bf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 34},"identity": ["sugar beet processing","sugar, from sugar beet","RoW","kilogram"],"inventory_sha256": "29c7cacf294deb4ec0c8eb3658ca6bc79e2b359fe96c99f69dfaa826eb34ff3e","metadata_sha256": "ccbae1173a43a80d02ecbc8feac585bb3c3535831020c7a4ce3fbd25a0bce0be","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic limestone-residue disposal is not expressly paper-mill lime mud",
+      "fingerprint": "a76aa4377be987ba8251240c5849c90ac988b3e198edaba6cf9420b536126bad",
+      "reason": "The generic inert-landfill service receives limestone residue from pulp, quarry and sugar processing supply chains. Its inventory covers landfill operation and infrastructure without direct leachate emissions. The proposed UVEK landfill uses a specified paper-mill lime-mud composition, a wetter reference and waste-specific leachate. The same word limestone does not establish that composition for other callers. Do not convert the generic treatment solely by mass or invent a water correction. This does not change existing approvals for explicitly reviewed mineral purges or collection uses. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. The UVEK-model lineage documents the paper-specific composition and moisture assumption (https://www.doka.ch/05_InertLandfillsDoka2020.pdf#page=37).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of limestone residue, inert material landfill","limestone residue","RoW","kilogram"],"inventory_sha256": "b73d2ab95f0ce2a90f4f29c671a2c5698b558064adc05de3ff6647242839a1e4","metadata_sha256": "7f36544534ecc14063c18a2cd318218ac425d33ebbf170a8e9b9a41b763c91c8","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 18},"identity": ["Disposal, limestone residue, 5% water, to construction waste landfill","Disposal, limestone residue, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "ba7a9a31698b7bc4f9d3ca420e470afcde35a7108623c0b6483f3e5abc257c5a","metadata_sha256": "df1d68e85008d2992e07159f9668abc637db51b58d97257d3976a524697fbbcd","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-d3e52d5ba3e843bb": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["market group for waste polystyrene","waste polystyrene","Europe without Switzerland","kilogram"],"inventory_sha256": "943931662910363e4020c4564258206a5d92708edec7cce3b062a1ba1bceb878","metadata_sha256": "c6ec7c9f307afa062febbed98b56ed817aa888abeb803ae0337f8065bfb7718f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","CH","kilogram"],"inventory_sha256": "5e494168cd0b3daf7861618edf3aff22ac5fba5e4f0a159022bd002814314ff5","metadata_sha256": "0e8f93c53b733f024580e6a926b8771f9d76469f64319d65e183ef1af59830cd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, polystyrene, 0.2% water, to municipal incineration","Disposal, polystyrene, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "666a846968b274a013a1d31541b760ff5aaa6a23aaf5c08d29519fced3883291","metadata_sha256": "39fa53a30250a105187c6d89395cee8599d062f53a77a881676f20e25dd07558","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 134,"production": 1,"technosphere": 31},"identity": ["Disposal, polystyrene, 0.2% water, to sanitary landfill","Disposal, polystyrene, 0.2% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "3004cbabdc059a1f44b261107282dfbfb53c61cf5c5bc44a262e2b93b22817fc","metadata_sha256": "6b4ef4ea63777fe381f88ebbfaf5a4f98445eb55072223064261a307bcdf8cda","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","AL","kilogram"],"inventory_sha256": "5d04f5f023c8a39ddc10a84f4cafc398ee3b36f88158205286ca4b52d92b7f9f","metadata_sha256": "7b824223ff528de7c4ee76217a8b916011c579eded60eb807f5564cc165108e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","ME","kilogram"],"inventory_sha256": "d20963607c750ac7f9806d367c37559a7e59c2f28a3f3bfdb79963b24cb49a98","metadata_sha256": "e5d1c4ff40a5993b91800ad9132dfc307d83d0ac946faef8a83307f664cf0e27","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","EE","kilogram"],"inventory_sha256": "be279f4f58ec8a3f5a62f172711cabd5ce3049579cc67fb3b4a5a40244c43aaa","metadata_sha256": "c0d23d6d616bf941f4eb165cb77f4e06576e59b8609cd11b643aa041c3674079","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","BE","kilogram"],"inventory_sha256": "be97b5f1d888bb5f242d551385d9bcf233520ca2cb2daae982f03925d1a3e7ce","metadata_sha256": "da9c898c8b57a5cae4b6a75f8c812ede6e9586faec465e00bee72f668adddf4b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","MK","kilogram"],"inventory_sha256": "d85d9f7e31172476289819cbd0c78b289e007270c1b4ad3a765df81c0a7b75c4","metadata_sha256": "0826f73086e6b3a09251a293ebf0cc536967718ef5a7c40d8d0390f07f7f2110","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","PT","kilogram"],"inventory_sha256": "eeaee5d388ea141dbc02141fe13b14c7237d74a0590f4c5658516d214f81359f","metadata_sha256": "1b17680a312d485523102f197dc434b79e469638ad83fe1c79e122e55aee4cdf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","BG","kilogram"],"inventory_sha256": "36a9ac06eec489e6aec06aadec23ee05c4bde1bf6c53af56d5ff6b2b15f11ac3","metadata_sha256": "364ccc90a71cb6a262426bb13dc9201794fc565234fa1a7526794cc5ddcff4d1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","IE","kilogram"],"inventory_sha256": "4f9310b9a889b10daa32c895c8c508780b9ad918d8b881316d68ef03fd150b42","metadata_sha256": "ad84067e35d043b4eccfed20626eff9f0e270be3b64733b0c31e374431c90f81","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","RS","kilogram"],"inventory_sha256": "dc357835d4b9f2aebf7bcb5c84055a72795638f64e10e1e8dcd0d6257467e623","metadata_sha256": "a8aa31a3c61b7777804b42c1d21c3d02b5c92b25040f209e09f2245d9ee9f6eb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","IT","kilogram"],"inventory_sha256": "166c5d16ddb2f02f89483eb7bba54aa0e56f47970b64d50d046714b92a81a181","metadata_sha256": "989fd770899a58932f9967bd29a5cd0d95b8912e9ff9f0db2a561f91d0b096cd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","LV","kilogram"],"inventory_sha256": "1825c8673aa4aeec100a4ff61570c550114d8a08a121596c465183353d78b9b8","metadata_sha256": "c51423b968ea3967eba1eb330295a2d7478ffa49c26ee313212cd53c2272b306","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polystyrene","waste polystyrene","HU","kilogram"],"inventory_sha256": "4792411e283cda0a5447f7260d61e8b71436f825fd27c73dd818d40966ed1ec3","metadata_sha256": "41dd545c63904f26e14ec1ce24fb0a53b0c25a7f732530fa75d756fda822c1f0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","GB","kilogram"],"inventory_sha256": "63be4365b7c2e639996d15847b06191c8296170293a4afe8b2f5cf659edaaa4d","metadata_sha256": "9f97dd9c36d078713d25f360af56a86d6894d023b24ec08917639287bb30dad5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","NL","kilogram"],"inventory_sha256": "bf9277c11f5c4fe4a06a27160ec511cc3af78d49484d233e4142a3b28b58edec","metadata_sha256": "acfb58be1ebdf8835b6dff564e4d6a1d66491465c7daff500e893cf14e099c11","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","DK","kilogram"],"inventory_sha256": "057167591774db4fb35bd91be3aa71280a7cff35c85093a412b29955d7f66dad","metadata_sha256": "b42857ca2355b9646624aff5e4b37d53035e36a3f371da1558fe9ce4fcfce095","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","SK","kilogram"],"inventory_sha256": "65b31750b6d8b230eab77fbacba0df8797d3d621fe3717d54de50f7cc4c4c994","metadata_sha256": "1bb915dcb3d02885a8b24533f697ad1192564eeaaa8792e215501b455a4fa76e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","FR","kilogram"],"inventory_sha256": "e372171fe9cd3e4414f50500e15ea71a1c4dc4c21e2dafd572499db24755c918","metadata_sha256": "2b5dfad535d3cb321783694bf00c79c1042817c42ab35676a2c7f5b9642f6cd3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polystyrene","waste polystyrene","PL","kilogram"],"inventory_sha256": "057b83ee36ab16351ccde216d506da008656f3094c9510b004463b3fd9243832","metadata_sha256": "211e3cf2df8f4b1ee09e22dc3a7118f048eb826b94fbadeb33d6009d25ef1ba0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","MT","kilogram"],"inventory_sha256": "7d5437ce1c59fa75856ea1fe61886a6aab42569dcdacea3de9950341ccd52fb7","metadata_sha256": "feae04a01f0db4b84fa445594bf5a3ef0e5f6f069624a0117ab25b2c0b59101b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","AT","kilogram"],"inventory_sha256": "c8491df0afa5ee4d3d6a2cff02d4aa5a6684f77891795d5fb3c0c90c2e58f8dd","metadata_sha256": "42af337d88f5b2b8699081596fe07eaa76884ae3ca916cc1cc00030f9679d788","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","CZ","kilogram"],"inventory_sha256": "8dcd847b0c1777f0ffa0e5caf8957ee41e9539f0ff7ca2ea3368ff837ff3194d","metadata_sha256": "bb5119949303e021b0f3af0ff4b32384e77e03ef87927828e637f8df14bbbfff","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","LU","kilogram"],"inventory_sha256": "16c584e68cbbba8c01cc7a46f2754bf8101426071350569ade38b648a646923d","metadata_sha256": "df35942d63539c543fa1cf01bacc74ab868f69f239d8827cf8845292d05bf9cd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","ES","kilogram"],"inventory_sha256": "bf9d6f2a38ff966f57a9a2e9a2db55c36a00f59217238df15f43f5ecaa0737ef","metadata_sha256": "2785704c215c6fcba8ad9aa2b441e6266fbda45f9f71db49e47523f0ac19bc63","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","FI","kilogram"],"inventory_sha256": "039c887deb5ab746ad6365865af0e741a3f16d13495f4c1955d19a03be9fcb2e","metadata_sha256": "06a858cc4f7822ac44a1cf634be9cef2e3a4b6a9c00c92acf76b40d1f108c9bd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","SI","kilogram"],"inventory_sha256": "a03202f2826b18ce6796c72edb3b8f740dbc9baf65abf9c7d377e4005237ea09","metadata_sha256": "3dc531e45ea1d21bbf9d89cda1e67a666d483d592fae57e93879344498042814","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","XK","kilogram"],"inventory_sha256": "5442b08c7b41cb29cc814480079f5e53157fd723fc0175dc0b6cc5fa6fd85726","metadata_sha256": "d7b99a12649ec48ff2bc841290ec773f9090571471f752f8dad9c8945c53b608","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polystyrene","waste polystyrene","LT","kilogram"],"inventory_sha256": "457ca75c22713694bf956bff04fc8631a13b27596cff1cb32e56c88640d59a1b","metadata_sha256": "2327a3b9701b0403e642d4e4f0cd14416bf16013e0bc35d6be548d42dc832cb4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","IS","kilogram"],"inventory_sha256": "c6ca4d1c9cc3762fe71433f7d7d04413f78bcc0eb42c545bb16feed399a81327","metadata_sha256": "0ce8f0c30d495493792e9787e5a41ea382b01cbb39af02801e16028ee82fbe26","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","BA","kilogram"],"inventory_sha256": "127eb55adda425d61db94eb23d70e49d517a6eef9795a1c138f28cfb2190235e","metadata_sha256": "643a2094eed93b1c51d6170477c7d893263c586b2096331ae83ca5a5bd192c5b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polystyrene","waste polystyrene","HR","kilogram"],"inventory_sha256": "8a35ebe12a992a87d71ea5e160e40d7b6dbcadfc9cf49a61e65f50b90751f5ab","metadata_sha256": "8103f50f45f37db5f87a3215a9035ba5bff7dfa467c3068a7ca713c95b3e15f7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","GR","kilogram"],"inventory_sha256": "ae07fe60b444819b3af30abe9eb687a02e54aa2e30421b7208193227a3e100c5","metadata_sha256": "cb0436bef9c712cc863dd4e8bd0a5d4ec74dd1b163f56827ea3f580cdec97d07","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polystyrene","waste polystyrene","NO","kilogram"],"inventory_sha256": "bb62c1f4a30e7c02252b51480393d63d77d57729ff1b96f87dafc53fef818674","metadata_sha256": "1d2f4105e3b2ea668c8c7187e5c8bb55b52eb447f8b33cf357fbc3a1000b2edc","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","DE","kilogram"],"inventory_sha256": "0a53376bb074544b853d9ef381960df529671885ba4f80a1350a7688ef4d5acc","metadata_sha256": "1ba9c7fe4599c51df40726edc86533e450cd446598003c962bdc589b6b39c7e5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polystyrene","waste polystyrene","RO","kilogram"],"inventory_sha256": "4347d4090fc735546c478af58432990fc29add88b870fa77bdc0198ace994809","metadata_sha256": "7a0ad5cbcc1a0dae5c993d4cc82d3460359f332fd549eb53c75e0e1567aaf811","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polystyrene","waste polystyrene","SE","kilogram"],"inventory_sha256": "148f3f844640d40322b5013669329c44bb9b48b0dc5a6d66052a2bb6d2efc2fa","metadata_sha256": "1d8675f9642d4bb15915f9d0e7d991298ff3d25b5620032f6bfab6c0d5e71966","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste polystyrene, open burning","waste polystyrene","GLO","kilogram"],"inventory_sha256": "ca83b3077cb9f66bbc918408b4e3b055acf29c310c03ff8e8654ed862ad88182","metadata_sha256": "1ad74bf2ee7ff2636871c763575511a306866af06593a1dfc1e208ead7801311","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 79,"production": 1,"technosphere": 18},"identity": ["treatment of waste polystyrene, municipal incineration FAE","waste polystyrene","CH","kilogram"],"inventory_sha256": "0e7ed0b413e22e7b9fd234334fec2c3206f156ced85cf4a7fa2d1e3e4d5b14fc","metadata_sha256": "51608d91791e719c742fb0dd2a08b6ac9d76b658f5514db605a17dc08a0e4131","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 107,"production": 1},"identity": ["treatment of waste polystyrene, open dump, wet infiltration class (500mm)","waste polystyrene","GLO","kilogram"],"inventory_sha256": "2b5cc526b1d0822ad959920bc80c5adae550f08a104d8eb40649ae86344a0fbf","metadata_sha256": "280f1ba4d1843c17dea8d299168f5285a76db51f0e59dfbf223cbd911118d876","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical polymer group weights and treatment routes do not match 3.12",
+      "fingerprint": "9faf26213d1284094b5a4d808b05a1f2eb98dd5179c436ce89d52192c3dfab0b",
+      "reason": "The exact European group for discarded polystyrene pools Swiss and other European services. The historical helper assigns a much smaller share to the Swiss branch than the exact 3.12 market. The Swiss branch includes fly ash extraction and separate unmanaged fates; the native building-plastics mix adds a deconstruction stage not called for by already generated waste. The European branch includes national treatment markets and cannot be replaced by that construction scenario. A matching generic polymer market needs evidence for regional routing and receiving stages, not a renamed or reweighted Swiss process. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Doka treats building plastics as one specific disposal scenario, not a general discarded-polymer market (https://www.doka.ch/13_V_building_material_disposal.pdf#page=34).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste polystyrene","waste polystyrene","RER","kilogram"],"inventory_sha256": "b92e28a914bdec7ccef6580ad49394eb180953d682990492d2ab6a850c75115d","metadata_sha256": "bd05bb383ef734561beb8e391bc7a5e412aec4618711187d132104574b453ddf","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-99e45ec387fc3981": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","CH","kilogram"],"inventory_sha256": "806cd7f21ad59c9fac0cceba1bee79a1b55ca4719bbb8fb9044de087428826a9","metadata_sha256": "8c849f1e66c9873ebc49a567fb602dca3fdbd5d35e4b767cde7db932758a30eb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["market group for waste polyethylene","waste polyethylene","Europe without Switzerland","kilogram"],"inventory_sha256": "06ab81187fe8c1a7c8768efa9187da30d1d91e2d064e0b225953e1e045767e57","metadata_sha256": "d08587c7154af028d4fac449a311521436b7d5d9769517ea1230959f7f1e39b1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 142,"production": 1,"technosphere": 31},"identity": ["Disposal, polyethylene, 0.4% water, to sanitary landfill","Disposal, polyethylene, 0.4% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "cf175a35ff986ff8c98b66e59f4a30ae7ab9d40c16be375f9bf9d092ee61c181","metadata_sha256": "8e1b5fec27d63c16a718bad6286ba6de28fc68f6560cf1d78250371ac59de1e0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","SK","kilogram"],"inventory_sha256": "3675af6b61ac822a0685198ddcf828ebbae6886ea6f023ed7046804d1eb0b5ec","metadata_sha256": "95eeac56f7aaf9ca405b67c79785de6be06b343d7d6f0bb879d446c6c67837f9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","BE","kilogram"],"inventory_sha256": "9a7b877d29d3cac865cdaa1151795990712c1ceab6ea38710b135dc58888b81a","metadata_sha256": "302f94bc37d8d10105669df51f6bfd184ba0571a440ce6fdf9c21a0b628330de","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","IS","kilogram"],"inventory_sha256": "7f0b79badfa09f450f696c87b98f8cbe22dda92679d14bf55edfa9f4306a8a16","metadata_sha256": "37c891a714ad94ff54dd44e548a49eabdd08529e4ee18bd45e19145584683fec","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","SI","kilogram"],"inventory_sha256": "d16f7ced11cdfaaf29374a8a24525b7ae2491a51e80159118bbecfdb4f8fba4f","metadata_sha256": "a2576f99119dd60fc6fd4db0abe7bb5f781a6bde5dadca755ab3299ddb6ebbf8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","CZ","kilogram"],"inventory_sha256": "8da3e6bf31e59286f6b027062c3e553dbf9de092852575b43eff05632aba6304","metadata_sha256": "a6e6dbe5582997fb96ab31b04a721ee2a83510026309e78047e1b24f4423136a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","BG","kilogram"],"inventory_sha256": "0d3e72e1a85260110f85f6cee0c837c9d4208c0aabcfdd56d854f1587165fe2d","metadata_sha256": "c9fd033b13d4c28b8a9fa26800207dcf7f0579de41e6416bc7d55c31365bfce8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polyethylene","waste polyethylene","HU","kilogram"],"inventory_sha256": "9a56be21fbfcaba70568b06c3d78141d617ff22d964daa621cf5ddb70de89f8c","metadata_sha256": "50f23d4c34244c4573df41f19d37ec1a5574a5b76c049efe46e288b6df654be7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","AT","kilogram"],"inventory_sha256": "630b771b84ac71b90b5cbd4846970b512bb82f018001106d8e74f3a818fe284c","metadata_sha256": "b7a4044ec3ae12783bd6c85e5b31ce59968c510da820f09d605992484e49603b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","ME","kilogram"],"inventory_sha256": "6bb2bfb6954d59c2b339e054c042a621811d3fd26226d3db799b1c91c6172833","metadata_sha256": "28b18a5317b6929cc4e3cc7e8eb1dd9594bd02cae350ccf50f4aed2a9a6f2d71","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","MT","kilogram"],"inventory_sha256": "ac59f62f914ea8e363b07dbac2003a11ff6fa2ad14401b95057e97a01ede18b5","metadata_sha256": "89cdbbae25be3ef03008569c62bd2d778fecfe2ec7cb9b42b4ab8b40d6de7c7e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","DK","kilogram"],"inventory_sha256": "531ff5cad51beb99f27dabe407e687dd928d9fd4a094e83a8566e9a15604cdce","metadata_sha256": "f85486438a9fec715d79042b31cd73729cba0ba465ac00a823a034f6371a6f08","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","BA","kilogram"],"inventory_sha256": "5dc27c9579abb0bc7ff5222edc6730c053a8dd14cfeb1ead1ed72adc8c6d02d0","metadata_sha256": "fbd7241f886bd543b5b784d6f516e8713a758a3419629848fd578fb21f97b3ce","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","PT","kilogram"],"inventory_sha256": "261d8a615ce5e2ca7d6309892e4f640eb4b157bf93e6f7dae94a6ecf67bcd24d","metadata_sha256": "457d9442c4819e9eb33bb85866c6894c233259b86856c4c4568bb5b273447461","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","RS","kilogram"],"inventory_sha256": "e26575b6e4e7bcf5dbd99237efc7cdfe57612979b60e79e34e7bd82d85d3ea27","metadata_sha256": "175fe02d8efd4c652057dabe90e1fc5a4e4b6046fc74b54539c48ee1fa661296","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","NL","kilogram"],"inventory_sha256": "591bdb5be9c413ddf7753f9491f001805bc2ef5d3f6809d4f394925b9ec3625f","metadata_sha256": "65eb7e7180e6aa50a33089e9d43325893378232154b6c21d9f22ad2db2ce56a2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polyethylene","waste polyethylene","PL","kilogram"],"inventory_sha256": "656a7d12a45a50c4e522faefac6d7b6b4599d8d6b9d562a4a51cb46d87a53bcb","metadata_sha256": "495bc3ea82e7074558ff20527f332259f86a5bacbd44febba8e0014e387edbea","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polyethylene","waste polyethylene","HR","kilogram"],"inventory_sha256": "3772afb47fc4866ddf3b7d507d11bd4aa600994abd23095a9b6297832ba1ecad","metadata_sha256": "687df19339ffcde66082943ba4a324553752a042df5bcad1efab0a77c1419a8a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","ES","kilogram"],"inventory_sha256": "fe64a6e1aee890c8cea8cc0227fca519c20fe1791577bc96f15ca71471c42b1a","metadata_sha256": "0f27c6ff8255c4ea9f2e1782a5482621ae1830dd5659020dfea9bfec00b5ff26","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polyethylene","waste polyethylene","RO","kilogram"],"inventory_sha256": "498586e26a64b1a1886da814f2dd31b7e5ab12ae60d6b74f64d87e97675fd8e6","metadata_sha256": "b1731b09f6b16a0f07c740a31935fd01a5f7b055333b6b16ad9f461e27145db1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","IE","kilogram"],"inventory_sha256": "ff7a8695f93088abc28d88ced4dff1fa9b5d85df59a21d24ecfe5696552e62ab","metadata_sha256": "19c73681b5a7d854dcf73fd094b92cb9cdf2fef1264ac5f12ef410553811a973","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","MK","kilogram"],"inventory_sha256": "9cbd2ebb6b642b0f55feba3ec9b9f672cde9e641e5cbffd86e5481ccd135b1fb","metadata_sha256": "deff9eaf755b1b8f0e2b9a841d6e70629e352ff19d260da72b29935821967206","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste polyethylene","waste polyethylene","LT","kilogram"],"inventory_sha256": "c0448adcc35d287ffe36a17bfe42650ae17665775f93dcc6261db2ce8f8a3fe2","metadata_sha256": "a271b939355288b128a567e8f3c7f7396fbe5f4bded19b6a96667e64547df4c9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","LV","kilogram"],"inventory_sha256": "f7882711faaecf08f7695d30c27a1809f12ec46bef3514838b084b15b72b4b42","metadata_sha256": "e977a20dcae346e21320b3ef9db5688d472f089fdea099a704cae2344451c2c9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","DE","kilogram"],"inventory_sha256": "e7f1a0129308dc3443b4442b3ecbc7f34124c625fa022d128183e606a2142e88","metadata_sha256": "01f180ef3fb9b019deb09c687a7472c3f48edf16dcc2996e3f2269da5b905724","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","GB","kilogram"],"inventory_sha256": "b72f89bf42f13043a5d1c339828236d3602ec2e4bff9d7fefb2a02eab4a3090a","metadata_sha256": "210e4b375f2cb6bf67d6a10ec0e2d94b8c24e29b7dda85911c58bc2f04219274","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","FR","kilogram"],"inventory_sha256": "dad7a586478991cca3f40a7799f0d6cde535a948c3c22008983114b85dbecd5d","metadata_sha256": "0bb983df2198f023c8977739ae793d201c6b6556a19cf2aab7dd71aff5cc0e97","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","IT","kilogram"],"inventory_sha256": "1a5071ff19a0458931575da12cbfffd5853444da9c9ab6f5fca2d801a24ed41b","metadata_sha256": "8efcc2b3e35c4673bb3dc19f1306a2287b129dfb2fa273e6f39dda99c65bc9cf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","FI","kilogram"],"inventory_sha256": "7f358f02d0912f935fff9034f2a3b07d87c5c00c8d5db5ab908d4b27ce3338d6","metadata_sha256": "90bcc425d7bb2b55b048acc23f25eac36b54bc583fc6f97df06c288f209e0c64","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","XK","kilogram"],"inventory_sha256": "fbfc3a1d35a72279cc4dba36ae6e8bc74ab147e18bf7fc1f4034b3d3dfa89f2f","metadata_sha256": "6575c8b7466486910d3cbd27e71fc767644904e015b20e3fd7088482f485f71b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","NO","kilogram"],"inventory_sha256": "53f57d99ecd090120c412842f0252b05dca8bcdbb63130cc154c297f42493bcb","metadata_sha256": "6853eb6e20c53f03d859418cca7b1713fab1134669d58027e2f469688a708e63","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","GR","kilogram"],"inventory_sha256": "991c47ec23f8e3586912797c65363f379ee3be4c16e9c33e47ebd178ca5bcb98","metadata_sha256": "c2fc4b3226f445a60df471eacda65828118ef4cee9f99047ace823c9b90497f8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","SE","kilogram"],"inventory_sha256": "a479e44bb0ab453204a60950a0963375fc0db7dad60c31a83313509fdf1a0b1c","metadata_sha256": "d7cec816da29244d76007972e375860cca45d8fb92f6e4f427a117be376f32ad","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","EE","kilogram"],"inventory_sha256": "470528eba6c0a15ff0614a0709dda0044be026a72673e6a82fcef272e4c1f011","metadata_sha256": "f80ae471082dd0c71bd5af5c4f0f284e5ef45e909d5809d78c25009df660fd1e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","LU","kilogram"],"inventory_sha256": "5dc618d86d060edbed5463fd90b73207831e870e08d3fb33291e1ac5f0b9ccb3","metadata_sha256": "e73b3f138ffb946e71a2c99d615bc33964da34d89de6cdc56787483097bcf12d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","AL","kilogram"],"inventory_sha256": "af249b0e8fe984532970a9bdedca761a987b38a41f5b6556bbcf958076392d39","metadata_sha256": "e7e6be44ef7441824f9ff007768de3eb54a2de5ae58a985b56779d61041e98f7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 113,"production": 1,"technosphere": 2},"identity": ["treatment of waste polyethylene, unsanitary landfill, moist infiltration class (300mm)","waste polyethylene","GLO","kilogram"],"inventory_sha256": "34203446e52fde300c66572b142c4557ae22e4e0742d6b65b4989f9bf5f2c721","metadata_sha256": "a04c04077eecc9fb882a4be3a7f884fd014492b633e62311a36cd1cc587f0137","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 88,"production": 1,"technosphere": 56},"identity": ["treatment of waste polyethylene, sanitary landfill","waste polyethylene","RoW","kilogram"],"inventory_sha256": "3c12bbc1e5e549ba11dcfcf0bf9dcdd6d1e02b26ed4184feed49aa3d655e691c","metadata_sha256": "fb61e7f8794e56b02065dd8b6cb8d08f5f3ff248620b7514eee2fd1aa3ac8e59","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical polymer group weights and treatment routes do not match 3.12",
+      "fingerprint": "3055019a36fb57d56d3f75358dea3681772783faad4f7d46e74f9c4c293fbda0",
+      "reason": "The exact European group for discarded polyethylene pools Swiss and other European services. The historical helper assigns a much smaller share to the Swiss branch than the exact 3.12 market. The reviewed Swiss incineration correspondence is retained for that separately identified input. The European branch includes landfill and unmanaged disposal among its national markets. Routing every country to Swiss incineration would erase those fates. A matching generic polymer market needs evidence for regional routing and receiving stages, not a renamed or reweighted Swiss process. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Doka treats building plastics as one specific disposal scenario, not a general discarded-polymer market (https://www.doka.ch/13_V_building_material_disposal.pdf#page=34).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste polyethylene","waste polyethylene","RER","kilogram"],"inventory_sha256": "577def23b26f823b3e12f2ae87c9b7d1b4f388e3b4fed3d055c5acaab75ae7cb","metadata_sha256": "03575c753d69639eb8c0460ebe0ac7fd567aa4fff1ed9f8b803a14e6aa904a86","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-32fc216e24665d6f": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","Europe without Switzerland","ton kilometer"],"inventory_sha256": "a7050f5eb95d98bf5bceca2d5c2b1e1f21508b2425b8dbac3de27304fe9bb88e","metadata_sha256": "670a0cce46bdb032be63e22b729deb9841e10e1a67320f59ed80b0166df1a743","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["treatment of waste reinforcement steel, recycling","waste reinforcement steel","RoW","kilogram"],"inventory_sha256": "e1a406ede8d2089318ccdc7c87665bce1376a53101df4a2430a9ddd2d7b2a1b2","metadata_sha256": "6236ddb834cfe39ed2debc88ed8b71607e1a0a17fc7cf23c5a7fd1737f213187","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of waste reinforcement steel, sorting plant","waste reinforcement steel","RoW","kilogram"],"inventory_sha256": "0c754d1e2d6a99617b163a3f8a03a6fe621189281574b8d4179746113d81cc82","metadata_sha256": "10a06e18c83c283eaff0de8b3d85fa9cb6cc83a86878f9909a6c494e8e702bbf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of waste reinforcement steel, collection for final disposal","waste reinforcement steel","RoW","kilogram"],"inventory_sha256": "3231419b70c5b1b3a6197afc87be3cc42ff7922a44bf6c1d7e8773682a273311","metadata_sha256": "77555e39d214bc246daa0c997256c125a5d37780aa20ac0e1a79306e9db0716b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Disposal, building, reinforcement steel, to recycling","Disposal, building, reinforcement steel, to recycling","CH","kilogram"],"inventory_sha256": "60919aadd3e5122217cb1b212ec6e3bcb0279e8e138d2725df27b2b79da1516b","metadata_sha256": "df51e1d04e8278f045a0e353aa97bbb21c2a02b66a606b4162131ff9e1f7a0e2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 5},"identity": ["Disposal, steel, 0% water, to municipal incineration","Disposal, steel, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "2d3aecb13d57646de328b2130115d3355785abc3249db23196d91c3abc6037b7","metadata_sha256": "b4acc96195dcc5e634c758d62962839cfbd95839189045fd9484ed868b05c035","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","AU","kilowatt hour"],"inventory_sha256": "36a6ff25475a6eee214ef61f13ee806b0998febb5892287a8d6372ba14dcab55","metadata_sha256": "b709dcb47f811d972208916dd73d46dbf1a3d5ae39e8b264b90e260ae3319852","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","NZ","kilowatt hour"],"inventory_sha256": "b987bebfc761705c2a26092153b48f93cc83db4887d5172d5503f64f5583603f","metadata_sha256": "4d1a54b512da9d587ba4a12e3a867daf7ad2dc36606a01f5de3d3144443ec923","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "57eb8c3f68a71b6094045869480e0601df3f64750d0fb8c77dbdd50c17f2ac7e","metadata_sha256": "255b8189ef925187f8827c117fb5ff5bd0f128d3221206df2114ff9df552bfb0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RAS","kilowatt hour"],"inventory_sha256": "79a61b591b40b2455760642ffb9ca3f33bd94524e1cf79cc189aa650b21eb45b","metadata_sha256": "9beb90200498fec2354e6adc2bf9268b1d41a9a4de6068b79a8e569f234dc2fe","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RER","kilowatt hour"],"inventory_sha256": "9918d53f738c649fd1efbe365b393c29136467f80c38f956eec026474ee675d5","metadata_sha256": "fdb68aea771258bd961a9ab22971908096acd391378886a1f6eead5612d741e3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RLA","kilowatt hour"],"inventory_sha256": "6f87b1a576c5ceef7b1d472791a2c8f7238e7af50036dad5409225da4cf845db","metadata_sha256": "8bc8dfee5d08d379820245b6df3cb34ef9aa1b0f05f6074b3916143011e53543","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RNA","kilowatt hour"],"inventory_sha256": "05070d4e0de9a5508a4863d1ec5f0f5e0f2752a3b9e787d8d8ddc610ec4e2dca","metadata_sha256": "0dbe2c7edb61ee3f924eae4e7bd2a4d2127cd2f2983ac76cafb50f5c19c623f9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RU","kilowatt hour"],"inventory_sha256": "aa31032538863f29e65bfd96ec2f5bf4f85006afac26ae31c0d234d80e3cc8ed","metadata_sha256": "69c951e96f2d2847204a41af1a23121dfa12a0797a25d99245e46a8744864788","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, inert material landfill","Process-specific burdens, inert material landfill","CH","kilogram"],"inventory_sha256": "e1872dd50b8f5ba8b029219859255e5e1d93def668b0cbc90d32f2eea48a596a","metadata_sha256": "0a01101fda3cb714adba60464197a5bb4eab82a412e46f2d532d8fc36e7b31c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Sorting plant for construction waste","Sorting plant for construction waste","CH","unit"],"inventory_sha256": "608f6673ca70d47110af51560e50cd0df876e745e27443b5ef47cf48265b5c06","metadata_sha256": "5ea5fa2daad9c422cdbea95bde5b0a100f6e3c80c0ca4a8fcb711bbf410e403f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["xx Inert material landfill facility","xx Inert material landfill facility","CH","unit"],"inventory_sha256": "8fd7a3cbf7b563c608fbd3ed7d4b77876a12b9089f5497be162567a76f8d1e84","metadata_sha256": "1ce37de9a3fc8aed5fa3671e069c9e85b99b216f0295e058d760c3aa69ba44c7","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "reinforcement steel requires its own dismantling and downstream waste routes",
+      "fingerprint": "eb6c544ed0894abc72e0421208548e0c027e900afc1b1648c650c47843c0deb5",
+      "reason": "The collected market divides the reinforcement between recycling, sorting and final disposal, with separate road and rail collection. The historical helper appears to retain the top-level branches, but a substantial final-disposal portion still uses the superseded regional routing and downstream waste treatment. Do not replace the complete market with the approved recycling-only endpoint or an all-landfill route. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Doka separates steel that must be removed from a building from ordinary steel scrap (https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for waste reinforcement steel","waste reinforcement steel","RoW","kilogram"],"inventory_sha256": "011f081ca21dfc131453c376ba8b0fe7b6a27cfbd7a8187a628632b9a39c7692","metadata_sha256": "b153f33328b1494bc175e824dbf0ad6540504e1bd709c04b756828a0396fabdc","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-c276cc8b782b2c02": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste steel","waste steel","Europe without Switzerland","kilogram"],"inventory_sha256": "bf766567336eda985882fd2f2948a2e9f8dc5e0c6d876b29e833605f2bf6290b","metadata_sha256": "a5a2105f956810d071a62e31847f6874a1781fae6f6a263dc3a2d0d898d47b1b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste steel","waste steel","RoW","kilogram"],"inventory_sha256": "fb6c1fb84f4532c3c99ab7d2b7aef59f636086cc5b7d27eea0d73706369c2686","metadata_sha256": "fce75e007e46161ae8957ac00985ff2ceb3284fa9484c4347b1955cacc004694","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 5},"identity": ["Disposal, steel, 0% water, to municipal incineration","Disposal, steel, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "2d3aecb13d57646de328b2130115d3355785abc3249db23196d91c3abc6037b7","metadata_sha256": "b4acc96195dcc5e634c758d62962839cfbd95839189045fd9484ed868b05c035","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, inert material landfill","Process-specific burdens, inert material landfill","CH","kilogram"],"inventory_sha256": "e1872dd50b8f5ba8b029219859255e5e1d93def668b0cbc90d32f2eea48a596a","metadata_sha256": "0a01101fda3cb714adba60464197a5bb4eab82a412e46f2d532d8fc36e7b31c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["xx Inert material landfill facility","xx Inert material landfill facility","CH","unit"],"inventory_sha256": "8fd7a3cbf7b563c608fbd3ed7d4b77876a12b9089f5497be162567a76f8d1e84","metadata_sha256": "1ce37de9a3fc8aed5fa3671e069c9e85b99b216f0295e058d760c3aa69ba44c7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste steel, inert material landfill","waste steel","Europe without Switzerland","kilogram"],"inventory_sha256": "d323e45adf56dfeb1d3f31fd9fdb89c2349d54d22ac0c2fee1c17ae698f88822","metadata_sha256": "00c0bb279ec25f2e22f9ba92c6390c7a7c48617cfbe2f9f33f7d4be9f989b9bb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 45},"identity": ["treatment of waste steel, municipal incineration","waste steel","Europe without Switzerland","kilogram"],"inventory_sha256": "bb8600e9e4b1d7fbb3128d4b9d75d1e085204408d427ad42ae2fd34cb691c725","metadata_sha256": "d9e7b30e63d3c04c1077ab7fbf155710ab2560dd9c9a97d51ddf71c7c3c4102b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste steel, inert material landfill","waste steel","RoW","kilogram"],"inventory_sha256": "a95a8ac51048d0d81f0440cc012b416e7c165462a30a4f917150409b792a1d1d","metadata_sha256": "0d158d34a046e2d0b679cc16a46b44df3d906cc52ca38763e769ecdf6d6a6f5a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 28},"identity": ["treatment of waste steel, municipal incineration","waste steel","RoW","kilogram"],"inventory_sha256": "ea66bdadaaa7622f93fae3951817de9518e120c774a4714eee5aa806dd594b5e","metadata_sha256": "17706d391454eb62cbcf878b5743cf11a881426a05d794b65087ea9335ab97b4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["xx Disposal, building, reinforcement steel, to final disposal","xx Disposal, building, reinforcement steel, to final disposal","CH","kilogram"],"inventory_sha256": "e7dab42e816b31d7890be935a952c975d9b6316cebfa975711f2f3cea1e22344","metadata_sha256": "8d0e763fb9b1a79445004c1e7e1d486e94a9dd5c217f797ca30b06d696d0cb95","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "reinforcement steel requires its own dismantling and downstream waste routes",
+      "fingerprint": "398f3b1f30c006397d5731d494a9c775acd38e56c91dc9c415d494fe13f9dadf",
+      "reason": "The source dismantles reinforcement and passes the resulting waste steel into distinct European and rest-of-world markets. Those markets add collection and include inert landfill and a separate municipal treatment branch. The 3.9 helper uses different regional weights before treatment. The native Swiss direct-disposal service sends the steel to a single construction-waste landfill and uses a local road leg. Neither preserves the downstream collection and treatment network. This decision does not reject the separately reviewed recycling or sorting services. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Doka separates steel that must be removed from a building from ordinary steel scrap (https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=26).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of waste reinforcement steel, collection for final disposal","waste reinforcement steel","RoW","kilogram"],"inventory_sha256": "3231419b70c5b1b3a6197afc87be3cc42ff7922a44bf6c1d7e8773682a273311","metadata_sha256": "77555e39d214bc246daa0c997256c125a5d37780aa20ac0e1a79306e9db0716b","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-27cf83b0f4734423": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste concrete, inert material landfill","waste concrete","Europe without Switzerland","kilogram"],"inventory_sha256": "979e94e23ba3694fe6b81b10974559d3e92deccddcc6094d0f57c8cc0271b7e2","metadata_sha256": "707694a31b5c9276854b108944bcb9ba869477c69cfabd3638e1aa8ef56b65b6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, inert material landfill","Process-specific burdens, inert material landfill","CH","kilogram"],"inventory_sha256": "e1872dd50b8f5ba8b029219859255e5e1d93def668b0cbc90d32f2eea48a596a","metadata_sha256": "0a01101fda3cb714adba60464197a5bb4eab82a412e46f2d532d8fc36e7b31c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["xx Inert material landfill facility","xx Inert material landfill facility","CH","unit"],"inventory_sha256": "8fd7a3cbf7b563c608fbd3ed7d4b77876a12b9089f5497be162567a76f8d1e84","metadata_sha256": "1ce37de9a3fc8aed5fa3671e069c9e85b99b216f0295e058d760c3aa69ba44c7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 33},"identity": ["concrete production, 50MPa, with cement, CEM II/B","concrete, 50MPa","GLO","cubic meter"],"inventory_sha256": "bbc9ec486fd174eea03e0d0eba465865d8eeda64970e36546097d018a7336c34","metadata_sha256": "bc38546c2a013cc8096ceca462b1c8f751c774566803e8480dee13e9d6d480bb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 30},"identity": ["furnace production, logs, softwood storage area, 6kW","furnace, logs, softwood storage area, 6kW","RoW","unit"],"inventory_sha256": "67108d4829f4b64654d9ce2195754ddad4a488a9661105e305d7e25555f5c7ae","metadata_sha256": "44dddbff2e4aa0d9e44453e19bf1baaf7003dc87a0cd1bd07f7a4f5ab17c18a6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 95,"production": 1,"technosphere": 18},"identity": ["Disposal, concrete, 5% water, to construction waste landfill","Disposal, concrete, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "4ebc8f42e8887c84445dcd6842eab21dda452abf97e972b2ee299006ae5dbdf0","metadata_sha256": "d1788c5b9fd954d2f21f4506ea016b2045f78d8658e873ab725783d869fec165","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic collected waste concrete is not the reviewed demolition fraction",
+      "fingerprint": "e2c0f612f1eea3d58f6ffb23f42b04f12416d1ee54bb9d14999c7ed1c63c049a",
+      "reason": "The source market adds road collection to a generic inert landfill, and it serves multiple waste-concrete streams, including production residues and discarded building materials. The older helper substitutes a different road and rail collection scenario. The named native concrete landfill is for a lower-moisture concrete fraction. Its approval for specific separated demolition concrete does not establish the suitability of this general market. Do not apply the narrower approval to all waste concrete, infer a dry-mass correction from database labels, or add crushing or recycling to the landfill route. Evidence: exact local ecoinvent 3.12 cut-off references and UVEK 2025 or historical candidates. Doka separates concrete disposal from sorting and recycling (https://www.doka.ch/13_V_building_material_disposal.pdf#page=30).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for waste concrete","waste concrete","Europe without Switzerland","kilogram"],"inventory_sha256": "a9233665f45a109f5dd80b33dee8c9d7fd2cc7cab5e39728d7f25a9667d069d1","metadata_sha256": "01690049ae7072faa5f4724c6edd3a4c1b312b7ebb5cbe20694ec319bad987d4","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-a02fb5e48d17b633": {
       "confidence": "medium",
       "dependency_witnesses": [
