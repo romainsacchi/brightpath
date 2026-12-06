@@ -1,5 +1,285 @@
 {
   "decisions": {
+    "bp-f89c94deef675ba1": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","Europe without Switzerland","ton kilometer"],"inventory_sha256": "a7050f5eb95d98bf5bceca2d5c2b1e1f21508b2425b8dbac3de27304fe9bb88e","metadata_sha256": "670a0cce46bdb032be63e22b729deb9841e10e1a67320f59ed80b0166df1a743","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste paint on metal, collection for final disposal","waste paint on metal","RoW","kilogram"],"inventory_sha256": "060ac27d6ac241e1405da64dcdbd383c3213d333c6922326065bd33ae7811ab4","metadata_sha256": "5302ffd33aefdb0b34cfffd41569a3b9437dcc12c08b386b11b6d9bec787d398","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["treatment of waste paint on metal, sorting plant","waste paint on metal","RoW","kilogram"],"inventory_sha256": "47e8517a365bb755a2eb55320ce84b6265c9ee3b3105b97d19170073849b3921","metadata_sha256": "fb2b71d0fa20c36c36e109a816c5cec72e043dea9243a788f079322645152752","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 40,"production": 1,"technosphere": 18},"identity": ["Disposal, paint remains, 0% water, to construction waste landfill","Disposal, paint remains, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "03ee4efbfa92d048b83d547d50b3d546e5f38deb4ade4b2ed6a66f9c708d55cb","metadata_sha256": "5a766ef71336a84e207d8f87cd528cb3d3c87434ca56abc980f1790a71ce56b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, building, paint on metal, to sorting plant","Disposal, building, paint on metal, to sorting plant","CH","kilogram"],"inventory_sha256": "0d2223fa47796c41e771a81e424aacb664e567020bdd38f91dfb4b4556a3d346","metadata_sha256": "07629eafb6729cf58f2691d8ef902677e2a42b45ef4629289f4191b73df8c0c2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Sorting plant for construction waste","Sorting plant for construction waste","CH","unit"],"inventory_sha256": "608f6673ca70d47110af51560e50cd0df876e745e27443b5ef47cf48265b5c06","metadata_sha256": "5ea5fa2daad9c422cdbea95bde5b0a100f6e3c80c0ca4a8fcb711bbf410e403f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste paint","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a5679257e4ac1f4d1c1365eb051a5590a01cdeaf2a52df008b52073cec87a833","metadata_sha256": "69842ebcf45ff140cc1e32395245ef32671d8daf3ddfd068653a68fbee61126d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paint on metal sorting and final disposal are distinct routes",
+      "fingerprint": "cc88b0d18cfe29b1a33484763848ca16b6c0cd6e02749529b46ff957db56a2e9",
+      "reason": "The rest-of-world market includes sorting of paint-bearing metal and separate collection freight, and sends its larger final-disposal branch to generic paint-waste markets covering multiple treatment technologies. The native Swiss candidate sends the whole kilogram directly to a construction landfill. It bypasses sorting and the mixed paint-treatment routes and is not a substitute for this supplied service. Evidence: exact local signed market, collection and treatment links; Doka distinguishes sorting and direct disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for waste paint on metal","waste paint on metal","RoW","kilogram"],"inventory_sha256": "d96576822f3690da47e94acc9d76fe83e88ba77fcfb46e43eb32049e86494ce8","metadata_sha256": "9c9f334b5de31082418430f439010624f0b3f07e370277fea4b92707a0d657eb","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, paint on metal, to final disposal","Disposal, building, paint on metal, to final disposal","CH","kilogram"],"inventory_sha256": "6836028f9361efade5bd8e71f6c35bbe7106f5611ac418a3aade1abade44a01e","metadata_sha256": "0973582c1a7779e5c01f6ca3ea7029b97234f59e2dd8a69b5cffc75714a312ea","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-a479d4db4a109948": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["treatment of waste paint on metal, collection for final disposal","waste paint on metal","CH","kilogram"],"inventory_sha256": "8f5a01b82f01f3b234a557eee06a0f929f0a53c68d35c6bf4838329d855d7b1b","metadata_sha256": "b897f0aa94034a255ac233fa50e3769e3cf286672f9b59a4413efef72793ad26","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of waste paint on metal, sorting plant","waste paint on metal","CH","kilogram"],"inventory_sha256": "6d973b3d3d9807f1266ca2fccaef581294b47356dd5877f9f66231b3856ec0da","metadata_sha256": "e6a9ff40bb0ac70a038220df405031d2ef29af922dcd50d9f20234597dfde888","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 40,"production": 1,"technosphere": 18},"identity": ["Disposal, paint remains, 0% water, to construction waste landfill","Disposal, paint remains, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "03ee4efbfa92d048b83d547d50b3d546e5f38deb4ade4b2ed6a66f9c708d55cb","metadata_sha256": "5a766ef71336a84e207d8f87cd528cb3d3c87434ca56abc980f1790a71ce56b0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, building, paint on metal, to sorting plant","Disposal, building, paint on metal, to sorting plant","CH","kilogram"],"inventory_sha256": "0d2223fa47796c41e771a81e424aacb664e567020bdd38f91dfb4b4556a3d346","metadata_sha256": "07629eafb6729cf58f2691d8ef902677e2a42b45ef4629289f4191b73df8c0c2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Sorting plant for construction waste","Sorting plant for construction waste","CH","unit"],"inventory_sha256": "608f6673ca70d47110af51560e50cd0df876e745e27443b5ef47cf48265b5c06","metadata_sha256": "5ea5fa2daad9c422cdbea95bde5b0a100f6e3c80c0ca4a8fcb711bbf410e403f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","CH","kilogram"],"inventory_sha256": "3a2d7b104c84a4c01146a03a3e75af2c62cc68be2fab49634537ddfa95cdf2f5","metadata_sha256": "91a5696ef9ec69902f2ca4114e3cd249df91bcf931860e968967f1bf61c88b59","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paint on metal sorting and final disposal are distinct routes",
+      "fingerprint": "3dbb0f5e72a24f5c09cdaf499750148b239fc94aca195e3a9355ff62bf7dd618",
+      "reason": "The Swiss market is overwhelmingly sorting of paint-bearing metal, with a small direct disposal share and separate collection freight. The proposed Swiss unit sends the entire kilogram to landfill and carries only local road transport. The independently approved Swiss sorting and disposal units are valid for their separate service inputs. They do not establish a single whole-market supplier, and substituting the sorting unit alone would also drop the direct landfill pathway and some collection. Evidence: exact local signed market, collection and treatment links; Doka distinguishes sorting and direct disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste paint on metal","waste paint on metal","CH","kilogram"],"inventory_sha256": "92f5e719697b642d9cccb33c1eb0f89112194528102aa9dbcda28560f8386889","metadata_sha256": "3aa84b2a2b5321e04f04da72f5e6fd1a8c93a73ccbedea4605e23cf67cf22b85","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, paint on metal, to final disposal","Disposal, building, paint on metal, to final disposal","CH","kilogram"],"inventory_sha256": "6836028f9361efade5bd8e71f6c35bbe7106f5611ac418a3aade1abade44a01e","metadata_sha256": "0973582c1a7779e5c01f6ca3ea7029b97234f59e2dd8a69b5cffc75714a312ea","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-609380b7421120ca": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","RoW","kilogram"],"inventory_sha256": "a9f6ddd8b5d8607fad0fabc2f308b88d10e508ee6784446a2313e325a4813fc2","metadata_sha256": "667a5ed637c01f551f60af0984bfab22c5af8d4f69ac40100e4baafba5f63852","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 50},"identity": ["treatment of waste paint, sanitary landfill","waste paint","RoW","kilogram"],"inventory_sha256": "058732d548b3e3a0b358f8a667777b6a6a31df60c59f01db3eed1dc846fef2ed","metadata_sha256": "1248917894fecc52989cfb6d5d71be08f962f6ba47a890b4bf136f3ba47ea0de","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","RoW","kilogram"],"inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679","metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 23},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","RoW","kilogram"],"inventory_sha256": "04de7c6a7becd2a428410fb06f845e703aaf67311497cb7ba433c8102c3d71d3","metadata_sha256": "8ce8a0ffec7589aaa87450178469f345d084566d0a55732d764afd5d2c6a5d09","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 31},"identity": ["treatment of waste paint, municipal incineration","waste paint","RoW","kilogram"],"inventory_sha256": "607c649e68b0e375b1f879559709cbdaf3031b3e5e40f7b6159754b01ab481f1","metadata_sha256": "d0bf1f62fcb71a742ad4409a8d8f97254dcf59169658b7f1a4c27635ace7b71a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, paint remains, to final disposal","Disposal, building, paint remains, to final disposal","CH","kilogram"],"inventory_sha256": "bc9181eaf253d9372b433b3e1e164492f0ad6cc72fc207b888862427a634ed6a","metadata_sha256": "5b3adef2f23bd78aec5904952616e283d4e08ece937e41429eca4201cfa640d3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 15},"identity": ["Disposal, paint remains, 0% water, to hazardous waste incineration","Disposal, paint remains, 0% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "68768453426db32584c277e3eb938b61ab9e3c4df515def2e91f3da1ae53850e","metadata_sha256": "c67d35e6dec221319c3e2a41c979c8a3f6cf875daf617be2f56046f8a98cbb17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical collection helper does not preserve paint treatment mix",
+      "fingerprint": "8ce5540b76257bbd817bbe95d3a3e37035b554016efa3d712616cbf454987da8",
+      "reason": "This delivered paint-waste market combines sanitary and inert landfill, municipal incineration, and two hazardous incineration branches. The old 3.9 helper has a different composition and accounts for less than a full kilogram of its treatment branches. The native Swiss hazardous-disposal chain only covers one route, and the currently proposed inert-landfill endpoint is not approved for generic separated paint waste. Do not replace the missing route with landfill for minor paint attached to construction material or silently normalize the partial treatment. Evidence: exact local source markets, treatment suppliers and archived candidate recipes; published descriptions of paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36) and fly ash extraction (https://www.doka.ch/ecoinventMSWIupdateLCI2015.pdf#page=9).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste paint","waste paint","RoW","kilogram"],"inventory_sha256": "40912110ecc4139b5ddff6b5ea911a266457ae0b66f1053da70f783bc59a55a1","metadata_sha256": "8f546ea64644ef990b78169f2fbba34c5fc4ece464d396f4cc25143d5059e9ad","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-5c44ff7c10e3c5ad": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bd503323c12d5a20a4188e2adb8fd1fc898bb687d1e438436d1491addd82d516","metadata_sha256": "272e8c5a4b77b6473ec9c477cdc0b3ea2fd74716925773a3394e2253907564ee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927","metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 17},"identity": ["treatment of waste paint, municipal incineration","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "2304c3c03802dfedaab538bd740fb42c061a87af5497e962ead308cec0643091","metadata_sha256": "6b3f3b1bc602f85aac3086f44012e44e1b078b73a1ac15cd103799fe454abf0c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste paint, inert material landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "91b6b7f2ee30c5f1cbfb0a3a12a86ef8d5a170a9675f6fcfd07f8562c7098cb7","metadata_sha256": "2d1bcb7eb1274262170abd365332dd0e9cad16c52fe74db213abc754db89fe3d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 54,"production": 1,"technosphere": 19},"identity": ["treatment of waste paint, sanitary landfill","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "8f6bdfb0b9e0b1a56af20eda9fa25d97c0ae3a6e633a329778727202eacbdf53","metadata_sha256": "4ab60d63c6edc186035b5e3f8c5af057bf8fbb0ffd66e5f5baaace507d85bbd0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, paint remains, to final disposal","Disposal, building, paint remains, to final disposal","CH","kilogram"],"inventory_sha256": "bc9181eaf253d9372b433b3e1e164492f0ad6cc72fc207b888862427a634ed6a","metadata_sha256": "5b3adef2f23bd78aec5904952616e283d4e08ece937e41429eca4201cfa640d3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 15},"identity": ["Disposal, paint remains, 0% water, to hazardous waste incineration","Disposal, paint remains, 0% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "68768453426db32584c277e3eb938b61ab9e3c4df515def2e91f3da1ae53850e","metadata_sha256": "c67d35e6dec221319c3e2a41c979c8a3f6cf875daf617be2f56046f8a98cbb17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical collection helper does not preserve paint treatment mix",
+      "fingerprint": "57942f90fab92bd9823709ef323e60e71d98aae24bb3c6ceeb8e77470cb70f26",
+      "reason": "This delivered paint-waste market combines sanitary and inert landfill, municipal incineration, and two hazardous incineration branches. The old 3.9 helper has a different composition and accounts for less than a full kilogram of its treatment branches. The native Swiss hazardous-disposal chain only covers one route, and the currently proposed inert-landfill endpoint is not approved for generic separated paint waste. Do not replace the missing route with landfill for minor paint attached to construction material or silently normalize the partial treatment. Evidence: exact local source markets, treatment suppliers and archived candidate recipes; published descriptions of paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36) and fly ash extraction (https://www.doka.ch/ecoinventMSWIupdateLCI2015.pdf#page=9).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste paint","waste paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a5679257e4ac1f4d1c1365eb051a5590a01cdeaf2a52df008b52073cec87a833","metadata_sha256": "69842ebcf45ff140cc1e32395245ef32671d8daf3ddfd068653a68fbee61126d","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-d99294ec3a9982d6": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 18},"identity": ["treatment of waste paint, municipal incineration FAE","waste paint","CH","kilogram"],"inventory_sha256": "72d21d342b86747f52abff94e8e5792b6f517e1edb2a9aba1a08b0cabc8128d5","metadata_sha256": "d1eaefc105ef7613b1ca75550d85851d53257d60843e8ca173fc35550986db47","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration","waste paint","CH","kilogram"],"inventory_sha256": "c914a3907980536b74c796fc177742d6ea24cede7b20ea13b2aa115ac9c3c89e","metadata_sha256": "b3d72ab0718d952f5683cfd17aec07a2b590b7b873352fceb16d501ff64ac0b7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 13},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","waste paint","CH","kilogram"],"inventory_sha256": "6d62a9968092d4891f3416e26fcf2955dd30c9e904dc8c470993696acb16c63e","metadata_sha256": "8b53345cfee914ae900daaab168b58bead9659a7d3a4b3fff7b7100f8480ec7c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, paint remains, to final disposal","Disposal, building, paint remains, to final disposal","CH","kilogram"],"inventory_sha256": "bc9181eaf253d9372b433b3e1e164492f0ad6cc72fc207b888862427a634ed6a","metadata_sha256": "5b3adef2f23bd78aec5904952616e283d4e08ece937e41429eca4201cfa640d3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 15},"identity": ["Disposal, paint remains, 0% water, to hazardous waste incineration","Disposal, paint remains, 0% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "68768453426db32584c277e3eb938b61ab9e3c4df515def2e91f3da1ae53850e","metadata_sha256": "c67d35e6dec221319c3e2a41c979c8a3f6cf875daf617be2f56046f8a98cbb17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "historical collection helper does not preserve paint treatment mix",
+      "fingerprint": "2b5be13e08f844191cb7b8f3d6cffb459ca19f9f307b22cded8d5dd91b2cb683",
+      "reason": "The Swiss waste-paint market includes two hazardous incineration branches and a separate municipal incineration branch with fly ash extraction, as well as collection by road and rail. The old 3.9 helper does not cover one kilogram of these treatment branches, and its municipal substitute does not preserve the distinct fly ash extraction and residue pathways. Native final disposal of paint remains is hazardous incineration plus local transport only. Neither candidate is a whole-market substitute. A matching Swiss market would need independent support for its fly ash route and full share and collection basis. Evidence: exact local source markets, treatment suppliers and archived candidate recipes; published descriptions of paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36) and fly ash extraction (https://www.doka.ch/ecoinventMSWIupdateLCI2015.pdf#page=9).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste paint","waste paint","CH","kilogram"],"inventory_sha256": "e2f794f74473f08a95673586fb52e9ef645ffe4e204a89f2d7d6b20dd458de96","metadata_sha256": "c388e62e2b68bab98d679428a615a6c74928b40d551f7cfa36013d6f3bb5a486","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-237ca28caf78bdd8": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, collection for final disposal","waste emulsion paint, separated","RoW","kilogram"],"inventory_sha256": "f509783c2a4412f126493c4a477be079c72a80e58abdb8cd0af871b426816e94","metadata_sha256": "7798966085b7bfa0552591cda5f9638fbef5b6014100e6fc5c3d1e7a50247e9c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Bitumen, at refinery","Bitumen, at refinery","CH","kilogram"],"inventory_sha256": "24121644e49e6c22307f215cf1a360209b8475c2860306391295b63e1c21f8e8","metadata_sha256": "5e318e8c209b2331890ac9fbad7d997289ac5ab038d0b6b0599a5caa30d20b30","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 15},"identity": ["Cast iron, at plant","Cast iron, at plant","RER","kilogram"],"inventory_sha256": "f1d060833f612e1fbe33d41277eece7c901f10d16bcf6dbab82690b5e81364fa","metadata_sha256": "d48bd3e753653d98b125dae31e468bda81dd780f8b24d4511f3fec0b7227c399","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Chromium steel 18/8, at plant","Chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc","metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, sole plate and foundation, at plant","Concrete, sole plate and foundation, at plant","CH","cubic meter"],"inventory_sha256": "c656e18bff88f589aa24ec8ab3671193738193081e7c4db7d529c672207a92fe","metadata_sha256": "499da92e5274adba0fcd8d2d495d8d1f7921083eafd65177cdacd7ab585e34aa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Extrusion, plastic pipes","Extrusion, plastic pipes","RER","kilogram"],"inventory_sha256": "11182ba88ab3c482a4b8813806f3936e4db13448f57e99bed1adf4c1107cc21f","metadata_sha256": "1db80897bb3947d9d7068bb5f68dadd32b232357f901649a84707777d38bcee2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Gravel, round, at mine","Gravel, round, at mine","CH","kilogram"],"inventory_sha256": "2ecf3f8f62941b660f5b40fe59b1c8897e46473b3e00062b85669d7db06ea52c","metadata_sha256": "2745c34b05a5ccaf1183e3508381ef810089557c83ce01d2c2fb1693e756bed7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Polyvinylchloride, at regional storage","Polyvinylchloride, at regional storage","RER","kilogram"],"inventory_sha256": "5a6a614f0e516755375cb3c58e65d316446a62592213a7c48c1f5a483a2aea76","metadata_sha256": "5c736681a6121012441a8c6180fe9f555630ead1e2e03bdad08cfb72fb30852a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste emulsion paint","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1300972e86ae214e0d245590f4a159b557434f2dcd6253e2f592de48086ff9ba","metadata_sha256": "3c948daf0aaea062750d81f98207204d1620734b06dc986e85da5e6cfb3a175a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "e86a93d7033508caa1d021815528a279e00fe62225768df3dfc6454adabc29e1","metadata_sha256": "0a3b0bb54308919074984ae2e6f5acc3a939b309c85a0533b3ece1ae345897b0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9","metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 23},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "b7db1f538108b7420a0a34b29ee14c2bfe0c30164a4384da87611906676f0ca3","metadata_sha256": "18457fdf1890468a73d79d4d76a74f04b1f51606e84ba2980546b91365f06917","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0","metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste emulsion paint, inert material landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "dd7150ae983d81ba72b4db344bb684c86a8d7d23a56b3f2cf1786779f10a50f4","metadata_sha256": "441438087e9b3b852f2a3abdca5a8146b69ce891cd1b740e5a7f07b7c43693e0","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 13},"identity": ["treatment of waste emulsion paint, hazardous waste incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "a11fec7d9a84b6f50be523a12d1f0cf8fb2511d424583a41e257aabacc830b3a","metadata_sha256": "3505df37aeae18a4d867d6f8b2a49dac97228f6b278fc769e20a0a9ee9b1d8e1","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "bulk emulsion paint is not incidental paint attached to rubble",
+      "fingerprint": "3d5eca80094c4f1c4672b0ad2afff386c793a9d1b0ef9d9e1571086a8f3c4b59",
+      "reason": "The global market for separated emulsion paint passes the entire demand to a collection supplier, which hands it to the regional emulsion-paint waste markets. Those markets route material to sanitary landfill, municipal and hazardous incineration and inert landfill. The proposed native landfill explicitly restricts the paint to minor quantities attached to building products and excludes larger separated quantities. Its local setup cannot replace the mixed waste service. Dedicated hazardous incineration also cannot be substituted for all of the generic mixed routes without foreground evidence that specifically calls for it. Evidence: exact local source, linked treatment routes and candidate use limitation; Doka distinguishes separated and attached paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste emulsion paint, separated","waste emulsion paint, separated","GLO","kilogram"],"inventory_sha256": "75a560dbec7e1139b09b79a50bde651940feba271604a4e646b5b074d96bd369","metadata_sha256": "b4a535c633ae1ed49610e688eae16d5ad0b7521d456bff532d775d62ecf2e7f2","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 38,"production": 1,"technosphere": 18},"identity": ["Disposal, emulsion paint, 0% water, to construction waste landfill","Disposal, emulsion paint, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "1c5c6ed47bb34018a9d1e87853c11d7e3e698c05b0d8b83fc5a2ece4bfe960e8","metadata_sha256": "71a5c88367e306fd0fa934dcf134309765a70ccf8b54dc73634efdf901ba2a42","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-52289684219e9b0f": {
       "confidence": "high",
       "dependency_witnesses": [
@@ -57267,12 +57547,50 @@
         {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 17},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "c6cbe7e03b09b6637da11033ba5a5e8b5eda25fe2a32db041e8bf94308f208e5","metadata_sha256": "1a7665d2c1c1af1748f8d7c2e11900c2292565c2b7f350a8d55d7b79c7671de3","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "ac79fb0f7f03561e84a7338253adefc22186e6e00ddca6f815cede2738f701ca","metadata_sha256": "6fbbf72407562db65d04884981e907fa0c52d256fe90bbac5888ba9766c7ae8b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Bitumen, at refinery","Bitumen, at refinery","CH","kilogram"],"inventory_sha256": "24121644e49e6c22307f215cf1a360209b8475c2860306391295b63e1c21f8e8","metadata_sha256": "5e318e8c209b2331890ac9fbad7d997289ac5ab038d0b6b0599a5caa30d20b30","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 15},"identity": ["Cast iron, at plant","Cast iron, at plant","RER","kilogram"],"inventory_sha256": "f1d060833f612e1fbe33d41277eece7c901f10d16bcf6dbab82690b5e81364fa","metadata_sha256": "d48bd3e753653d98b125dae31e468bda81dd780f8b24d4511f3fec0b7227c399","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Chromium steel 18/8, at plant","Chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc","metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, sole plate and foundation, at plant","Concrete, sole plate and foundation, at plant","CH","cubic meter"],"inventory_sha256": "c656e18bff88f589aa24ec8ab3671193738193081e7c4db7d529c672207a92fe","metadata_sha256": "499da92e5274adba0fcd8d2d495d8d1f7921083eafd65177cdacd7ab585e34aa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Extrusion, plastic pipes","Extrusion, plastic pipes","RER","kilogram"],"inventory_sha256": "11182ba88ab3c482a4b8813806f3936e4db13448f57e99bed1adf4c1107cc21f","metadata_sha256": "1db80897bb3947d9d7068bb5f68dadd32b232357f901649a84707777d38bcee2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Gravel, round, at mine","Gravel, round, at mine","CH","kilogram"],"inventory_sha256": "2ecf3f8f62941b660f5b40fe59b1c8897e46473b3e00062b85669d7db06ea52c","metadata_sha256": "2745c34b05a5ccaf1183e3508381ef810089557c83ce01d2c2fb1693e756bed7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Polyvinylchloride, at regional storage","Polyvinylchloride, at regional storage","RER","kilogram"],"inventory_sha256": "5a6a614f0e516755375cb3c58e65d316446a62592213a7c48c1f5a483a2aea76","metadata_sha256": "5c736681a6121012441a8c6180fe9f555630ead1e2e03bdad08cfb72fb30852a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
-      "family": "waste market loses a distinct treatment route or adds upstream scope",
+      "family": "bulk emulsion paint is not incidental paint attached to rubble",
       "fingerprint": "76afff32f2b030589d90227be8a2a5ced6ed8468d4b9c48a433111ad98b43f18",
-      "reason": "The source includes several treatment paths for paint waste. The selected native sends the whole demand to construction landfill and drops the market treatment shares.",
+      "reason": "The source is a collection and treatment market for emulsion-paint waste. It includes separate freight and several treatment technologies, not only construction landfill. The proposed native landfill explicitly restricts the paint to minor quantities attached to building products and excludes larger separated quantities. Its local setup cannot replace the mixed waste service. Dedicated hazardous incineration also cannot be substituted for all of the generic mixed routes without foreground evidence that specifically calls for it. Evidence: exact local source, linked treatment routes and candidate use limitation; Doka distinguishes separated and attached paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste emulsion paint","waste emulsion paint","Europe without Switzerland","kilogram"],"inventory_sha256": "1300972e86ae214e0d245590f4a159b557434f2dcd6253e2f592de48086ff9ba","metadata_sha256": "3c948daf0aaea062750d81f98207204d1620734b06dc986e85da5e6cfb3a175a","reference_outputs": [[-1.0,true]]
         },
@@ -103357,12 +103675,54 @@
         {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 31},"identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "db1c609adbdbd4fda593b908b4562839120f48643fb2adda21553c772f47a3b0","metadata_sha256": "1641d5a6c840cb8247ac68c7cb948a70f008c1275e2242ab0c15551a6e2f6b35","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 53,"production": 1,"technosphere": 50},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "affe1837dc1ebe78c7f5118874efb22b8ba9e4e92a79c56fc579dd89a3356ac0","metadata_sha256": "8d2c896bc05fed0cdd70133dd060a8c29a826710a59c86609c6209e8e890e7de","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Bitumen, at refinery","Bitumen, at refinery","CH","kilogram"],"inventory_sha256": "24121644e49e6c22307f215cf1a360209b8475c2860306391295b63e1c21f8e8","metadata_sha256": "5e318e8c209b2331890ac9fbad7d997289ac5ab038d0b6b0599a5caa30d20b30","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 15},"identity": ["Cast iron, at plant","Cast iron, at plant","RER","kilogram"],"inventory_sha256": "f1d060833f612e1fbe33d41277eece7c901f10d16bcf6dbab82690b5e81364fa","metadata_sha256": "d48bd3e753653d98b125dae31e468bda81dd780f8b24d4511f3fec0b7227c399","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Chromium steel 18/8, at plant","Chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc","metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, sole plate and foundation, at plant","Concrete, sole plate and foundation, at plant","CH","cubic meter"],"inventory_sha256": "c656e18bff88f589aa24ec8ab3671193738193081e7c4db7d529c672207a92fe","metadata_sha256": "499da92e5274adba0fcd8d2d495d8d1f7921083eafd65177cdacd7ab585e34aa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Extrusion, plastic pipes","Extrusion, plastic pipes","RER","kilogram"],"inventory_sha256": "11182ba88ab3c482a4b8813806f3936e4db13448f57e99bed1adf4c1107cc21f","metadata_sha256": "1db80897bb3947d9d7068bb5f68dadd32b232357f901649a84707777d38bcee2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Gravel, round, at mine","Gravel, round, at mine","CH","kilogram"],"inventory_sha256": "2ecf3f8f62941b660f5b40fe59b1c8897e46473b3e00062b85669d7db06ea52c","metadata_sha256": "2745c34b05a5ccaf1183e3508381ef810089557c83ce01d2c2fb1693e756bed7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Polyvinylchloride, at regional storage","Polyvinylchloride, at regional storage","RER","kilogram"],"inventory_sha256": "5a6a614f0e516755375cb3c58e65d316446a62592213a7c48c1f5a483a2aea76","metadata_sha256": "5c736681a6121012441a8c6180fe9f555630ead1e2e03bdad08cfb72fb30852a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
-      "family": "waste market loses a distinct treatment route or adds upstream scope",
+      "family": "bulk emulsion paint is not incidental paint attached to rubble",
       "fingerprint": "a7ff2f9daafd61a8d4d8bd14ad2bdcdfc3952763b1fb300cadbba82888cefa5d",
-      "reason": "The source includes several treatment paths for paint waste. The selected native sends the whole demand to construction landfill and drops the market treatment shares.",
+      "reason": "The source is a collection and treatment market for emulsion-paint waste. It includes separate freight and several treatment technologies, not only construction landfill. The proposed native landfill explicitly restricts the paint to minor quantities attached to building products and excludes larger separated quantities. Its local setup cannot replace the mixed waste service. Dedicated hazardous incineration also cannot be substituted for all of the generic mixed routes without foreground evidence that specifically calls for it. Evidence: exact local source, linked treatment routes and candidate use limitation; Doka distinguishes separated and attached paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"inventory_sha256": "709b1deec8ef99cbcc94e4bae97996ade32f169bdec4199d9623c77689e5f0b4","metadata_sha256": "8d0dea82d14ee97b3c38954b752feb699698ee1b058e8956a36bbe18adda0ae6","reference_outputs": [[-1.0,true]]
         },
@@ -545251,12 +545611,78 @@
         {"exchange_counts": {"production": 1},"identity": ["metalliferous hydroxide sludge, Recycled Content cut-off","metalliferous hydroxide sludge","GLO","kilogram"],"inventory_sha256": "2b897cfa75c6ae9fa450396680d687218d8731b3023d4c983e9a13eb0fda6db9","metadata_sha256": "490d44723724d56f452e3ca2d8a9ec76e1ac9b65b00ec5c39afe84017fa0c2e7","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 2},"identity": ["Disposal, cement, hydrated, 0% water, to residual material landfill","Disposal, cement, hydrated, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "006f46a2a712fc9300a21cc7baedc5b5825789de963e043dfb090d623a8e3c8b","metadata_sha256": "6adac033006c64e181bb000564a5f41bda8ea58debbec11bcfe221e356a87d8b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ammonia, anhydrous, liquid","ammonia, anhydrous, liquid","RER","kilogram"],"inventory_sha256": "77820df49428e1aa5fd9901d07d1ac28bc438e82a38151d05f9e0eda3348cd9b","metadata_sha256": "2517c68bc97a4f10c514ca31b16d98c15537c1d7c5656cfaee9ff41ec2919acb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for cationic resin","cationic resin","RER","kilogram"],"inventory_sha256": "4c679fe305cb084992661f320a807c70dc5ed87f69a42e67b815713d0e68b857","metadata_sha256": "bf939616a144ce8feaf79eb38ff17468f966a3dd50346813af031b34de76886b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for chemical, inorganic","chemical, inorganic","GLO","kilogram"],"inventory_sha256": "94123c024cce0a2674db373925e1f6a8f03f246a21d6cb29f29a81c77d93a0ad","metadata_sha256": "07ed7532b18cc25210e1baaf8e9f9d365276cb42607f62af1a8339a0fe38fe0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for chromium trioxide, flakes","chromium trioxide, flakes","GLO","kilogram"],"inventory_sha256": "96e91cba0330e507cb598cd97eee6fb8510f013454092b0d6d8fe368d3148067","metadata_sha256": "8caed8cc7804be3f3bc1ed8b9cfb47b4ab539e382d787a497209e37fd91c8645","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","CH","megajoule"],"inventory_sha256": "f62db603e38a802020047025fffb7d1f285e921011c74ff83b85ff7987e2f0e7","metadata_sha256": "16c9ff8cafae1199bc83350b647b32aac6c78dd86b48b2c943f20e38a19b72eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for hydrochloric acid, without water, in 30% solution state","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "d100bd29bf6e33ed64dfca521037df5758afc09fcffea6774d85101eb108720b","metadata_sha256": "d1d45b77e27817dc9239ebbc147fc6a1cf843ba82c51b8e2d12d16129ab8d635","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for hydrogen peroxide, without water, in 50% solution state","hydrogen peroxide, without water, in 50% solution state","RER","kilogram"],"inventory_sha256": "13036f59350c1044b5012cdf2e1c14a90641593bd35227f01288a00c9fe85a26","metadata_sha256": "e17a1edc22542fc837df3aa371091dca554e5147bf9f889df435564a98905653","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for iron(III) chloride, without water, in 40% solution state","iron(III) chloride, without water, in 40% solution state","GLO","kilogram"],"inventory_sha256": "85d1ca7bef0de165557e294a5cddaa0474d95e2c1f0d35048a7ce20a9f28d392","metadata_sha256": "4eb88949aae1fb8e8eafdbd61143696d625eb68e3eabf87fd82814211d3bd2df","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["municipal waste incineration facility construction","municipal waste incineration facility","CH","unit"],"inventory_sha256": "24da6316793c0fa8d30572974d4b7ad79e1c2ccf3a1af3c7155837efddf7c815","metadata_sha256": "44de5333ae2c40b8a8ddfe05efdea9d043f0d9c15168074228da4bfde4c53309","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for quicklime, milled, packed","quicklime, milled, packed","RER","kilogram"],"inventory_sha256": "8a0bbe058debc6ead95837441bd7abef3449f55cdfb2d746d9c172aacc7c5d63","metadata_sha256": "3f60ce69d480f17d0adb1258b8049e070cd527de8a454c22e705b952fe976729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sodium hydroxide, without water, in 50% solution state","sodium hydroxide, without water, in 50% solution state","RER","kilogram"],"inventory_sha256": "738e80874c28009df98d9870e2398899c777438bdda614ec686a47dfe8d3538b","metadata_sha256": "e02864605e239d2058ae9cad53080632f9838e6545935ed84ebca2f33fb66856","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for titanium dioxide","titanium dioxide","RER","kilogram"],"inventory_sha256": "b549c44252ccb2636446b2e02cb4a8569eff0578cb26fb71fe9fa4fc791dfa00","metadata_sha256": "7cc20fb88713366022eb33c832ec7462375a1686d882d009fed3d10b0e329881","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for triazine-compound","triazine-compound","GLO","kilogram"],"inventory_sha256": "eaa41511893acc036b7da389e154109c68fa3ef43dd32b1994d44a8371077374","metadata_sha256": "4872916cb33c8c6463cc9bc92524442033d596d5568d2f6426a96f2153bc0179","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for water, decarbonised","water, decarbonised","CH","kilogram"],"inventory_sha256": "c91d23d911dd017d75b56ee27c5374f28f82bc531577124b524cf09f51ec3a24","metadata_sha256": "b42c3ee8eefeef74ec9f691c6b496092ff9898b72358c351e9290bbb2d5168c1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","CH","kilogram"],"inventory_sha256": "fe9701ac984b524d76456eb20cfaec7988e60d7da657e54489722ddfaa1d0645","metadata_sha256": "d2942a2a4d9d4668e0609bbccd422b0aeb0d0dfe5739479ea4c20e0f500aa19d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals inorganic, at plant","Chemicals inorganic, at plant","GLO","kilogram"],"inventory_sha256": "41fc1997b287260e46ef25fcc7a99946879c88dcdba2a5b86232bc430290c0c0","metadata_sha256": "44ff515992b033456c41d0835db3695e8d2f87dbf9a9a2c15d920df0fdd1823d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Chromium oxide, flakes, at plant","Chromium oxide, flakes, at plant","RER","kilogram"],"inventory_sha256": "615e73a2a54eaa8e1467b582c9ab4518bbf8d29e561819c8196ce71bf7975987","metadata_sha256": "9b4017772bfbd36515fe7035a441730fc52c583de612097cd070459b45f80c5d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 9},"identity": ["Iron (III) chloride, 40% in H2O, at plant","Iron (III) chloride, 40% in H2O, at plant","CH","kilogram"],"inventory_sha256": "459568405c7dbb882ed351048b780e795bc5515d5592173c0a55d55cabb7f069","metadata_sha256": "1fbc038cd8c4c4ebeb2270b3a576dee6e35308eb373f912d33e3ea926d993a45","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 11},"identity": ["Municipal waste incineration plant","Municipal waste incineration plant","CH","unit"],"inventory_sha256": "b8e6cb97cbedd371a9951e9f39bded41a02d6ab33b6251c219cb33016a7fbf5f","metadata_sha256": "186172b6c4359cc03d083127bae5e45205a00399881d66b5b68493bfee12f59e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Quicklime, milled, packed, at plant","Quicklime, milled, packed, at plant","CH","kilogram"],"inventory_sha256": "f6f5054626ccd619421acf41e02d1ca2c8eb8da919c9248fbeee44fa373e367d","metadata_sha256": "95bc7b1e5dafe33bcb4f7a259d85fb6e13edf323ea902691709af88556398a13","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 18},"identity": ["Slag compartment","Slag compartment","CH","unit"],"inventory_sha256": "8752f7e96d1b90a45e6d929223072ca2bbcf51d9127539ded15544641c5f2417","metadata_sha256": "ae69bcb7d94a75ad359688b2a2e20ab9eefd8f1b1aa2742d9ff2624851ed34c8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "municipal incineration with distinct ash treatment",
+      "disposition": "reject",
+      "family": "ordinary paint incineration omits the specified ash extraction",
       "fingerprint": "65cde1d6a9402370feb06609a2887ec49a0da99d278d525440d03d44d37a5e56",
-      "reason": "Both incinerate dried paint in municipal waste. It includes a separated metal-bearing sludge and different ash handling. The native ash-treatment scope still needs confirmation for this source variant.",
+      "reason": "Both units incinerate dried paint and retain the receiving mass, but the source explicitly separates bottom ash and treated filter-ash residues and sends a metal-bearing hydroxide sludge to a recycling handover. The native Swiss municipal unit uses its own cement stabilization and disposal inventory and has no corresponding ash extraction and segregated sludge branch. The sludge handover does not itself create a displaced-product credit. Its absence nevertheless identifies a different treatment chain. Reject this generic municipal incinerator for the specified FAE technology, not for already reviewed ordinary paint incineration. Evidence: exact local signed inventories and downstream links; Doka FLUWA report (https://www.doka.ch/ecoinventMSWIupdateLCI2015.pdf#page=9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 18},"identity": ["treatment of waste paint, municipal incineration FAE","waste paint","CH","kilogram"],"inventory_sha256": "72d21d342b86747f52abff94e8e5792b6f517e1edb2a9aba1a08b0cabc8128d5","metadata_sha256": "d1eaefc105ef7613b1ca75550d85851d53257d60843e8ca173fc35550986db47","reference_outputs": [[-1.0,true]]
         },
@@ -605130,12 +605556,52 @@
         {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 18},"identity": ["treatment of waste emulsion paint, municipal incineration FAE","waste emulsion paint","CH","kilogram"],"inventory_sha256": "123d1d8ee2f372a6c1b42eadafbb8f5b8aecca9d3963d5c7b92c53638cc2dae6","metadata_sha256": "32be062691d18c478839cb000d464dcee71c6f52a89db67940ff0a3ca4753ca9","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 48,"production": 1,"technosphere": 19},"identity": ["treatment of waste emulsion paint, sanitary landfill","waste emulsion paint","CH","kilogram"],"inventory_sha256": "aea656111a6e80808beb4c0d3645b1954fa669e9003dc258b7fc9aec8b6f7a87","metadata_sha256": "c026e7b1c4ca877e870fc3e25409946775520ce33fc2f38d23317b2e61d421fb","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Bitumen, at refinery","Bitumen, at refinery","CH","kilogram"],"inventory_sha256": "24121644e49e6c22307f215cf1a360209b8475c2860306391295b63e1c21f8e8","metadata_sha256": "5e318e8c209b2331890ac9fbad7d997289ac5ab038d0b6b0599a5caa30d20b30","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 15},"identity": ["Cast iron, at plant","Cast iron, at plant","RER","kilogram"],"inventory_sha256": "f1d060833f612e1fbe33d41277eece7c901f10d16bcf6dbab82690b5e81364fa","metadata_sha256": "d48bd3e753653d98b125dae31e468bda81dd780f8b24d4511f3fec0b7227c399","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Chromium steel 18/8, at plant","Chromium steel 18/8, at plant","RER","kilogram"],"inventory_sha256": "65ff1698deb6608843bd5f9228d54d8435bb0ddc09c0d44a86a8f367cdbb1ecc","metadata_sha256": "11c6f799714d601ae7d7a305b361c69715d761fcc386d8423d116ecb8272977b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, sole plate and foundation, at plant","Concrete, sole plate and foundation, at plant","CH","cubic meter"],"inventory_sha256": "c656e18bff88f589aa24ec8ab3671193738193081e7c4db7d529c672207a92fe","metadata_sha256": "499da92e5274adba0fcd8d2d495d8d1f7921083eafd65177cdacd7ab585e34aa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in building machine, average","Diesel, burned in building machine, average","CH","megajoule"],"inventory_sha256": "b03c72599facdb7b0fcdcaac0b14c61a29f4fd193e88fa938b7fb9d777a458bc","metadata_sha256": "826a0435bf9c58e50e80baff78445b6374ad49e888879d2e5bcdb705656bb98f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Extrusion, plastic pipes","Extrusion, plastic pipes","RER","kilogram"],"inventory_sha256": "11182ba88ab3c482a4b8813806f3936e4db13448f57e99bed1adf4c1107cc21f","metadata_sha256": "1db80897bb3947d9d7068bb5f68dadd32b232357f901649a84707777d38bcee2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Gravel, round, at mine","Gravel, round, at mine","CH","kilogram"],"inventory_sha256": "2ecf3f8f62941b660f5b40fe59b1c8897e46473b3e00062b85669d7db06ea52c","metadata_sha256": "2745c34b05a5ccaf1183e3508381ef810089557c83ce01d2c2fb1693e756bed7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polyethylene, HDPE, granulate, at plant","Polyethylene, HDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "cac81e9c3ffcc0511aa8ce93ce59f9ed76c6e5ea247b824ff6a1455e48ef5266","metadata_sha256": "fc954d0337336fca11ed20ffca59c51b44cb83514a9fad14277a8c8eca2d087b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Polyvinylchloride, at regional storage","Polyvinylchloride, at regional storage","RER","kilogram"],"inventory_sha256": "5a6a614f0e516755375cb3c58e65d316446a62592213a7c48c1f5a483a2aea76","metadata_sha256": "5c736681a6121012441a8c6180fe9f555630ead1e2e03bdad08cfb72fb30852a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
-      "family": "waste market loses a distinct treatment route or adds upstream scope",
+      "family": "bulk emulsion paint is not incidental paint attached to rubble",
       "fingerprint": "9c149b751a9001eff9cabe711a0ce812dc83a4eec525af4b46d956949c67d814",
-      "reason": "The source includes several treatment paths for paint waste. The selected native sends the whole demand to construction landfill and drops the market treatment shares.",
+      "reason": "The source is a collection and treatment market for emulsion-paint waste. It includes separate freight and several treatment technologies, not only construction landfill. The proposed native landfill explicitly restricts the paint to minor quantities attached to building products and excludes larger separated quantities. Its local setup cannot replace the mixed waste service. Dedicated hazardous incineration also cannot be substituted for all of the generic mixed routes without foreground evidence that specifically calls for it. Evidence: exact local source, linked treatment routes and candidate use limitation; Doka distinguishes separated and attached paint disposal (https://www.doka.ch/13_V_building_material_disposal.pdf#page=36).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste emulsion paint","waste emulsion paint","CH","kilogram"],"inventory_sha256": "3b529f583c1d2c95ff2ae82c5ed5983d261ef4b26769b426e5fca86a7a617e04","metadata_sha256": "abfd0c15ee4eaa9049899c51428b9881e8208f8e948fd3b0fa8af7203851c744","reference_outputs": [[-1.0,true]]
         },

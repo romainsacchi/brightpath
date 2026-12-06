@@ -14830,6 +14830,16 @@ def test_paint_waste_rejects_incomplete_treatment_or_collection():
         "bp-b85f1fa9e26bb841",  # Collection, paint on metal
         "bp-e2b5d53345c1d06c",  # Collection, paint on wall
         "bp-f6a9c031cbf437d5",  # Delivered Swiss paint-on-wood market
+        "bp-237ca28caf78bdd8",  # Global separated emulsion paint market
+        "bp-d99294ec3a9982d6",  # Swiss waste paint market
+        "bp-5c44ff7c10e3c5ad",  # European waste paint market
+        "bp-609380b7421120ca",  # Rest-of-world waste paint market
+        "bp-a479d4db4a109948",  # Swiss paint-on-metal market
+        "bp-f89c94deef675ba1",  # Rest-of-world paint-on-metal market
+        "bp-e5ba10684d03b234",  # Municipal incineration with fly ash extraction
+        "bp-fffb200dd8fab669",  # Swiss emulsion paint market
+        "bp-1683956bbe9d0e23",  # European emulsion paint market
+        "bp-293cd29e8fdc5173",  # Rest-of-world emulsion paint market
     )
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.25} for key in rejected))
     before = deepcopy(original.data)
@@ -14847,6 +14857,9 @@ def test_paint_waste_preserves_reviewed_collection_and_plant_services():
     approved = {
         "bp-ef3571da4bfdef11": "Disposal, building, paint on wood, to final disposal",
         "bp-c47ed71e5b86aa18": "Disposal, paint, 0% water, to municipal incineration",
+        "bp-2f0f864f1e8c4135": "Disposal, building, paint on metal, to sorting plant",
+        "bp-cc3516074957a931": "Disposal, building, paint on metal, to final disposal",
+        "bp-3dc68a9f75e39b44": "Disposal, paint remains, 0% water, to hazardous waste incineration",
     }
     document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.25} for key in approved))
     result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
