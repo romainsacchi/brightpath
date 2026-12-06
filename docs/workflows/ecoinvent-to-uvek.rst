@@ -24754,6 +24754,14 @@ and extruded Ecuadorian fired bricks, which remain blocked.
 `light clay brick production <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=715>`_,
 `ecoinvent 3.10 change report, Ecuadorian bricks <https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=100>`_.
 
+The Swiss and rest-of-world internet access kits and their global market
+do not map to the native at-user device. The ecoinvent kits include
+circuit boards with components installed. The UVEK kit includes a bare
+board, plus explicit shipping and lorry trips for the finished device.
+A board-area conversion or a freight adjustment would not restore
+the missing electronics.
+`UVEK ICT inventory report, sections 8.3.4 and 8.7.2 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=407>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.

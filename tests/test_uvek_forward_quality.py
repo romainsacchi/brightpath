@@ -908,6 +908,20 @@ def test_ecuadorian_fired_bricks_do_not_convert_to_unfired_light_clay(rule_id):
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    ("bp-425d6337cc546fe8", "bp-abc94d5dba9f4d68", "bp-af80dd2aacbd346f"),
+    ids=("swiss-producer", "rest-of-world-producer", "global-market"),
+)
+def test_network_access_kits_do_not_lose_populated_circuit_boards(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
