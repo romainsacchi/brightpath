@@ -3193,7 +3193,18 @@
         {
           "consumer_id": 3879,
           "consumer_publication": 6080,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "b6e4cede98d25b9f8aabb31b01e14753",
+            "identity": [
+              "extractant production, Cyanex 272",
+              "extractant, Cyanex 272",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
@@ -3216,7 +3227,18 @@
         {
           "consumer_id": 4301,
           "consumer_publication": 6502,
-          "exchange_index": 45
+          "exchange_index": 45,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
@@ -3239,7 +3261,18 @@
         {
           "consumer_id": 4301,
           "consumer_publication": 6502,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
@@ -4335,7 +4368,18 @@
         {
           "consumer_id": 4350,
           "consumer_publication": 6551,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4392,7 +4436,18 @@
         {
           "consumer_id": 4347,
           "consumer_publication": 6548,
-          "exchange_index": 14
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0023",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4416,7 +4471,18 @@
         {
           "consumer_id": 4401,
           "consumer_publication": 6602,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0077",
+            "identity": [
+              "mining and concentration of colemanite concentrate",
+              "colemanite concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4440,7 +4506,18 @@
         {
           "consumer_id": 4402,
           "consumer_publication": 6603,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0078",
+            "identity": [
+              "boric acid production",
+              "boric acid",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4464,7 +4541,18 @@
         {
           "consumer_id": 4405,
           "consumer_publication": 6606,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0081",
+            "identity": [
+              "mining and concentration of tincal concentrate",
+              "tincal concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4488,7 +4576,18 @@
         {
           "consumer_id": 4406,
           "consumer_publication": 6607,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0082",
+            "identity": [
+              "borax pentahydrate production, from tincal ore",
+              "borax pentahydrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4512,7 +4611,18 @@
         {
           "consumer_id": 4409,
           "consumer_publication": 6610,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0085",
+            "identity": [
+              "borax decahydrate production",
+              "borax decahydrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -4529,22 +4639,70 @@
         {
           "consumer_id": 4275,
           "consumer_publication": 6476,
-          "exchange_index": 47
+          "exchange_index": 47,
+          "runtime_owner": {
+            "code": "c3387060ea8d7ff1915493c647fb3d98",
+            "identity": [
+              "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -449.2444444444445
         },
         {
           "consumer_id": 4282,
           "consumer_publication": 6483,
-          "exchange_index": 37
+          "exchange_index": 37,
+          "runtime_owner": {
+            "code": "2c493b86f59674a7a47a56f64cdec20b",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -444.7519638771334
         },
         {
           "consumer_id": 4299,
           "consumer_publication": 6500,
-          "exchange_index": 36
+          "exchange_index": 36,
+          "runtime_owner": {
+            "code": "5879b6247fe1e94183de4bcab44a8f91",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -239.4666666666667
         },
         {
           "consumer_id": 4313,
           "consumer_publication": 6514,
-          "exchange_index": 36
+          "exchange_index": 36,
+          "runtime_owner": {
+            "code": "cb21c2fdd08391ac6add550098721756",
+            "identity": [
+              "powerplant production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -242.6595555555548
         }
       ],
       "evidence": [
@@ -4567,7 +4725,18 @@
         {
           "consumer_id": 4059,
           "consumer_publication": 6260,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "c3b89c15d99b51f79a282263cc6d9634",
+            "identity": [
+              "tris(8-hydroxyquinolinato)aluminium production",
+              "tris(8-hydroxyquinolinato)aluminium",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
@@ -4590,12 +4759,23 @@
         {
           "consumer_id": 4537,
           "consumer_publication": 6738,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0213",
+            "identity": [
+              "mining, concentration, production and refining of gold, alluvial",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14\u201318)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
         "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]
     },
@@ -4613,12 +4793,23 @@
         {
           "consumer_id": 4537,
           "consumer_publication": 6738,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0213",
+            "identity": [
+              "mining, concentration, production and refining of gold, alluvial",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14\u201318)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
         "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]
     },
@@ -4636,11 +4827,22 @@
         {
           "consumer_id": 4321,
           "consumer_publication": 6522,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "427b183ad02ffd14725dbf24f9f1bea2",
+            "identity": [
+              "powerplant production, for regional aircraft, conventional turboprop, 2050 technology",
+              "powerplant, for regional aircraft, conventional turboprop, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/8250228 (long-term conventional assembly, 1. processes rows 14 and 47\u201364)",
+        "https://zenodo.org/records/8250228 (long-term conventional assembly, 1. processes rows 14 and 47–64)",
         "https://zenodo.org/records/8155003 (long-term conventional powerplant, Manufacturing Tables C1 and C2)",
         "https://zenodo.org/records/24278693 (record 4321, publication 6522)"
       ]
@@ -4659,7 +4861,18 @@
         {
           "consumer_id": 72,
           "consumer_publication": 4219,
-          "exchange_index": 21
+          "exchange_index": 21,
+          "runtime_owner": {
+            "code": "255bab652c5dd84cd248ed20bf9920aa",
+            "identity": [
+              "synthetic natural gas from wood, 70 bar, at plant",
+              "Synthetic natural gas from wood, 70 bar, at plant",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          },
+          "archived_database": null
         }
       ],
       "evidence": [
@@ -4681,7 +4894,18 @@
         {
           "consumer_id": 72,
           "consumer_publication": 4219,
-          "exchange_index": 22
+          "exchange_index": 22,
+          "runtime_owner": {
+            "code": "255bab652c5dd84cd248ed20bf9920aa",
+            "identity": [
+              "synthetic natural gas from wood, 70 bar, at plant",
+              "Synthetic natural gas from wood, 70 bar, at plant",
+              "RER",
+              "megajoule"
+            ],
+            "source_version": "3.6"
+          },
+          "archived_database": null
         }
       ],
       "evidence": [
@@ -4703,12 +4927,34 @@
         {
           "consumer_id": 4058,
           "consumer_publication": 6259,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "05230d7090fe5358a78623f6f01a34b8",
+            "identity": [
+              "aerial cable supply",
+              "aerial cable",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         },
         {
           "consumer_id": 4058,
           "consumer_publication": 6259,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "05230d7090fe5358a78623f6f01a34b8",
+            "identity": [
+              "aerial cable supply",
+              "aerial cable",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "evidence": [
@@ -4730,7 +4976,19 @@
         {
           "consumer_id": 4973,
           "consumer_publication": 7174,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0649",
+            "identity": [
+              "magnesium chloride production, electrolytic",
+              "magnesium chloride",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000162
         }
       ],
       "evidence": [
@@ -4752,7 +5010,19 @@
         {
           "consumer_id": 4974,
           "consumer_publication": 7175,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0650",
+            "identity": [
+              "titanium sponge production, through kroll process from ilmenite ore mining, in china",
+              "titanium sponge",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0416
         }
       ],
       "evidence": [
@@ -4774,7 +5044,19 @@
         {
           "consumer_id": 4974,
           "consumer_publication": 7175,
-          "exchange_index": 28
+          "exchange_index": 28,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0650",
+            "identity": [
+              "titanium sponge production, through kroll process from ilmenite ore mining, in china",
+              "titanium sponge",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.093
         }
       ],
       "evidence": [
@@ -4800,7 +5082,19 @@
         {
           "consumer_id": 4535,
           "consumer_publication": 6736,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0211",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 27.3672705680893
         }
       ]
     },
@@ -4821,7 +5115,19 @@
         {
           "consumer_id": 4535,
           "consumer_publication": 6736,
-          "exchange_index": 18
+          "exchange_index": 18,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0211",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 51268.3650906928
         }
       ]
     },
@@ -4842,7 +5148,19 @@
         {
           "consumer_id": 4610,
           "consumer_publication": 6811,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0286",
+            "identity": [
+              "refining of steel",
+              "steel",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0013
         }
       ]
     },
@@ -4863,7 +5181,19 @@
         {
           "consumer_id": 4597,
           "consumer_publication": 6798,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0273",
+            "identity": [
+              "iron (fe) sinter production",
+              "iron sinter",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.01527186289551356
         }
       ]
     },
@@ -4884,7 +5214,19 @@
         {
           "consumer_id": 4608,
           "consumer_publication": 6809,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0284",
+            "identity": [
+              "steel production and refining, in russia",
+              "steel",
+              "RU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.414
         }
       ]
     },
@@ -4969,7 +5311,19 @@
         {
           "consumer_id": 4600,
           "consumer_publication": 6801,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0276",
+            "identity": [
+              "coke production",
+              "coke, measured as mass",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0003821803845917608
         }
       ],
       "evidence": [
@@ -4997,7 +5351,18 @@
         {
           "consumer_id": 4723,
           "consumer_publication": 6924,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0399",
+            "identity": [
+              "mining, concentration, production and refining of ferronickel",
+              "ferronickel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -5020,7 +5385,18 @@
         {
           "consumer_id": 4723,
           "consumer_publication": 6924,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0399",
+            "identity": [
+              "mining, concentration, production and refining of ferronickel",
+              "ferronickel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -5042,7 +5418,18 @@
         {
           "consumer_id": 4602,
           "consumer_publication": 6803,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0278",
+            "identity": [
+              "refining of steel, in india",
+              "steel",
+              "IN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "basis": "The workbook assigns 87.4 kg of granular activated carbon per tonne to its crude-steel step and gives no end use. The Nagarnar design uses activated carbon filtration in its coke-oven by-product water treatment. At the documented flow and steel capacity, assigning the workbook purchase to such a filter would imply about 299 kg of carbon per cubic metre of water. This is about 190 times the highest usage rate in a separate EPA groundwater treatment case series. The comparison tests the scale of the filtration hypothesis. The two plants and wastewater conditions differ. Confirm the material, stage and quantity basis in the source steel inventory before using the existing filtration supplier or substituting another carbon product.",
@@ -5066,7 +5453,19 @@
         {
           "consumer_id": 4888,
           "consumer_publication": 7089,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0564",
+            "identity": [
+              "separated rare earth oxides (rare earth oxide) mix production, through solvent extraction and calcination in china (ion-adsorption clay)",
+              "rare earth oxides, separated mixture",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00213894
         }
       ],
       "evidence": [
@@ -5076,7 +5475,8 @@
         "https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=83 (2015 planning review)",
         "https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm (2021 project status)",
         "https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf (section 5.3.4.1, general wastewater sludge S4)",
-        "https://zenodo.org/records/24278693"
+        "https://zenodo.org/records/24278693",
+        "https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm (2018 project plan, not operational waste measurements)"
       ]
     },
     {
@@ -5129,7 +5529,18 @@
         {
           "consumer_id": 4539,
           "consumer_publication": 6740,
-          "exchange_index": 52
+          "exchange_index": 52,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "basis": "The RAWCLIC workbook records two packed lime purchases. This smaller entry is consistent with normalizing the one-gram loose lime entry from the reclamation subinventory directly by gold output and applying allocation. The source reports reclamation with a separate kilogram reference. Verify how much reclamation is included per kilogram of refined gold and which lime grade is intended before mapping this exchange. The larger lime entry belongs to acid-water treatment.",
@@ -5152,7 +5563,18 @@
         {
           "consumer_id": 4501,
           "consumer_publication": 6702,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. For lime, verify the ore-to-concentrate scaling and the grade used for pH control before assigning a supplier.",
@@ -5175,7 +5597,18 @@
         {
           "consumer_id": 4501,
           "consumer_publication": 6702,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. Verify the ore-to-concentrate scaling for this collector.",
@@ -5198,7 +5631,18 @@
         {
           "consumer_id": 4501,
           "consumer_publication": 6702,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. Verify the ore-to-concentrate scaling for this depressant.",
@@ -5221,7 +5665,18 @@
         {
           "consumer_id": 4276,
           "consumer_publication": 6477,
-          "exchange_index": 19
+          "exchange_index": 19,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input graphene oxide. The GENESIS workbook and the CLIC snapshot assign the same dose to synthetic graphite, battery grade. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
@@ -5245,7 +5700,18 @@
         {
           "consumer_id": 4276,
           "consumer_publication": 6477,
-          "exchange_index": 17
+          "exchange_index": 17,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input sodium thiosulfate. The GENESIS workbook and the CLIC snapshot assign the same dose to sodium sulfite. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
@@ -5269,7 +5735,18 @@
         {
           "consumer_id": 4276,
           "consumer_publication": 6477,
-          "exchange_index": 23
+          "exchange_index": 23,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input polyvinylpyrrolidone. The GENESIS workbook and the CLIC snapshot assign the same dose to polyvinyl chloride, emulsion polymerised. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
@@ -5293,7 +5770,18 @@
         {
           "consumer_id": 4276,
           "consumer_publication": 6477,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ],
       "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input hydrochloric acid. The GENESIS workbook and the CLIC snapshot assign the same dose to chlorine, liquid. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it. The archived chlorine purchase also combines the separate dose for refining germanium. The refining dose matches four moles of HCl per mole of germanium on a pure mass basis. Check the refining chemistry and both acid quantity bases before combining or replacing these demands.",
@@ -5317,7 +5805,19 @@
         {
           "consumer_id": 5010,
           "consumer_publication": 7211,
-          "exchange_index": 14
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0686",
+            "identity": [
+              "vanadium slag production and refining",
+              "vanadium slag",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.154836525539358
         }
       ],
       "evidence": [
@@ -5339,7 +5839,19 @@
         {
           "consumer_id": 5010,
           "consumer_publication": 7211,
-          "exchange_index": 20
+          "exchange_index": 20,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0686",
+            "identity": [
+              "vanadium slag production and refining",
+              "vanadium slag",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.02646778214347999
         }
       ],
       "evidence": [
@@ -5361,7 +5873,19 @@
         {
           "consumer_id": 5011,
           "consumer_publication": 7212,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0687",
+            "identity": [
+              "vanadium pentoxide production, through pansteel route in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -5.136079677971485
         }
       ],
       "evidence": [
@@ -5384,22 +5908,66 @@
         {
           "consumer_id": 1221,
           "consumer_publication": 4364,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1222,
           "consumer_publication": 4365,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1258,
           "consumer_publication": 4401,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1259,
           "consumer_publication": 4402,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         }
       ],
       "evidence": [
@@ -5422,22 +5990,66 @@
         {
           "consumer_id": 1221,
           "consumer_publication": 4364,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1222,
           "consumer_publication": 4365,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1258,
           "consumer_publication": 4401,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1259,
           "consumer_publication": 4402,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         }
       ],
       "evidence": [
@@ -5460,22 +6072,66 @@
         {
           "consumer_id": 1221,
           "consumer_publication": 4364,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1222,
           "consumer_publication": 4365,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1258,
           "consumer_publication": 4401,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "833a5adc620142afbacfb60e9b478396",
+            "identity": [
+              "copper collector foil, for Li-ion battery",
+              "copper collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         },
         {
           "consumer_id": 1259,
           "consumer_publication": 4402,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "8bfb4c21da1b227c7216d3d25222ce7e",
+            "identity": [
+              "aluminium collector foil, for Li-ion battery",
+              "aluminium collector foil, for Li-ion battery",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null
         }
       ],
       "evidence": [
@@ -5498,7 +6154,18 @@
         {
           "consumer_id": 4598,
           "consumer_publication": 6799,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -5556,22 +6223,70 @@
         {
           "consumer_id": 4541,
           "consumer_publication": 6742,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0217",
+            "identity": [
+              "gold production and refining",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -216.8312880326545
         },
         {
           "consumer_id": 4925,
           "consumer_publication": 7126,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0601",
+            "identity": [
+              "selenium production and refining",
+              "selenium, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.1125327714245865
         },
         {
           "consumer_id": 4940,
           "consumer_publication": 7141,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0616",
+            "identity": [
+              "silver production and refining",
+              "silver, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.813863528928846
         },
         {
           "consumer_id": 4956,
           "consumer_publication": 7157,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0632",
+            "identity": [
+              "copper telluride production and refining",
+              "copper telluride",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.2816668475240395
         }
       ],
       "evidence": [
@@ -5596,7 +6311,18 @@
         {
           "consumer_id": 4392,
           "consumer_publication": 6593,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0068",
+            "identity": [
+              "mining, concentration and production of beryllium hydroxide",
+              "beryllium hydroxide",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -5621,7 +6347,18 @@
         {
           "consumer_id": 4392,
           "consumer_publication": 6593,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0068",
+            "identity": [
+              "mining, concentration and production of beryllium hydroxide",
+              "beryllium hydroxide",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -5644,7 +6381,19 @@
         {
           "consumer_id": 4373,
           "consumer_publication": 6574,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0049",
+            "identity": [
+              "green-pressing production",
+              "carbon anode, green-pressed",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.23
         }
       ],
       "evidence": [
@@ -5671,7 +6420,18 @@
         {
           "consumer_id": 3860,
           "consumer_publication": 6061,
-          "exchange_index": 8
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "a5e3d4a7a21355c0aaf9969ce392b498",
+            "identity": [
+              "sulfide ore mining",
+              "mined sulfide ore",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ]
     },
@@ -5693,7 +6453,18 @@
         {
           "consumer_id": 3861,
           "consumer_publication": 6062,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "b75c68f56d28513588b9a6ff88d2ae51",
+            "identity": [
+              "sulfide ore beneficiation",
+              "copper concentrate from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ]
     },
@@ -5715,7 +6486,18 @@
         {
           "consumer_id": 3865,
           "consumer_publication": 6066,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "02dfe7543f6252bcba2766b75cdc2d8c",
+            "identity": [
+              "oxide ore mining",
+              "mined oxide ore",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ]
     },
@@ -5737,7 +6519,18 @@
         {
           "consumer_id": 3867,
           "consumer_publication": 6068,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "6f94e238bb405c05b05dc5d8e47f9fb1",
+            "identity": [
+              "oxide ore leaching",
+              "leached copper concentrate from oxide copper ore (hydrometallurgy)",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ]
     },
@@ -5760,7 +6553,18 @@
         {
           "consumer_id": 4051,
           "consumer_publication": 6252,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
         }
       ]
     },
@@ -5784,7 +6588,18 @@
         {
           "consumer_id": 4594,
           "consumer_publication": 6795,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0270",
+            "identity": [
+              "refining of iron for liquid iron production in china",
+              "iron",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -6227,7 +7042,18 @@
         {
           "consumer_id": 4727,
           "consumer_publication": 6928,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0403",
+            "identity": [
+              "concentration, production and refining of ferronickel",
+              "ferronickel",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ]
     },
@@ -6245,7 +7071,18 @@
         {
           "consumer_id": 4678,
           "consumer_publication": 6879,
-          "exchange_index": 8
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0354",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "BR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
       "evidence": [
@@ -6267,7 +7104,19 @@
         {
           "consumer_id": 5006,
           "consumer_publication": 7207,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0682",
+            "identity": [
+              "vanadium pentoxide production, through sub-molten salt in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.95
         }
       ],
       "evidence": [
@@ -6289,7 +7138,19 @@
         {
           "consumer_id": 5006,
           "consumer_publication": 7207,
-          "exchange_index": 8
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0682",
+            "identity": [
+              "vanadium pentoxide production, through sub-molten salt in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.29111
         }
       ],
       "evidence": [
@@ -6317,27 +7178,87 @@
         {
           "consumer_id": 4975,
           "consumer_publication": 7176,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0651",
+            "identity": [
+              "mining and concentration of heavy mineral concentrate",
+              "heavy mineral concentrate",
+              "RoW",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00141860465116279
         },
         {
           "consumer_id": 5037,
           "consumer_publication": 7238,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0713",
+            "identity": [
+              "mining and concentration of heavy mineral concentrate (hmc)",
+              "heavy mineral concentrate",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00141860465116279
         },
         {
           "consumer_id": 4976,
           "consumer_publication": 7177,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0652",
+            "identity": [
+              "concentration of ilmenite",
+              "ilmenite",
+              "RoW",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000648002853067047
         },
         {
           "consumer_id": 4977,
           "consumer_publication": 7178,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0653",
+            "identity": [
+              "concentration of rutile",
+              "rutile",
+              "RoW",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000648002853067047
         },
         {
           "consumer_id": 5038,
           "consumer_publication": 7239,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0714",
+            "identity": [
+              "zircon sand production",
+              "zircon sand",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000576913932477413
         }
       ]
     },
@@ -6354,7 +7275,19 @@
         {
           "consumer_id": 3248,
           "consumer_publication": 3248,
-          "exchange_index": 23
+          "exchange_index": 23,
+          "runtime_owner": {
+            "code": "668d6ddaac6774bb279b037e0d068144",
+            "identity": [
+              "wave energy converter platform production",
+              "wave energy converter platform",
+              "GB",
+              "unit"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": 257171610
         }
       ],
       "evidence": [
@@ -6376,7 +7309,19 @@
         {
           "consumer_id": 4452,
           "consumer_publication": 6653,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0128",
+            "identity": [
+              "cobalt sulfate production, hydrometallurgical, with limestone and lime neutralisation",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.001732022222222222
         }
       ],
       "evidence": [
@@ -6397,12 +7342,36 @@
         {
           "consumer_id": 4427,
           "consumer_publication": 6628,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0103",
+            "identity": [
+              "refining material production",
+              "metal-refining intermediate, composition unspecified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.707710953628723
         },
         {
           "consumer_id": 4565,
           "consumer_publication": 6766,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0241",
+            "identity": [
+              "refining material production, using volatilization kiln and multi chamber furnace",
+              "metal-refining intermediate, composition unspecified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.707710953628723
         }
       ],
       "evidence": [
@@ -6423,12 +7392,36 @@
         {
           "consumer_id": 4430,
           "consumer_publication": 6631,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0106",
+            "identity": [
+              "treatment of wastewater",
+              "treatment service for wastewater",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00423118589967255
         },
         {
           "consumer_id": 4430,
           "consumer_publication": 6631,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0106",
+            "identity": [
+              "treatment of wastewater",
+              "treatment service for wastewater",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00102668481389113
         }
       ],
       "evidence": [
@@ -6449,12 +7442,36 @@
         {
           "consumer_id": 4427,
           "consumer_publication": 6628,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0103",
+            "identity": [
+              "refining material production",
+              "metal-refining intermediate, composition unspecified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00724270135210345
         },
         {
           "consumer_id": 4565,
           "consumer_publication": 6766,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0241",
+            "identity": [
+              "refining material production, using volatilization kiln and multi chamber furnace",
+              "metal-refining intermediate, composition unspecified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00724270135210345
         }
       ],
       "evidence": [
@@ -6475,7 +7492,19 @@
         {
           "consumer_id": 4428,
           "consumer_publication": 6629,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0104",
+            "identity": [
+              "treatment of zinc and copper waste",
+              "treatment service for zinc-bearing material, from secondary residues",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000732119607287459
         }
       ],
       "evidence": [
@@ -6496,7 +7525,19 @@
         {
           "consumer_id": 4429,
           "consumer_publication": 6630,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0105",
+            "identity": [
+              "treatment of zinc and lead waste",
+              "treatment service for zinc-bearing material, from secondary residues",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0399278657472092
         }
       ],
       "evidence": [
@@ -6517,7 +7558,19 @@
         {
           "consumer_id": 4504,
           "consumer_publication": 6705,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0180",
+            "identity": [
+              "mining and concentration of copper concentrate",
+              "copper concentrate",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001754488948024079
         }
       ],
       "evidence": [
@@ -6538,7 +7591,19 @@
         {
           "consumer_id": 4504,
           "consumer_publication": 6705,
-          "exchange_index": 17
+          "exchange_index": 17,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0180",
+            "identity": [
+              "mining and concentration of copper concentrate",
+              "copper concentrate",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.329856966756014e-05
         }
       ],
       "evidence": [
@@ -6560,32 +7625,104 @@
         {
           "consumer_id": 4505,
           "consumer_publication": 6706,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 8.155508131370738e-05
         },
         {
           "consumer_id": 4632,
           "consumer_publication": 6833,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 2.44678339632704e-05
         },
         {
           "consumer_id": 4923,
           "consumer_publication": 7124,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0003188696862054402
         },
         {
           "consumer_id": 4944,
           "consumer_publication": 7145,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.007973284307636254
         },
         {
           "consumer_id": 4959,
           "consumer_publication": 7160,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0002300891530372291
         },
         {
           "consumer_id": 5032,
           "consumer_publication": 7233,
-          "exchange_index": 30
+          "exchange_index": 30,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 3.15002442243276e-05
         }
       ],
       "evidence": [
@@ -6606,32 +7743,104 @@
         {
           "consumer_id": 4505,
           "consumer_publication": 6706,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.06093251975218127
         },
         {
           "consumer_id": 4632,
           "consumer_publication": 6833,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.01828073434842477
         },
         {
           "consumer_id": 4923,
           "consumer_publication": 7124,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.2382381715536246
         },
         {
           "consumer_id": 4944,
           "consumer_publication": 7145,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 5.957106482378636
         },
         {
           "consumer_id": 4959,
           "consumer_publication": 7160,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.1719072758725485
         },
         {
           "consumer_id": 5032,
           "consumer_publication": 7233,
-          "exchange_index": 16
+          "exchange_index": 16,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.02353488246813597
         }
       ],
       "evidence": [
@@ -6653,32 +7862,104 @@
         {
           "consumer_id": 4505,
           "consumer_publication": 6706,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.08787258789409232
         },
         {
           "consumer_id": 4632,
           "consumer_publication": 6833,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.02636318738062696
         },
         {
           "consumer_id": 4923,
           "consumer_publication": 7124,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.3435703094951084
         },
         {
           "consumer_id": 4944,
           "consumer_publication": 7145,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -8.59091934973762
         },
         {
           "consumer_id": 4959,
           "consumer_publication": 7160,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.2479125640984793
         },
         {
           "consumer_id": 5032,
           "consumer_publication": 7233,
-          "exchange_index": 56
+          "exchange_index": 56,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.03394034969617972
         }
       ],
       "evidence": [
@@ -6701,17 +7982,53 @@
         {
           "consumer_id": 4597,
           "consumer_publication": 6798,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0273",
+            "identity": [
+              "iron (fe) sinter production",
+              "iron sinter",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.04261037227638305
         },
         {
           "consumer_id": 4598,
           "consumer_publication": 6799,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.001483222932442727
         },
         {
           "consumer_id": 4599,
           "consumer_publication": 6800,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0275",
+            "identity": [
+              "refining of steel",
+              "steel",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.070219
         }
       ],
       "evidence": [
@@ -6732,7 +8049,19 @@
         {
           "consumer_id": 4504,
           "consumer_publication": 6705,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0180",
+            "identity": [
+              "mining and concentration of copper concentrate",
+              "copper concentrate",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 2.282792311555492e-05
         }
       ],
       "evidence": [
@@ -6753,22 +8082,70 @@
         {
           "consumer_id": 4326,
           "consumer_publication": 6527,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0002",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0118203863793662
         },
         {
           "consumer_id": 4329,
           "consumer_publication": 6530,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0005",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000254249660460442
         },
         {
           "consumer_id": 4335,
           "consumer_publication": 6536,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0011",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00823151038822556
         },
         {
           "consumer_id": 4363,
           "consumer_publication": 6564,
-          "exchange_index": 10
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0039",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0833370835020909
         }
       ],
       "evidence": [
@@ -6822,12 +8199,36 @@
         {
           "consumer_id": 2005,
           "consumer_publication": 5942,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "clic-0604ef8138af5fbe8429a16048ec8db7",
+            "identity": [
+              "natural graphite concentration",
+              "graphite ore, concentrated",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.021707
         },
         {
           "consumer_id": 4554,
           "consumer_publication": 6755,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0230",
+            "identity": [
+              "concentration of graphite concentrate, flotation",
+              "graphite concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.021707
         }
       ],
       "evidence": [
@@ -6849,7 +8250,19 @@
         {
           "consumer_id": 4554,
           "consumer_publication": 6755,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0230",
+            "identity": [
+              "concentration of graphite concentrate, flotation",
+              "graphite concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.001163
         }
       ],
       "evidence": [
@@ -6870,12 +8283,36 @@
         {
           "consumer_id": 2003,
           "consumer_publication": 2003,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "69859a6be21519d46956ecabc572d616",
+            "identity": [
+              "graphite purification",
+              "graphite, purified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.024773
         },
         {
           "consumer_id": 4556,
           "consumer_publication": 6757,
-          "exchange_index": 11
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0232",
+            "identity": [
+              "purified spherical graphite production and refining",
+              "purified spherical graphite",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.024773
         }
       ],
       "evidence": [
@@ -6896,7 +8333,19 @@
         {
           "consumer_id": 3829,
           "consumer_publication": 6030,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "4ca387301b6c5dbe8dcb2938aeab4dad",
+            "identity": [
+              "dichlorosulfonimide production, synthesis route B",
+              "dichlorosulfonimide",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.5614582268041238
         }
       ],
       "evidence": [
@@ -6917,17 +8366,53 @@
         {
           "consumer_id": 3927,
           "consumer_publication": 6128,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "df91137111495bdba9ca1632887f8e85",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0938
         },
         {
           "consumer_id": 3929,
           "consumer_publication": 6130,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "16e2247e39f454fdb00c0eef492b41d3",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0938
         },
         {
           "consumer_id": 3931,
           "consumer_publication": 6132,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0938
         }
       ],
       "evidence": [
@@ -6948,12 +8433,36 @@
         {
           "consumer_id": 4507,
           "consumer_publication": 6708,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0183",
+            "identity": [
+              "copper production and refining, cathode, pyrometallurgical, shaft furnace",
+              "copper, cathode",
+              "PL",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.01300333118112094
         },
         {
           "consumer_id": 4509,
           "consumer_publication": 6710,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0185",
+            "identity": [
+              "copper production and refining, cathode, pyrometallurgical, flash furnace",
+              "copper, cathode",
+              "PL",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.02255573587256469
         }
       ],
       "evidence": [
@@ -6974,7 +8483,19 @@
         {
           "consumer_id": 4970,
           "consumer_publication": 7171,
-          "exchange_index": 29
+          "exchange_index": 29,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0646",
+            "identity": [
+              "mining, concentration and production of titanium dioxide pigment through chloride route in china",
+              "titanium dioxide, pigment",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.3
         }
       ],
       "evidence": [
@@ -6997,6 +8518,7 @@
           "consumer_publication": 7171,
           "exchange_index": 32,
           "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": ["rawclic-reviewed-0646"],
           "runtime_owner": {
             "source_version": "3.10",
             "code": "clic-1f0302cd7c944818b9eef3228e2c3747",
@@ -7028,7 +8550,19 @@
         {
           "consumer_id": 1580,
           "consumer_publication": 4635,
-          "exchange_index": 14
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "90e5a8c4d5794cdd1a1754334c04d026",
+            "identity": [
+              "ethanol production, via fermentation, from corn starch, energy allocation",
+              "ethanol, from corn starch",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": 0.007565844
         }
       ],
       "evidence": [
@@ -7049,7 +8583,19 @@
         {
           "consumer_id": 5018,
           "consumer_publication": 7219,
-          "exchange_index": 12
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0694",
+            "identity": [
+              "vanadium pentoxide production",
+              "vanadium pentoxide",
+              "ZA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.2035754643517428
         }
       ],
       "evidence": [
@@ -7070,7 +8616,19 @@
         {
           "consumer_id": 3850,
           "consumer_publication": 6051,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "761b2048d6125bb7adb2684c54e592f2",
+            "identity": [
+              "cobalt large scale mining",
+              "mined cobalt ore",
+              "CD",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -49.559345327563
         }
       ],
       "evidence": [
@@ -7093,7 +8651,19 @@
         {
           "consumer_id": 4501,
           "consumer_publication": 6702,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.037
         }
       ],
       "evidence": [
@@ -7115,7 +8685,19 @@
         {
           "consumer_id": 4496,
           "consumer_publication": 6697,
-          "exchange_index": 8
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0172",
+            "identity": [
+              "mining, concentration, production and refining of copper cathode, hydrometallurgical",
+              "copper, cathode",
+              "IR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -190
         }
       ],
       "evidence": [
@@ -7137,7 +8719,19 @@
         {
           "consumer_id": 4455,
           "consumer_publication": 6656,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0131",
+            "identity": [
+              "cobalt oxide production",
+              "cobalt oxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 1.4684
         }
       ],
       "evidence": [
@@ -7159,7 +8753,19 @@
         {
           "consumer_id": 4455,
           "consumer_publication": 6656,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0131",
+            "identity": [
+              "cobalt oxide production",
+              "cobalt oxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 1.666634
         }
       ],
       "evidence": [
@@ -7177,7 +8783,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The source workbook records a negative calcium chloride exchange as a proxy for a calcium fluoride coproduct. Confirm the coproduct grade and displaced calcium fluoride supply on a comparable mass basis before assigning a UVEK production credit. The separately purchased calcium chloride remains distinct.",
+      "basis": "The source workbook records a negative calcium chloride exchange as a proxy for a calcium fluoride coproduct. Confirm the coproduct grade and displaced calcium fluoride supply on a comparable mass basis before assigning a UVEK production credit. The separately purchased calcium chloride remains distinct. A later Leshan study distinguishes a crude recovered solid from further refined industrial calcium fluoride. Its 95.05% product does not establish the grade or displacement for the historical Sichuan inventory.",
       "links": [
         {
           "consumer_id": 4781,
@@ -7198,7 +8804,8 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 45)",
-        "https://zenodo.org/records/24278693 (publication 6982)"
+        "https://zenodo.org/records/24278693 (publication 6982)",
+        "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, different process and grades)"
       ],
       "archived_amount": -0.0318634233055786
     },
@@ -7248,7 +8855,19 @@
         {
           "consumer_id": 4052,
           "consumer_publication": 6253,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "7343facbfc1e59428dcd71ad9236900b",
+            "identity": [
+              "microphone production",
+              "microphone",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 1
         }
       ],
       "evidence": [
@@ -7270,7 +8889,19 @@
         {
           "consumer_id": 4052,
           "consumer_publication": 6253,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "7343facbfc1e59428dcd71ad9236900b",
+            "identity": [
+              "microphone production",
+              "microphone",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 27.93
         }
       ],
       "evidence": [
@@ -7291,7 +8922,19 @@
         {
           "consumer_id": 4231,
           "consumer_publication": 6432,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "7657de0d1c8a5861a3b0002d47f3bd84",
+            "identity": [
+              "transport of microphone",
+              "transport service for microphone, per component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 288
         }
       ],
       "evidence": [
@@ -7312,7 +8955,19 @@
         {
           "consumer_id": 338,
           "consumer_publication": 338,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "55de5042e33c01694ad578b0abaa1ea0",
+            "identity": [
+              "perovskite wafer cleaning",
+              "perovskite wafer, cleaned",
+              "DE",
+              "square meter"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": null,
+          "archived_amount": 7.287011100424628e-07
         }
       ],
       "evidence": [
@@ -7333,7 +8988,19 @@
         {
           "consumer_id": 1330,
           "consumer_publication": 4449,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "65be9a1524279f2af34afb025b8a686c",
+            "identity": [
+              "1,2-dichloro-1,1-difluoroethane (R-132b) production",
+              "R-132b",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_amount": -0.0013
         }
       ],
       "evidence": [
@@ -7355,7 +9022,19 @@
         {
           "consumer_id": 4983,
           "consumer_publication": 7184,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0659",
+            "identity": [
+              "tungsten carbide production and refining, powder",
+              "tungsten carbide powder",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.06041
         }
       ],
       "evidence": [
@@ -7378,7 +9057,19 @@
         {
           "consumer_id": 3870,
           "consumer_publication": 6071,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "7e51519650275197a1720e8a52e17540",
+            "identity": [
+              "spodumene concentration",
+              "concentrated spodumene",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.015
         }
       ],
       "evidence": [
@@ -7400,7 +9091,19 @@
         {
           "consumer_id": 3870,
           "consumer_publication": 6071,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "7e51519650275197a1720e8a52e17540",
+            "identity": [
+              "spodumene concentration",
+              "concentrated spodumene",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 4.5
         }
       ],
       "evidence": [
@@ -7568,7 +9271,19 @@
         {
           "consumer_id": 3914,
           "consumer_publication": 6115,
-          "exchange_index": 2
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "a47790168efb56f28fb08efbbb7e65ec",
+            "identity": [
+              "silicon nanowire production",
+              "silicon nanowire",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 6.25
         }
       ],
       "evidence": [
@@ -7596,12 +9311,36 @@
         {
           "consumer_id": 1204,
           "consumer_publication": 4348,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "cd0e2151da0c9a4e389b44e7a6678c16",
+            "identity": [
+              "shredding and sorting, cell, for LiS battery",
+              "shredded and sorted cell components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.04017857142857143
         },
         {
           "consumer_id": 1205,
           "consumer_publication": 4349,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.06856478984423295
         }
       ]
     },
@@ -7622,7 +9361,19 @@
         {
           "consumer_id": 1546,
           "consumer_publication": 4602,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "051a41b1ef562ed403d9688a760efbc9",
+            "identity": [
+              "ethanol production, via fermentation, from corn, with carbon capture and reuse, system expansion",
+              "ethanol, from corn",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": -2.886603676972371
         }
       ]
     },
@@ -7642,7 +9393,19 @@
         {
           "consumer_id": 1549,
           "consumer_publication": 4605,
-          "exchange_index": 13
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "c3d302262fcdedeba1d7b297c1438590",
+            "identity": [
+              "ethanol production, via fermentation, from corn, with carbon capture and storage, system expansion",
+              "ethanol, from corn",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": 1.863629885390048
         }
       ]
     },
@@ -7663,7 +9426,19 @@
         {
           "consumer_id": 4004,
           "consumer_publication": 6205,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "5129eadf41e4595cb9bd921f9d5da2e0",
+            "identity": [
+              "pvc pipe production",
+              "pvc pipe",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.1506
         }
       ]
     },
@@ -7686,7 +9461,19 @@
         {
           "consumer_id": 4636,
           "consumer_publication": 6837,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0312",
+            "identity": [
+              "mining and concentration of lithium, brine, salar de cauchari",
+              "lithium, brine",
+              "AR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00684
         }
       ]
     },
@@ -7711,17 +9498,53 @@
         {
           "consumer_id": 4579,
           "consumer_publication": 6780,
-          "exchange_index": 1
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0255",
+            "identity": [
+              "steel production and refining",
+              "steel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.04308333333333333
         },
         {
           "consumer_id": 4579,
           "consumer_publication": 6780,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0255",
+            "identity": [
+              "steel production and refining",
+              "steel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.9891666666666667
         },
         {
           "consumer_id": 4579,
           "consumer_publication": 6780,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0255",
+            "identity": [
+              "steel production and refining",
+              "steel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.05183333333333334
         }
       ]
     },
@@ -7744,12 +9567,36 @@
         {
           "consumer_id": 1771,
           "consumer_publication": 1771,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "ad8c872ea22ba79eceb947fc4aad9a09",
+            "identity": [
+              "carbon dioxide, captured, with a solvent-based direct air capture system, 1MtCO2, with industrial steam heat, and grid electricity",
+              "carbon dioxide, captured",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": 9.18
         },
         {
           "consumer_id": 1772,
           "consumer_publication": 1772,
-          "exchange_index": 9
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "5393671c071dbda712214f595090ad85",
+            "identity": [
+              "carbon dioxide, captured and stored, with a solvent-based direct air capture system, 1MtCO2, with industrial steam heat, and grid electricity",
+              "carbon dioxide, captured",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": 9.18
         }
       ]
     },
@@ -7815,7 +9662,19 @@
         {
           "consumer_id": 1530,
           "consumer_publication": 4586,
-          "exchange_index": 6
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "4fb37d9fd9839a8062246b956798eae3",
+            "identity": [
+              "ethanol production, via fermentation, from sweet sorghum, system expansion",
+              "ethanol, from sweet sorghum",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": -0.010295355614266841
         }
       ],
       "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The workbook implies more than twenty times the nitrogen per litre of ethanol stated in Cai et al.'s vinasse scenario. Confirm the composition and whether the farm purchases already include the effect of fertigation.",
@@ -7837,7 +9696,19 @@
         {
           "consumer_id": 1530,
           "consumer_publication": 4586,
-          "exchange_index": 7
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "4fb37d9fd9839a8062246b956798eae3",
+            "identity": [
+              "ethanol production, via fermentation, from sweet sorghum, system expansion",
+              "ethanol, from sweet sorghum",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": -0.025585487714663145
         }
       ],
       "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The composition column says P and the exchange says P2O5. Before the density correction the credited quantity is already more than four times the corresponding fertiliser purchase in the linked farm inventory. Confirm phosphate basis, destination and actual mineral fertiliser displaced.",
@@ -7865,7 +9736,19 @@
         {
           "consumer_id": 1205,
           "consumer_publication": 4349,
-          "exchange_index": 5
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.4030307915524746
         }
       ]
     },
@@ -7887,7 +9770,19 @@
         {
           "consumer_id": 1206,
           "consumer_publication": 1206,
-          "exchange_index": 3
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "2ce491faf8f653b32fa44aab448f1a3b",
+            "identity": [
+              "shredding and sorting, installation, for LiS battery",
+              "shredded and sorted installation components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.68
         }
       ]
     },
@@ -7909,7 +9804,19 @@
         {
           "consumer_id": 1206,
           "consumer_publication": 1206,
-          "exchange_index": 4
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "2ce491faf8f653b32fa44aab448f1a3b",
+            "identity": [
+              "shredding and sorting, installation, for LiS battery",
+              "shredded and sorted installation components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.32
         }
       ]
     },
@@ -7929,6 +9836,7 @@
           "consumer_publication": 6705,
           "exchange_index": 7,
           "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": ["rawclic-reviewed-0180"],
           "runtime_owner": {
             "source_version": "3.10",
             "code": "clic-e6793592efae4a06a27a9414828bad73",
@@ -7963,6 +9871,7 @@
           "consumer_publication": 7188,
           "exchange_index": 16,
           "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": ["rawclic-reviewed-0663"],
           "runtime_owner": {
             "source_version": "3.10",
             "code": "clic-d54fafd27fac4513a384d12e401e0a61",
@@ -7997,6 +9906,7 @@
           "consumer_publication": 7188,
           "exchange_index": 21,
           "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": ["rawclic-reviewed-0663"],
           "runtime_owner": {
             "source_version": "3.10",
             "code": "clic-d54fafd27fac4513a384d12e401e0a61",

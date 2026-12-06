@@ -4361,6 +4361,11 @@ municipal sludge incinerator represents a different material and fate.
 The native dry brine filtration landfill could represent a mineral
 filter cake if its solids basis, composition and route to landfill
 were established.
+The conversion now checks the exact Fujian foreground exchange before
+it can use the generic dried-sludge mapping. It remains blocked even
+under permissive migration. The same archive-bound check applies to
+the other unresolved CLIC supplier-intent reviews. It does not block
+the general dried sewage sludge link for other inventories.
 `BGRIMM, Sanming Jinming design assessment listing <https://hjgc.bgrimm.com/kyly/5034.htm>`_,
 `Fujian environmental authority, Sanming planning review, Appendix 9 <https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=83>`_,
 `Fujian regulator, Changting relocation assessment, sections 5.3.4 and 8.5.2 <https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf>`_,
@@ -16360,10 +16365,15 @@ the recorded mass and gives no assay or end use. UVEK's fluorspar product
 specifies 97% calcium fluoride, at the usual threshold for acid grade.
 A separate trial on Mianning bastnaesite reports recovered fluorspar at
 89.39% in one example. Its grade and recovery route are specific to that
-experiment. The credit remains open pending evidence that the recovered
+experiment. A later Leshan study obtained 87.79% crude material and
+95.05% industrial-grade calcium fluoride after a further refining step.
+The two grades from the same site show why the coproduct name cannot
+establish the grade or the displaced market. The credit remains open
+pending evidence that the recovered
 product displaces the UVEK grade or a verified lower-grade supply.
 `Lee and Wen, Sichuan inventory, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
 `Mianning bastnaesite recovery trial, CN112522528A, examples <https://patents.google.com/patent/CN112522528A/zh>`_,
+`Guo et al., Leshan fluoride-recovery study <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`_,
 `USGS, fluorspar grades and end uses <https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-fluorspar.pdf#page=2>`_.
 
 The Sichuan separation inventory (4781) uses the native European Euro VI

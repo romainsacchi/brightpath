@@ -60,8 +60,9 @@ def _index_reviews(proof, keys=("background_supplier_corrections", "inactive_bac
         for review in proof.get(key, ()):
             for link in review["links"]:
                 if owner := link.get("runtime_owner"):
-                    coordinates = (owner["source_version"], owner["code"], tuple(owner["identity"]))
-                    indexed[coordinates].append((review, link))
+                    for code in (owner["code"], *link.get("runtime_code_aliases", ())):
+                        coordinates = (owner["source_version"], code, tuple(owner["identity"]))
+                        indexed[coordinates].append((review, link))
     return indexed
 
 
@@ -105,8 +106,13 @@ def matches_reviewed_clic_producer(archived, target):
 
 def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=False):
     identity = tuple(review["archived_identity"])
-    amount = review["archived_amount"]
-    recorded_amounts = (amount, -amount) if allow_reversed_sign else (amount,)
+    amount = link["archived_amount"] if "archived_amount" in link else review["archived_amount"]
+    if allow_reversed_sign:
+        # Excel writes numeric cells with sixteen significant digits.
+        written_amount = float(format(amount, ".16g"))
+        recorded_amounts = (amount, -amount, written_amount, -written_amount)
+    else:
+        recorded_amounts = (amount,)
     database = review.get("archived_database", link["archived_database"])
     input_key = tuple(review.get("archived_input") or ())
     return [
@@ -129,8 +135,13 @@ def reviewed_clic_exchange_blockers(data, source):
     issues = []
     for number, dataset in enumerate(data):
         owner = (source.version, dataset.get("code"), _technosphere_identity(dataset))
+        seen = set()
         for review, link in blockers.get(owner, ()):
             for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
+                key = position, link["consumer_publication"], review["basis"]
+                if key in seen:
+                    continue
+                seen.add(key)
                 issues.append(
                     Issue(
                         code="migration.clic_supplier_intent_unresolved",

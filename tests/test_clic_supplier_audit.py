@@ -2065,15 +2065,20 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4331, 6532, [15], ["scrubber sludge"]),
         (4342, 6543, [15], ["scrubber sludge"]),
         (4346, 6547, [14], ["scrubber sludge"]),
-        (4347, 6548, [16], ["scrubber sludge"]),
-        (4350, 6551, [8, 9, 12], ["external recycling", "external recycling", "count the subtotal twice"]),
+        (4347, 6548, [14, 16], ["waste alumina from electrolysis", "scrubber sludge"]),
+        (
+            4350,
+            6551,
+            [8, 9, 11, 12],
+            ["external recycling", "external recycling", "other solid industrial waste", "count the subtotal twice"],
+        ),
         (4352, 6553, [11], ["scrubber sludge"]),
         (4356, 6557, [14], ["scrubber sludge"]),
         (4359, 6560, [11], ["scrubber sludge"]),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
-        (4406, 6607, [1], ["nonionic polyacrylamide"]),
-        (4409, 6610, [1], ["nonionic polyacrylamide"]),
+        (4406, 6607, [1, 5], ["nonionic polyacrylamide", "boron-bearing residues"]),
+        (4409, 6610, [1, 4], ["nonionic polyacrylamide", "boron-bearing residues"]),
         (4447, 6648, [7, 11, 21], ["28% solution", "natural gas by mass", "butyl xanthate"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
@@ -2084,11 +2089,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ["natural-gas heat value", "strontium carbonate"],
         ),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
-        (4599, 6800, [11], ["fill a quarry"]),
+        (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
         (4781, 6982, [1, 6], ["calcium fluoride coproduct", "P507"]),
+        (4888, 7089, [5], ["industrial wastewater sludge"]),
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4986, 7187, [1, 4, 6, 11], ["amyl xanthate", "flotation frother", "pine oil dose", "streams overlap"]),
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
@@ -2116,7 +2122,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         {
             **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
             "type": "technosphere",
-            "amount": review["archived_amount"],
+            "amount": link.get("archived_amount", review.get("archived_amount")),
             "database": link["archived_database"],
         }
         for _, review, link in rows
@@ -2146,6 +2152,31 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         # A positive calcium chloride purchase coexists with the mislabelled
         # negative calcium fluoride credit and must not inherit its block.
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+
+
+def test_packaged_open_supplier_reviews_have_exact_runtime_bindings():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    for review in proof["open_supplier_intent_reviews"]:
+        for link in review["links"]:
+            owner = link["runtime_owner"]
+            profile = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+            amount = link.get("archived_amount", review.get("archived_amount"))
+            exchange = {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "amount": float(format(amount, ".16g")),
+                "database": link["archived_database"],
+                **({"input": review["archived_input"]} if review.get("archived_input") else {}),
+            }
+            for code in (owner["code"], *link.get("runtime_code_aliases", ())):
+                dataset = {**dict(zip(audit.FIELDS, owner["identity"], strict=True)), "code": code}
+                findings = reviewed_clic_exchange_blockers([{**dataset, "exchanges": [exchange]}], profile)
+                assert sum(
+                    i.details["consumer_publication"] == link["consumer_publication"] and i.message == review["basis"]
+                    for i in findings
+                ) == 1
 
 
 @pytest.mark.parametrize("finding", [audit.FOREGROUND_QUANTITY_REVIEW, audit.FOREGROUND_SUPPLIER_INTENT_REVIEW])

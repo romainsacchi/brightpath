@@ -895,11 +895,13 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
             if consumer["id"] != link["consumer_publication"] or not 0 <= position < len(exchanges):
                 raise ValueError(error)
             exchange = exchanges[position]
+            archived_amount = link.get("archived_amount", review.get("archived_amount"))
             if (
                 _identity(exchange) != tuple(review["archived_identity"])
                 or exchange["type"] != "technosphere"
                 or not isfinite(exchange["amount"])
                 or exchange["amount"] * archived_sign <= 0
+                or (archived_amount is not None and exchange["amount"] != archived_amount)
                 or ("archived_amount" in review and exchange["amount"] != review["archived_amount"])
             ):
                 raise ValueError(error)
@@ -908,7 +910,7 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                     **link,
                     "archived_identity": review["archived_identity"],
                     "archived_amount_sign": archived_sign,
-                    **({"archived_amount": review["archived_amount"]} if "archived_amount" in review else {}),
+                    **({"archived_amount": archived_amount} if archived_amount is not None else {}),
                     **({"corrected_amount": review["corrected_amount"]} if "corrected_amount" in review else {}),
                     **({"restore_treatment_demand": True} if review.get("restore_treatment_demand") is True else {}),
                     **({"restore_treatment_route": True} if review.get("restore_treatment_route") is True else {}),
