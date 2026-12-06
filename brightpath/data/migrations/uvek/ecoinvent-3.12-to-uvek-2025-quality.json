@@ -101546,23 +101546,22 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for used bicycle","used bicycle","GLO","unit"],"inventory_sha256": "ef66d4e7cb65ae72b0e3dbc912540968d069234374a400ba1f8f2cf320f91058","metadata_sha256": "90354e0894be8b4d415b2551e7249f5cc0dec2d1d200b6b111c85f85a1ccb211","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Disposal, bicycle","Disposal, bicycle","CH","unit"],"inventory_sha256": "e43c4d249816c8b1174a66b36cde7019c67c20d7bdc4c81a46bd85f1186c0674","metadata_sha256": "f6ba14656cb53d9f39f5e086555747529095bbde36380a2d16687b52dc9790ad","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Bicycle, conventional, urban, 2020","Bicycle, conventional, urban, 2020","CH","unit"],"inventory_sha256": "2811d9c439770386e9abe990efdf3f014c8b427fcf02a0162d0cd8b52b1fa93c","metadata_sha256": "62972b40074b006803dcb8fedb7d53632dcb26cc06cd9392d25797e9f079be6b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Transport, Bicycle, conventional, urban, 2020","Transport, Bicycle, conventional, urban, 2020","CH","kilometer"],"inventory_sha256": "b1fe47b1e59e2cae9b870c99dc88c9854d0379996279296de8c6734c1adec2c9","metadata_sha256": "1de637bee8a9d68cca1197288122171cb902f717fc504b2250a44df2e0a39cf3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
       "family": "original conventional bicycle with independently modelled delivery",
-      "fingerprint": "6c883ba06fe4abbf832db5de6bbe9040ad3cb3ab7e72046ceb55c3f521b1d448",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv (four matching two-wheeler inventories, materials and waste rows)",
-        "https://zenodo.org/records/24278693 (records 3082, 3134, 3136 and 3138, version 3.7 cut-off)",
-        "Exact UVEK 2025 native reference units, reference signs and electric-bicycle collection boundary"
-      ],
-      "foregrounds": [
-        {"code": "c755317d828a5a14c776cc2b05d8cfe0","identity": ["bicycle, conventional, urban","Bicycle, conventional, urban","CH","unit"]
-        },
-        {"code": "ea6b0f78d12d32212d367c933c231f92","identity": ["kick scooter, battery electric, <1kW","Kick Scooter, battery electric, <1kW","CH","unit"]
-        }
-      ],
-      "reason": "The reviewed urban bicycle inventory scales the original 17 kg bicycle design to 12 kg and models its own road and sea delivery. The native bicycle stock represents the original model, with end-of-life treatment and both finished-bicycle freight legs included. Subtract those two exact native legs once per reference bicycle. Retain the existing material, manufacturing and retirement inputs and the foreground's separate delivery and amount per bicycle. The original UVEK kick-scooter model uses the same conventional bicycle stock by fraction for the glider and lists road and sea delivery separately. Reuse the same freight adjustment and retain the scooter's separate glider retirement.",
+      "fingerprint": "76b3979753cba7eac587d1d6dbdaf213972c1a87b6be91b7a62465554bb235e4",
+      "foreground_scope_evidence": ["https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv (Swiss kick-scooter glider, freight and explicit disposal rows; urban bicycle and transport rows)","https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (component freight and manufacturing waste)","https://zenodo.org/records/24278693 (records 3082, 3132 and 3133)","Exact read-only ecoinvent 3.7, 3.12 cut-off and UVEK 2025 reference and retirement links"],
+      "foregrounds": [{"code":"ea6b0f78d12d32212d367c933c231f92","identity":["kick scooter, battery electric, <1kW","Kick Scooter, battery electric, <1kW","CH","unit"]}],
+      "reason": "The archived Swiss kick scooter uses the scaled 17 kg conventional bicycle as a glider manufacturing proxy. Use the native bicycle stock to retain manufacturing and factory residues, not used-bicycle treatment. The native stock includes the original road and sea component freight. Cancel those two exact native legs once per stock bicycle because this scooter applies its own road and sea shipment. Preserve the archived glider fraction and its separate Swiss retirement demand. The archived conventional urban bicycle and its transport activity have no separate bicycle retirement exchange. Their ecoinvent 3.7 producer, like 3.12, includes retirement via the global used-bicycle market. The published UVEK companion also omits a separate retirement exchange, but its stock supplier does not provide one. Do not use this scoped manufacturing recipe for the urban bicycle until the retirement basis is resolved.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["bicycle production","bicycle","RER","unit"],"inventory_sha256": "5d8c1ed205f4a4e2d84068ebd01db59167d3e7e9aad097f91f6fd560c0fe7f4e","metadata_sha256": "260f599efbc1c7908e91c6ab400ff6b86af81603b997d71a18e6786900424658","reference_outputs": [[1.0,true]]
         }
@@ -379613,12 +379612,16 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Turning, chromium steel, conventional, average","Turning, chromium steel, conventional, average","RER","kilogram"],"inventory_sha256": "b7c77d4d263c906f9a213cb97b2491fd4d5e5049ed0b92608e71996b844a8eb0","metadata_sha256": "8f12a55ea607709e09b8678ad9432429f521b6640bf4eac7ba78417a1923e5e5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 23},"identity": ["Wire drawing, steel","Wire drawing, steel","RER","kilogram"],"inventory_sha256": "bc366403bbfac1a160f9fcbc96e4c07ed8f19d8524a80947c3017aeca53368de","metadata_sha256": "add6001f16429baaa4742e0fa79992bd38f83c8695268485997e6f30646b7712","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["treatment of used bicycle","used bicycle","RoW","unit"],"inventory_sha256": "5cb0c47e88baf318b8936acc26a494863ba7b5be5ba7727be7849cc2bb45b192","metadata_sha256": "5fb15f9012fdd748842bda15b450ef15e7d18e14d811570721cc2481030dd992","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Disposal, bicycle","Disposal, bicycle","CH","unit"],"inventory_sha256": "e43c4d249816c8b1174a66b36cde7019c67c20d7bdc4c81a46bd85f1186c0674","metadata_sha256": "f6ba14656cb53d9f39f5e086555747529095bbde36380a2d16687b52dc9790ad","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "city bicycle delivery described but absent as a standalone source link",
+      "disposition": "reject",
+      "family": "manufacturing stock does not preserve bicycle retirement",
       "fingerprint": "dbc93921f3d2742f059ae0ea556164b2f9d41514187ee994f22834295dc32fa4",
-      "reason": "Both use the same conventional bicycle design. Native road and sea links correspond to delivering the complete bicycle from Asia to Europe. The source documentation describes delivery, but the selected production and market activities lack a corresponding link. Confirm how complete-bicycle delivery is modelled in the source before substituting.",
+      "reason": "The global market supplies one complete bicycle from regional inventories that both bundle a separate used-bicycle treatment demand. The treatment is dominated by the rest-of-world waste routes. The native conventional bicycle stock supplies the same design but contains manufacturing waste, not retirement of the used bicycle. The original bicycle report models retirement separately and identifies the native road and sea legs as component freight to European assembly. Neither the comparable material bill nor the restored component freight preserves the retirement service. Do not use this as a general whole-bicycle replacement. Evidence: exact ecoinvent 3.12 cut-off and native UVEK 2025 links; https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (section 1.7.3 and Table 1.13); https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=22 (section 1.10 and Table 1.19); https://nexus.openlca.org/ws/files/6228#page=5 (independent documentation of the bundled global disposal model).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bicycle","bicycle","GLO","unit"],"inventory_sha256": "722482f167331384418ff2e4dc8696627d339fc468fe3f11bef71477672ded9d","metadata_sha256": "b5255e029b26ed5290501cbf7afb371e6dca624d916b726b96119a7f2f5b94ba","reference_outputs": [[1.0,true]]
         },
@@ -402740,12 +402743,14 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Turning, chromium steel, conventional, average","Turning, chromium steel, conventional, average","RER","kilogram"],"inventory_sha256": "b7c77d4d263c906f9a213cb97b2491fd4d5e5049ed0b92608e71996b844a8eb0","metadata_sha256": "8f12a55ea607709e09b8678ad9432429f521b6640bf4eac7ba78417a1923e5e5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 23},"identity": ["Wire drawing, steel","Wire drawing, steel","RER","kilogram"],"inventory_sha256": "bc366403bbfac1a160f9fcbc96e4c07ed8f19d8524a80947c3017aeca53368de","metadata_sha256": "add6001f16429baaa4742e0fa79992bd38f83c8695268485997e6f30646b7712","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Disposal, bicycle","Disposal, bicycle","CH","unit"],"inventory_sha256": "e43c4d249816c8b1174a66b36cde7019c67c20d7bdc4c81a46bd85f1186c0674","metadata_sha256": "f6ba14656cb53d9f39f5e086555747529095bbde36380a2d16687b52dc9790ad","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "city bicycle delivery described but absent as a standalone source link",
+      "disposition": "reject",
+      "family": "manufacturing stock does not preserve bicycle retirement",
       "fingerprint": "72dbf45f5792ea06ed803f0f03d0608654c09b7870abac02dae391d4b29447e1",
-      "reason": "Both use the same conventional bicycle design. Native road and sea links correspond to delivering the complete bicycle from Asia to Europe. The source documentation describes delivery, but the selected production and market activities lack a corresponding link. Confirm how complete-bicycle delivery is modelled in the source before substituting.",
+      "reason": "The rest-of-world producer supplies one complete bicycle and bundles a separate used-bicycle treatment demand. The treatment is dominated by the rest-of-world waste routes. The native conventional bicycle stock supplies the same design but contains manufacturing waste, not retirement of the used bicycle. The original bicycle report models retirement separately and identifies the native road and sea legs as component freight to European assembly. Neither the comparable material bill nor the restored component freight preserves the retirement service. Do not use this as a general whole-bicycle replacement. Evidence: exact ecoinvent 3.12 cut-off and native UVEK 2025 links; https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=16 (section 1.7.3 and Table 1.13); https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=22 (section 1.10 and Table 1.19); https://nexus.openlca.org/ws/files/6228#page=5 (independent documentation of the bundled global disposal model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 46},"identity": ["bicycle production","bicycle","RoW","unit"],"inventory_sha256": "0c5d5eefa73740b891d102c25ca4db52819c6482b3c76a8509da36dee11cfb39","metadata_sha256": "35d559d3ee39b1cbfefda6a700381764a391c9ebc8af7a81a93a8826928175c9","reference_outputs": [[1.0,true]]
         },

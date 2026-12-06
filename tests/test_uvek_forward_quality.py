@@ -7963,6 +7963,63 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_bicycle_manufacturing_helper_preserves_the_scooters_separate_retirement():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    key = "bp-276764d654b95632"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (scooter,) = decisions[key]["foregrounds"]
+    glider = {**rule(key)["source"], "type": "technosphere", "amount": 7 / 17}
+    retirement = {**rule("bp-de84221d332291a6")["source"], "type": "technosphere", "amount": -7 / 17}
+
+    def document(owner, *exchanges):
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        return foreground().replace(
+            data=[
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+                }
+            ]
+        )
+
+    original = document(scooter, glider, retirement)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert [e["amount"] for e in parent["exchanges"][1:]] == [7 / 17, 7 / 17]
+    assert parent["exchanges"][2]["name"] == "Disposal, bicycle"
+    assert [(e["name"], e["amount"]) for e in helper["exchanges"][1:]] == [
+        ("Bicycle, at regional storage", 1),
+        ("Transport, freight, lorry, fleet average", -17),
+        ("Transport, transoceanic freight ship", -221),
+    ]
+
+    urban = {
+        "identity": ["bicycle, conventional, urban", "Bicycle, conventional, urban", "CH", "unit"],
+        "code": "c755317d828a5a14c776cc2b05d8cfe0",
+    }
+    rejected = ("bp-a638629702d918dd", "bp-9cb2c0cf964c7b3c")
+    cases = (
+        (document(urban, glider), {key: "outside_foreground_scope"}),
+        (
+            foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 1} for k in rejected)),
+            dict.fromkeys(rejected, "reject"),
+        ),
+    )
+    for doc, expected in cases:
+        before = deepcopy(doc.data)
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert not result.succeeded and result.value is doc and not result.report.changes
+        assert doc.data == before
+        assert {
+            issue.details["rule_id"]: issue.details["disposition"]
+            for issue in result.report.issues
+            if issue.code == "migration.uvek_supplier_quality_blocked"
+        } == expected
+
+
 def test_swiss_videoconference_hours_keep_ordinary_and_certified_electricity_separate():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()

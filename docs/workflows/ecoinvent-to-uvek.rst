@@ -2749,12 +2749,25 @@ original study includes it.
 `Sacchi and Bauer, section II.C.2 and table 16 <https://zenodo.org/records/7788737>`_,
 `Carculator, abrasion emissions <https://carculator.readthedocs.io/en/latest/modeling.html#abrasion-emissions>`_.
 
-The conventional urban bicycle foreground scales the original 17 kg
-stock model to 12 kg and separately accounts for delivery by road and
-sea. A helper uses the native UVEK stock model and subtracts both
-delivery exchanges included in it. This keeps the original foreground
-mass, transport and separate maintenance.
-`Sacchi and Bauer, section II.E and table 25 <https://zenodo.org/records/7788737>`_.
+The Swiss kick scooter (3082) uses the conventional bicycle as a
+manufacturing proxy for its glider. The native bicycle stock includes
+factory waste and component freight, not disposal of the used bicycle.
+The existing helper removes the two component freight exchanges so
+the scooter retains its own road and sea shipment and its separate
+Swiss treatment. It keeps the original glider fraction.
+
+The conventional urban bicycle (3132) and its transport activity
+(3133) are held back. Neither foreground lists bicycle retirement
+separately. The ecoinvent 3.7 bicycle producer used by the authors
+includes the global used-bicycle market, as does the 3.12 producer.
+The authors' UVEK companion inventory uses a stock supplier that
+does not include that service. The fact that the companion also
+omits it does not establish that the source retirement can be
+dropped. Resolve the treatment boundary before reinstating the
+urban-bicycle approval. The general global market and rest-of-world
+producer are rejected for the same missing retirement service.
+`Leuenberger and Frischknecht, section 1.7.3 and Tables 1.13 and 1.19 <https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf>`_,
+`Sacchi and Bauer, original UVEK workbook <https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv>`_.
 
 The photovoltaic polymer inventories specify European 8 bar compressed
 air, a plant-gate organic chemical proxy and Swiss treatment of

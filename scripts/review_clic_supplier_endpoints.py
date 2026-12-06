@@ -14625,18 +14625,17 @@ def reviewed_clic_endpoints():
     }
     bicycle_recipe = "clic-conventional-bicycle-without-delivery"
     bicycle_reason = (
-        "The reviewed urban bicycle inventory scales the original 17 kg bicycle design to 12 kg and models "
-        "its own road and sea delivery. The native bicycle stock represents the original model, with end-of-life "
-        "treatment and both finished-bicycle freight legs included. Subtract those two exact native legs once "
-        "per reference bicycle. Retain the existing material, manufacturing and retirement inputs and the "
-        "foreground's separate delivery and amount per bicycle."
+        "The Swiss kick scooter uses a fraction of the 17 kg conventional bicycle design as a glider manufacturing "
+        "proxy. The native stock includes manufacturing waste and road and sea freight for components, but not "
+        "retirement of the used bicycle. Remove the two freight inputs from that exact stock once per reference "
+        "bicycle. Keep the scooter's own road and sea shipment and separate glider retirement."
     )
     bicycle_evidence = [
-        VEHICLE_INVENTORY_STUDY,
-        "Sacchi and Bauer (2023), section II.E and table 25",
-        TWO_WHEELER_MANUFACTURING,
-        "Exact UVEK 2025 regional-stock and conventional urban bicycle inventories",
-        "Reviewed conventional urban bicycle inventory in CLIC archive 24278693",
+        "https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv "
+        "(Swiss kick-scooter glider, freight and explicit disposal rows; urban bicycle and transport rows)",
+        f"{TWO_WHEELER_MANUFACTURING}#page=16 (component freight and manufacturing waste)",
+        "https://zenodo.org/records/24278693 (records 3082, 3132 and 3133)",
+        "Exact read-only ecoinvent 3.7, 3.12 cut-off and UVEK 2025 reference and retirement links",
     ]
     reviews["bp-276764d654b95632"] = {
         "target": {"recipe_ref": bicycle_recipe},
@@ -14651,7 +14650,7 @@ def reviewed_clic_endpoints():
             "unit": "unit",
             "inputs": [
                 {**_native("Bicycle, at regional storage", "RER", "unit"), "type": "technosphere", "amount": 1},
-                # Cancel the two finished-bicycle delivery legs in the exact UVEK 2025 stock inventory.
+                # Cancel the two original component freight legs in the exact UVEK 2025 stock inventory.
                 {
                     **_native("Transport, freight, lorry, fleet average", "RER", "ton kilometer"),
                     "type": "technosphere",
