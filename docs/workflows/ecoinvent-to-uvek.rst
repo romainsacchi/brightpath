@@ -25946,8 +25946,25 @@ distribution. Fuel use, cooling and allocation differ. The legacy 400 MW
 combined-cycle candidate assumes optimal electricity-only operation and
 does not represent heat coproduct allocation. Fifteen proposed uses of
 that candidate for regional cogeneration are rejected. The separately
-reviewed German plant proxy is unchanged. Seven conventional gas links
-still lack an approved regional supplier.
+reviewed German combined-cycle plant proxy is unchanged.
+
+Fifteen more conventional gas cogeneration links now use native busbar
+electricity from their own country and its high-pressure gas network.
+They keep the positive kilowatt-hours and do not add grid distribution
+or change a separate heat exchange. The native inventories allocate
+different amounts of fuel to electricity. For this batch, the native
+climate scores range from about 57% to 127% of the source scores. The
+water-use scores range from about 4% to 303%. The Great Britain record
+uses a European average efficiency despite using the local gas network.
+These are regional supply matches, not substitutes for a specified
+plant, cooling system, or an impact score.
+
+The Swiss stand-in is rejected for Bosnia and Herzegovina, Colombia,
+North Macedonia, Norway, Serbia, Ukraine and the rest of the world. It
+does not preserve their gas supply, and the native catalogue has no
+matching regional CHP electricity. The South Korean and Taiwanese
+alternatives carry those country labels but both use Japanese gas.
+The existing rejections for those two links are unchanged.
 `UVEK natural gas electricity inventory, Table A2 <https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46>`_,
 `Legacy combined-cycle plant documentation, section 2.3 <https://esu-services.ch/fileadmin/download/dones-2004-nuclear.pdf#page=9>`_.
 

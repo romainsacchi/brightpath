@@ -11754,22 +11754,25 @@
       }
     },
     "bp-032f7b6951e4796e": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AT","cubic meter"],"inventory_sha256": "52e02402eb66d5987d3466a80fd1abb9c3866eb2ad8f990b05b205c7c9ea53cc","metadata_sha256": "034cc8fed5a335dbab93673c0d48651a4a47637344c8212f45297ff8af17815d","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","AT","megajoule"],"inventory_sha256": "282a005e74b7a53bd8925abfe5c82384776b151483454b574ea7d2ec47c82e86","metadata_sha256": "0bfab40d03255ab8e5685e03c2ce1e537c3124c360c653a81659f85c50936013","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","AT","megajoule"],"inventory_sha256": "9399e48ac4119a3d700cff3f2cff1005ca5b087297db5ca181dc09c367a1909f","metadata_sha256": "581fd83230b360672e84e0d655881c51041695d3abe5c27a1caadbaad1f49e11","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "8ec73fc67fe442fcd1753871a6190c89595b352f6e35726bd4bda79c76d4c37b",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "53e10c575f2df49026fc556235ce24b40af29942132f9c9d5082dd6f77564406",
+      "reason": "Use native AT gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record uses a regional net efficiency and adjusts cogeneration by exergy. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 65% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 65%, 62% and 75% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","AT","kilowatt hour"],"inventory_sha256": "1260f95dd25a3d8957f01c725c2214b5c8a0e80266b1a4884ec4134ac1f72cd3","metadata_sha256": "f2ff1af39505cc82d89104d853587f9506e37c1aaa8d638b1da7ed07a8759948","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","AT","kilowatt hour"],"inventory_sha256": "50bd0b2d024c005138b4b8bd57cafcf0cb8909979ff75beb0fb25ce78a09b752","metadata_sha256": "67bd66ff39de10ac019ef640a786d295bde0597c24df049aa1026fb0555469f7","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -65908,22 +65911,25 @@
       }
     },
     "bp-1a06fd01d77125f5": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RO","cubic meter"],"inventory_sha256": "9fc61dc37d0aa176e10f90e76c843e138c03e480fe32a841fe6d9d67d815dd83","metadata_sha256": "327ca89434d2ee0babeb11d04ba782d8f9ea66233afbcafe10432d027798de84","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","RO","megajoule"],"inventory_sha256": "ee53b7ca2c21f10f1515c3acc1e0a93664a03ea10e573884cf06f8055b3e24ed","metadata_sha256": "2518ff0f936b7e2de7eebabf1fda797d16384d8ad73941ded9923b699a6096f8","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RO","megajoule"],"inventory_sha256": "1d43e6cdb6c66e677675b807070cf3d8e33b6a884894d526d5592ce7461b99fc","metadata_sha256": "148757caf3647a19980693ee67e5d2e6169c3141b782dfad87c4548d49deefc8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "db795f347434ac2940c0f2e1d40f353ce2b78b3e6b8740d5a365b94dc7154127",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "bcecc73c100e4bbd62af0c09acd70f8807032e92102668c7f11b93d50c02d3ae",
+      "reason": "Use native RO gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 71% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 71%, 34% and 95% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RO","kilowatt hour"],"inventory_sha256": "2064f22f209378c61d3f6cad7971200a3aa8f10d95691beb274cdfbbe7c4414d","metadata_sha256": "0d4e5fdddfff60a03ccda762bcdba44c2f0fc88707af31dceef99e075e254f4f","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","RO","kilowatt hour"],"inventory_sha256": "c7a8f1f944be5acd1ef0c8a05543ea63b2b6851d5c031a185662bcd23362ccad","metadata_sha256": "b41da41fdec3fb1cfee3631ee98feffc64de63c4624fd4d023bf8a5817355e9a","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -66540,22 +66546,25 @@
       }
     },
     "bp-1a5022a887dce090": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 8},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RU","cubic meter"],"inventory_sha256": "1e7def99b98b4602ab134a523b992217df77f6577a0577a4828e0a10e474fe3f","metadata_sha256": "391b6162547476b6d57d5941a55ab1fee4919e9971c3f2cf93d8553c23a26ae1","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","RU","megajoule"],"inventory_sha256": "8aa540faa7d8eb6f60036dfc37835390f278bcb09eb482fa3daa48cca6b5bcf9","metadata_sha256": "96645b70cc5b89362f1d7d85039e77489f69d2ecc32df12484aa8b0dbb80fd39","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","RU","megajoule"],"inventory_sha256": "a104a297fc0f77ce47018c945eb780a855c6e91c32a2306a6599d292e2b1fb4d","metadata_sha256": "296a611c59d74c63809cec8c282b1ffd9579a2ae36b8fefdd311875b3b53494e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "d76ec770a12f443dc1fe54142f17df81f8b74c2cb93028f42e4ed2928a418542",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "2fa3d3016cc4bcc91756bdfb89da7a17cbd8a2d9d47facc7f179f6cd7e871c8b",
+      "reason": "Use native RU gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 79% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 81%, 11% and 41% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 6},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RU","kilowatt hour"],"inventory_sha256": "0a20aa5d909570e3308f0d311d82c9a162bfadb63f7bce7378191bc05b58f07b","metadata_sha256": "5a3ffc69d9b24a49a1a43cc5fddf55302bbb7e30e7fc6e9441c809379dbcca12","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","RU","kilowatt hour"],"inventory_sha256": "a2ae0e46af2151aad6f0ab246edf3d0562e9777fde3ec748925d784cf1251083","metadata_sha256": "c55c6c7aca9c698389d241e2e62aa3b0d542c8653bd487921bfb05d724ae76f1","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -91500,22 +91509,25 @@
       }
     },
     "bp-24057551e72d9c03": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["market for natural gas, high pressure","natural gas, high pressure","BE","cubic meter"],"inventory_sha256": "148dbcac9aa7bcc04118aa2a9cd8bea72122ff04252d0757d6a12ffeaf4a3629","metadata_sha256": "a660269f70f1e7ac309fb2185a8ab5bc1b9da81c30d635d3cc70c5638e8b4275","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","BE","megajoule"],"inventory_sha256": "5b714b9a247ea17c0c8d4a6c333d204c3ba5b7763143ae0d8df1028b8bcb0aea","metadata_sha256": "0e98fbb5a3c0d90bd639e4e74c0800eb294a874425e346e5d1ff2f8f22ace571","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","BE","megajoule"],"inventory_sha256": "61534a64fa34ed8bcbf93848ceb659dbcf83e5955e4afcc86ebe5604ce9ab114","metadata_sha256": "f790f06682816c13c91f991961cfad1d9e91b8f6f7de7b69116b5d52179052b5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "ce7e0d1c1a19b3a5c58b412938c9c4be6d6d031c0fbf58bfe3e58b9172ffd323",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "7ac47ed22f70f73a043f2cb4fb1d3819c96e8af900c593f4cbebbeaeca2c995b",
+      "reason": "Use native BE gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record uses a regional net efficiency and adjusts cogeneration by exergy. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 62% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 68%, 144% and 146% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","BE","kilowatt hour"],"inventory_sha256": "649c4b9743714230da4433f581cbe5d90dc19d3d6e851732d335f0141e87d57d","metadata_sha256": "d3fa26125f3e4a7f0918425199ad07ea83946a0b192885949bea8b82ce292356","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","BE","kilowatt hour"],"inventory_sha256": "baee4e554f9fc202c52e175e4ff72fdf4417224f9c857fcb8c604f6c37f401ff","metadata_sha256": "c02687faa3ff0e375fd0989cda57e71c9159ae115c23cceb13e47b2e316966cd","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -105388,22 +105400,25 @@
       }
     },
     "bp-2ac3447818eed4bb": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["market for natural gas, high pressure","natural gas, high pressure","SK","cubic meter"],"inventory_sha256": "1f7c48d3af810f4abc33d2d59de89ce01ba26410278ff6977bff5664400a1abb","metadata_sha256": "7bbfa15d62a106d660650da4317c133409dd7ae8529f87b4b09f8ec8b614224d","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","SK","megajoule"],"inventory_sha256": "c22dd8b4395d82b710b3eb3646caa7e21ad9ae69f4332bbcccd0752efa58c460","metadata_sha256": "0bd4213d67ff05f3f8c9397dae60ac9613a6b924ebe0d3bce8b08448330bfc96","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","SK","megajoule"],"inventory_sha256": "fb717a5ec06ab45bc37f5babcb18d9b1454005d956400c9e1adfb12b962c595b","metadata_sha256": "1a7072cf90407daa9996263432734da312bdeee6873ef8fd25c50936849b49b2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "8b18a8a9df1585e7bded5a70caa9ec462579c2d65ea7560bfcd2f526b1024758",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "5de35d9ef7515a71d1c843b3a9d6703b60d2970b1821528486663843cedf7b27",
+      "reason": "Use native SK gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record uses a regional net efficiency and adjusts cogeneration by exergy. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 77% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 75%, 11% and 36% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","SK","kilowatt hour"],"inventory_sha256": "5a3c0ddd32fb894ef5ceaa2b95367b813f84d19de20a8de52d6fc6770a6ab556","metadata_sha256": "eff9fe9675fc8486e011993d254e464c3d1a049865d3e4e368be4e6b70d10f0f","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","SK","kilowatt hour"],"inventory_sha256": "c47e22c2728a5d294eb71246cfd175eecae74af5299291ad092fca4f2a113328","metadata_sha256": "4e885536491191f7e98f9a59fdfdc6da41e4cb461539a3d4f4e30b5526ae02d1","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -184666,22 +184681,25 @@
       }
     },
     "bp-4c539c929c788745": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["market for natural gas, high pressure","natural gas, high pressure","HU","cubic meter"],"inventory_sha256": "af5041c7b321a779912da86d56a9a9279744660b6d3901e10bf0c22af33ea500","metadata_sha256": "46fe77281b3c995f7122e39ab1b60c50877f7e8c8fd6943facf352ddcd952ed2","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","HU","megajoule"],"inventory_sha256": "a99c6e6c4c4746aa69185fd511e17f8ed49697860cd729cbe0eb429e712fb92c","metadata_sha256": "481ffb978edac9204fdca7caa48232c4725e41b73e3cb7fba53fe08254d88e29","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","HU","megajoule"],"inventory_sha256": "3247b885fa73d44e20621dfa799e544113b30be16970e8ebe9c172b749f02225","metadata_sha256": "0f0876b0b3accaec5c5e3bccea16b88d02416fbfae395e0d4ad6545505aace42","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "ceb0f07217301d60b59d0e35b4c6521823940202e9b7784bf4150473efbcf7f1",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "4ec70c31490c33cc46efe613fb504042e44e1f2aa5e8f489b497a57d90bbefd1",
+      "reason": "Use native HU gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 88% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 89%, 40% and 53% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","HU","kilowatt hour"],"inventory_sha256": "862a265db7b3502005211359a28444edec0f329ebf479d5968fb01589ebdede6","metadata_sha256": "3c4c2f1f9cb6aeab2281d612742813460fd65552fb97432492e57ea2e1188089","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","HU","kilowatt hour"],"inventory_sha256": "c0af5a7b723a9e18a5dc4ae0e633e3c461d38886f9a554abf1305bad132276b3","metadata_sha256": "6c38859d3c0c5079814ed24cb207a622048b002186f1de57e1c63371d953fec9","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -209882,22 +209900,25 @@
       }
     },
     "bp-5731df84186fecde": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CZ","cubic meter"],"inventory_sha256": "12373018073721deee8c938074a6ca3dc6bd5e58e4a94d720da74a6fd1104aff","metadata_sha256": "a751bac31cd5f86d886db6a94cc6128e26b99c6ed3bf6c28fe281356bc90d3dd","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CZ","megajoule"],"inventory_sha256": "4ebfd984eb309940437eab3255d4c179f73c457efb967b1f3f86d68c25af700a","metadata_sha256": "61712f9daeb0137930518e5b3aa2820a6505174bf45f67f5ace694cbeec2851c","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CZ","megajoule"],"inventory_sha256": "1e4b41af0bcdb637b54f9ee67e90bf98948d0e1af15a4973312b65b12cf5acbd","metadata_sha256": "b5cd4968f4ebe2735d932d35ad101c9491cb01623b9191c51cee4b89c4ef5c3c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "67002c8b6f3e5b3f01c163996345241c8409739944694c59683a59fa8e5b466a",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "cc0761727c032f81115befb52a568f3a1087d727d660703f110353f8e262c417",
+      "reason": "Use native CZ gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 60% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 57%, 4% and 110% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","CZ","kilowatt hour"],"inventory_sha256": "df9af13b553ee549e9f5edf5e01c63c8803d51c100c28c0fb627ec792a8e5948","metadata_sha256": "98950c7f392e6a299b29cb845f0542e6d1c82d529b6e2651cde38d559878cead","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CZ","kilowatt hour"],"inventory_sha256": "6bc0f9e4ab87a10655bdd128489ea6c18ade6e77c24e8427c25c7e5c4768beca","metadata_sha256": "766b7bb31d53ec9cb915a8d8a7951ca06ec34b5e1cefb46c85317547a2dbf24b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -236339,22 +236360,25 @@
       }
     },
     "bp-62fe1a9e9fa6135d": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","DE","cubic meter"],"inventory_sha256": "55e1a976cbf4b61d6309cf9f2a3ba518d47fa845f1212d2adcae66c4a5ad763a","metadata_sha256": "ef25db4c01d967cf24060fc7e615d9a75903ff3b177b1d20556e4be8dcdfa8b9","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","DE","megajoule"],"inventory_sha256": "d16e69bd141cb847ac16a7e33deb94161d26d65e2a30a4f569277bf02ddd368c","metadata_sha256": "3352db5042c4e7480c63a2993eae2b0eb899f389a65148a4591cd96e91bf157b","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 13},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","DE","megajoule"],"inventory_sha256": "e9f52f43c7dac069474b3e952f8bdbfbc2881377e9e8a46d896bed75c89dd705","metadata_sha256": "c4d210bedfae1d460e8e81e8771e579e2466c77d3e79d0478c9daeaae2ddb038","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "12f51a73b5e4aa80f7dab456df3fc1512041531c5d9e9b96172d0dd4ae44189c",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "83bb8939dfb5c6ae150dd078f31fac188bbfe29ac7922c4fddcbd7efeadb9450",
+      "reason": "Use native DE gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 82% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 88%, 166% and 207% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","DE","kilowatt hour"],"inventory_sha256": "dcf72515d17b2fac1eb2382beeb0dbc010f9dcf662d563f6d98c44f32029cde8","metadata_sha256": "1fdd5a10c4adcd5b97a9346f247d80ea203e6b65d8db508b1753d7a19485da7d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","DE","kilowatt hour"],"inventory_sha256": "6d2b834821d7c167d26c3a1073f93ef01fda24b3974ffdea2c792fc654cb8d50","metadata_sha256": "306d3da952fbb04cb539ee54529317aec7e24c7d682c9c24bbc7b4b037de96e2","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -260259,22 +260283,25 @@
       }
     },
     "bp-6c21189e9b7dfac1": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 13},"identity": ["market for natural gas, high pressure","natural gas, high pressure","GR","cubic meter"],"inventory_sha256": "8f3cb9a3e8408ba265645ca96d159630e27d2868c413c23f0926d2685dfcff9e","metadata_sha256": "a81e0446125238045db300e0ac0894e89f477c3511f9a54e2329e70b12385da1","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","GR","megajoule"],"inventory_sha256": "85a8c349f144734981238cbb2957340b8aeced534380441a4a7176dcae9feafd","metadata_sha256": "747ac6d94a611fc1f444eb591d91f6a87909bb21161624b3bf2ff564ba4c5d06","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","GR","megajoule"],"inventory_sha256": "0837914ba440abb7cf224de71e4e8c606356274ab3c6f66337e270c25fe0cd51","metadata_sha256": "8e6513c1e154d0fa6977de777198c33325e69575d648c883e7753c1f3c754f0f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "0b2ad3291075de65a841caf8242f643370829d861a4e5681bcc312ba810110b0",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "5ac88fc7e4fa96b797666204783fa08e2870a5cb00a582efb3d55e6fc8e43d9b",
+      "reason": "Use native GR gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 119% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 127%, 303% and 277% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","GR","kilowatt hour"],"inventory_sha256": "1bcbbe2203076d97959488bcbb4209e58ad93648fdabf5c4ab80c134a7ca7a74","metadata_sha256": "73c237234253a7c0cf37c93364584ad30f2f2540f3a66f2beb2e59addb4d5aec","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","GR","kilowatt hour"],"inventory_sha256": "3cfd7b4318f3b2350e5453d1f5c9a0273952f99a589c845fd9ecd5b1b3dd80f3","metadata_sha256": "7bd9b0c844559aa2adb3e9fbc61bf3008e839c24da2f44ec7a8707d14be66c37","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -269794,12 +269821,68 @@
     "bp-6fd1f7fa3dfa288c": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "dec4d8e3ec7634b7c016b9987ee3c328706e090b753490a16acef05fbd89c444","metadata_sha256": "e58885a6dab99685dd3dcf51842fa5c70410e6f82766eca4a8d0ac3dd23c4d21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CN","cubic meter"],"inventory_sha256": "61f7d106943138f8b554a2079aa1c46f8443f59c082f424e5c6764516a9db67b","metadata_sha256": "5bece9d1c9db2fe54b2b78dae9fd5ba7684c66ac50362d75f229e52634a775eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","MY","cubic meter"],"inventory_sha256": "f5c1ac81b8661ab0f112f1f70e18329fd84d71e5067a5bdcd2573e83bd09f3d8","metadata_sha256": "fa1552a56cc74eea23c75fd3e57c4b5bef9c4a00cd2e6247f9abd21b73ae6518","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["market for natural gas, high pressure","natural gas, high pressure","BR","cubic meter"],"inventory_sha256": "dd218daf9ca71bb58b1d3aef9355fd03299ce45d8866a61acf6868b08d6c392c","metadata_sha256": "0c40a5bc10a3d040bcf8ea451f35cb44082727454a461a5a07c93f21563bccab","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","BO","cubic meter"],"inventory_sha256": "ad0a827f98a49bd2c2fc62c7479aa935f08bd8fa9b6b6a5a24bebb6deb29c348","metadata_sha256": "e95a3e67cb875d27321b94d0f78933b8359c34ba6fd469cf3da350804d73fa65","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","OM","cubic meter"],"inventory_sha256": "66d532089e8fcc6e1c89f4e78295228a7972f0304896a644e42eee275a21d782","metadata_sha256": "4cb8c331216bcf26530942df9af44a8a9f897c405077944b4c8fa798f8280488","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CH","cubic meter"],"inventory_sha256": "99dc93a914cc2847671c9ffddeb517d06a6a699d56c0242b95c5b32178b5f817","metadata_sha256": "18117ac99686100fe790facf27470382dbc17cfc4e0fae1b0b04bfc6244ea598","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","DZ","cubic meter"],"inventory_sha256": "4ee37a6e0f723dafdf513501b44a5c9734d76d897131cda3d9fce353a1edcebf","metadata_sha256": "855e5e68d5a8db43cb5e7cae98ebba39bdb1b048133b439bd85783aac8815f1f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AZ","cubic meter"],"inventory_sha256": "ff9da2ea249749a4b01240d7ff014a4665aa820c20eee424c1094aecf1589db9","metadata_sha256": "5e59e60215d2783ddcee521b46212f8afbe4c8658b215bc8c76c6678664dad43","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","EG","cubic meter"],"inventory_sha256": "a295eea3872b064a86b675f544820c21c512c18b7432408c176a14c8f2b96a25","metadata_sha256": "fe322c1a1e09e6dbfc47f0807ca266f10d836895112060be6566f80df63319bd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoW","cubic meter"],"inventory_sha256": "6549e031f25b2637c19619a2749e46247e8a15ed372165a23243d83c33b43e60","metadata_sha256": "0643e63694bac886bf7fdad32645738235319324317850a31b2c20947b3c473d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IQ","cubic meter"],"inventory_sha256": "db1962840983dff746a3acfe49828dd379037a0adeddf18d084382fb9c4e8397","metadata_sha256": "96ecacffd095df1ed1175ac46156c8161712e29952cf1ae976e8d7a59019b4e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AE","cubic meter"],"inventory_sha256": "7add0b85128bfcc9bcc4877146ec528fc036737c769b15db148f56fae61c4d95","metadata_sha256": "165e8a8687e57772ffed76aa6759ee7d432479f2161002014f7f9d0f327a87aa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TH","cubic meter"],"inventory_sha256": "fb7132f1fa4a00bc09fb02a18b316b9fc266ca8003c0ca6f7bf46e86a95024e9","metadata_sha256": "5252978d1ab8d9ba4b3d8a91613706bf8f9cee48c686f5e1868acdeaf755da2b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KW","cubic meter"],"inventory_sha256": "2e52f9d91e193e50d30bf94caa56aff4d8ff45edb6ab9c4d834060ee7b51da76","metadata_sha256": "fabaa2e8612f548a1fcd10f5f682b1d4ede43590dc4ce10cd083376bb1c36dec","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","QA","cubic meter"],"inventory_sha256": "d4032c4a040f908444fbe8e04b91db36cdb49f257e15d422558fd903cd0192e3","metadata_sha256": "e4e290af211dfe4b204e2cd2ced4a4a93a8401c443f29cbc5e7909a7a1a4c290","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KZ","cubic meter"],"inventory_sha256": "3ba07134bc500baaa9164b9a15e0261aa4d853fb6ab5aa876621cdd50376e225","metadata_sha256": "282f8bc946b7564809fa175b89224fdf7ba68f0d1a30e7e8fe42e728bdc2037b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","ID","cubic meter"],"inventory_sha256": "c262ddc34b07ec55bbf5c9c58bcf38f44eaa25d0a981043bf6f066b1d4e5219f","metadata_sha256": "fcd9f558862d0053cbf22595fc47fdcbe035eeef0ab7b8a77264b94837b9e2f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TM","cubic meter"],"inventory_sha256": "23adccafccae53723ffd53aadc5efad6943c6ba2876b274db721658619cd823d","metadata_sha256": "ffe6ad9eacdeb4c78b8eb5a2962b4eb1d1cc5162c99d99220c8c63d6f490af9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","LY","cubic meter"],"inventory_sha256": "2062966c5b2a68fd377e9885ac230525de95ccae9b5857dcf90bbfade35c856e","metadata_sha256": "86b243c71f8e7960f1ec16f3a2e9deef8ac55c49bc3b915c4ee50b69a8f60de5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TT","cubic meter"],"inventory_sha256": "bf07c7d0a20a82594d988bf46bdde83454930f5b2279a927f8e0765f4cbcd616","metadata_sha256": "e8fccd8d6b7c7328fe0fdbc82710a2926b60b090361401cb5b4ef3f663e581fc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NG","cubic meter"],"inventory_sha256": "0b51b853a162a4948873e7f6ce35d1808fd28a8ce49ecd3721059f5cc9de06bd","metadata_sha256": "5a08d0dc7b8b6ef9df7e831f21c98e6a216fe49a9e1ba5a7015cf9d7a26f861d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","JP","cubic meter"],"inventory_sha256": "72dccf64a06490e9cc3e7e7e3ad1cb846d3b089906201364c21bb4f19078e8ff","metadata_sha256": "6baa929b9abdee54f6cfe59eaf0f41a47530e881c14ed632556732999f45d551","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","MX","cubic meter"],"inventory_sha256": "18505b80eabebbdb4f5f4d83c361b5ee8b7716125f07e9e0b950e03cea719564","metadata_sha256": "dd5de635bb58ff221dd14063c901aba212ed5ede9ea31870221529bc6a0ef90a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","UZ","cubic meter"],"inventory_sha256": "26ee25bfee570bb61ff6ed48b112d9a8001b45851da81efcf945092a237d86a6","metadata_sha256": "ba0371ecb545409b2f104d50dd5b040ff6647bf3cb98b04f2d6d92ff0efb390c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IN","cubic meter"],"inventory_sha256": "8bcda8085ddb21c24a1865a9e6f152ebd2746a84bb01885559809d8e01201ca9","metadata_sha256": "6b73835278e8b2e87fadbd55650bd19d1ad95418613401d04f5ec7cbb77a89fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","VE","cubic meter"],"inventory_sha256": "004515a3d0f57f37b593826a72fbc4a9ed02db57460a721ee818189364d153a1","metadata_sha256": "1e85cac2f350113f703f0b35e64de7bd345e2332106e29ca72477fd6f797f569","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "fae6dc98e6b0552a4093e57cbdb9868dadf85510a1d8d069c08287f3aabb9ee4",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 72% of source climate change and 184% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from a weighted mix of many national and rest-of-world high-pressure gas networks. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 72% of source climate change and 184% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 36},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "74e5a688d39cc587bc3b6a4919770a5035b066f658a60e64b7b17e66af7b1f9d","metadata_sha256": "fee0ac126aeb96b740b0f67a25c79eba74a39423dda3d8db5c4706fa46179142","reference_outputs": [[1.0,true]]
         },
@@ -283764,22 +283847,25 @@
       }
     },
     "bp-7563d83c85937926": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 17},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NL","cubic meter"],"inventory_sha256": "27995749b1cbf9cf94cc8986722739fb79a2f2ccab513375ca4b913b50d8fb37","metadata_sha256": "18b9f69049dcf2a9828eb262ad86472fe1b36f0a0973fc90e57382addc1a8873","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","NL","megajoule"],"inventory_sha256": "55441018447b5042592b3494ba76082f7158d6a3cdd5b9fea8b98b9398f14cb6","metadata_sha256": "b7becb226a9bfed561d1467bd06c1dc483be87a3a9a5be085c5540373e8d7a32","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","NL","megajoule"],"inventory_sha256": "b0df93ae2e34d4baca99ff53d7c7ae8affc4e550dcdbdcf7665482e87d8cbeb6","metadata_sha256": "429104ed5fe361aeed3f1bb2f6bfa0f77351ca3c75c670a90d26f412f186c49b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "34935214c70853fcbb80f6f62c6aea98f4e510ea6dcdc2ba92c5f2078f3b40a2",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "88e391621a775cb31bc7c3757608786749289864b5ef36371914a116cd9dfa9b",
+      "reason": "Use native NL gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 69% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 74%, 231% and 156% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","NL","kilowatt hour"],"inventory_sha256": "4cf511217edfeb66582c5682c197de3e7f49606c4015ced7fdaca19cdf3e09fe","metadata_sha256": "eca8eb5dae2c8b52e31015d82c9b0544c55e797b176c45bbc72de7719721a45a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","NL","kilowatt hour"],"inventory_sha256": "63b518dd33fa5156401c7e319531bb45e3a23e2703fd6c0488df605837b27db9","metadata_sha256": "746053bd3d5fad67a4f2ead0571b0ba7baff7dbd8f05860c3209876dbefc582e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -296596,22 +296682,25 @@
       }
     },
     "bp-7ac25b7b25f7a03b": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IT","cubic meter"],"inventory_sha256": "0a2c23eae1deb7108b555402d0ada8edb6c9785b2a2f42823e819d337e10fa39","metadata_sha256": "84a36ace597b5261ea4897c2c12f85c9a2ae2181e700d005843e6aeac9299a95","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","IT","megajoule"],"inventory_sha256": "2b759784de5081c3bd00f51c53a92cba80a6ac5b373f3e31944fc36b1d79791c","metadata_sha256": "5f4f8e7b2bab0274cfcb3b4ebb70438e8ee45665e88826254914aa1ceacbfa05","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","IT","megajoule"],"inventory_sha256": "22d1ff8f899b7526253c4068d9c6e6dbe930cfb52d1ccc93c17c1b017bce0062","metadata_sha256": "636e65c7935eb524c7ae9acd6d82c8cbad347e6cd4ebd7abbc20c47be68faa70","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "94764fbd29a7d1a41a7a154075cd784e4b633e5fb313627cb6360eebe26376f3",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "0d8466ce2e628dfd963ed16c36d9d2e9f57f6c7a60031be3405a5a9f4e336340",
+      "reason": "Use native IT gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 67% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 68%, 124% and 98% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","IT","kilowatt hour"],"inventory_sha256": "5b588fbc7397698071762844f1617e375fdf5bf889b2e614ee92f00340e81612","metadata_sha256": "9575ff2688e00501a7b6c580f611efb42dd50571ce51e508275ecc515db33ebf","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","IT","kilowatt hour"],"inventory_sha256": "9b6ec819d12dacadf04a31d03cce77fde7a0f07219ab301bb779b1f628bcc9ce","metadata_sha256": "0730c00819d1a6c138348ac94b025dbf0d8962327cb1777fb996ed1544af8e71","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -346209,12 +346298,16 @@
     "bp-90ea84f854178918": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoE","cubic meter"],"inventory_sha256": "db203f58f9852d04bd24af69282f8e23b7595d83ded37ab376988a44a792fab1","metadata_sha256": "8bd823a46c73e46811dcf7527a48d0e08a2ac2f1503ca70fe852faabf7f5cf89","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "781b4d3dbd681c0c12012b97de2a14f717f3aef3afd383d43f71b294b553417a",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 60% of source climate change and 166% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the RoE high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 60% of source climate change and 166% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","MK","kilowatt hour"],"inventory_sha256": "f42729ad7cc3b5a424066f09a42bae6f9d12174751cfd91db2a0c2f0a2804e60","metadata_sha256": "76c8c95f07eb4c8acfd5a81450cde3f99b64d45fdbca4431a1bd23b09f4630c5","reference_outputs": [[1.0,true]]
         },
@@ -399480,12 +399573,16 @@
     "bp-a8519fa3de1bda81": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NO","cubic meter"],"inventory_sha256": "9cf080c028bee6ebf924d9422d21c575b4598f0e007b7ca98741351f034e6865","metadata_sha256": "418d5a82cac895692be64a435f9e2e181e47b343bf9e505e757e7cc58cfe1477","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "b7cd4960b3b575a973e53137308b3378214a86ec5aad8c4cba48aee46c7632d7",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 87% of source climate change and 181% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the NO high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 87% of source climate change and 181% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","NO","kilowatt hour"],"inventory_sha256": "9c7435952e2c8fec2a76074c66864bb7b2c449d10fa559e1d3299ae912468300","metadata_sha256": "115172e333c2329c90f98c6af902021ce379cb6df95485b2286d2959fac50510","reference_outputs": [[1.0,true]]
         },
@@ -448864,12 +448961,16 @@
     "bp-be19a4ec94b69676": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoE","cubic meter"],"inventory_sha256": "db203f58f9852d04bd24af69282f8e23b7595d83ded37ab376988a44a792fab1","metadata_sha256": "8bd823a46c73e46811dcf7527a48d0e08a2ac2f1503ca70fe852faabf7f5cf89","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "ceff8147c1133abe1d918f9a128a9dddc00f2ce98e75afaf9f00c98e35b80a66",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 50% of source climate change and 138% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the RoE high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 50% of source climate change and 138% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","RS","kilowatt hour"],"inventory_sha256": "04b4608d7165186110e262b2b4e20d5663c87c72c54767221948706e800daa75","metadata_sha256": "348fd8ed9038be6a384d4cac290331dc611895d37056436c28caf47f73766077","reference_outputs": [[1.0,true]]
         },
@@ -455280,22 +455381,25 @@
       }
     },
     "bp-c0a459f06b4191ac": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IE","cubic meter"],"inventory_sha256": "86784186b6fad64ce7d8ab1b944c323ecb6428ab6b3fb00bc1f79103ea71239b","metadata_sha256": "2087118d53dd8d7d5357d91f15f25c826cf67ee10109e03d58f4502d9cd17988","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","IE","megajoule"],"inventory_sha256": "a2756e43e658a2ef4382994f4c8426a4366b281657a1acc895743f1022e7163b","metadata_sha256": "031e57e49887abd36b3f1366657fbeb2d8d52df486d97b34b21d3bb9a405903f","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","IE","megajoule"],"inventory_sha256": "e4c16250ccd2c30894d0ab39480ffff61154d15ad5f7864ff582b236433002c2","metadata_sha256": "e3b33452ee134205402978ab920b39bffa5c09f5a0d468167d0c44c5a06fed61","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "eeee871d7b77173cca2f9e7ed3ce2791ec58ede915fa103e193544c2c4a266f3",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "b64f20e9d4061c7be8cb56cd6feeb5825fa9de5e6561ed01c525118b227f36f8",
+      "reason": "Use native IE gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 86% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 90%, 148% and 232% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","IE","kilowatt hour"],"inventory_sha256": "8ddbe8d35245f9730a9a1738229f5f48a14b32c973352419862e2a91d9bd7beb","metadata_sha256": "c5a8ced35a16490526cf768d7e3b34087d10abfda0f7cf5c85dc2415268c28a8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","IE","kilowatt hour"],"inventory_sha256": "b7f04185c502bc0071afd4b30cded0b501ef752aa3cd313a00f4f25e0bb419b3","metadata_sha256": "448e63d33f807511312ba6d6e80dc0c753d715341401b80a4d46b0503a6ce632","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -469513,22 +469617,25 @@
       }
     },
     "bp-c6a55091443d1fbe": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","ES","cubic meter"],"inventory_sha256": "7584d33a92164ad93cd85a2ee3f5733142745601770315b8ad285ec7f400b8d4","metadata_sha256": "a80d1b9820bdedc4ca632beabb3a55890f24637811d85a136367daf14a5c431a","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","ES","megajoule"],"inventory_sha256": "5df8315c83b0238bbdb4d1e516033313eba1caa144194a829dc27de8eabeec0b","metadata_sha256": "9bda05e36e5aec65ce7b102e517a14c415c8301f1b88a38412e06c68789ad777","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","ES","megajoule"],"inventory_sha256": "16c9f9354bf0186c06378d97e13024d16e14f688c76949cbc1b250fc99fee53d","metadata_sha256": "4bcfe8e9d5ad05c2daf2b9ac470e309a3d9575b118e0d95599479be0d1456fc9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "b43881385f0f2151f5d696401e3b7b0092b4f5d6264a7c02d3a59b9d1086fee6",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "a6bd3fa81b2ed9687ea3bb811efc57da5a216c3aef0ab74f44c95bdab16a1d96",
+      "reason": "Use native ES gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 88% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 92%, 222% and 142% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","ES","kilowatt hour"],"inventory_sha256": "df975d969aa84b4bbb1b38ff1835f92c97219437f370569714f8fc0296b230b1","metadata_sha256": "40ebcce897e030426ceb28ac028f566916e445a3e11904f1bddd1c9d68d9818e","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","ES","kilowatt hour"],"inventory_sha256": "ef5ed771a64512a55f41d512a8adbb126fc87838cb23e82a749416566db50194","metadata_sha256": "3d1310916fa330b319edd9b0bd960766b444fc44d692eb3242e7004b1bb2afbc","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -503298,12 +503405,16 @@
     "bp-d6163282d33f23c0": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CO","cubic meter"],"inventory_sha256": "0616c4990101bebfda4701881ab343c860bf2621395888e259d8e8324ea013eb","metadata_sha256": "41d78a6abc2983cbf4870d04706a9bf507722941ced0a5704eebca92e22d69e5","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "b3ab16268c02542710f4242edfff670eb26f29293279b1bb6d3ad3610402f5c5",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 92% of source climate change and 226% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the CO high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 92% of source climate change and 226% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","CO","kilowatt hour"],"inventory_sha256": "d4056c81c803fe8f41101da8094d6e86cf422f86ba1c194167774f8a80bc3bd3","metadata_sha256": "b5be0e1de723a646313ae592213156135d43753fe410cb7f7f1bf8d088e1f8d2","reference_outputs": [[1.0,true]]
         },
@@ -508543,22 +508654,25 @@
       }
     },
     "bp-d83fc103c1c8ad54": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","FR","cubic meter"],"inventory_sha256": "391f030fcd8144664f20c13762dff7a4dd12ed8f1e43796672ebb1517070c54b","metadata_sha256": "eb4ae20c1c1be29bb0452e7c99407fc55f363c476c4d170dab0da43f1b52cdea","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","FR","megajoule"],"inventory_sha256": "a81b551fa76009804a43ba4928c6e3207bfca497bb6960c9e5dbf18b77ee7dfb","metadata_sha256": "76eb78ae06dbc6fa9d9a6eb6d6f4afac12cec327e63356e542be5464caecb05d","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 19},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","FR","megajoule"],"inventory_sha256": "cacb9c7ebdd7763c1dc33eb7221fe5bbd83870ecfda99cbf3a64cf5971b02939","metadata_sha256": "9c4f11240e8e52b1e7eb08f32341ce022ee422e4ffdf03506bf32db79166cc27","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "b9a9ad5e07ca62c6d45998aca0d964c8c2cdf6db90aaac164d2ab15193b32b4b",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "a43eb5536e262ca0dd66b1804bc7988dca923a7282e398199392f07e9afb32ec",
+      "reason": "Use native FR gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record gives a regional net electrical efficiency without stating an explicit exergy adjustment in this dataset. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 59% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 62%, 163% and 115% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","FR","kilowatt hour"],"inventory_sha256": "59f10e8720877fce785fde82a954aee22871c02d0b990542b763281ef6461042","metadata_sha256": "e3955e843691a3f8701b236f2a15dc8f668ba843d58780c687d3c38678aeee22","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","FR","kilowatt hour"],"inventory_sha256": "2797b829d28fd557a178843b430158de060c65d45536398e0e3c3ed8fbdecd66","metadata_sha256": "0c24e76ddf9db105e122d24125f8e043b04e4af782301f755993eacc00b54318","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -522965,12 +523079,16 @@
     "bp-de78fd1ed82f91d0": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoE","cubic meter"],"inventory_sha256": "db203f58f9852d04bd24af69282f8e23b7595d83ded37ab376988a44a792fab1","metadata_sha256": "8bd823a46c73e46811dcf7527a48d0e08a2ac2f1503ca70fe852faabf7f5cf89","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "41d5d3be5570d41d6cfe5b4008d8a4a897fbd619b0149d4cc12d84ca8433652f",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 42% of source climate change and 116% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the RoE high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 42% of source climate change and 116% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","UA","kilowatt hour"],"inventory_sha256": "d8cb84cca20f9d656cbfa13898395a4892f492a4c20e417d8a60bc166c26d1e7","metadata_sha256": "221123647656a9e507a7d26993ba495c0cdea4c4d2570e9060c5df541f136525","reference_outputs": [[1.0,true]]
         },
@@ -559133,17 +559251,19 @@
     },
     "bp-ee8a4c767018b14a": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","KR","kilowatt hour"],"inventory_sha256": "33065d413b9a69285c6aab6af5f4aa085cb507526d5d1efda4cf302752b25668","metadata_sha256": "cdaa9bb9cdf0aaf0d1f3963c46b7a21097ea1b08836012fcf5a1f75a76c7297b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","KR","megajoule"],"inventory_sha256": "16468274952c59e51108ba877b6db16fa743ef6c8edbf2a6d1f3c4371b1c28ec","metadata_sha256": "b4f9e0ec7157599650d57e8c66937f3a28bc857e7bad0f53a106ac5e621502ef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","JP","megajoule"],"inventory_sha256": "aab256c8f3f7815798571ab7737f9e99fb0c0e2649fb10eec9bfbf573b828f7b","metadata_sha256": "2b10ef04fdfafbd228823a21ea44e5d4c3e0fd151559a483391d7ff4e03a9f20","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KR","cubic meter"],"inventory_sha256": "a76e5536d96e760569934b69cb29fa2bf22e636ff75ac5c1aea47644b2830cdc","metadata_sha256": "30d732fc7ba9809dd06d7363c3a84039c5994fc91f621240ef74c336ce840821","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
       "family": "gas plant fuel supply geography",
       "fingerprint": "d4a3c5c27789afa3f368464a6a56f411a7173ee3b80a51262984dd655795eb0b",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour. A subsequent check of the exact KR-labelled CHP alternative found that it takes high-pressure gas from Japan, not the source market in KR. It is not a regional gas substitute. The original Swiss candidate remains rejected. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","KR","kilowatt hour"],"inventory_sha256": "f08cd8a965c444f8d39e47184906b72a8cb15cadd84aaa101633af98ac92ece5","metadata_sha256": "ed2c915cbfd8551dc6b905b0da887e8c7ccef670ca3accdc9c44fb05465aa3fd","reference_outputs": [[1.0,true]]
         },
@@ -568417,12 +568537,16 @@
     "bp-f213645e93d8945d": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoE","cubic meter"],"inventory_sha256": "db203f58f9852d04bd24af69282f8e23b7595d83ded37ab376988a44a792fab1","metadata_sha256": "8bd823a46c73e46811dcf7527a48d0e08a2ac2f1503ca70fe852faabf7f5cf89","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "conventional gas cogeneration lacks a reviewed regional supplier",
+      "disposition": "reject",
+      "family": "unavailable regional gas cogeneration cannot use Swiss plant",
       "fingerprint": "916029364f07cd8eba9e332c5870bc6f071c7045a6221bf90dd83c08cc815b92",
-      "reason": "The Swiss native candidate preserves conventional gas cogeneration and generator-busbar electricity. No exact same-country native CHP electricity entry exists for this source region. The Swiss gas network and regional efficiency should not be inherited without checking them against the source fuel and heat allocation. The native supplier gives 60% of source climate change and 163% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
+      "reason": "The source supplies busbar electricity from conventional natural-gas cogeneration and draws fuel from the RoE high-pressure gas network. The Swiss candidate supplies CHP busbar electricity but uses the Swiss gas network and its own net efficiency and heat allocation. No matching UVEK country or rest-of-world CHP electricity record represents this supply. Reject the Swiss candidate for unrestricted use. Do not substitute a grid mix or an electricity-only plant. Screened comparison: the native supplier gives 60% of source climate change and 163% of water use in the EF 3.1 screen. These are not impact-equivalent results. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier screen. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP data, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","BA","kilowatt hour"],"inventory_sha256": "d31b5d84b879feaa15bd4f63ef7e287c8efbe6c3de8f376f99cd101ff74a9f55","metadata_sha256": "34e49f791c1572e8ca9644ced4e013c5e37907e36263d818b1ca624336e8f0f1","reference_outputs": [[1.0,true]]
         },
@@ -578630,17 +578754,19 @@
     },
     "bp-f68849912b5096ec": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","TW","kilowatt hour"],"inventory_sha256": "0b8a67bec51058c01608c8d027e2aed1bccdd2d243c07838131155dd2eca2e96","metadata_sha256": "7a71c224b79d972fc039e01284745970bddfa383aed1687728bb3835011f9d3e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","TW","megajoule"],"inventory_sha256": "1fc9ab550065a30783c60d653ae36c4abb0a690c30f61b1248756c9fcd9bf44a","metadata_sha256": "79e4151761733a045d338af5ca73da1d18f4ab98c9ba42d3cc000be99ba8e695","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","JP","megajoule"],"inventory_sha256": "aab256c8f3f7815798571ab7737f9e99fb0c0e2649fb10eec9bfbf573b828f7b","metadata_sha256": "2b10ef04fdfafbd228823a21ea44e5d4c3e0fd151559a483391d7ff4e03a9f20","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TW","cubic meter"],"inventory_sha256": "a2fa562b88bfcad9c1632c4fb2809fbba2e1717887811076652f84c5af7adee2","metadata_sha256": "b1f54d8f01896a888ba3f35a32e656c384ce90852bbce3ea2ffa9d05dee17c86","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
       "family": "gas plant fuel supply geography",
       "fingerprint": "204f0e76ed9aa73100752630661c5810fad8d5c1db34093312c50e76d30950cd",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour. A subsequent check of the exact TW-labelled CHP alternative found that it takes high-pressure gas from Japan, not the source market in TW. It is not a regional gas substitute. The original Swiss candidate remains rejected. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","TW","kilowatt hour"],"inventory_sha256": "5f649c69320ca1d1583689213106f2b2e68da6af8ead6f359f7c22640b124247","metadata_sha256": "b5e0d9c150aa2889670ef5712817d697a053bb669f2edd88e5bb758d099e2e49","reference_outputs": [[1.0,true]]
         },
@@ -587007,22 +587133,25 @@
       }
     },
     "bp-fa3d5970ad751971": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["market for natural gas, high pressure","natural gas, high pressure","GB","cubic meter"],"inventory_sha256": "8b076875d71178f7c7d1ab5b3d4a9915a66dd13c6e1f570593a65703cd44383c","metadata_sha256": "10cab2dc44faef575736d0bd8aa9af9b122b676b7dbaf6be74585fc1817b7e86","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","CH","megajoule"],"inventory_sha256": "eec225810348c3a58672a33a3f67152e3ed512b3666928463b509a2c6026df70","metadata_sha256": "02059d6660b597ca09483c889cbee6802fe9289b827865cc913f32fa6c08685f","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 3},"identity": ["Natural gas, burned in power plant or heat plant","Natural gas, burned in power plant or heat plant","GB","megajoule"],"inventory_sha256": "49f9d77344c25a71a233f5cedcc27e212097130418ff6cc4d1ab3aa061705b3a","metadata_sha256": "705b93d718861e64b1c138057935be6871896eb925602ccfbf1b6993adca1892","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","GB","megajoule"],"inventory_sha256": "855797b397c0b332ccb454d7f7c9def114d9c8b5d6311416007e9cb865370236","metadata_sha256": "c239364ea14b294433b87dc75c34b7eed233cb4da4716e76296156dc26f6870e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "gas plant fuel supply geography",
-      "fingerprint": "0713a31347ebd912eea1fe11ee364774a0f3887d0669ec0e1f31b096a649331b",
-      "reason": "The source models conventional gas generation with gas supplied for its specified country or subregion. The UVEK plant uses a different country’s gas network and its own average generation efficiency. Both the regional fuel supply and conversion basis would change per kilowatt-hour.",
+      "disposition": "keep",
+      "family": "same-country electricity from conventional gas cogeneration",
+      "fingerprint": "f769da66ec0f91f2dc2e1ab1c6b7461115bb6c05d73a8b15f7395a16b0098331",
+      "reason": "Use native GB gas cogeneration electricity instead of the rejected Swiss candidate. Both provide one positive kilowatt-hour at the generator busbar from natural-gas cogeneration, use a 100 MW infrastructure reference, and take high-pressure gas from the corresponding national network. The source specifies conventional plant operation and the target represents regional CHP efficiency, not the same individual plant. The UVEK record uses an ENTSO-E efficiency with an exergy adjustment because regional efficiency data are incomplete. Fuel origins, useful heat allocation, cooling and stack assumptions differ. The native inventory assigns about 88% of the source gas energy per electrical kilowatt-hour. In the 16-category EF 3.1 screen, the native climate, water-use and land-use scores were about 92%, 152% and 245% of the source scores. This preserves the supplied electricity function and region, not the impact score, grid delivery, a separate heat product or a particular cooling technology. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 electricity, fuel and plant records and a read-only EF 3.1 comparison. | https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf#page=46 (country CHP, Table A2).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 5},"identity": ["heat and power co-generation, natural gas, conventional power plant, 100MW electrical","electricity, high voltage","GB","kilowatt hour"],"inventory_sha256": "bf54892584579c98eb0e1890b488a7cbd2ba5a0177f9da9cbd31db9a7ab369c2","metadata_sha256": "d5e92960238aa4bccba69018a07504a1e635b452c61263232a2f4d488641ab1e","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","CH","kilowatt hour"],"inventory_sha256": "949664631d328093c301de660f1c70b5c8863e35644d870b00837271de6d3425","metadata_sha256": "70ec64fa06132d964dd6355125a089eba5da2736f47e32eed80761d2211edb27","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at CHP power plant","Electricity, natural gas, at CHP power plant","GB","kilowatt hour"],"inventory_sha256": "d9205818a36a582758d0bb413c7121d9be696e02f9ea8ca9363d750bfb5a12fa","metadata_sha256": "f19ac26ef5426bf93fc218875f065354b389dfce6794b73580f3938f5301a6e6","reference_outputs": [[1.0,true]]
         }
       }
     },

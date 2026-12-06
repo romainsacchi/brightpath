@@ -5947,9 +5947,17 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
     rejected_ids = sorted(
         key
         for key, v in decisions.items()
-        if v.get("family") == "combined-cycle CHP cannot use legacy electricity-only plant"
+        if v.get("family")
+        in {
+            "combined-cycle CHP cannot use legacy electricity-only plant",
+            "unavailable regional gas cogeneration cannot use Swiss plant",
+        }
     )
-    assert (len(approved_ids), len(rejected_ids)) == (4, 15)
+    rejected_ids.extend(("bp-ee8a4c767018b14a", "bp-f68849912b5096ec"))
+    assert len(rejected_ids) == 24
+    expected_locations = set("AT BE BG CZ DE ES FR GB GR HR HU IE IT NL PT RO RU SI SK".split())
+    assert {rule(key)["source"]["location"] for key in approved_ids} == expected_locations
+    assert all(decisions[key]["confidence"] == "medium" for key in approved_ids)
     sources = [rule(key)["source"] for key in approved_ids]
     original = foreground(*({**s, "type": "technosphere", "amount": 3} for s in sources))
     before = deepcopy(original.data)
@@ -6185,7 +6193,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-cc07691346d6fb0b", "reject", id="airport-construction-omits-lifetime-services"),
         pytest.param("bp-0f4ea044d8ad1b29", "reject", id="low-voltage-cogeneration-to-utility-busbar"),
         pytest.param("bp-5e7c6b4a20944271", "reject", id="subzero-cooling-to-chilled-water"),
-        pytest.param("bp-f213645e93d8945d", "pending", id="foreign-gas-cogeneration-to-swiss-power-plant"),
+        pytest.param("bp-f213645e93d8945d", "reject", id="foreign-gas-cogeneration-to-swiss-power-plant"),
         pytest.param("bp-c6fff7eac5f8eadc", "reject", id="liquefied-gas-target-omits-tanker-freight"),
         pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
         pytest.param("bp-5f47a79a76605ea6", "pending", id="regasification-and-seasonal-storage"),
