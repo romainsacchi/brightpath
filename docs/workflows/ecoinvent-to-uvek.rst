@@ -1642,6 +1642,19 @@ own energy recovery and residue handling. The published masses and
 separate equipment and paperboard waste exchanges are kept.
 `Published CLIC archive, records 1370 and 1622 <https://zenodo.org/records/24278693>`_.
 
+For the same 5 kW inverter, the original manufacturing table and its
+native UVEK counterpart identify the two fuel demands as combustion
+energy, not useful heat. Restore the Swiss light fuel oil and German
+natural gas combustion suppliers without scaling the recorded megajoules.
+The native counterpart also confirms the large electrolytic capacitor and
+the European factory-gate LDPE film. Keep the recorded masses and separate
+freight. The original table splits the purchased packaging between
+corrugated board and folding boxboard, then sends their combined mass to
+municipal incineration. The archive combines the purchase into one
+corrugated-box row and calls the disposal generic paperboard waste.
+Those two exchanges remain open.
+`Tschümperlin et al., Table 3.2 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=10>`_.
+
 The 200 kW depot charger also discards its wooden packaging and
 reinforced foundation. The packaging mass matches ABB's wood quantity
 after the documented charger and lifetime scaling. The native Swiss
@@ -9354,11 +9367,17 @@ treatment system. These data help identify a small candidate helper.
 Approval still needs quantified drying and scrubbing inputs, wastewater
 and direct air releases on a compatible production basis. Delivery
 needs its own evidence if included in the supplier model.
+The Ghent Duplo permit distinguishes shared cooling water from the
+site's treated production and cleaning wastewater. It gives discharge
+limits for the site, not measured discharges for chlorosulfonic acid.
+Dividing those limits by the acid line's rated output would not give a
+product inventory.
 `BAT4EVER source workbook, 0.Precursors rows 211, 236, 258 and 281 and 3.Anode materials row 170 <https://zenodo.org/records/12724733>`_,
 `PVS Belgium, commercial chlorosulphonic acid <https://www.pvschemicals.be/products/>`_,
 `East Flanders, Ghent plant permit, pp. 2–3 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=b08643e0-6b04-4ff6-993e-3133e36dd047#page=3>`_,
 `Kutch Chemical Industries, Form 1, section 11 <https://environmentclearance.nic.in/writereaddata/modification/PreviousTOR/11042016ET4TIB60Form-I.pdf#page=39>`_,
 `Sree Rayalaseema, 2009–10 annual report, p. 11 <https://www.srhhl.com/wp-content/uploads/2024/07/srhhl-ar-2009-10.pdf#page=11>`_,
+`East Flanders, Ghent Duplo permit, pp. 16–17 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=947db14a-3562-4cda-84ef-18721e9784ea#page=17>`_,
 `Daqing Haoqing expansion assessment, Table 3.2-1 <https://13188632.s21i.faiusr.com/61/2/ABUIABA9GAAg1LGLoQYog4zB7gI.pdf>`_.
 
 The BAT4EVER polyvinyl acetate inventory uses European factory-gate vinyl

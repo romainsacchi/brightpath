@@ -9996,6 +9996,42 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, re
     )
 
 
+def test_clic_five_kw_inverter_restores_published_manufacturing_suppliers():
+    cases = {
+        "bp-4458360e03e22566": (0.361, "Light fuel oil, burned in industrial furnace 1MW, non-modulating", "CH"),
+        "bp-f7dd94e542cba21d": (5.72, "Natural gas, burned in power plant or heat plant", "DE"),
+        "bp-9631689d95e48031": (0.412, "Capacitor, electrolyte type, > 2cm height, at plant", "GLO"),
+        "bp-1b65914b2f33ba7b": (0.0184, "Packaging film, LDPE, at plant", "RER"),
+    }
+    old_background = BackgroundContext(TechnosphereProfile("ecoinvent", "3.9", "cutoff"), BIOSPHERE)
+    context = InventoryContext(FormatProfile("brightway_excel"), old_background)
+    suppliers = [
+        {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+        for rule_id, (amount, _, _) in cases.items()
+    ]
+    identity = {
+        "name": "inverter production, 5kw",
+        "reference product": "inverter, 5kW",
+        "location": "RER",
+        "unit": "unit",
+    }
+    data = [
+        {
+            **identity,
+            "code": "clic-d16950406f414f11a5c78bc7109c8ddc",
+            "exchanges": [{**identity, "amount": 1, "type": "production"}, *suppliers],
+        }
+    ]
+    original = deepcopy(data)
+    source = InventoryDocument(data=data, context=context)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(source, TARGET, provider, policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    assert {(e["amount"], e["name"], e["location"]) for e in result.value.data[0]["exchanges"][1:]} == set(cases.values())
+    assert source.data == original
+
+
 @pytest.mark.parametrize(
     "rule_id,version,alternative_index",
     [
