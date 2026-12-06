@@ -1040,6 +1040,22 @@ def test_specialized_sludge_disposal_does_not_use_generic_raw_sludge_treatment(r
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id, amount",
+    [
+        pytest.param("bp-fbe3d33c06a2b691", 2, id="sorted-paper-delivered-to-paper-mill"),
+        pytest.param("bp-d85dde662428c3ff", -2, id="decommissioned-road-with-material-haul"),
+    ],
+)
+def test_market_helpers_cannot_add_unverified_second_freight_leg(rule_id, amount):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
