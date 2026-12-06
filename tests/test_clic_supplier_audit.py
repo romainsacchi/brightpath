@@ -107,6 +107,23 @@ def test_archive_migration_uses_published_code_only_when_the_snapshot_has_no_cod
     assert snapshot["code"] == "original-import-code"
 
 
+def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
+    exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
+    dust = exclusions[("bp-434f170fb4106a3a", 2041)]
+    assert "archived 3.7 market" in dust and "migrated 3.12 market" in dust
+    assert "Chromium VI and arsenic" in dust
+    gas = (
+        ("bp-e5c0f91e3ad85dad", 4326),
+        ("bp-d072bb271c449f54", 4335),
+        ("bp-ffaef0670fe0ba5c", 4350),
+    )
+    (shared_reason,) = {exclusions[key] for key in gas}
+    assert "cover delivery" in shared_reason and "gross or net unspecified" in shared_reason
+    extractant = exclusions[("bp-7ef361e0dafa8736", 4781)]
+    assert "P507 extractant" in extractant and "separate kerosene" in extractant
+    assert "no verified supply for its two main feedstocks" in extractant
+
+
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):
     rule_id = "bp-30a490e8e65d619a"
     resource = audit.load_uvek_technosphere_resource()

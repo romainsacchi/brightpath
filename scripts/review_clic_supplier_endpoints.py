@@ -26,13 +26,12 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-434f170fb4106a3a", 2041): (
-        "Wulf Table S3 explicitly sends unalloyed electric-steel dust to landfill, and the exact migrated "
-        "3.12 market now uses landfill only. The published waste has no measured moisture or metal content. "
-        "Switching to the native Swiss 15.4%-water dust treatment at the recorded mass more than doubles "
-        "the screened carcinogenic and non-carcinogenic toxicity scores, driven by chromium VI and arsenic "
-        "releases to surface water. Normalising the dry mass does not close the gap. Review the waste-specific "
-        "release assumptions and separate collection before reusing "
-        "the available landfill approval."
+        "Wulf Table S3 sends unalloyed electric-steel dust to landfill. The archived 3.7 market also "
+        "includes clinker co-processing, whereas the migrated 3.12 market uses landfill only. "
+        "The published waste has no measured moisture or metal content. Switching to the native Swiss "
+        "15.4%-water treatment more than doubles the screened human toxicity scores at the recorded mass. "
+        "Chromium VI and arsenic releases to surface water drive the change, which dry mass normalisation "
+        "does not close. Review the waste-specific releases, moisture and separate collection before reuse."
     ),
     ("bp-656e502f8a1766b9", 3885): (
         "The BAT4EVER wastewater workbook specifies a polyacrylamide flocculant but not concentration, "
@@ -98,11 +97,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "while the native candidate assumes 15.4% water. Its arsenic release to surface water drives a large "
         "toxicity difference that does not come from collection freight. Establish the dust moisture and "
         "regional leaching basis before extending the landfill approval."
-    ),
-    ("bp-434f170fb4106a3a", 2041): (
-        "Wulf Table S3 identifies unalloyed electric-steel dust for landfill. The archived 3.7 market also "
-        "includes a clinker co-processing branch, and its landfill treatment models nearly dry dust. "
-        "Reconcile that boundary and moisture basis before applying the Swiss 15.4% water landfill proxy."
     ),
     ("bp-cc620f28c2eab956", 4511): (
         "Zhang et al. Table S1 identifies the generic organic purchase as a flotation foaming agent. "
@@ -278,6 +272,13 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The positive calcium chloride purchase has its own approval. The remaining row is a substitution credit "
         "for recovered calcium fluoride and needs the displaced grade and mass basis."
     ),
+    ("bp-7ef361e0dafa8736", 4781): (
+        "Lee and Wen Table 2 and the RAWCLIC source workbook use modified phosphoric acid as a proxy for "
+        "P507 extractant. The native 85% acid approval covers actual phosphoric acid purchases, "
+        "not this organophosphorus extractant. The Luoyang design provides a production material balance, "
+        "but the exact UVEK catalog has no verified supply for its two main feedstocks. The published dose "
+        "does not establish the purchased formulation. Keep the amount and separate kerosene purchase unchanged."
+    ),
     ("bp-6d6bd5e2524913cf", 4951): (
         "The published RAWCLIC Sr workbook (PR1_SrCO3_GLO, rows 27 and 33) specifies a 0.5 kg substitution "
         "credit against the global sodium sulfide market per kilogram of strontium carbonate. The market "
@@ -313,9 +314,10 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
             ("bp-d072bb271c449f54", 4335),
             ("bp-ffaef0670fe0ba5c", 4350),
         ),
-        "The three RAWCLIC alumina workbooks use 40.6 MJ per cubic metre to reproduce IAI survey energy. "
-        "The existing high-pressure gas suppliers cover the delivery function in all three regions. "
-        "Resolve the gross or net basis of the shared IAI survey energy once for all three inventories.",
+        "The global, Oceania and Russia/Other Europe alumina volumes reproduce the IAI survey energy "
+        "at 40.6 MJ per cubic metre. The existing high-pressure gas suppliers cover delivery, but "
+        "the published survey form and report leave gross or net unspecified. Resolve the shared "
+        "energy basis once before conversion to UVEK net megajoules.",
     ),
     **dict.fromkeys(
         (("bp-1d21220403ae07ee", rid) for rid in (4332, 4338, 4343, 4348, 4353, 4357, 4361, 4366)),
@@ -438,16 +440,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The tungsten concentrate workbook records 24.57 kg of untreated wood disposal per kilogram of "
         "concentrate alongside a separate particleboard input below 0.001 cubic metre. Confirm the origin "
         "and quantity basis of this waste stream before reusing a wood-treatment approval."
-    ),
-    **dict.fromkeys(
-        (
-            ("bp-e5c0f91e3ad85dad", 4326),
-            ("bp-d072bb271c449f54", 4335),
-            ("bp-ffaef0670fe0ba5c", 4350),
-        ),
-        "The global, Oceania and Russia/Other Europe alumina volumes all reproduce the IAI survey energy "
-        "at 40.6 MJ per cubic metre. The published survey form and report leave gross or net unspecified. "
-        "One confirmation covers all three before conversion to UVEK net megajoules.",
     ),
     ("bp-c4d523bcaba06d16", 5006): (
         "The original study reports recovered iron slag as an output. The workbook buys the same mass as iron scrap."

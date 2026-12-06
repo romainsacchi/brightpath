@@ -16254,6 +16254,19 @@ the positive purchase. The separately recorded fluoride credit remains
 open until the avoided product and grade can be verified.
 `RAWCLIC rare-earth workbook, PR1_REO_CN_Sichuan_Bastnaesite rows 45, 49 and 50 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
 
+Lee and Wen's Sichuan inventory already labels modified phosphoric acid
+as a proxy for P507, rather than as a purchase of industrial phosphoric
+acid. The archived dose follows that table. P507 is an organic extractant,
+and the exact UVEK 2025 catalog has no matching supply. A public Luoyang
+plant design gives a production material balance. Its two main inputs,
+2-ethylhexanol and phosphorus trichloride, have no verified native
+suppliers. Nor does the design establish the grade bought by the Sichuan
+study. The ordinary 85% phosphoric acid approval therefore stays out of
+this record. The archived dose and separate kerosene stay unchanged.
+`Lee and Wen, Sichuan inventory, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
+`Commercial rare-earth extractants, Table 1 <https://pubs.acs.org/doi/full/10.1021/acsomega.4c06990>`_,
+`Luoyang environmental assessment, material balance <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=113>`_.
+
 Lee and Wen's Sichuan inventory lists calcium fluoride as a coproduct at
 the recorded mass and gives no assay or end use. UVEK's fluorspar product
 specifies 97% calcium fluoride, at the usual threshold for acid grade.
