@@ -47831,10 +47831,22 @@
       }
     },
     "bp-127a976ed570dc52": {
-      "disposition": "pending",
-      "family": "low-iron glass production versus imported regional stock",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for flat glass, uncoated","flat glass, uncoated","RoW","kilogram"],"inventory_sha256": "c944dc1e9afaee0840f5413d6abfb6de7139063990d124766f43dd0f91213fae","metadata_sha256": "d7cee9ed4dbdccd79dfa02a7f17071e4ee8cca2d80b08f42548340a2dd26e35b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 74},"identity": ["flat glass production, uncoated","flat glass, uncoated","RoW","kilogram"],"inventory_sha256": "32d3deb736ef42837e1ad4c97e9123188612c6e8b6f303b2212be51651e523ba","metadata_sha256": "655493c46092dd2443a79055c6be2eda9a16739b1deafccbbea8e80d1e41aea9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["Flat glass, uncoated, at plant","Flat glass, uncoated, at plant","RER","kilogram"],"inventory_sha256": "a0c0ce3e86246c77c768d361e522017ad68f554518bc263a18462e38eae949af","metadata_sha256": "367f8fcea07c6eb06ba7ada41b1e3932d1d09fb57449bb39ab87e1d3ce9cca1a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "solar glass production does not establish European delivery",
       "fingerprint": "95478cc6570a373da7c898170a32047aa0cbc5e77547a1ade2aee67ffbcaf900",
-      "reason": "Both describe the same legacy low-iron solar glass proxy. The source currently has only one uncoated-glass input. The native adds a long-distance ocean import and regional road freight. Its suitability for the intended supply boundary needs evidence.",
+      "reason": "The current rest-of-world source and its uncoated-flat-glass market use one uncoated-glass producer and no distinct finished-glass distribution. The old description mentions delivery to Europe, but there is no such route in the exact inventory. The native proxy models road freight and ocean imports to European regional storage. Do not add that delivery to every rest-of-world production exchange based on the old description. The undelivered native flat-glass input is a possible proxy for the represented process only, not a documented low-iron material grade. Use it only if a later application confirms both the grade and production-only intent. This does not change the existing approvals for evidenced regional-storage uses of solar glass. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 sign, supplier and direct dependency inventory checks | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=84 (the published PV model specifies the separately identified low-iron glass regional-storage product).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["solar glass production, low-iron","solar glass, low-iron","RoW","kilogram"],"inventory_sha256": "6df333c261b6694433ac65c5eb7b372cd3e4564e5171207234832d54155cfc6f","metadata_sha256": "43cd7a5d2d90d6778fdbf93e17a6fd2f751d45a41bf639af0718b4adce017351","reference_outputs": [[1.0,true]]
         },
@@ -274517,10 +274529,22 @@
       }
     },
     "bp-70bef5a0239e9690": {
-      "disposition": "pending",
-      "family": "municipal glass landfill versus construction landfill",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 3},"identity": ["market for leachate, SLF, waste glass","leachate, SLF, waste glass","GLO","cubic meter"],"inventory_sha256": "6f464506f525937acc1d4244c7f3d66324abbecf64209ed170825b5db6762782","metadata_sha256": "41fd3c69feb98017ae3537b6d4c8d0d18c8c148df7da0669779f7e84405aa18b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 10},"identity": ["Disposal, inert material, 0% water, to sanitary landfill","Disposal, inert material, 0% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "8a13e79cbc717ae3d7c39400f3174b3aacf8938a7a83520b2961c733fb0b0879","metadata_sha256": "6aa80235d48fd0c05808fdbe37cce4db2c2d04b5cb894602d8783d150bf398c8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 82},"identity": ["treatment of leachate, SLF, waste glass, wastewater treatment","leachate, SLF, waste glass","GLO","cubic meter"],"inventory_sha256": "991f24a9036929e4bd1b1eef2024eb7a377919ba45ec99176e48079ecb81b743","metadata_sha256": "db6e007a17aea21cdc3f1a5238522b5759846ac88ae2522ea9f46167f22550dd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sewer grid, rural","sewer grid, rural","GLO","cubic meter"],"inventory_sha256": "68bb50e0781effb7ce776ea144bb254f3f5ef4f2c67d8c6dd5d13b9e6bd7c5d8","metadata_sha256": "557abffb25e865ba1a15fea27143d7f2f559cfa2c7a076b7a68f4a0cfcca3fef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sewer grid, urban","sewer grid, urban","GLO","cubic meter"],"inventory_sha256": "0de182a4e0a157746e052ad88009226f9120d2ae95f1f9a12b214c1e99ef5c1f","metadata_sha256": "2a9444c6d3bfdd39a8841634e8e0c7cc396f1a7b4f5811c4167ff8d9747c4b7d","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "communal waste glass loses sanitary landfill treatment",
       "fingerprint": "8a8276cdd57e63ae91e9408711dfa8a34e5fa572ea041614082bcf1c0e090cae",
-      "reason": "The source places waste glass in a sanitary landfill with collected and treated leachate. The native uses a construction landfill for sorted inert glass. The equivalent long-term emissions and landfill scope remain open.",
+      "reason": "The source treats glass discarded with mixed municipal waste in a sanitary landfill. The exact link sends collected glass-specific leachate through a market to wastewater treatment. The native candidate instead deposits sorted glass in a construction waste landfill without the equivalent collection and treatment link. The matching waste name and the verified negative-to-positive sign do not preserve the disposal route. The native sanitary landfill for inert material uses cement as its waste model, not glass. Do not combine that service with construction landfill or infer a glass-specific leachate correction. The separate construction-landfill approval for sorted flat glass remains valid for its documented use. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 sign, supplier and direct dependency inventory checks | https://www.doka.ch/05_InertLandfillsDoka2020.pdf#page=35 (inert construction waste landfill models and their dataset scope) | https://www.doka.ch/13_V_building_material_disposal.pdf#page=36 (distinct glass handling and sanitary inert material modules).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 46},"identity": ["treatment of waste glass, sanitary landfill","waste glass","GLO","kilogram"],"inventory_sha256": "31c5c5066c539b281675f2a36f7fca4eab1e2b9bfd33f8bb97ccb0faad76bd54","metadata_sha256": "1e1a4fe09ac3bbac2f5840037ec51e9d2a907e8248aac981820cc14bd343739e","reference_outputs": [[-1.0,true]]
         },

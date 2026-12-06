@@ -24787,6 +24787,17 @@ separate decisions.
 `Nemecek and Kägi, Swiss cultivation systems and green manure <https://www.researchgate.net/profile/Thomas-Nemecek/publication/284329314_Life_cycle_inventories_of_agricultural_production_systems/links/5d95c28c458515c1d38f3551/Life-cycle-inventories-of-agricultural-production-systems.pdf#page=133>`_,
 `ecoinvent 3.11, new Swiss crop inventories <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=166>`_.
 
+Two glass links stay blocked. The rest-of-world solar glass production
+inventory has no separate finished-glass delivery, while the native
+regional-storage inventory adds transoceanic and road freight. The
+communal waste-glass inventory uses a sanitary landfill with leachate
+collection and treatment, not the native construction landfill for
+sorted glass. The native sanitary landfill for inert waste models
+cement, not glass. Neither decision withdraws the specifically
+reviewed regional-storage or sorted-glass links.
+`Jungbluth et al., solar glass at regional storage <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=84>`_,
+`Doka, inert construction landfill models <https://www.doka.ch/05_InertLandfillsDoka2020.pdf#page=35>`_.
+
 The review retains plant-gate hard coal briquettes and matching construction
 and disposal packages for coal facilities. It retains the same cryogenic
 argon products with differences in electricity and co-product allocation.

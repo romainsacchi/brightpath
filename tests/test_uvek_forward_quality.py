@@ -975,6 +975,22 @@ def test_swiss_conventional_winter_grains_do_not_use_historical_ip_model(rule_id
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id, amount",
+    [
+        pytest.param("bp-127a976ed570dc52", 2, id="solar-glass-production-without-imports"),
+        pytest.param("bp-70bef5a0239e9690", -2, id="glass-sanitary-landfill-with-collected-leachate"),
+    ],
+)
+def test_glass_links_cannot_change_delivery_or_landfill_service(rule_id, amount):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
