@@ -273509,27 +273509,27 @@
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1},"identity": ["cement production, CP II-Z","nickel smelter slag","BR","kilogram"],"inventory_sha256": "1bb5da560e37de6f8bb4d7310e354b52ccb60770f249db5230478eecb3ee4885","metadata_sha256": "aecff7964dcafecc1a4824c93fd0627c409f8a2f61dd3a55e84c86ca503b73c2","reference_outputs": [[-1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1},"identity": ["cement production, CP IV","nickel smelter slag","BR","kilogram"],"inventory_sha256": "fd24c43d7257393e555a0634bcd3b7d04b3c0bae2ac1666574281b1e904df8ff","metadata_sha256": "1a7aee5fa3d51dfae1105699de43923f5c72a3de5f468c112ba9c923138641e8","reference_outputs": [[-1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 56},"identity": ["treatment of nickel smelter slag, residual material landfill","nickel smelter slag","RoW","kilogram"],"inventory_sha256": "2bec0969f031c9860866a652635d7251ce93beda7528131b4702d11e72a0900b","metadata_sha256": "e167209c407ebd30a5ac3d4305ae529dc39692ba10e8de811da972efeeeafaa1","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["cement production, CP V RS","nickel smelter slag","BR","kilogram"],"inventory_sha256": "f764a31d132229e36b2faf64db40a41ed77f685ffdf8c92cff60d2f5d2a9a212","metadata_sha256": "cc0ccf6e76879fc18fc4cee8b6e480b3fe7b92a1522ef1cc7933268ecaade78b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["cement production, CP IV","nickel smelter slag","BR","kilogram"],"inventory_sha256": "fd24c43d7257393e555a0634bcd3b7d04b3c0bae2ac1666574281b1e904df8ff","metadata_sha256": "1a7aee5fa3d51dfae1105699de43923f5c72a3de5f468c112ba9c923138641e8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 2},"identity": ["Disposal, nickel smelter slag, 0% water, to residual material landfill","Disposal, nickel smelter slag, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "68b7d83762cd3d6b3027dfa0231e4c5a07aaf3126942b73971452ee62eac0bb4","metadata_sha256": "ef2353d847d88b73e35e09f4381f75dceda202a2db1c3a0b87bc02b50e3e107a","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 56},"identity": ["treatment of nickel smelter slag, residual material landfill","nickel smelter slag","RoW","kilogram"],"inventory_sha256": "2bec0969f031c9860866a652635d7251ce93beda7528131b4702d11e72a0900b","metadata_sha256": "e167209c407ebd30a5ac3d4305ae529dc39692ba10e8de811da972efeeeafaa1","reference_outputs": [[-1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
       "family": "slag market freight and material recovery missing",
       "fingerprint": "11c8b99eb2bab4dc5f13c730d5032178dca84e7cca5f4f0829f039915bf40449",
-      "reason": "The source carries collection freight and sends a share of nickel smelter slag to cement production. The native candidate only provides landfill at the gate.",
+      "reason": "The source carries collection freight and sends a share of nickel smelter slag to cement production. Native UVEK only provides disposal at the landfill gate, while the Swiss collection default specifically represents Swiss freight, not the case-specific route for a rest-of-world producer. RAWCLIC nickel matte record 4735 uses this market as a signed treatment demand, but the source workbook does not identify its receiving site, route or fate. The selected BAT4EVER Chilean copper smelting foreground, 3863, already explicitly uses the separate residual-landfill service. Do not confuse those boundaries or extend the Swiss collection helper to this mixed market. Evidence: Exact positive native and negative ecoinvent waste references and relevant linked activities. https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World row 129) | https://zenodo.org/records/12724732 (0.Cu row 105).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for nickel smelter slag","nickel smelter slag","RoW","kilogram"],"inventory_sha256": "d8a43f84bb51b432980db1cdaf2b6c4d071566da8cdc7cf2ae95168d2f40b3b7","metadata_sha256": "69ef68881f63ff073dce7f966f48bc77b2e2afa7675f75de4d43f550fb580bd5","reference_outputs": [[-1.0,true]]
         },
@@ -422297,26 +422297,25 @@
       }
     },
     "bp-b0dad359a20fa310": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 18},"identity": ["treatment of nickel smelter slag, residual material landfill","nickel smelter slag","CH","kilogram"],"inventory_sha256": "2bfc5eb9c8c18229ebca4cb095f87e2b68b49b9ac301faec27c74e4241fa6513","metadata_sha256": "bb0dc0ac74aa840cf10ac3d6fa5d585f1ecbaefcb0525a46dc49a67bd463ebbe","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 18},"identity": ["treatment of nickel smelter slag, residual material landfill","nickel smelter slag","CH","kilogram"],"inventory_sha256": "2bfc5eb9c8c18229ebca4cb095f87e2b68b49b9ac301faec27c74e4241fa6513","metadata_sha256": "bb0dc0ac74aa840cf10ac3d6fa5d585f1ecbaefcb0525a46dc49a67bd463ebbe","reference_outputs": [[-1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 2},"identity": ["Disposal, nickel smelter slag, 0% water, to residual material landfill","Disposal, nickel smelter slag, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "68b7d83762cd3d6b3027dfa0231e4c5a07aaf3126942b73971452ee62eac0bb4","metadata_sha256": "ef2353d847d88b73e35e09f4381f75dceda202a2db1c3a0b87bc02b50e3e107a","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Residual material landfill facility","Residual material landfill facility","CH","unit"],"inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837","metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "slag collection missing from at-gate landfill",
-      "fingerprint": "71d9059e1bd265499f29ef2fac9de378f3bc8c5bbbffe2e40e4b81b504e680bf",
-      "reason": "The source market collects and transports slag from the producer before treatment. The UVEK landfill starts at the gate and any native transport is for landfill inputs.",
+      "disposition": "keep",
+      "family": "Swiss collected nickel-smelting slag landfill",
+      "fingerprint": "455033a432ab8505a086f71abf9d8f621c330cc870604288acfeb1875e5d90e2",
+      "reason": "The exact Swiss market sends the full dry nickel-smelting slag demand to residual-material landfill and includes collection freight. Use the reviewed UVEK Swiss slag landfill for one kilogram and the published Swiss standard road haul of 50 km for this facility type. This is 0.05 tonne-kilometres per kilogram of waste. The standard replaces the source road-and-rail assumptions and does not reproduce their modal split or distance. The native service starts at the landfill gate and uses its own leachate, infrastructure and operating assumptions. Convert the negative waste exchange once into positive treatment demand. Do not add cement recovery, a recycling credit, stabilization not provided by the native service or freight twice. This does not apply to a specifically reported route or the rest-of-world mixed treatment market. Evidence: https://www.bafu.admin.ch/dam/it/sd-web/t4ePrWF0xz9r/BAFU20XY%20LCI%20Data%20Quality%20Requirements%20DQRv2.1%20.pdf#page=20 (table 4.4, 50 km road freight to residual-material landfill). | Exact local ecoinvent 3.12 cut-off Swiss residue market, exclusive residual landfill treatment and collection links. | Exact local UVEK 2025 dry nickel smelter slag residual landfill and Swiss fleet freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for nickel smelter slag","nickel smelter slag","CH","kilogram"],"inventory_sha256": "9659cdd7483c5dcec24e359493ffb7429c3128dfef72f723b36601579291c250","metadata_sha256": "0828e5f961a82aec53aed68e7c84c4db3d0bf249ae3802448b51767a261295c3","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 2},"identity": ["Disposal, nickel smelter slag, 0% water, to residual material landfill","Disposal, nickel smelter slag, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "68b7d83762cd3d6b3027dfa0231e4c5a07aaf3126942b73971452ee62eac0bb4","metadata_sha256": "ef2353d847d88b73e35e09f4381f75dceda202a2db1c3a0b87bc02b50e3e107a","reference_outputs": [[1.0,true]]
         }
       }
     },

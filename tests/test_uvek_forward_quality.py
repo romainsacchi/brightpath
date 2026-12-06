@@ -7241,6 +7241,31 @@ def test_reviewed_swiss_treatment_preserves_waste_demand_and_credit(rule_id, tar
     assert original.data[0]["exchanges"][1]["amount"] == amount
 
 
+def test_swiss_nickel_slag_market_keeps_collection_and_landfill():
+    key = "bp-b0dad359a20fa310"
+    provider = PackageCatalogProvider()
+    exchange = {**rule(key)["source"], "type": "technosphere", "amount": -2.5}
+    original = foreground(exchange)
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    migrated, helper = result.value.data
+    out = migrated["exchanges"][1]
+    assert (out["name"], out["amount"], out["location"], out["unit"]) == (
+        helper["name"],
+        2.5,
+        "CH",
+        "kilogram",
+    )
+    inputs = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+    assert [(e["name"], e["location"], e["amount"], e["unit"]) for e in inputs] == [
+        ("Disposal, nickel smelter slag, 0% water, to residual material landfill", "CH", 1, "kilogram"),
+        ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", 0.05, "ton kilometer"),
+    ]
+    assert {e["type"] for e in helper["exchanges"]} == {"production", "technosphere"}
+
+
 @pytest.mark.parametrize("amount", [-3, 2])
 def test_underground_sludge_treatment_preserves_signed_demand(amount):
     selected = rule("bp-ffd63ead1f01081f")

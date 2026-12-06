@@ -2158,6 +2158,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
+        (3881, 6082, [12], ["a negative waste-treatment reference"]),
         (
             4101,
             6302,

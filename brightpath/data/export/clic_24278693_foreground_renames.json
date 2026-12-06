@@ -2829,6 +2829,40 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for nickel smelter slag",
+        "nickel smelter slag",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER low-case nickel matte worksheet records a positive nickel-slag input, but the selected supplier has a negative waste-treatment reference. A positive purchase of a usable slag feed and a demand to treat discarded slag are different flows. The workbook does not resolve which is intended. Do not flip the sign or assign landfill by default.",
+      "links": [
+        {
+          "consumer_id": 3881,
+          "consumer_publication": 6082,
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "d53c17875f585cbbaf007a2f2557775c",
+            "identity": [
+              "nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case",
+              "nickel matte",
+              "CA",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0375
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER workbook 0.Ni row 231, positive dose)",
+        "https://zenodo.org/records/24278693 (CLIC record 3881, publication 6082)",
+        "Exact local ecoinvent 3.12 cut-off Rest-of-World market with negative treatment reference."
+      ]
+    },
+    {
+      "archived_identity": [
         "market for copper sulfate",
         "copper sulfate",
         "GLO",
