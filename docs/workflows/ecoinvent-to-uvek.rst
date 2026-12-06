@@ -22854,10 +22854,21 @@ different case, with no irrigation and a boundary before drying.
 `Ecoinvent 3.6 change report, irrigation modelling <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/change_report_v3_6_20190912.pdf#page=126>`_,
 `Ecoinvent Swiss organic pea inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/203/documentation>`_.
 
-The Spanish unheated strawberry link is also
+The Spanish unheated strawberry fruit-production link is also
 pending. The unusually large polyethylene disposal quantity in the local
 UVEK inventory also appears in the
 `published inventory report, Figure 18 <https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=48>`_.
+
+The three unheated strawberry seedling links have a different open
+question. The source buys peat moss by volume, whereas the UVEK inventory
+records the same numeric amount as kilograms of peat taken directly from
+nature. Figure 2 of the report confirms the native unit and exchange type.
+It does not give a density conversion or explain the upstream peat
+supply. The two models have the same unheated nursery reference but
+different fertiliser, pesticide and water-supply boundaries. Verify the
+peat basis before approving the supplier or adding any peat through a
+helper.
+`FOEN strawberry seedling inventory, section 2.4.1.1 and Figure 2 <https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=34>`_.
 
 The field operations review retains machinery by class, lifetime and repair
 assumptions. It retains regional sowing, mowing and tillage links that supply
