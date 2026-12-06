@@ -27711,3 +27711,20 @@ still uses European background inputs in place of a global mixture.
 The higher toxicity score mainly comes from UVEK steel suppliers,
 not from an increase in the structural steel quantities.
 `Dones et al., plant construction, Table 7.8 <https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86>`_.
+
+The Finnish birch, pine and spruce chip outputs are specifically
+logging residues. Neither the Swiss mixed-species inventory nor the
+Swedish energy-wood model isolates that feedstock. A similarly named
+European record supplies energy from residues, but models only
+transport. A unit adjustment would leave out collection and
+chipping. These three links stay blocked.
+`ecoinvent 3.12 Finnish forestry <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136>`_,
+`Werner, forestry assortments, section 2.6 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=40>`_.
+
+The mixed- and softwood-storage 6 kW furnace markets buy only the
+already reviewed stove models, with no additional delivery exchange.
+The market mappings can therefore use the same UVEK equipment
+suppliers. The hardwood version is different. Both of its source
+producers record a separate steel disposal service that the native
+hardwood stove does not provide. The hardwood market remains blocked.
+`FOEN, 6 kW log furnace inventory, Figure 95 <https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=130>`_.

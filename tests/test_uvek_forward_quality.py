@@ -6745,7 +6745,9 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-500dc7e85f0cdb95", "reject", id="eps-recycled-content-and-delivery"),
         pytest.param("bp-6bc966c9e61a4705", "outside_foreground_scope", id="low-pressure-gas-network-unreviewed-use"),
         pytest.param("bp-523c71f13c41f304", "outside_foreground_scope", id="high-pressure-gas-network-unreviewed-use"),
-        pytest.param("bp-bcce1e75e09e77c0", "outside_foreground_scope", id="high-pressure-pipe-material-unreviewed-use"),
+        pytest.param(
+            "bp-bcce1e75e09e77c0", "outside_foreground_scope", id="high-pressure-pipe-material-unreviewed-use"
+        ),
         pytest.param("bp-0b6d25635c95d5e6", "reject", id="wrong-inverter-capacity"),
         pytest.param("bp-0d1fada13a96a314", "outside_foreground_scope", id="surface-mount-board-unreviewed-use"),
         pytest.param("bp-cfaaba11d054ec79", "reject", id="engine-production-adds-end-of-life"),
@@ -6773,9 +6775,9 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-a94831633b479fb4", "reject", id="goias-eucalyptus-not-swiss-fuelwood"),
         pytest.param("bp-cf768e11c41caab9", "reject", id="row-eucalyptus-not-swiss-fuelwood"),
         pytest.param("bp-09d0725d2bb690e9", "reject", id="quebec-boreal-sawlogs-not-swiss-forestry"),
-        pytest.param("bp-f0423c6b21eb78db", "pending", id="finnish-birch-residue-chips-need-feedstock-proof"),
-        pytest.param("bp-3c3075a694bc1e5a", "pending", id="finnish-pine-residue-chips-need-feedstock-proof"),
-        pytest.param("bp-d6b32cdf57caade7", "pending", id="finnish-spruce-residue-chips-need-feedstock-proof"),
+        pytest.param("bp-f0423c6b21eb78db", "reject", id="finnish-birch-residues-not-generic-chips"),
+        pytest.param("bp-3c3075a694bc1e5a", "reject", id="finnish-pine-residues-not-generic-chips"),
+        pytest.param("bp-d6b32cdf57caade7", "reject", id="finnish-spruce-residues-not-generic-chips"),
         pytest.param("bp-249d14245c0bcd9c", "reject", id="quebec-pure-glycerine-not-digestion-feed"),
         pytest.param("bp-4691b66933a3285a", "reject", id="row-pure-glycerine-not-digestion-feed"),
         pytest.param("bp-bc6750de7a30f33f", "reject", id="french-pure-glycerine-not-digestion-feed"),
@@ -16263,3 +16265,29 @@ def test_reactor_construction_preserves_plant_units_and_chooses_the_native_site_
     assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
         (*pair, "unit", 2.5) for pair in pairs.values()
     ]
+
+
+@pytest.mark.parametrize(
+    ("key", "wood"),
+    [("bp-dfde0eb28a43580f", "mixed"), ("bp-34f0af9fd87c263c", "softwood")],
+)
+def test_stove_market_reuses_reviewed_equipment_without_a_delivery_helper(key, wood):
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["name"], exchange["unit"], exchange["amount"]) == (f"Furnace, logs, {wood}, 6kW", "unit", 2.5)
+
+
+def test_hardwood_stove_market_does_not_silently_drop_the_separate_steel_disposal():
+    key = "bp-3b55c42412a5d36b"
+    original = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (blocked.details["rule_id"], blocked.details["disposition"]) == (key, "reject")
