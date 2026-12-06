@@ -1867,6 +1867,27 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_lmo_cell_and_finished_cathode_keep_distinct_boundaries():
+    cases = (
+        ("bp-197e33c3bd9a8c05", "Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant", 0.8),
+        ("bp-1a8df94f55c477ed", "Cathode, lithium-ion battery, lithium manganese oxide, at plant", 0.3),
+        ("bp-400906a8202537c9", "Cathode, lithium-ion battery, lithium manganese oxide, at plant", 0.4),
+        ("bp-6a755db7592d2846", "Cathode, lithium-ion battery, lithium manganese oxide, at plant", 0.5),
+    )
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(decisions[key]["confidence"] == "medium" for key, _, _ in cases)
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, amount in cases))
+    before = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [(e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, name, "CN", "kilogram", amount) for _, name, amount in cases
+    ]
+    assert doc.data == before
+
+
 def test_legacy_bromine_plant_does_not_replace_specific_brine_routes_or_market():
     dispositions = {
         "bp-8ea710409f79037a": "reject",

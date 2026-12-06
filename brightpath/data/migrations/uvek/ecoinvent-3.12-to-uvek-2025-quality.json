@@ -1,5 +1,152 @@
 {
   "decisions": {
+    "bp-197e33c3bd9a8c05": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for anode, graphite, for Li-ion battery","anode, graphite, for Li-ion battery","RoW","kilogram"],"inventory_sha256": "68c668ff11372668a37a73ca7aab99ccb3f1a33d01ede835dc4411f9cf8a9afe","metadata_sha256": "d764e199fafd28b82281a0ab3443cb69b47a6bff6e907d35ee06ae1cf0ab95e5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Anode, lithium-ion battery, graphite, at plant","Anode, lithium-ion battery, graphite, at plant","CN","kilogram"],"inventory_sha256": "4908d5e9546af90ea0a158d484cd7bc96fcaff3223a7aa4feaa461ca3e272976","metadata_sha256": "84757d9c1b5aed5ccf937173ccf16daaa94395b331e95b93403cec1521a96fe1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for cathode, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","GLO","kilogram"],"inventory_sha256": "cd607cd8d37658ce44d10fba63a445c03378cfe66e90087259526892e3268f6b","metadata_sha256": "9a0468e0b887e14139c03a69e5aebde68ac3edc8032984f73503b1632bda4263","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, lithium manganese oxide, at plant","Cathode, lithium-ion battery, lithium manganese oxide, at plant","CN","kilogram"],"inventory_sha256": "462e8a772c4dcb768f9b0739ba599920eb27ef81497c3b70e07f8f997109064f","metadata_sha256": "582dc08aef17366c51f5878ac1062e0705b739b45aad5b934a19a5c5b7966721","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for battery separator","battery separator","GLO","kilogram"],"inventory_sha256": "0198c93b4130e282e8f4fa8a1f91bf05c0baf42ab09804c9c4e4552984b86686","metadata_sha256": "06623673bebd260de9fc27430d692120213270c67c54e066dd9f961894551201","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Separator, lithium-ion battery, at plant","Separator, lithium-ion battery, at plant","CN","kilogram"],"inventory_sha256": "a18c9b1e59854cc2cdb1e01e30a81e373453f0dc4c3be74e97265f2da1709e27","metadata_sha256": "f026dfc8b71a2fbbc221bbedbaa3eabcd3acd62cb2e17459862e6e49ed7d9e21","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ethylene carbonate","ethylene carbonate","GLO","kilogram"],"inventory_sha256": "5916a81ca86edf0aa7ab29dda3e1837bc418a4c7e5029799a396a0ffc816fe5d","metadata_sha256": "803ac2816f51c6f869f653eaa92c4e649b05f5e8eabd778c1e02126ae663c14f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["Ethylene carbonate, at plant","Ethylene carbonate, at plant","CN","kilogram"],"inventory_sha256": "5fdad1c9a7cb0d35b220ca7908fef242ded4b0a3f00d33cc1ca18ca6769e14be","metadata_sha256": "899481aae3385024b421485afb275fff399f4b9aa2a2c654346ad268624bca19","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for lithium hexafluorophosphate","lithium hexafluorophosphate","RoW","kilogram"],"inventory_sha256": "4c534873496a920c2934921556ce404eff36f5acdab2b3a3b521c0631dfeda9a","metadata_sha256": "683fd74f99cdca7c8b936dcdd2f3af45f7ba522992e9ef557b548570b8025cc0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["Lithium hexafluorophosphate, at plant","Lithium hexafluorophosphate, at plant","CN","kilogram"],"inventory_sha256": "6fde5c5ee12209b3620130f55a6d501d9197204a6ddcb9cb787c3ed5c4ace140","metadata_sha256": "8726fdad2de52ac075dc6d4ec3f1d96bd7cbbd70f4a831df76a8af9ce2604f1b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for extrusion, plastic film","extrusion, plastic film","GLO","kilogram"],"inventory_sha256": "98ac3e0269bb06bec5921525dc41f2ccd71b40d8bf8cf4dbd4a6694fb361d6f6","metadata_sha256": "dc2c0612bf5fe374dd9cbe082a75c1103023b1264b1e8052d409f2a5335bdde1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["Extrusion, plastic film","Extrusion, plastic film","RER","kilogram"],"inventory_sha256": "23e5daab6d958a50f0c603c17a9205431b3c8e499c57176ff2f5bde662a2810f","metadata_sha256": "66753a182ae9707890ad0c80e62510a9fd733d3a32fcac12f400abaf1313c6ae","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sheet rolling, aluminium","sheet rolling, aluminium","GLO","kilogram"],"inventory_sha256": "a0e8c266bc9b5d5b64d489343703ff53d8a38a3088f6f0b6e22897cd02c6f60f","metadata_sha256": "179451533fbebab80169204fb0c2c0fca8cbbedcd109d49a7e9110df3aac1e14","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 16},"identity": ["Sheet rolling, aluminium","Sheet rolling, aluminium","RER","kilogram"],"inventory_sha256": "1e5f612a38389ca1c9f5cadc6af702793441a0277e2fcbc95be2f78eda8657ca","metadata_sha256": "d878a1e71aea1ca8483d35a89528ee366142955419e917cd176c61b9e92f527e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for heat, district or industrial, natural gas","heat, district or industrial, natural gas","GLO","megajoule"],"inventory_sha256": "7d10d343e099eddaf5a0bedb32e72b835caa325b1ebe4ba696aeeb8a232d3895","metadata_sha256": "8cf99bd0468dcf3f549eed942157e38d7385ea4073605d0e66f7bb70086b2a0d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PK","kilowatt hour"],"inventory_sha256": "c94f753855a5d58c9ab2452f9db9379d32243d5fb25530f7c3bdef99b03abb05","metadata_sha256": "3ced034ec79306bf8e69fc69d1d49680bd318ead53470905c0f0f280f8a2315c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MY","kilowatt hour"],"inventory_sha256": "6ff02aac5a1acccaeafc0d571a2ebbe375429870ec23d24219eea8737a6ccdf8","metadata_sha256": "ac1c1c5aa7d8787e4cb4ed9da45a30f38f1349aefec57a0eb044442869aa97c1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RME","kilowatt hour"],"inventory_sha256": "756b9896e8153432dfb26e496593d05ad8d529d4196a80797a71c6c75b0125c9","metadata_sha256": "f43f61b0aa20dbb626446dce0af911a4a82eaab68a3018e853bbbfcaedebbf0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TM","kilowatt hour"],"inventory_sha256": "9f482f8ff57be9e36d62b7528856669c47d9c67acb0a99e67d4b7587ec04d4fd","metadata_sha256": "f3d099ea841858f43b52bf923e9113d0911f7d29046a6bc916c4d8d3a3ddbc80","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BD","kilowatt hour"],"inventory_sha256": "e72a9568210dfc1e096246f36c7059457ffa540abc9409ebd6b466bfbc348be6","metadata_sha256": "fbdd93793accba3205a4b9c5889758b93a2ecc0923f4491af391e30092a5d9bf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TR","kilowatt hour"],"inventory_sha256": "ad69a9319c2eb2074664f51cde8caa4156cb31e753601307fe51db4a3229afb2","metadata_sha256": "af5cab43761b4a0529d3d9ebe28b13f1dfd50aec935acdf59a5e14b684f48c39","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, medium voltage","electricity, medium voltage","RU","kilowatt hour"],"inventory_sha256": "e1b7c50ee514113c3b57b8a5b91ff5ef303f6b9c829613d15bd356af96337c8a","metadata_sha256": "62ac1656be73890c6ac4205fee0b3f1b478aba21586f83ea933a6828a381b802","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BH","kilowatt hour"],"inventory_sha256": "250d1d0774fd53480402dfc1df118246e843375881f9622c8c1460c819c00d36","metadata_sha256": "afc5fa9bee73e65a7102da416322bdf6d21bfaaaba62d5b4a5c92cd11f0856e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KR","kilowatt hour"],"inventory_sha256": "3af16752bc2b877d550fa2fd7c268ea5fc0e6e4b288d0f9cf80894728a6989de","metadata_sha256": "a2581e8979cb88cfd3801014b9a8dce88dc6cb3bcb797ab99fd5f7cf7bc2945f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SG","kilowatt hour"],"inventory_sha256": "042f3f1ab9c0c801ad3be45bdda0c756fc6e7aac974576987c875112ddcad41f","metadata_sha256": "9116f7bc9450c46e566416a87a82f2a08b79c4211ecfee3237abe5766b8040ae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TW","kilowatt hour"],"inventory_sha256": "a0077e6381c1a4b9ae2500f8af6bded33a6aba68faf32f29bc44b9b393fdc09f","metadata_sha256": "a4cc96b3d611ab5e86b6a3bdc927761aaea3b2d1d6dc900173f8acd0d7875110","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RNA","kilowatt hour"],"inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099","metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","JP","kilowatt hour"],"inventory_sha256": "838a00b60e65de96132cfd23f57f9f6e042f59f59ebbbc851d06f8cc39f82ee6","metadata_sha256": "f64b9e2c3ac39ad8e4e331f2e3de939c6109983dcd8e4e65287247238e5b93e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AZ","kilowatt hour"],"inventory_sha256": "654713498355a910d342c698d9b045e36d1e9ec0af4b8653ac3c4157d83df90c","metadata_sha256": "385b25d178b0c525e124cd735fea9f8890d07cebf7a4c1df5844f64fb391c37c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","YE","kilowatt hour"],"inventory_sha256": "39d7970beedd7d198f00882be3c9d49b373b8008f5e6eff052c6c47e98dfe82d","metadata_sha256": "0497869f3ea5ddb65c38b777ea1aabc6ae7c4fdf46355111d3703b7425babebf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AM","kilowatt hour"],"inventory_sha256": "58cfcd5229571ea6757e3d1ba2f84802874a309ca377b14978dcf327f25b7007","metadata_sha256": "64983a596b841d98ed67bcacb2e607dc067e65ce97ae59b9ecff1286a26c98a0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","HK","kilowatt hour"],"inventory_sha256": "b2c7f71902b11a0a40c88cacbdc5d272e8350a3c6948df098ced8de15faa764c","metadata_sha256": "93e008fabc79702afa4403260597558de57e58bbbfd15129929ff012f7d171d6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","IL","kilowatt hour"],"inventory_sha256": "63fa4e5dca0fd3a7b17b21dde314df1fdf70816b7dd404976d3c3f1cdb1c2f86","metadata_sha256": "5f5ce0828f56da34dd5db6b5bedd71e69d95355e5fe118fcee11e232129e4b5f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","LB","kilowatt hour"],"inventory_sha256": "eaac5da23308a6e649f017cbecb7a829ce2e9277df572bbefa8e3c5dd6b243b2","metadata_sha256": "bba3b75eba8613a0154758de446ed3e0a556c672ac155219e1d1014a2028d4d3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TJ","kilowatt hour"],"inventory_sha256": "f3d7d4b749fb4bc0a025ce54326aa9714e26e785fc1971a487e4315a23f85c8c","metadata_sha256": "d5b262e461be7ce3d25036b279aff37bb519e8f6ca35001f01ef70a155a9d4a0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","JO","kilowatt hour"],"inventory_sha256": "60256f8d54b214f2da27d74b2993760ef1ec4950a5132dcd0ca81e5fa28b035a","metadata_sha256": "d476c9ac7c1eb320d47ce2e7837da2118d0f10c891fb1f0db4c5f034ac81e9c3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CY","kilowatt hour"],"inventory_sha256": "50b7c8e19a5963d998b945c6979afa9e68cb0f5c1ec77fed46a4f64f7d67a4d5","metadata_sha256": "194ff1ff0fc06a9f57bc472fb55065214c7e13c6b8b9d7722b7da4876cb34381","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","VN","kilowatt hour"],"inventory_sha256": "db9aaf473d629ef67e7c09158aaaa1be56fc03ab2a5b4fffbcb92ed71d7ad8b8","metadata_sha256": "8b148fd5cdfb6867891a249fd8ddcd3ca2718677969d2628764ec2809e2670ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TH","kilowatt hour"],"inventory_sha256": "8cccdbae153d08ba8cc0987a7ba5c5fe7aab468921968e730d40e39af933f3d3","metadata_sha256": "85cfc408f002913c738fa3fb736df7dba60c8ab260be86918b76541d86472648","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NP","kilowatt hour"],"inventory_sha256": "01271dff2b86caa72ff54d42fe976d744f7b72e48588743f0c49dcefcc31745c","metadata_sha256": "0c68b6cbba1e81f38f4dea5c2908a1c3376f26fc7616acc25fa27bc6b1438328","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","QA","kilowatt hour"],"inventory_sha256": "3dcf149c866ef68396f29df7ee1e998d7cc51d4fcf0ef063b26142a93c9649d5","metadata_sha256": "8bb42308f5c8e6446384c5cd7fb68e35243ef9f007b4d5de974632573a6f3bea","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","UZ","kilowatt hour"],"inventory_sha256": "c52e3b9b950a7566421e0ba844489519f023d4272b8f37425ab72e0f8908c622","metadata_sha256": "30673965a64746391cf3cde7d08852b76e56877ebbafa70a4aa5f66d457b6625","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PH","kilowatt hour"],"inventory_sha256": "2dec52584ca3b7a8bb6fd57957634e34f119f95011416ebd05a95f4acd251caf","metadata_sha256": "0a5d23a091d22f4cd2b3e5a6da91bad73228f99e1920820b00c7431860ab0465","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BN","kilowatt hour"],"inventory_sha256": "5edd8f47b08454dd4d67654101f580096e2007563d6a50c0c396bebbeb14fc31","metadata_sha256": "6ff8116c9bd82c368f3ceefda474664ac8ea627af2711c57ec5fb5883457d084","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ID","kilowatt hour"],"inventory_sha256": "24d9516ea413db2fad092af405897184603cdecc5849a73779d901fb6ab2ff44","metadata_sha256": "818dfae67726b993e11a7f7fe6c295fa1bf1ddc062f9c5ce64a466734001e3d4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KZ","kilowatt hour"],"inventory_sha256": "7426d7b699f00860112a882da106d702d9ef644a27100996bc44ac83a8736064","metadata_sha256": "ddbd670a69fd0f0fa303b34e00c40410c5401bb3e171aca978b606e34acda2e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","OM","kilowatt hour"],"inventory_sha256": "9b2b642b278caa72d1c824140f29c62d06970c7fef62c209e38bd1ecb8dbf6f2","metadata_sha256": "6af1860f9262efadbb7ed4841cfdbdb7e0dc30f6185842efa4fb2ee88ca47748","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KG","kilowatt hour"],"inventory_sha256": "ef002abc88bf681bfd678637ef6eb2c5bcde8bcfd0cb5704a991892d12d8c6a0","metadata_sha256": "576ae5296992a75d4a94e07eba67571ae67f0d415cfe2f7e164a74108becef64","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","IN","kilowatt hour"],"inventory_sha256": "7218dac79da139e989838abffb5a48bec462a5e2e85acb6e8f2a7ab165c8840b","metadata_sha256": "e4d7a654e007aad16889b43b2bcac2a5af414720ce9af056dea400f39e5b195b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","LK","kilowatt hour"],"inventory_sha256": "c1ac28efe7c0b8aaa4108a5ba9179855b70dfb30844c6d2cf84e74c30823fca6","metadata_sha256": "d5e8e54b909b762dfc63025754acb9d45e05e5b3985e7392a0bfaa7f63aec1e8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KP","kilowatt hour"],"inventory_sha256": "950d30d09a1cb53a2a71a387112670b0cc58e0e0d4d6588821dd9bf7d4f0d47a","metadata_sha256": "be31213f734abab7f4c620c835ab89d1e3a8b8117de47ce6a3b5bc80b40f39b8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SY","kilowatt hour"],"inventory_sha256": "19c0602c80db4e4d5de7eaf3cd8fbd9df67d4397f8b193c1a0d0c5d4719222d3","metadata_sha256": "2c196397472592aa919222036e31bf33653510bd1874b8e6a2f93eea6463a6e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","GE","kilowatt hour"],"inventory_sha256": "bfc4c956068cc6ba09a359798efac259c611667529c2b5eda67fe07aa0fbf210","metadata_sha256": "3fb66c98be15f3ab62a2b9fc1742a7b10966b12776c4c99656a23a8fd9737c37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KH","kilowatt hour"],"inventory_sha256": "34cb90e597179ce6e3a05ba5af6575936c7373108e218ff5c92c5c926512b7aa","metadata_sha256": "c415dc88e90cabcf5206956282d199e1751a18679e920f7c9233bc46d3d73bf8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MN","kilowatt hour"],"inventory_sha256": "96c489517002bcbb7477ce28d61d950a4cbcebf847753d3f507724e4c660ff83","metadata_sha256": "5a110800d1f0f379b5a375f9ac0e0f65105aa103583820b1c6dae41e5e62c706","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MM","kilowatt hour"],"inventory_sha256": "bc2452dc30431d00440f8a6878e4e6258ab08305c477d4e06be5083e404cd585","metadata_sha256": "ccdb656ab0eed2e7d9357479a72e7a3817deb87cec244060765bb89e59171afd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used Li-ion battery","used Li-ion battery","GLO","kilogram"],"inventory_sha256": "8544e918a7781053f3a4e8a8661bc35032192f08c8c00f9608fb9334c923a5a5","metadata_sha256": "886a1328582decd31254b0412bab6d4360760e33d9f3097f355e7d177f773341","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, Li-ions batteries, mixed technology","Disposal, Li-ions batteries, mixed technology","GLO","kilogram"],"inventory_sha256": "3dbbbd719e8ccd1aaf6663833c0d65efb0d1f5b3bc04eacade831edb27021e43","metadata_sha256": "17f367ea878f912db5f951521692b06df6058fba7b6864fe58e8c0fbc6f9bc0e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "complete LMO cell at factory gate",
+      "fingerprint": "fd9bc18202f6e4a63993b190010c139a13b5a649028e4aad02843483b7dfd01f",
+      "reason": "The rest-of-world reference and the native cell supply a positive kilogram of complete assembled LMO/graphite single cells. The exact 3.12 cell and its previously reviewed Chinese peer share the native nominal electrodes, separator, electrolyte, aluminium and packaging inputs and assembly energy amounts. The matching waste amounts use different inventory sign conventions internally and describe manufacturing scrap, not end-of-life treatment of the sold cell. UVEK uses different upstream electrode inventories, its own input freight, electricity and heat, and direct waste-heat modelling. It is an older Chinese-labelled screening proxy, not a rest-of-world mix or a current cell performance specification. Keep the mass and use the complete native cell once. Do not add a pack, control system or separate internal components. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference, linked supplies and nominal bill of materials. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., Table S4 battery component and single-cell inventories). | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=88 (clarification that the used-cell link is manufacturing scrap).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 68},"identity": ["battery cell production, Li-ion, LiMn2O4","battery cell, Li-ion, LiMn2O4","RoW","kilogram"],"inventory_sha256": "93edb6c225acac73642624a72103b91173352cf407ae4e996c2417f6fd720125","metadata_sha256": "3d9ae66e869b9cbbbf4854856d0f3d1f9aa23d4b11d1394c973ba7c16d328b4d","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","Single cell, lithium-ion battery, lithium manganese oxide/graphite, at plant","CN","kilogram"],"inventory_sha256": "9be95e930832bee80ec7e4c1fc4e3622c15f89a8f59b7aa5e9e589d19022ac4c","metadata_sha256": "242afbd0de6be0306f9adf2bbad4b9d35c40f3176b13f6ebe436f18f7cce3566","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-14686a5e16256499": {
       "dependency_witnesses": [
         {
@@ -67199,14 +67346,49 @@
       }
     },
     "bp-1a8df94f55c477ed": {
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "94b63fd0aa06704fe9fe5b483039c940696c4777c86eebc61ec3ebf73693f21d",
-      "reason": "The inspected ecoinvent reference is cathode, LiMn2O4, for Li-ion battery. The UVEK reference is Cathode, lithium-ion battery, LiFePO4. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for lithium manganese oxide","lithium manganese oxide","GLO","kilogram"],"inventory_sha256": "b8e72c481ac2ce69064c18b790c2e627c74ac6d967d1ca20ffbdd1476aa2291d","metadata_sha256": "b7734b4e4e4a84fe0ef10f5c10837910ad3627034807c38ca4f11ae6e63bd88e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 11},"identity": ["Lithium manganese oxide, at plant","Lithium manganese oxide, at plant","GLO","kilogram"],"inventory_sha256": "d57853c353ee8a4b17ca1374a2d13b4b9526c70622e030ca7f7fc088c1479975","metadata_sha256": "571f2a5de1dac85c475029cb436553614f2a984be75e23cec2d133baa5221ce0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sheet rolling, aluminium","sheet rolling, aluminium","GLO","kilogram"],"inventory_sha256": "a0e8c266bc9b5d5b64d489343703ff53d8a38a3088f6f0b6e22897cd02c6f60f","metadata_sha256": "179451533fbebab80169204fb0c2c0fca8cbbedcd109d49a7e9110df3aac1e14","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 16},"identity": ["Sheet rolling, aluminium","Sheet rolling, aluminium","RER","kilogram"],"inventory_sha256": "1e5f612a38389ca1c9f5cadc6af702793441a0277e2fcbc95be2f78eda8657ca","metadata_sha256": "d878a1e71aea1ca8483d35a89528ee366142955419e917cd176c61b9e92f527e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for carbon black","carbon black","GLO","kilogram"],"inventory_sha256": "efe55cf5745bfb0dce0f3d738af565efc2150c12e00d7fbe98c38d3840d82405","metadata_sha256": "50f9045a494d81d52090e6810d4a8a9ee1928de5ee3987c669aaf3bfc3256825","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Carbon black, at plant","Carbon black, at plant","GLO","kilogram"],"inventory_sha256": "daaa769228fd69f533492071959fec935d2e6dde79455c50b0c64f1dec2b0198","metadata_sha256": "5e63149fdc1ca27190ee4269f18975a12a1dcff7bb47621d62dbc02a09529246","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for styrene butadiene rubber, emulsion polymerised","styrene butadiene rubber, emulsion polymerised","RAS","kilogram"],"inventory_sha256": "f28da5a19262b9d2317b2a2797f574b4a18f821d0c2c95ee1673cdc2cb8033ea","metadata_sha256": "ee5857487fd50d22877d285703315f5b19f5c997b214843491a3b3441857b8e7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Latex, at plant","Latex, at plant","RER","kilogram"],"inventory_sha256": "0a41aed8715bc44a97aa8ad71c06f4728931c47136d81c06501bf33d41272d22","metadata_sha256": "9f57a37c3d7f42b6c9114926e0356604740b1c7b46bb11ea299befaaaab5ae0a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for residue from shredder fraction from manual dismantling","residue from shredder fraction from manual dismantling","RoW","kilogram"],"inventory_sha256": "42ed007fd22fc42aee047cf0495c515452edad899202096265d482703e26fd68","metadata_sha256": "c1f3fcbcf678e7b2b8648e2908ffd5bcc969efa600e6dd31e60ed0b9f3b5bce5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 122,"production": 1,"technosphere": 20},"identity": ["Disposal, residues, shredder fraction from manual dismantling, in MSWI","Disposal, residues, shredder fraction from manual dismantling, in MSWI","CH","kilogram"],"inventory_sha256": "7eab63a1bb3f26ccea94f936bc49d6979edb808a582294315984f2900ab128ca","metadata_sha256": "d066bf522cb9131d18bc0a61996b4a0abc877a13217d3fb6ac3e03f71dc51e85","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 43},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","RoW","megajoule"],"inventory_sha256": "0de66e85d17d376c44620c3c3605a25500f5f927034c9d51544031491e3e082e","metadata_sha256": "e4d279b127926e16dfac7fee692576aa95ac5ffd30fe89b85b5c996be953dd0b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","CN","kilowatt hour"],"inventory_sha256": "9076b0caf50d5000480f1d91687822ef9822b31fa3324cb05be40e566602bfcc","metadata_sha256": "d1aff788654c10d9438f00287d047fcd90f3fd82ba23710caab748405803ab6f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same LMO coated cathode, not battery or active powder",
+      "fingerprint": "4ee55ceb2a0e02416aeec7b0b692841b77a6c09b98c072477f3e7ed9fa1f8a74",
+      "reason": "The former candidate was lithium iron phosphate. The exact UVEK candidate instead supplies the same positive kilogram of finished LMO cathode, not loose oxide or an assembled cell. The exact inventories share nominal lithium manganese oxide, aluminium foil, carbon additive, binder and treatment quantities, with different internal waste signs. Their plant energy models differ substantially. Per kilogram the native model purchases about one twenty-first of the source process heat and under one percent of its electricity, and uses its own input freight, upstream suppliers and direct emissions. This preserves electrode chemistry, stage and mass, not energy, geography or impact results. The shared Chinese label does not establish the same upstream suppliers or vintage. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference, linked supplies and nominal bill of materials. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., Table S4 battery component and single-cell inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["cathode production, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","CN","kilogram"],"inventory_sha256": "98c5548f6f4e10b06b8dcb8e1f708934886a9ae534f328c88a79a26477d773ba","metadata_sha256": "2018867ee2d52e1fb3e5303e773abff7788276d4aba4e6e796fbf10bcf34f523","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, LiFePO4","Cathode, lithium-ion battery, LiFePO4","CH","kilogram"],"inventory_sha256": "9e10e1f9995682eb07ad7e50add08c834f41d9e6c280b0d6febdfad121dcf4e4","metadata_sha256": "3135e4706a0c1d92b045e8076ad49f00f5cb2f97f015ae53a0371afefd721f95","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, lithium manganese oxide, at plant","Cathode, lithium-ion battery, lithium manganese oxide, at plant","CN","kilogram"],"inventory_sha256": "462e8a772c4dcb768f9b0739ba599920eb27ef81497c3b70e07f8f997109064f","metadata_sha256": "582dc08aef17366c51f5878ac1062e0705b739b45aad5b934a19a5c5b7966721","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -155695,14 +155877,155 @@
       }
     },
     "bp-400906a8202537c9": {
-      "disposition": "reject",
-      "family": "different battery chemistry",
-      "fingerprint": "77ac3a7f3e6eff922f405ad0e993d7ffec498265e174118c55ba1006cfe68e34",
-      "reason": "The inspected ecoinvent reference is cathode, LiMn2O4, for Li-ion battery. The UVEK reference is Cathode, lithium-ion battery, LiFePO4. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for lithium manganese oxide","lithium manganese oxide","GLO","kilogram"],"inventory_sha256": "b8e72c481ac2ce69064c18b790c2e627c74ac6d967d1ca20ffbdd1476aa2291d","metadata_sha256": "b7734b4e4e4a84fe0ef10f5c10837910ad3627034807c38ca4f11ae6e63bd88e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 11},"identity": ["Lithium manganese oxide, at plant","Lithium manganese oxide, at plant","GLO","kilogram"],"inventory_sha256": "d57853c353ee8a4b17ca1374a2d13b4b9526c70622e030ca7f7fc088c1479975","metadata_sha256": "571f2a5de1dac85c475029cb436553614f2a984be75e23cec2d133baa5221ce0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sheet rolling, aluminium","sheet rolling, aluminium","GLO","kilogram"],"inventory_sha256": "a0e8c266bc9b5d5b64d489343703ff53d8a38a3088f6f0b6e22897cd02c6f60f","metadata_sha256": "179451533fbebab80169204fb0c2c0fca8cbbedcd109d49a7e9110df3aac1e14","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 16},"identity": ["Sheet rolling, aluminium","Sheet rolling, aluminium","RER","kilogram"],"inventory_sha256": "1e5f612a38389ca1c9f5cadc6af702793441a0277e2fcbc95be2f78eda8657ca","metadata_sha256": "d878a1e71aea1ca8483d35a89528ee366142955419e917cd176c61b9e92f527e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for carbon black","carbon black","GLO","kilogram"],"inventory_sha256": "efe55cf5745bfb0dce0f3d738af565efc2150c12e00d7fbe98c38d3840d82405","metadata_sha256": "50f9045a494d81d52090e6810d4a8a9ee1928de5ee3987c669aaf3bfc3256825","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 4},"identity": ["Carbon black, at plant","Carbon black, at plant","GLO","kilogram"],"inventory_sha256": "daaa769228fd69f533492071959fec935d2e6dde79455c50b0c64f1dec2b0198","metadata_sha256": "5e63149fdc1ca27190ee4269f18975a12a1dcff7bb47621d62dbc02a09529246","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for styrene butadiene rubber, emulsion polymerised","styrene butadiene rubber, emulsion polymerised","RER","kilogram"],"inventory_sha256": "2b15920b9b0fc2eae3125d4eabb52ce161ddd3a1a4e3fc62ff5fa60680bed2b4","metadata_sha256": "a0e9b0d96ec4c630c748867b9ae72fbe39d50f60db7b44226e318da857930803","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for styrene butadiene rubber, emulsion polymerised","styrene butadiene rubber, emulsion polymerised","RoW","kilogram"],"inventory_sha256": "861e2aecc51743ed059ec2889492ac30a91873853a406051dfa0dbdafa9227af","metadata_sha256": "940885801a7bb94a14b73d6b21f4155af65166ed3d1c4be4e906b239eb30a563","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene butadiene rubber, emulsion polymerised","styrene butadiene rubber, emulsion polymerised","RLA","kilogram"],"inventory_sha256": "69460d5f40acbda54c0ab9c70daa9b706c8832b42a7ade04a7e3d9b74139ef70","metadata_sha256": "be4a5a2ac4a0636bd0710af8c66843304ede47c8ab50d65701a61e1913270cbf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene butadiene rubber, emulsion polymerised","styrene butadiene rubber, emulsion polymerised","RNA","kilogram"],"inventory_sha256": "dd917c7af2d282090108fe7fc253fa00a053b33f4503e4e4e4896ff3439a1db7","metadata_sha256": "11657a07e0ba8ee811c77cc4063dd92e5565306b9f9f1c5a29fc49667670ff58","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Latex, at plant","Latex, at plant","RER","kilogram"],"inventory_sha256": "0a41aed8715bc44a97aa8ad71c06f4728931c47136d81c06501bf33d41272d22","metadata_sha256": "9f57a37c3d7f42b6c9114926e0356604740b1c7b46bb11ea299befaaaab5ae0a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for residue from shredder fraction from manual dismantling","residue from shredder fraction from manual dismantling","RoW","kilogram"],"inventory_sha256": "42ed007fd22fc42aee047cf0495c515452edad899202096265d482703e26fd68","metadata_sha256": "c1f3fcbcf678e7b2b8648e2908ffd5bcc969efa600e6dd31e60ed0b9f3b5bce5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for residue from shredder fraction from manual dismantling","residue from shredder fraction from manual dismantling","CH","kilogram"],"inventory_sha256": "507c17028ac0729fc58be5758280250e5a821addb08bf202f273e83ad1fc85bb","metadata_sha256": "1fd3a0aecbd7db76ff94504aeea3126b43c08d6740c47df8242ef6143212a7a2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 122,"production": 1,"technosphere": 20},"identity": ["Disposal, residues, shredder fraction from manual dismantling, in MSWI","Disposal, residues, shredder fraction from manual dismantling, in MSWI","CH","kilogram"],"inventory_sha256": "7eab63a1bb3f26ccea94f936bc49d6979edb808a582294315984f2900ab128ca","metadata_sha256": "d066bf522cb9131d18bc0a61996b4a0abc877a13217d3fb6ac3e03f71dc51e85","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CA-QC","cubic meter"],"inventory_sha256": "7f75d19a8fda102520226d19875014cf5dd0cbbe4f5e655a2131ada46ec08ffc","metadata_sha256": "0ec426d7df2e6abaed532736f0de7ea31f22d96dbf5ae0d4f93b934cc5e2d6b7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "981c4bc3e0cc7d13be4fe2caebaea7aca442db25fdb2286602c23affe29da270","metadata_sha256": "1c8bf211735260d2764b89cf538781eabfc7ad428744e74d37982724e515068c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CH","cubic meter"],"inventory_sha256": "0d1b35f24838cba08cb47cd86ea4b3a4a7bd0e13ce6a291b6d9a8d29b6e23b6d","metadata_sha256": "451672a753f0acab0697de1287e536a52383860df1a63423277e3daedd6cb441","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for heat, district or industrial, natural gas","heat, district or industrial, natural gas","GLO","megajoule"],"inventory_sha256": "7d10d343e099eddaf5a0bedb32e72b835caa325b1ebe4ba696aeeb8a232d3895","metadata_sha256": "8cf99bd0468dcf3f549eed942157e38d7385ea4073605d0e66f7bb70086b2a0d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PK","kilowatt hour"],"inventory_sha256": "c94f753855a5d58c9ab2452f9db9379d32243d5fb25530f7c3bdef99b03abb05","metadata_sha256": "3ced034ec79306bf8e69fc69d1d49680bd318ead53470905c0f0f280f8a2315c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MY","kilowatt hour"],"inventory_sha256": "6ff02aac5a1acccaeafc0d571a2ebbe375429870ec23d24219eea8737a6ccdf8","metadata_sha256": "ac1c1c5aa7d8787e4cb4ed9da45a30f38f1349aefec57a0eb044442869aa97c1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RME","kilowatt hour"],"inventory_sha256": "756b9896e8153432dfb26e496593d05ad8d529d4196a80797a71c6c75b0125c9","metadata_sha256": "f43f61b0aa20dbb626446dce0af911a4a82eaab68a3018e853bbbfcaedebbf0e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TM","kilowatt hour"],"inventory_sha256": "9f482f8ff57be9e36d62b7528856669c47d9c67acb0a99e67d4b7587ec04d4fd","metadata_sha256": "f3d099ea841858f43b52bf923e9113d0911f7d29046a6bc916c4d8d3a3ddbc80","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BD","kilowatt hour"],"inventory_sha256": "e72a9568210dfc1e096246f36c7059457ffa540abc9409ebd6b466bfbc348be6","metadata_sha256": "fbdd93793accba3205a4b9c5889758b93a2ecc0923f4491af391e30092a5d9bf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TR","kilowatt hour"],"inventory_sha256": "ad69a9319c2eb2074664f51cde8caa4156cb31e753601307fe51db4a3229afb2","metadata_sha256": "af5cab43761b4a0529d3d9ebe28b13f1dfd50aec935acdf59a5e14b684f48c39","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, medium voltage","electricity, medium voltage","RU","kilowatt hour"],"inventory_sha256": "e1b7c50ee514113c3b57b8a5b91ff5ef303f6b9c829613d15bd356af96337c8a","metadata_sha256": "62ac1656be73890c6ac4205fee0b3f1b478aba21586f83ea933a6828a381b802","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BH","kilowatt hour"],"inventory_sha256": "250d1d0774fd53480402dfc1df118246e843375881f9622c8c1460c819c00d36","metadata_sha256": "afc5fa9bee73e65a7102da416322bdf6d21bfaaaba62d5b4a5c92cd11f0856e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KR","kilowatt hour"],"inventory_sha256": "3af16752bc2b877d550fa2fd7c268ea5fc0e6e4b288d0f9cf80894728a6989de","metadata_sha256": "a2581e8979cb88cfd3801014b9a8dce88dc6cb3bcb797ab99fd5f7cf7bc2945f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SG","kilowatt hour"],"inventory_sha256": "042f3f1ab9c0c801ad3be45bdda0c756fc6e7aac974576987c875112ddcad41f","metadata_sha256": "9116f7bc9450c46e566416a87a82f2a08b79c4211ecfee3237abe5766b8040ae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RER","kilowatt hour"],"inventory_sha256": "d202a5696293b1f27603ee9f4b4913c45a0c7b5f87582b049b009437a0dd477d","metadata_sha256": "a33915c9a366b1939206701ea215cf7addb09a5b9e000b5e63f085a97b5a3ad8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TW","kilowatt hour"],"inventory_sha256": "a0077e6381c1a4b9ae2500f8af6bded33a6aba68faf32f29bc44b9b393fdc09f","metadata_sha256": "a4cc96b3d611ab5e86b6a3bdc927761aaea3b2d1d6dc900173f8acd0d7875110","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RNA","kilowatt hour"],"inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099","metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","JP","kilowatt hour"],"inventory_sha256": "838a00b60e65de96132cfd23f57f9f6e042f59f59ebbbc851d06f8cc39f82ee6","metadata_sha256": "f64b9e2c3ac39ad8e4e331f2e3de939c6109983dcd8e4e65287247238e5b93e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AZ","kilowatt hour"],"inventory_sha256": "654713498355a910d342c698d9b045e36d1e9ec0af4b8653ac3c4157d83df90c","metadata_sha256": "385b25d178b0c525e124cd735fea9f8890d07cebf7a4c1df5844f64fb391c37c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","YE","kilowatt hour"],"inventory_sha256": "39d7970beedd7d198f00882be3c9d49b373b8008f5e6eff052c6c47e98dfe82d","metadata_sha256": "0497869f3ea5ddb65c38b777ea1aabc6ae7c4fdf46355111d3703b7425babebf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AM","kilowatt hour"],"inventory_sha256": "58cfcd5229571ea6757e3d1ba2f84802874a309ca377b14978dcf327f25b7007","metadata_sha256": "64983a596b841d98ed67bcacb2e607dc067e65ce97ae59b9ecff1286a26c98a0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","HK","kilowatt hour"],"inventory_sha256": "b2c7f71902b11a0a40c88cacbdc5d272e8350a3c6948df098ced8de15faa764c","metadata_sha256": "93e008fabc79702afa4403260597558de57e58bbbfd15129929ff012f7d171d6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","IL","kilowatt hour"],"inventory_sha256": "63fa4e5dca0fd3a7b17b21dde314df1fdf70816b7dd404976d3c3f1cdb1c2f86","metadata_sha256": "5f5ce0828f56da34dd5db6b5bedd71e69d95355e5fe118fcee11e232129e4b5f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","LB","kilowatt hour"],"inventory_sha256": "eaac5da23308a6e649f017cbecb7a829ce2e9277df572bbefa8e3c5dd6b243b2","metadata_sha256": "bba3b75eba8613a0154758de446ed3e0a556c672ac155219e1d1014a2028d4d3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TJ","kilowatt hour"],"inventory_sha256": "f3d7d4b749fb4bc0a025ce54326aa9714e26e785fc1971a487e4315a23f85c8c","metadata_sha256": "d5b262e461be7ce3d25036b279aff37bb519e8f6ca35001f01ef70a155a9d4a0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","JO","kilowatt hour"],"inventory_sha256": "60256f8d54b214f2da27d74b2993760ef1ec4950a5132dcd0ca81e5fa28b035a","metadata_sha256": "d476c9ac7c1eb320d47ce2e7837da2118d0f10c891fb1f0db4c5f034ac81e9c3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CY","kilowatt hour"],"inventory_sha256": "50b7c8e19a5963d998b945c6979afa9e68cb0f5c1ec77fed46a4f64f7d67a4d5","metadata_sha256": "194ff1ff0fc06a9f57bc472fb55065214c7e13c6b8b9d7722b7da4876cb34381","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","VN","kilowatt hour"],"inventory_sha256": "db9aaf473d629ef67e7c09158aaaa1be56fc03ab2a5b4fffbcb92ed71d7ad8b8","metadata_sha256": "8b148fd5cdfb6867891a249fd8ddcd3ca2718677969d2628764ec2809e2670ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TH","kilowatt hour"],"inventory_sha256": "8cccdbae153d08ba8cc0987a7ba5c5fe7aab468921968e730d40e39af933f3d3","metadata_sha256": "85cfc408f002913c738fa3fb736df7dba60c8ab260be86918b76541d86472648","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NP","kilowatt hour"],"inventory_sha256": "01271dff2b86caa72ff54d42fe976d744f7b72e48588743f0c49dcefcc31745c","metadata_sha256": "0c68b6cbba1e81f38f4dea5c2908a1c3376f26fc7616acc25fa27bc6b1438328","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","QA","kilowatt hour"],"inventory_sha256": "3dcf149c866ef68396f29df7ee1e998d7cc51d4fcf0ef063b26142a93c9649d5","metadata_sha256": "8bb42308f5c8e6446384c5cd7fb68e35243ef9f007b4d5de974632573a6f3bea","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","UZ","kilowatt hour"],"inventory_sha256": "c52e3b9b950a7566421e0ba844489519f023d4272b8f37425ab72e0f8908c622","metadata_sha256": "30673965a64746391cf3cde7d08852b76e56877ebbafa70a4aa5f66d457b6625","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage","electricity, medium voltage","PH","kilowatt hour"],"inventory_sha256": "2dec52584ca3b7a8bb6fd57957634e34f119f95011416ebd05a95f4acd251caf","metadata_sha256": "0a5d23a091d22f4cd2b3e5a6da91bad73228f99e1920820b00c7431860ab0465","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BN","kilowatt hour"],"inventory_sha256": "5edd8f47b08454dd4d67654101f580096e2007563d6a50c0c396bebbeb14fc31","metadata_sha256": "6ff8116c9bd82c368f3ceefda474664ac8ea627af2711c57ec5fb5883457d084","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ID","kilowatt hour"],"inventory_sha256": "24d9516ea413db2fad092af405897184603cdecc5849a73779d901fb6ab2ff44","metadata_sha256": "818dfae67726b993e11a7f7fe6c295fa1bf1ddc062f9c5ce64a466734001e3d4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KZ","kilowatt hour"],"inventory_sha256": "7426d7b699f00860112a882da106d702d9ef644a27100996bc44ac83a8736064","metadata_sha256": "ddbd670a69fd0f0fa303b34e00c40410c5401bb3e171aca978b606e34acda2e3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","OM","kilowatt hour"],"inventory_sha256": "9b2b642b278caa72d1c824140f29c62d06970c7fef62c209e38bd1ecb8dbf6f2","metadata_sha256": "6af1860f9262efadbb7ed4841cfdbdb7e0dc30f6185842efa4fb2ee88ca47748","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KG","kilowatt hour"],"inventory_sha256": "ef002abc88bf681bfd678637ef6eb2c5bcde8bcfd0cb5704a991892d12d8c6a0","metadata_sha256": "576ae5296992a75d4a94e07eba67571ae67f0d415cfe2f7e164a74108becef64","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","IN","kilowatt hour"],"inventory_sha256": "7218dac79da139e989838abffb5a48bec462a5e2e85acb6e8f2a7ab165c8840b","metadata_sha256": "e4d7a654e007aad16889b43b2bcac2a5af414720ce9af056dea400f39e5b195b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","LK","kilowatt hour"],"inventory_sha256": "c1ac28efe7c0b8aaa4108a5ba9179855b70dfb30844c6d2cf84e74c30823fca6","metadata_sha256": "d5e8e54b909b762dfc63025754acb9d45e05e5b3985e7392a0bfaa7f63aec1e8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KP","kilowatt hour"],"inventory_sha256": "950d30d09a1cb53a2a71a387112670b0cc58e0e0d4d6588821dd9bf7d4f0d47a","metadata_sha256": "be31213f734abab7f4c620c835ab89d1e3a8b8117de47ce6a3b5bc80b40f39b8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SY","kilowatt hour"],"inventory_sha256": "19c0602c80db4e4d5de7eaf3cd8fbd9df67d4397f8b193c1a0d0c5d4719222d3","metadata_sha256": "2c196397472592aa919222036e31bf33653510bd1874b8e6a2f93eea6463a6e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","GE","kilowatt hour"],"inventory_sha256": "bfc4c956068cc6ba09a359798efac259c611667529c2b5eda67fe07aa0fbf210","metadata_sha256": "3fb66c98be15f3ab62a2b9fc1742a7b10966b12776c4c99656a23a8fd9737c37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KH","kilowatt hour"],"inventory_sha256": "34cb90e597179ce6e3a05ba5af6575936c7373108e218ff5c92c5c926512b7aa","metadata_sha256": "c415dc88e90cabcf5206956282d199e1751a18679e920f7c9233bc46d3d73bf8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MN","kilowatt hour"],"inventory_sha256": "96c489517002bcbb7477ce28d61d950a4cbcebf847753d3f507724e4c660ff83","metadata_sha256": "5a110800d1f0f379b5a375f9ac0e0f65105aa103583820b1c6dae41e5e62c706","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MM","kilowatt hour"],"inventory_sha256": "bc2452dc30431d00440f8a6878e4e6258ab08305c477d4e06be5083e404cd585","metadata_sha256": "ccdb656ab0eed2e7d9357479a72e7a3817deb87cec244060765bb89e59171afd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same LMO coated cathode, not battery or active powder",
+      "fingerprint": "3c0867f7ab12c31c775c5bb0ecdf035ceb7814baefd00f39e5b900b4d51f5a8e",
+      "reason": "The former candidate was lithium iron phosphate. The exact UVEK candidate instead supplies the same positive kilogram of finished LMO cathode, not loose oxide or an assembled cell. The exact inventories share nominal lithium manganese oxide, aluminium foil, carbon additive, binder and treatment quantities, with different internal waste signs. Their plant energy models differ substantially. Per kilogram the native model purchases about one twenty-first of the source process heat and under one percent of its electricity, and uses its own input freight, upstream suppliers and direct emissions. This preserves electrode chemistry, stage and mass, not energy, geography or impact results. The Chinese-labelled native model is used as a proxy for rest-of-world production. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference, linked supplies and nominal bill of materials. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., Table S4 battery component and single-cell inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 69},"identity": ["cathode production, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","RoW","kilogram"],"inventory_sha256": "d28fe8cce26481a85ae7104e967ec1f49916980fc2fc36168a00a43ac7ba71a6","metadata_sha256": "36640076740f43a65125212684bb72bc8f0b1ab0ddb88ea7aa224861cabd13ac","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, LiFePO4","Cathode, lithium-ion battery, LiFePO4","CH","kilogram"],"inventory_sha256": "9e10e1f9995682eb07ad7e50add08c834f41d9e6c280b0d6febdfad121dcf4e4","metadata_sha256": "3135e4706a0c1d92b045e8076ad49f00f5cb2f97f015ae53a0371afefd721f95","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, lithium manganese oxide, at plant","Cathode, lithium-ion battery, lithium manganese oxide, at plant","CN","kilogram"],"inventory_sha256": "462e8a772c4dcb768f9b0739ba599920eb27ef81497c3b70e07f8f997109064f","metadata_sha256": "582dc08aef17366c51f5878ac1062e0705b739b45aad5b934a19a5c5b7966721","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -256238,14 +256561,21 @@
       }
     },
     "bp-6a755db7592d2846": {
-      "disposition": "reject",
-      "family": "different battery, electronic or electrode product",
-      "fingerprint": "c7dfcac8c8434023bcafaabb93fd344a4175a16f35e34b7c377f5ad528b1d7e9",
-      "reason": "The ecoinvent reference supplies cathode, LiMn2O4, for Li-ion battery. The inspected UVEK inventory supplies Anode, graphite, for Li-ion battery. The references represent different materials, equipment, components or services per unit.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["cathode production, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","CN","kilogram"],"inventory_sha256": "98c5548f6f4e10b06b8dcb8e1f708934886a9ae534f328c88a79a26477d773ba","metadata_sha256": "2018867ee2d52e1fb3e5303e773abff7788276d4aba4e6e796fbf10bcf34f523","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 69},"identity": ["cathode production, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","RoW","kilogram"],"inventory_sha256": "d28fe8cce26481a85ae7104e967ec1f49916980fc2fc36168a00a43ac7ba71a6","metadata_sha256": "36640076740f43a65125212684bb72bc8f0b1ab0ddb88ea7aa224861cabd13ac","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same LMO coated cathode, not battery or active powder",
+      "fingerprint": "f0a7781931b91878642d8a4510bdaeb75857f90d18dd02be559ac81a334d65b5",
+      "reason": "The previous candidate was a graphite anode. The global market purchases positive kilograms of finished LMO cathode from the two reviewed regional versions of the same nominal cathode design. It has no further finished-product distribution or direct emissions. Its dominant rest-of-world supply is represented by the Chinese-labelled UVEK cathode proxy. The map preserves the purchased electrode stage, chemistry and mass, not the regional supply mix or its energy assumptions. The archived SHIFT6m cell supply buys the finished cathode separately, so do not use the assembled native cell or add the active material, foil or binder again. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference, linked supplies and nominal bill of materials. | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf (Notter et al., Table S4 battery component and single-cell inventories). | https://clic.psi.ch/datasets/battery-cell-li-ion-supply/ (CLIC record 4066).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for cathode, LiMn2O4, for Li-ion battery","cathode, LiMn2O4, for Li-ion battery","GLO","kilogram"],"inventory_sha256": "cd607cd8d37658ce44d10fba63a445c03378cfe66e90087259526892e3268f6b","metadata_sha256": "9a0468e0b887e14139c03a69e5aebde68ac3edc8032984f73503b1632bda4263","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Anode, graphite, for Li-ion battery","Anode, graphite, for Li-ion battery","GLO","kilogram"],"inventory_sha256": "f06d9137e68a90e807ff056a45d6ad82c75cc4e89c5eed18aa25f1ccfee4f6e5","metadata_sha256": "cac1abb6c72ce453022240fca0165b2da7ad880d80068eb85af9d562bdb79549","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["Cathode, lithium-ion battery, lithium manganese oxide, at plant","Cathode, lithium-ion battery, lithium manganese oxide, at plant","CN","kilogram"],"inventory_sha256": "462e8a772c4dcb768f9b0739ba599920eb27ef81497c3b70e07f8f997109064f","metadata_sha256": "582dc08aef17366c51f5878ac1062e0705b739b45aad5b934a19a5c5b7966721","reference_outputs": [[1.0,true]]
         }
       }
     },
