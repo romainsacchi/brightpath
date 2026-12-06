@@ -503,49 +503,59 @@ Supplier review results
 -----------------------
 
 The review accounts for all 26,533 supplier identities in the packaged
-ecoinvent 3.12 cut-off catalog. In the audit of 5 December 2026, the route
-to UVEK 2025 had 5,342 generally approved links, or 20.1% of that catalog.
-Of those, 39 had high confidence and 5,303 had medium confidence. Another
-1,189 identities were approved for specified foregrounds, including four
-at high confidence and 1,185 at medium confidence. Reproduce the counts with
-``python -m scripts.audit_uvek_2025_quality``.
+ecoinvent 3.12 cut-off catalog. At ``507177b``, the route to UVEK 2025 had
+5,567 generally approved links, or 21.0% of that catalog. Of those, 39
+had high confidence and 5,528 had medium confidence. Another 1,218
+identities were approved for specified foregrounds, including four at
+high confidence and 1,214 at medium confidence. Reproduce the current
+counts with ``python -m scripts.audit_uvek_2025_quality``.
 
 To check the recorded evidence against the exact local inventories, run the
 same command with ``--brightway-root /path/to/Brightway3``. The audit opens
 both databases read-only and checks the inventory and metadata fingerprints,
-exchange counts and signed reference outputs. The 5 December run verified
-139,632 evidence entries, some of which refer to the same inventory. This
+exchange counts and signed reference outputs. The run at ``507177b`` verified
+139,998 evidence entries, some of which refer to the same inventory. This
 confirms that the recorded evidence matches the installed data. It does not
 turn a rejected or pending supplier into an approved one.
+
+The baseline below is the archived crosswalk at ``898ff20``, immediately
+before the supplier quality gate. Its counts describe candidate rules,
+not verified migrations. Without ``--baseline-crosswalk``, the audit's
+``before`` counts describe candidates in the current resource instead.
+
+.. code-block:: console
+
+   git show 898ff20:brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json > baseline-crosswalk.json
+   python -m scripts.audit_uvek_2025_quality --baseline-crosswalk baseline-crosswalk.json
 
 .. list-table::
    :header-rows: 1
    :widths: 52 24 24
 
    * - Supplier outcome
-     - Crosswalk candidates
-     - After review
+     - Archived candidates
+     - Reviewed at 507177b
    * - Direct link
-     - 24,924
-     - 4,854
+     - 24,743
+     - 5,083
    * - Link using a helper
-     - 916
-     - 488
+     - 796
+     - 484
    * - Approved for specified foregrounds
      - —
-     - 1,189
+     - 1,218
    * - Omission
-     - 355
+     - 356
      - 0
    * - Rejected
      - —
-     - 18,213
+     - 18,436
    * - Pending a specific question
      - —
-     - 1,451
+     - 980
    * - Unresolved crosswalk candidate
-     - 338
-     - 338
+     - 638
+     - 332
 
 The full 4,731-record CLIC baseline on 5 December, before the two
 brick branches and the virgin-carbon purchase were added, verified

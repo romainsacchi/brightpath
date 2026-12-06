@@ -21,7 +21,7 @@ from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.models import InventoryDocument
-from scripts.audit_uvek_2025_quality import _collect_witnesses, audit_quality
+from scripts.audit_uvek_2025_quality import _collect_witnesses, audit_quality, candidate_kind
 
 BIOSPHERE = BiosphereProfile("ecoinvent", "3.10")
 SOURCE = BackgroundContext(UVEK_IMPORT_SOURCE, BIOSPHERE)
@@ -1571,6 +1571,22 @@ def test_packaged_quality_review_covers_the_source_catalog():
     assert sum(audit["before"].values()) == catalog_size
     assert audit["pending_by_review_status"]["awaiting_review"] == 0
     assert audit["after"].get("stale", 0) == 0
+
+
+@pytest.mark.parametrize(
+    "candidates, kind",
+    [
+        ([], "unresolved"),
+        ([("delete", {}), ("replace", {"target": {}})], "unresolved"),
+        ([("replace", {"reference_flow_sign_review": {"status": "unresolved"}})], "unresolved"),
+        ([("replace", {"target": {}})], "direct"),
+        ([("replace", {"target": {"recipe_ref": "recipe"}})], "helper"),
+        ([("delete", {})], "omission"),
+        ([("disaggregate", {})], "disaggregation"),
+    ],
+)
+def test_crosswalk_baseline_classifies_candidates_without_approving_them(candidates, kind):
+    assert candidate_kind(candidates) == kind
 
 
 def test_packaged_quality_witnesses_are_complete_and_consistent():

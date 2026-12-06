@@ -68,8 +68,22 @@ def _inventory_witness(connection, database, code, metadata):
     }
 
 
-def audit_quality():
-    """Record every exact source identity and both its historical and current outcome."""
+def candidate_kind(candidates):
+    """Classify a crosswalk candidate without assuming that it was quality-approved."""
+    if len(candidates) != 1:
+        return "unresolved"
+    operation, rule = candidates[0]
+    if rule.get("reference_flow_sign_review", {}).get("status") == "unresolved":
+        return "unresolved"
+    if operation == "delete":
+        return "omission"
+    if operation == "disaggregate":
+        return "disaggregation"
+    return "helper" if "recipe_ref" in rule["target"] else "direct"
+
+
+def audit_quality(baseline_crosswalk=None):
+    """Record every exact source identity and compare against a crosswalk before quality gating."""
     provider = PackageCatalogProvider()
     catalog = provider.load_technosphere(UVEK_IMPORT_SOURCE).identities
     target_catalog = provider.load_technosphere(UVEK_IMPORT_TARGET).identities
@@ -77,6 +91,24 @@ def audit_quality():
     review = load_uvek_quality_review()
     decisions = review["decisions"]
     index = reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
+    baseline_index = index
+    baseline_sha256 = None
+    if baseline_crosswalk is not None:
+        raw = baseline_crosswalk.read_bytes()
+        baseline = json.loads(raw)
+        source_profile = {
+            "family": UVEK_IMPORT_SOURCE.family,
+            "version": UVEK_IMPORT_SOURCE.version,
+            "system_model": UVEK_IMPORT_SOURCE.system_model,
+        }
+        if (
+            baseline.get("axis") != "technosphere"
+            or baseline.get("target_profile") != resource["target_profile"]
+            or source_profile not in baseline.get("source_profiles", ())
+        ):
+            raise ValueError("The baseline must cover the exact ecoinvent 3.12 cut-off to UVEK 2025 route.")
+        baseline_index = reviewed_candidates(baseline, UVEK_IMPORT_SOURCE)
+        baseline_sha256 = hashlib.sha256(raw).hexdigest()
 
     @cache
     def recipe_suppliers(recipe_id):
@@ -95,16 +127,12 @@ def audit_quality():
             resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
         )
         scoped = disposition == OUTSIDE_FOREGROUND_SCOPE
-        before = "unresolved"
+        before = candidate_kind(baseline_index.get(identity, ()))
+        candidate = candidate_kind(candidates)
         target = None
         if len(candidates) == 1:
             operation, rule = candidates[0]
             target = rule.get("target")
-            if rule.get("reference_flow_sign_review", {}).get("status") != "unresolved":
-                if operation == "delete":
-                    before = "omission"
-                else:
-                    before = "helper" if "recipe_ref" in rule.get("target", {}) else "direct"
             if (disposition == "keep" or scoped) and operation == "replace":
                 decision = decisions[rule_id]
                 source_amount = _reference_amount(decision["witnesses"]["source"], rule_id)
@@ -170,7 +198,7 @@ def audit_quality():
                     missing = recipe_suppliers(alternative["recipe_id"]) - witnessed
                     if missing:
                         raise ValueError(f"Recipe alternative for {rule_id} lacks evidence for {sorted(missing)}.")
-        after = "scoped" if scoped else before if disposition in ("keep", "omit") else disposition
+        after = "scoped" if scoped else candidate if disposition in ("keep", "omit") else disposition
         foregrounds = decisions[rule_id].get("foregrounds") if scoped else None
         records.append(
             {
@@ -178,6 +206,7 @@ def audit_quality():
                 "candidate": target,
                 "rule_id": rule_id,
                 "before": before,
+                "current_candidate_type": candidate,
                 "after": after,
                 "reason": decisions[rule_id]["reason"] if scoped else reason,
                 "family": decisions.get(rule_id, {}).get("family"),
@@ -197,10 +226,11 @@ def audit_quality():
     return {
         "source_catalog_identities": len(catalog),
         "crosswalk_sha256": hashlib.sha256(Path(resource["_path"]).read_bytes()).hexdigest(),
+        "baseline_crosswalk_sha256": baseline_sha256,
         "review_sha256": hashlib.sha256((DATA_DIR / "migrations" / "uvek" / REVIEW_FILE).read_bytes()).hexdigest(),
         "before": dict(Counter(row["before"] for row in records)),
         "after": dict(Counter(row["after"] for row in records)),
-        "pending_by_candidate_type": dict(Counter(row["before"] for row in pending)),
+        "pending_by_candidate_type": dict(Counter(row["current_candidate_type"] for row in pending)),
         "pending_by_review_status": {
             "reviewed_with_open_question": pending_with_evidence,
             "awaiting_review": len(pending) - pending_with_evidence,
@@ -279,10 +309,11 @@ def verify_witnesses(review, brightway_root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline-crosswalk", type=Path, help="Compare with a historical pre-review crosswalk.")
     parser.add_argument("--output", type=Path, help="Write the per-identity audit to JSON.")
     parser.add_argument("--brightway-root", type=Path, help="Verify recorded inventories in this Brightway data root.")
     args = parser.parse_args()
-    audit = audit_quality()
+    audit = audit_quality(args.baseline_crosswalk)
     print(json.dumps({key: value for key, value in audit.items() if key != "records"}, indent=2, sort_keys=True))
     if args.brightway_root:
         checked = verify_witnesses(load_uvek_quality_review(), args.brightway_root.resolve())
