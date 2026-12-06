@@ -24081,6 +24081,20 @@ distribution or electricity stays in the foreground. The review does not
 extend the scoped North American proxy to other users.
 `UVEK solid fossil fuel inventory, Annexes 5.13 and 5.14 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107>`_.
 
+Three more hard-coal links use the native European cogeneration heat mix
+instead of the proposed Austrian supplier. The Bulgarian, Turkish and
+Ukrainian source inventories use the same plant-level quantities and stack
+emissions as the reviewed generic process under the Italian identity,
+with differences in the location of fuel or other inputs. The native mix
+is mostly Polish and German. It preserves useful megajoules at the plant
+gate and uses its own fuel and exergy allocation. It is not a country
+match or a district heat distribution service. The native supplier's
+screened climate score is roughly 50 to 65 percent higher per megajoule.
+Other coal heat cases remain open, including the Colombian site-specific
+plant and the lignite cases where the models give markedly different
+water-use results. No helper inventories were added.
+`UVEK solid fossil fuel inventory, Annexes 5.13 and 5.14 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107>`_.
+
 The gas electricity review replaces the generic Swiss proxy with a
 same-country cogeneration supplier in Bulgaria, Croatia, Portugal and
 Slovenia. It preserves the kilowatt-hours at the generator before grid

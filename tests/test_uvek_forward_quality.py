@@ -42,6 +42,31 @@ def foreground(*exchanges):
     )
 
 
+def test_generic_european_cogeneration_supply_preserves_plant_gate_hard_coal_heat():
+    approved = ("bp-d07c1276d4e6b9c6", "bp-dc26396b393e0cea", "bp-e20dbe82e1da3e77")
+    pending = ("bp-8218d1df0cecce9c", "bp-b9b40b8b10d0061b", "bp-0bdaab2bdba46647", "bp-8148c7904bd19f0f")
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in approved))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Heat, hard coal, at cogen, allocation exergy", "ENTSO-E", "megajoule", 2.25)
+    ] * len(approved)
+    assert doc.data == original
+
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in pending))
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert {
+        i.details["rule_id"]: i.details["disposition"]
+        for i in blocked.report.issues
+        if i.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(pending, "pending")
+
+
 def test_verified_low_sulfur_fuel_preserves_mass_without_replacing_alternative_refinery_routes():
     approved = {
         "bp-a43a93d9866cf2e7": "Diesel, at refinery",
