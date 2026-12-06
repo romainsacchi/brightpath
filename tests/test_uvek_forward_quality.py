@@ -16512,3 +16512,55 @@ def test_material_waste_markets_refuse_wrong_routes_without_mutating_input():
     assert issues.keys() == expected.keys()
     for key, fragment in expected.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_pulp_sludge_allocated_products_keep_distinct_nutrient_and_liming_units(target):
+    routes = {
+        "nitrogen": ["bp-dd50ad6e3d9c5c68", "bp-aaba5c5c2e62b0ac", "bp-a4b8f6021cd5058f"],
+        "phosphorus": ["bp-4004af3109279cab", "bp-9a2ec0e49f5d785c", "bp-baede45f2edf18cb"],
+        "potassium": ["bp-8706c2c5a23bc215", "bp-b8a36454d7e23905", "bp-1a11fc53690ac810"],
+        "liming": ["bp-cda709081179619d", "bp-ee914ea824006535", "bp-11c7557d8ba1026e"],
+    }
+    demands = [
+        (role, key, amount)
+        for role, keys in routes.items()
+        for key, amount in zip(keys, (0.75, -1.5, 2.25), strict=True)
+    ]
+    original = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "dose"}
+            for role, key, amount in demands
+        )
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    parent, *helpers = result.value.data
+    by_code = {h["code"]: h for h in helpers}
+    assert len(by_code) == 4
+    for exchange, (role, key, amount) in zip(parent["exchanges"][1:], demands, strict=True):
+        assert (exchange["amount"], exchange["unit"], exchange["formula"]) == (amount, "kilogram", "dose")
+        assert exchange["reference product"] == rule(key)["source"]["reference product"]
+        helper = by_code[exchange["input"][1]]
+        assert helper["brightpath_conversion"]["recipe_id"] == f"pulp-sludge-{role}-cutoff-stock-312"
+        (production,) = helper["exchanges"]
+        assert (production["type"], production["amount"]) == ("production", 1)
+
+
+def test_pulp_sludge_stock_approval_does_not_clear_land_application_as_landfill():
+    keys = ["bp-017cb0ce7f30473f", "bp-53116b4413bd1363", "bp-163393b1cc050faf"]
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.0} for key in keys))
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")

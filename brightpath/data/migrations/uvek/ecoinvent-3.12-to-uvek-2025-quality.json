@@ -1,5 +1,62 @@
 {
   "decisions": {
+    "bp-11c7557d8ba1026e": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","RoW","kilogram"],"inventory_sha256": "ede87e393bf735dacfb6abaf5e2315bf641c44dd721c46a664b6c0474a0595aa","metadata_sha256": "fb016e92ea89a1cf6b56975e055f9017ef4d1a88fdc6b0a4796e21a1664c234c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for soil pH raising agent, as CaCO3","soil pH raising agent, as CaCO3","GLO","kilogram"],"inventory_sha256": "d63002aec44315041e829c98d342c483c272185660522267ec3525dc13e26514","metadata_sha256": "84dceedde44fbfa593f2a1eb4043e38c180e7a05f51303fbe59f1bee085164fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "d28054ed7f362943800a2b861a05d2acb01a9fa8494b9a49f9319783e270b731",
+      "reason": "Preserve one positive kilogram of soil pH raising agent, as CaCO3 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","soil pH raising agent, as CaCO3","RoW","kilogram"],"inventory_sha256": "52ceb5171058e5a369736d1433bfb62c9dbef99ded608b9431587248e9332754","metadata_sha256": "788a3872eb7edcead1245610bb40c08f2dcd48a4b48423a62d9922a12eadc152","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-ee914ea824006535": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","Europe without Switzerland","kilogram"],"inventory_sha256": "46e6bf199e31ce140f07f37e6e02745803c648f3aff22ec04d174f0805bfb8d8","metadata_sha256": "e3566c9103e006e446e711251aa142d0ef5b289616328ef33ffd4e3a537ae77a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for soil pH raising agent, as CaCO3","soil pH raising agent, as CaCO3","GLO","kilogram"],"inventory_sha256": "d63002aec44315041e829c98d342c483c272185660522267ec3525dc13e26514","metadata_sha256": "84dceedde44fbfa593f2a1eb4043e38c180e7a05f51303fbe59f1bee085164fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "82da92c22d55176674681e6a744a1c55ec58b67dd63c934927ce4417a078ceb8",
+      "reason": "Preserve one positive kilogram of soil pH raising agent, as CaCO3 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","soil pH raising agent, as CaCO3","Europe without Switzerland","kilogram"],"inventory_sha256": "1154baf497e5cc01d5db8ee02e0fbd39a0c34a6df139282f7e67e902ab18cdad","metadata_sha256": "bb4921b6169e45dc321e2e5728e6524c6db4207b65dc08f78c058393bf5fde69","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-cda709081179619d": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","CA-QC","kilogram"],"inventory_sha256": "8f8d4a0796701e2c595e50e923d96309872a1c473572daea96e0e8f74e56c136","metadata_sha256": "c93a290d54570a832bf74be570d82104971ad518911c83ef1f8fb9f6b5c57257","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for soil pH raising agent, as CaCO3","soil pH raising agent, as CaCO3","GLO","kilogram"],"inventory_sha256": "d63002aec44315041e829c98d342c483c272185660522267ec3525dc13e26514","metadata_sha256": "84dceedde44fbfa593f2a1eb4043e38c180e7a05f51303fbe59f1bee085164fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","CA-QC","kilogram"],"inventory_sha256": "6c9b441eb7932e4607f3883695f6ba4117c2be2d635b605db4600e8a98292e08","metadata_sha256": "7b14156320c019d3d8091737cf531e8bf43767d2b45b091353c87c18df1cf92f","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "20c2aaac5467db42fbd400a34d9a4dc99f0c6972cb9e6e48883d6f7b593d38ad",
+      "reason": "Preserve one positive kilogram of soil pH raising agent, as CaCO3 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","soil pH raising agent, as CaCO3","CA-QC","kilogram"],"inventory_sha256": "e2f93efe7a2838f2d28252dcf46fa6e5e64aa52365018035e64060c66139ed5d","metadata_sha256": "09fec214771a873c5cc19e42758e28a6e5c4c2294ce7ab80d81cf09913fdca7c","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-a617a8579b052845": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
@@ -67871,14 +67928,23 @@
       }
     },
     "bp-1a11fc53690ac810": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "5ba1d01f2d73368358aef19efdd7d0db82c4c5a12e2d72e4bf7db1acbded9c93",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","RoW","kilogram"],"inventory_sha256": "ede87e393bf735dacfb6abaf5e2315bf641c44dd721c46a664b6c0474a0595aa","metadata_sha256": "fb016e92ea89a1cf6b56975e055f9017ef4d1a88fdc6b0a4796e21a1664c234c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for organo-mineral potassium fertiliser, as K2O","organo-mineral potassium fertiliser, as K2O","GLO","kilogram"],"inventory_sha256": "7fbab3480cb8c07ac90d07bb0cf5fe500e22e93d4b48fd9d65122ee7f66c1a8b","metadata_sha256": "c8f45196b4d3368e0960f96ee7f432060ab4521fecaa538d1222a595697c84b2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "ba1a9274cbcfd0580f20ab4ac808a5289c81f1b42001c750da8b7b6eec9e53d4",
+      "reason": "Preserve one positive kilogram of organo-mineral potassium fertiliser, as K2O from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral potassium fertiliser, as K2O","RoW","kilogram"],"inventory_sha256": "a1475ea041caf1ffaaa8c9317a4c44b522a6727f4cb7e2de45f364bf09a0b7e8","metadata_sha256": "2b9f6e2247a41b52cbf3b56cbff8c3fea822d942b6dd3b97bd24342f89ffa058","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -158534,14 +158600,23 @@
       }
     },
     "bp-4004af3109279cab": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "51450735b0c56fd5f1c68bf1856b4d8003af77a7ed5162f1ea342ee3b1825340",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","CA-QC","kilogram"],"inventory_sha256": "8f8d4a0796701e2c595e50e923d96309872a1c473572daea96e0e8f74e56c136","metadata_sha256": "c93a290d54570a832bf74be570d82104971ad518911c83ef1f8fb9f6b5c57257","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral phosphorus fertiliser, as P2O5","organo-mineral phosphorus fertiliser, as P2O5","GLO","kilogram"],"inventory_sha256": "1b4e7994cbb0fc578ff434cd4cb2992eda057e371725b2971895845dbc275108","metadata_sha256": "5473aeefc41fb5dcc9f77304be11fd6820c0ba0be82912cc82d13186875e151f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","CA-QC","kilogram"],"inventory_sha256": "6c9b441eb7932e4607f3883695f6ba4117c2be2d635b605db4600e8a98292e08","metadata_sha256": "7b14156320c019d3d8091737cf531e8bf43767d2b45b091353c87c18df1cf92f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "109a09c498f540bf6c0b98810892f7c2312edd088d16cc94bc7b07b2914b51ff",
+      "reason": "Preserve one positive kilogram of organo-mineral phosphorus fertiliser, as P2O5 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral phosphorus fertiliser, as P2O5","CA-QC","kilogram"],"inventory_sha256": "4fee5b99a2dd147373ddada57f1c7838d11d8ecfe54d2ba6f2180bb3825aa002","metadata_sha256": "e1143528de1b8d7c25305a3fc127fa894823c1757310163fcd939167fb28b113","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -329066,14 +329141,23 @@
       }
     },
     "bp-8706c2c5a23bc215": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "9b8b49a1e8add636b751a15e66e8df00e6c3bf015fca3a76104672f99eac1b3d",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","CA-QC","kilogram"],"inventory_sha256": "8f8d4a0796701e2c595e50e923d96309872a1c473572daea96e0e8f74e56c136","metadata_sha256": "c93a290d54570a832bf74be570d82104971ad518911c83ef1f8fb9f6b5c57257","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for organo-mineral potassium fertiliser, as K2O","organo-mineral potassium fertiliser, as K2O","GLO","kilogram"],"inventory_sha256": "7fbab3480cb8c07ac90d07bb0cf5fe500e22e93d4b48fd9d65122ee7f66c1a8b","metadata_sha256": "c8f45196b4d3368e0960f96ee7f432060ab4521fecaa538d1222a595697c84b2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","CA-QC","kilogram"],"inventory_sha256": "6c9b441eb7932e4607f3883695f6ba4117c2be2d635b605db4600e8a98292e08","metadata_sha256": "7b14156320c019d3d8091737cf531e8bf43767d2b45b091353c87c18df1cf92f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "1b19b10bcd98348a1c7c7c5d7e0af09d50891608a0a9f9bc6018cab982c2383f",
+      "reason": "Preserve one positive kilogram of organo-mineral potassium fertiliser, as K2O from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral potassium fertiliser, as K2O","CA-QC","kilogram"],"inventory_sha256": "dc43be52cd29843b881764d3a013e7d39c7313a373bb318eac402dbf9ec14091","metadata_sha256": "3284f6e9de450a342d8de72fbec8642a280afd25c08c3cbec93803479b8c8769","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -371555,14 +371639,23 @@
       }
     },
     "bp-9a2ec0e49f5d785c": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "6aebfd6cf3cbde323e8fd7d29e5ca4fc7be70b204288d1e0fc6bc30019fc4c46",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","Europe without Switzerland","kilogram"],"inventory_sha256": "46e6bf199e31ce140f07f37e6e02745803c648f3aff22ec04d174f0805bfb8d8","metadata_sha256": "e3566c9103e006e446e711251aa142d0ef5b289616328ef33ffd4e3a537ae77a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral phosphorus fertiliser, as P2O5","organo-mineral phosphorus fertiliser, as P2O5","GLO","kilogram"],"inventory_sha256": "1b4e7994cbb0fc578ff434cd4cb2992eda057e371725b2971895845dbc275108","metadata_sha256": "5473aeefc41fb5dcc9f77304be11fd6820c0ba0be82912cc82d13186875e151f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "3047d8915e5e24773008b6f86b9190bca5288c5977e40988b931e708cdc94860",
+      "reason": "Preserve one positive kilogram of organo-mineral phosphorus fertiliser, as P2O5 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral phosphorus fertiliser, as P2O5","Europe without Switzerland","kilogram"],"inventory_sha256": "994715df1797308b6bf45bd9d769020dfe2c9d4e61d3ca160369f6bd0fad3bfc","metadata_sha256": "c5181cb95abf9f75f4defdb2e36d7619ad7b6e52f725976205064128962d79e9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -396632,14 +396725,23 @@
       }
     },
     "bp-a4b8f6021cd5058f": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "a6911c325fc134921ff5a9eaec59a6d4483376308ddde982eb82000766db6bcb",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","RoW","kilogram"],"inventory_sha256": "ede87e393bf735dacfb6abaf5e2315bf641c44dd721c46a664b6c0474a0595aa","metadata_sha256": "fb016e92ea89a1cf6b56975e055f9017ef4d1a88fdc6b0a4796e21a1664c234c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral nitrogen fertiliser, as N","organo-mineral nitrogen fertiliser, as N","GLO","kilogram"],"inventory_sha256": "fe9ebf559eb4d93a5a640310333b035d347f9fbbe32209fe66a38a6567516b3f","metadata_sha256": "e1253f78c127fff32fe4761a4db143317defe4283d1d68e4c9ac1a90f3309276","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "51aed6790506f10460980212530204f86cf508936a8cdb043ca89c34e3741031",
+      "reason": "Preserve one positive kilogram of organo-mineral nitrogen fertiliser, as N from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral nitrogen fertiliser, as N","RoW","kilogram"],"inventory_sha256": "0bb71659b122fbcf14996a2c20a92ed6454024eda012ff4c6fdd343acb515dfb","metadata_sha256": "4e8527c0d388350c7f822dc31f5731824fc84281395c7d895821c0080ea84375","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -410960,14 +411062,23 @@
       }
     },
     "bp-aaba5c5c2e62b0ac": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "db0cc01f1ec338eb1d59400cd26d3b188492da8d9fea1cceb5c6fa106b3f9cf3",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","Europe without Switzerland","kilogram"],"inventory_sha256": "46e6bf199e31ce140f07f37e6e02745803c648f3aff22ec04d174f0805bfb8d8","metadata_sha256": "e3566c9103e006e446e711251aa142d0ef5b289616328ef33ffd4e3a537ae77a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral nitrogen fertiliser, as N","organo-mineral nitrogen fertiliser, as N","GLO","kilogram"],"inventory_sha256": "fe9ebf559eb4d93a5a640310333b035d347f9fbbe32209fe66a38a6567516b3f","metadata_sha256": "e1253f78c127fff32fe4761a4db143317defe4283d1d68e4c9ac1a90f3309276","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "8891e8d482ec91422c2142ce5be723ac71402b2bd3318c84c2478c4a0da21d1c",
+      "reason": "Preserve one positive kilogram of organo-mineral nitrogen fertiliser, as N from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral nitrogen fertiliser, as N","Europe without Switzerland","kilogram"],"inventory_sha256": "1bd3fd149ded926d065294bf68d556f333a04045a7c4430d7d791f1b2b909347","metadata_sha256": "da6756cdec580b9a7c040bb3cb15f370110f24e4996e72912d79574221d955bd","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -441850,14 +441961,23 @@
       }
     },
     "bp-b8a36454d7e23905": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "88b5ddb7410f059514f88458a61a4494f13bac20f0b7afe63562808ca999df1e",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","Europe without Switzerland","kilogram"],"inventory_sha256": "46e6bf199e31ce140f07f37e6e02745803c648f3aff22ec04d174f0805bfb8d8","metadata_sha256": "e3566c9103e006e446e711251aa142d0ef5b289616328ef33ffd4e3a537ae77a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for organo-mineral potassium fertiliser, as K2O","organo-mineral potassium fertiliser, as K2O","GLO","kilogram"],"inventory_sha256": "7fbab3480cb8c07ac90d07bb0cf5fe500e22e93d4b48fd9d65122ee7f66c1a8b","metadata_sha256": "c8f45196b4d3368e0960f96ee7f432060ab4521fecaa538d1222a595697c84b2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "1daa451e10852dfcd2a30ebec9593b1d43623e742e4cb6719105308d596c2330",
+      "reason": "Preserve one positive kilogram of organo-mineral potassium fertiliser, as K2O from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral potassium fertiliser, as K2O","Europe without Switzerland","kilogram"],"inventory_sha256": "0632e3fc111485cc4ea02ea73cb9c8437681c4dafec8cd25218b8a8f12055312","metadata_sha256": "d8fbf4e7cf348d0cb4a889459c2b669d26e7b4dc52b4a88933e94b4cc51adf4b","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Average mineral fertiliser, as K2O, at regional storehouse","Average mineral fertiliser, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "92aa8a9badf8eb1d2b9d2f2f3141865fe8621456c33c6b5e85aaeb300275838d","metadata_sha256": "6f0179f242a5e7cd1fb4db3291fe6fc5c3958f307abc49396917acd5e77b578f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -447798,14 +447918,23 @@
       }
     },
     "bp-baede45f2edf18cb": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "6197c048e87dcaf8c4fbec0e216393ce36018c03c2a2549c2dca29b1954343d1",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","RoW","kilogram"],"inventory_sha256": "ede87e393bf735dacfb6abaf5e2315bf641c44dd721c46a664b6c0474a0595aa","metadata_sha256": "fb016e92ea89a1cf6b56975e055f9017ef4d1a88fdc6b0a4796e21a1664c234c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral phosphorus fertiliser, as P2O5","organo-mineral phosphorus fertiliser, as P2O5","GLO","kilogram"],"inventory_sha256": "1b4e7994cbb0fc578ff434cd4cb2992eda057e371725b2971895845dbc275108","metadata_sha256": "5473aeefc41fb5dcc9f77304be11fd6820c0ba0be82912cc82d13186875e151f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","GLO","kilogram"],"inventory_sha256": "8dd7e038a11aa4b6d3ffc560fec59e65b05e79c47fb585b12a36930ab68062f8","metadata_sha256": "e5caec81840a5f3be5a25462fbde2bf7e14b5e2a206f6a44675e82a57e53bad0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "7c8e35c76065816d87da22b2f2036c19f1a0dc9f369ffb528a5e76890e103f7f",
+      "reason": "Preserve one positive kilogram of organo-mineral phosphorus fertiliser, as P2O5 from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral phosphorus fertiliser, as P2O5","RoW","kilogram"],"inventory_sha256": "e121aab7a6e4bcb47b6acdc4420b174afc4153744183426ef3fce5b131201272","metadata_sha256": "187ea621f4ecdaf8384833b6f11c2dce46324442df22780786492194bfec956d","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Average mineral fertiliser, as P2O5, at regional storehouse","Average mineral fertiliser, as P2O5, at regional storehouse","RER","kilogram"],"inventory_sha256": "9a6b428f8e1c7d012977fcf423397dcfb391fafe7ec5c67c741b0119862ca388","metadata_sha256": "3c15a441deab888a8af65398605d6dfdb1f5af06554feaaf81ca03cd9f4d416e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -527136,14 +527265,23 @@
       }
     },
     "bp-dd50ad6e3d9c5c68": {
-      "disposition": "reject",
-      "family": "recovered nutrient versus mineral fertiliser",
-      "fingerprint": "39b38c89f07cf1dc056adc964df116c3c41bb1e6bb61a2c14a036f783ab2433a",
-      "reason": "The source supplies a specified organic or organo-mineral nutrient, including where recovered from sludge. The UVEK entry supplies manufactured mineral carriers. The substitution changes the nutrient carrier and the recovery and production burdens associated with the reference.",
+      "confidence": "high",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","sludge from pulp and paper production","CA-QC","kilogram"],"inventory_sha256": "8f8d4a0796701e2c595e50e923d96309872a1c473572daea96e0e8f74e56c136","metadata_sha256": "c93a290d54570a832bf74be570d82104971ad518911c83ef1f8fb9f6b5c57257","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for organo-mineral nitrogen fertiliser, as N","organo-mineral nitrogen fertiliser, as N","GLO","kilogram"],"inventory_sha256": "fe9ebf559eb4d93a5a640310333b035d347f9fbbe32209fe66a38a6567516b3f","metadata_sha256": "e1253f78c127fff32fe4761a4db143317defe4283d1d68e4c9ac1a90f3309276","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["solid manure loading and spreading, by hydraulic loader and spreader","solid manure loading and spreading, by hydraulic loader and spreader","CA-QC","kilogram"],"inventory_sha256": "6c9b441eb7932e4607f3883695f6ba4117c2be2d635b605db4600e8a98292e08","metadata_sha256": "7b14156320c019d3d8091737cf531e8bf43767d2b45b091353c87c18df1cf92f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "verified pulp-sludge nutrient or liming cut-off handover",
+      "fingerprint": "3f5dcf49ffceb2d763fae68a360036e37d0531e825e5c330c42a2612813a9901",
+      "reason": "Preserve one positive kilogram of organo-mineral nitrogen fertiliser, as N from the exact ecoinvent 3.12 cut-off pulp-and-paper sludge landfarming process. The fixed split inventory contains only its self-linked unit production reference. Its same-activity negative waste reference contains the spreading service and direct emissions to soil, air and water. The paired production volumes reconcile to the declared nutrient or liming yield on the wet sludge basis. This helper represents only the allocated product handover. Background parameters and product-yield formulas describe the unsplit process and are not recalculated. Caller exchange amounts, formulas and signs are unchanged. Do not add a virgin fertiliser or lime burden, assign a second spreading burden, or create an avoided-product credit. This does not approve the sludge waste-treatment reference or the global delivered market. Evidence: https://support.ecoinvent.org/system-models (cut-off allocation) | https://ecoquery.ecoinvent.org/3.11/apos/dataset/23282 (public process lineage and nutrient/liming functions; exact 3.12 cut-off facts are verified independently) | https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/landappguidelines.pdf#page=57 (different nutrient and liming functions of paper residuals) | Exact local ecoinvent 3.12 cut-off positive product, same-activity negative waste reference and linked purchasing market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["treatment, sludge from pulp and paper production, landfarming","organo-mineral nitrogen fertiliser, as N","CA-QC","kilogram"],"inventory_sha256": "b47b6e6f34ac4315d3ab673626febc5ca23936b749cf019028fd97aeed1efa1d","metadata_sha256": "111be54011c696e3381f794c7a1dcfc9a7fc88a91eabeb11403b58e1b3828600","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Average mineral fertiliser, as N, at regional storehouse","Average mineral fertiliser, as N, at regional storehouse","RER","kilogram"],"inventory_sha256": "8d77f86018883996eaa70039d64856a8eaa3bcfb0f39779898d7923bb541b57f","metadata_sha256": "3f0fbb011aa9fc398400517365f33eb60392169b633628e8cc05a46c34bf854b","reference_outputs": [[1.0,true]]
         }
       }
     },
