@@ -17238,6 +17238,16 @@ from the allocated resource flows.
 `Paschalidou et al., section 2.1, raw anode slime <https://doi.org/10.3390/su18126273>`_,
 `Chinese tellurium CLIC record, 16 November 2026 screening <https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/>`_.
 
+The Swedish and rest-of-world markets for anode slime from electronic
+scrap are a separate case. Each passes through one kilogram from a
+single secondary copper refinery, with no freight or losses. They now
+link straight to the native Swedish refinery output rather than adding
+a helper. The rest-of-world inventory is based on the Swedish plant
+but uses different electricity, heat, water and acid suppliers. The
+allocation of refinery burdens also differs. The mapping preserves
+material amounts and credits. It does not approve primary copper
+anode slime for the RAWCLIC records above.
+
 The battery, printed-circuit, metal and chemical inventories reuse the
 native aqueous hydrogen peroxide supply for 16 purchases on the active
 peroxide mass basis. The recorded amounts carry forward through the
@@ -18804,6 +18814,12 @@ already passed individually and gained its dependency pass. No records
 lost either pass. The two audits used the same archive and workbook
 evidence, but the foreground rename evidence and migration manifest
 changed.
+
+The next pinned full replay at ``9e17a46`` covered the same 4,731
+inventories and retained exactly the same passing inventory IDs as
+``4b6956e``. The counts stayed at 4,390 individually and 3,706 with
+all foreground dependencies. The supplier mapping and foreground
+rename evidence changed; the archive and workbook evidence did not.
 
 For a mapping change limited to identified foregrounds, replay those
 foregrounds and their dependencies. Merge their new audit results into

@@ -1712,6 +1712,26 @@ def test_jakobsberg_combined_heat_keeps_its_own_boundary(rule_id, level):
     )
 
 
+@pytest.mark.parametrize("rule_id", ["bp-3bd1459b34d5793d", "bp-835b1fe882c4f354"])
+@pytest.mark.parametrize("amount", [-2.5, 2.5])
+def test_secondary_anode_slime_market_links_directly_to_the_refinery(rule_id, amount):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    (activity,) = result.value.data
+    exchange = activity["exchanges"][1]
+    target = "Precious metals from electric waste, in anode slime, at refinery"
+    assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+        target,
+        target,
+        "SE",
+        "kilogram",
+    )
+    assert exchange["amount"] == amount == original.data[0]["exchanges"][1]["amount"]
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [
