@@ -23584,11 +23584,16 @@ its own incoming freight. The supplier-only EF 3.1 screen gives about
 3% higher climate change scores for six products, 43% for heptane and
 64% for hexane. Particulate matter scores are 35–59% lower. The links
 preserve the named plant-gate output, not the supply geography or its
-impact scores. Isohexane and methylcyclohexane from this process are
-not included in the rest-of-world approval because their native
-candidates use chemical synthesis.
+impact scores. A separate native methylcyclohexane inventory uses the
+same naphtha separation route. The European and rest-of-world links now
+use that inventory instead of the similarly named synthesis supplier.
+Isohexane remains blocked. A native separation route supplies
+2-methylpentane, but the exact ecoinvent product metadata and older
+inventory documentation contradict themselves on which isomer they
+represent. The name and registry number do not agree.
 `ecoinvent molecular-sieve separation inventory <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/1182/export>`_,
-`Capello et al., petrochemical solvent routes <https://doi.org/10.1007/s11367-009-0094-4>`_.
+`Capello et al., petrochemical solvent routes, Table 1 <https://files01.core.ac.uk/download/pdf/159146513.pdf>`_,
+`NIST, 2-methylpentane identity <https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835>`_.
 
 Four rest-of-world chemical producers reuse the reviewed UVEK
 plant-gate suppliers. The approved formic-acid link uses the native

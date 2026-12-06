@@ -167147,20 +167147,17 @@
     "bp-477aaed3fbd7c34e": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["market for naphtha","naphtha","RER","kilogram"],"inventory_sha256": "c4ca1149401b24ec4a006859a2c7566ba6aab1d6df295a5a871d167b4b1488b6","metadata_sha256": "01835a9c4ba66e0cbe45b66637ce19836f7d79cf999561f60da8f05d63a278fd","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Toluene, liquid, at plant","Toluene, liquid, at plant","RER","kilogram"],"inventory_sha256": "b81109e15a31a091b10309ab45298e5d1fb665e936fb3b63567285a8196c56cb","metadata_sha256": "1859252085aa000cf15231631b97f763a183cb8e06687e559f6c35caf11ec45d","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 18}, "identity": ["market for naphtha", "naphtha", "RER", "kilogram"], "inventory_sha256": "c4ca1149401b24ec4a006859a2c7566ba6aab1d6df295a5a871d167b4b1488b6", "metadata_sha256": "01835a9c4ba66e0cbe45b66637ce19836f7d79cf999561f60da8f05d63a278fd", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"role": "target", "identity": ["Naphtha, at refinery", "Naphtha, at refinery", "RER", "kilogram"], "inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd", "metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe", "exchange_counts": {"biosphere": 121, "production": 1, "technosphere": 33}, "reference_outputs": [[1.0, true]]}
       ],
       "disposition": "keep",
-      "family": "hydrocarbon separation versus synthesis",
-      "fingerprint": "dc3db4cd7b56c0d5b4bead23a65819a9854812641f488efa3b68b675c29e882e",
-      "reason": "Both references supply methylcyclohexane at a European plant. The source separates it from naphtha, while UVEK synthesizes it from toluene. The substance and gate agree. Feedstocks, energy and allocation can differ.",
+      "family": "methylcyclohexane from naphtha separation",
+      "fingerprint": "c562e3bddde03462f59d31b7e10592e45014f780cd56f3560b973fd8382b7841",
+      "reason": "Both exact references supply neat methylcyclohexane at the plant as a coproduct of molecular-sieve separation of naphtha. Use the native separated grade, not the similarly named toluene-based synthesis process. The native production inventory uses European precursor and utility supplies and includes its own incoming freight. Its mass-allocation convention and inventory vintage do not reproduce every burden in the current source. Evidence: https://files01.core.ac.uk/download/pdf/159146513.pdf (Capello et al., Table 1, methylcyclohexane identity) | Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and process descriptions for the molecular-sieve coproduct.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 5},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","methylcyclohexane","RER","kilogram"],"inventory_sha256": "221215567f9f083989dbbd257d23f738056145ff9523bb281bf8cbd4c645fcc0","metadata_sha256": "4a980e0cbd7d223a26ee7b4ca31fdfe61b51a58c3fdf501aca28502ea175312a","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 10},"identity": ["xx Methylcyclohexane, at plant","xx Methylcyclohexane, at plant","RER","kilogram"],"inventory_sha256": "d2bb57a133c0de2c53a17651c1b3444ad59d9d6b7c70a58137dd244228fe3534","metadata_sha256": "4a6e8da4459ea8c13981628fe8f5fb7999d3350fbf65ef96da4852f6e64cf34d","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 6}, "identity": ["xx Methylcyclohexane, from naphtha, at plant", "xx Methylcyclohexane, from naphtha, at plant", "RER", "kilogram"], "inventory_sha256": "4747dcb10cd5702b2ef86f2d5a87aff954e84ae31b53ec14c723604b95626dba", "metadata_sha256": "25bce2de26c3f45716dff4c019d1d68621c5ce1fb806176a4980039c7ca05108", "reference_outputs": [[1.0, true]]}
       }
     },
     "bp-477cf0981fb637ab": {
@@ -216670,7 +216667,7 @@
       "disposition": "pending",
       "family": "hydrocarbon separation versus synthesis",
       "fingerprint": "0dd434d7c85bb4e0688572fb502a4679ff749481826ffd42f60d9eb7b99030a4",
-      "reason": "Both name isohexane at the plant. The source separates it from naphtha, while UVEK synthesizes it from hexane. The geographic and grade representativeness of the European synthesis model for this supply need confirmation.",
+      "reason": "Both name isohexane at the plant. The source separates it from naphtha, while UVEK synthesizes it from hexane. The geographic and grade representativeness of the European synthesis model for this supply need confirmation. A native molecular-sieve 2-methylpentane candidate exists, but the exact source lists the 2-methylpentane registry number alongside the name and reference-property registry number of 3-methylpentane. The older solvent study also mixes the names and registry numbers. Do not infer which isomer is intended from the common label isohexane. Evidence: https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835 (2-methylpentane) | https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2007/carfg07/appe.pdf#page=22 (both isomers) | https://files01.core.ac.uk/download/pdf/159146513.pdf (Table 1) | Exact local ecoinvent 3.12 cut-off product metadata and reference exchange.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","isohexane","RoW","kilogram"],"inventory_sha256": "890b85065795a6a9f7b133aa7d471b055e82e1ae132652b56670da9290b0bd22","metadata_sha256": "750a7e3445ed6cc8703a2d465c94a07c5608ffe9c58ea854fd2cd428cc87aa6e","reference_outputs": [[1.0,true]]
         },
@@ -326896,31 +326893,24 @@
       }
     },
     "bp-8b66306bcbbdf1f8": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","BR","kilogram"],"inventory_sha256": "38d61e7b1fc532e457638e66648e719d04795f6c76d3dd9c9e71b786a2df4656","metadata_sha256": "225e673d1c6d12db179316ce8a4d8ef2957772ee666dd3bab634627443d9822d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","CO","kilogram"],"inventory_sha256": "659ce610692c27cd8861eb9b377ff26b0f475c7ee30ba7ecaa46d7de34b48095","metadata_sha256": "0e8407ffdd2ee85ea37244fdbcb978423378f63327f7bf8fc0e45affcedc7a48","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for naphtha","naphtha","IN","kilogram"],"inventory_sha256": "13e859857faea98aa4ee12daa9a5ae818ddd2a852377f4f3a7a2ec6fcdb00af0","metadata_sha256": "d42dc556f9be73c146d4af0a206fc7cd9a693f9fcb20b5bb69474e427039cded","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","PE","kilogram"],"inventory_sha256": "b53ea20a504fca15c1e33b69c871ee097a704c63056c87b8767c57c4ae445447","metadata_sha256": "a7009f624d3f3e82d54bd5296ca7e7b9fc6fd1186e80a2f8aa0b60bf6bc7e3a4","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 113},"identity": ["market for naphtha","naphtha","RoW","kilogram"],"inventory_sha256": "66be9bad686b807addc80823fc466ebe76323dc11d8d9ff8f18cd708dedb6af9","metadata_sha256": "ebfef3a7ff783cae2e01091a5987ce0913e65e5bcc49574e1e03448e81b260c9","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","ZA","kilogram"],"inventory_sha256": "b3cf2e3ddb13de295a98fd7a649f7227fe81394f774e704ef0fba4d99e42c14f","metadata_sha256": "5c487e3f277747bd08652336fee347f7a578d5e2ea18233458da444161643dbb","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Toluene, liquid, at plant","Toluene, liquid, at plant","RER","kilogram"],"inventory_sha256": "b81109e15a31a091b10309ab45298e5d1fb665e936fb3b63567285a8196c56cb","metadata_sha256": "1859252085aa000cf15231631b97f763a183cb8e06687e559f6c35caf11ec45d","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 13}, "identity": ["market for naphtha", "naphtha", "BR", "kilogram"], "inventory_sha256": "38d61e7b1fc532e457638e66648e719d04795f6c76d3dd9c9e71b786a2df4656", "metadata_sha256": "225e673d1c6d12db179316ce8a4d8ef2957772ee666dd3bab634627443d9822d", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 13}, "identity": ["market for naphtha", "naphtha", "CO", "kilogram"], "inventory_sha256": "659ce610692c27cd8861eb9b377ff26b0f475c7ee30ba7ecaa46d7de34b48095", "metadata_sha256": "0e8407ffdd2ee85ea37244fdbcb978423378f63327f7bf8fc0e45affcedc7a48", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 14}, "identity": ["market for naphtha", "naphtha", "IN", "kilogram"], "inventory_sha256": "13e859857faea98aa4ee12daa9a5ae818ddd2a852377f4f3a7a2ec6fcdb00af0", "metadata_sha256": "d42dc556f9be73c146d4af0a206fc7cd9a693f9fcb20b5bb69474e427039cded", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 13}, "identity": ["market for naphtha", "naphtha", "PE", "kilogram"], "inventory_sha256": "b53ea20a504fca15c1e33b69c871ee097a704c63056c87b8767c57c4ae445447", "metadata_sha256": "a7009f624d3f3e82d54bd5296ca7e7b9fc6fd1186e80a2f8aa0b60bf6bc7e3a4", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 113}, "identity": ["market for naphtha", "naphtha", "RoW", "kilogram"], "inventory_sha256": "66be9bad686b807addc80823fc466ebe76323dc11d8d9ff8f18cd708dedb6af9", "metadata_sha256": "ebfef3a7ff783cae2e01091a5987ce0913e65e5bcc49574e1e03448e81b260c9", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"exchange_counts": {"biosphere": 2, "production": 1, "technosphere": 13}, "identity": ["market for naphtha", "naphtha", "ZA", "kilogram"], "inventory_sha256": "b3cf2e3ddb13de295a98fd7a649f7227fe81394f774e704ef0fba4d99e42c14f", "metadata_sha256": "5c487e3f277747bd08652336fee347f7a578d5e2ea18233458da444161643dbb", "reference_outputs": [[1.0, true]], "role": "source"},
+        {"role": "target", "identity": ["Naphtha, at refinery", "Naphtha, at refinery", "RER", "kilogram"], "inventory_sha256": "f0bab2caa0cf6c1594c0bec5d7645d3e66a9139a4281f03458cebbc7b17445fd", "metadata_sha256": "b01cce756640e12fdbda51aec82ebe50083d62ed91f87d592dfcf8e9a46b88fe", "exchange_counts": {"biosphere": 121, "production": 1, "technosphere": 33}, "reference_outputs": [[1.0, true]]}
       ],
-      "disposition": "pending",
-      "family": "hydrocarbon separation versus synthesis",
-      "fingerprint": "d24c446bc95ef7eb973919d4188a57c9f2a9e199411b71d1d888ceb233809eff",
-      "reason": "Both name methylcyclohexane at the plant. The source separates it from naphtha, while UVEK synthesizes it from toluene. The geographic and grade representativeness of the European synthesis model for this supply need confirmation.",
+      "disposition": "keep",
+      "family": "methylcyclohexane from naphtha separation",
+      "fingerprint": "b929a4187df8b673255ece94a0a0c6fd832d3ad0ed3f4d862707b08941116534",
+      "reason": "Both exact references supply neat methylcyclohexane at the plant as a coproduct of molecular-sieve separation of naphtha. Use the native separated grade, not the similarly named toluene-based synthesis process. The native production inventory uses European precursor and utility supplies and includes its own incoming freight. Its mass-allocation convention and inventory vintage do not reproduce every burden in the current source. The rest-of-world source retains the same grouped process amounts and direct releases as its European counterpart, but uses its own geographic supply. Evidence: https://files01.core.ac.uk/download/pdf/159146513.pdf (Capello et al., Table 1, methylcyclohexane identity) | Exact local ecoinvent 3.12 cut-off and UVEK 2025 references and process descriptions for the molecular-sieve coproduct.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","methylcyclohexane","RoW","kilogram"],"inventory_sha256": "7efdf5bbe65493d1ac43303de7bc3a65307b5654b0ddc5e4993665ee0a9a7d41","metadata_sha256": "dde06e09277037765c22eb6c27f64d305d26d4ca1e3c0df2405d2e5115cbe143","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 10},"identity": ["xx Methylcyclohexane, at plant","xx Methylcyclohexane, at plant","RER","kilogram"],"inventory_sha256": "d2bb57a133c0de2c53a17651c1b3444ad59d9d6b7c70a58137dd244228fe3534","metadata_sha256": "4a6e8da4459ea8c13981628fe8f5fb7999d3350fbf65ef96da4852f6e64cf34d","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 6}, "identity": ["xx Methylcyclohexane, from naphtha, at plant", "xx Methylcyclohexane, from naphtha, at plant", "RER", "kilogram"], "inventory_sha256": "4747dcb10cd5702b2ef86f2d5a87aff954e84ae31b53ec14c723604b95626dba", "metadata_sha256": "25bce2de26c3f45716dff4c019d1d68621c5ce1fb806176a4980039c7ca05108", "reference_outputs": [[1.0, true]]}
       }
     },
     "bp-8b684280cdd390aa": {
@@ -335041,7 +335031,7 @@
       "disposition": "reject",
       "family": "production function or modelled scope",
       "fingerprint": "bad764b9b2666b771a4efece05460c834b28b585d05544d967ab96b2ce74255c",
-      "reason": "The source separates isohexane from naphtha using molecular sieves. The candidate uses hexane as a reactant and represents a different production technology.",
+      "reason": "The source separates isohexane from naphtha using molecular sieves. The candidate uses hexane as a reactant and represents a different production technology. A native molecular-sieve 2-methylpentane candidate exists, but the exact source lists the 2-methylpentane registry number alongside the name and reference-property registry number of 3-methylpentane. The older solvent study also mixes the names and registry numbers. Do not infer which isomer is intended from the common label isohexane. Evidence: https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835 (2-methylpentane) | https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2007/carfg07/appe.pdf#page=22 (both isomers) | https://files01.core.ac.uk/download/pdf/159146513.pdf (Table 1) | Exact local ecoinvent 3.12 cut-off product metadata and reference exchange.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 5},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","isohexane","RER","kilogram"],"inventory_sha256": "8fcb291c009f62da5c6bed8552108107b325ffa85b9476acbee964af45362a7b","metadata_sha256": "9a231edf186e84f1e7f6e3b70151cec3fffc30af352c7ebae46f1452d1d2e728","reference_outputs": [[1.0,true]]
         },

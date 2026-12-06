@@ -1396,19 +1396,39 @@ def test_row_naphtha_coproducts_preserve_the_named_plant_gate_output():
         "bp-ba1f39e2b644dc64": "bp-015788f67d5a6a49",
         "bp-f4593a1da7596d2e": "bp-2ff44cfbf9622d26",
     }
-    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in cases))
+    methylcyclohexane = ("bp-8b66306bcbbdf1f8", "bp-477aaed3fbd7c34e")
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in (*cases, *methylcyclohexane))
+    )
     before = deepcopy(original.data)
     provider = PackageCatalogProvider()
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     moved = execute_background_migration(original, TARGET, provider, policy)
     assert moved.succeeded, moved.report.to_json()
     (out,) = moved.value.data
-    for key, converted in zip(cases.values(), out["exchanges"][1:], strict=True):
+    for key, converted in zip(cases.values(), out["exchanges"][1:-2], strict=True):
         assert {field: converted[field] for field in rule(key)["target"]} == rule(key)["target"]
         assert converted["amount"] == 1.25
+    for converted in out["exchanges"][-2:]:
+        assert (converted["name"], converted["location"], converted["unit"], converted["amount"]) == (
+            "xx Methylcyclohexane, from naphtha, at plant",
+            "RER",
+            "kilogram",
+            1.25,
+        )
     assert original.data == before
 
-    other = ("bp-5c638625e0bad2bf", "bp-8b66306bcbbdf1f8")
+    target_2026 = BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BIOSPHERE)
+    bridge_input = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in methylcyclohexane)
+    )
+    bridged = execute_background_migration(bridge_input, target_2026, provider, policy)
+    assert bridged.succeeded, [(issue.code, issue.message) for issue in bridged.report.issues]
+    assert [(e["name"], e["amount"]) for e in bridged.value.data[0]["exchanges"][1:]] == [
+        ("xx Methylcyclohexane, from naphtha, at plant", 1.25),
+    ] * 2
+
+    other = ("bp-5c638625e0bad2bf", "bp-8ebf6006dee5a72f")
     unsupported = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in other))
     blocked = execute_background_migration(unsupported, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is unsupported and not blocked.report.changes
