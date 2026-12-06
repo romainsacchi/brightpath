@@ -14622,3 +14622,27 @@ def test_regional_water_candidates_do_not_fall_back_to_generic_european_supply()
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(rejected, "reject")
+
+
+def test_whole_wastewater_markets_without_a_reviewed_water_return_block_conversion():
+    rejected = (
+        "bp-370d86f95a1eb95a",
+        "bp-0b346b8f3969e16b",
+        "bp-860ea25df27708da",
+        "bp-5a34e7f57f991925",
+        "bp-0cce465233a4ad4b",
+        "bp-707008dfc2a344cc",
+        "bp-d087f017cea247c2",
+        "bp-09fd4f8400354613",
+    )
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -0.625} for k in rejected))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is doc and doc.data == before
+    assert not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")

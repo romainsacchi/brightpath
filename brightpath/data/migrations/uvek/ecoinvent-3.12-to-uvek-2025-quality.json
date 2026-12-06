@@ -1,5 +1,49 @@
 {
   "decisions": {
+    "bp-0b346b8f3969e16b": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["sewer grid construction, rural","sewer grid, rural","GLO","cubic meter"],"inventory_sha256": "90d5b728f213743835ef970ac2532282f3dae747c8e4bab3cdb8df71aa29241f","metadata_sha256": "d885dfe52651235a9aa66109083460a5864cfe8de58065c65a352aed9882d25e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["sewer grid construction, urban","sewer grid, urban","GLO","cubic meter"],"inventory_sha256": "681ccdefe4ced41367d5952525a94b806463c5366f58636b0fccb28d7bee610a","metadata_sha256": "3f3d16e775f1760091ba256321e4cb3f85078663fd0ad46e6b967265db084293","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 35},"identity": ["treatment of wastewater from pig iron production, wastewater treatment","wastewater from pig iron production","Europe without Switzerland","cubic meter"],"inventory_sha256": "f17e4c4dc1b0e01b431265371a2b7b1a752cbc0043365287425465110e4aeb04","metadata_sha256": "2cb11afac395a8ad4aa3d0b1366ffa2d11c6b51c150a9a5108370f05f665c957","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Pig-iron effluent market without reviewed whole-service water and contaminant accounting",
+      "fingerprint": "38c4796ed98742051124965ce0d5ef2867daa74711dfaa3453d4741c9fe97f7f",
+      "reason": "The exact 3.12 market includes sewer throughput, direct untreated discharges and the treated wastewater return. The legacy helper combines an explicit untreated release with Swiss class 3 treatment of the remainder. That native model includes sewers and overflow in its pollutant emissions but no bulk receiving-water return. The helper therefore preserves the untreated water entry while dropping most of the wastewater return. The source market reports trivalent chromium to surface water, while the native model reports hexavalent chromium. These are not interchangeable. The non-Swiss European source also has a larger direct untreated fraction than the Swiss source. A single Swiss treatment class does not preserve its management mix. Reject the historical candidate for this exact 3.12 market. Do not change the foreground cubic metres or the separately scoped plant-gate treatment for Mount Weld. Evidence: exact local market, treatment and UVEK references; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20). https://www.doka.ch/13_IV_WastewaterTreatment.pdf (legacy Swiss treatment and sewer overload boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 3},"identity": ["market for wastewater from pig iron production","wastewater from pig iron production","Europe without Switzerland","cubic meter"],"inventory_sha256": "52ac10ba58d2f80cc4aeb2ee73b4c64d9581539cb541853f30c041121cd5e093","metadata_sha256": "c3bbbf6fa3954cbfccd6f635ace0645e7b2e1629edc7238f86aa17a1d2eabbb8","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-370d86f95a1eb95a": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["sewer grid construction, rural","sewer grid, rural","GLO","cubic meter"],"inventory_sha256": "90d5b728f213743835ef970ac2532282f3dae747c8e4bab3cdb8df71aa29241f","metadata_sha256": "d885dfe52651235a9aa66109083460a5864cfe8de58065c65a352aed9882d25e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["sewer grid construction, urban","sewer grid, urban","GLO","cubic meter"],"inventory_sha256": "681ccdefe4ced41367d5952525a94b806463c5366f58636b0fccb28d7bee610a","metadata_sha256": "3f3d16e775f1760091ba256321e4cb3f85078663fd0ad46e6b967265db084293","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 34},"identity": ["treatment of wastewater from pig iron production, wastewater treatment","wastewater from pig iron production","CH","cubic meter"],"inventory_sha256": "44e10e35f4a8a9224e6834acef520340e267138daef556457997dd5e472900d2","metadata_sha256": "9a423ec78a3423177f287f930a308b288a6d082b3d292325b007f560fa27f83b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Pig-iron effluent market without reviewed whole-service water and contaminant accounting",
+      "fingerprint": "fee7bf6899ad633a48a98e5abd444e3485a84619d35dccd664f0d71217685977",
+      "reason": "The exact 3.12 market includes sewer throughput, direct untreated discharges and the treated wastewater return. The legacy helper combines an explicit untreated release with Swiss class 3 treatment of the remainder. That native model includes sewers and overflow in its pollutant emissions but no bulk receiving-water return. The helper therefore preserves the untreated water entry while dropping most of the wastewater return. The source market reports trivalent chromium to surface water, while the native model reports hexavalent chromium. These are not interchangeable. The Swiss geography matches, but does not resolve this accounting difference. Reject the historical candidate for this exact 3.12 market. Do not change the foreground cubic metres or the separately scoped plant-gate treatment for Mount Weld. Evidence: exact local market, treatment and UVEK references; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20). https://www.doka.ch/13_IV_WastewaterTreatment.pdf (legacy Swiss treatment and sewer overload boundary).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 3},"identity": ["market for wastewater from pig iron production","wastewater from pig iron production","CH","cubic meter"],"inventory_sha256": "3867484a36c863f066cf46d2096897fb72c65ce749acb7a5b9ddae43e5daa557","metadata_sha256": "9845879806f18b50775738b2538e8da443d338f3de2cd5924329a0e50d635e8d","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
     "bp-172446e59949fefa": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -25509,14 +25553,12 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 16},"identity": ["Residential sewer grid","Residential sewer grid","CH","kilometer"],"inventory_sha256": "f2535ed80bd7d653d790f3328c83b1736ce31b54cb7caa618bb181e28aff1655","metadata_sha256": "09cef335b56992231506b9079823e5b19fae20c104ca1f582dc73d407afa77aa","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 3","Wastewater treatment plant, class 3","CH","unit"],"inventory_sha256": "fd273cd0f91bd0524a7fbc0e4e1faa1988ddcc04da5947a8b0fc1f03efcdc024","metadata_sha256": "04981f64904c11123a8a535cbb725a4cf48b46371b32964eaea9bc72283e8efb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wastewater influent modelling under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "20bab2ec542fb00342737f26c2c0961e4375cf4ced9391c21d337e13948f113e",
-      "reason": "Both collect and treat soft fibreboard effluent in Switzerland. The UVEK documentation names two sample sites but supplies no incoming organic concentration. It is unclear how much of the different release is due to the treatment model versus the feed.",
+      "reason": "Soft-fibreboard effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. The target identifies two production sites, but does not specify the incoming organic load. It also includes a separate residential sewer input, which is not the separate rural and urban throughput of the market. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 3},"identity": ["market for wastewater from soft fibreboard production","wastewater from soft fibreboard production","CH","cubic meter"],"inventory_sha256": "77723fffc103c9815f4f859d65905cc65545e287958c98d7216cc084569456a5","metadata_sha256": "0699ae597dd250f858b6c2a4196cd87ddb4f95a8e0ea5500d192dfbeefb15d2c","reference_outputs": [[-1.0,true]]
         },
@@ -32382,14 +32424,12 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 42},"identity": ["treatment of wastewater from hard fibreboard production, wastewater treatment","wastewater from hard fibreboard production","RER","cubic meter"],"inventory_sha256": "e561aa425d3ef13870caf78547d70cab6d9dae426ecf96437e907283f0dbe48c","metadata_sha256": "e4a474881253875a48fd1e94f42c4bec49886905864cd66085203483dd79cc0e","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 1","Sewer grid, class 1","CH","kilometer"],"inventory_sha256": "056211340d8d1c30907f3fd12a189e518d750c736c3999c7d6005d9b8faf475e","metadata_sha256": "7b4937fa306497201f1a6f98b350e35a7d726a8da617f81aa10fd1977f596785","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 1","Wastewater treatment plant, class 1","CH","unit"],"inventory_sha256": "4d98c3d1a97c068ee81f6a7aedc97c336e39b720c88f774c4d213998f2d71f84","metadata_sha256": "496b136dc2fea68021b59c3f62364b7f4362562195ac1139aab0fcf205ca3996","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "fibreboard and particleboard influent evidence under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "ac8bd5828cbc6e6873c96f92868ca68165449c9624f1020746fd124e8a30d7cf",
-      "reason": "Both model sewering and treatment. Ecoinvent sends about 87% to treatment and models releases for the rest. UVEK uses a single plant class. The ecoinvent model uses the corrected hard-fibreboard influent described by Doka 2021. The UVEK record does not document the incoming pollutant load.",
+      "reason": "Hard-fibreboard effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. Doka revised the hard-fibreboard inlet composition. The UVEK record lacks the inlet specification needed to show that this revised load is being treated. Its separately modelled water loss is to air, not a surface-water return. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 3},"identity": ["market for wastewater from hard fibreboard production","wastewater from hard fibreboard production","RER","cubic meter"],"inventory_sha256": "9bc2e14579d895c6f55250e6224b00aab68b57759ebf179893c2321b19bb46ab","metadata_sha256": "bdd477096f50b5aef14da4f7a4d4d41ab363862ce25b3a160410f90f37116497","reference_outputs": [[-1.0,true]]
         },
@@ -214737,14 +214777,12 @@
         {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 35},"identity": ["treatment of wastewater from concrete production, wastewater treatment","wastewater from concrete production","CH","cubic meter"],"inventory_sha256": "7ab4d4a65b504841b0e4e3865f8c7aadb647576980db650f57dcdb2fb0eaae53","metadata_sha256": "7a0093c1d3fb5336b2f2320beed5b86d4a32f6114ca712c3b1bf7713f3331b6e","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 3","Wastewater treatment plant, class 3","CH","unit"],"inventory_sha256": "fd273cd0f91bd0524a7fbc0e4e1faa1988ddcc04da5947a8b0fc1f03efcdc024","metadata_sha256": "04981f64904c11123a8a535cbb725a4cf48b46371b32964eaea9bc72283e8efb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wastewater influent modelling under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "97222bb2025b4f0e27d45f786b3cac916810435d18495d2202af70fabb2990d8",
-      "reason": "Both collect and treat concrete production effluent in Switzerland. The target reports dissolved organic carbon while the source concentration is reported as total organic carbon. The associated treatment metadata are needed to establish the basis before using this link.",
+      "reason": "Concrete-production effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. The target documents an incoming dissolved organic carbon concentration. The source uses total organic carbon in its composition. No measurement establishes that these are interchangeable. Its releases model different chromium species. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["market for wastewater from concrete production","wastewater from concrete production","CH","cubic meter"],"inventory_sha256": "8042d817877fae91e4b3e6dbee0dbc9380bd22ec8f67db116280f84fdedcfa53","metadata_sha256": "3eb35f44b9a716cf500ccdf84c479b96020943e30ccde6a2509a08632af01ef7","reference_outputs": [[-1.0,true]]
         },
@@ -270137,14 +270175,12 @@
         {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 42},"identity": ["treatment of wastewater from medium density board production, wastewater treatment","wastewater from medium density board production","RER","cubic meter"],"inventory_sha256": "f08119b6583f5c749de5c9ccaedb48c0d3b83ed5637b931530527ad2c0801804","metadata_sha256": "740d13ef0c3159239a97dcc4cf9810b538afa21f83038cf696beaaf7364a2db3","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 1","Sewer grid, class 1","CH","kilometer"],"inventory_sha256": "056211340d8d1c30907f3fd12a189e518d750c736c3999c7d6005d9b8faf475e","metadata_sha256": "7b4937fa306497201f1a6f98b350e35a7d726a8da617f81aa10fd1977f596785","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 1","Wastewater treatment plant, class 1","CH","unit"],"inventory_sha256": "4d98c3d1a97c068ee81f6a7aedc97c336e39b720c88f774c4d213998f2d71f84","metadata_sha256": "496b136dc2fea68021b59c3f62364b7f4362562195ac1139aab0fcf205ca3996","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "fibreboard and particleboard influent evidence under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "3bb0607179232c329a03e60e5929fde2b7a00194aaa1351cb8127ac5eacbf50a",
-      "reason": "Both model sewering and treatment. Ecoinvent sends about 87% to treatment and models releases for the rest. UVEK uses a single plant class. Doka 2021 documents a correction to the medium-density fibreboard pollutant inputs. It is unclear which feed composition is behind the UVEK record, which lacks an influent description.",
+      "reason": "Medium-density fibreboard effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. Doka describes a correction to the medium-density fibreboard inlet composition. The UVEK record does not identify its inlet composition, uses different chromium species and sends the only direct bulk water flow to air. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 3},"identity": ["market for wastewater from medium density board production","wastewater from medium density board production","RER","cubic meter"],"inventory_sha256": "b89b5e7b8baddbd1ad8c33738c8444b4e4c6bcfa497b1944534acfc6ab7ec329","metadata_sha256": "d5c297c87fe7d76a757c6661627abbb13d9ea30f81834854c166e994553db976","reference_outputs": [[-1.0,true]]
         },
@@ -320492,14 +320528,12 @@
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 35},"identity": ["treatment of wastewater from anaerobic digestion of whey, wastewater treatment, rural","wastewater from anaerobic digestion of whey","CH","cubic meter"],"inventory_sha256": "a3b56f4fde1821a229e6d9c9d19a8d90e5924e0c0a114303186466ec3df80b69","metadata_sha256": "c8accff6cd51f1a6ba3d4370604e68263f20227f0b4867648d1080c218ace1c0","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 4","Sewer grid, class 4","CH","kilometer"],"inventory_sha256": "e64dd754a2a893a3466a7537aafec612fb8a603fbdf43ae29aab3638fbcf00a6","metadata_sha256": "0ac93421385fdb970b07cb4476427af7976e6a17fb52d0abe7580436502d837f","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 4","Wastewater treatment plant, class 4","CH","unit"],"inventory_sha256": "e568dbf519594b37c1a6e35534016f6b1ea4958b558741e6ddc2808e97f48cd2","metadata_sha256": "d0a4a6d475405753974785f717b00390db12ba19a0bb6e407a346e3a642d0925","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wastewater influent modelling under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "acb32cc8f71cd856cc60332c2ba00d334e8affa7b3e5862af36d487c02fcaaa3",
-      "reason": "Both collect and treat effluent from whey digestion. The models assume different organic loadings at the plant inlet. The basis for the different incoming load is still unclear.",
+      "reason": "Whey-digestion effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. The native treatment assumes a different incoming organic load and uses a fixed small plant class. Its emissions do not retain the source market’s separate surface-water return. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 2},"identity": ["market for wastewater from anaerobic digestion of whey","wastewater from anaerobic digestion of whey","CH","cubic meter"],"inventory_sha256": "08ab050af25934dbcc4565dc24d63ae08f2dbe9a2997bbfc3ca5df59e2bbe1a6","metadata_sha256": "1a3cbfe97372764ef237c9ab35b250d958787c663ebd49c9192d5b798cd6142e","reference_outputs": [[-1.0,true]]
         },
@@ -490329,14 +490363,12 @@
         {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 42},"identity": ["treatment of wastewater from particle board production, wastewater treatment","wastewater from particle board production","RER","cubic meter"],"inventory_sha256": "22833753ff0eeab57a80c5ebc858928b23dd057a496b68d4c7234a3915832933","metadata_sha256": "f351f7b3ec24f3246942de166f632c44325a4cc2ce42567da6604b60b80c7dce","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 1","Sewer grid, class 1","CH","kilometer"],"inventory_sha256": "056211340d8d1c30907f3fd12a189e518d750c736c3999c7d6005d9b8faf475e","metadata_sha256": "7b4937fa306497201f1a6f98b350e35a7d726a8da617f81aa10fd1977f596785","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 1","Wastewater treatment plant, class 1","CH","unit"],"inventory_sha256": "4d98c3d1a97c068ee81f6a7aedc97c336e39b720c88f774c4d213998f2d71f84","metadata_sha256": "496b136dc2fea68021b59c3f62364b7f4362562195ac1139aab0fcf205ca3996","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "fibreboard and particleboard influent evidence under review",
+      "disposition": "reject",
+      "family": "Waste-specific treatment without the whole-market wastewater return",
       "fingerprint": "311e6c174b1fb6a5685c529b1285810153130013fd072b57e8e9aafe8391abd1",
-      "reason": "Both model sewering and treatment. Ecoinvent sends about 87% to treatment and models releases for the rest. UVEK uses a single plant class. Doka 2021 identifies a unit error in the historical particleboard influent. The UVEK record lacks an influent description, so the corrected basis cannot be verified there.",
+      "reason": "Particleboard effluent has a matching waste type and volume, but the exact source market accounts for untreated release as well as returned treated water. The native sewer and plant model does not return bulk wastewater to surface water. Doka documents a unit correction to the particleboard inlet composition. The UVEK record lacks an inlet specification and reports water to air rather than the receiving-water return. Reject this direct whole-market substitution. Do not add an assumed water return or reuse a generic sewage dataset to resolve the missing balance. Evidence: exact screening of the source market, linked treatment and native model; https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38 (water balance, section 13; matching waste types and composition corrections, sections 18 through 20).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["market for wastewater from particle board production","wastewater from particle board production","RER","cubic meter"],"inventory_sha256": "42513fd0ad0de8b2b1461654445eb108104a3465e7032433bdb86b0167b408c0","metadata_sha256": "af2d65932e2ce86605c58fc33716f2edbf15f15fa08720923c9a59b0254a7138","reference_outputs": [[-1.0,true]]
         },

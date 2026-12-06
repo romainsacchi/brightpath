@@ -27217,3 +27217,33 @@ link is rejected for unrestricted use. The separate, exact CLIC
 market approvals are unchanged.
 `ecoinvent water-supply module <https://support.ecoinvent.org/water-supply>`_,
 `IEA PVPS regionalised water accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31>`_.
+
+The Swiss and non-Swiss European pig-iron wastewater markets in the
+vanadium-bearing sinter inventory (1412) include sewer infrastructure,
+untreated discharge and the return of treated water to surface water.
+The older helpers keep the untreated discharge but route the rest
+through the Swiss class 3 treatment. That native dataset models
+pollutants, overflow and sludge, but has no bulk return of treated water
+to surface water. The result is a missing water return, not just a
+different electricity mix or treatment efficiency. The source market
+also reports trivalent chromium where the native model reports
+hexavalent chromium, and the non-Swiss market sends a larger share
+directly to discharge. Neither historical helper is approved for
+the 3.12 route. The archived sinter quantities and the separate
+Mount Weld plant-gate treatment approval are unchanged.
+
+The same check rejects the proposed whole-market links for whey
+digestion, concrete, hard and soft fibreboard, medium-density board
+and particleboard effluent. The native candidates have sewer and plant
+inventories but omit the bulk surface-water return. The whey and
+concrete models also use different or unconfirmed inlet loadings.
+Documentation of historical corrections to the wood-board wastewater
+compositions does not establish that the native records used those
+corrected inputs. No assumed return or generic sewage helper is added.
+These decisions concern the eight specific whole-market candidates.
+An approval for a generic collected treatment service still denotes
+that service. It does not establish an equivalent water balance for
+water-use or receiving-water comparisons.
+`Published CLIC archive, vanadium-bearing sinter record 1412 <https://zenodo.org/records/24278693>`_,
+`Doka, water balance and wastewater compositions, sections 13 and 18–20 <https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38>`_,
+`Doka, legacy treatment and overflow model <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.
