@@ -21906,6 +21906,17 @@ market helper is retained. Its maize and rye suppliers match at 8% moisture
 and its potato supplier at 10%. Its road and rail legs remain separate.
 `Bioenergy inventory, chapters 12 and 14 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
 
+Spent aluminium pot lining is not dross. For the carbon first cut, use
+the native cement stabilisation and residual-landfill service for Swiss
+and rest-of-world facility-gate treatment. The native inventory uses
+Swiss infrastructure and leachate assumptions and a different cement
+dose. The sign changes once without changing the kilogram magnitude.
+The carbon waste markets stay blocked. Their old helpers treated dross,
+and the native treatment only accounts for cement freight, not incoming
+waste collection. The same distinction prevents using refractory
+second-cut gate treatment alone for the rest-of-world market.
+`International Aluminium Institute guidance <https://international-aluminium.org/resources/spl/>`_.
+
 The spent toner cartridge helpers and two construction-waste collection
 helpers are rejected. The former substitute toner printed on paper. The
 latter use an entire sorting facility to represent a collection container.

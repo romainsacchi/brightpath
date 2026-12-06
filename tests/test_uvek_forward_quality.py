@@ -44,6 +44,41 @@ def foreground(*exchanges):
     )
 
 
+def test_carbon_spent_pot_lining_maps_to_cement_stabilisation_not_dross():
+    treatment_ids = ("bp-e3fb4632914e87c1", "bp-5df79389dfd0e3b6")
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "lining_mass"}
+            for key, amount in product(treatment_ids, (-2, 2))
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    name = "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill"
+    for exchange, source_exchange in zip(converted["exchanges"][1:], original[0]["exchanges"][1:], strict=True):
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "CH",
+            "kilogram",
+        )
+        assert exchange["amount"] == -source_exchange["amount"]
+        assert exchange["formula"] == "(lining_mass) * (-1.0)"
+    assert doc.data == original
+
+
+@pytest.mark.parametrize("rule_id", ["bp-67f8423a34757c5d", "bp-5f62f68fb445bf91", "bp-cd0d149812e04170"])
+def test_spent_pot_lining_market_does_not_inherit_gate_treatment_approval(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded
+    assert any(issue.code == "migration.uvek_supplier_quality_blocked" for issue in result.report.issues)
+    assert doc.data == original
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
