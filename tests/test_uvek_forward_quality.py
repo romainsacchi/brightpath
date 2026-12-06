@@ -2077,11 +2077,10 @@ def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalizati
     assert doc.data == before
 
 
-def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
+def test_regional_glacial_acetic_acid_requires_a_confirmed_native_grade():
     expected = {
         "acetic acid grade unconfirmed for native butane oxidation": 5,
         "acetic acid grade unconfirmed for native acetaldehyde oxidation": 5,
-        "formic acid active mass unconfirmed for native butane oxidation": 5,
     }
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     cases = {key: entry for key, entry in decisions.items() if entry.get("family") in expected}
@@ -2095,6 +2094,36 @@ def test_regional_acid_production_requires_a_confirmed_native_kilogram_basis():
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(cases, "pending")
+    assert original.data == before
+
+
+def test_formic_acid_from_butane_preserves_the_active_kilogram():
+    cases = {
+        "bp-190b0b6d9d680bf5": "RoW",
+        "bp-524ba89ebdb1506f": "RER",
+        "bp-a6a29253828685c6": "UN-EASIA",
+        "bp-c14b8056752a5c08": "US",
+        "bp-d30f4249235f94b0": "IN",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    for key, location in cases.items():
+        assert rule(key)["source"]["location"] == location
+        assert decisions[key]["confidence"] == "medium"
+    amounts = (0.05, 0.5, 1.25, 2, 3)
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in zip(cases, amounts))
+    )
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    moved = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+    assert moved.succeeded, moved.report.to_json()
+    (out,) = moved.value.data
+    assert [
+        (e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]
+    ] == [
+        ("Formic acid from butane, at plant", "Formic acid from butane, at plant", "RER", "kilogram", amount)
+        for amount in amounts
+    ]
     assert original.data == before
 
 
