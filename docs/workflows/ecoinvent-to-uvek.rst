@@ -17815,8 +17815,13 @@ subsequent calcine and telluride. Its process diagram is not a
 specification for the exact UVEK record. The local UVEK reference
 exchange has no composition or moisture properties. The link stays
 open pending an assay or a documented material balance for that
-supplier's kilogram and an explanation of its resource corrections.
-No helper can recover that information from the allocated resource flows.
+supplier's kilogram. A read-only calculation confirms that the native
+copper adjustment reduces the allocated refinery's copper extraction
+but leaves positive net extraction. It is not a negative copper
+material input. The direct tellurium-to-silver resource ratio also
+matches Appendix A's published allocation through the silver chain.
+It does not independently establish the tellurium content of the slime.
+No helper can recover the missing assay from those accounting terms.
 `Ecoinvent 3.7 change report, section 7.2.1 and exchange renames <https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=54>`_,
 `Ecoinvent 3.10 change report, copper elemental balancing <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116>`_,
 `Swiss FOEN critical-metals study, Phase II, figure 16 <https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65>`_,
@@ -23306,7 +23311,12 @@ the reviewed European suppliers, with naphtha as the largest feed at the
 upstream steam cracker. The native inventory changes the local utilities
 and has incomplete direct-emission data. Six other candidates would replace
 propylene made mainly by coal conversion, methanol-based production or propane
-dehydrogenation. The four mixed or ethane-based cases remain open.
+dehydrogenation. The four remaining candidates are also rejected. The source
+crackers in Argentina, Malaysia and Saudi Arabia use ethane as the largest
+feed. The US market combines mixed-feed cracking and propane dehydrogenation.
+The propylene purchase represents roughly two-thirds to seven-tenths of
+non-renewable energy resource use in the four source inventories. The European
+candidate does not represent those precursor routes.
 `Ecoinvent 3.12 change report, regional acrylic acid model <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=59>`_.
 
 The legacy European styrene inventory combines direct ethylbenzene

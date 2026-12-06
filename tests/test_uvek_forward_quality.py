@@ -6604,9 +6604,16 @@ def test_acrylic_acid_preserves_mass_and_requires_a_comparable_propylene_route()
         key for key, v in decisions.items() if v.get("family") == "acrylic acid from naphtha-based propylene"
     )
     blocked = sorted(
-        key for key, v in decisions.items() if v.get("family") == "acrylic acid loses principal propylene supply route"
+        key
+        for key, v in decisions.items()
+        if v.get("family")
+        in {
+            "acrylic acid loses principal propylene supply route",
+            "acrylic acid candidate replaces major ethane or propane-based precursor supply",
+        }
     )
-    assert len(approved) == len(blocked) == 6
+    assert len(approved) == 6
+    assert len(blocked) == 10
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in approved))
     converted = execute_background_migration(
         original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
