@@ -21285,6 +21285,16 @@
         }
       }
     },
+    "bp-0983209c5d8a55bf": {
+      "disposition": "reject",
+      "family": "finished corrugated box is not base paper",
+      "fingerprint": "f5f488c28cbcf4b0f4cef40944c4c159865bd46d2d105f02b4af703963c1c22e",
+      "reason": "The source market supplies finished corrugated board boxes. The target supplies just one grade of base paper, without the other paper layers, corrugating, box conversion, or the finished-box market boundary. They both use kilograms, but not kilograms of the same product. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for corrugated board box","corrugated board box","RoW","kilogram"],"inventory_sha256":"ed4abba4c4f26088212049ed5bcde606c960f01686a6e20be81889eb3f9e40a0","metadata_sha256":"eecf600a6fd26810beb59a3b56841ac117ba4d21e140d45e819ffbdfcaa8d247","exchange_counts":{"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Corrugated board base paper, kraftliner, at plant","Corrugated board base paper, kraftliner, at plant","RER","kilogram"],"inventory_sha256":"c05979bb74b2a471e5ea7022285566a37779f5d0488f5076d01de672f3549e77","metadata_sha256":"ab761c6d83435436796b65baaa1dcc3ea389e72a4f42aecdd70b85df02f2ebf0","exchange_counts":{"biosphere":74,"production":1,"technosphere":60},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-09861d1ec5979c19": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, low-alloyed, hot rolled","steel, low-alloyed, hot rolled","GLO","kilogram"],"inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162","metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f","reference_outputs": [[1.0,true]],"role": "source"
@@ -30262,6 +30272,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Electricity, oil, at power plant","Electricity, oil, at power plant","UCTE","kilowatt hour"],"inventory_sha256": "d423ea2eb05a7134f8bca3e2e060a73ba6e1970eeae7c285b09c35d78321b24a","metadata_sha256": "76581958fc0f144e1fb21864ff98fa1a08a2d43c2383bcad297e86e881300122","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-0d686cb535ba4449": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "4b13fbefab6c3ad327d8879a54fe827a1007564ca72d519549f8b673dc0c1738",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for sewage sludge, 70% water, WWT, WW from medium density board production","sewage sludge, 70% water, WWT, WW from medium density board production","RER","kilogram"],"inventory_sha256":"1a706239e632418447d0d47c8d55817de18e4d358ce006bcd9daeaf846c6b0f4","metadata_sha256":"337a8c15dfff92b62671fac8ebf5dc3d00329156fc3de2bde2162ffd60d1ce61","exchange_counts":{"production":1,"technosphere":2},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"e2fdc5badb9faeb100c3b01a2d14cd63e8ef03189ae5bb8656f990058f5f47e7","metadata_sha256":"e17792ccb3d67970cdd1af91ce5479cfdc6265dac10bae209f2b2382a4004563","exchange_counts":{"biosphere":48,"production":1,"technosphere":39},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-0d697e17d1ce1291": {
@@ -57773,6 +57793,16 @@
         }
       }
     },
+    "bp-186c25a4795cacf7": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "e4a4226756f3751e6b82f3b162783de783773ca6d3debf91a37ff3d3543251a9",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["treatment of sewage sludge, 75% water, WWT, WW from medium density board production, sanitary landfill","sewage sludge, 75% water, WWT, WW from medium density board production","RER","kilogram"],"inventory_sha256":"dc70621ecef03b29090271fd84931931c951d716154b57a667b6b4e5519427fb","metadata_sha256":"72da5e69c88ea9cd59676feb1720b7488119093be6065368fb55d6fa3c303add","exchange_counts":{"production":1,"technosphere":20,"biosphere":43},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"e2fdc5badb9faeb100c3b01a2d14cd63e8ef03189ae5bb8656f990058f5f47e7","metadata_sha256":"e17792ccb3d67970cdd1af91ce5479cfdc6265dac10bae209f2b2382a4004563","exchange_counts":{"biosphere":48,"production":1,"technosphere":39},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-186e80c1e8418a44": {
       "disposition": "reject",
       "family": "chemical product",
@@ -64508,6 +64538,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, low voltage, PV, at 3kWp slanted-roof, single-Si, panel, mounted, at house","Electricity, low voltage, PV, at 3kWp slanted-roof, single-Si, panel, mounted, at house","CH","kilowatt hour"],"inventory_sha256": "b4552a3c344ee27c38aa5484ba779a2706265a5680a06f6b381c69ecf2797ece","metadata_sha256": "b78dff7367d7986e283d1dce495275d0f5dae53cce8afce7224eefc78f8635c2","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-1b21ea03aab0cfd5": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "f4bb6ea6c87d4bd7a7f61612e1c6da8f7f7052c7026a6045e475e02f20d59ad6",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for sewage sludge, 75% water, WWT[R], WW from anaerobic digestion of whey","sewage sludge, 75% water, WWT[R], WW from anaerobic digestion of whey","GLO","kilogram"],"inventory_sha256":"44df1f03a5f2af74ccabef589416d908f7828ca4d40c4abd12c2833231b6a593","metadata_sha256":"50d3e76a632b67c791623163b0e1cec21763881513488d69500d972313a4d977","exchange_counts":{"production":1,"technosphere":2},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Sodium sulphate from sulfuric acid digestion of spodumene","Sodium sulphate from sulfuric acid digestion of spodumene","GLO","kilogram"],"inventory_sha256":"fe52a97f72b0c755e6fbcbc68e68b5bbd659d7a44d76da707d03314abcb64d14","metadata_sha256":"13d258376f1f69689058f4cd254f33bdb0b8498202abcb0afeebc2f2432ff317","exchange_counts":{"biosphere":6,"production":1,"technosphere":9},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-1b2221d0a30ddae6": {
@@ -89721,6 +89761,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-2553566a161cdbc3": {
+      "disposition": "reject",
+      "family": "industrial ash is not the proposed fuel or different ash",
+      "fingerprint": "74d2bab4c657a85ea3f13f8e2e31acf1abc54ad0747eba80c88c17fdded01b55",
+      "reason": "The Austrian hard coal ash market accepts discarded ash and routes it to concrete use and residual landfill with road freight. The proposed target produces virgin coal at a mine. Flipping the sign would not preserve the waste or its routing, and the separate approved kiln handovers do not authorize that market substitution. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and source treatment suppliers.",
+      "witnesses": {
+        "source": {"identity":["market for hard coal ash","hard coal ash","AT","kilogram"],"inventory_sha256":"48ca24b246875e564f189e14936b6a369638045b346ffa29914a2e1c174c0ef7","metadata_sha256":"be6005982b3837b4b3db6be97c08969a38b2d33b0446367093ed403a7d60195f","exchange_counts":{"production":1,"technosphere":6},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Hard coal, at mine","Hard coal, at mine","AU","kilogram"],"inventory_sha256":"beae5851ab6a3cf7783768f6c88dbbdeebf71b6245f178765407b0c2d6ea672d","metadata_sha256":"83c1324bdc1b42eed9896036724e03f03ee0919ae358860202b4c240c004c35e","exchange_counts":{"biosphere":25,"production":1,"technosphere":9},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-2559b6376244ef11": {
@@ -115442,6 +115492,17 @@
             ]
           ]
         }
+      }
+    },
+    "bp-3140d15674640776": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "uncalcined dolomite from comparable quarry operations",
+      "fingerprint": "5b1aac4f653727786182dd0f369212d8251898b1e848a0132c43d0263d715a19",
+      "reason": "Both references cover quarrying and milling of uncalcined dolomite and supply a positive kilogram at the factory gate, not calcined lime. Like the source European production model, the rest-of-world inventory uses a limestone-based approximation for the generic quarry. Exact quarrying and milling activities correspond, with the same dolomite resource and comparable blasting, equipment, site and restoration quantities. The UVEK model approximates site infrastructure and restoration with limestone records. It uses European medium-voltage electricity and more diesel and oil heat in place of the source regionalized electricity and fuel mix. This is a generic milled mineral proxy, not a match for site-specific grade, water, power geography or delivered supply. No yield correction is inferred. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["dolomite production","dolomite","RoW","kilogram"],"inventory_sha256":"092f72cd300543c7d55f4c5304c538608d8d35f40febb32d5d100f67b81f787f","metadata_sha256":"a847ec8d1cd5bd3d773d5c93d6036f032f6ad15c18874c79fea460daf7e84441","exchange_counts":{"production":1,"technosphere":13,"biosphere":8},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Dolomite, at plant","Dolomite, at plant","RER","kilogram"],"inventory_sha256":"1633cec2e87a2d0529d4b66ccc570a18db1d622546726ed13d2918f8d1a514a9","metadata_sha256":"a9e0d163229fb1bd205e950246fc26cfe79bb03adda181c3256c85fddde32a80","exchange_counts":{"biosphere":10,"production":1,"technosphere":9},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-31423c3035f2adf7": {
@@ -158173,6 +158234,16 @@
         }
       }
     },
+    "bp-42f7aa6683a8888d": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "f41c0040353c35c6b016cd6493578a575f6d9f4055f37a65e3053beea69b7b10",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for sewage sludge, 75% water, WWT, WW from medium density board production","sewage sludge, 75% water, WWT, WW from medium density board production","RER","kilogram"],"inventory_sha256":"af8d769990cf768545ff8f1dab91ef3a5bf39fc97ca3d7d0e5390b11e594c7e0","metadata_sha256":"7c40bf68155e24672f90f83d6401010de8635c4d276218ca7160634ed7b593a9","exchange_counts":{"production":1,"technosphere":2},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"e2fdc5badb9faeb100c3b01a2d14cd63e8ef03189ae5bb8656f990058f5f47e7","metadata_sha256":"e17792ccb3d67970cdd1af91ce5479cfdc6265dac10bae209f2b2382a4004563","exchange_counts":{"biosphere":48,"production":1,"technosphere":39},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-42f7ada90b1e76bc": {
       "disposition": "reject",
       "family": "freight emissions class",
@@ -190074,6 +190145,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 9},"identity": ["Phthalic anhydride, at plant","Phthalic anhydride, at plant","RER","kilogram"],"inventory_sha256": "7946e02436af9642f7323efdbb07a05bf1c017318be0e4053923b58844b22a85","metadata_sha256": "d0f4cf36039fcd39f18670852f5302d01a0e6a34a7ecf4ccc248d24726486bce","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-50c84fe72384f005": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "e58ea80dcb7400ad1b9f8848545e5eb48bb339e289d07f0576c180d6ded36f81",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["treatment of sewage sludge, 75% water, WWT, WW from hard fibreboard production, sanitary landfill","sewage sludge, 75% water, WWT, WW from hard fibreboard production","RER","kilogram"],"inventory_sha256":"ab114d7c0423fa3a8cc549f02ff9646be86150ab364c195b157ca068f3687126","metadata_sha256":"6ab0088f1dc46f49dd8d44893b9acfe743705975453c8b64868dedb4352884c2","exchange_counts":{"production":1,"technosphere":20,"biosphere":37},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"df2e0bba90731f0473ae3d7e197cac35f53707ed452356286dd74f7628ce9ee5","metadata_sha256":"96b37b993e8dd101de2883b8b742a0297e281b7443682edd9455d7bb14a83c7e","exchange_counts":{"biosphere":44,"production":1,"technosphere":31},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-50cc02e92fae7319": {
@@ -227891,6 +227972,17 @@
         }
       }
     },
+    "bp-61027fe0527d5950": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "European natural anhydrous sodium sulfate",
+      "fingerprint": "63812f3520750a61c922a161d894ef22bfb80ee5b2a82d39dd4b641c24dbb7b5",
+      "reason": "Both references supply European natural mineral sodium sulfate at the factory gate. The source explicitly models the anhydrous form, not Glauber salt. The native process and common inventory lineage cover natural extraction with corresponding electricity, machinery, infrastructure and inert-waste handling. The native inventory has no direct sodium sulfate resource flow, uses light fuel oil rather than the source heat market, and models its own electricity and waste outlets. It is a production match by active product mass, not an equivalent water or mineral inventory or an approval for the delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["sodium sulfate production, from natural sources","sodium sulfate, anhydrite","RER","kilogram"],"inventory_sha256":"99822348292cccc418623ddf711a004d3adc62b7e0c224d4f90795551860dfbb","metadata_sha256":"430a5bc87fa556a2734fb35f81ccc288f1a8bf4c8a2e6846821032e071fa1989","exchange_counts":{"production":1,"technosphere":5,"biosphere":2},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Sodium sulphate, from natural sources, at plant","Sodium sulphate, from natural sources, at plant","RER","kilogram"],"inventory_sha256":"607369a06ecca5869091c31b3413fd0d311806f442bd6316faa14176257915f0","metadata_sha256":"b5a8ebd29edf32a14ada308581f06b4ab5c80c8badc40f5e331563ffa1fabcf8","exchange_counts":{"biosphere":2,"production":1,"technosphere":5},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-61092681042ce38a": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for synthesis gas, 3 to 1","synthesis gas, 3 to 1","US","kilogram"],"inventory_sha256": "52a2ec57cc397b1ec8dd2d8ba8a649ed8a87b8e8f3677c49b3bdf7156663bae1","metadata_sha256": "5875ff63334837d615a7a835e0967a6fc7816a9de6f0079215fbbf69d8a5857e","reference_outputs": [[1.0,true]],"role": "source"
@@ -250763,6 +250855,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Swath, by rotary windrower","Swath, by rotary windrower","CH","hectare"],"inventory_sha256": "ba62ea2b24b22b7f1573059f587a1847b0392d07468e00734cf93cc9c8d0fd9e","metadata_sha256": "7a9d54d84dc5de0fa1e9989291d0c7c210568abc812f345761b0fdf3d9db5647","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-6a056b3ce696f646": {
+      "disposition": "reject",
+      "family": "discarded equipment is not new plant construction",
+      "fingerprint": "933b141efd8b8d6976079626128cfbeb03878b125ef2e89c84e902cef1d62b57",
+      "reason": "The negative source reference handles discarded refrigeration equipment using carbon dioxide as a refrigerant, directly or through a waste market. The native candidate builds a gas-to-liquid plant and has no refrigeration equipment treatment, dismantling or refrigerant boundary. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["treatment of used refrigeration machine, carbon dioxide, liquid as refrigerant","used refrigeration machine, carbon dioxide, liquid as refrigerant","GLO","unit"],"inventory_sha256":"827da305073dd2a138210cc4405fbbc0b2b17d778e24cdef124517d25a88bab2","metadata_sha256":"476ce6645d335ec3855eafbe41eb44e3318049238fa8f7e3ecae97bfc7b4e313","exchange_counts":{"production":1,"technosphere":24,"biosphere":1},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Gas-to-liquid plant construction","Gas-to-liquid plant construction","GLO","unit"],"inventory_sha256":"d83f670fd8392a9de636673a1689440fb3babe9212432615de13ca74e1563e73","metadata_sha256":"f4b52517daf42c2d46ed15c3fc8f8dfdaa2c7aea99c57565efcc5e2bffc3bae4","exchange_counts":{"biosphere":1,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-6a0672e90cc49aa4": {
@@ -359768,6 +359870,16 @@
         }
       }
     },
+    "bp-9979016aad24e8d7": {
+      "disposition": "reject",
+      "family": "discarded material is not the proposed product or stock",
+      "fingerprint": "cfd3ceaa2d29a5aa7a6f4ba2d7aea5c4a3596b55dc88c53e1168516510281cd9",
+      "reason": "The source is a specified discarded-material treatment market or named recycled-content material stock. The native inventory has a different material and a different function. Equal kilograms or zero-burden stock accounting do not make an unrelated product, disposal record or recycled stock interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for soil, contaminated","soil, contaminated","GLO","kilogram"],"inventory_sha256":"006b11b74cd6814acf632ecd786f0452ca711dd9d3435998172e351007a6d130","metadata_sha256":"8857e5d00a9d0052459ac9872b47352f6eb36583bc735b7a04cb526eec16274f","exchange_counts":{"production":1,"technosphere":4},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Cell container","Cell container","GLO","kilogram"],"inventory_sha256":"608498dc2fa15a096fefb766279c297f2e303eb81ed62e7fd3fc7ef0f2e4eb40","metadata_sha256":"7abe6b0c0241b98b2efeef6f87d934b56c0943a49c1348f9def4ca1d9f92d5fa","exchange_counts":{"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-9979ac4b2a6f5673": {
       "confidence": "medium",
       "disposition": "keep",
@@ -401793,6 +401905,16 @@
         }
       }
     },
+    "bp-ab4d0acd410775c4": {
+      "disposition": "reject",
+      "family": "discarded equipment is not new plant construction",
+      "fingerprint": "5318e0a2b31e155bbd0e72fd6d256ced48f38fbcfec8634fbd6fca7fb9a3a6c9",
+      "reason": "The negative source reference handles discarded refrigeration equipment using carbon dioxide as a refrigerant, directly or through a waste market. The native candidate builds a gas-to-liquid plant and has no refrigeration equipment treatment, dismantling or refrigerant boundary. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for used refrigeration machine, carbon dioxide, liquid as refrigerant","used refrigeration machine, carbon dioxide, liquid as refrigerant","GLO","unit"],"inventory_sha256":"8b1a41ab96e0fa59b6e606da59ab720b4841ed04e07944e93bcd2d91f77d58ef","metadata_sha256":"37b456abd9e2b5aa356c6f0c574dbafa6f9fdeb44f2b9abba04861122bea70af","exchange_counts":{"production":1,"technosphere":5},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Gas-to-liquid plant construction","Gas-to-liquid plant construction","GLO","unit"],"inventory_sha256":"d83f670fd8392a9de636673a1689440fb3babe9212432615de13ca74e1563e73","metadata_sha256":"f4b52517daf42c2d46ed15c3fc8f8dfdaa2c7aea99c57565efcc5e2bffc3bae4","exchange_counts":{"biosphere":1,"production":1,"technosphere":7},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-ab4e383b592be518": {
       "confidence": "medium",
       "disposition": "keep",
@@ -414294,6 +414416,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RS","kilowatt hour"],"inventory_sha256": "9553b77a8107c15375829f9a1d2fa7ea63218e0d0ef749791f9c4aa03aa99621","metadata_sha256": "6cfd5d83ae4105990d747df86275e66b33048af3535b977cf7d90db65cb72061","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-b1094da430d72900": {
+      "disposition": "reject",
+      "family": "discarded material is not the proposed product or stock",
+      "fingerprint": "bbce6a8474efe2517ba21373ea6465a8637d19a0eada98007129866f0daa907d",
+      "reason": "The source is a specified discarded-material treatment market or named recycled-content material stock. The native inventory has a different material and a different function. Equal kilograms or zero-burden stock accounting do not make an unrelated product, disposal record or recycled stock interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["waste paperboard, unsorted, Recycled Content cut-off","waste paperboard, unsorted","GLO","kilogram"],"inventory_sha256":"a1ced730627cc09483c3d739fa42e3761c2482b24d17054af50d581ebe9bbee8","metadata_sha256":"0f4b8af2bf3bdf5fac7aa74a229ffa53f297ad597d08567304315c2d5d1a28df","exchange_counts":{"production":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["xxx Disposal, hard coal mining waste tailings, in surface backfill","xxx Disposal, hard coal mining waste tailings, in surface backfill","GLO","kilogram"],"inventory_sha256":"9232d789c6a60419ca37f3bb3e5cfd16c6e17bcef3f6450c322a908fda35568f","metadata_sha256":"575296246368ad743caafa49ad61c4575e6ffa134d226b5981e2a0c03a6cfe74","exchange_counts":{"production":1},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-b10f96f0f8b08cf4": {
@@ -451706,6 +451838,16 @@
       "reason": "The exact sanitary-landfill record documents positive useful heat from gas recovery. Its cut-off heat product has one positive megajoule and no operating exchanges. The paired negative-reference landfill service from the same publisher activity carries the operating inputs and releases. Retain the allocated heat handover without adding generation, distribution, displacement credits or landfill operation. The exact 3.12 inventory has no nonzero downstream demand for this particular output, so the mapping does not establish a heat market, actual off-take or the availability of heat at a particular site. The positive output is documented separately from the reference quantity, which alone would not prove supply. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off inventory, positive documented useful-heat output and production volume, and paired burden-bearing landfill service.",
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste plastic, mixture, sanitary landfill", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "e9c8c9c927e9969cbb58abe994f07cbcb93277d04d23c5ac820e1e198198437e", "metadata_sha256": "57f2badbd9b6da67f8e553e8d6c680efcfbca6f6e029721e33c716b42a01d506", "reference_outputs": [[1.0, true]]}}
     },
+    "bp-c1010c74ccdcda25": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "5d7099b247c3cf4d04e87e5c260a9e3281ac8a0ef14ddf0c69291103a9b6894a",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["treatment of sewage sludge, 75% water, WWT[R], WW from anaerobic digestion of whey, sanitary landfill","sewage sludge, 75% water, WWT[R], WW from anaerobic digestion of whey","GLO","kilogram"],"inventory_sha256":"038915ad1102b0a8d8f3a21da92b801581718e0fda911eb24be914535aeb54d4","metadata_sha256":"0aa7259d79fdc1538eeef96fdd4177aacb55d7488126a6535932edd0d4ca68c7","exchange_counts":{"production":1,"technosphere":45,"biosphere":41},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Sodium sulphate from sulfuric acid digestion of spodumene","Sodium sulphate from sulfuric acid digestion of spodumene","GLO","kilogram"],"inventory_sha256":"fe52a97f72b0c755e6fbcbc68e68b5bbd659d7a44d76da707d03314abcb64d14","metadata_sha256":"13d258376f1f69689058f4cd254f33bdb0b8498202abcb0afeebc2f2432ff317","exchange_counts":{"biosphere":6,"production":1,"technosphere":9},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-c10320ffefee9c40": {
       "confidence": "medium",
       "disposition": "keep",
@@ -454869,6 +455011,16 @@
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 1},"identity": ["treatment of sewage sludge, 97% water, WWT-SLF, wood ash mixture, pure, landfarming","sewage sludge, 97% water, WWT-SLF, wood ash mixture, pure","CH","kilogram"],"inventory_sha256": "bb25c499771b9fe17def39c4410110957ce7081e24b1b5e84d4a22847d619835","metadata_sha256": "be1aa15217e40523e778e4a5bff286a26c72cbbaa091a1fc40647d464bc9f8e9","reference_outputs": [[-1.0,true]]
         }
+      }
+    },
+    "bp-c26dc8d2b74cfc97": {
+      "disposition": "reject",
+      "family": "industrial ash is not the proposed fuel or different ash",
+      "fingerprint": "e4f3a2909a49c191df2521b0967df6fbf72fae61e1b499fd4788f2b72fd4ad30",
+      "reason": "Although the Swiss source market is named fly ash and scrubber sludge, both of its treatment suppliers explicitly model wet separator sludge in hazardous-waste incineration. The market also adds rail and road freight. The proposed target models paper-sludge ash at a residual landfill, a different waste and treatment. The label alone does not establish the correct waste for CLIC record 2251. An alternative requires confirmation of the waste actually intended by that foreground. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and source treatment suppliers.",
+      "witnesses": {
+        "source": {"identity":["market for fly ash and scrubber sludge","fly ash and scrubber sludge","CH","kilogram"],"inventory_sha256":"bd86f5e1917ce2be86fd14fc993cec1b4a4e360505a0fa5ee7dbec8b3b42cd11","metadata_sha256":"2d61b08af083df3bdff47dd2946dd5384ba650eca5f90ec999e53c8448598ae3","exchange_counts":{"production":1,"technosphere":4},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Disposal, ash from paper prod. sludge, 0% water, to residual material landfill","Disposal, ash from paper prod. sludge, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"e1ac0e009748b635bfea1880b3a0c4f9645698a146dcad99e167526feec10f75","metadata_sha256":"6ea0389e723c34caed87d7213be8c6c422e74e1c312959d91c53a27f0fd470e4","exchange_counts":{"biosphere":55,"production":1,"technosphere":2},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-c26f58768436854f": {
@@ -458153,6 +458305,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, polyolefin sealing sheet, as building waste","Disposal, polyolefin sealing sheet, as building waste","CH","kilogram"],"inventory_sha256": "9b3fe98c30541198b381870476ac386d5647ec5c92b1516ccb61ac169368f480","metadata_sha256": "e608559ad6b184fb8b063883a11ec28def25cdba794bf890108c6365abb08b37","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-c4006eca79694fd2": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "c4ad000ddf7b9fee2b222642343fb41ad20469598adfb3c413b72cb9f6aefc3f",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["treatment of sewage sludge, 70% water, WWT, WW from medium density board production, municipal incineration","sewage sludge, 70% water, WWT, WW from medium density board production","RER","kilogram"],"inventory_sha256":"04cb1c03a9bb0bb6a3bffe37d7e03e35a1a1d4641e16de69e3543fd241116c6f","metadata_sha256":"111f6a2e1245f24a11b9a4156b0b583c66ba15ac73f623194862371384dd0aec","exchange_counts":{"production":1,"technosphere":17,"biosphere":41},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","Residual wood, dry, from medium denstity fibre board production, uncoated, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"e2fdc5badb9faeb100c3b01a2d14cd63e8ef03189ae5bb8656f990058f5f47e7","metadata_sha256":"e17792ccb3d67970cdd1af91ce5479cfdc6265dac10bae209f2b2382a4004563","exchange_counts":{"biosphere":48,"production":1,"technosphere":39},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-c4048c132a408542": {
@@ -469390,6 +469552,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Potassium carbonate, at plant","Potassium carbonate, at plant","GLO","kilogram"],"inventory_sha256": "245e5e56b427e31a9da9db3a94b25cfb5a85104c4aaf511ce25ad24402d6ead3","metadata_sha256": "c738feae26502950b51a06cc2d963d39cc5b90bf2bbd52f27b3c54e38eed90a3","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-c87351e08586f241": {
+      "disposition": "reject",
+      "family": "discarded material is not the proposed product or stock",
+      "fingerprint": "dda0c7ddcc32f41d60ac4a70fb3e15b29936b1db418d5ad0d54855e63d4ba89d",
+      "reason": "The source is a specified discarded-material treatment market or named recycled-content material stock. The native inventory has a different material and a different function. Equal kilograms or zero-burden stock accounting do not make an unrelated product, disposal record or recycled stock interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for used tyre","used tyre","GLO","kilogram"],"inventory_sha256":"78d323172d79e350fd029cc943a06c953d8e93db32f0a71cf7a6ef467e7dd000","metadata_sha256":"a0e8693c0a31d901a1efb89b27e56e6f4875d1613f8d284c9a136052590bc774","exchange_counts":{"production":1,"technosphere":10},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Toner, colour, used for printing, at user","Toner, colour, used for printing, at user","GLO","kilogram"],"inventory_sha256":"57987d545963355be122b36b02ea90a55649510875fdead7620544730733c6e0","metadata_sha256":"c526a8bd326465303e61be3a08995cf3e32db2c6b8eb96e097e378d80c38200e","exchange_counts":{"production":1,"technosphere":19},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-c873c87d24fc7593": {
@@ -496901,6 +497073,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","DZ","kilowatt hour"],"inventory_sha256": "e01accdea7049afbbc7a82c5740ab391fb36c0ee46cccafc846a708d0a01dc1c","metadata_sha256": "cdeb1fe05222a67d10e6d64ec80ab149da906d8d25a642034dcb1794afe8717e","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-d56787d628e66a39": {
+      "disposition": "reject",
+      "family": "industrial ash is not the proposed fuel or different ash",
+      "fingerprint": "874f195844e9f85406e70af296696fb22c9e30f31e983c36a1213350cff69198",
+      "reason": "The source market accepts discarded pyrite ash, routes it to clinker production, and includes road, rail, barge and sea freight. The proposed native product is bagasse ash from a fermentation plant; it does not provide that treatment or market routing. The shared name ash and kilogram unit are not a material or service match. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and source treatment suppliers.",
+      "witnesses": {
+        "source": {"identity":["market for pyrite ash","pyrite ash","GLO","kilogram"],"inventory_sha256":"645c85e6e8020912b42b50b927d0f4bc63888ece0521738a9025fe36fbbae6fb","metadata_sha256":"3879f004df22755bc2b3a37d38a1fff2d690fd1dd77b4db9455ad17d7075f88b","exchange_counts":{"production":1,"technosphere":8},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Ash, bagasse, at fermentation plant","Ash, bagasse, at fermentation plant","BR","kilogram"],"inventory_sha256":"7a3faeed6ea37ba030813f348ad534c33e19760dc35020464635a15c2ba8de04","metadata_sha256":"ca815f52ee5948ece343b887148a07d1f4240c0c8845cba0a7fa84cf0fb2a805","exchange_counts":{"production":1},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-d56797292c76b37e": {
@@ -530919,6 +531101,16 @@
         }
       }
     },
+    "bp-e4406db8f877625b": {
+      "disposition": "reject",
+      "family": "finished corrugated box is not base paper",
+      "fingerprint": "88edbffe5efb004f64d1dcfcdfb564718a9de2462556050c03021db966b6eef0",
+      "reason": "The source market supplies finished corrugated board boxes. The target supplies just one grade of base paper, without the other paper layers, corrugating, box conversion, or the finished-box market boundary. They both use kilograms, but not kilograms of the same product. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for corrugated board box","corrugated board box","CA-QC","kilogram"],"inventory_sha256":"ec1d81b2ea5725b5c60b357c7a245007a8cf7c2367b13898a1e46cdd8ce83408","metadata_sha256":"c879ecc233ee3e5d5fad1301a0ad25d1329ff49220846c71a84790a39fbb2621","exchange_counts":{"production":1,"technosphere":4},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Corrugated board base paper, testliner, at plant","Corrugated board base paper, testliner, at plant","RER","kilogram"],"inventory_sha256":"b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2","metadata_sha256":"6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db","exchange_counts":{"biosphere":100,"production":1,"technosphere":38},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-e440abf5631209dc": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -553364,6 +553556,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 20},"identity": ["Disposal, bilge oil, 90% water, to hazardous waste incineration","Disposal, bilge oil, 90% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "9052a7159b4992eeebf10a80cc099bfe7a05286f0d3672cbc07cd2287e7958a2","metadata_sha256": "9e101c3a603df96b2017f4e8f325cfc759721d7d73f483dba16978c428ee325d","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-ee2aaa10161c6544": {
+      "disposition": "reject",
+      "family": "sewage sludge is not dry wood or mineral product",
+      "fingerprint": "2c44509b4271d041327a7caa9fcc83f627187d2a99cdd5b3725e710464b47e5b",
+      "reason": "The source accepts water-bearing sewage sludge from wastewater treatment, either through a market mix that sends sludge to treatment or at a specified treatment facility. The native product does not accept that sludge or provide its treatment, emissions, or residue handling. Dry wood and bark residues come from board production, not its wastewater, and the native sodium sulphate is a mineral coproduct of spodumene digestion. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["market for sewage sludge, 75% water, WWT, WW from hard fibreboard production","sewage sludge, 75% water, WWT, WW from hard fibreboard production","RER","kilogram"],"inventory_sha256":"a925b18a14408cade530a228a8be19f53d5b65b3e09d7f60abf561ec9ba94ae1","metadata_sha256":"db0215c7e93d99ecda1cd8628d5d04b4a3dcbac75033726d2b207da468c31989","exchange_counts":{"production":1,"technosphere":2},"reference_outputs":[[-1.0,true]]},
+        "target": {"identity":["Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256":"df2e0bba90731f0473ae3d7e197cac35f53707ed452356286dd74f7628ce9ee5","metadata_sha256":"96b37b993e8dd101de2883b8b742a0297e281b7443682edd9455d7bb14a83c7e","exchange_counts":{"biosphere":44,"production":1,"technosphere":31},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-ee2ec0766f5f326c": {
@@ -582049,6 +582251,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Straw organic, at farm","Straw organic, at farm","CH","kilogram"],"inventory_sha256": "1dacf770757d9bd8a429bb6433ce929fb8920d96748bab89e1e4e26e3d0ba88e","metadata_sha256": "f52520fa710d9e21609e536ef9f4a0d2b5a3743736749843552099d904029b0b","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-fa2b55a7551b2dd6": {
+      "disposition": "reject",
+      "family": "discarded material is not the proposed product or stock",
+      "fingerprint": "2cc23d13dfd3699df0d9c86b8b7f07b42b94cbbdf5ab7b341a93f4d98a897af0",
+      "reason": "The source is a specified discarded-material treatment market or named recycled-content material stock. The native inventory has a different material and a different function. Equal kilograms or zero-burden stock accounting do not make an unrelated product, disposal record or recycled stock interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "witnesses": {
+        "source": {"identity":["waste polyethylene, for recycling, sorted, Recycled Content cut-off","waste polyethylene, for recycling, sorted","GLO","kilogram"],"inventory_sha256":"7d982bc5c83a866bd5ddfb66b956ef218b1cf227f7b21401a6e97a1ebadb9d5b","metadata_sha256":"4441ba8d1ca39d14c7a3167a5572676831b8d4ca46cc8b0039fc8e3c470daa8f","exchange_counts":{"production":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Waste paper, sorted, for further treatment","Waste paper, sorted, for further treatment","CH","kilogram"],"inventory_sha256":"4f89f76578498344e6f41cacaad1a95d9527942a7982484fb289100461bc291d","metadata_sha256":"1a803764e07c1674ebc9918ec36550306e03f4e6c746409d72b7cdc1ebefa296","exchange_counts":{"biosphere":1,"production":1,"technosphere":16},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-fa2b7d8e6900fb3c": {

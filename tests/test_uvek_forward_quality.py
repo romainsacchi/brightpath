@@ -5970,13 +5970,61 @@ def test_a_stale_review_blocks_the_supplier(monkeypatch, stale_field):
 
 
 def test_unresolved_supplier_reports_its_exact_reference_review():
-    original = foreground({**rule("bp-2553566a161cdbc3")["source"], "amount": -2, "type": "technosphere"})
+    original = foreground({**rule("bp-daed85adc1fa3b47")["source"], "amount": -2, "type": "technosphere"})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded
     assert result.value is original
     finding = next(issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked")
     assert finding.details["disposition"] == "unresolved"
-    assert "changes a waste-treatment reference into a product reference" in finding.message
+    assert "No reference-flow sign decision for the exact source profile" in finding.message
+
+
+def test_exact_sulfate_and_dolomite_production_preserve_signed_kilograms():
+    keys = ("bp-61027fe0527d5950", "bp-3140d15674640776")
+    amounts = (-2.5, 1.25)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in zip(keys, amounts))
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in result.value.data[0]["exchanges"][1:]] == [
+        ("Sodium sulphate, from natural sources, at plant", "RER", "kilogram", -2.5),
+        ("Dolomite, at plant", "RER", "kilogram", 1.25),
+    ]
+
+
+def test_waste_outputs_and_finished_boxes_do_not_adopt_unrelated_products():
+    families = {
+        "sewage sludge is not dry wood or mineral product",
+        "finished corrugated box is not base paper",
+        "industrial ash is not the proposed fuel or different ash",
+        "discarded equipment is not new plant construction",
+        "discarded material is not the proposed product or stock",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    keys = {key for key, decision in decisions.items() if decision.get("family") in families}
+    assert len(keys) == 19
+    doc = foreground(
+        *(
+            {
+                **rule(key)["source"],
+                "type": "technosphere",
+                "amount": 2 * decisions[key]["witnesses"]["source"]["reference_outputs"][0][0],
+            }
+            for key in sorted(keys)
+        )
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == before and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert findings == dict.fromkeys(keys, "reject")
 
 
 def test_exact_rejections_report_why_no_reference_sign_can_make_the_pair_usable():
@@ -7045,7 +7093,10 @@ def test_hard_coal_ash_acceptance_flips_the_sign_once_without_approving_markets(
     assert not blocked.succeeded and blocked.value is market_input and not blocked.report.changes
     findings = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
     assert {i.details["rule_id"] for i in findings} == set(markets)
-    assert {i.details["disposition"] for i in findings} == {"unresolved"}
+    assert {i.details["rule_id"]: i.details["disposition"] for i in findings} == {
+        markets[0]: "reject",
+        markets[1]: "unresolved",
+    }
 
 
 def test_mineral_residue_handovers_preserve_mass_and_keep_each_residue_distinct():

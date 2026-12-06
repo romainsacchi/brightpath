@@ -23355,6 +23355,24 @@ separately, because the national UVEK mix cannot preserve that exclusion.
 `Ecoinvent 3.12 electricity update <https://support.ecoinvent.org/ecoinvent-version-3.12>`_,
 `CLIC electric rail freight, rest-of-world case <https://clic.psi.ch/datasets/transport-freight-train-electric-6/>`_.
 
+The 3.12 review approves two more production links at medium confidence.
+European sodium sulfate from natural deposits maps to the corresponding
+anhydrous mineral production. The UVEK record uses its own heat, power and
+waste treatment and lacks a direct sodium sulfate resource flow. General
+rest-of-world milled dolomite maps to the European quarry and mill because
+the source already approximates quarry operations from limestone data.
+The native model changes the electricity geography, fuel mix and site
+infrastructure. Both preserve the signed kilogram amount without a helper.
+These approvals are for plant output, not delivered markets.
+
+Nineteen other proposed links are rejected after checking what is delivered
+or treated. They include finished boxes linked to base paper, sludge linked
+to wood or mineral products, and discarded refrigerators linked to new gas-
+to-liquid plant construction. The Swiss market labelled fly ash and
+scrubber sludge actually sends wet separator sludge to hazardous-waste
+incineration. Paper-sludge ash landfill is not that service. That diagnosis
+does not establish which waste CLIC record 2251 was meant to use.
+
 Twenty-two alpine reservoir links retain the same generation service. The
 ecoinvent inventories already use Swiss dam data, and the underlying gravel,
 cement and construction diesel quantities per generated kilowatt-hour are
