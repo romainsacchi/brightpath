@@ -1101,6 +1101,30 @@ def test_chemical_grade_and_supply_scope_cannot_be_inferred_from_active_kilogram
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_pesticide_active_ingredient_classes_do_not_erase_freight_boundaries():
+    reasons = {
+        "bp-1285871f60b95e4d": "before a separate market",
+        "bp-38c971cacb5006c5": "before a separate market",
+        "bp-52f3d3cc7a89afb8": "before a separate market",
+        "bp-e139d9fdbdf44e91": "before a separate market",
+        "bp-34e3b8eaa0ca6706": "ocean freight",
+        "bp-6ada09f76dc83c5a": "ocean freight",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in reasons))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == before and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert findings.keys() == reasons.keys()
+    for key, reason in reasons.items():
+        assert findings[key].details["disposition"] == "reject"
+        assert reason in findings[key].message
+
+
 def test_methyl_methacrylate_producers_and_freight_free_markets_preserve_monomer_amounts():
     keys = (
         "bp-1076b662d4322a3f",

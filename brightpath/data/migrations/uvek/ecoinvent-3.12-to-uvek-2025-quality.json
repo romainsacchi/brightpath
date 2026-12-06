@@ -43269,10 +43269,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "active-ingredient production does not include regional storehouse freight",
       "fingerprint": "b314fc0938a1a218e6d768f7e678fbfab771495601d655a12efd1e6c69ae6e55",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source supplies one positive kilogram of a generic pesticide active-ingredient class at production, before a separate market delivers it. The matching native chemical class is sold at a regional storehouse. The native lorry and rail exchanges are documented only as standard distances. They do not establish that all freight is inbound, and dropping all of it could remove precursor supply. The native directly linked freight contributes about 9.1% of its supplier-level land-use score. Reject the default plant-gate link without inferring finished freight or deleting incoming freight. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 46},"identity": ["cyclic N-compound production","cyclic N-compound","RER","kilogram"],"inventory_sha256": "7b072c061cdb15974aa626a5c99390742c470e2b5970092995ce8fc605787eec","metadata_sha256": "c91016651ac8e96d447bf04ec1fee58a518070961d31bf920e45fdc332c2e205","reference_outputs": [[1.0,true]]
         },
@@ -124443,10 +124443,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "global active-ingredient distribution is not regional storehouse freight",
       "fingerprint": "11e460ed75d212d87229b546a0dd4a03ef4ef4e8426389c9d93925cb8bc59a85",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source market delivers a positive kilogram of a generic pesticide active-ingredient class and explicitly includes lorry, van, rail and ocean freight. The UVEK regional storehouse reference models the corresponding class but lists only European lorry and rail freight and does not identify which legs carry precursors versus final product. It cannot be assumed to retain the global finished-product distribution, or to act as a freight-free producer to which that distribution can be added. Directly linked freight accounts for about 3.5% of the source land-use score and 11.2% of the native score. The screening result is not a transport-equivalence test. Reject the default market link. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for dinitroaniline-compound","dinitroaniline-compound","GLO","kilogram"],"inventory_sha256": "f46142a5b64401980bcc1c5d45b7e9d996d29cac54052011b2cc9146ee6ada68","metadata_sha256": "34ed370d9dd5232a51ee2eff3a25deb8541343b927fef48d60ee332c9fcbf527","reference_outputs": [[1.0,true]]
         },
@@ -133601,10 +133601,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "active-ingredient production does not include regional storehouse freight",
       "fingerprint": "bd33ebdae1aa2cdc3f803024da47c689c2cce62e3834f4eefdfcc20a5963baf3",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source supplies one positive kilogram of a generic pesticide active-ingredient class at production, before a separate market delivers it. The matching native chemical class is sold at a regional storehouse. The native lorry and rail exchanges are documented only as standard distances. They do not establish that all freight is inbound, and dropping all of it could remove precursor supply. The native directly linked freight contributes about 10.6% of its supplier-level land-use score. Reject the default plant-gate link without inferring finished freight or deleting incoming freight. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 15},"identity": ["dinitroaniline-compound production","dinitroaniline-compound","RER","kilogram"],"inventory_sha256": "d44cbbb46e2479412cb0d3c9d77673accdc4901475dc48daf63610f96fda5b5c","metadata_sha256": "0335a1cf3f749099280af1997b213d85adab72ddc5f9d0a5973582274dc19f54","reference_outputs": [[1.0,true]]
         },
@@ -194914,10 +194914,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "active-ingredient production does not include regional storehouse freight",
       "fingerprint": "233b2ba7f8eb9739b08c90bf0a2c455add674f5555de68c5ce340f1d16d684f2",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source supplies one positive kilogram of a generic pesticide active-ingredient class at production, before a separate market delivers it. The matching native chemical class is sold at a regional storehouse. The native lorry and rail exchanges are documented only as standard distances. They do not establish that all freight is inbound, and dropping all of it could remove precursor supply. The native directly linked freight contributes about 9.7% of its supplier-level land-use score. Reject the default plant-gate link without inferring finished freight or deleting incoming freight. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 104},"identity": ["cyclic N-compound production","cyclic N-compound","RoW","kilogram"],"inventory_sha256": "60339dc1ebacd641918a2a020fdd9a08a572634abfbfbf58df18fdda3ea3af0e","metadata_sha256": "4cd388eaa3c2c7c75dc52d9de530df74d2e51c30a3df68f448bddc8c31cd1ba4","reference_outputs": [[1.0,true]]
         },
@@ -252921,10 +252921,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "global active-ingredient distribution is not regional storehouse freight",
       "fingerprint": "0652a272d7a0aa3d18fe8fae2b433009706a7c3295aff2846d31e84b817b8362",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source market delivers a positive kilogram of a generic pesticide active-ingredient class and explicitly includes lorry, van, rail and ocean freight. The UVEK regional storehouse reference models the corresponding class but lists only European lorry and rail freight and does not identify which legs carry precursors versus final product. It cannot be assumed to retain the global finished-product distribution, or to act as a freight-free producer to which that distribution can be added. Directly linked freight accounts for about 1.4% of the source land-use score and 9.7% of the native score. The screening result is not a transport-equivalence test. Reject the default market link. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cyclic N-compound","cyclic N-compound","GLO","kilogram"],"inventory_sha256": "98e2c8630a1b5f858b05f19f12ab8dd2529943e80b97b129e65561e8f6e299ef","metadata_sha256": "0676830375ad6a3766326c725dad09234051d83b7196195a6b0d03a97c6fba0e","reference_outputs": [[1.0,true]]
         },
@@ -524431,10 +524431,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy storehouse freight for an active-ingredient class needs confirmation",
+      "disposition": "reject",
+      "family": "active-ingredient production does not include regional storehouse freight",
       "fingerprint": "2bbfbc59cd2990135d78d938f0858c1879412aa154b1817ab89b31031c132dda",
-      "reason": "The native and source production recipes strongly overlap and describe the matching generic active-ingredient class. The source markets include customer freight. Native transport exchanges specify standard distances but omit the split between incoming plant supplies and delivery to the regional storehouse. Establish the endpoint covered for each direct production and market candidate.",
+      "reason": "The source supplies one positive kilogram of a generic pesticide active-ingredient class at production, before a separate market delivers it. The matching native chemical class is sold at a regional storehouse. The native lorry and rail exchanges are documented only as standard distances. They do not establish that all freight is inbound, and dropping all of it could remove precursor supply. The native directly linked freight contributes about 11.2% of its supplier-level land-use score. Reject the default plant-gate link without inferring finished freight or deleting incoming freight. Neither class stands for a named formulation or the application and field emissions. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories and an EF 3.1 freight contribution screen; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58 (legacy approach distinguishes farm freight from upstream supply).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 60},"identity": ["dinitroaniline-compound production","dinitroaniline-compound","RoW","kilogram"],"inventory_sha256": "ec84afdfc0d0be97325af2962f2d3a89895e795197fbff19ccb82802219c8f51","metadata_sha256": "55c025a5d3ad3ed78778c3cda2feb8b47c1ed03b1b79df163f8586093e7b4f8e","reference_outputs": [[1.0,true]]
         },

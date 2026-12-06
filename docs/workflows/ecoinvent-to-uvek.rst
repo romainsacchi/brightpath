@@ -23837,6 +23837,19 @@ They use less than one tenth of the native tractor and implement
 capacity per hectare, as well as different fuel intensities.
 `TEXBIAG, field operations and separate plant protection inputs <https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15>`_.
 
+The cyclic-N and dinitroaniline records count kilograms of active
+ingredient, not formulated product or field application. Four producer
+links to regional storehouses are rejected because the native lorry
+and rail rows do not distinguish incoming materials from final-product
+delivery. The two global market links are also rejected. Their source
+inventories explicitly include ocean freight and road and rail delivery.
+The native European freight rows do not preserve that transport scope.
+Freight accounts for about 9–11% of native supplier land-use scores
+and about 1–4% of the two source market scores. The score check describes
+the effect of transport, but does not establish which native legs could
+be removed or replaced.
+`Legacy agricultural transport assumptions <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=58>`_.
+
 Four additional links cover conventional row planting and drill sowing, both
 at the producer and at the corresponding market. The Swiss two-row planter
 uses about 6.4 times as much diesel per hectare as the US model, while the
