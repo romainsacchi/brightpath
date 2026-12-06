@@ -1799,10 +1799,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "near-complete polyethylene incineration with different collection",
+      "disposition": "reject",
+      "family": "regional polyethylene waste collection and treatment mix",
       "fingerprint": "2329c58bd71493a796ec006ed89d0ae6397deb9d6a0d544497fa8998a9588ced",
-      "reason": "The source routes about 91.8% of this polyethylene to incineration, with 0.117 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Both exchange wet polyethylene waste by mass, with opposite reference signs. The native Swiss wrapper collects the waste and sends it all to incineration. The source explicitly sends part of the waste to unsanitary landfill and open dumping, neither of which the proposed supplier provides. In an EF 3.1 screen, directly linked collection freight contributes about 62% of the supplier land-use score, compared with about 22% for the native wrapper. This is a contribution check, not a requirement for identical scores. Reject this default substitution without treating regional landfills or collection as equivalent. Evidence: exact read-only supplier inventories and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mixes and collection).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","NO","kilogram"],"inventory_sha256": "53f57d99ecd090120c412842f0252b05dca8bcdbb63130cc154c297f42493bcb","metadata_sha256": "6853eb6e20c53f03d859418cca7b1713fab1134669d58027e2f469688a708e63","reference_outputs": [[-1.0,true]]
         },
@@ -60572,10 +60572,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "near-complete polyethylene incineration with different collection",
+      "disposition": "reject",
+      "family": "regional polyethylene waste collection and treatment mix",
       "fingerprint": "4eab35413518852d68b7a33844e7caa16a449405481804abaefd68fec1c802a4",
-      "reason": "The source routes about 98.2% of this polyethylene to incineration, with 0.138 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Both exchange wet polyethylene waste by mass, with opposite reference signs. The native Swiss wrapper collects the waste and sends it all to incineration. The source is also combustion-dominated, but has more than four times as much separate collection freight as the target and retains a sanitary landfill branch. In an EF 3.1 screen, directly linked collection freight contributes about 72% of the supplier land-use score, compared with about 22% for the native wrapper. This is a contribution check, not a requirement for identical scores. Reject this default substitution without treating regional landfills or collection as equivalent. Evidence: exact read-only supplier inventories and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mixes and collection).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","BE","kilogram"],"inventory_sha256": "9a7b877d29d3cac865cdaa1151795990712c1ceab6ea38710b135dc58888b81a","metadata_sha256": "302f94bc37d8d10105669df51f6bfd184ba0571a440ce6fdf9c21a0b628330de","reference_outputs": [[-1.0,true]]
         },
@@ -66393,20 +66393,21 @@
       "witnesses": {"source":{"exchange_counts":{"biosphere":42,"production":1,"technosphere":3},"identity":["heat production, mixed logs, at wood heater 6kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256":"95405107c5ad3259cf783b8b45460a5ea7c5f7eff993efada678d41f898732af","metadata_sha256":"0e95900fcc4e8903db88873c29a26be08075e6f38ae27eb75237d0ff2ea5c521","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, mixed logs, at wood heater 6kW","Heat, mixed logs, at wood heater 6kW","CH","megajoule"],"inventory_sha256":"d07ec31bcbe35b8a2026d21d5290f663e1492551617ab8d340bded9dec05aa40","metadata_sha256":"f938f88d270c7ec23987dc91094eb7a268e58604fe71b209c137b9004483c427","reference_outputs":[[1.0,true]]}}
     },
     "bp-1ba0dd702446ea85": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]],"role": "target"
-        },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polyethylene/polypropylene products, to municipal waste incineration","Disposal, polyethylene/polypropylene products, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "82da91834ae418ec11bfe647d21594b2593f5647160b64533f59b5a541f02ba1","metadata_sha256": "d46d1652da4b4c70fc0faee03092db02880f0d9f29538a04e4563db8db2aa593","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "plastic incineration plant gate versus delivered service",
-      "fingerprint": "abab76bb4810e309b540431c05b33a1b17c1f9f952eb00647a223b0df103d4fc",
-      "reason": "The source supplies municipal waste incineration at the plant gate. UVEK adds 0.031 tonne-kilometres of incoming road freight per kilogram of waste. That adds collection and delivery to the treatment supply.",
+      "disposition": "keep",
+      "family": "polyethylene incineration without incoming collection",
+      "fingerprint": "dc3f5e6074d92280083ecc4f4a9c07135394bc527ab41f95c8e15f6bf2d75bc1",
+      "reason": "Both processes treat one wet kilogram of polyethylene at 0.4% water in a municipal incinerator, without incoming waste collection. The native treatment is the incineration supplier inside the previously rejected collection wrapper. Its listed freight moves incinerator residues to landfill. Direct fossil carbon dioxide per kilogram is within 3%, which checks the polymer treatment but does not establish impact equivalence. The Swiss proxy differs from the global source in energy recovery, flue-gas treatment and residue handling. Keep the one-for-one mass conversion with a sign reversal for the exact 3.12 cut-off reference. No collection, energy-product substitution or helper is added. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 source and target reference outputs, wet mass and first-tier boundary. | https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet waste reference and exclusion of incoming waste transport).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 80,"production": 1,"technosphere": 39},"identity": ["treatment of waste polyethylene, municipal incineration","waste polyethylene","GLO","kilogram"],"inventory_sha256": "1071360bfb6e4e144437cf4341dc48d9abf2afd14c2a83af3bfe8fabf60a5183","metadata_sha256": "058949bdc5719c712e86e96837559c79312740adc00171a824aae0536243d1c1","reference_outputs": [[-1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polyethylene/polypropylene products, to municipal waste incineration","Disposal, polyethylene/polypropylene products, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "82da91834ae418ec11bfe647d21594b2593f5647160b64533f59b5a541f02ba1","metadata_sha256": "d46d1652da4b4c70fc0faee03092db02880f0d9f29538a04e4563db8db2aa593","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -276810,10 +276811,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "near-complete polyethylene incineration with different collection",
+      "disposition": "reject",
+      "family": "regional polyethylene waste collection and treatment mix",
       "fingerprint": "9c5e445a8be89ea76c0071c04658d0e403c789eb5e5ad947e0a5094cb483cb27",
-      "reason": "The source routes about 94.4% of this polyethylene to incineration, with 0.103 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Both exchange wet polyethylene waste by mass, with opposite reference signs. The native Swiss wrapper collects the waste and sends it all to incineration. The source retains a material sanitary landfill branch and has more than three times as much separate collection freight. In an EF 3.1 screen, directly linked collection freight contributes about 62% of the supplier land-use score, compared with about 22% for the native wrapper. This is a contribution check, not a requirement for identical scores. Reject this default substitution without treating regional landfills or collection as equivalent. Evidence: exact read-only supplier inventories and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mixes and collection).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","FI","kilogram"],"inventory_sha256": "7f358f02d0912f935fff9034f2a3b07d87c5c00c8d5db5ab908d4b27ce3338d6","metadata_sha256": "90bcc425d7bb2b55b048acc23f25eac36b54bc583fc6f97df06c288f209e0c64","reference_outputs": [[-1.0,true]]
         },
@@ -294316,10 +294317,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "near-complete polyethylene incineration with different collection",
+      "disposition": "reject",
+      "family": "regional polyethylene waste collection and treatment mix",
       "fingerprint": "f67eac2381a05a4d36906668ff26ad55ff2e23a7431b0e0fd51cc5ce4811e974",
-      "reason": "The source routes about 93.3% of this polyethylene to incineration, with 0.059 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Both exchange wet polyethylene waste by mass, with opposite reference signs. The native Swiss wrapper collects the waste and sends it all to incineration. The source retains material landfill treatment, including both sanitary and unsanitary landfill, and adds more separate collection freight. In an EF 3.1 screen, directly linked collection freight contributes about 46% of the supplier land-use score, compared with about 22% for the native wrapper. This is a contribution check, not a requirement for identical scores. Reject this default substitution without treating regional landfills or collection as equivalent. Evidence: exact read-only supplier inventories and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mixes and collection).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyethylene","waste polyethylene","AT","kilogram"],"inventory_sha256": "630b771b84ac71b90b5cbd4846970b512bb82f018001106d8e74f3a818fe284c","metadata_sha256": "b7a4044ec3ae12783bd6c85e5b31ce59968c510da820f09d605992484e49603b","reference_outputs": [[-1.0,true]]
         },
@@ -458773,10 +458774,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "near-complete polyethylene incineration with different collection",
+      "disposition": "reject",
+      "family": "regional polyethylene waste collection and treatment mix",
       "fingerprint": "c4c42a8f25bd0fd81fa1c1364edf98edc42227bc5e54e4f77c49b7e282a83937",
-      "reason": "The source routes about 96.9% of this polyethylene to incineration, with 0.069 tonne-kilometres of transport per kilogram. The proposed UVEK link models all-incineration with Swiss road collection. The treatment and transport approximation for this source market still needs evidence.",
+      "reason": "Both exchange wet polyethylene waste by mass, with opposite reference signs. The native Swiss wrapper collects the waste and sends it all to incineration. The source retains an unsanitary landfill branch and more than twice the separate collection freight. In an EF 3.1 screen, directly linked collection freight contributes about 55% of the supplier land-use score, compared with about 22% for the native wrapper. This is a contribution check, not a requirement for identical scores. Reject this default substitution without treating regional landfills or collection as equivalent. Evidence: exact read-only supplier inventories and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (treatment mixes and collection).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste polyethylene","waste polyethylene","NL","kilogram"],"inventory_sha256": "591bdb5be9c413ddf7753f9491f001805bc2ef5d3f6809d4f394925b9ec3625f","metadata_sha256": "65eb7e7180e6aa50a33089e9d43325893378232154b6c21d9f22ad2db2ce56a2","reference_outputs": [[-1.0,true]]
         },

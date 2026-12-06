@@ -13405,6 +13405,45 @@ def test_reviewed_swiss_waste_links_keep_the_native_service(rule_id, amount, tar
     assert (exchange["name"], exchange["location"], exchange["amount"]) == (target_name, "CH", 2)
 
 
+@pytest.mark.parametrize("amount", [-2.25, 2.25])
+def test_polyethylene_plant_gate_does_not_add_collection(amount):
+    original = foreground(
+        {**rule("bp-1ba0dd702446ea85")["source"], "type": "technosphere", "amount": amount, "formula": "waste"}
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    exchange = dataset["exchanges"][1]
+    target = "Disposal, polyethylene, 0.4% water, to municipal incineration"
+    assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+        target,
+        target,
+        "CH",
+        "kilogram",
+    )
+    assert exchange["amount"] == -amount
+    assert exchange["formula"] == "(waste) * (-1.0)"
+    assert original.data == before
+
+
+@pytest.mark.parametrize(
+    "rule_id",
+    ["bp-0038b5d066fb4f32", "bp-198b12de22060b5d", "bp-74d4a6c4e9caca9a", "bp-7bb7ed8c78c01590", "bp-c43ee7a32eeb8779"],
+)
+def test_polyethylene_collection_market_rejects_the_all_incineration_proxy(rule_id):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "reject"
+        for issue in result.report.issues
+    )
+
+
 @pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [

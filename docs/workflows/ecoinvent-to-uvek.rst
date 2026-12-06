@@ -22156,6 +22156,21 @@ open while the received mass and moisture basis are checked.
 `Doka, Building material disposal, §§3.3–3.4
 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_
 
+For the global polyethylene incineration process, use the standalone UVEK
+plant rather than the Swiss collection dataset. Both plants treat one wet
+kilogram of polyethylene at 0.4 percent water. The sign changes but the
+physical quantity does not. The Swiss plant includes freight for residues,
+not collection of incoming waste. Energy recovery and residue handling can
+differ. The same plant does not replace a waste market. The proposed Swiss
+collection and incineration links for Norway, Belgium, Finland, Austria and
+the Netherlands are blocked because they omit landfill or dumping and
+substantially change the collection inventory. The previously reviewed
+Danish, German and Swedish market links remain separate decisions.
+`Doka, Waste incineration, section 2.2.1
+<https://www.doka.ch/13_II_WasteIncineration.pdf#page=15>`_,
+`Doka, Regionalised waste treatment, section 5
+<https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23>`_
+
 The retained fibreboard links match the finished, factory-gate product and
 distinguish latex-bonded, adhesive-free and uncoated medium-density board.
 The recorded wood inputs and energy can differ. For sawdust, the retained
