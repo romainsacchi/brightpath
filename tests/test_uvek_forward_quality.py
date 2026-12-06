@@ -16607,3 +16607,24 @@ def test_steel_heat_coproduct_cannot_be_replaced_with_a_kilogram_of_steel():
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(keys, "reject")
+
+
+def test_archived_granular_carbon_recipes_cannot_supply_fresh_or_reactivated_product():
+    cases = {
+        "bp-e808e3bdc371b59f": "new granular sorbent from hard coal",
+        "bp-cd9034c7a99199ed": "regional grid electricity, heat and ash treatment",
+        "bp-d18c2cde59fa010a": "mix of regional grids and heat suppliers",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

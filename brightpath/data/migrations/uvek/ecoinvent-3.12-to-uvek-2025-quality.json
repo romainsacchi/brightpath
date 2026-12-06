@@ -1,5 +1,51 @@
 {
   "decisions": {
+    "bp-d18c2cde59fa010a": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for spent activated carbon, granular","spent activated carbon, granular","GLO","kilogram"],"inventory_sha256": "ce86fad6557f78c85d1b9792a755c4b8c907829e0c6d95d85b3e93971f278af0","metadata_sha256": "0ba41f3d9e5c3c9c2dffdada979caa2b1dd7d2602ed5750def6cca9cf10d7722","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["Disposal, spent activated carbon with mercury, 0% water, to underground deposit","Disposal, spent activated carbon with mercury, 0% water, to underground deposit","DE","kilogram"],"inventory_sha256": "148b41d0324dc35eb48014d9c5a28a0799d3eb44e2c8366fbb8e814c55a9e23e","metadata_sha256": "bb954ca5c75d8210ea271f38b48e35d52ab76d54512eabffa557690d568a9976","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived carbon reactivation recipe is not a transferable regenerated product inventory",
+      "fingerprint": "7fc21911c8183de2efcd33d18214d38c67e9adbd7081360b1286d624ae494a7e",
+      "reason": "Despite the treatment wording, this is a positive kilogram of regenerated granular sorbent, supplied by consuming spent carbon as stock, with thermal losses. The rest-of-world plant uses a mix of regional grids and heat suppliers and has its own ash route. The archived ecoinvent 3.9 helper carries over source direct emissions and nested supply and ash assumptions. The published process description confirms thermal reactivation and losses but does not establish an independently supported regional UVEK inventory. The reviewed spent-stock market remains valid for a stock purchase only. Neither a virgin carbon model nor underground disposal of mercury-bearing carbon supplies regenerated sorbent. This production link also cannot be used as a receiving service for CLIC end-of-life exchanges with a separate treatment function. Evidence: exact local signed references, connected source inventories and archived recipe; Bayer et al. (https://doi.org/10.1016/j.watres.2005.02.005); Muñoz, comparison of virgin production and thermal reactivation (https://www.psa.es/en/units/stw/docs/Tesis_Ivan_Munoz.pdf#page=197).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 14},"identity": ["treatment of spent activated carbon, granular from hard coal, reactivation","activated carbon, granular","RoW","kilogram"],"inventory_sha256": "60dc7ebe1a6640d09bab5c2f873a9f894eae6e659656b754f8939f0f5af3dd2c","metadata_sha256": "062e5c24d202ca4254d3856096680ae3e37f9f09eac39223cfc7358f8d020d54","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-cd9034c7a99199ed": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for spent activated carbon, granular","spent activated carbon, granular","GLO","kilogram"],"inventory_sha256": "ce86fad6557f78c85d1b9792a755c4b8c907829e0c6d95d85b3e93971f278af0","metadata_sha256": "0ba41f3d9e5c3c9c2dffdada979caa2b1dd7d2602ed5750def6cca9cf10d7722","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["Disposal, spent activated carbon with mercury, 0% water, to underground deposit","Disposal, spent activated carbon with mercury, 0% water, to underground deposit","DE","kilogram"],"inventory_sha256": "148b41d0324dc35eb48014d9c5a28a0799d3eb44e2c8366fbb8e814c55a9e23e","metadata_sha256": "bb954ca5c75d8210ea271f38b48e35d52ab76d54512eabffa557690d568a9976","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived carbon reactivation recipe is not a transferable regenerated product inventory",
+      "fingerprint": "4404cacc6f3e58db5d7b90c51446a7410be1faa3a895ef959a23b728185762cd",
+      "reason": "Despite the treatment wording, this is a positive kilogram of regenerated granular sorbent, supplied by consuming spent carbon as stock, with thermal losses. The European plant uses regional grid electricity, heat and ash treatment. The archived ecoinvent 3.9 helper carries over source direct emissions and nested supply and ash assumptions. The published process description confirms thermal reactivation and losses but does not establish an independently supported regional UVEK inventory. The reviewed spent-stock market remains valid for a stock purchase only. Neither a virgin carbon model nor underground disposal of mercury-bearing carbon supplies regenerated sorbent. This production link also cannot be used as a receiving service for CLIC end-of-life exchanges with a separate treatment function. Evidence: exact local signed references, connected source inventories and archived recipe; Bayer et al. (https://doi.org/10.1016/j.watres.2005.02.005); Muñoz, comparison of virgin production and thermal reactivation (https://www.psa.es/en/units/stw/docs/Tesis_Ivan_Munoz.pdf#page=197).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 18},"identity": ["treatment of spent activated carbon, granular from hard coal, reactivation","activated carbon, granular","RER","kilogram"],"inventory_sha256": "d9398b7d7514e7e4147a1552d113c371570cb829ed6fbdc4238e682e300757db","metadata_sha256": "41188b58a27c00fd6b9704249636e89c54caeadbeeb7b50cb863f46730345c6a","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
+    "bp-e808e3bdc371b59f": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["market group for hard coal","hard coal","RER","kilogram"],"inventory_sha256": "d487f1dbfdd38dc77915f2fddc1cba4b44a9cc187c71ddc1d6fa2a8de98dc03c","metadata_sha256": "ecba2f5d436ba9d6f100cfff333f462194facda6ced7f15bf7f263bee1052d9a","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "archived virgin granular carbon recipe has no transferable regional inventory",
+      "fingerprint": "06550129f3867f9adafd3e2d8efadb79bbd389d2ffa0407ae80d6f432232119f",
+      "reason": "This European plant delivers new granular sorbent from hard coal. The positive kilogram requires coal as raw material, activation energy, direct process releases and an ash-treatment pathway. The archived ecoinvent 3.9 recipe carries over source emissions and linked treatment assumptions. It is not an independently supported UVEK implementation. The public coal activation model supports the production technology, but the already reviewed short in-scope CLIC proxy approximates burn-off with a furnace and does not quantify process effluent or finishing. Retain that approval only for the named virgin-carbon purchase in its separate rest-of-world rule. It does not establish an unrestricted European plant conversion. Evidence: exact local signed references, connected source inventories and archived recipe; Bayer et al. (https://doi.org/10.1016/j.watres.2005.02.005); Muñoz, comparison of virgin production and thermal reactivation (https://www.psa.es/en/units/stw/docs/Tesis_Ivan_Munoz.pdf#page=197).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 18},"identity": ["activated carbon production, granular from hard coal","activated carbon, granular","RER","kilogram"],"inventory_sha256": "5673b3ef7d218bc4986ee17eca359f808266b47745bae262a90e8c475fc0c72a","metadata_sha256": "4defdeb72bf48b46804a978093b9cf480613f7916b1ee3b6cdcc000ec49fe080","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-73e647b7a4f162a8": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 68,"production": 1,"technosphere": 245},"identity": ["steel production, electric, low-alloyed","steel, low-alloyed","RoW","kilogram"],"inventory_sha256": "0f2aa5211f7708e4ba0c2bab3ca91bbcfe25ff6fc0bb79a41a3f11039a25084d","metadata_sha256": "f68adfba361cf835b4bcdb8ab6e7d64df1f976b3595f1a357fcf6d6944d4a1cf","reference_outputs": [[1.0,true]],"role": "source"
