@@ -23115,9 +23115,14 @@ coverage of the native conventional cultivation models are checked.
 Six producer links for processed wheat and maize feed now use Swiss
 feed-mill proxies. They preserve the same crop, organic grade where
 specified, and fresh-weight kilogram. Regional grain sourcing, energy
-and freight differ. Four related market links stay open because the
-source markets add delivery from the mill to consumers, whereas the
-native freight entries do not identify the leg they represent.
+and freight differ. The documented feed-mill boundary separates inbound
+grain freight from delivery to the consumer. The three Swiss markets use
+small helpers that add only the public Swiss default of 70 km by road to
+the corresponding UVEK wheat, maize or pea feed mill. This is a regional
+delivery proxy, not an exact reproduction of the source road and rail mix.
+The South African market still needs its own delivery proxy.
+`Swiss feedstuff system boundary, slide 29 <https://www.slideshare.net/slideshow/agricultural-production-systems/44446426>`_,
+`Swiss delivery default, Table 4.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=23>`_.
 
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK

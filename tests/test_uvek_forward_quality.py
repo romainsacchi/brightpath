@@ -1859,6 +1859,40 @@ def test_lng_import_keeps_shipping_and_storage_on_the_source_energy_basis():
     assert doc.data == before
 
 
+@pytest.mark.parametrize(
+    "policy",
+    [MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN), MigrationPolicy.permissive()],
+    ids=("strict-information-loss", "permissive"),
+)
+def test_swiss_feed_helpers_add_only_delivery_after_the_mill(policy):
+    cases = (
+        ("bp-334fb58af21610e5", "wheat", "Wheat IP, at feed mill", 2),
+        ("bp-71b4c2284642b508", "maize", "Grain maize IP, at feed mill", 3),
+        ("bp-90dd6306470dc07c", "protein-peas", "Protein peas IP, at feed mill", -1),
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": a} for key, _, _, a in cases))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    assert len(helpers) == 3
+    by_code = {helper["code"]: helper for helper in helpers}
+    for (_, crop, mill, demand), exchange in zip(cases, converted["exchanges"][1:], strict=True):
+        assert (exchange["amount"], exchange["unit"]) == (demand, "kilogram")
+        helper = by_code[exchange["input"][1]]
+        assert helper["brightpath_conversion"]["recipe_id"] == f"uvek-swiss-feed-delivery-{crop}"
+        assert {
+            (e["name"], e["location"], e["unit"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"
+        } == {
+            (mill, "CH", "kilogram", 1),
+            ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer", 0.07),
+        }
+        (product,) = [e for e in helper["exchanges"] if e["type"] == "production"]
+        assert (product["amount"], product["unit"]) == (1, "kilogram")
+        assert len(helper["exchanges"]) == 3
+    assert doc.data == before
+
+
 def test_lng_storage_helpers_keep_shipped_gas_and_add_only_native_storage():
     reviewed = {
         "bp-5f47a79a76605ea6": "AE",
@@ -4691,9 +4725,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-5a7832a71391a35c", "pending", id="swiss-green-asparagus-grade-and-storage"),
         pytest.param("bp-54f59fc92712b738", "pending", id="white-asparagus-blanching"),
         pytest.param("bp-2226fca042c3267f", "pending", id="south-african-maize-feed-delivery"),
-        pytest.param("bp-334fb58af21610e5", "pending", id="swiss-wheat-feed-delivery"),
-        pytest.param("bp-71b4c2284642b508", "pending", id="swiss-maize-feed-delivery"),
-        pytest.param("bp-90dd6306470dc07c", "pending", id="swiss-pea-feed-delivery"),
         pytest.param("bp-e70a2abd7edfb165", "reject", id="ethane-dominant-cracker-to-naphtha-average"),
         pytest.param("bp-6e77604ebec532a8", "outside_foreground_scope", id="copolymer-market-unreviewed-use"),
         pytest.param("bp-cfdb004f4cbee281", "pending", id="mixed-butene-thai-mixed-feed"),

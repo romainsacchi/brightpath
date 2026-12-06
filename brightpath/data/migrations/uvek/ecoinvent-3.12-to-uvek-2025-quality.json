@@ -119187,20 +119187,13 @@
       }
     },
     "bp-334fb58af21610e5": {
-      "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["wheat grain, feed production, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9bf45989de563641c8d0e3ee8eba55c8f8ad69b827b79fc4af7519b358a5b4a4","metadata_sha256":"99f5974e07555dee9f37eb1b6fc55c715221736051e0c404ac9aa17301d3daf6","reference_outputs":[[1.0,true]],"role":"source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "processed feed grain delivery leg review",
-      "fingerprint": "d46585b1a57e4e3cc5c98008a829479c5d54ab715e196bfea46d8a436ba80d8b",
-      "reason": "The market buys one kilogram of processed wheat feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
-      "witnesses": {
-        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for wheat grain, feed, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"1aedb2ca090564ca37897d5df28ff98bb194325dc61b7cbc0d333bd5c3415a59","metadata_sha256":"8e25d98060cc60557e33f6f765f4a928397b3afcba0fbccb8327c4c227b0d727","reference_outputs":[[1.0,true]]
-        },
-        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256":"44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256":"f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs":[[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["wheat grain, feed production, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9bf45989de563641c8d0e3ee8eba55c8f8ad69b827b79fc4af7519b358a5b4a4","metadata_sha256":"99f5974e07555dee9f37eb1b6fc55c715221736051e0c404ac9aa17301d3daf6","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["Wheat IP, at feed mill","Wheat IP, at feed mill","CH","kilogram"],"inventory_sha256":"44fd860ce872aa0b7bb25d1a3cbcda860b3fa9fcca0f240910f5cafdfbbecff1","metadata_sha256":"f41a00718a37ac6647eea3d77986118e0cd1d25640bcbae2c59b9bd56a3e8165","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"production":1,"technosphere":33},"identity":["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256":"201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256":"55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "keep",
+      "family": "Swiss finished feed delivery",
+      "fingerprint": "a19f9a88851830cb6961a2d185f1b4e8858140afe135b7325ea9d27e4900b5ff",
+      "reason": "The exact Swiss market buys processed wheat feed from the corresponding Swiss mill and adds delivery. Use the reviewed UVEK mill as the fresh-weight producer and leave its existing inbound logistics intact. Add only the public Swiss default of 70 km road delivery per kilogram of finished feed. This is a road-only scenario, not a reconstruction of the ecoinvent road and rail mix. Do not apply it to raw feed grain, specific captive shipments or the South African market.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for wheat grain, feed, Swiss integrated production","wheat grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"1aedb2ca090564ca37897d5df28ff98bb194325dc61b7cbc0d333bd5c3415a59","metadata_sha256":"8e25d98060cc60557e33f6f765f4a928397b3afcba0fbccb8327c4c227b0d727","reference_outputs":[[1.0,true]]}}
     },
     "bp-335d3f2df0e9560b": {
       "confidence": "medium",
@@ -268276,20 +268269,13 @@
       }
     },
     "bp-71b4c2284642b508": {
-      "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["maize grain, feed production, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"4aedc799082b46e8f261e4cd25d035f19e72c2222da1297caf25fbed43c4e430","metadata_sha256":"a14636ce4a378cd9057470b7fd5ec0c256eec679486c0b2e5353309d272d5fa5","reference_outputs":[[1.0,true]],"role":"source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "processed feed grain delivery leg review",
-      "fingerprint": "d60742b487b1f1bda54ed04c1949f4cf3e1ea4490a1ce92bab032e7de9fde866",
-      "reason": "The market buys one kilogram of processed maize feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
-      "witnesses": {
-        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for maize grain, feed, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"e79b798e8787ce0a1aa533aa25438c06ae13d068d769870e5b5a6bd18fd94470","metadata_sha256":"f43b3e2825f10b234a83ab7b3c3bd8084f0f26324345b3ac4495c3e80c2500cf","reference_outputs":[[1.0,true]]
-        },
-        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["maize grain, feed production, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"4aedc799082b46e8f261e4cd25d035f19e72c2222da1297caf25fbed43c4e430","metadata_sha256":"a14636ce4a378cd9057470b7fd5ec0c256eec679486c0b2e5353309d272d5fa5","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Grain maize IP, at feed mill","Grain maize IP, at feed mill","CH","kilogram"],"inventory_sha256":"0429e373393057915e0ee13b5bf0548cee10c486ae170dd713f676dfdcad5e0c","metadata_sha256":"9c2f4294d06203aaf9c48f5de07d476759d831129c84495323b7064c86e18d81","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"production":1,"technosphere":33},"identity":["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256":"201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256":"55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "keep",
+      "family": "Swiss finished feed delivery",
+      "fingerprint": "76bc0c008c5ff987f70eca42fcdda8a2ed7e11685cd6ab3b5665bf300f7091af",
+      "reason": "The exact Swiss market buys processed maize feed from the corresponding Swiss mill and adds delivery. Use the reviewed UVEK mill as the fresh-weight producer and leave its existing inbound logistics intact. Add only the public Swiss default of 70 km road delivery per kilogram of finished feed. This is a road-only scenario, not a reconstruction of the ecoinvent road and rail mix. Do not apply it to raw feed grain, specific captive shipments or the South African market.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for maize grain, feed, Swiss integrated production","maize grain, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"e79b798e8787ce0a1aa533aa25438c06ae13d068d769870e5b5a6bd18fd94470","metadata_sha256":"f43b3e2825f10b234a83ab7b3c3bd8084f0f26324345b3ac4495c3e80c2500cf","reference_outputs":[[1.0,true]]}}
     },
     "bp-71b6fde8563b1518": {
       "dependency_witnesses": [
@@ -339703,20 +339689,13 @@
       }
     },
     "bp-90dd6306470dc07c": {
-      "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256":"b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs":[[1.0,true]],"role":"source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "processed feed grain delivery leg review",
-      "fingerprint": "11f84e554350bca486ad6c186d81888e328e42581b6e10355db19dc6113166d2",
-      "reason": "The market buys one kilogram of processed protein pea feed from a single mill and adds freight from the mill to its consumers. The native reference supplies feed at the mill and already contains freight, but its exchange comments do not identify whether the haul is inbound grain or outbound feed. Verify the native legs before adding a delivered-feed helper or substituting the mill directly. Keep the original fresh-weight mass. The source uses road and rail for Swiss onward distribution.  Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 feed-mill inventories. | https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=38168#page=111 (Agroscope distinction between feed processing and food milling).",
-      "witnesses": {
-        "source": {"exchange_counts":{"production":1,"technosphere":3},"identity":["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256":"091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs":[[1.0,true]]
-        },
-        "target": {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256":"5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256":"41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs":[[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":6},"identity":["protein pea, feed production, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"9554a39010fd4edfde71bd761811279e16f6dc540e32a682a8c89d3f4ec76938","metadata_sha256":"b2a656723f413ddc17cdf9c6af9a399e9834bad90ebfac1bf2ad0e28a4b402ad","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Protein peas IP, at feed mill","Protein peas IP, at feed mill","CH","kilogram"],"inventory_sha256":"5a6e02e2e8964d1f40244a02c670c912732a2544465ad78fe552a4c550cad7eb","metadata_sha256":"41b259f3997091f2165f4a9c13238f2fcc629b785f8a8e16e46399e6a40e4354","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"production":1,"technosphere":33},"identity":["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256":"201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256":"55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs":[[1.0,true]],"role":"target"}],
+      "disposition": "keep",
+      "family": "Swiss finished feed delivery",
+      "fingerprint": "e93fe2d3601c5e94b9bf0e05c108db7dd135a79f8cca34ae72fcb5ddc25c4495",
+      "reason": "The exact Swiss market buys processed protein peas feed from the corresponding Swiss mill and adds delivery. Use the reviewed UVEK mill as the fresh-weight producer and leave its existing inbound logistics intact. Add only the public Swiss default of 70 km road delivery per kilogram of finished feed. This is a road-only scenario, not a reconstruction of the ecoinvent road and rail mix. Do not apply it to raw feed grain, specific captive shipments or the South African market.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for protein pea, feed, Swiss integrated production","protein pea, feed, Swiss integrated production","CH","kilogram"],"inventory_sha256":"c36ebdc140d350745aa426eb850ac6aef8eec9eea866ada3bde057b7c3d1bdb3","metadata_sha256":"091dd668e8cf417c8599215643e13f3b114872f97286704f810e012ef7e9447c","reference_outputs":[[1.0,true]]}}
     },
     "bp-90de0703d5f94203": {
       "dependency_witnesses": [
