@@ -22904,6 +22904,16 @@ Swiss packing and loading service. The caller still supplies the cement.
 The native process uses the same types of packaging and equipment, with its
 own packaging freight and Swiss waste treatment.
 
+The rest-of-world packing services for clay products, fibre cement and
+lime retain the same physical requirements as their Swiss ecoinvent
+counterparts. The three global service markets add no transport or
+losses. All six map to their corresponding UVEK packing and loading
+services, not to packed minerals. UVEK uses its own electricity,
+packaging supply, freight and waste treatment. Its EF 3.1 climate scores
+are about 25–72% lower across these matches, while the water-use scores
+range from about 0.78 to 4.17 times the original. The kilograms of
+packing service stay unchanged and no helper is needed.
+
 The five starch wastewater bottom-ash helpers retain the direct releases, slag
 compartment demand and any collection freight. They use reported Swiss proxies
 for landfill operation and construction.

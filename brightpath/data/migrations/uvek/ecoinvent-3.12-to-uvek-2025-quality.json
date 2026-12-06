@@ -267560,16 +267560,13 @@
       }
     },
     "bp-7165089ef9ba6fbd": {
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "99531f6945a6ef609f3ae34e81542455b5b9d2d2aa765eca68c9fbd810877896",
-      "reason": "Both references supply the specified packing and loading service. The source uses supply outside Switzerland. The Swiss electricity, packaging and equipment model still needs evidence as a proxy for that supply.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["packing, clay product","packing, clay product","RoW","kilogram"],"inventory_sha256": "992e9fd56f1608ed9e9eac82caa991b4b111b0f5779352bec8f3acd8f232c822","metadata_sha256": "4387ea100d486d309dacbac11a56a49d55e34cceefe6aa659412e0edf816c9bd","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Packing, clay products","Packing, clay products","CH","kilogram"],"inventory_sha256": "eb497702b2a6e3bbddc92171a27fde3528fea35cb05b74cd2aa888c735402059","metadata_sha256": "8d4591dc4a533331365f62141e027e53f2ce20ad9869c86f29c9369c260a9172","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":7},"identity":["packing, clay product","packing, clay product","CH","kilogram"],"inventory_sha256":"6484880d131f278e8148cbdf3dd634e15257c17651ca7d0cdba494f5ef4ff6c4","metadata_sha256":"d9d715b56bdf060dd9104db867a27830ce797531e13aafc6967f5c1ed9ab2bbd","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "010a9a405b1a1ca4a4ddabc10b66a2c505716a7ede4fc067e5de6c7c7277e08f",
+      "reason": "Both positive kilogram references represent the standalone clay packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 25% lower and water use is 0.78 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":33},"identity":["packing, clay product","packing, clay product","RoW","kilogram"],"inventory_sha256":"992e9fd56f1608ed9e9eac82caa991b4b111b0f5779352bec8f3acd8f232c822","metadata_sha256":"4387ea100d486d309dacbac11a56a49d55e34cceefe6aa659412e0edf816c9bd","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":10},"identity":["Packing, clay products","Packing, clay products","CH","kilogram"],"inventory_sha256":"eb497702b2a6e3bbddc92171a27fde3528fea35cb05b74cd2aa888c735402059","metadata_sha256":"8d4591dc4a533331365f62141e027e53f2ce20ad9869c86f29c9369c260a9172","reference_outputs":[[1.0,true]]}}
     },
     "bp-716550705c1209b9": {
       "dependency_witnesses": [
@@ -269227,16 +269224,13 @@
       }
     },
     "bp-722a16cb102b8410": {
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "bf31bf369ba9746a3d924d1d52a14e05fbe1019121d246295e598b6870edb2ca",
-      "reason": "Both references supply the specified packing and loading service. The source uses supply outside Switzerland. The Swiss electricity, packaging and equipment model still needs evidence as a proxy for that supply.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["packing, fibre cement product","packing, fibre cement product","RoW","kilogram"],"inventory_sha256": "ed86bc9a49e9249d1ae9cfb433b685ef38d79beffd9c4d20e172cbc56c884711","metadata_sha256": "6da8ca137bc98c607eadeea63bede33934bd9ec126c7a98cf6fd1b7b15d9dd11","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 14},"identity": ["Packing, fibre cement products","Packing, fibre cement products","CH","kilogram"],"inventory_sha256": "b3ec7d05d143813a7b3b3cd5a312ee7ca6d135562664050030e218be9ce8be3d","metadata_sha256": "7838370b1240bc8d55240eda172489a5181df0fae75036d6f823f9f744303260","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":11},"identity":["packing, fibre cement product","packing, fibre cement product","CH","kilogram"],"inventory_sha256":"b7d47596f4ce2a3f00b0c5678a3927c0f779e039b7f2719b6bfcb49368f1e4f2","metadata_sha256":"ed4221c0a03cff188c71077164ecab206a50427ebcac70a6a37db70dbeffb749","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "f3fbc25aa421ec90bae41d4267ba8685e87f79894c12502a2e37548926cb95b8",
+      "reason": "Both positive kilogram references represent the standalone fibre cement packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 58% lower and water use is 1.20 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":40},"identity":["packing, fibre cement product","packing, fibre cement product","RoW","kilogram"],"inventory_sha256":"ed86bc9a49e9249d1ae9cfb433b685ef38d79beffd9c4d20e172cbc56c884711","metadata_sha256":"6da8ca137bc98c607eadeea63bede33934bd9ec126c7a98cf6fd1b7b15d9dd11","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":14},"identity":["Packing, fibre cement products","Packing, fibre cement products","CH","kilogram"],"inventory_sha256":"b3ec7d05d143813a7b3b3cd5a312ee7ca6d135562664050030e218be9ce8be3d","metadata_sha256":"7838370b1240bc8d55240eda172489a5181df0fae75036d6f823f9f744303260","reference_outputs":[[1.0,true]]}}
     },
     "bp-722d17413560b508": {
       "disposition": "reject",
@@ -322709,22 +322703,13 @@
       }
     },
     "bp-896c7e4f5d8e06db": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["packing, clay product","packing, clay product","RoW","kilogram"],"inventory_sha256": "992e9fd56f1608ed9e9eac82caa991b4b111b0f5779352bec8f3acd8f232c822","metadata_sha256": "4387ea100d486d309dacbac11a56a49d55e34cceefe6aa659412e0edf816c9bd","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["packing, clay product","packing, clay product","CH","kilogram"],"inventory_sha256": "6484880d131f278e8148cbdf3dd634e15257c17651ca7d0cdba494f5ef4ff6c4","metadata_sha256": "d9d715b56bdf060dd9104db867a27830ce797531e13aafc6967f5c1ed9ab2bbd","reference_outputs": [[1.0,true]],"role": "source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "82c7785d7f9fd465e2ca78f58c146ccca925560d395aded783666eb0ea77e349",
-      "reason": "This market passes through the named packing and loading service, mostly or entirely from outside Switzerland. The Swiss UVEK service needs evidence as a representative proxy for those packaging and equipment supply assumptions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for packing, clay product","packing, clay product","GLO","kilogram"],"inventory_sha256": "9232d8c9da7e40b451a248b2ee84950ea7994a058df0ab89d4377ad9c1d13741","metadata_sha256": "14490813412bd4978e919ceff9d4cbead058e4b2fcb04a9d7e4fbd93d52b343e","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["Packing, clay products","Packing, clay products","CH","kilogram"],"inventory_sha256": "eb497702b2a6e3bbddc92171a27fde3528fea35cb05b74cd2aa888c735402059","metadata_sha256": "8d4591dc4a533331365f62141e027e53f2ce20ad9869c86f29c9369c260a9172","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":33},"identity":["packing, clay product","packing, clay product","RoW","kilogram"],"inventory_sha256":"992e9fd56f1608ed9e9eac82caa991b4b111b0f5779352bec8f3acd8f232c822","metadata_sha256":"4387ea100d486d309dacbac11a56a49d55e34cceefe6aa659412e0edf816c9bd","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":7},"identity":["packing, clay product","packing, clay product","CH","kilogram"],"inventory_sha256":"6484880d131f278e8148cbdf3dd634e15257c17651ca7d0cdba494f5ef4ff6c4","metadata_sha256":"d9d715b56bdf060dd9104db867a27830ce797531e13aafc6967f5c1ed9ab2bbd","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "bcc5384686f3500968223bdf47d4acb7c852502c84197dd6e4d93c66ef290fbe",
+      "reason": "Both positive kilogram references represent the standalone clay packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. The global market adds no transport or losses to the packing performed by its suppliers. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 25% lower and water use is 0.78 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for packing, clay product","packing, clay product","GLO","kilogram"],"inventory_sha256":"9232d8c9da7e40b451a248b2ee84950ea7994a058df0ab89d4377ad9c1d13741","metadata_sha256":"14490813412bd4978e919ceff9d4cbead058e4b2fcb04a9d7e4fbd93d52b343e","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":10},"identity":["Packing, clay products","Packing, clay products","CH","kilogram"],"inventory_sha256":"eb497702b2a6e3bbddc92171a27fde3528fea35cb05b74cd2aa888c735402059","metadata_sha256":"8d4591dc4a533331365f62141e027e53f2ce20ad9869c86f29c9369c260a9172","reference_outputs":[[1.0,true]]}}
     },
     "bp-896f6e84cb7212ba": {
       "dependency_witnesses": [
@@ -331208,20 +331193,13 @@
       }
     },
     "bp-8d1374d001adf6da": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["packing, fibre cement product","packing, fibre cement product","RoW","kilogram"],"inventory_sha256": "ed86bc9a49e9249d1ae9cfb433b685ef38d79beffd9c4d20e172cbc56c884711","metadata_sha256": "6da8ca137bc98c607eadeea63bede33934bd9ec126c7a98cf6fd1b7b15d9dd11","reference_outputs": [[1.0,true]],"role": "source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "e61aa41ef3a09834d6bf4b537908ee34940002781d0830e3660469c438560590",
-      "reason": "This market passes through the named packing and loading service, mostly or entirely from outside Switzerland. The Swiss UVEK service needs evidence as a representative proxy for those packaging and equipment supply assumptions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for packing, fibre cement product","packing, fibre cement product","GLO","kilogram"],"inventory_sha256": "6eb3c3ecf5d5a8f49e9257dee167660a8b6ec825c88201f217ca856aa329994f","metadata_sha256": "e6f6e367f625fca76472c1b080484c043bd37e3bbcd454a88d30a8dbdd1cba77","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 14},"identity": ["Packing, fibre cement products","Packing, fibre cement products","CH","kilogram"],"inventory_sha256": "b3ec7d05d143813a7b3b3cd5a312ee7ca6d135562664050030e218be9ce8be3d","metadata_sha256": "7838370b1240bc8d55240eda172489a5181df0fae75036d6f823f9f744303260","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":40},"identity":["packing, fibre cement product","packing, fibre cement product","RoW","kilogram"],"inventory_sha256":"ed86bc9a49e9249d1ae9cfb433b685ef38d79beffd9c4d20e172cbc56c884711","metadata_sha256":"6da8ca137bc98c607eadeea63bede33934bd9ec126c7a98cf6fd1b7b15d9dd11","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":11},"identity":["packing, fibre cement product","packing, fibre cement product","CH","kilogram"],"inventory_sha256":"b7d47596f4ce2a3f00b0c5678a3927c0f779e039b7f2719b6bfcb49368f1e4f2","metadata_sha256":"ed4221c0a03cff188c71077164ecab206a50427ebcac70a6a37db70dbeffb749","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "ee132afd2f88c803a836e891ea8bf86a647e8047ebf933db14cd035b1e20b655",
+      "reason": "Both positive kilogram references represent the standalone fibre cement packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. The global market adds no transport or losses to the packing performed by its suppliers. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 58% lower and water use is 1.20 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":1},"identity":["market for packing, fibre cement product","packing, fibre cement product","GLO","kilogram"],"inventory_sha256":"6eb3c3ecf5d5a8f49e9257dee167660a8b6ec825c88201f217ca856aa329994f","metadata_sha256":"e6f6e367f625fca76472c1b080484c043bd37e3bbcd454a88d30a8dbdd1cba77","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":14},"identity":["Packing, fibre cement products","Packing, fibre cement products","CH","kilogram"],"inventory_sha256":"b3ec7d05d143813a7b3b3cd5a312ee7ca6d135562664050030e218be9ce8be3d","metadata_sha256":"7838370b1240bc8d55240eda172489a5181df0fae75036d6f823f9f744303260","reference_outputs":[[1.0,true]]}}
     },
     "bp-8d14b27e18f3230a": {
       "confidence": "medium",
@@ -342388,20 +342366,13 @@
       }
     },
     "bp-9213d2db32a17eb6": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["packing, lime product","packing, lime product","RoW","kilogram"],"inventory_sha256": "a958a6e016847a2f2b6423703d8853ec23d49a15e9878beb35fc85915eaf6255","metadata_sha256": "e40c3d7ca8b16e179bb2bc8fefe1f6a25e70fe6b9b20a0040dacf35f9e2e3be8","reference_outputs": [[1.0,true]],"role": "source"
-        }
-      ],
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "6ec99357a7fe209a8eed09156737516f251396d5df619abed32b6c598f19f76a",
-      "reason": "This market passes through the named packing and loading service, mostly or entirely from outside Switzerland. The Swiss UVEK service needs evidence as a representative proxy for those packaging and equipment supply assumptions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for packing, lime product","packing, lime product","GLO","kilogram"],"inventory_sha256": "ec2d4f13f87a4ad851ff063bd9ebf72b928f80f92fa547983159740fdbab57be","metadata_sha256": "f80f791eae824d673fd1a8aa3d39bc0e3a770f5786163c600e806cb2635f69a0","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["Packing, lime products","Packing, lime products","CH","kilogram"],"inventory_sha256": "403315f7b3b954cfaca79fe4297202d72f00fdaf388d88293c57567119bdd2d1","metadata_sha256": "69b6aa7f7c70ee4483052a610714ecc13a038e53f913ea157a28147f29741a2c","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":39},"identity":["packing, lime product","packing, lime product","RoW","kilogram"],"inventory_sha256":"a958a6e016847a2f2b6423703d8853ec23d49a15e9878beb35fc85915eaf6255","metadata_sha256":"e40c3d7ca8b16e179bb2bc8fefe1f6a25e70fe6b9b20a0040dacf35f9e2e3be8","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":10},"identity":["packing, lime product","packing, lime product","CH","kilogram"],"inventory_sha256":"f7d807c04c5abac97b02820e0375bfef82135f539e406ca44701328e9efce9a0","metadata_sha256":"fbf4bdb4096a51bf11deb9b9505fe98a0c29235d2c119c42e5c927068691b97c","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "cd542259bfa69ad6af449d285274bfabf81519f2d82c2a95b72c9524c6066472",
+      "reason": "Both positive kilogram references represent the standalone lime packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. The global market adds no transport or losses to the packing performed by its suppliers. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 72% lower and water use is 4.17 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":1},"identity":["market for packing, lime product","packing, lime product","GLO","kilogram"],"inventory_sha256":"ec2d4f13f87a4ad851ff063bd9ebf72b928f80f92fa547983159740fdbab57be","metadata_sha256":"f80f791eae824d673fd1a8aa3d39bc0e3a770f5786163c600e806cb2635f69a0","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":13},"identity":["Packing, lime products","Packing, lime products","CH","kilogram"],"inventory_sha256":"403315f7b3b954cfaca79fe4297202d72f00fdaf388d88293c57567119bdd2d1","metadata_sha256":"69b6aa7f7c70ee4483052a610714ecc13a038e53f913ea157a28147f29741a2c","reference_outputs":[[1.0,true]]}}
     },
     "bp-92143887c6ef4f3e": {
       "confidence": "medium",
@@ -429915,16 +429886,13 @@
       }
     },
     "bp-b909dc22597a3d18": {
-      "disposition": "pending",
-      "family": "packing and loading mineral products",
-      "fingerprint": "2bd59d35f57fd438243e34643e5318b9cc3dd8659d1985cbf5c7d631ae1cfa80",
-      "reason": "Both references supply the specified packing and loading service. The source uses supply outside Switzerland. The Swiss electricity, packaging and equipment model still needs evidence as a proxy for that supply.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["packing, lime product","packing, lime product","RoW","kilogram"],"inventory_sha256": "a958a6e016847a2f2b6423703d8853ec23d49a15e9878beb35fc85915eaf6255","metadata_sha256": "e40c3d7ca8b16e179bb2bc8fefe1f6a25e70fe6b9b20a0040dacf35f9e2e3be8","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["Packing, lime products","Packing, lime products","CH","kilogram"],"inventory_sha256": "403315f7b3b954cfaca79fe4297202d72f00fdaf388d88293c57567119bdd2d1","metadata_sha256": "69b6aa7f7c70ee4483052a610714ecc13a038e53f913ea157a28147f29741a2c","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"production":1,"technosphere":10},"identity":["packing, lime product","packing, lime product","CH","kilogram"],"inventory_sha256":"f7d807c04c5abac97b02820e0375bfef82135f539e406ca44701328e9efce9a0","metadata_sha256":"fbf4bdb4096a51bf11deb9b9505fe98a0c29235d2c119c42e5c927068691b97c","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "regional versions of the same mineral packing service",
+      "fingerprint": "b0f12a3a5a7e754f0bdb06a3833a962a116ded385904b73b2924799ed5540a9d",
+      "reason": "Both positive kilogram references represent the standalone lime packing and pallet-loading service, not production of the mineral or its delivery as a finished product. The regional source uses the same amounts of packing materials, pallet use, machine inputs, electricity and waste as the Swiss ecoinvent service. The Swiss UVEK process uses the corresponding materials and main equipment. UVEK uses local or European upstream supplies, native waste disposal, and explicit road and rail freight within its service inventory, not a conversion to a delivered finished good. EF 3.1 climate change is 72% lower and water use is 4.17 times the source score. The geography and disposal model differ. Retain the caller amount and add no helper. Evidence: Read-only exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, Swiss source comparators, and per-kilogram EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":39},"identity":["packing, lime product","packing, lime product","RoW","kilogram"],"inventory_sha256":"a958a6e016847a2f2b6423703d8853ec23d49a15e9878beb35fc85915eaf6255","metadata_sha256":"e40c3d7ca8b16e179bb2bc8fefe1f6a25e70fe6b9b20a0040dacf35f9e2e3be8","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":13},"identity":["Packing, lime products","Packing, lime products","CH","kilogram"],"inventory_sha256":"403315f7b3b954cfaca79fe4297202d72f00fdaf388d88293c57567119bdd2d1","metadata_sha256":"69b6aa7f7c70ee4483052a610714ecc13a038e53f913ea157a28147f29741a2c","reference_outputs":[[1.0,true]]}}
     },
     "bp-b909ec1e79dada5f": {
       "dependency_witnesses": [

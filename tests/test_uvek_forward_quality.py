@@ -1813,6 +1813,32 @@ def test_legacy_solar_heat_preserves_collector_building_and_service():
     assert document.data == before
 
 
+def test_mineral_packing_services_are_not_finished_products():
+    grouped = {
+        "Packing, clay products": ("bp-7165089ef9ba6fbd", "bp-896c7e4f5d8e06db"),
+        "Packing, fibre cement products": ("bp-722a16cb102b8410", "bp-8d1374d001adf6da"),
+        "Packing, lime products": ("bp-b909dc22597a3d18", "bp-9213d2db32a17eb6"),
+    }
+    expected = [(key, target) for target, keys in grouped.items() for key in keys]
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": number + 1.5}
+        for number, (key, _) in enumerate(expected)
+    ]
+    document = foreground(*inputs)
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [
+        (e["name"], e["reference product"], e["location"], e["unit"], e["amount"])
+        for e in converted["exchanges"][1:]
+    ] == [
+        (target, target, "CH", "kilogram", exchange["amount"])
+        for (_, target), exchange in zip(expected, inputs, strict=True)
+    ]
+    assert document.data == before
+
+
 @pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [
