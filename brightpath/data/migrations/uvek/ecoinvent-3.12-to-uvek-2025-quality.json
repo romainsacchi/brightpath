@@ -13082,10 +13082,13 @@
       }
     },
     "bp-05e41b00b4d37c3f": {
-      "disposition": "pending",
-      "family": "metallurgical process steam and recoverable heat boundary",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "d3328d37557e152a8ee0e1dc093b04318649689d68b986154214bab99cc98118",
-      "reason": "The steam has a positive kilogram reference in the named metallurgical inventory. The associated process models coking or metal smelting and refining rather than a stand-alone boiler. UVEK supplies tap water and dedicated combustion heat. Verify how the source produces the usable steam and assigns its burdens before replacing the metallurgical endpoint.",
+      "reason": "The ecoinvent nickel smelting and refining activity supplies steam as a coproduct and assigns it a share of the metallurgical operation. The source boundary is not a dedicated steam plant. The proposed UVEK boiler uses water and purchased combustion heat. Native formaldehyde steam has a different coproduct origin and allocation. Neither matches the named metallurgical route merely by supplying kilograms of industrial steam. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13777/documentation (global nickel-smelter steam reference and production boundary); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -75831,10 +75834,14 @@
       }
     },
     "bp-1f691beedfe0f54b": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "0172b086f92f02f25e9777567e4d358f65a88219dd0ee76ada409514822e5b3f",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The aniline plant generates steam from heat released during the process. The steam unit process retains nitrobenzene, hydrogen and chemical plant operations. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: Exact US aniline steam-reference dataset and its local process description; exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 5},"identity": ["aniline production","heat, from steam, in chemical industry","US","megajoule"],"inventory_sha256": "c5ca78ccffe61d6cef1e5c2a68f1d8ffb55a61453c1765b75ba8c16360213d92","metadata_sha256": "b79a0554d32db94705f09cdc13d01e6b32d1648c34e8d1d19931bcd69d46b819","reference_outputs": [[1.0,true]]
         },
@@ -107907,10 +107914,13 @@
       }
     },
     "bp-2ea6a3a4be7d9051": {
-      "disposition": "pending",
-      "family": "metallurgical process steam and recoverable heat boundary",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "3558be1abc8f87e6662fc89b6dae1079160834cf755274ac01c7181c59e1bc54",
-      "reason": "The steam has a positive kilogram reference in the named metallurgical inventory. The associated process models coking or metal smelting and refining rather than a stand-alone boiler. UVEK supplies tap water and dedicated combustion heat. Verify how the source produces the usable steam and assigns its burdens before replacing the metallurgical endpoint.",
+      "reason": "The ecoinvent nickel smelting and refining activity supplies steam as a coproduct and assigns it a share of the metallurgical operation. The source boundary is not a dedicated steam plant. The proposed UVEK boiler uses water and purchased combustion heat. Native formaldehyde steam has a different coproduct origin and allocation. Neither matches the named metallurgical route merely by supplying kilograms of industrial steam. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13777/documentation (global nickel-smelter steam reference and production boundary); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -145324,10 +145334,14 @@
       }
     },
     "bp-3d80a028c48833df": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "827e1e15ee955f9be90acef8893348ef66065f0d071fb99b49969ae3714a37b3",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The steam reference is a coproduct of the specified syngas production route. Its allocated inputs are those of a chemical reforming process, not a standalone heater. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. The Swiss UVEK mix also does not represent the rest-of-world supply geography. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (one member of the syngas steam-reference family); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 50},"identity": ["synthesis gas production, from natural gas, with a 1 to 1 molar ratio","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "659e337c1988354ce21e5f53e22c956d118aa42874fb6db61942c65ce5aa6c93","metadata_sha256": "d8720f9cefea9fb9b4bd4dc8a78c78daef8a49e43eb023110724f419853e4bdc","reference_outputs": [[1.0,true]]
         },
@@ -177838,10 +177852,13 @@
       }
     },
     "bp-4b74ae355d0da47e": {
-      "disposition": "pending",
-      "family": "recovered steam supply boundary needs confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "8c1d016b53c2f3501bec14c29b734f5a4839118f365be8997ed13c0c79969748",
-      "reason": "The source supplies steam recovered at a specified synthesis-gas plant, measured by delivered energy. UVEK models general chemical-plant process heat from a fuel mix. Verify that the native reference represents the same usable steam and delivery conditions before calling it a substitute.",
+      "reason": "The ecoinvent steam heat is a coproduct of the named European syngas reforming route; the steam inventory carries upstream chemical-production inputs. The proposed UVEK model generates generic chemical-plant heat in separate combustion furnaces. Native formaldehyde steam also has a different production boundary and is measured in kilograms. A shared intended end use as process heat does not preserve the specified steam coproduct or its allocation. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (related syngas steam reference and process description); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["synthesis gas production, from natural gas, with a 1 to 1 molar ratio","heat, from steam, in chemical industry","RER","megajoule"],"inventory_sha256": "3ea94c63f564011dea03247511901dbf8fd7497cedf47156066c14013ea37cb5","metadata_sha256": "7c6080fd8a91bc01ad0ac1c83c3002cf2673a4ae739c08da0ce95b5ab76460af","reference_outputs": [[1.0,true]]
         },
@@ -220892,10 +220909,14 @@
       }
     },
     "bp-5df54e2b5c454bdc": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "a0d863714b02212fb563c72749ce71d8db63802803a2c4b9540f0909354d9b96",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The o-xylene oxidation reactor recovers heat as steam. The allocated steam unit process retains o-xylene and chemical plant operations. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93372/documentation (same production route and steam reference); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 4},"identity": ["phthalic anhydride production, o-xylene oxidation","heat, from steam, in chemical industry","KR","megajoule"],"inventory_sha256": "290a24a1d49cba052f3094cc619ad718cca81fdd4092801be95e5c75d386a74b","metadata_sha256": "bf4b872574993d249d0f7daa3c120d4fe81bab8294b36fdc0b44f5543789540f","reference_outputs": [[1.0,true]]
         },
@@ -305186,10 +305207,13 @@
       }
     },
     "bp-8135c43119d57fe1": {
-      "disposition": "pending",
-      "family": "metallurgical process steam and recoverable heat boundary",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "a7d9b99f4043b2b4728a8852d7532f2209315bba3ef1596b11df2c435b226e7e",
-      "reason": "The steam has a positive kilogram reference in the named metallurgical inventory. The associated process models coking or metal smelting and refining rather than a stand-alone boiler. UVEK supplies tap water and dedicated combustion heat. Verify how the source produces the usable steam and assigns its burdens before replacing the metallurgical endpoint.",
+      "reason": "The ecoinvent dry-quench coking activity jointly supplies coke and steam. The allocated steam inventory is part of that coking process, not a dedicated burner. The proposed UVEK boiler uses water and purchased combustion heat. Native formaldehyde steam has a different coproduct origin and allocation. Neither matches the named metallurgical route merely by supplying kilograms of industrial steam. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/search?query=coke+production (Chinese dry-quench coke and steam product references); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -331536,10 +331560,14 @@
       }
     },
     "bp-8cd92ef1abc124ad": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "56349ad47af3b8556806f51e196db4c4328d165627353992de94487b0e141422",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The oil-quench acetylene and synthesis-gas process recovers heat as steam. The allocated steam supply retains exchanges for the chemical process. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. The Swiss UVEK mix also does not represent the rest-of-world supply geography. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=80 (oil-quench recovery and multifunctional process); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 61},"identity": ["acetylene production, from natural gas, operated with an oil quench","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "345a1a77bdfa69353fc0a9dade0ba5505b5696d865452ce3de7e8ef8c1d80c15","metadata_sha256": "b46a18ba0f2dc676c250a8c41abdc8e916ce86d9416ce89b275b8a89559d739f","reference_outputs": [[1.0,true]]
         },
@@ -359580,10 +359608,13 @@
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for photovoltaic panel, multi-Si wafer","photovoltaic panel, multi-Si wafer","GLO","square meter"],"inventory_sha256":"5a3650c9f5ab7e4d63e99c8e67eac90d9b176f9c093c6ca2ae32589723eb4297","metadata_sha256":"2e260cf5fe8ab5272ac915a34216acfb1b8bb2b0a474110b45cbafe1c320becd","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":33},"identity":["Photovoltaic panel, multi-Si, at plant","Photovoltaic panel, multi-Si, at plant","RER","square meter"],"inventory_sha256":"8fbe70f4abce86ce6b82e7b6dac2a4ebfa27107bda67d9b9916d05605e0f38a6","metadata_sha256":"a0e265c22d0e82c6a3a346a1153fa4ced8a84045da02b41b095236c918cf7456","reference_outputs":[[1.0,true]]}}
     },
     "bp-99d3b7d8b52a1770": {
-      "disposition": "pending",
-      "family": "recovered steam supply boundary needs confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "be156bf87531b3e8cf83d44ceed3f9219a84eaa54741e844acd3de482b6ccbba",
-      "reason": "The source supplies steam recovered at a specified synthesis-gas plant, measured by delivered energy. UVEK models general chemical-plant process heat from a fuel mix. Verify that the native reference represents the same usable steam and delivery conditions before calling it a substitute.",
+      "reason": "The ecoinvent steam heat is a coproduct of the named European syngas reforming route; the steam inventory carries upstream chemical-production inputs. The proposed UVEK model generates generic chemical-plant heat in separate combustion furnaces. Native formaldehyde steam also has a different production boundary and is measured in kilograms. A shared intended end use as process heat does not preserve the specified steam coproduct or its allocation. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (related syngas steam reference and process description); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["synthesis gas production, from natural gas, with a 2 to 1 molar ratio","heat, from steam, in chemical industry","RER","megajoule"],"inventory_sha256": "aba82b324a5a4a16e6e3d5a6c45fb4cdfd5101fc3c1695583f4ccc70342155dc","metadata_sha256": "533d84d29beca37d273eea31e6fdafb3de86693484e84fb981805d216d967bb8","reference_outputs": [[1.0,true]]
         },
@@ -378462,10 +378493,14 @@
       }
     },
     "bp-a22dddfebf581f07": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "c50c2fa7decd0085c9cc2c55f7a78bb4aed46e1daa1dc00534febdfefbcfbe8c",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The o-xylene oxidation reactor recovers heat as steam. The allocated steam unit process retains o-xylene and chemical plant operations. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93372/documentation (same production route and steam reference); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 4},"identity": ["phthalic anhydride production, o-xylene oxidation","heat, from steam, in chemical industry","JP","megajoule"],"inventory_sha256": "06f01d67a3b9e8f769925e334f8dbacbbc766a7cb44dbe34657ee4c6c6d81f80","metadata_sha256": "c32d3234ad20abffec49ad73f63dccd53a155da3c9aac3a326cd9294d26e7535","reference_outputs": [[1.0,true]]
         },
@@ -435415,10 +435450,13 @@
       }
     },
     "bp-bae1efa5caea9dd1": {
-      "disposition": "pending",
-      "family": "recovered steam supply boundary needs confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "a7f34c946d39a0f877fbf25d66139ca7abd0683f931ed0fe94552b478c6770cc",
-      "reason": "The source supplies steam recovered at a specified synthesis-gas plant, measured by delivered energy. UVEK models general chemical-plant process heat from a fuel mix. Verify that the native reference represents the same usable steam and delivery conditions before calling it a substitute.",
+      "reason": "The ecoinvent steam heat is a coproduct of the named European syngas reforming route; the steam inventory carries upstream chemical-production inputs. The proposed UVEK model generates generic chemical-plant heat in separate combustion furnaces. Native formaldehyde steam also has a different production boundary and is measured in kilograms. A shared intended end use as process heat does not preserve the specified steam coproduct or its allocation. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (related syngas steam reference and process description); exact local ecoinvent 3.12 and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["synthesis gas production, from natural gas, with a 3 to 1 molar ratio","heat, from steam, in chemical industry","RER","megajoule"],"inventory_sha256": "7a9371d31e0c7b3c19fa3886520df2431c9ae0625fe084d8761b0c2dca47fe8c","metadata_sha256": "998b11aba2d08ee94c8f9d9e1e3f6e180ed4efebe12546d92db2de54c4920abf","reference_outputs": [[1.0,true]]
         },
@@ -450291,10 +450329,14 @@
       }
     },
     "bp-c0f795205c75a64c": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "7e5e3666dbdfa05692000e5defc0f6ef2a7ffe2c830d94c7fca5dad31f991ff5",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The steam reference is a coproduct of the specified syngas production route. Its allocated inputs are those of a chemical reforming process, not a standalone heater. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. The Swiss UVEK mix also does not represent the rest-of-world supply geography. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (one member of the syngas steam-reference family); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 49},"identity": ["synthesis gas production, from natural gas, with a 3 to 1 molar ratio","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "c25273a5115cee0f1c57a18578bccd97328431c707c2bb230db136f1bf82b867","metadata_sha256": "0ee2f530afa120efa2d8b5c6892efd463a0c43fcf5ccd34383e16bca27365dfd","reference_outputs": [[1.0,true]]
         },
@@ -488551,10 +488593,14 @@
       }
     },
     "bp-d23cef533eb274ba": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "9af277dc9c2aec213784c05881bccf09278c799365ad80a34887945a41358743",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The o-xylene oxidation reactor recovers heat as steam. The allocated steam unit process retains o-xylene and chemical plant operations. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93372/documentation (same production route and steam reference); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 4},"identity": ["phthalic anhydride production, o-xylene oxidation","heat, from steam, in chemical industry","US","megajoule"],"inventory_sha256": "6e9dbadb29240851dc82106b2f0ffe615f9fd1c004ccda1b49a81b0c8cd51a61","metadata_sha256": "b64ddb514086e09a5f2bafbec56dc80710532e4c859b5edc9e6b9eeeb07c6bf2","reference_outputs": [[1.0,true]]
         },
@@ -525804,10 +525850,14 @@
       }
     },
     "bp-e2a4c33f47578dc4": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "39901490ece6acfb956326306fa744e8635ecc70817959abf8d2ac4c088fb4de",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The steam reference is a coproduct of the specified syngas production route. Its allocated inputs are those of a chemical reforming process, not a standalone heater. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. The Swiss UVEK mix also does not represent the rest-of-world supply geography. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (one member of the syngas steam-reference family); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 50},"identity": ["synthesis gas production, from natural gas, with a 2 to 1 molar ratio","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "a876da765567c7aadd465ce84a266bfc1a6630bebf68c9178ab9c75c74c8fb32","metadata_sha256": "494f4eba6ccd839ab0281a0ffcb7909237130630a3932f153092ea7cf77c34a2","reference_outputs": [[1.0,true]]
         },
@@ -567310,10 +567360,14 @@
       }
     },
     "bp-f475d8a4ac02ed70": {
-      "disposition": "pending",
-      "family": "heat commodity and fuel origin",
+      "dependency_witnesses": [
+        {"exchange_counts":{"production":1,"technosphere":4},"identity":["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256":"eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256":"3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":10,"production":1,"technosphere":6},"identity":["Steam from the production of formaldehyde","Steam from the production of formaldehyde","RER","kilogram"],"inventory_sha256":"66fad7dd7fa192cb807a3709a9e29e7ba7520c4becaca649a4d46a6c8c279be6","metadata_sha256":"78d72a057d9adcb7a202fce6a215f2e886fcd8969105e8466e3a9625308cadfd","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
+      "disposition": "reject",
+      "family": "recovered chemical-process steam versus dedicated fossil boiler",
       "fingerprint": "92dda74eb096919a168e24d31ae66ca6c7a14d289e8e71235e04845370316bf9",
-      "reason": "The source supplies industrial steam heat as a process coproduct. UVEK supplies generic gas heat based on the country’s heat or cogeneration plants. The useful thermal grade, allocation and delivery boundary need confirmation.",
+      "reason": "The steam reference is a coproduct of the specified syngas production route. Its allocated inputs are those of a chemical reforming process, not a standalone heater. The proposed UVEK link supplies a regional gas-fired heat mix. The native unspecific chemical-plant heat also generates heat in dedicated fuel-burning furnaces. Neither matches the chemical-process coproduct boundary, allocation or documented steam function merely because it supplies a positive megajoule. Reject these substitutes for this production rule. A separately justified generic heat purchase can still use its own mapping. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation (one member of the syngas steam-reference family); exact local ecoinvent 3.12 and UVEK 2025 reference inventories. Native formaldehyde steam is also unsuitable. It is a different chemical coproduct with a kilogram reference, not heat from the specified process.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 6},"identity": ["synthesis gas production, from natural gas, with a 3 to 1 molar ratio","heat, from steam, in chemical industry","US","megajoule"],"inventory_sha256": "4c5fa3384451cf3245a0c1da2fcad9d71b8ea6f01bf6da86d74e1a2a4990af38","metadata_sha256": "f403a0e1befde2f887df1e1d2cfc1c36585e2d2aeb4f77d0efefe75341b98987","reference_outputs": [[1.0,true]]
         },

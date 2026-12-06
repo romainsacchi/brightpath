@@ -13089,7 +13089,8 @@ def test_recovered_chemical_steam_cannot_use_the_generic_boiler_approval():
         for rid, decision in decisions.items()
         if decision.get("family") == "recovered chemical-process steam versus dedicated fossil boiler"
     }
-    assert len(rejected) == 17
+    assert len(rejected) == 32
+    assert sum(rule(rid)["source"]["unit"] == "megajoule" for rid in rejected) == 12
     original = foreground(
         *({**rule(rid)["source"], "type": "technosphere", "amount": 3} for rid in sorted(rejected))
     )

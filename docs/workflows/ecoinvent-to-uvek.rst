@@ -22552,19 +22552,23 @@ allocation. The five links therefore remain pending.
 `Ecoinvent 3.12 change report, section 5.2.5 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf?hsLang=en#page=74>`_,
 `EIGA air-gas carbon footprint methodology <https://www.eiga.eu/uploads/documents/DOC167.pdf>`_.
 
-The generic boiler link does not apply to the 17 regional references
-that supply steam recovered during nitric acid, sulfuric acid or
-low-density polyethylene production. Although all use kilograms of steam,
-the ecoinvent references include their share of joint production. The
-UVEK boiler instead uses tap water and separately purchased natural-gas
-and fuel-oil heat. A direct link to it would replace the modeled source of
-steam, not just change the fuel mix. The formaldehyde coproduct remains
-approved because UVEK supplies steam from the same process. Three
-metallurgical references remain open until the steam recovery and
-burden allocation are established.
+The generic boiler link does not apply to 32 references for industrial
+steam or heat from steam. This includes steam from nitric acid, sulfuric
+acid, polyethylene, dry-quench coke and nickel production, as well as
+steam heat from acetylene, aniline, phthalic anhydride and syngas
+production. The ecoinvent references include an allocated share of the
+named industrial process. The proposed UVEK boiler uses water and
+purchased combustion heat. The UVEK gas heat mixes and the unspecific
+chemical-plant heat likewise generate heat separately. Those choices
+change what produces the steam even when the reference kilograms or
+megajoules agree. The formaldehyde steam link stays approved for
+formaldehyde only because UVEK has the same coproduct route. The generic
+steam approval still applies to separately reviewed boiler purchases.
 `ecoinvent nitric-acid steam from regional production <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22974/documentation>`_,
 `ecoinvent European sulfuric-acid steam <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22781>`_,
-`ecoinvent European LDPE manufacture, process heat recovery <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/5573>`_.
+`ecoinvent European LDPE manufacture, process heat recovery <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/5573>`_,
+`ecoinvent syngas steam reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93407/documentation>`_,
+`ecoinvent nickel-smelter steam reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/13777/documentation>`_.
 
 The compressed-air links are blocked where the pressure differs or the
 reference measures a different quantity. The source counts air delivered
