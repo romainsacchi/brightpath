@@ -384,14 +384,17 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
     for operation in ("disaggregate", "delete"):
         assert exact_rules(before, operation) == exact_rules(after, operation)
 
+    # A recipe can change without changing the rule that points to it. Recheck the bound decision in both cases.
+    changed_recipes = {
+        recipe_id for recipe_id, recipe in active["recipes"].items() if archived["recipes"].get(recipe_id) != recipe
+    }
     reviewed_recipes = set()
     for rule_id, new_rule in new_rules.items():
         old_rule = old_rules[rule_id]
         decision = decisions.get(rule_id, {})
-        alternatives = [
-            item for item in reviewed_recipe_alternatives(decision) if item["recipe_id"] not in archived["recipes"]
-        ]
-        if old_rule == new_rule and not alternatives:
+        alternatives = [item for item in reviewed_recipe_alternatives(decision) if item["recipe_id"] in changed_recipes]
+        recipe = new_rule["target"].get("recipe_ref")
+        if old_rule == new_rule and recipe not in changed_recipes and not alternatives:
             continue
         assert new_rule["source"] == old_rule["source"], rule_id
         disposition, _, reason = supplier_review(active, [("replace", new_rule)], decisions, source, target)
@@ -430,7 +433,7 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                     )[0]
                     == "keep"
                 ), rule_id
-            if recipe := new_rule["target"].get("recipe_ref"):
+            if recipe:
                 reviewed_recipes.add(recipe)
             for alternative in alternatives:
                 owner = alternative["foregrounds"][0]
@@ -451,8 +454,4 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                 ), rule_id
                 reviewed_recipes.add(alternative["recipe_id"])
 
-    assert active["recipes"].keys() - archived["recipes"].keys() <= reviewed_recipes
-    assert all(
-        active["recipes"][recipe] == archived["recipes"][recipe]
-        for recipe in active["recipes"].keys() & archived["recipes"].keys()
-    )
+    assert changed_recipes <= reviewed_recipes, sorted(changed_recipes - reviewed_recipes)
