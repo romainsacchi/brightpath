@@ -6954,13 +6954,25 @@
         {
           "consumer_id": 4970,
           "consumer_publication": 7171,
-          "exchange_index": 32
+          "exchange_index": 32,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "clic-1f0302cd7c944818b9eef3228e2c3747",
+            "identity": [
+              "mining, concentration and production of titanium dioxide pigment through chloride route in china",
+              "titanium dioxide, pigment",
+              "CN",
+              "kilogram"
+            ]
+          }
         }
       ],
       "evidence": [
         "https://doi.org/10.1016/j.eiar.2023.107412 (Supporting Information, Table S2)",
         "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR2_TiO2_CN_ChlorideRoute)"
-      ]
+      ],
+      "archived_amount": 0.0075
     },
     {
       "archived_identity": [
@@ -7858,6 +7870,40 @@
           "consumer_publication": 1206,
           "exchange_index": 4
         }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium chloride, brine solution",
+        "sodium chloride, brine solution",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0001915588862582423,
+      "basis": "The original Aitik inventory measures salt solution separately from solid road salt and gives no NaCl concentration or convention for the reported solution mass. The archived ecoinvent market and native UVEK reference both measure contained NaCl. Keep the reported amount unchanged and require the concentration or confirmation that the quantity already measures NaCl. Do not use a generic concentration or change the separate road salt.",
+      "links": [
+        {
+          "consumer_id": 4504,
+          "consumer_publication": 6705,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "clic-e6793592efae4a06a27a9414828bad73",
+            "identity": [
+              "mining and concentration of copper concentrate",
+              "copper concentrate",
+              "SE",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A rows 52–53)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro)",
+        "https://zenodo.org/records/24278693 (CLIC 4504, publication 6705)"
       ]
     }
   ],

@@ -90966,20 +90966,14 @@
       }
     },
     "bp-26c60dcd45adc6ba": {
-      "disposition": "pending",
-      "family": "Aitik brine solution mass versus active salt",
-      "fingerprint": "0f4995092ae33f752c73c65f77293090482e1f33f69a038001a76846544da43c",
-      "foreground_scope_evidence": [
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53)",
-        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, rows 15 and 16)"
-      ],
-      "reason": "The prior Aitik-only match assumed that the UVEK brine kiln-free extraction inventory uses a commercial solution kilogram. The original report and exact production inventory instead normalize it to a kilogram of contained NaCl. The ecoinvent market is on that active basis as well. The Aitik supplement labels its measured material salt solution, reports the mass in kg, and gives no NaCl fraction or active-mass convention. It uses a rock-salt proxy in the original model and a brine market in the ecoinvent adaptation. A one-to-one solution-mass mapping is not justified. Confirm the concentration or that the recorded mass is already an active NaCl dose. Keep the separate solid road salt unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Tables 74.5 and 74.6); https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53).",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sodium chloride, brine solution","sodium chloride, brine solution","GLO","kilogram"],"inventory_sha256": "921944c8ed9bc9821e7afa3c13efc6b15fc5b58811b1452cad64669e6a4fb93d","metadata_sha256": "48939d5e0a15b4a803c30972665e8e52b690dd127be802337f5fedf6592cd725","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["Sodium chloride, brine solution, at plant","Sodium chloride, brine solution, at plant","RER","kilogram"],"inventory_sha256": "981b1adc083d444f0d52cda18e8db997885d7b59e1f2fb52cd575a61c859512d","metadata_sha256": "8e1aeb32c50b42d24ce9b54d39f62e22a55b36494598cd93e41e1df31baea31b","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "medium",
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":4},"identity":["sodium chloride production, brine solution","sodium chloride, brine solution","RER","kilogram"],"inventory_sha256":"c8b8297d585b2f8585501b5f4174346bd7fb7b4255e7378a150352bb27e0e568","metadata_sha256":"c8ecaf93c2c3bfc2eae31a3f56849de3311201b60272d45f7f2d8d8b47206e21","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":12},"identity":["sodium chloride production, brine solution","sodium chloride, brine solution","RoW","kilogram"],"inventory_sha256":"e2111096c605c1230758e90d3ccdc46221ace277c3035f5950c9684365de2c3d","metadata_sha256":"217b3c7a6511d8a12210b71b969641b551c5094fadb9929d054f60c6fcb215ef","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "keep",
+      "family": "contained sodium chloride in solution-mined brine",
+      "fingerprint": "1c743a943c9adddcb9625928dd193150a4986832d38faa19f274e5a92254cd37",
+      "foreground_scope_evidence": ["https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53)","https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, rows 15 and 16)"],
+      "reason": "The global market supplies one positive kilogram of sodium chloride contained in solution-mined brine, not a kilogram of the diluted solution. It blends the reviewed European and rest-of-world producers with no freight, product loss or blending inputs. Both producer models have a medium-confidence link to the same native European solution-mining product. The native process keeps the active-salt reference without drying or delivery and has its own heat, electricity, incoming freight and waste assumptions. It represents the global supply with European conditions, not an unchanged geographic mix. Preserve the original signed active-salt amount and do not estimate water content. Known CLIC purchases whose amounts may represent wet solution are blocked separately. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6930/documentation (NaCl mass basis and solution-mining boundary) | https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Althaus et al., Tables 74.5 and 74.6) | Read-only exact ecoinvent 3.12 cut-off market, both producers and the UVEK 2025 plant.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for sodium chloride, brine solution","sodium chloride, brine solution","GLO","kilogram"],"inventory_sha256":"921944c8ed9bc9821e7afa3c13efc6b15fc5b58811b1452cad64669e6a4fb93d","metadata_sha256":"48939d5e0a15b4a803c30972665e8e52b690dd127be802337f5fedf6592cd725","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":3,"production":1,"technosphere":4},"identity":["Sodium chloride, brine solution, at plant","Sodium chloride, brine solution, at plant","RER","kilogram"],"inventory_sha256":"981b1adc083d444f0d52cda18e8db997885d7b59e1f2fb52cd575a61c859512d","metadata_sha256":"8e1aeb32c50b42d24ce9b54d39f62e22a55b36494598cd93e41e1df31baea31b","reference_outputs":[[1.0,true]]}}
     },
     "bp-26c9619208b7e5f4": {
       "dependency_witnesses": [

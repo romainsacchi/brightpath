@@ -14938,6 +14938,17 @@ freight. Neither approval covers recovered salt from another chemical
 process, retail packaging, or a reported wet solution mass.
 `Althaus et al., chemical inventories report 8, Tables 74.4–74.6 <https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93>`_.
 
+The global ecoinvent brine market draws on those same two reviewed
+solution-mining producers and adds no delivery or losses. It maps
+directly to the European UVEK plant on the contained-salt basis, at
+medium confidence. The plant represents global supply using European
+conditions. No helper or concentration factor is needed. BrightPath
+still blocks the exact CLIC brine purchases in the Aitik copper and
+Chinese chloride-route pigment inventories (4504 and 4970) in both
+the archive audit and the runtime conversion. Their quantities cannot
+be used on the contained-salt basis until confirmed.
+`Ecoinvent 3.12 cut-off, European solution mining and NaCl reference basis <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6930/documentation>`_.
+
 The Aitik mine and concentrator use the same native 50 kW boiler for
 their two local pellet heat purchases. Its capacity falls within the
 original study's 20–120 kW model class. The conversion preserves both

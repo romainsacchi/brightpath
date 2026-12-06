@@ -1,5 +1,6 @@
 """The active 3.12 route only executes evidence-backed supplier decisions."""
 
+import json
 from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
@@ -16,6 +17,7 @@ from brightpath import (
     TechnosphereProfile,
 )
 from brightpath.background import PackageCatalogProvider, execute_background_migration, uvek_quality
+from brightpath.background.clic_preparation import CLIC_FOREGROUND_REVIEWS
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -623,6 +625,7 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
     primary = {
         "bp-7a8d1d732a3557de": "Sodium chloride, powder, at plant",
         "bp-fddd5ca9f3f3f30f": "Sodium chloride, brine solution, at plant",
+        "bp-26c60dcd45adc6ba": "Sodium chloride, brine solution, at plant",
     }
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
@@ -635,7 +638,7 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
     ]
     assert doc.data == original
 
-    uncertain = ("bp-26c60dcd45adc6ba", "bp-43b6a9f0234e9538", "bp-9f6f2adde1016674")
+    uncertain = ("bp-43b6a9f0234e9538", "bp-9f6f2adde1016674")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.3} for key in uncertain))
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
@@ -644,6 +647,45 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(uncertain, "pending")
+
+
+@pytest.mark.parametrize("consumer_id, publication", [(4504, 6705), (4970, 7171)])
+def test_clic_brine_with_unconfirmed_solution_mass_remains_blocked(consumer_id, publication):
+    source = rule("bp-26c60dcd45adc6ba")["source"]
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == consumer_id and review["archived_identity"][0] == source["name"]
+    ]
+    owner = link["runtime_owner"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchange = {
+        **source,
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+    }
+    doc = InventoryDocument(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        ],
+        context=InventoryContext(
+            FormatProfile("brightway_excel"),
+            replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=owner["source_version"])),
+        ),
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    assert not result.report.changes
+    (finding,) = [i for i in result.report.issues if i.code == "migration.clic_supplier_intent_unresolved"]
+    assert finding.details["consumer_publication"] == publication
 
 
 def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalization():
