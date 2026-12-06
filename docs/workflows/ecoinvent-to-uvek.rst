@@ -11123,14 +11123,28 @@ mix. Neither this model nor the solid primary aluminium supply establishes
 a 4N match. A later study's use of wrought alloy does not establish a
 different grade for the earlier CLIC record. Keep the positive mass and
 leave the link blocked pending a supply model for the original grade.
+Published industrial routes reach this grade by separate electrorefining
+or fractional crystallisation. They have different electricity demands
+and metal recovery. The original inventory does not identify the route,
+so adding one electricity input to primary liquid aluminium does not
+establish the required refining boundary.
 The same original table lists aluminium chloride and methyl chloride as
 distinct purchases. Ammonium chloride and methyl iodide cannot satisfy
-them. A published anhydrous aluminium chloride model is a lead for
-reviewing a separate helper, not an approval of the current link.
+them. Niazi's anhydrous aluminium chloride table lists less than half as
+much material input as product output. It also requires methyl chloride,
+which would introduce another unresolved supplier. A Huaihua plant report
+describes a closer direct-metal route. Its scrubber also supplies a
+crystalline chloride line and makes sodium hypochlorite. The report does
+not give consistent annual and per-tonne utility figures, and a second
+plant report redacts its material balance. No helper is approved until
+the grade, utilities, releases and coproduct quantities can be verified.
 `Pallas et al., original supplementary material, S7 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-020-01791-z/MediaObjects/11367_2020_1791_MOESM1_ESM.docx>`_,
 `CLIC methyl aluminium sesquichloride, archived input comments <https://clic.psi.ch/datasets/methyl-aluminum-sesquichloride-production/versions/1.0.0/>`_,
+`Curtolo et al., industrial high-purity aluminium routes <https://doi.org/10.3390/met11091407>`_,
 `Martulli, Table 52 <https://documentserver.uhasselt.be/bitstream/1942/42084/1/PhD%20Thesis_AlessandroMartulli_final.pdf#page=189>`_,
-`Niazi et al., supplementary Table S5 <https://doi.org/10.1021/acssuschemeng.3c04135>`_.
+`Niazi et al., supplementary Table S5 <https://doi.org/10.1021/acssuschemeng.3c04135.s001>`_,
+`Huaihua plant report, Table 3.4-4 and section 3.10.4 <https://www.huaihua.gov.cn/sthjj/c115426/202003/ec0d007d672c4cfd8118046db4c0a86e/files/a6f57aff25a840e2818decfbfa73a7bb.pdf#page=37>`_,
+`Jiangsu environmental assessment, sections 4.4.3 and 4.5 <https://jsychb.yancheng.gov.cn/attach/0/fe870ae7fe7749aa9b206d0dd30cf266.pdf#page=150>`_.
 
 The alkaline-electrolyzer diaphragm model (3711) sends its full nominal
 tap-water volume to average treatment and accounts for spent solvent

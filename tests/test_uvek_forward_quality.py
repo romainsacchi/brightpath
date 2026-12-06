@@ -111,6 +111,16 @@ def test_bauxite_mine_gate_keeps_shipped_ore_mass_without_adding_delivery():
     assert doc.data == original
 
 
+def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_inventory():
+    mapping = rule("bp-e3788ef3079fb11f")
+    doc = foreground({**mapping["source"], "type": "technosphere", "amount": 2})
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "reject"
+    assert "material inputs" in finding.message and "coproduct quantities" in finding.message
+
+
 def test_board_bark_uses_matching_production_line_and_preserves_dry_mass():
     expected = {
         "bp-07735cf2064a0247": "hard fibreboard production",

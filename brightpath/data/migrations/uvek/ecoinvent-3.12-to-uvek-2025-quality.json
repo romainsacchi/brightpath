@@ -526272,15 +526272,10 @@
     },
     "bp-e3788ef3079fb11f": {
       "disposition": "reject",
-      "family": "chemistry",
+      "family": "anhydrous aluminium chloride lacks a reconciled public process inventory",
       "fingerprint": "c68bb1cfdac260827c046395960c8112b321523647f282d3a9be2211b70f5ca7",
-      "reason": "Aluminium chloride and ammonium chloride contain different cations and are different products.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 25},"identity": ["aluminium chloride production","aluminium chloride","GLO","kilogram"],"inventory_sha256": "09e6b1e4ab9aa15e807a6aec9e16a8725baede80e62c66d56dfff0ceadd42be3","metadata_sha256": "f6cf679a6273718d28eed35a8b5d3785a0a82ad2dd642bad10ec27159d83ec6c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Ammonium chloride, at plant","Ammonium chloride, at plant","GLO","kilogram"],"inventory_sha256": "1e7db0d8bd8e9e10ba5e2bee170fb0a791daad92b9068ffa65d8564fbbb41f4f","metadata_sha256": "6daae4a6535e396d900876b65831c06f1873f3a7379f3eff8910f7ed45f94f74","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The exact source supplies aluminium chloride from direct chlorination of aluminium, not ammonium chloride. Pallas supplementary Table S7 and CLIC 330 agree on the purchased compound and amount. The published Niazi Table S5 supplies less matter in all listed material inputs than it lists as aluminium chloride output alone. It also uses methyl chloride, which would introduce another unresolved dependency into this route. The Huaihua plant report documents a closer direct-metal route. Its scrubber bypasses neither residue management nor co-production: the water wash feeds crystalline chloride production and the alkaline wash makes sodium hypochlorite. The published water and electricity figures use conflicting per-tonne and annual denominators, and the Jiangsu assessment redacts its balance. A focused helper still needs reconciled utilities, release and coproduct quantities, and an identified dry product grade. Keep the source exchange blocked and unchanged. Evidence: https://doi.org/10.1007/s11367-020-01791-z (Table S7); https://doi.org/10.1021/acssuschemeng.3c04135.s001 (Table S5); https://www.huaihua.gov.cn/sthjj/c115426/202003/ec0d007d672c4cfd8118046db4c0a86e/files/a6f57aff25a840e2818decfbfa73a7bb.pdf#page=37 (Table 3.4-4 and section 3.10.4); https://jsychb.yancheng.gov.cn/attach/0/fe870ae7fe7749aa9b206d0dd30cf266.pdf#page=150 (sections 4.4.3 and 4.5); exact read-only source and target inventory witnesses.",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":6,"production":1,"technosphere":25},"identity":["aluminium chloride production","aluminium chloride","GLO","kilogram"],"inventory_sha256":"09e6b1e4ab9aa15e807a6aec9e16a8725baede80e62c66d56dfff0ceadd42be3","metadata_sha256":"f6cf679a6273718d28eed35a8b5d3785a0a82ad2dd642bad10ec27159d83ec6c","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":9},"identity":["Ammonium chloride, at plant","Ammonium chloride, at plant","GLO","kilogram"],"inventory_sha256":"1e7db0d8bd8e9e10ba5e2bee170fb0a791daad92b9068ffa65d8564fbbb41f4f","metadata_sha256":"6daae4a6535e396d900876b65831c06f1873f3a7379f3eff8910f7ed45f94f74","reference_outputs":[[1.0,true]]}}
     },
     "bp-e379f2724e5cf06e": {
       "disposition": "reject",
