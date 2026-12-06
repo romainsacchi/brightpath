@@ -81953,14 +81953,77 @@
       }
     },
     "bp-21e85fb613c5fbf0": {
-      "disposition": "reject",
-      "family": "corrugated-board base paper",
-      "fingerprint": "c045c078d0ce440da0b7b0fa5b8f467da49947f0d2bce3aefea9fea3012fbd1b",
-      "reason": "The source supplies finished corrugated boxes. UVEK supplies testliner, one of the papers used to make corrugated board. The rule would remove the other paper layers, corrugation and box forming.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 55,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Corrugated board, mixed fibre, single wall, at plant",
+            "Corrugated board, mixed fibre, single wall, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "bc1a8d8409b05adb910bb91c26bca0408c8d1238b1e6a6558a16b4a590da3e7b",
+          "metadata_sha256": "24cebfee5eb00f43a066d693c2f190eebca885109946e63c5c83e73c980cbf52",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Finished corrugated box plant-gate production",
+      "fingerprint": "953d8ec0591148292ae22c7b87776afc7ad11bef7a12b9d2abd2d0623b363e09",
+      "reason": "The old testliner target was rejected because it supplies one material layer, not a box. Use the complete native packaging process for a positive kilogram of finished corrugated boxes at the plant gate. The Québec source explicitly models forming on folding rails and uses regional linerboard and semichemical fluting. The European mixed-fibre single-wall design replaces the regional board and utilities; the recycled fibre fraction is not matched. Both cover corrugated board and box conversion. Fibre sourcing, grade mix, internal supplier freight, converting utilities, waste treatment and recycling allocation differ. Keep the recorded kilograms and do not add customer freight. This does not approve a delivered market or a specific strength, wall design or recycled fraction. Evidence: https://www.fefco.org/lca/methodology-questions/boundaries (base papers, corrugating and conversion into finished boxes) | https://www.fefco.org/lca/data (European box production benchmark, Table 4) | Exact ecoinvent 3.12 cut-off and UVEK 2025 Brightway signed references and process inputs, read-only",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 24},"identity": ["corrugated board box production","corrugated board box","CA-QC","kilogram"],"inventory_sha256": "0182e70bb8abb4bd06844710f1d275b379239fcde0de8408596d5894b2f057d6","metadata_sha256": "f18600244d9edb1ef724717a0c4f01e936556d5f1a843723274f00c2af9b23af","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "corrugated board box production",
+            "corrugated board box",
+            "CA-QC",
+            "kilogram"
+          ],
+          "inventory_sha256": "0182e70bb8abb4bd06844710f1d275b379239fcde0de8408596d5894b2f057d6",
+          "metadata_sha256": "f18600244d9edb1ef724717a0c4f01e936556d5f1a843723274f00c2af9b23af",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 100,"production": 1,"technosphere": 38},"identity": ["Corrugated board base paper, testliner, at plant","Corrugated board base paper, testliner, at plant","RER","kilogram"],"inventory_sha256": "b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2","metadata_sha256": "6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 46,
+            "production": 1,
+            "technosphere": 19
+          },
+          "identity": [
+            "Packaging, corrugated board, mixed fibre, single wall, at plant",
+            "Packaging, corrugated board, mixed fibre, single wall, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ec159eb8cc51b71caa3d97f4d65cca79ea5ea5ad60b364c19185194f26aac822",
+          "metadata_sha256": "f1d7bbd2e1d61f1d6bdd5e46bd65a7fdf0fc5d06c2f4f3b0e265c77e7eef9405",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -539152,14 +539215,77 @@
       }
     },
     "bp-e964ee7b7e36d480": {
-      "disposition": "reject",
-      "family": "corrugated-board base paper",
-      "fingerprint": "94e06aa33b8d49e1044731c1908788579a357330bd63a4a85d6a5eaaecc86f4e",
-      "reason": "The source supplies finished corrugated boxes. UVEK supplies testliner, one of the papers used to make corrugated board. The rule would remove the other paper layers, corrugation and box forming.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 55,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Corrugated board, mixed fibre, single wall, at plant",
+            "Corrugated board, mixed fibre, single wall, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "bc1a8d8409b05adb910bb91c26bca0408c8d1238b1e6a6558a16b4a590da3e7b",
+          "metadata_sha256": "24cebfee5eb00f43a066d693c2f190eebca885109946e63c5c83e73c980cbf52",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Finished corrugated box plant-gate production",
+      "fingerprint": "5e3cf41eb511a2f9144f1e8a297e9358639d5825b01c8acadd238f9e8900c76a",
+      "reason": "The old testliner target was rejected because it supplies one material layer, not a box. Use the complete native packaging process for a positive kilogram of finished corrugated boxes at the plant gate. European regional mill and box production averages are replaced by the native mixed-fibre single-wall design; the source permits multiple wall designs. Both cover corrugated board and box conversion. Fibre sourcing, grade mix, internal supplier freight, converting utilities, waste treatment and recycling allocation differ. Keep the recorded kilograms and do not add customer freight. This does not approve a delivered market or a specific strength, wall design or recycled fraction. Evidence: https://www.fefco.org/lca/methodology-questions/boundaries (base papers, corrugating and conversion into finished boxes) | https://www.fefco.org/lca/data (European box production benchmark, Table 4) | Exact ecoinvent 3.12 cut-off and UVEK 2025 Brightway signed references and process inputs, read-only",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 101,"production": 1,"technosphere": 30},"identity": ["corrugated board box production","corrugated board box","RER","kilogram"],"inventory_sha256": "ac1b406b05c27970791568d35c6dd37cc9100a51e0c77323c97dfaec416d7dcd","metadata_sha256": "1ddadd561d04c60663c2498be4642a9e875b48852c1d0febb0d0ce31dc447478","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 101,
+            "production": 1,
+            "technosphere": 30
+          },
+          "identity": [
+            "corrugated board box production",
+            "corrugated board box",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ac1b406b05c27970791568d35c6dd37cc9100a51e0c77323c97dfaec416d7dcd",
+          "metadata_sha256": "1ddadd561d04c60663c2498be4642a9e875b48852c1d0febb0d0ce31dc447478",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 100,"production": 1,"technosphere": 38},"identity": ["Corrugated board base paper, testliner, at plant","Corrugated board base paper, testliner, at plant","RER","kilogram"],"inventory_sha256": "b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2","metadata_sha256": "6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 46,
+            "production": 1,
+            "technosphere": 19
+          },
+          "identity": [
+            "Packaging, corrugated board, mixed fibre, single wall, at plant",
+            "Packaging, corrugated board, mixed fibre, single wall, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ec159eb8cc51b71caa3d97f4d65cca79ea5ea5ad60b364c19185194f26aac822",
+          "metadata_sha256": "f1d7bbd2e1d61f1d6bdd5e46bd65a7fdf0fc5d06c2f4f3b0e265c77e7eef9405",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

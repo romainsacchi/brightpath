@@ -23733,6 +23733,25 @@ extend it without a reviewed production basis for the 3.12 market.
 `NIST ethyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786>`_,
 and `NIST n-butyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C123864>`_.
 
+The exact European and Québec corrugated-box producers now use the
+native European mixed-fibre single-wall packaging inventory. It includes
+the corrugated board and box forming. The previous testliner target
+represented only one of the paper layers. Both replacements preserve
+the plant-gate kilograms. Fibre mix, box design, energy, waste and
+recycling allocation differ. The US producer stops at unfolded boxes
+and is not covered by this approval.
+
+The delivered RoW box market used by the sputtering and battery-grade
+graphite inventories (1695 and 4559) stays blocked. Its lorry and rail
+delivery totals match the earlier reviewed market in aggregate, but the
+3.12 market has a different regional freight breakdown. The complete
+native box model covers manufacturing and incoming material transport,
+not distribution of finished boxes. The plant-gate approval does not
+remove that delivery requirement.
+`FEFCO corrugated box system boundaries <https://www.fefco.org/lca/methodology-questions/boundaries>`_,
+`FEFCO European box inventory, table 4 <https://www.fefco.org/lca/data>`_,
+`CLIC archive, records 1695 and 4559 <https://zenodo.org/records/24278693>`_.
+
 Ten regional plant-gate suppliers reuse three reviewed UVEK producers
 for solid bisphenol A, methyl acrylate and n-butyl acrylate. The product,
 main reactants and kilogram reference agree. The exchange quantities

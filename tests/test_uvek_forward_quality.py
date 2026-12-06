@@ -66,6 +66,30 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_finished_corrugated_boxes_use_native_box_production_without_approving_delivery():
+    approved = ("bp-e964ee7b7e36d480", "bp-21e85fb613c5fbf0")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    original = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(approved, 1))
+    )
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    for i, (exchange, key) in enumerate(zip(result.value.data[0]["exchanges"][1:], approved, strict=True), 1):
+        decision = decisions[key]
+        assert (decision["disposition"], decision["confidence"]) == ("keep", "medium")
+        assert exchange["name"] == "Packaging, corrugated board, mixed fibre, single wall, at plant"
+        assert exchange["amount"] == i and exchange["unit"] == "kilogram"
+    assert original.data == before
+
+    for key in ("bp-0983209c5d8a55bf", "bp-4008952d8edcea26"):
+        doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": 1})
+        blocked = execute_background_migration(doc, TARGET, catalog, MigrationPolicy.permissive())
+        assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+
+
 def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references():
     keys = (
         "bp-9b5b8f494e27ba44",
