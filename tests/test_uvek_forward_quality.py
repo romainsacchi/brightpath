@@ -66,6 +66,25 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bark():
+    ids = ("bp-a2c99befd2f10afa", "bp-b5418d14d6a6cc83", "bp-d697a42560ea7d02", "bp-4b4710e664557d8c")
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(ids, 1)))
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    for i, e in enumerate(result.value.data[0]["exchanges"][1:], 1):
+        assert e["name"] == "Bark chips, softwood, wet, measured as dry mass, at sawmill"
+        assert e["location"] == ("RER" if i < 3 else "CH")
+        assert e["unit"] == "kilogram" and e["amount"] == i
+
+    mixed = foreground({**rule("bp-e3c182b5a3fd83bd")["source"], "type": "technosphere", "amount": 1})
+    blocked = execute_background_migration(mixed, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is mixed
+
+
 def test_inert_sanitary_landfill_keeps_treatment_mass_without_approving_collection():
     key = "bp-5ec1f9f7a6103c98"
     catalog = PackageCatalogProvider()

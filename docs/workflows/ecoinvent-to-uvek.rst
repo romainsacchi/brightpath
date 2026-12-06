@@ -22255,9 +22255,15 @@ use their matching European board lines. The exact source inventories
 retain similar wood, heat and electricity quantities to their European
 counterparts, although their energy and water suppliers differ. The links
 keep the dry kilograms of green bark chips at the board plant gate.
-Pulp and carton bark still need their own supplier. A sawmill feed does
-not represent those coproducts.
-`Swiss wood inventories, bark chips and board processes <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=43>`_.
+Four bleached and unbleached softwood kraft pulp suppliers also match
+green softwood bark chips by dry kilogram. The native European and
+Swiss datasets chip softwood bark after debarking. They supply the same
+material at the production gate, with their own sawmill allocation,
+electricity and wood sourcing. No drying, energy conversion or delivery
+is added. The carton coproduct stays blocked because its mill uses
+both hardwood and softwood, and the bark blend is unspecified.
+`Swiss wood inventories, Annex A.5, bark chips <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126>`_,
+`Ecoinvent 3.12 change report, Table 2, bark chip reference name <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12>`_.
 
 The Rest-of-World pellet mill also supplies ordinary finished wood pellets
 by dry mass. The source uses the same sawmill-residue and chip formulation

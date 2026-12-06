@@ -177479,14 +177479,52 @@
       }
     },
     "bp-4b4710e664557d8c": {
-      "disposition": "pending",
-      "family": "sawmill bark chips",
-      "fingerprint": "a43c98758ed2a9659add5ee0541500fc97995e84698a88ce2b1162c5583b1880",
-      "reason": "The source reports wet bark chips as a co-product of pulp or board manufacture. The proposed UVEK producer supplies a species-specific sawmill bark stream. The chip composition and whether that sawmill process is a representative proxy for the industrial co-product remain open.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Green softwood bark chips measured as dry mass",
+      "fingerprint": "6502386f4c6210cab0fc95028da79c5106108d456b95b0448f26cf81c4fb8421",
+      "reason": "Both outputs are green softwood bark chips supplied as one positive dry kilogram at the production gate. The source is the bark coproduct of the named softwood kraft pulp mill, not pulp, wood chips or a dry bark fuel. The native model chips softwood bark after debarking. Swiss sawmill supply approximates the broader rest-of-world pulpwood origin. Replace the pulp mill coproduct accounting with the native sawmill allocation, electricity and upstream wood model. Preserve the dry kilograms without adding or removing water or adjusting for energy content. The target does not determine a batch moisture, calorific value or product-specific forestry location. No customer freight, drying or recovered heat is included. This approval does not cover the mixed-input folding boxboard operation. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12 (Table 2, updated green bark name with the same dry mass basis) | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126 (Annex A.5, wet softwood bark after debarking is the feedstock for dry-mass chips) | Exact read-only ecoinvent 3.12 cut-off softwood kraft-pulp coproduct properties and UVEK 2025 positive dry-mass references and inputs",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 38},"identity": ["sulfate pulp production, from softwood, unbleached","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "9d1e781429935bd4f08bfccda1d3e22fced5a93b0cac9c70789081e5fe33fa67","metadata_sha256": "6978f27a8487ef99be5cd47e41faf66a875d35c874a8f4ab97d00da58c489dda","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 60,
+            "production": 1,
+            "technosphere": 38
+          },
+          "identity": [
+            "sulfate pulp production, from softwood, unbleached",
+            "bark chips, green, measured as dry mass",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "9d1e781429935bd4f08bfccda1d3e22fced5a93b0cac9c70789081e5fe33fa67",
+          "metadata_sha256": "6978f27a8487ef99be5cd47e41faf66a875d35c874a8f4ab97d00da58c489dda",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401","metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401",
+          "metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -380017,14 +380055,52 @@
       }
     },
     "bp-a2c99befd2f10afa": {
-      "disposition": "pending",
-      "family": "sawmill bark chips",
-      "fingerprint": "cbd3a25c840d1efacc55fd9ada5bb13ff12f5dd9d476c3fee798f24e19ba57e8",
-      "reason": "The source reports wet bark chips as a co-product of pulp or board manufacture. The proposed UVEK producer supplies a species-specific sawmill bark stream. The chip composition and whether that sawmill process is a representative proxy for the industrial co-product remain open.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Green softwood bark chips measured as dry mass",
+      "fingerprint": "e437c374384d57a8a89e4f5f2912f5ae5377786edba158ce70a89340a5485404",
+      "reason": "Both outputs are green softwood bark chips supplied as one positive dry kilogram at the production gate. The source is the bark coproduct of the named softwood kraft pulp mill, not pulp, wood chips or a dry bark fuel. The native model chips softwood bark after debarking. European source and native European sawmill supply. Replace the pulp mill coproduct accounting with the native sawmill allocation, electricity and upstream wood model. Preserve the dry kilograms without adding or removing water or adjusting for energy content. The target does not determine a batch moisture, calorific value or product-specific forestry location. No customer freight, drying or recovered heat is included. This approval does not cover the mixed-input folding boxboard operation. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12 (Table 2, updated green bark name with the same dry mass basis) | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126 (Annex A.5, wet softwood bark after debarking is the feedstock for dry-mass chips) | Exact read-only ecoinvent 3.12 cut-off softwood kraft-pulp coproduct properties and UVEK 2025 positive dry-mass references and inputs",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 63},"identity": ["sulfate pulp production, from softwood, bleached","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256": "6d9b6c7047b5c3cd8f0a29ee2a53d68acad2aa1484a5591c849b7e79cb710608","metadata_sha256": "7e6a8f66334954b7a5f86eca0974b9494c7400806c6707ecfabf17f0d68de29e","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 63
+          },
+          "identity": [
+            "sulfate pulp production, from softwood, bleached",
+            "bark chips, green, measured as dry mass",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "6d9b6c7047b5c3cd8f0a29ee2a53d68acad2aa1484a5591c849b7e79cb710608",
+          "metadata_sha256": "7e6a8f66334954b7a5f86eca0974b9494c7400806c6707ecfabf17f0d68de29e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fcf938f2320adbbf78398d6826cdf08bcb29900774333383bc6cccad0a473993","metadata_sha256": "ae17a49ba00e083fba6a4badee03294ab61b87837e0050f5e21c97bb50842f16","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "fcf938f2320adbbf78398d6826cdf08bcb29900774333383bc6cccad0a473993",
+          "metadata_sha256": "ae17a49ba00e083fba6a4badee03294ab61b87837e0050f5e21c97bb50842f16",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -421419,14 +421495,52 @@
       }
     },
     "bp-b5418d14d6a6cc83": {
-      "disposition": "pending",
-      "family": "sawmill bark chips",
-      "fingerprint": "a0cb7196d3817df10c12f6227924c8ff8a30376b3261465890b83af66f61965d",
-      "reason": "The source reports wet bark chips as a co-product of pulp or board manufacture. The proposed UVEK producer supplies a species-specific sawmill bark stream. The chip composition and whether that sawmill process is a representative proxy for the industrial co-product remain open.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Green softwood bark chips measured as dry mass",
+      "fingerprint": "3bdd1c0c262f1ea6c3072da75fd9d72b229263141c171e725070184bd8a0229c",
+      "reason": "Both outputs are green softwood bark chips supplied as one positive dry kilogram at the production gate. The source is the bark coproduct of the named softwood kraft pulp mill, not pulp, wood chips or a dry bark fuel. The native model chips softwood bark after debarking. European source and native European sawmill supply. Replace the pulp mill coproduct accounting with the native sawmill allocation, electricity and upstream wood model. Preserve the dry kilograms without adding or removing water or adjusting for energy content. The target does not determine a batch moisture, calorific value or product-specific forestry location. No customer freight, drying or recovered heat is included. This approval does not cover the mixed-input folding boxboard operation. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12 (Table 2, updated green bark name with the same dry mass basis) | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126 (Annex A.5, wet softwood bark after debarking is the feedstock for dry-mass chips) | Exact read-only ecoinvent 3.12 cut-off softwood kraft-pulp coproduct properties and UVEK 2025 positive dry-mass references and inputs",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 21},"identity": ["sulfate pulp production, from softwood, unbleached","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256": "68e852d652d094620b93c38b80ddf9e45c7490e004704327b9cde31fcd0a677a","metadata_sha256": "abf09a6bc26633304998c2608f693b810ddae3d18a769cb19de01b44f676dd21","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 60,
+            "production": 1,
+            "technosphere": 21
+          },
+          "identity": [
+            "sulfate pulp production, from softwood, unbleached",
+            "bark chips, green, measured as dry mass",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "68e852d652d094620b93c38b80ddf9e45c7490e004704327b9cde31fcd0a677a",
+          "metadata_sha256": "abf09a6bc26633304998c2608f693b810ddae3d18a769cb19de01b44f676dd21",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fcf938f2320adbbf78398d6826cdf08bcb29900774333383bc6cccad0a473993","metadata_sha256": "ae17a49ba00e083fba6a4badee03294ab61b87837e0050f5e21c97bb50842f16","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "fcf938f2320adbbf78398d6826cdf08bcb29900774333383bc6cccad0a473993",
+          "metadata_sha256": "ae17a49ba00e083fba6a4badee03294ab61b87837e0050f5e21c97bb50842f16",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -497937,14 +498051,52 @@
       }
     },
     "bp-d697a42560ea7d02": {
-      "disposition": "pending",
-      "family": "sawmill bark chips",
-      "fingerprint": "38411c57f1cfac95e7f26d1fba1687592ec9fc7c2eb593f457f76d519163bd3a",
-      "reason": "The source reports wet bark chips as a co-product of pulp or board manufacture. The proposed UVEK producer supplies a species-specific sawmill bark stream. The chip composition and whether that sawmill process is a representative proxy for the industrial co-product remain open.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Green softwood bark chips measured as dry mass",
+      "fingerprint": "0e6a8b181aebdd5d80d7fe08548118f0c1e303f5f92cdd9e25d7f4be3c20c58c",
+      "reason": "Both outputs are green softwood bark chips supplied as one positive dry kilogram at the production gate. The source is the bark coproduct of the named softwood kraft pulp mill, not pulp, wood chips or a dry bark fuel. The native model chips softwood bark after debarking. Swiss sawmill supply approximates the broader rest-of-world pulpwood origin. Replace the pulp mill coproduct accounting with the native sawmill allocation, electricity and upstream wood model. Preserve the dry kilograms without adding or removing water or adjusting for energy content. The target does not determine a batch moisture, calorific value or product-specific forestry location. No customer freight, drying or recovered heat is included. This approval does not cover the mixed-input folding boxboard operation. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12 (Table 2, updated green bark name with the same dry mass basis) | https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126 (Annex A.5, wet softwood bark after debarking is the feedstock for dry-mass chips) | Exact read-only ecoinvent 3.12 cut-off softwood kraft-pulp coproduct properties and UVEK 2025 positive dry-mass references and inputs",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 148},"identity": ["sulfate pulp production, from softwood, bleached","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "130e6ee5cff15cb9dfde2d721dd9ae5aa17f8d2f24d24bdc2e33145f12c9934e","metadata_sha256": "262062e4ab4b611473e32bf3b175a96f774deb766268e18a2d40628fc61088cd","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 148
+          },
+          "identity": [
+            "sulfate pulp production, from softwood, bleached",
+            "bark chips, green, measured as dry mass",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "130e6ee5cff15cb9dfde2d721dd9ae5aa17f8d2f24d24bdc2e33145f12c9934e",
+          "metadata_sha256": "262062e4ab4b611473e32bf3b175a96f774deb766268e18a2d40628fc61088cd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401","metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "Bark chips, softwood, wet, measured as dry mass, at sawmill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401",
+          "metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
