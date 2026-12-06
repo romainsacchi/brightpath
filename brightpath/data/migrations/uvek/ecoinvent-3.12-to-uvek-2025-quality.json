@@ -1,5 +1,133 @@
 {
   "decisions": {
+    "bp-2c2bc6ea684a72c4": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","AL","kilogram"],"inventory_sha256": "a613c804d66a155e199515a6d72dae73de4f4349bebfc8c2eb554558d49f30ef","metadata_sha256": "094a31db388ec97eed44260e348df77ef417a55f8cdf7cce95e11f73dc3e08cf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","AT","kilogram"],"inventory_sha256": "b49d56319246facc6f3cba35a80e15b8bca455d891f570c63fdf3a695d87e496","metadata_sha256": "309f0e4846d8bb74c849f76f7df21d2f77d9a25bdff094de4bb1e70a6e0f4b7d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","BA","kilogram"],"inventory_sha256": "e35a8acc57f842888ee180386eabc9a8c545794aa532a3705d9e92ad13ba4978","metadata_sha256": "4fef8d8936f2c05d3725f88579641c5ad14e4c135ae5a6716920b3efe5bd21a7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","BE","kilogram"],"inventory_sha256": "27a6c076ab9de4645fc50890557a82f8fa45c72c12f7a696669f2d361fe72f33","metadata_sha256": "d65b597b319be3dba32b9281d2ae819fbec57af014e2a34b9ad15e675b30a7ab","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","BG","kilogram"],"inventory_sha256": "12bbe83e3663e93add167424f027cdc420e59c0ae84e656aba1ce65a8786abc0","metadata_sha256": "11150e612cc92938030552e7c67a98e3e36ce0719d74025128d19267ee823858","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","CH","kilogram"],"inventory_sha256": "35d09b412b7cca902ffa8bba8a10530cc3e1208ae16361c3c7ba44cadab897bf","metadata_sha256": "8a851041c5101c84033881be61c4cac9e1907a8a82a8f1a698c1482b118108e2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","CZ","kilogram"],"inventory_sha256": "76d5f2f672f6a153be21e75d492d53e4c49bc731d672ce054f60c2899976c55a","metadata_sha256": "718977fd990db51ab0be5eb14e493bc8b16964397db59548084631bcf870a2d5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","DE","kilogram"],"inventory_sha256": "f16368856183816f5f5e0b33bae237d1a4e356dccf78571c2b4c443c5ac891ba","metadata_sha256": "67a1688aa3ede958b3768989ce85f021706178dbb20819219a543b4901822945","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","DK","kilogram"],"inventory_sha256": "dfdb4a0135539938d1a9a24fc7a11b5ceac0b7ccb4171f0797473e31f294cbde","metadata_sha256": "985ab4433a318e1ee3be9927a4f3cdc03df099f4e75f6db6236e19ba1deb81d1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","EE","kilogram"],"inventory_sha256": "ccba2d122d9837548f12736bf3f67334b828f98e41ca4dbde29b5d38aa6be101","metadata_sha256": "414253501318f529b2b598d9a0674803187696ef276b4d488792cb0796c61c9d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","ES","kilogram"],"inventory_sha256": "1bbcc5bcd82d9d6390e571e74e28c0139c41e0e8d6df668adc3fc7305cf02df2","metadata_sha256": "dffe748a6181d6b5309d43d16f636372c9a46f5a6c31715114a7b66ee65edb89","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","FI","kilogram"],"inventory_sha256": "04e7385d64fbe9a2c882ee4451893852a15a2fe10598750d2727280d862d0bd7","metadata_sha256": "306d435c16b3d49366443c2b8ef9714c842240adfce2a85d84843e236710ceed","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","FR","kilogram"],"inventory_sha256": "c3718315fb6ba48c9b0dcebcd216f393285a5b58652534054a59c340002d3c92","metadata_sha256": "7b3c64038eed8656e5757601e16ef3e0025a30a415c5c3342426d520ba85a9fd","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","GB","kilogram"],"inventory_sha256": "3864c4769b1720b091aff0047e67da903db76e08636bd18ff3c5e19aa7513b46","metadata_sha256": "80ee58beea27b64a4fe7c9161c2c385fc26ec46113ef08411e46c89c1b507e99","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","GR","kilogram"],"inventory_sha256": "790a80a8b59888d794ea30ff9984d5bab839b60da1ab2ada2b871a583b191529","metadata_sha256": "aa8afc1315da5019d134834507782561dcd1b9bac9123d47b09e0914f6cd5fff","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste glass","waste glass","HR","kilogram"],"inventory_sha256": "a469f17317fbccdbbfa55d0960b747db7fd7738e1cff7ad3da1de95d55baf753","metadata_sha256": "3fa9c187b7f7d59d3816d9d61ac5d8621391e1530383c79c1e2b587c9980786c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste glass","waste glass","HU","kilogram"],"inventory_sha256": "d25bf4528a76839107fadd25a3b44f71199d57686d54bda9fda87f67e0085cf4","metadata_sha256": "e99b3794945ee9953fba693807911c0037eef1f298d264cdc4336bfe2d3368f2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","IE","kilogram"],"inventory_sha256": "dbe1e071f044f6051a6aab422c1f33ccf5cc108928b79f1b9028c2bde9e8107e","metadata_sha256": "53dabda2052e3c6ca7af1300e3f15dede5d24609a210c8ddb9c1fe678922437f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","IS","kilogram"],"inventory_sha256": "e37008b149c86cdb6bcb01948ce186462c3ff6ab878f2e1b109ce91f9cc0b5ea","metadata_sha256": "eb34011f9e1553eb0bbc0866a611587cf96500d2d71dd92821c3fade7342e871","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","IT","kilogram"],"inventory_sha256": "eec7db8cb88a287fe2ac4698a695e4369ea4e43ab86140f9a19430cb7fc992b0","metadata_sha256": "829e28054a501fee590e4d9caed27970db3cf4266160599127a1a858f7f1471c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste glass","waste glass","LT","kilogram"],"inventory_sha256": "59510df7c599609b3936df02b0d3cdc29650067acd0a4c519447ac36caafe63e","metadata_sha256": "cd44305f9a1cec9ab9fa90f66d85b2edfe6c4a1c6e0f3e91dcfbef20933864f1","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","LU","kilogram"],"inventory_sha256": "038d6dd30e51faa41743fe5bcbfb813658e3c2cc4ba99e08b8872519418cf683","metadata_sha256": "4948db6966f1f6985fdd8aa34a9486246d6e96a6b530a7c2d532f784da19d766","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","LV","kilogram"],"inventory_sha256": "bcb29ad10a15e4ccab91fdab8202cb448b6060d54ff2f4681feb10d573a3ae2e","metadata_sha256": "ea226a331de9e4b3c868da09e7d9e4d7ef7d155db532f28861f0bf11fafb2525","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","ME","kilogram"],"inventory_sha256": "05624569c457d1d0e3f36d6b194fee9c61f25345e8153356f9e8ddf9babf71b8","metadata_sha256": "edd11e8402673181c5accccd8089cfc14f1e34d94414ad1508742c131120db92","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","MK","kilogram"],"inventory_sha256": "840eb9bcfe9bdd9c4fae4f5e32ef785f283900154bad950770e6c53154a75605","metadata_sha256": "39ae16eaa4ada618b999b67ae34c2fba015f0b13aaaec91fd456c9d59e8c8179","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","MT","kilogram"],"inventory_sha256": "96d259c548921f73f197a81ee03554ceb19411f8ed533c94d1e8ec22e742885e","metadata_sha256": "dde68aecdb0fd90d649abea08539d1cd894fe172ff9992467629c77fea6c4d6a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","NL","kilogram"],"inventory_sha256": "7f803574c7c9eed7fbd81aa0108fe61c44126ff3847e1f111577a25618cd06fb","metadata_sha256": "cd76cebf8c32282bd05638f6689c083a5aa90192252cfc8ecc50183f6ce725da","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","NO","kilogram"],"inventory_sha256": "3ef94159ff820a99bf9f310969777b4dbf608aadcdf8925b6637fac5ecc8ffbb","metadata_sha256": "3b77f57a1b85894f97acb1711f93389c1dfb4db137d89845dc01e916c8c8943b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste glass","waste glass","PL","kilogram"],"inventory_sha256": "8f77ab113ec1e8d80155430d3c7fd7530f9eddc5d9f348dd2a03290c54d15e14","metadata_sha256": "e514635d4ec1b0451b06a1744021f9f9cc8becacef6c7753038471d104726cd7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","PT","kilogram"],"inventory_sha256": "d0e53529f424179f9afe8b778a0a59bd2e6e44d129b305cb6461a4d412924a1d","metadata_sha256": "92cf6488eb7389b60e138d876e9609513493772184ad83b56ac86e64645301ce","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for waste glass","waste glass","RO","kilogram"],"inventory_sha256": "6a52b989dc4c834e1ac9503b9ed63ec82577de80a11fbd16637fb96e727f2912","metadata_sha256": "6b46e53e8eb3597224571bee0ded86b7b95f313da11dc66d7eed41f7794dbca4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","RS","kilogram"],"inventory_sha256": "9f494c6a040f291bfe22b86bfa2d8be35871d32b3d3a85344dfaf0dac6aa84a2","metadata_sha256": "59247f3755e9483f2e530dfb7631003ac80024b8199949fd2a9b5cb761f3ea4e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","SE","kilogram"],"inventory_sha256": "411c4f3572c218d68893fa930f14d065acf699f9fc45562e94baab53448f032c","metadata_sha256": "a8c32f29c06175396475b6a9dc640351d3a655a01f0bfbf74cd382fbce617c14","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste glass","waste glass","SI","kilogram"],"inventory_sha256": "ba12d364f93ff4878192124762c2438ec8655576ff45e28356ffcf3224749e1f","metadata_sha256": "e1b56c571718fc002caa6d87450b3dcfc14383b72fbe1147e69905d7ea490b59","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","SK","kilogram"],"inventory_sha256": "3b5b40aafa2081527742ce6fca78219c10db43a9955331899710375503679556","metadata_sha256": "25b007c6cad598c05c89648ee42a7cf7e525a0b63dd0ace801eab5aab505b96c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste glass","waste glass","XK","kilogram"],"inventory_sha256": "30c587373bc01857fd06c67d47c1df9b27ca31b2291dd4018044fc1058c99f69","metadata_sha256": "92d41189fb5216ee804658cd0fa799233c6d9ef7c9464ed0e8a5d7a9f4582b67","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["market group for waste glass","waste glass","Europe without Switzerland","kilogram"],"inventory_sha256": "de6a4740cd7a9bef649d8ebd4286cb0b88f21c057c0995af2c4f2594156ab490","metadata_sha256": "64408cb519dc04b43bbfb1b412d0dc3e48b5fdc0c7fcb44960e3a98822e12af8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 28},"identity": ["treatment of waste glass, municipal incineration","waste glass","GLO","kilogram"],"inventory_sha256": "d696480422cc1569ad32c3820da119e69fad186b8348f4b63b5b094925b9b02f","metadata_sha256": "b9a8408b382aecd409e3862989d36690aec0326f171d9374db58b85f5961b668","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 3},"identity": ["treatment of waste glass, municipal incineration FAE","waste glass","CH","kilogram"],"inventory_sha256": "4c8081c6de6bfafa1b66027b902bed1f69c4085433111f72a9a21f5cbc3bc45e","metadata_sha256": "b5a6a9e007100b772499f45b03f0c51911ea1dc244727117aa7ea5dcad5bd59b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1},"identity": ["treatment of waste glass, open burning","waste glass","GLO","kilogram"],"inventory_sha256": "b0d10e2bb2e262c83d382c248a30fd6108c69dbbaeafa8cbd94b95eca1f109d9","metadata_sha256": "3ca42d93e791f20efedb01e1d97b394f957f5c5bd71b1e9073b317551d8e8a01","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "78063be900dee0a19b8f81491e35ff7eb76791d4ccc993fa4740f84b337625c1","metadata_sha256": "e60ab0bd3dc2dc4fac68b69efeac91c6ce1884ca1d41ef37aaffc60baed43351","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, moist infiltration class (300mm)","waste glass","GLO","kilogram"],"inventory_sha256": "dd58307e13f7dee3786ba22c0e218e69b0ccf15d41327a2a5aec957ebb42cacf","metadata_sha256": "b27ad9d0ea7009ac2a7417f8eaa6946f455c541d9470fdff2d31a074501dc56d","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, very wet infiltration class (1000mm)","waste glass","GLO","kilogram"],"inventory_sha256": "0c176fd9e10c27b9c5c01eae2f21dca1ddd63a3dc674581e8091ac81c463ae75","metadata_sha256": "89363df3f722477b803a05a1a8dda34cfe2e8634e5d8722c74049d5f7151cc81","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1},"identity": ["treatment of waste glass, open dump, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "8e55b08857797b977d5eb55543a7af784ced453de47f7418834018f2002b24c9","metadata_sha256": "ef6ca7604a9c1f1d718f370fc498bf2650f01720b3d5b3cd99667431c3569c80","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 46},"identity": ["treatment of waste glass, sanitary landfill","waste glass","GLO","kilogram"],"inventory_sha256": "31c5c5066c539b281675f2a36f7fca4eab1e2b9bfd33f8bb97ccb0faad76bd54","metadata_sha256": "1e1a4fe09ac3bbac2f5840037ec51e9d2a907e8248aac981820cc14bd343739e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, dry infiltration class (100mm)","waste glass","GLO","kilogram"],"inventory_sha256": "47a83bb9591c313b61bbc2122afb50b3b8abc1f33bdec11db59181a0c47c2f9a","metadata_sha256": "a597e5fc8b141598b8ddafea0b1843f701c71a64769df085367e3a801b128592","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, moist infiltration class (300mm)","waste glass","GLO","kilogram"],"inventory_sha256": "95e24d3cbc7fb8bf5b539a1f11297c1e72268ca36e2370574a3fe4d802ad2e51","metadata_sha256": "f2a0eab02a5e924c86b0348e59b359e5fac8270f35a186c114ab42e7db2f86f3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, very wet infiltration class (1000mm)","waste glass","GLO","kilogram"],"inventory_sha256": "f06ec09e7ab52d69f99292ca09583024edb975d34bc33d7940a8ecb63c302b72","metadata_sha256": "64eab9fd09cd5f31ec5ee636b6ed802466f2db980f79709ffa32499ca85e387e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 2},"identity": ["treatment of waste glass, unsanitary landfill, wet infiltration class (500mm)","waste glass","GLO","kilogram"],"inventory_sha256": "41fbc3e9ea4a5d883cde6edfca665004ea15a52af67a7e2202acc46e4e26e5e4","metadata_sha256": "063d17a46199122f50cb465d0b6254c76b1bbe1500df8e4d5b07eb1811d67ccb","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "European mixed glass disposal group without independently supported treatment mix",
+      "fingerprint": "530298964a0772b8e593a86c2ae76261b9b064f7e37a9d78d33a2e63c03cc919",
+      "reason": "The exact 3.12 group combines the Swiss and non-Swiss European markets for already generated waste glass. The Swiss branch is nearly all incineration; the non-Swiss European branch has substantial sanitary landfill and also unsanitary landfill, dumping and open burning. The group has no collection exchange of its own, but the country markets do. The historical nested recipe is not a documented 3.12 whole-market match and lacks independent native suppliers for the unmanaged pathways. Do not use a single Swiss incineration or deconstruction inventory for this market group. Reject the historical candidate without activating it or changing the standalone glass incinerator mapping. Evidence: exact source group, country market and treatment references and https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23 (distinct disposal pathways).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste glass","waste glass","RER","kilogram"],"inventory_sha256": "606e517292cae6e0e0b822cdf8333e4ab6848ac83e13daa4cda6ae8bb3b10a0e","metadata_sha256": "804c65618ba35daf8cfba26a966e7d95cb1166fd8d6c2f797e522d182d774907","reference_outputs": [[-1.0,true]]
+        }
+      }
+    },
+    "bp-5b15ccb16041770d": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1},"identity": ["clinker production","municipal solid waste","IN","kilogram"],"inventory_sha256": "3c45e40c625a568d1c8215a8703aeb2fb4db8076b838e97a44d6a289e6483736","metadata_sha256": "929ed2611aee28ac35bd10072b39698b2b6e8c447c34e018f58bb4f955cfc741","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Indian waste collection for clinker co-processing, not municipal incineration",
+      "fingerprint": "729e53c12e6fa01ab82f3f466f4630f08ea32310d7a3d9572e11fdcb748fbdd0",
+      "reason": "The exact Indian market collects a kilogram of municipal solid waste and sends it solely to the waste-treatment reference of Indian clinker production. That reference represents co-processing in a cement kiln, not delivery to a municipal incinerator. The proposed UVEK plant neither preserves the kiln function nor models collection of incoming waste. Reject the candidate without extrapolating its sign. This concerns the dataset, not all Indian municipal waste. Evidence: exact local signed references, https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/22070 (description of the kiln operation) and https://cpheeo.gov.in/upload/uploadfiles/files/Part2.pdf#page=355 (co-processing uses in cement kilns).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for municipal solid waste","municipal solid waste","IN","kilogram"],"inventory_sha256": "23fa19ad77fca80e93049b5d35177a522aca00af419ebb4c6084a78d48f5f4d5","metadata_sha256": "d86ce872569e692bb1fb5811acf10c559a47991ce6f0aba5ad1367ec26c40682","reference_outputs": [[-1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-02e192048b8bcd1a": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"

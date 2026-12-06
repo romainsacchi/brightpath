@@ -22190,6 +22190,18 @@ bulk glass for recycling, expanded polystyrene, or fly-ash extraction.
 `Doka, municipal incineration boundaries
 <https://www.doka.ch/13_II_WasteIncineration.pdf#page=16>`_
 
+The CLIC glass-supply inventory also links to two distinct markets.
+The European waste-glass group combines incineration and multiple
+landfill routes, with collection in its underlying country markets.
+A Swiss incinerator does not cover that service. The India municipal
+solid waste market in ecoinvent 3.12 sends the waste to cement-kiln
+co-processing, with collection. It does not use a municipal
+incinerator. Both links are blocked without changing the CLIC record.
+`Doka, Regional waste treatment mixes
+<https://www.doka.ch/WasteDisposalMixDoka2018.pdf#page=23>`_,
+`India municipal waste manual, cement-kiln co-processing
+<https://cpheeo.gov.in/upload/uploadfiles/files/Part2.pdf#page=355>`_
+
 Six older normal-strength concrete recipes are also not carried forward.
 Their source selectors use regional grade markets that include delivery.
 The old recipes use the same Swiss Portland-cement concrete for every

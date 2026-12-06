@@ -13563,6 +13563,20 @@ def test_legacy_glass_and_ready_mix_markets_do_not_reuse_old_regional_recipes():
     } == dict.fromkeys((*glass, *concrete), "reject")
 
 
+def test_glass_supply_waste_markets_do_not_fall_back_to_swiss_incineration():
+    rejected = ("bp-5b15ccb16041770d", "bp-2c2bc6ea684a72c4")
+    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": -2.25} for k in rejected))
+    before = deepcopy(document.data)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is document and document.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 @pytest.mark.parametrize(
     "rule_id,target",
     [
