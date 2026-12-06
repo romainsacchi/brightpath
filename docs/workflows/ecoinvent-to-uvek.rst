@@ -15125,6 +15125,10 @@ control. The dry soda-ash proxy omits the sulfide needed for precipitation.
 The wastewater study's example works from estimated reagent usage and gives
 no verified assay for the purchased liquor. The supplying pulp mill and
 the wet-mass basis of the recorded liquor still need to be established.
+BrightPath maps only the separate dry carbonate row in each of the six
+smelter inventories. An unresolved soda-ash link in those inventories
+therefore refers to the green-liquor row and must not inherit the dry
+carbonate decision.
 `Swedish government inquiry SOU 2008:19, appendix 2, pp. 104–105 <https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/att-slutforvara-langlivat-farligt-avfall-i_gwb319/html/>`_,
 `Rönnskär scrubber design study, sections 2.2.2 and 4.4.1 <https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf>`_.
 
@@ -26041,3 +26045,13 @@ foreground records and 2,723 direct biosphere exchanges. Native exclusions and
 all inherited unquantified proxy score effects remain explicit. Only this
 market/profile is qualified; standalone producers, other versions, reverse
 routes and system-model changes do not inherit the composition.
+
+The European and RoW planed softwood sawmill mixes at 20% wood moisture
+can use the native Swiss planed mix by cubic metre. The exact beam, board
+and lath suppliers agree on the drying and planing steps. The Swiss mix
+uses different weighting, wood sourcing and power. Neither aggregate is
+a delivered market. The RoW raw softwood and hardwood mixes stay open.
+In those cases the Swiss candidate changes the mix of air and kiln drying
+and, for hardwood, the dominant size class. The planed approval does not
+apply to the raw mixes.
+`Werner, wood inventory report, annex pp. 224–226 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224>`_.

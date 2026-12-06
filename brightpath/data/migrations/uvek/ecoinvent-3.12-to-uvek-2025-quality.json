@@ -2369,6 +2369,7 @@
       }
     },
     "bp-014433a93330c304": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["planing, beam, softwood, u=20%","sawnwood, beam, softwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "c378f206f01b87c713303b1cf19f57b1d32541a0c0b024efe3f2a270b32b5c23","metadata_sha256": "72dc82baeca7c006169be001cf23f07720b6792c235a86d5cfd2e083fba1f577","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -2389,10 +2390,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "113aa87f125f7b01f130f7bdeb6d1c3b31e32eac567735546cb5c0d935b6f5fd",
-      "reason": "Both supply a cubic metre of softwood at 20% moisture from a sawmill mix of beams, boards and laths. Both inventories include planing. The production weights and modeled wood consumption can differ. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "The positive cubic metre represents the generic softwood sawmill mix of beams, boards and laths, dried to 20% moisture on the stated wood-moisture basis and then planed. All three underlying exact suppliers use air- and kiln-dried wood and include the same type of planing infrastructure. Matched per-shape checks reconcile the wood entering planing and the electricity demand at the precision of the UVEK data. The top-level mix weights and total material throughput differ. UVEK uses Swiss forestry and electricity rather than the mixed RoW sourcing and power grids. This is a plant-gate grade proxy, not a regional forestry proxy or a delivered wood market. Preserve the signed cubic metres and keep raw mixes separate. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, softwood, dried (u=20%), planed","sawnwood, softwood, dried (u=20%), planed","RoW","cubic meter"],"inventory_sha256": "be470f0b97d0dae96cfdc0596ad17e0cb0801376bb030a4bf07bbddcb26bf940","metadata_sha256": "80f2d616ff54208c8b90c0cdf14cf70612aa26518e96fe8fe8f40f79bcf131d9","reference_outputs": [[1.0,true]]
         },
@@ -147909,7 +147910,7 @@
       "disposition": "pending",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "c70360fcfc215ec172260eec7dbe56aadd1cc6314dcf2b3a194b67a0c650046e",
-      "reason": "Both supply a cubic metre of softwood at 20% moisture from a sawmill mix of beams, boards and laths. Both include air drying and kiln drying. Their relative shares differ. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "The same positive cubic metre and raw 20%-moisture grade do not resolve the production split. Read-only dependency checks show the RoW aggregate predominantly kiln-dries its softwood whereas Swiss UVEK predominantly air-dries it. At like-for-like component level the basic kiln processes align, but the aggregate changes the amount of kiln heat, wood fuel and electricity per reported volume as well as their regional sourcing. Keep this pending a representative raw mix or a quantified materiality check. The planed mix has different drying shares and is not evidence for this aggregate. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["sawnwood production, softwood, raw, dried (u=20%)","sawnwood, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "c0bc2780aca9b8a5424b2e8ec4e24283c09e4293a44dbc7944127125e686cfe4","metadata_sha256": "a421de186477aee659fac308d90a6f3c2a94484fc9a9011158620a276f8107c4","reference_outputs": [[1.0,true]]
         },
@@ -201071,7 +201072,7 @@
       "disposition": "pending",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "461f0db1eac47f1e552047ddfa0fbc9feea0efc32130c9ed4c6f00beaad1711d",
-      "reason": "Both supply a cubic metre of hardwood at 20% moisture from a sawmill mix of beams, boards and laths. Both include air drying and kiln drying. Their relative shares differ. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "The same positive cubic metre and raw 20%-moisture grade do not resolve the hardwood mix. Local component identities show that the dominant size class differs and that kiln versus air drying is distributed differently across the size classes. The wood and power sourcing are non-Swiss in the RoW source. Keep this pending a review of the resulting drying burden and forestry boundary. Do not inherit the planed softwood approval. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["sawnwood production, hardwood, raw, dried (u=20%)","sawnwood, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "70b4bd875dfa11890dda8956fc469f2d30407734f56e7b0f62b9202df8529386","metadata_sha256": "ce0226544c818c6ca4910f06e85392f6ee78069ffe81a2d6214a8f6fe3733911","reference_outputs": [[1.0,true]]
         },
@@ -228598,6 +228599,7 @@
       }
     },
     "bp-62425d1005e22180": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, beam, softwood, u=20%","sawnwood, beam, softwood, dried (u=20%), planed","Europe without Switzerland","cubic meter"],"inventory_sha256": "15f5504fe169b457f4e316a2872512d5746295d654d2a9d067ac7960f1cb76b0","metadata_sha256": "c5ebe5e63396b840222c12273f416de21f62014d2610ffa2fb1ddd12b2b96055","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -228618,10 +228620,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
+      "disposition": "keep",
       "family": "sawnwood production mix at the sawmill",
       "fingerprint": "a4e1fa1a598b66e29412a68130c00903a18050708e738f35cac16717267a6f10",
-      "reason": "Both supply a cubic metre of softwood at 20% moisture from a sawmill mix of beams, boards and laths. Both inventories include planing. The production weights and modeled wood consumption can differ. The native mix uses Swiss suppliers. Its representativeness for the original regional forestry inputs remains open.",
+      "reason": "The positive cubic metre represents the same generic European softwood sawmill mix dried to 20% moisture on the stated wood-moisture basis and then planed. Matched beam, board and lath suppliers include air and kiln drying and comparable per-shape wood, electricity and planing infrastructure demands. The top-level mix weights and total material throughput differ. UVEK uses Swiss timber and power, and neither aggregate includes finished-product delivery. Preserve the signed cubic metres and keep raw mixes separate. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["sawnwood production, softwood, dried (u=20%), planed","sawnwood, softwood, dried (u=20%), planed","Europe without Switzerland","cubic meter"],"inventory_sha256": "83f1f0215e4247186708f84faea8cccf188e705a3de5217c7266405ac30a926c","metadata_sha256": "cf7f7b42ab15609aa9487471052c03f2a2ccd2f901abd4406e75a295f7f0ae20","reference_outputs": [[1.0,true]]
         },

@@ -121,6 +121,41 @@ def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_invent
     assert "material inputs" in finding.message and "coproduct quantities" in finding.message
 
 
+def test_planed_softwood_preserves_grade_and_does_not_unlock_raw_sawmill_mixes():
+    approved = ("bp-014433a93330c304", "bp-62425d1005e22180")
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "wood"}
+            for key, amount in product(approved, (-2, 2))
+        )
+    )
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (dataset,) = converted.value.data
+    name = "Sawnwood, production mix, softwood, dried (u=20%), planed, at sawmill"
+    for exchange, demand in zip(dataset["exchanges"][1:], before[0]["exchanges"][1:], strict=True):
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            "CH",
+            "cubic meter",
+        )
+        assert exchange["amount"] == demand["amount"] and exchange["formula"] == "wood"
+    assert doc.data == before
+
+    for key in ("bp-3f271a50ad29b1a3", "bp-5645d8c0065af9db"):
+        raw = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2})
+        blocked = execute_background_migration(raw, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is raw and not blocked.report.changes
+        (finding,) = [
+            issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
+        ]
+        assert finding.details["disposition"] == "pending" and "kiln" in finding.message
+
+
 def test_dried_pea_proxies_preserve_the_farm_gate_and_do_not_drop_irrigation():
     approved = ("bp-03d73984d6f527d8", "bp-32ab2c6e121656f6", "bp-6963b933e9db0526", "bp-9cda98178a67d0fa")
     doc = foreground(
@@ -11090,6 +11125,44 @@ def test_clic_liaoning_sulfuric_acid_freight_carries_the_full_solution_mass():
     )
     assert freight["name"].startswith("Transport, freight, lorry")
     assert (freight["unit"], freight["amount"]) == ("ton kilometer", pytest.approx(0.2 / 0.925))
+
+
+def test_ronnskar_dry_carbonate_scope_does_not_cover_green_liquor():
+    rule_id = "bp-e1e1fd1c04f327da"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [
+        scope
+        for scope in uvek_quality.reviewed_native_alternatives(decision)
+        if (scope.get("exchange_match", {}).get("comment") or "").endswith("/ row 71.")
+    ]
+    assert len(scopes) == 6
+    fields = ("name", "reference product", "location", "unit")
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        carbonate = {**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]}
+        dataset = {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, carbonate],
+        }
+        original = foreground().replace(data=[dataset])
+        valid = execute_background_migration(original, TARGET, provider, policy)
+        assert valid.succeeded, valid.report.to_json()
+        (_, reagent) = valid.value.data[0]["exchanges"]
+        assert [reagent[field] for field in fields] == decision["witnesses"]["target"]["identity"]
+        assert reagent["amount"] == carbonate["amount"]
+
+        # Even submitting an identical amount cannot lend the row-specific approval to another line.
+        liquor = {**carbonate, "comment": "Green liquor"}
+        with_liquor = original.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], liquor]}])
+        blocked = execute_background_migration(with_liquor, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is with_liquor and not blocked.report.changes
+        assert any(
+            issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues
+        )
 
 
 def test_ronnskar_peroxide_uses_solution_mass_and_other_approved_uses_keep_active_mass():
