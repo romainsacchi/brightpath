@@ -16069,3 +16069,49 @@ def test_mixed_market_rejection_does_not_block_the_individual_metal_greenhouse_d
     _, exchange = result.value.data[0]["exchanges"]
     assert exchange["name"] == "Greenhouse, glass walls and roof, metal tubes"
     assert exchange["amount"] == 2.5
+
+
+@pytest.mark.parametrize(
+    ("key", "native"),
+    [
+        ("bp-9754d184f5a9bf80", "Wood preservative, inorganic salt, containing Cr, at plant"),
+        ("bp-19af914612fc95fa", "Wood preservative, organic salt, Cr-free, at plant"),
+    ],
+)
+def test_preservative_formulation_keeps_the_signed_plant_gate_kilogram(key, native):
+    document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    before = deepcopy(document.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), policy)
+
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    _, exchange = result.value.data[0]["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        native,
+        "RER",
+        "kilogram",
+        2.5,
+    )
+    assert document.data == before
+
+
+def test_preservative_approvals_do_not_cover_other_formulations_or_delivered_markets():
+    keys = (
+        "bp-61e61ba9fee43629",
+        "bp-69edee1696d7c73b",
+        "bp-72c4cdf95f613d41",
+        "bp-3152a28c31556906",
+        "bp-a7388d5d6668a3cc",
+        "bp-b8fb799327300ea7",
+        "bp-b7be2898c94dff87",
+    )
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is document and not result.report.changes
+    assert {
+        (issue.details["rule_id"], issue.details["disposition"])
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {(key, "reject") for key in keys}

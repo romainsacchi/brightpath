@@ -27632,3 +27632,16 @@ water-use or receiving-water comparisons.
 `Published CLIC archive, vanadium-bearing sinter record 1412 <https://zenodo.org/records/24278693>`_,
 `Doka, water balance and wastewater compositions, sections 13 and 18–20 <https://www.doka.ch/06_WastewaterDoka2021.pdf#page=38>`_,
 `Doka, legacy treatment and overflow model <https://www.doka.ch/13_IV_WastewaterTreatment.pdf>`_.
+
+The two ground-contact wood preservative formulations have plant-gate
+matches at medium confidence. The historical inventory identifies the
+chromium, copper and boron product and the chromium-free copper product
+independently. Exact concentrations remain confidential and the
+chromium compound differs. The UVEK records combine the upstream
+burdens into elementary flows, so they cannot support a comparison of
+individual ingredients, treatment, leaching or finished-product
+delivery. The dry and intermittently wet indoor products and the
+outdoor product without ground contact have different formulations and
+stay blocked. The older creosote inventory models the tar feed using
+hard-coal coke and does not establish the Grade C output of the source.
+`Werner et al., wood preservative inventories, Figures 14.1–14.3 <https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner>`_.

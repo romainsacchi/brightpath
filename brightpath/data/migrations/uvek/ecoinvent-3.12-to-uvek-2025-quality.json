@@ -65889,10 +65889,21 @@
       }
     },
     "bp-19af914612fc95fa": {
-      "disposition": "pending",
-      "family": "wood preservative substance versus application",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for boric acid, anhydrous, powder","boric acid, anhydrous, powder","GLO","kilogram"],"inventory_sha256": "db2a27e77b76867879b53abb27145cd9b2d2722a02bc2261abca63fddbb33ede","metadata_sha256": "85e48cbd8a0c1be0705014dbb149ba4a89b8d425d706ab1882587978ba3621ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for copper carbonate","copper carbonate","GLO","kilogram"],"inventory_sha256": "261273d6a0b3c5d917f3c4f0519429f21cc320503090be1745c9a0841408db54","metadata_sha256": "7a5f4f1b5fe882e1211136febf1fe54733669e221eb2d0d38e81f818b851e300","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for ethylene diamine","ethylene diamine","RER","kilogram"],"inventory_sha256": "ce72063da72ca2ff04937ee8b6d9ef4ee39030c7d7bb1494471784c71b54e887","metadata_sha256": "d1a9f1e43ca350ae9542f377eafeda14789e49f4f7d7573ddc411cea6f18c084","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for ethylene diamine","ethylene diamine","RoW","kilogram"],"inventory_sha256": "eef951237e9e0903a3962758c35b695923b434759798e0bce5e0969bd808f550","metadata_sha256": "5089e659511482a005b55380177bfa77a52736f7ad8487a97e2fc72b124e7f76","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same waterborne chromium-free copper preservative at the plant",
       "fingerprint": "b0f3b270c30d64d1681cb6ea56c9415a5d6f791bdb7b011a7ff7db212de2733c",
-      "reason": "Both references supply wood preservative. The source specifies its application grade, while the UVEK model represents one specific chromium-free organic salt product with confidential composition. Its formulation and use-class equivalence still need confirmation.",
+      "reason": "The positive kilogram is an unpackaged ground-contact preservative, not the wood impregnation service. Figure 14.3 identifies the same named legacy European formulation as a waterborne chromium-free copper preservative with boric acid, ethylenediamine and copper carbonate, also intended for ground contact. Its aggregated native inventory does not expose the exact concentration of the active compounds. The source uses European formulation data with geographically mixed background suppliers. Accept the formulation class at medium confidence without claiming equal retention, leaching, freight or applicability to solvent-based treatments. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["wood preservative production, organic salts, Cr-free, outdoor use, ground contact","wood preservative, organic salt, Cr-free","GLO","kilogram"],"inventory_sha256": "c71401e2965c5be34e0ac21289598bfc9bf9f8ce41a7d8757dec2fdb6da55540","metadata_sha256": "63113a070cf4ce9e984ad97c0ea61592fafcc1027fabf49dc0520e1f13b357dd","reference_outputs": [[1.0,true]]
         },
@@ -121326,10 +121337,28 @@
       }
     },
     "bp-3152a28c31556906": {
-      "disposition": "pending",
-      "family": "wood preservative substance versus application",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","BR","kilogram"],"inventory_sha256": "38d61e7b1fc532e457638e66648e719d04795f6c76d3dd9c9e71b786a2df4656","metadata_sha256": "225e673d1c6d12db179316ce8a4d8ef2957772ee666dd3bab634627443d9822d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","CO","kilogram"],"inventory_sha256": "659ce610692c27cd8861eb9b377ff26b0f475c7ee30ba7ecaa46d7de34b48095","metadata_sha256": "0e8407ffdd2ee85ea37244fdbcb978423378f63327f7bf8fc0e45affcedc7a48","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 113},"identity": ["market for naphtha","naphtha","RoW","kilogram"],"inventory_sha256": "66be9bad686b807addc80823fc466ebe76323dc11d8d9ff8f18cd708dedb6af9","metadata_sha256": "ebfef3a7ff783cae2e01091a5987ce0913e65e5bcc49574e1e03448e81b260c9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["market for naphtha","naphtha","RER","kilogram"],"inventory_sha256": "c4ca1149401b24ec4a006859a2c7566ba6aab1d6df295a5a871d167b4b1488b6","metadata_sha256": "01835a9c4ba66e0cbe45b66637ce19836f7d79cf999561f60da8f05d63a278fd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","ZA","kilogram"],"inventory_sha256": "b3cf2e3ddb13de295a98fd7a649f7227fe81394f774e704ef0fba4d99e42c14f","metadata_sha256": "5c487e3f277747bd08652336fee347f7a578d5e2ea18233458da444161643dbb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","PE","kilogram"],"inventory_sha256": "b53ea20a504fca15c1e33b69c871ee097a704c63056c87b8767c57c4ae445447","metadata_sha256": "a7009f624d3f3e82d54bd5296ca7e7b9fc6fd1186e80a2f8aa0b60bf6bc7e3a4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for naphtha","naphtha","IN","kilogram"],"inventory_sha256": "13e859857faea98aa4ee12daa9a5ae818ddd2a852377f4f3a7a2ec6fcdb00af0","metadata_sha256": "d42dc556f9be73c146d4af0a206fc7cd9a693f9fcb20b5bb69474e427039cded","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for pyrethroid-compound","pyrethroid-compound","GLO","kilogram"],"inventory_sha256": "4dfe82a7d4c0222462b630a600f91d40b88dfc661d9c021083f08cc19dc99006","metadata_sha256": "31a7e184596eecbc037d1ce54558d8576723151dec99aaeb5da45cdea03251ac","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "naphtha-based indoor treatment is not waterborne copper salt",
       "fingerprint": "87746044f02368435389abfba1f7e307947977788e1b619adb8794a92d7ceebc",
-      "reason": "Both references supply wood preservative. The source specifies its application grade, while the UVEK model represents one specific chromium-free organic salt product with confidential composition. Its formulation and use-class equivalence still need confirmation.",
+      "reason": "The source is a naphtha-based, pyrethroid-containing product for occasionally wet indoor use. The UVEK candidate is the legacy waterborne chromium-free copper formulation described in Figure 14.3. Both supply a positive kilogram, but the carrier and active ingredients do not represent the same preservative. Do not reuse the separate approval for the chromium-free ground-contact formulation. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["wood preservative production, organic, indoor use, occasionally wet","wood preservative, organic, indoor use, occasionally wet","GLO","kilogram"],"inventory_sha256": "69d361c0d4ef205db32b2a783a54ef42b80ef102947bac858660fcd08169a086","metadata_sha256": "c4cb8c6a75454ddff96e4ad86d7ddb760491be7207b820b8be130937cc111285","reference_outputs": [[1.0,true]]
         },
@@ -236690,10 +236719,16 @@
       }
     },
     "bp-61e61ba9fee43629": {
-      "disposition": "pending",
-      "family": "preservative formulation versus application",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for coal tar","coal tar","GLO","kilogram"],"inventory_sha256": "65ba9199730c54743b3572665ac99c521d2fa4e2290e49d0d1a6eba004207e81","metadata_sha256": "9a5cdc340ac60041b5b50bb006ee587255b5ebbb8943e026fa43842ec4b10a1c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 8},"identity": ["Hard coal coke, at plant","Hard coal coke, at plant","RER","megajoule"],"inventory_sha256": "83812df80bbb7b282928d52dd6145013973b67fc5bfd4d4ab05d7866cc74653b","metadata_sha256": "9ac5a9c89a26f42be1e2b216ccdb780f7da855307bd657ffc9c8457b46508381","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "legacy creosote inventory is not the specified Grade C distillate",
       "fingerprint": "909e1556d3caebfeb478f5122f775b83ff8da5323d55e272744079852cf7e57e",
-      "reason": "The source supplies grade C coal-tar creosote with a stated volatility and impurity profile. UVEK supplies generic creosote. Its grade and upstream coal-tar allocation need confirmation before applying the proxy.",
+      "reason": "Both producers supply coal-tar wood preservative at the factory gate. But the source specifies WEI Grade C with a defined low-volatility and impurity profile and uses an explicit coking-tar market. The identical legacy recipe documented in Figure 14.1 uses an older British study, a hard-coal coke energy proxy for the tar feed and a mass allocation. It does not identify a Grade C fraction or preserve its specific tar supply. The link cannot represent the named grade and feedstock route. This is a formulation and allocation issue, not just a difference in energy consumption. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["wood preservative production, creosote","wood preservative, creosote","RER","kilogram"],"inventory_sha256": "5381692a1859898fa4165fe11527076379b3ed648452359bb9e34516e9872914","metadata_sha256": "7f962c3553baf11d6a41682afa85c9c82d6066e84a8901d7365065412b10becf","reference_outputs": [[1.0,true]]
         },
@@ -257706,10 +257741,16 @@
       }
     },
     "bp-69edee1696d7c73b": {
-      "disposition": "pending",
-      "family": "preservative formulation versus application",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for coal tar","coal tar","GLO","kilogram"],"inventory_sha256": "65ba9199730c54743b3572665ac99c521d2fa4e2290e49d0d1a6eba004207e81","metadata_sha256": "9a5cdc340ac60041b5b50bb006ee587255b5ebbb8943e026fa43842ec4b10a1c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 8},"identity": ["Hard coal coke, at plant","Hard coal coke, at plant","RER","megajoule"],"inventory_sha256": "83812df80bbb7b282928d52dd6145013973b67fc5bfd4d4ab05d7866cc74653b","metadata_sha256": "9ac5a9c89a26f42be1e2b216ccdb780f7da855307bd657ffc9c8457b46508381","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "legacy creosote inventory is not the specified Grade C distillate",
       "fingerprint": "6180d15f70291c1a51914581d1ecfe2ad6a82e4608c6352923cab9f212d3cf49",
-      "reason": "The source supplies grade C coal-tar creosote with a stated volatility and impurity profile. UVEK supplies generic creosote. Its grade and upstream coal-tar allocation need confirmation before applying the proxy.",
+      "reason": "Both producers supply coal-tar wood preservative at the factory gate. But the source specifies WEI Grade C with a defined low-volatility and impurity profile and uses an explicit coking-tar market. The identical legacy recipe documented in Figure 14.1 uses an older British study, a hard-coal coke energy proxy for the tar feed and a mass allocation. It does not identify a Grade C fraction or preserve its specific tar supply. The link cannot represent the named grade and feedstock route. This is a formulation and allocation issue, not just a difference in energy consumption. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["wood preservative production, creosote","wood preservative, creosote","RoW","kilogram"],"inventory_sha256": "2cbc7562179085fbecef903175298f6ef35f53cbe72fba1510d56bee2450cc5d","metadata_sha256": "332b6d15dc299377e004c98b52511a05c59d08f71c663fae77206eb74c6bb408","reference_outputs": [[1.0,true]]
         },
@@ -279394,10 +279435,16 @@
       }
     },
     "bp-72c4cdf95f613d41": {
-      "disposition": "pending",
-      "family": "wood preservative substance versus application",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for paraffin","paraffin","GLO","kilogram"],"inventory_sha256": "cf5ae214f8c17e92ff6c21b7e38c29b7a074ca6179008bd2ea90719f289a26d0","metadata_sha256": "e8e9e75a954993dee689889ec04739f51132b4d5ff2c519cf96e7edc8ebe30ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for pyrethroid-compound","pyrethroid-compound","GLO","kilogram"],"inventory_sha256": "4dfe82a7d4c0222462b630a600f91d40b88dfc661d9c021083f08cc19dc99006","metadata_sha256": "31a7e184596eecbc037d1ce54558d8576723151dec99aaeb5da45cdea03251ac","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paraffin-based indoor treatment is not waterborne copper salt",
       "fingerprint": "54b27abef959c62e9f619d168fdc3ca65fe8abd451fc421ff293d7a9bc667b59",
-      "reason": "Both references supply wood preservative. The source specifies its application grade, while the UVEK model represents one specific chromium-free organic salt product with confidential composition. Its formulation and use-class equivalence still need confirmation.",
+      "reason": "The source is a paraffin-based, pyrethroid-containing product for dry indoor use. The UVEK candidate is the legacy waterborne chromium-free copper formulation described in Figure 14.3. Both supply a positive kilogram, but the carrier and active ingredients do not represent the same preservative. Do not reuse the separate approval for the chromium-free ground-contact formulation. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["wood preservative production, organic, indoor use, dry","wood preservative, organic, indoor use, dry","GLO","kilogram"],"inventory_sha256": "19c1aa3d1f5e133ef340de3175a6909d3f75037491e7d6b566e9d51f2c84be81","metadata_sha256": "8207640f6bb7c4bff8129d318f26197801f96b80de4259bf39df3ec4754f40e4","reference_outputs": [[1.0,true]]
         },
@@ -363602,10 +363649,19 @@
       }
     },
     "bp-9754d184f5a9bf80": {
-      "disposition": "pending",
-      "family": "preservative formulation versus application",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for boric acid, anhydrous, powder","boric acid, anhydrous, powder","GLO","kilogram"],"inventory_sha256": "db2a27e77b76867879b53abb27145cd9b2d2722a02bc2261abca63fddbb33ede","metadata_sha256": "85e48cbd8a0c1be0705014dbb149ba4a89b8d425d706ab1882587978ba3621ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for copper oxide","copper oxide","GLO","kilogram"],"inventory_sha256": "7e0605e5293a7f318fd60d7da23be01f29e3dfbf7cae31e48a98603f81b83df0","metadata_sha256": "48c30c2b0c1da22c9b6d3aba21349412a7f435cbd23579001718d3b2d67775f3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sodium dichromate","sodium dichromate","GLO","kilogram"],"inventory_sha256": "a51b941cac2ccd2be50d6fa49310e803eee76d1d018b33ccbdb5e8c075e8b6da","metadata_sha256": "bb107d56e504c84fcfead09359e704267ee602aa1c3faaf77cf6321555ed2ec1","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same chromium copper boron preservative at the plant",
       "fingerprint": "38efc1208c8eb1cd92fa19b82b3ed168bcd9e61deb1d410ca765082fc290010b",
-      "reason": "The source specifies a chromium-and-copper preservative for outdoor ground contact. The UVEK formulation is confidential. The active ingredients and end-use grade cannot yet be compared.",
+      "reason": "The source supplies an unpackaged positive kilogram of chromium, copper and boron wood preservative for outdoor ground contact. The same named European plant inventory in Figure 14.2 describes a waterborne preservative with the same chromium, copper and boron system and identifies the ground-contact application. The source uses sodium dichromate, while the legacy formulation documents chromium acid. The UVEK model aggregates its supply chain and does not expose the concentrations. Use it only as a medium-confidence product proxy, not for a specified chromium compound or concentration, application effort, treated wood, or verification of retention or leaching. The legacy European inventory carries assumed inbound freight and does not represent global delivery. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["wood preservative production, inorganic salt, containing Cr, outdoor use, ground contact","wood preservative, inorganic salt, containing Cr","GLO","kilogram"],"inventory_sha256": "2af8b13787f18251e7f13bcbd05e2976e3b583aecb919cf6cb0c30ef5f2a357e","metadata_sha256": "c6e88fc4a79ed056fea0533f7f224cf5dfdd3c36b9fff133970a6cf2f67c8295","reference_outputs": [[1.0,true]]
         },
@@ -402146,10 +402202,32 @@
       }
     },
     "bp-a7388d5d6668a3cc": {
-      "disposition": "pending",
-      "family": "wood preservative substance versus application",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for [thio]carbamate-compound","[thio]carbamate-compound","GLO","kilogram"],"inventory_sha256": "42a7f7b318e5231ffdd0c756894705e4c3e7d9e359bc6f865726d258baba2d61","metadata_sha256": "4651c5c1774676bd1de078cbf94d9317700e9d4b50c1586a725366a4b69cc2dc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","BR","kilogram"],"inventory_sha256": "38d61e7b1fc532e457638e66648e719d04795f6c76d3dd9c9e71b786a2df4656","metadata_sha256": "225e673d1c6d12db179316ce8a4d8ef2957772ee666dd3bab634627443d9822d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","CO","kilogram"],"inventory_sha256": "659ce610692c27cd8861eb9b377ff26b0f475c7ee30ba7ecaa46d7de34b48095","metadata_sha256": "0e8407ffdd2ee85ea37244fdbcb978423378f63327f7bf8fc0e45affcedc7a48","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 113},"identity": ["market for naphtha","naphtha","RoW","kilogram"],"inventory_sha256": "66be9bad686b807addc80823fc466ebe76323dc11d8d9ff8f18cd708dedb6af9","metadata_sha256": "ebfef3a7ff783cae2e01091a5987ce0913e65e5bcc49574e1e03448e81b260c9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["market for naphtha","naphtha","RER","kilogram"],"inventory_sha256": "c4ca1149401b24ec4a006859a2c7566ba6aab1d6df295a5a871d167b4b1488b6","metadata_sha256": "01835a9c4ba66e0cbe45b66637ce19836f7d79cf999561f60da8f05d63a278fd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","ZA","kilogram"],"inventory_sha256": "b3cf2e3ddb13de295a98fd7a649f7227fe81394f774e704ef0fba4d99e42c14f","metadata_sha256": "5c487e3f277747bd08652336fee347f7a578d5e2ea18233458da444161643dbb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["market for naphtha","naphtha","PE","kilogram"],"inventory_sha256": "b53ea20a504fca15c1e33b69c871ee097a704c63056c87b8767c57c4ae445447","metadata_sha256": "a7009f624d3f3e82d54bd5296ca7e7b9fc6fd1186e80a2f8aa0b60bf6bc7e3a4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for naphtha","naphtha","IN","kilogram"],"inventory_sha256": "13e859857faea98aa4ee12daa9a5ae818ddd2a852377f4f3a7a2ec6fcdb00af0","metadata_sha256": "d42dc556f9be73c146d4af0a206fc7cd9a693f9fcb20b5bb69474e427039cded","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phenolic resin","phenolic resin","RoW","kilogram"],"inventory_sha256": "9b7c6a9dd1c22cd82d2e0ca43fced069de796b7c9d758844b4fc82e9ea9442f6","metadata_sha256": "699e42ae9893e744f86efec4992d7b2c2506c0c75edb4f3a26a06913cd258307","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for phenolic resin","phenolic resin","RER","kilogram"],"inventory_sha256": "8989303d76b82e1db8968d9a197ffa6944b3a7957059c1ff4609ab8bdb1b6819","metadata_sha256": "c011a35160ea4581e15967d3d568658365591e994a0247de78aca4957f5335e9","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "solvent and resin based exterior treatment is not waterborne copper salt",
       "fingerprint": "03f403d16ac45b7875562babf2a758e0bad2d1ddc39a73b5a9500c2cfabe5fe9",
-      "reason": "Both references supply wood preservative. The source specifies its application grade, while the UVEK model represents one specific chromium-free organic salt product with confidential composition. Its formulation and use-class equivalence still need confirmation.",
+      "reason": "The source is a solvent- and resin-based product for outdoor use without ground contact. The UVEK candidate is the legacy waterborne chromium-free copper formulation described in Figure 14.3. Both supply a positive kilogram, but the carrier and active ingredients do not represent the same preservative. Do not reuse the separate approval for the chromium-free ground-contact formulation. Evidence: exact local production records and Werner et al., Life Cycle Inventories of Wood as Fuel and Construction Material, chapter 14 (https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["wood preservative production, organic, outdoor use, no ground contact","wood preservative, organic, outdoor use, no ground contact","GLO","kilogram"],"inventory_sha256": "8a472ccebbc81f9450dd22eac8759b1fe39f23b0b92ef7b866372d0861f93948","metadata_sha256": "be54f5acc94e90b1f81c4c85164f2dc2c532e668209bf17bce40904cf632a9d8","reference_outputs": [[1.0,true]]
         },
