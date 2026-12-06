@@ -116296,16 +116296,12 @@
       }
     },
     "bp-31b448a64e68e472": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":12,"production":1,"technosphere":16},"identity":["ilmenite - magnetite mine operation","ilmenite, 54% titanium dioxide","GLO","kilogram"],"inventory_sha256":"966386366cee9b6e74ef7ec0581c0d426aeb913eff9a8f925978b7f58592f167","metadata_sha256":"5cfe3387b9e94e86b699041bfd196e1722284a045b8e358183a6951da1a07610","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":24,"production":1,"technosphere":33},"identity":["heavy mineral sand quarry operation","ilmenite, 54% titanium dioxide","RoW","kilogram"],"inventory_sha256":"ccf84fb892d549da4690fd8a794ae7582ef7b1c91a1f4b5281f135f1e9def7ca","metadata_sha256":"76e790620ed7527b4487945cfa4bb3be193768693790bfb1344c800a0a8299c1","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":24,"production":1,"technosphere":16},"identity":["heavy mineral sand quarry operation","ilmenite, 54% titanium dioxide","AU","kilogram"],"inventory_sha256":"0c3835c682b5eaa03bfda2fccf1e4a693985c7d9d0cb3827895a0fc50bdcdb0e","metadata_sha256":"eb25d33b1efcb1872369c1caca4ffbe02a74811d9a8c0169210aaefd907293cc","reference_outputs":[[1.0,true]],"role":"source"}],
       "disposition": "reject",
-      "family": "missing market delivery",
+      "family": "delivered mineral loses material freight",
       "fingerprint": "ee0637cf2ab9d23da91fd3dd07404da145e31775778e10dfbdaee02a82fb52d8",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ilmenite, 54% titanium dioxide","ilmenite, 54% titanium dioxide","GLO","kilogram"],"inventory_sha256": "44428878bf06f4a0ba5cfdab1cddba8cc4906c2b679214a0e9cf63f527a3798e","metadata_sha256": "1161276a4f1b1dba0abd9a7197c2584d17b6c209bc73243f7305f51aca85ffa1","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 7},"identity": ["xx Ilmenite, 54% titanium dioxide, at plant","xx Ilmenite, 54% titanium dioxide, at plant","AU","kilogram"],"inventory_sha256": "22b23ce325d1c91432ffa8c9efe7f3d864fd5b9ec279cb63a321f2011c1c380f","metadata_sha256": "40a7557ca520faaf7e159b4c47eb0c61dc4d71d67fc74a95b92a61b77d506bba","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "The positive reference is 54% titanium dioxide in ilmenite concentrate. Most source supply comes from an ilmenite-magnetite mine. The native Australian concentrate is based on heavy mineral sands and stops at the plant. Matching the concentration does not verify the dominant production route or customer delivery. Delivery in the exact source market contributes 57.24% of climate change and up to 78.26% across the 16 EF 3.1 categories (eutrophication: marine). Do not use this candidate as a generic delivered market. Evidence: exact local market, producers and UVEK supply and the read-only freight comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":7},"identity":["market for ilmenite, 54% titanium dioxide","ilmenite, 54% titanium dioxide","GLO","kilogram"],"inventory_sha256":"44428878bf06f4a0ba5cfdab1cddba8cc4906c2b679214a0e9cf63f527a3798e","metadata_sha256":"1161276a4f1b1dba0abd9a7197c2584d17b6c209bc73243f7305f51aca85ffa1","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":16,"production":1,"technosphere":7},"identity":["xx Ilmenite, 54% titanium dioxide, at plant","xx Ilmenite, 54% titanium dioxide, at plant","AU","kilogram"],"inventory_sha256":"22b23ce325d1c91432ffa8c9efe7f3d864fd5b9ec279cb63a321f2011c1c380f","metadata_sha256":"40a7557ca520faaf7e159b4c47eb0c61dc4d71d67fc74a95b92a61b77d506bba","reference_outputs":[[1.0,true]]}}
     },
     "bp-31b53f1c3e99aeda": {
       "disposition": "reject",
@@ -229924,22 +229920,12 @@
       }
     },
     "bp-621a533c033f39eb": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 15},"identity": ["basalt quarry operation","basalt","RER","kilogram"],"inventory_sha256": "535ecb2e588d91f71b9ac64ad212416f41314cecab7e8fddbb536c93eb2b9638","metadata_sha256": "3a27aee1c2bafe8f6dbd5e071f55f429d3c7a330e804350be28eb48c510f9dbc","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 34},"identity": ["basalt quarry operation","basalt","RoW","kilogram"],"inventory_sha256": "8fc24bb0a1527133ed31659c2d52a0eb307bddca5cff1873b7c4d95617c85114","metadata_sha256": "6d8a9a33c8c8d161146b52ad9d4c316fcc00dfec9e57f6bdb8cedaf22cbc7c21","reference_outputs": [[1.0,true]],"role": "source"
-        }
-      ],
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":12,"production":1,"technosphere":15},"identity":["basalt quarry operation","basalt","RER","kilogram"],"inventory_sha256":"535ecb2e588d91f71b9ac64ad212416f41314cecab7e8fddbb536c93eb2b9638","metadata_sha256":"3a27aee1c2bafe8f6dbd5e071f55f429d3c7a330e804350be28eb48c510f9dbc","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":12,"production":1,"technosphere":34},"identity":["basalt quarry operation","basalt","RoW","kilogram"],"inventory_sha256":"8fc24bb0a1527133ed31659c2d52a0eb307bddca5cff1873b7c4d95617c85114","metadata_sha256":"6d8a9a33c8c8d161146b52ad9d4c316fcc00dfec9e57f6bdb8cedaf22cbc7c21","reference_outputs":[[1.0,true]],"role":"source"}],
       "disposition": "reject",
-      "family": "delivered mineral market reduced to producer",
+      "family": "delivered mineral loses material freight",
       "fingerprint": "10a99b5e9213fc39b4d907ad0537989f1d0f4378484b19f182c3de005608dc76",
-      "reason": "The source market includes transport to the consumer. The native process supplies the mineral at the mine or plant and omits that delivery.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for basalt","basalt","GLO","kilogram"],"inventory_sha256": "cc2253fc8a027309607a76fe2ecce42a3a554038f7009a7b14f7cab8308a2ca2","metadata_sha256": "59b1581b718eb1202d6c731b1b7f54a816fb47fdb1ee7765f77c0994c3cc0201","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 13},"identity": ["Basalt, at mine","Basalt, at mine","RER","kilogram"],"inventory_sha256": "74a184cadda9455ca67d6cb3110f1acf24ebcea53466ead018ec3f862b0a54b3","metadata_sha256": "b082e6832ce47a0316eb59491d9fde1823e7e8a9aa1c7787c6ffcdf9f7988d69","reference_outputs": [[1.0,true]]
-        }
-      }
+      "reason": "Both source quarry routes have approved matches to the same native basalt at the mine. The market is a different service because it delivers that basalt to the customer. Delivery in the exact source market contributes 49.22% of climate change and up to 76.11% across the 16 EF 3.1 categories (human toxicity: carcinogenic). Do not use this candidate as a generic delivered market. Evidence: exact local market, producers and UVEK supply and the read-only freight comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":7},"identity":["market for basalt","basalt","GLO","kilogram"],"inventory_sha256":"cc2253fc8a027309607a76fe2ecce42a3a554038f7009a7b14f7cab8308a2ca2","metadata_sha256":"59b1581b718eb1202d6c731b1b7f54a816fb47fdb1ee7765f77c0994c3cc0201","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":11,"production":1,"technosphere":13},"identity":["Basalt, at mine","Basalt, at mine","RER","kilogram"],"inventory_sha256":"74a184cadda9455ca67d6cb3110f1acf24ebcea53466ead018ec3f862b0a54b3","metadata_sha256":"b082e6832ce47a0316eb59491d9fde1823e7e8a9aa1c7787c6ffcdf9f7988d69","reference_outputs":[[1.0,true]]}}
     },
     "bp-621b1bddee8ce954": {
       "confidence": "medium",
@@ -408103,6 +408089,14 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polyethylene/polypropylene products, to municipal waste incineration","Disposal, polyethylene/polypropylene products, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "82da91834ae418ec11bfe647d21594b2593f5647160b64533f59b5a541f02ba1","metadata_sha256": "d46d1652da4b4c70fc0faee03092db02880f0d9f29538a04e4563db8db2aa593","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-ae5ff850e0925fa1": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":4,"production":1,"technosphere":3},"identity":["clay pit operation","clay","RoW","kilogram"],"inventory_sha256":"b37c4e49fd2b835ffe2a64836bc8c4a87a4fa4568ab8924879581d5389f82e53","metadata_sha256":"25dc8501c589dd8a657b717296d0468e9b765b33ff55f33fdfd5da081fa1bd93","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered mineral loses material freight",
+      "fingerprint": "e111b83b4d4a71ea82b0161475aefba54deaac97ecfafd0d2c21ff6861a17ae2",
+      "reason": "The source market delivers ordinary raw clay from the already approved clay pit. The native Swiss supplier stops at the mine and does not cover this onward transport. Delivery in the exact source market contributes 26.53% of climate change and up to 33.73% across the 16 EF 3.1 categories (ozone depletion). Do not use this candidate as a generic delivered market. Evidence: exact local market, producers and UVEK supply and the read-only freight comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":4},"identity":["market for clay","clay","RoW","kilogram"],"inventory_sha256":"b9ad1b0c6140d466e54f76caf674cd4f139c527047c77f96fda813426e446ca2","metadata_sha256":"3dacee0d5eaf187db40738590375668da4267d7a0ff1a1eec408d89dfe0f44af","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":2},"identity":["Clay, at mine","Clay, at mine","CH","kilogram"],"inventory_sha256":"0993e953439048ae41c9db8208e1ead9abb8309ad22158e141c824df54612006","metadata_sha256":"15038bb631ea472b24487f2f21fb3f97dab40ce3601636131dfabc5d44dda9a3","reference_outputs":[[1.0,true]]}}
     },
     "bp-ae6049bad9231067": {
       "confidence": "medium",

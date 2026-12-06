@@ -2167,6 +2167,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4370, 6571, [3], ["magnesium fluoride"]),
         (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
+        (4576, 6777, [13], ["upstream energy input"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),

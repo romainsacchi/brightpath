@@ -1454,6 +1454,7 @@ def test_factory_gate_acid_and_changed_fuel_routes_do_not_cover_delivered_market
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     families = {
         "delivered nitric acid has material customer freight": 7,
+        "delivered mineral loses material freight": 3,
         "fossil diesel is not an implicit biodiesel blend": 3,
         "heavy fuel oil market includes coal-derived fuel": 1,
     }

@@ -2829,6 +2829,40 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for uranium ore, as U",
+        "uranium ore, as U",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The RAWCLIC Brazilian crude-steel sheet records a positive purchase of uranium ore as contained uranium. The compilation traces the route to published iron-mining and steel studies but does not give a use or separate energy inventory for this row. Do not infer whether it is a direct material, a proxy or an upstream energy input carried into the inventory. Do not map it to uranium ore supply or delete it until the physical role and reference basis are confirmed.",
+      "links": [
+        {
+          "consumer_id": 4576,
+          "consumer_publication": 6777,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0252",
+            "identity": [
+              "steel production and refining, in brazil",
+              "steel",
+              "BR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 3.51080208e-06
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR row 66)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx (ProductionRoutes_Details row 55)",
+        "https://doi.org/10.1016/j.ecolind.2020.107306 (steel trade route study)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for mastic asphalt",
         "mastic asphalt",
         "GLO",

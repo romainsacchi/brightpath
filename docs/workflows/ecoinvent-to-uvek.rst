@@ -1658,6 +1658,21 @@ plant-gate boundary.
 `Published CLIC archive, records 1411, 3709, 3800, 4576, 4582 and 4723 <https://zenodo.org/records/24278693>`_,
 `RAWCLIC steel and nickel workbooks <https://zenodo.org/records/15075067>`_.
 
+The Brazilian crude-steel record (4576) still has several unresolved
+supplies. Its clay, basalt and ilmenite markets include customer freight.
+That freight accounts for roughly 27%, 49% and 57% of their respective
+source supplier climate scores. The native mine or plant datasets omit
+it, and the ilmenite candidate also uses a different mining route.
+An older sand helper is not approved for 3.12. It substitutes a Swiss
+joint sand-and-gravel mine for both Brazilian hydraulic extraction routes,
+including river dredging and movement to a loading port. Finally, the
+workbook records a uranium ore purchase but the source documentation
+does not establish what it represents in this process. The conversion
+blocks that exact exchange without deleting it or turning it into an
+electricity purchase.
+`RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
+
 The 200 kW depot charger and 5 kW inverter send polyethylene packaging
 to treatment. The charger records packaging disposal separately from the
 installed equipment. The inverter's waste mass matches its purchased
